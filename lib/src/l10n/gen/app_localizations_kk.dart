@@ -49,1419 +49,1425 @@ class AppLocalizationsKk extends AppLocalizations {
   String get backend => 'Сервер';
 
   @override
-  String get drvRegAddVehicleGrant => 'Add your vehicle grant';
+  String get drvRegAddVehicleGrant => 'Көлік куәлігін қосыңыз';
 
   @override
-  String get drvRegAddPage2 => 'Add page 2';
+  String get drvRegAddPage2 => '2-бетті қосу';
 
   @override
-  String get drvRegTakePhoto => 'Take a photo';
+  String get drvRegTakePhoto => 'Суретке түсіру';
 
   @override
-  String get drvRegChooseFromGallery => 'Choose from gallery';
+  String get drvRegChooseFromGallery => 'Галереядан таңдау';
 
   @override
-  String get drvRegChoosePhoto => 'Choose a photo';
+  String get drvRegChoosePhoto => 'Сурет таңдау';
 
   @override
-  String get drvRegUploadPdf => 'Upload a PDF';
+  String get drvRegUploadPdf => 'PDF жүктеу';
 
   @override
-  String get drvRegUploadPdfExample => 'e.g. MyJPJ e-VOC';
+  String get drvRegUploadPdfExample => 'мыс. MyJPJ e-VOC';
 
   @override
   String drvRegGrantPageTitle(String page) {
-    return 'Vehicle grant · page $page';
+    return 'Көлік куәлігі · $page-бет';
   }
 
   @override
   String get drvRegPdfNotOpened =>
-      'That PDF couldn\'t be opened. Take a photo of it instead.';
+      'Бұл PDF ашылмады. Оның орнына суретке түсіріңіз.';
 
   @override
-  String get drvRegAddPage2Q => 'Add page 2?';
+  String get drvRegAddPage2Q => '2-бетті қосасыз ба?';
 
   @override
   String get drvRegAddPage2Body =>
-      'If your grant has a back or a second page, add it too so every detail can be read.';
+      'Куәлігіңіздің артқы жағы немесе екінші беті болса, барлық мәлімет оқылуы үшін оны да қосыңыз.';
 
   @override
-  String get drvRegNoReadIt => 'No, read it';
+  String get drvRegNoReadIt => 'Жоқ, оқу';
 
   @override
   String get drvRegIdCheckFailed =>
-      'We couldn\'t check your identity just now. Please check your connection and try again.';
+      'Жеке басыңызды қазір тексере алмадық. Байланысыңызды тексеріп, қайталап көріңіз.';
 
   @override
-  String get drvRegIdReviewWhat => 'carry on with your partner registration';
+  String get drvRegIdReviewWhat =>
+      'серіктес ретінде тіркелуді жалғастыра аласыз';
 
   @override
   String get drvRegIdVerifiedMsg =>
-      'Identity verified. You can continue your registration.';
+      'Жеке басыңыз расталды. Тіркелуді жалғастыра аласыз.';
 
   @override
   String get drvRegIdPendingMsg =>
-      'Thanks. Your ID is with our team for review. We\'ll let you know once it\'s approved, and then you can carry on with your registration.';
+      'Рахмет. Құжатыңызды біздің топ қарап жатыр. Мақұлданғанда хабарлаймыз, содан кейін тіркелуді жалғастыра аласыз.';
 
   @override
-  String get drvRegVerifyCitizenId => 'Verify your citizen ID';
+  String get drvRegVerifyCitizenId => 'Азаматтық куәлігіңізді растаңыз';
 
   @override
-  String get drvRegVerifyIdToRegister => 'Verify your identity to register';
+  String get drvRegVerifyIdToRegister => 'Тіркелу үшін жеке басыңызды растаңыз';
 
   @override
   String get drvRegCitizenReverifyBody =>
-      'A service you picked is for citizens only. Verify a national ID that shows you are a citizen to take it on. It takes a minute.';
+      'Сіз таңдаған қызмет тек азаматтарға арналған. Оны алу үшін азамат екеніңізді көрсететін ұлттық куәлікті растаңыз. Бұл бір минут алады.';
 
   @override
   String get drvRegVerifyIdBody =>
-      'We need to confirm who you are before you register. It takes a minute, once.';
+      'Тіркелмес бұрын сіздің кім екеніңізді растауымыз керек. Бір рет қана, бір минут алады.';
 
   @override
-  String get drvRegScanId => 'Scan your ID';
+  String get drvRegScanId => 'Куәлігіңізді сканерлеңіз';
 
   @override
-  String get drvRegQuickSelfie => 'Take a quick selfie, matched to your ID';
+  String get drvRegQuickSelfie =>
+      'Куәлігіңізбен салыстырылатын жылдам селфи түсіріңіз';
 
   @override
-  String get drvRegNotNow => 'Not now';
+  String get drvRegNotNow => 'Қазір емес';
 
   @override
-  String get drvRegVerify => 'Verify';
+  String get drvRegVerify => 'Растау';
 
   @override
-  String get drvRegResendQ => 'Send for review again?';
+  String get drvRegResendQ => 'Қайта тексеруге жібересіз бе?';
 
   @override
   String get drvRegResendBody =>
-      'Your changes go to the admin. Drive stays locked until your application is approved.';
+      'Өзгерістеріңіз әкімшіге жіберіледі. Өтінішіңіз мақұлданғанша Жүргізу бөлімі құлыпта қалады.';
 
   @override
-  String get drvRegNotYet => 'Not yet';
+  String get drvRegNotYet => 'Әлі емес';
 
   @override
-  String get drvRegSend => 'Send';
+  String get drvRegSend => 'Жіберу';
 
   @override
-  String get drvRegSentForReview => 'Sent for review';
+  String get drvRegSentForReview => 'Тексеруге жіберілді';
 
   @override
   String get drvRegSentForReviewBody =>
-      'An admin will check your changes. We will notify you when it is done.';
+      'Әкімші өзгерістеріңізді тексереді. Аяқталғанда хабарлаймыз.';
 
   @override
-  String get drvRegChangesNeeded => 'Changes needed';
+  String get drvRegChangesNeeded => 'Өзгерістер қажет';
 
   @override
   String get drvRegChangesNeededBody =>
-      'An admin checked your application. Tap a line marked below to see why and fix it.';
+      'Әкімші өтінішіңізді тексерді. Себебін көру және түзету үшін төменде белгіленген жолды басыңыз.';
 
   @override
-  String get drvRegSendForReviewAgain => 'Send for review again';
+  String get drvRegSendForReviewAgain => 'Қайта тексеруге жіберу';
 
   @override
   String get drvRegAllFixed =>
-      'Everything rejected is fixed. Admin edits can be kept as they are or changed.';
+      'Қабылданбағанның бәрі түзетілді. Әкімшінің түзетулерін сол күйінде қалдыруға немесе өзгертуге болады.';
 
   @override
   String drvRegItemsLeftToFix(String count) {
-    return '$count rejected item(s) left to fix. Admin edits can be kept as they are or changed.';
+    return 'Түзетуге $count қабылданбаған элемент қалды. Әкімшінің түзетулерін сол күйінде қалдыруға немесе өзгертуге болады.';
   }
 
   @override
-  String get drvRegContactSupport => 'Contact support';
+  String get drvRegContactSupport => 'Қолдау қызметіне хабарласу';
 
   @override
-  String get drvRegApproved => 'Approved';
+  String get drvRegApproved => 'Мақұлданды';
 
   @override
-  String get drvRegRejected => 'Rejected';
+  String get drvRegRejected => 'Қабылданбады';
 
   @override
-  String get drvRegChangedByAdmin => 'Changed by admin';
+  String get drvRegChangedByAdmin => 'Әкімші өзгертті';
 
   @override
-  String get drvRegAdminsNote => 'Admin\'s note';
+  String get drvRegAdminsNote => 'Әкімшінің ескертпесі';
 
   @override
-  String get drvRegYouEntered => 'You entered';
+  String get drvRegYouEntered => 'Сіз енгіздіңіз';
 
   @override
-  String get drvRegNow => 'Now';
+  String get drvRegNow => 'Қазір';
 
   @override
-  String get drvRegValue => 'Value';
+  String get drvRegValue => 'Мәні';
 
   @override
-  String get drvRegNewFileAdded => 'New file added';
+  String get drvRegNewFileAdded => 'Жаңа файл қосылды';
 
   @override
-  String get drvRegChanged => 'Changed';
+  String get drvRegChanged => 'Өзгертілді';
 
   @override
-  String get drvRegKeepAndClose => 'Keep and close';
+  String get drvRegKeepAndClose => 'Қалдырып, жабу';
 
   @override
-  String get drvRegDone => 'Done';
+  String get drvRegDone => 'Дайын';
 
   @override
-  String get drvRegNotSubmitted => 'Not submitted';
+  String get drvRegNotSubmitted => 'Жіберілмеді';
 
   @override
   String get drvRegOk => 'OK';
 
   @override
-  String get drvRegBeforeYouSubmit => 'Before you submit';
+  String get drvRegBeforeYouSubmit => 'Жібермес бұрын';
 
   @override
   String get drvRegNeededLaterNote =>
-      '\"Needed\" items stop the submission. \"Later\" items only pause that service until you add them.';
+      '«Қажет» элементтері жіберуді тоқтатады. «Кейін» элементтері тек оларды қосқанша сол қызметті уақытша тоқтатады.';
 
   @override
   String drvRegNeededBeforeSubmit(String count) {
-    return '$count needed before you can submit';
+    return 'Жіберу үшін тағы $count элемент қажет';
   }
 
   @override
-  String get drvRegFixFirstOne => 'Fix the first one';
+  String get drvRegFixFirstOne => 'Біріншісін түзету';
 
   @override
-  String get drvRegSubmitAnyway => 'Submit anyway';
+  String get drvRegSubmitAnyway => 'Бәрібір жіберу';
 
   @override
   String get drvRegSubmitAnywayNote =>
-      'Submit anyway sends it; the server answers with the reason.';
+      '«Бәрібір жіберу» өтінішті жібереді; сервер себебін көрсетіп жауап береді.';
 
   @override
-  String get drvRegYourArea => 'your area';
+  String get drvRegYourArea => 'сіздің аймағыңыз';
 
   @override
-  String get drvRegSomeCitizensOnly => 'Some services are for citizens only';
+  String get drvRegSomeCitizensOnly =>
+      'Кейбір қызметтер тек азаматтарға арналған';
 
   @override
   String drvRegCitizensOnlyIn(String area) {
-    return 'Citizens only in $area: ';
+    return '$area аймағында тек азаматтарға: ';
   }
 
   @override
-  String get drvRegOpenToEveryone => 'Open to everyone: ';
+  String get drvRegOpenToEveryone => 'Барлығына ашық: ';
 
   @override
   String get drvRegNationalityChecked =>
-      'Your nationality is checked against your ID in the next steps.';
+      'Азаматтығыңыз келесі қадамдарда куәлігіңізбен салыстырылады.';
 
   @override
-  String get drvRegDriverPermit => 'Driver permit';
+  String get drvRegDriverPermit => 'Жүргізуші рұқсаты';
 
   @override
-  String get drvRegVehicleService => 'Vehicle service';
+  String get drvRegVehicleService => 'Көлікпен қызмет';
 
   @override
-  String get drvRegNoVehicle => 'No vehicle';
+  String get drvRegNoVehicle => 'Көлік қажет емес';
 
   @override
   String drvRegCardCitizensOnly(String details) {
-    return '$details · Citizens only';
+    return '$details · Тек азаматтарға';
   }
 
   @override
   String get drvRegNoServiceTypes =>
-      'No Partner Service type is offered in this area yet. Change the service area, or contact support.';
+      'Бұл аймақта әзірге Серіктес қызметі түрі жоқ. Қызмет аймағын өзгертіңіз немесе қолдау қызметіне хабарласыңыз.';
 
   @override
-  String get drvRegSearchServiceTypes => 'Search Partner Service types';
+  String get drvRegSearchServiceTypes => 'Серіктес қызметі түрлерін іздеу';
 
   @override
   String get drvRegMayNotBeEligible =>
-      'You may not be eligible to join some services';
+      'Кейбір қызметтерге қосыла алмауыңыз мүмкін';
 
   @override
   String drvRegEligibilityLead(String lead) {
-    return '$lead These services are for citizens only in your area:';
+    return '$lead Бұл қызметтер сіздің аймағыңызда тек азаматтарға арналған:';
   }
 
   @override
-  String get drvRegYouPicked => 'You picked: ';
+  String get drvRegYouPicked => 'Сіз таңдадыңыз: ';
 
   @override
   String drvRegYouPickedCarryOn(String services) {
-    return '$services. You can carry on; the admin decides when reviewing your application.';
+    return '$services. Жалғастыра аласыз; шешімді өтінішіңізді қарағанда әкімші қабылдайды.';
   }
 
   @override
   String drvRegOpenToYou(String services) {
-    return 'Open to you: $services.';
+    return 'Сізге ашық: $services.';
   }
 
   @override
-  String get drvRegChangeMyServices => 'Change my services';
+  String get drvRegChangeMyServices => 'Қызметтерімді өзгерту';
 
   @override
-  String get drvRegContinue => 'Continue';
+  String get drvRegContinue => 'Жалғастыру';
 
   @override
-  String get drvRegCancel => 'Cancel';
+  String get drvRegCancel => 'Бас тарту';
 
   @override
   String drvRegTypeIdNumber(String idType) {
-    return 'Type your $idType number.';
+    return '$idType нөміріңізді енгізіңіз.';
   }
 
   @override
   String drvRegIdNumber12Digits(String idType) {
-    return 'A $idType number has 12 digits, like 900101-14-5678.';
+    return '$idType нөмірі 12 цифрдан тұрады, мысалы 900101-14-5678.';
   }
 
   @override
   String get drvRegPassportNumberRule =>
-      'A passport number has 5 to 12 letters and digits.';
+      'Төлқұжат нөмірі 5–12 әріп пен цифрдан тұрады.';
 
   @override
-  String get drvRegNationalIdNumber => 'Your national ID number';
+  String get drvRegNationalIdNumber => 'Ұлттық куәлік нөміріңіз';
 
   @override
   String drvRegIdTypeNumber(String idType) {
-    return '$idType number';
+    return '$idType нөмірі';
   }
 
   @override
   String drvRegTypeExactly(String hint) {
-    return '$hint Type the number exactly as it is on your ID. It is used to check your ID photos.';
+    return '$hint Нөмірді куәлігіңіздегідей дәл енгізіңіз. Ол куәлік суреттерін тексеру үшін қолданылады.';
   }
 
   @override
-  String get drvRegIsThisYourIdNumber => 'Is this your ID number?';
+  String get drvRegIsThisYourIdNumber => 'Бұл сіздің куәлік нөміріңіз бе?';
 
   @override
   String get drvRegCheckEveryDigit =>
-      'Check every digit. Your ID photos must show this number.';
+      'Әр цифрды тексеріңіз. Куәлік суреттерінде осы нөмір көрінуі керек.';
 
   @override
-  String get drvRegYesCorrect => 'Yes, this is correct';
+  String get drvRegYesCorrect => 'Иә, дұрыс';
 
   @override
-  String get drvRegEditNumber => 'Edit number';
+  String get drvRegEditNumber => 'Нөмірді өңдеу';
 
   @override
-  String get drvRegTakeIdPhotos => 'Take photos of your ID';
+  String get drvRegTakeIdPhotos => 'Куәлігіңізді суретке түсіріңіз';
 
   @override
   String drvRegIdNumberConfirmed(String idType) {
-    return '$idType number (confirmed)';
+    return '$idType нөмірі (расталды)';
   }
 
   @override
-  String get drvRegChange => 'Change';
+  String get drvRegChange => 'Өзгерту';
 
   @override
-  String get drvRegAdded => 'Added';
+  String get drvRegAdded => 'Қосылды';
 
   @override
-  String get drvRegRequired => 'Required';
+  String get drvRegRequired => 'Қажет';
 
   @override
   String get drvRegBothPhotosRequired =>
-      'Both photos are required. The next screen checks the number on the card against the one you confirmed, and shows the other details we read.';
+      'Екі сурет те қажет. Келесі экран карточкадағы нөмірді сіз растаған нөмірмен салыстырады және біз оқыған басқа мәліметтерді көрсетеді.';
 
   @override
-  String get drvRegReadMyId => 'Read my ID';
+  String get drvRegReadMyId => 'Куәлігімді оқу';
 
   @override
-  String get drvRegIdShort => 'ID';
+  String get drvRegIdShort => 'Куәлік';
 
   @override
   String get drvRegIdNumberMismatch =>
-      'The number on your ID doesn\'t match the one you typed';
+      'Куәліктегі нөмір сіз енгізген нөмірге сәйкес келмейді';
 
   @override
   String drvRegIdMismatchBody(String typed, String read) {
-    return 'You typed $typed; the card reads $read. Retake the photo or correct the number. If the number you typed is right, keep it: an admin will check it against your ID photo.';
+    return 'Сіз $typed енгіздіңіз; карточкада $read оқылды. Суретті қайта түсіріңіз немесе нөмірді түзетіңіз. Енгізген нөміріңіз дұрыс болса, қалдырыңыз: әкімші оны куәлік суретімен салыстырады.';
   }
 
   @override
-  String get drvRegKeepAsTyped => 'Keep it as typed';
+  String get drvRegKeepAsTyped => 'Енгізгенімдей қалдыру';
 
   @override
-  String get drvRegGoBack => 'Go back';
+  String get drvRegGoBack => 'Артқа';
 
   @override
   String drvRegDobProblem(String problem) {
-    return 'Date of birth: $problem.';
+    return 'Туған күні: $problem.';
   }
 
   @override
-  String get drvRegCheckYourDetails => 'Check your details';
+  String get drvRegCheckYourDetails => 'Мәліметтеріңізді тексеріңіз';
 
   @override
-  String get drvRegReadingId => 'Reading your ID…';
+  String get drvRegReadingId => 'Куәлігіңіз оқылуда…';
 
   @override
   String drvRegReadFromId(String idType) {
-    return 'Read from your $idType. Check each line, then confirm.';
+    return '$idType құжатыңыздан оқылды. Әр жолды тексеріп, растаңыз.';
   }
 
   @override
   String get drvRegIdUnread =>
-      'We couldn\'t read your ID. Type your details exactly as they are on it.';
+      'Куәлігіңізді оқи алмадық. Мәліметтерді куәліктегідей дәл енгізіңіз.';
 
   @override
   String get drvRegFaceMatchNote =>
-      'Your selfie is matched to the photo on your ID, so your account is really you.';
+      'Селфиіңіз куәліктегі суретпен салыстырылады, сонда аккаунт шынымен сіздікі екені анықталады.';
 
   @override
-  String get drvRegYouTyped => 'You typed';
+  String get drvRegYouTyped => 'Сіз енгіздіңіз';
 
   @override
-  String get drvRegOnTheCard => 'On the card';
+  String get drvRegOnTheCard => 'Карточкада';
 
   @override
-  String get drvRegNotRead => 'Not read';
+  String get drvRegNotRead => 'Оқылмады';
 
   @override
-  String get drvRegMatches => 'Matches';
+  String get drvRegMatches => 'Сәйкес';
 
   @override
-  String get drvRegRetakePhoto => 'Retake photo';
+  String get drvRegRetakePhoto => 'Қайта түсіру';
 
   @override
-  String get drvRegCorrectTheNumber => 'Correct the number';
+  String get drvRegCorrectTheNumber => 'Нөмірді түзету';
 
   @override
-  String get drvRegCorrectNumberTitle => 'Correct the number';
+  String get drvRegCorrectNumberTitle => 'Нөмірді түзетіңіз';
 
   @override
-  String get drvRegNationality => 'Nationality';
+  String get drvRegNationality => 'Азаматтығы';
 
   @override
   String get drvRegMayNotBeEligibleSome =>
-      'You may not be eligible for some services';
+      'Кейбір қызметтерге сәйкес келмеуіңіз мүмкін';
 
   @override
-  String get drvRegTapToSeeWhich => 'Tap to see which';
+  String get drvRegTapToSeeWhich => 'Қайсысы екенін көру үшін басыңыз';
 
   @override
-  String get drvRegFullNameAsOnId => 'Full name (as on ID)';
+  String get drvRegFullNameAsOnId => 'Толық аты-жөні (куәліктегідей)';
 
   @override
-  String get drvRegDateOfBirth => 'Date of birth';
+  String get drvRegDateOfBirth => 'Туған күні';
 
   @override
-  String get drvRegAddressFromId => 'Address (from your verified ID)';
+  String get drvRegAddressFromId => 'Мекенжай (расталған куәліктен)';
 
   @override
-  String get drvRegAddressAsOnId => 'Address (as on ID)';
+  String get drvRegAddressAsOnId => 'Мекенжай (куәліктегідей)';
 
   @override
-  String get drvRegCurrentAddress => 'Current address, if different (optional)';
+  String get drvRegCurrentAddress =>
+      'Басқа болса, қазіргі мекенжай (міндетті емес)';
 
   @override
   String get drvRegDetailsNote =>
-      'The ID number, full name and date of birth are what the admin checks against the ID photo. If a line was read wrongly, correct it here.';
+      'Әкімші куәлік нөмірін, толық аты-жөнін және туған күнін куәлік суретімен салыстырады. Бір жол қате оқылса, осы жерде түзетіңіз.';
 
   @override
   String drvRegDetailsNoteDob(String idType) {
-    return 'The ID number, full name and date of birth are what the admin checks against the ID photo. For a $idType, the date of birth must match the first six digits of the number. If a line was read wrongly, correct it here.';
+    return 'Әкімші куәлік нөмірін, толық аты-жөнін және туған күнін куәлік суретімен салыстырады. $idType үшін туған күні нөмірдің алғашқы алты цифрына сәйкес келуі керек. Бір жол қате оқылса, осы жерде түзетіңіз.';
   }
 
   @override
-  String get drvRegConfirmDetails => 'Confirm details';
+  String get drvRegConfirmDetails => 'Мәліметтерді растау';
 
   @override
-  String get drvRegSave => 'Save';
+  String get drvRegSave => 'Сақтау';
 
   @override
   String get drvRegEnterCompanyNameReg =>
-      'Enter the company name and its registration number.';
+      'Компания атауын және тіркеу нөмірін енгізіңіз.';
 
   @override
   String drvRegNeedsBusinessOne(String services) {
-    return '$services needs a registered business in your area.';
+    return '$services үшін аймағыңызда тіркелген бизнес қажет.';
   }
 
   @override
   String drvRegNeedsBusinessMany(String services) {
-    return '$services need a registered business in your area.';
+    return '$services үшін аймағыңызда тіркелген бизнес қажет.';
   }
 
   @override
-  String get drvRegCompanyRegistration => 'Your company registration';
+  String get drvRegCompanyRegistration => 'Компанияңыздың тіркелуі';
 
   @override
   String get drvRegCompanyRegistrationSub =>
-      'Upload your company registration or company profile. We read your company details from it and add them to your partner profile.';
+      'Компанияның тіркеу құжатын немесе профилін жүктеңіз. Компания мәліметтерін одан оқып, серіктес профиліңізге қосамыз.';
 
   @override
   String get drvRegSsmDocs =>
-      'SSM certificate / company profile (Form 9, Section 17, or e-Info printout)';
+      'SSM сертификаты / компания профилі (Form 9, Section 17 немесе e-Info басылымы)';
 
   @override
-  String get drvRegPhotoOfDocument => 'Photo of the document';
+  String get drvRegPhotoOfDocument => 'Құжаттың суреті';
 
   @override
-  String get drvRegOrUploadPdf => 'Or upload the PDF';
+  String get drvRegOrUploadPdf => 'Немесе PDF жүктеңіз';
 
   @override
-  String get drvRegCheckCompanyDetails => 'Check your company details';
+  String get drvRegCheckCompanyDetails => 'Компания мәліметтерін тексеріңіз';
 
   @override
   String get drvRegCompanyUnread =>
-      'We couldn\'t read the document. Type the details as they are on it.';
+      'Құжатты оқи алмадық. Мәліметтерді құжаттағыдай енгізіңіз.';
 
   @override
   String get drvRegCompanyRead =>
-      'Read from your company document. These go on your partner profile.';
+      'Компания құжатыңыздан оқылды. Бұлар серіктес профиліңізге қосылады.';
 
   @override
-  String get drvRegCompanyDocument => 'Company document';
+  String get drvRegCompanyDocument => 'Компания құжаты';
 
   @override
-  String get drvRegSavedToPartnerProfile => 'Saved to your partner profile';
+  String get drvRegSavedToPartnerProfile => 'Серіктес профиліңізге сақталды';
 
   @override
-  String get drvRegReplace => 'Replace';
+  String get drvRegReplace => 'Ауыстыру';
 
   @override
-  String get drvRegCompanyName => 'Company name';
+  String get drvRegCompanyName => 'Компания атауы';
 
   @override
-  String get drvRegRegistrationNoSsm => 'Registration no. (SSM)';
+  String get drvRegRegistrationNoSsm => 'Тіркеу нөмірі (SSM)';
 
   @override
-  String get drvRegCompanyType => 'Type';
+  String get drvRegCompanyType => 'Түрі';
 
   @override
-  String get drvRegRegisteredOnLabel => 'Registered on';
+  String get drvRegRegisteredOnLabel => 'Тіркелген күні';
 
   @override
-  String get drvRegBusinessAddress => 'Business address';
+  String get drvRegBusinessAddress => 'Бизнес мекенжайы';
 
   @override
-  String get drvRegDirectorsOwners => 'Directors / owners';
+  String get drvRegDirectorsOwners => 'Директорлар / иелер';
 
   @override
-  String get drvRegSeparateWithCommas => 'Separate names with commas';
+  String get drvRegSeparateWithCommas => 'Аттарды үтірмен бөліңіз';
 
   @override
-  String get drvRegListedAsDirector => 'You are listed as a director.';
+  String get drvRegListedAsDirector => 'Сіз директор ретінде көрсетілгенсіз.';
 
   @override
   String get drvRegNotListedAsDirector =>
-      'You aren\'t listed as a director or owner. The admin checks how you drive for this company.';
+      'Сіз директор немесе иесі ретінде көрсетілмегенсіз. Әкімші сіздің бұл компания үшін қалай жүргізетініңізді тексереді.';
 
   @override
-  String get drvRegConfirmCompany => 'Confirm company';
+  String get drvRegConfirmCompany => 'Компанияны растау';
 
   @override
-  String get drvRegEnterPermitCardNo => 'Enter the permit card number.';
+  String get drvRegEnterPermitCardNo =>
+      'Рұқсат карточкасының нөмірін енгізіңіз.';
 
   @override
-  String get drvRegPermitCantSubmit => 'This permit can\'t be submitted';
+  String get drvRegPermitCantSubmit => 'Бұл рұқсатты жіберу мүмкін емес';
 
   @override
-  String get drvRegSomeChecksFailed => 'Some checks didn\'t pass';
+  String get drvRegSomeChecksFailed => 'Кейбір тексерулерден өтпеді';
 
   @override
   String drvRegChecksFailedBody(String problems) {
-    return '$problems\n\nLook again at what was read. If it is right, confirm it: the admin checks it when reviewing your application.';
+    return '$problems\n\nОқылған мәліметтерді қайта қараңыз. Дұрыс болса, растаңыз: әкімші өтінішіңізді қарағанда тексереді.';
   }
 
   @override
-  String get drvRegConfirmAnyway => 'Confirm anyway';
+  String get drvRegConfirmAnyway => 'Бәрібір растау';
 
   @override
-  String get drvRegLookAgain => 'Look again';
+  String get drvRegLookAgain => 'Қайта қарау';
 
   @override
   String drvRegIssuedBy(String issuer) {
-    return ' issued by $issuer';
+    return ' берген: $issuer';
   }
 
   @override
-  String get drvRegUploadPermit => 'Upload your driver permit';
+  String get drvRegUploadPermit => 'Жүргізуші рұқсатын жүктеңіз';
 
   @override
   String get drvRegUploadPermitSub =>
-      'We read the permit and add its details to your driver profile.';
+      'Рұқсатты оқып, мәліметтерін жүргізуші профиліңізге қосамыз.';
 
   @override
-  String get drvRegYourService => 'Your service';
+  String get drvRegYourService => 'Сіздің қызметіңіз';
 
   @override
   String drvRegNeedsPermit(String service, String permit, String issuer) {
-    return '$service needs a driver permit in your area: $permit$issuer.';
+    return '$service үшін аймағыңызда жүргізуші рұқсаты қажет: $permit$issuer.';
   }
 
   @override
-  String get drvRegDocFront => 'Front';
+  String get drvRegDocFront => 'Алдыңғы жағы';
 
   @override
-  String get drvRegDocBack => 'Back';
+  String get drvRegDocBack => 'Артқы жағы';
 
   @override
   String get drvRegPermitPrintoutFine =>
-      'A printout of the permit is fine. Photograph it in good light so every line can be read.';
+      'Рұқсаттың басылған көшірмесі де жарайды. Әр жол оқылуы үшін жақсы жарықта суретке түсіріңіз.';
 
   @override
-  String get drvRegReadMyPermit => 'Read my permit';
+  String get drvRegReadMyPermit => 'Рұқсатымды оқу';
 
   @override
-  String get drvRegCheckPermitDetails => 'Check your permit details';
+  String get drvRegCheckPermitDetails => 'Рұқсат мәліметтерін тексеріңіз';
 
   @override
   String get drvRegPermitUnread =>
-      'We couldn\'t read the permit. Type the details as they are on it.';
+      'Рұқсатты оқи алмадық. Мәліметтерді рұқсаттағыдай енгізіңіз.';
 
   @override
   String drvRegReadFromPermit(String permit) {
-    return 'Read from your $permit. These go on your driver profile.';
+    return '$permit құжатыңыздан оқылды. Бұлар жүргізуші профиліңізге қосылады.';
   }
 
   @override
-  String get drvRegSectionCard => 'Card';
+  String get drvRegSectionCard => 'Карточка';
 
   @override
   String drvRegPermitNumber(String permit) {
-    return '$permit number';
+    return '$permit нөмірі';
   }
 
   @override
-  String get drvRegValidFrom => 'Valid from';
+  String get drvRegValidFrom => 'Жарамды басталуы';
 
   @override
-  String get drvRegValidUntil => 'Valid until';
+  String get drvRegValidUntil => 'Жарамды мерзімі';
 
   @override
   String get drvRegExpiredPermitHelper =>
-      'An expired permit can\'t be submitted';
+      'Мерзімі өткен рұқсатты жіберу мүмкін емес';
 
   @override
-  String get drvRegServiceType => 'Service type';
+  String get drvRegServiceType => 'Қызмет түрі';
 
   @override
-  String get drvRegIssuedByLabel => 'Issued by';
+  String get drvRegIssuedByLabel => 'Берген орган';
 
   @override
-  String get drvRegSectionDriver => 'Driver';
+  String get drvRegSectionDriver => 'Жүргізуші';
 
   @override
-  String get drvRegName => 'Name';
+  String get drvRegName => 'Аты';
 
   @override
-  String get drvRegMyKadNumber => 'MyKad number';
+  String get drvRegMyKadNumber => 'MyKad нөмірі';
 
   @override
-  String get drvRegSectionOperator => 'Operator';
+  String get drvRegSectionOperator => 'Оператор';
 
   @override
-  String get drvRegCompanyOperator => 'Company / operator';
+  String get drvRegCompanyOperator => 'Компания / оператор';
 
   @override
-  String get drvRegOperatorLicence => 'Operator licence (permit) number';
+  String get drvRegOperatorLicence =>
+      'Оператор лицензиясының (рұқсатының) нөмірі';
 
   @override
-  String get drvRegSectionVehicle => 'Vehicle';
+  String get drvRegSectionVehicle => 'Көлік';
 
   @override
-  String get drvRegVehicleRegNumber => 'Vehicle registration number';
+  String get drvRegVehicleRegNumber => 'Көліктің тіркеу нөмірі';
 
   @override
-  String get drvRegDriverForVehicle => 'Driver for this vehicle';
+  String get drvRegDriverForVehicle => 'Осы көліктің жүргізушісі';
 
   @override
-  String get drvRegSectionChecks => 'Checks';
+  String get drvRegSectionChecks => 'Тексерулер';
 
   @override
   String get drvRegChecksNote =>
-      'A failed check asks you to look again; if you confirm it anyway, the admin checks it. An expired card can\'t be submitted.';
+      'Өтпеген тексеру қайта қарауды сұрайды; бәрібір растасаңыз, әкімші тексереді. Мерзімі өткен карточканы жіберу мүмкін емес.';
 
   @override
-  String get drvRegUploadPermitAgain => 'Upload the permit again';
+  String get drvRegUploadPermitAgain => 'Рұқсатты қайта жүктеу';
 
   @override
-  String get drvRegConfirmPermit => 'Confirm permit';
+  String get drvRegConfirmPermit => 'Рұқсатты растау';
 
   @override
   String get drvRegEnterPlateMakeModel =>
-      'Enter the plate number, make and model.';
+      'Нөмір белгісін, маркасын және моделін енгізіңіз.';
 
   @override
-  String get drvRegEnterRegisteredDate =>
-      'Enter the date the vehicle was registered.';
+  String get drvRegEnterRegisteredDate => 'Көліктің тіркелген күнін енгізіңіз.';
 
   @override
-  String get drvRegEnterOwnerName => 'Enter the registered owner\'s name.';
+  String get drvRegEnterOwnerName => 'Тіркелген иесінің атын енгізіңіз.';
 
   @override
-  String get drvRegShowPlate => 'Show the number plate';
+  String get drvRegShowPlate => 'Нөмір белгісін көрсетіңіз';
 
   @override
   String drvRegShowPlateBody(String plate) {
-    return 'None of the four photos shows the number plate $plate. Retake the front or back photo with the plate clear and straight on, so your vehicle can be approved automatically.';
+    return 'Төрт суреттің ешқайсысында $plate нөмір белгісі көрінбейді. Көлігіңіз автоматты түрде мақұлдануы үшін алдыңғы немесе артқы суретті нөмір анық әрі тура көрінетіндей қайта түсіріңіз.';
   }
 
   @override
-  String get drvRegRetakeAPhoto => 'Retake a photo';
+  String get drvRegRetakeAPhoto => 'Суретті қайта түсіру';
 
   @override
-  String get drvRegContinueAnyway => 'Continue anyway';
+  String get drvRegContinueAnyway => 'Бәрібір жалғастыру';
 
   @override
-  String get drvRegAddAllFourPhotos => 'Add all four photos of the vehicle.';
+  String get drvRegAddAllFourPhotos => 'Көліктің төрт суретін де қосыңыз.';
 
   @override
-  String get drvRegAddAuthorisationLetter =>
-      'Add the owner\'s authorisation letter.';
+  String get drvRegAddAuthorisationLetter => 'Иесінің сенімхат хатын қосыңыз.';
 
   @override
-  String get drvRegRegisterVehicle => 'Register your vehicle';
+  String get drvRegRegisterVehicle => 'Көлігіңізді тіркеңіз';
 
   @override
   String get drvRegRegisterVehicleSub =>
-      'Start with your vehicle grant. We keep it on your vehicle record and fill in the vehicle details from it.';
+      'Көлік куәлігінен бастаңыз. Біз оны көлік жазбаңызда сақтап, көлік мәліметтерін одан толтырамыз.';
 
   @override
-  String get drvRegGrantVoc => 'Vehicle grant (geran kenderaan) / VOC';
+  String get drvRegGrantVoc => 'Көлік куәлігі (geran kenderaan) / VOC';
 
   @override
   String get drvRegGrantHowTo =>
-      'Take a photo of each page (up to 2) or upload the PDF. We read it for you.';
+      'Әр беттің (2-ге дейін) суретін түсіріңіз немесе PDF жүктеңіз. Біз оны сіз үшін оқимыз.';
 
   @override
-  String get drvRegAddingPage1 => 'Adding page 1…';
+  String get drvRegAddingPage1 => '1-бет қосылуда…';
 
   @override
-  String get drvRegAddingPage2 => 'Adding page 2…';
+  String get drvRegAddingPage2 => '2-бет қосылуда…';
 
   @override
-  String get drvRegReadingGrant => 'Reading your grant…';
+  String get drvRegReadingGrant => 'Куәлігіңіз оқылуда…';
 
   @override
   String get drvRegPhotographWholePage =>
-      'Photograph the whole page in good light so every line can be read.';
+      'Әр жол оқылуы үшін бетті толығымен жақсы жарықта суретке түсіріңіз.';
 
   @override
-  String get drvRegCheckVehicleDetails => 'Check your vehicle details';
+  String get drvRegCheckVehicleDetails => 'Көлік мәліметтерін тексеріңіз';
 
   @override
   String get drvRegGrantUnread =>
-      'We couldn\'t read the grant. Type the details as they are on it.';
+      'Куәлікті оқи алмадық. Мәліметтерді куәліктегідей енгізіңіз.';
 
   @override
   String get drvRegGrantRead =>
-      'Read from your vehicle grant. Check each line, then continue.';
+      'Көлік куәлігіңізден оқылды. Әр жолды тексеріп, жалғастырыңыз.';
 
   @override
-  String get drvRegVehicleGrant => 'Vehicle grant (geran kenderaan)';
+  String get drvRegVehicleGrant => 'Көлік куәлігі (geran kenderaan)';
 
   @override
-  String get drvRegSavedToVehicleRecord => 'Saved to this vehicle\'s record';
+  String get drvRegSavedToVehicleRecord => 'Осы көліктің жазбасына сақталды';
 
   @override
-  String get drvRegPlateNumber => 'Plate number';
+  String get drvRegPlateNumber => 'Нөмір белгісі';
 
   @override
-  String get drvRegMake => 'Make';
+  String get drvRegMake => 'Маркасы';
 
   @override
-  String get drvRegModel => 'Model';
+  String get drvRegModel => 'Моделі';
 
   @override
-  String get drvRegYearMade => 'Year made';
+  String get drvRegYearMade => 'Шығарылған жылы';
 
   @override
-  String get drvRegEngineNumber => 'Engine number';
+  String get drvRegEngineNumber => 'Қозғалтқыш нөмірі';
 
   @override
-  String get drvRegChassisNumber => 'Chassis number';
+  String get drvRegChassisNumber => 'Шасси нөмірі';
 
   @override
-  String get drvRegEngineCc => 'Engine capacity (cc)';
+  String get drvRegEngineCc => 'Қозғалтқыш көлемі (cc)';
 
   @override
   String drvRegRegisteredYear(String year) {
-    return 'Registered $year';
+    return 'Тіркелген $year';
   }
 
   @override
-  String get drvRegRegisteredOwner => 'Registered owner';
+  String get drvRegRegisteredOwner => 'Тіркелген иесі';
 
   @override
-  String get drvRegOwnerIdNumber => 'Owner\'s ID or company number (No. ID)';
+  String get drvRegOwnerIdNumber =>
+      'Иесінің куәлік немесе компания нөмірі (No. ID)';
 
   @override
   String get drvRegOwnerMatchesId =>
-      'Owner matches your ID. Nothing more is needed.';
+      'Иесі куәлігіңізге сәйкес. Басқа ештеңе қажет емес.';
 
   @override
   String get drvRegOwnerMatchesCompany =>
-      'Owner matches your company. Nothing more is needed.';
+      'Иесі компанияңызға сәйкес. Басқа ештеңе қажет емес.';
 
   @override
-  String get drvRegSaveVehicle => 'Save vehicle';
+  String get drvRegSaveVehicle => 'Көлікті сақтау';
 
   @override
-  String get drvRegOneDetailMissing => 'One detail is not on your grant';
+  String get drvRegOneDetailMissing => 'Бір мәлімет куәлігіңізде жоқ';
 
   @override
-  String get drvRegSomeDetailsMissing => 'Some details are not on your grant';
+  String get drvRegSomeDetailsMissing => 'Кейбір мәліметтер куәлігіңізде жоқ';
 
   @override
   String get drvRegKeyInMissing =>
-      'Key in what is missing, as it is on your vehicle, then save.';
+      'Жетіспейтінін көлігіңіздегідей енгізіп, сақтаңыз.';
 
   @override
-  String get drvRegBackToDetails => 'Back to the details';
+  String get drvRegBackToDetails => 'Мәліметтерге оралу';
 
   @override
-  String get drvRegYourVehicle => 'Your vehicle';
+  String get drvRegYourVehicle => 'Сіздің көлігіңіз';
 
   @override
   String get drvRegAllPhotosAdded =>
-      'All photos added. Continue to finish registering it.';
+      'Барлық сурет қосылды. Тіркеуді аяқтау үшін жалғастырыңыз.';
 
   @override
   String get drvRegAddPhotosToFinish =>
-      'Add the photos to finish registering it.';
+      'Тіркеуді аяқтау үшін суреттерді қосыңыз.';
 
   @override
   String drvRegRegisteredOn(String date) {
-    return 'Registered $date';
+    return 'Тіркелген $date';
   }
 
   @override
-  String get drvRegEdit => 'Edit';
+  String get drvRegEdit => 'Өңдеу';
 
   @override
-  String get drvRegAuthorisationLetter => 'Authorisation letter from the owner';
+  String get drvRegAuthorisationLetter => 'Иесінің сенімхат хаты';
 
   @override
   String drvRegAuthorisationLetterHint(String plate) {
-    return 'Required · on letterhead, naming you and plate $plate';
+    return 'Міндетті · бланкіде, сіздің атыңыз бен $plate нөмірі көрсетілген';
   }
 
   @override
-  String get drvRegUploaded => 'Uploaded';
+  String get drvRegUploaded => 'Жүктелді';
 
   @override
-  String get drvRegHireAgreement => 'Rental / hire-purchase agreement';
+  String get drvRegHireAgreement => 'Жалға алу / бөліп төлеу келісімі';
 
   @override
-  String get drvRegOptional => 'Optional';
+  String get drvRegOptional => 'Міндетті емес';
 
   @override
-  String get drvRegPhotosOfVehicle => 'Photos of the vehicle';
+  String get drvRegPhotosOfVehicle => 'Көліктің суреттері';
 
   @override
-  String get drvRegPhotoFront => 'Front';
+  String get drvRegPhotoFront => 'Алды';
 
   @override
-  String get drvRegPhotoLeft => 'Left';
+  String get drvRegPhotoLeft => 'Сол жағы';
 
   @override
-  String get drvRegPhotoRight => 'Right';
+  String get drvRegPhotoRight => 'Оң жағы';
 
   @override
-  String get drvRegPhotoBack => 'Back';
+  String get drvRegPhotoBack => 'Арты';
 
   @override
-  String get drvRegCheckingPlate => 'Checking the photos for the plate…';
+  String get drvRegCheckingPlate => 'Суреттерден нөмір белгісі ізделуде…';
 
   @override
-  String get drvRegVerifyIdentity => 'Verify your identity';
+  String get drvRegVerifyIdentity => 'Жеке басыңызды растаңыз';
 
   @override
   String get drvRegVerifyIdentitySub =>
-      'Before you register, confirm who you are with your ID and a quick selfie. It takes a minute, and you will not be asked for your ID again later.';
+      'Тіркелмес бұрын куәлігіңіз бен жылдам селфи арқылы кім екеніңізді растаңыз. Бұл бір минут алады, кейін куәлік қайта сұралмайды.';
 
   @override
-  String get drvRegIdentityVerified => 'Your identity is verified.';
+  String get drvRegIdentityVerified => 'Жеке басыңыз расталды.';
 
   @override
-  String get drvRegVerifyMyIdentity => 'Verify my identity';
+  String get drvRegVerifyMyIdentity => 'Жеке басымды растау';
 
   @override
   String get drvRegSelectArea =>
-      'Please select at least one country, state and city you will serve.';
+      'Қызмет көрсететін кемінде бір елді, штатты және қаланы таңдаңыз.';
 
   @override
   String get drvRegSelectServiceType =>
-      'Please select at least one Partner Service type.';
+      'Кемінде бір Серіктес қызметі түрін таңдаңыз.';
 
   @override
   String drvRegNotOfferedInArea(String services) {
-    return '$services is not offered in your service area.';
+    return '$services сіздің қызмет аймағыңызда ұсынылмайды.';
   }
 
   @override
   String get drvRegUploadVehicleDocsFirst =>
-      'Please upload every compulsory vehicle document first.';
+      'Алдымен барлық міндетті көлік құжаттарын жүктеңіз.';
 
   @override
   String get drvRegUploadDocsBeforeSubmit =>
-      'Please upload every compulsory document before submitting.';
+      'Жібермес бұрын барлық міндетті құжаттарды жүктеңіз.';
 
   @override
-  String get drvRegCouldNotLoad => 'Could not load your partner profile';
+  String get drvRegCouldNotLoad => 'Серіктес профиліңіз жүктелмеді';
 
   @override
-  String get drvRegTryAgain => 'Try again';
+  String get drvRegTryAgain => 'Қайталау';
 
   @override
-  String get drvRegLoadingApplication => 'Loading your application…';
+  String get drvRegLoadingApplication => 'Өтінішіңіз жүктелуде…';
 
   @override
-  String get drvRegTakingLonger => 'This is taking longer than usual.';
+  String get drvRegTakingLonger => 'Бұл әдеттегіден ұзаққа созылып жатыр.';
 
   @override
-  String get drvRegRetry => 'Retry';
+  String get drvRegRetry => 'Қайталау';
 
   @override
-  String get drvRegPartnerApplication => 'Partner application';
+  String get drvRegPartnerApplication => 'Серіктес өтініші';
 
   @override
-  String get drvRegBecomePartner => 'Become a partner';
+  String get drvRegBecomePartner => 'Серіктес болыңыз';
 
   @override
-  String get drvRegAllStepsComplete => 'All steps complete';
+  String get drvRegAllStepsComplete => 'Барлық қадам аяқталды';
 
   @override
   String drvRegStepOf(String current, String total, String step) {
-    return 'Step $current of $total · $step';
+    return '$current/$total қадам · $step';
   }
 
   @override
   String drvRegStepDoneSemantics(String step) {
-    return '$step, done';
+    return '$step, аяқталды';
   }
 
   @override
   String drvRegStepCurrentSemantics(String step) {
-    return '$step, current step';
+    return '$step, ағымдағы қадам';
   }
 
   @override
-  String get drvRegDoneOpenToReview => 'Done: open to review';
+  String get drvRegDoneOpenToReview => 'Аяқталды: қарау үшін ашыңыз';
 
   @override
-  String get drvRegCurrentStep => 'Current step';
+  String get drvRegCurrentStep => 'Ағымдағы қадам';
 
   @override
-  String get drvRegWhereWork => 'Where will you work?';
+  String get drvRegWhereWork => 'Қай жерде жұмыс істейсіз?';
 
   @override
   String get drvRegWhereWorkSub =>
-      'Choose every country, state and city you will take jobs in. Your service area decides which services you can join on the next screen.';
+      'Тапсырыс алатын барлық елді, штатты және қаланы таңдаңыз. Келесі экранда қай қызметтерге қосыла алатыныңызды қызмет аймағыңыз анықтайды.';
 
   @override
   String get drvRegAreaFromLocation =>
-      'Filled in from your current location. Change it if you will work somewhere else.';
+      'Қазіргі орналасқан жеріңізден толтырылды. Басқа жерде жұмыс істесеңіз, өзгертіңіз.';
 
   @override
-  String get drvRegChooseServiceType => 'Choose your Partner Service type';
+  String get drvRegChooseServiceType => 'Серіктес қызметі түрін таңдаңыз';
 
   @override
   String drvRegChooseServiceTypeSub(String area) {
-    return 'Offered in $area. Pick every service you will offer. Services marked Vehicle service add the vehicle steps.';
+    return '$area аймағында ұсынылады. Көрсететін барлық қызметті таңдаңыз. «Көлікпен қызмет» деп белгіленген қызметтер көлік қадамдарын қосады.';
   }
 
   @override
   String drvRegNoServicesIn(String area) {
-    return 'No services offered in $area yet';
+    return '$area аймағында әзірге қызмет жоқ';
   }
 
   @override
   String get drvRegPickAnotherArea =>
-      'Pick another area to see what you can drive for there.';
+      'Онда не істей алатыныңызды көру үшін басқа аймақты таңдаңыз.';
 
   @override
-  String get drvRegChangeArea => 'Change area';
+  String get drvRegChangeArea => 'Аймақты өзгерту';
 
   @override
-  String get drvRegSaveAndContinue => 'Save and continue';
+  String get drvRegSaveAndContinue => 'Сақтап, жалғастыру';
 
   @override
-  String get drvRegPermitsGetRideProvides => 'Permits GET.ride provides';
+  String get drvRegPermitsGetRideProvides => 'GET.ride беретін рұқсаттар';
 
   @override
   String get drvRegProvidedPermitsNote =>
-      'You never upload these — GET.ride uploads them for your vehicle. They show here so you can see what each service is waiting for.';
+      'Бұларды сіз ешқашан жүктемейсіз — GET.ride оларды көлігіңіз үшін жүктейді. Әр қызмет нені күтіп тұрғанын көру үшін осында көрсетіледі.';
 
   @override
   String drvRegPermitForService(String permit, String service) {
-    return '$permit for $service';
+    return '$service үшін $permit';
   }
 
   @override
   String drvRegProvidedPermitWaiting(String service) {
-    return 'GET.ride uploads it for your vehicle after approval. $service turns on once it is in.';
+    return 'GET.ride оны мақұлданғаннан кейін көлігіңіз үшін жүктейді. Жүктелгенде $service қосылады.';
   }
 
   @override
-  String get drvRegProvidedPermitOnFile => 'On file — uploaded by GET.ride.';
+  String get drvRegProvidedPermitOnFile => 'Тіркелген — GET.ride жүктеді.';
 
   @override
-  String get drvRegYourServices => 'Your services';
+  String get drvRegYourServices => 'Сіздің қызметтеріңіз';
 
   @override
   String get drvRegServicesReadinessNote =>
-      'Each service turns on by itself once its own documents are approved — the others keep waiting, they don’t hold it up.';
+      'Әр қызмет өз құжаттары мақұлданғанда өздігінен қосылады — басқалары күте береді, оны ұстап тұрмайды.';
 
   @override
-  String get drvRegServiceReady => 'Ready — its documents are approved.';
+  String get drvRegServiceReady => 'Дайын — құжаттары мақұлданды.';
 
   @override
   String drvRegWaitingOnDocs(String documents) {
-    return 'Waiting on your documents:\n$documents';
+    return 'Құжаттарыңыз күтілуде:\n$documents';
   }
 
   @override
-  String get drvRegAddProfilePhoto => 'Add a profile photo';
+  String get drvRegAddProfilePhoto => 'Профиль суретін қосыңыз';
 
   @override
   String get drvRegLiveSelfieNeeded =>
-      'Partners need a live selfie: the photo is taken after two moves, when you look straight at the camera. Riders see it before pickup.';
+      'Серіктестерге тірі селфи қажет: сурет екі қимылдан кейін, камераға тура қарағанда түсіріледі. Жолаушылар оны отырғызар алдында көреді.';
 
   @override
   String get drvRegClearPhotoNeeded =>
-      'Partners need a clear photo of their face. Riders see it before pickup.';
+      'Серіктестерге беттерінің анық суреті қажет. Жолаушылар оны отырғызар алдында көреді.';
 
   @override
-  String get drvRegTakeSelfie => 'Take a selfie';
+  String get drvRegTakeSelfie => 'Селфи түсіру';
 
   @override
-  String get drvRegTakeNewSelfie => 'Take a new selfie';
+  String get drvRegTakeNewSelfie => 'Жаңа селфи түсіру';
 
   @override
-  String get drvRegKeepThisPhoto => 'Keep this photo';
+  String get drvRegKeepThisPhoto => 'Осы суретті қалдыру';
 
   @override
-  String get drvRegUploadVehicleDocs => 'Upload vehicle documents';
+  String get drvRegUploadVehicleDocs => 'Көлік құжаттарын жүктеңіз';
 
   @override
-  String get drvRegRegisterVehicleFirst => 'Register your vehicle first.';
+  String get drvRegRegisterVehicleFirst => 'Алдымен көлігіңізді тіркеңіз.';
 
   @override
-  String get drvRegRegisterVehicleButton => 'Register vehicle';
+  String get drvRegRegisterVehicleButton => 'Көлікті тіркеу';
 
   @override
   String drvRegForVehicleTapEach(String vehicle) {
-    return 'For $vehicle. Tap each document to upload it.';
+    return '$vehicle үшін. Жүктеу үшін әр құжатты басыңыз.';
   }
 
   @override
-  String get drvRegYourVehicleLower => 'your vehicle';
+  String get drvRegYourVehicleLower => 'сіздің көлігіңіз';
 
   @override
-  String get drvRegVehicleDocuments => 'Vehicle documents';
+  String get drvRegVehicleDocuments => 'Көлік құжаттары';
 
   @override
-  String get drvRegUploadEveryCompulsory => 'Upload every compulsory document';
+  String get drvRegUploadEveryCompulsory => 'Барлық міндетті құжатты жүктеңіз';
 
   @override
-  String get drvRegUploadServiceDocs => 'Upload service documents';
+  String get drvRegUploadServiceDocs => 'Қызмет құжаттарын жүктеңіз';
 
   @override
   String drvRegServicesNeed(String services) {
-    return 'What your chosen services need: $services.';
+    return 'Таңдалған қызметтерге не қажет: $services.';
   }
 
   @override
   String drvRegServicesNeedNothing(String services) {
-    return 'What your chosen services need: $services. Nothing is set up for these services yet, so you can submit straight away.';
+    return 'Таңдалған қызметтерге не қажет: $services. Бұл қызметтер үшін әзірге ештеңе бапталмаған, сондықтан бірден жібере аласыз.';
   }
 
   @override
-  String get drvRegServiceDocuments => 'Service documents';
+  String get drvRegServiceDocuments => 'Қызмет құжаттары';
 
   @override
-  String get drvRegSubmitForReview => 'Submit for review';
+  String get drvRegSubmitForReview => 'Тексеруге жіберу';
 
   @override
-  String get drvRegPendingApproval => 'Pending admin approval';
+  String get drvRegPendingApproval => 'Әкімшінің мақұлдауы күтілуде';
 
   @override
-  String get drvRegApplicationSubmitted => 'Application submitted';
+  String get drvRegApplicationSubmitted => 'Өтініш жіберілді';
 
   @override
   String get drvRegAdminChecking =>
-      'An admin is checking your ID, documents. We will notify you when it is done.';
+      'Әкімші куәлігіңізді, құжаттарыңызды тексеріп жатыр. Аяқталғанда хабарлаймыз.';
 
   @override
   String get drvRegAdminCheckingWithVehicle =>
-      'An admin is checking your ID, documents and vehicle. We will notify you when it is done.';
+      'Әкімші куәлігіңізді, құжаттарыңызды және көлігіңізді тексеріп жатыр. Аяқталғанда хабарлаймыз.';
 
   @override
   String get drvRegAdminAskedChanges =>
-      'An admin asked for some changes. Go back to Drive to see each one and fix it.';
+      'Әкімші кейбір өзгерістерді сұрады. Әрқайсысын көріп түзету үшін Жүргізу бөліміне оралыңыз.';
 
   @override
   String drvRegAccountStatus(String status) {
-    return 'Account status: $status.';
+    return 'Аккаунт күйі: $status.';
   }
 
   @override
   String drvRegServiceNotActive(String service) {
-    return '$service not active';
+    return '$service белсенді емес';
   }
 
   @override
   String drvRegVehicleOverAge(String years) {
-    return 'Your vehicle is over the $years-year limit. Add a newer vehicle any time from My vehicles to turn it on.';
+    return 'Көлігіңіз $years жылдық шектен асқан. Қосу үшін «Менің көліктерім» бөлімінен кез келген уақытта жаңарақ көлік қосыңыз.';
   }
 
   @override
   String get drvRegDriveLockedWithVehicle =>
-      'Drive stays locked until approved. Partner and vehicle are reviewed together.';
+      'Мақұлданғанша Жүргізу бөлімі құлыпта қалады. Серіктес пен көлік бірге тексеріледі.';
 
   @override
   String get drvRegDriveLockedNoVehicle =>
-      'Drive stays locked until approved. No vehicle needed for these services.';
+      'Мақұлданғанша Жүргізу бөлімі құлыпта қалады. Бұл қызметтерге көлік қажет емес.';
 
   @override
-  String get drvRegYourDocuments => 'Your documents';
+  String get drvRegYourDocuments => 'Сіздің құжаттарыңыз';
 
   @override
   String drvRegRenewNote(String days) {
-    return 'You can update any document that isn\'t approved. Approved documents with an expiry date can be renewed in the $days days before they expire; uploading a new file moves it back to Pending Review.';
+    return 'Мақұлданбаған кез келген құжатты жаңарта аласыз. Жарамдылық мерзімі бар мақұлданған құжаттарды мерзімі біткенге дейінгі $days күн ішінде жаңартуға болады; жаңа файл жүктеу оны «Тексеруді күтуде» күйіне қайтарады.';
   }
 
   @override
-  String get drvRegAddManageVehicles => 'Add or manage your vehicles';
+  String get drvRegAddManageVehicles => 'Көліктеріңізді қосу немесе басқару';
 
   @override
-  String get drvRegBackToDrive => 'Back to Drive';
+  String get drvRegBackToDrive => 'Жүргізуге оралу';
 
   @override
   String drvRegStepNextSemantics(String step) {
-    return '$step, next. Opens once the steps before it are done';
+    return '$step, келесі. Алдыңғы қадамдар аяқталғанда ашылады';
   }
 
   @override
   String drvRegStepLockedSemantics(String step) {
-    return '$step, locked. Opens once the steps before it are done';
+    return '$step, құлыпталған. Алдыңғы қадамдар аяқталғанда ашылады';
   }
 
   @override
   String drvRegStepNext(String step) {
-    return '$step · next';
+    return '$step · келесі';
   }
 
   @override
-  String get drvHomeSendForReviewAgainQ => 'Send for review again?';
+  String get drvHomeSendForReviewAgainQ => 'Қайта тексеруге жібересіз бе?';
 
   @override
   String get drvHomeResubmitBody =>
-      'Make sure you have fixed what the admin pointed out and updated your documents. Your application goes back to the admin to review.';
+      'Әкімші көрсеткенді түзетіп, құжаттарыңызды жаңартқаныңызға көз жеткізіңіз. Өтінішіңіз тексеру үшін әкімшіге қайтарылады.';
 
   @override
-  String get drvHomeNotYet => 'Not yet';
+  String get drvHomeNotYet => 'Әлі емес';
 
   @override
-  String get drvHomeSend => 'Send';
+  String get drvHomeSend => 'Жіберу';
 
   @override
   String get drvHomeResubmitSent =>
-      'Sent. An admin will review your application again.';
+      'Жіберілді. Әкімші өтінішіңізді қайта тексереді.';
 
   @override
-  String get drvHomeContactSupport => 'Contact support';
+  String get drvHomeContactSupport => 'Қолдау қызметіне хабарласу';
 
   @override
-  String get drvHomeContinue => 'Continue';
+  String get drvHomeContinue => 'Жалғастыру';
 
   @override
   String drvHomeContinueStep(String step) {
-    return 'Continue: $step';
+    return 'Жалғастыру: $step';
   }
 
   @override
-  String get drvHomeUpdateDocuments => 'Update documents';
+  String get drvHomeUpdateDocuments => 'Құжаттарды жаңарту';
 
   @override
-  String get drvHomeViewApplication => 'View application';
+  String get drvHomeViewApplication => 'Өтінішті көру';
 
   @override
-  String get drvHomeSendForReviewAgain => 'Send for review again';
+  String get drvHomeSendForReviewAgain => 'Қайта тексеруге жіберу';
 
   @override
   String drvHomeStepOfLabel(String step, String total, String label) {
-    return 'Step $step of $total · $label';
+    return '$step/$total қадам · $label';
   }
 
   @override
-  String get drvHomePartnerApplication => 'Partner application';
+  String get drvHomePartnerApplication => 'Серіктес өтініші';
 
   @override
   String drvHomeStepOf(String step, String total) {
-    return 'Step $step of $total';
+    return '$step/$total қадам';
   }
 
   @override
-  String get drvHomeReasonFromAdmin => 'Reason from the admin';
+  String get drvHomeReasonFromAdmin => 'Әкімшінің себебі';
 
   @override
   String drvHomeSentForReviewOn(String date) {
-    return 'Sent for review on $date';
+    return '$date күні тексеруге жіберілді';
   }
 
   @override
   String get drvHomeSelfieWaitingOnPhone =>
-      'A selfie check is waiting on your phone.';
+      'Телефоныңызда селфи тексеруі күтіп тұр.';
 
   @override
-  String get drvHomeSelfieOnYourPhone => 'Selfie check on your phone';
+  String get drvHomeSelfieOnYourPhone => 'Телефоныңыздағы селфи тексеруі';
 
   @override
-  String get drvHomeTimeIsUp => 'Time is up';
+  String get drvHomeTimeIsUp => 'Уақыт бітті';
 
   @override
   String get drvHomeSelfieTimeUpBody =>
-      'You didn\'t take the selfie in time, so you stay offline. Tap Go online to try again.';
+      'Селфиді уақытында түсірмедіңіз, сондықтан желіден тыс қаласыз. Қайталау үшін «Желіге шығу» түймесін басыңыз.';
 
   @override
   String get drvHomeSelfieNotSentTryAgain =>
-      'The selfie couldn\'t be sent. Try again.';
+      'Селфи жіберілмеді. Қайталап көріңіз.';
 
   @override
-  String get drvHomeCouldntSendSelfie => 'Couldn\'t send the selfie';
+  String get drvHomeCouldntSendSelfie => 'Селфи жіберілмеді';
 
   @override
-  String get drvHomeSelfieCheck => 'Selfie check';
+  String get drvHomeSelfieCheck => 'Селфи тексеруі';
 
   @override
   String get drvHomeSelfieLiveHint =>
-      'Live check: follow the arrows, then look straight at the camera. Photos from a file can\'t be used.';
+      'Тірі тексеру: көрсеткілерді орындап, камераға тура қараңыз. Файлдағы суреттерді қолдануға болмайды.';
 
   @override
   String drvHomeSelfieTimeLeft(String time) {
-    return '$time left to answer, then you stay offline';
+    return 'Жауап беруге $time қалды, кейін желіден тыс қаласыз';
   }
 
   @override
-  String get drvHomeNotNowStayOffline => 'Not now (stay offline)';
+  String get drvHomeNotNowStayOffline => 'Қазір емес (желіден тыс қалу)';
 
   @override
-  String get drvHomeTakeSelfie => 'Take selfie';
+  String get drvHomeTakeSelfie => 'Селфи түсіру';
 
   @override
-  String get drvHomeCheckingSelfie => 'Checking your selfie…';
+  String get drvHomeCheckingSelfie => 'Селфиіңіз тексерілуде…';
 
   @override
-  String get drvHomeItIsYou => 'It is you';
+  String get drvHomeItIsYou => 'Бұл сіз';
 
   @override
   String drvHomePercentMatch(String percent) {
-    return '$percent% match';
+    return '$percent% сәйкестік';
   }
 
   @override
-  String get drvHomeLowMatch => 'Low match';
+  String get drvHomeLowMatch => 'Сәйкестік төмен';
 
   @override
-  String get drvHomeNotChecked => 'Not checked';
+  String get drvHomeNotChecked => 'Тексерілмеді';
 
   @override
-  String get drvHomeStartDriving => 'Start driving';
+  String get drvHomeStartDriving => 'Жүргізуді бастау';
 
   @override
   String drvHomeToGoOnline(String reason) {
-    return 'To go online: $reason';
+    return 'Желіге шығу үшін: $reason';
   }
 
   @override
   String get drvHomeStayOfflineUntilDone =>
-      'You stay offline until this is done.';
+      'Бұл орындалғанша желіден тыс қаласыз.';
 
   @override
-  String get drvHomeNotNow => 'Not now';
+  String get drvHomeNotNow => 'Қазір емес';
 
   @override
-  String get drvHomeModeTaxiDesc => 'Traditional taxi service';
+  String get drvHomeModeTaxiDesc => 'Дәстүрлі такси қызметі';
 
   @override
-  String get drvHomeModeEhailingDesc => 'On-demand ride requests';
+  String get drvHomeModeEhailingDesc => 'Сұраныс бойынша сапар тапсырыстары';
 
   @override
-  String get drvHomeSelectServiceMode => 'Select your service mode';
+  String get drvHomeSelectServiceMode => 'Қызмет режимін таңдаңыз';
 
   @override
-  String get drvHomeClose => 'Close';
+  String get drvHomeClose => 'Жабу';
 
   @override
-  String get drvHomeChooseHowEarn => 'Choose how do you want to earn today';
+  String get drvHomeChooseHowEarn =>
+      'Бүгін қалай табыс тапқыңыз келетінін таңдаңыз';
 
   @override
   String get drvHomeChooseAssigned =>
-      'Choose from the services assigned to you';
+      'Сізге тағайындалған қызметтерден таңдаңыз';
 
   @override
-  String get drvHomeSignOutQ => 'Sign out?';
+  String get drvHomeSignOutQ => 'Шығасыз ба?';
 
   @override
-  String get drvHomeCancel => 'Cancel';
+  String get drvHomeCancel => 'Бас тарту';
 
   @override
-  String get drvHomeSignOut => 'Sign out';
+  String get drvHomeSignOut => 'Шығу';
 
   @override
-  String get drvHomeHideActions => 'Hide actions';
+  String get drvHomeHideActions => 'Әрекеттерді жасыру';
 
   @override
-  String get drvHomeShowActions => 'Show actions';
+  String get drvHomeShowActions => 'Әрекеттерді көрсету';
 
   @override
-  String get drvHomeCreditBelowZero => 'GET.credit is below zero';
+  String get drvHomeCreditBelowZero => 'GET.credit нөлден төмен';
 
   @override
   String drvHomeCreditBelow(String amount) {
-    return 'GET.credit is below $amount';
+    return 'GET.credit $amount сомасынан төмен';
   }
 
   @override
   String get drvHomeTopUpCreditBody =>
-      'Top up GET.credit to go online and take trips again.';
+      'Қайта желіге шығып, сапар алу үшін GET.credit толтырыңыз.';
 
   @override
-  String get drvHomeTopUp => 'Top up';
+  String get drvHomeTopUp => 'Толтыру';
 
   @override
-  String get drvHomeFiltersOn => 'Filters on';
+  String get drvHomeFiltersOn => 'Сүзгілер қосулы';
 
   @override
-  String get drvHomeRequestFilters => 'Request filters';
+  String get drvHomeRequestFilters => 'Тапсырыс сүзгілері';
 
   @override
-  String get drvHomeFilterRequests => 'Filter requests';
+  String get drvHomeFilterRequests => 'Тапсырыстарды сүзу';
 
   @override
-  String get drvHomeMinimumFare => 'Minimum fare';
+  String get drvHomeMinimumFare => 'Ең төмен баға';
 
   @override
   String drvHomeAdminAllowsUpTo(String amount) {
-    return 'Admin allows up to $amount';
+    return 'Әкімші $amount дейін рұқсат етеді';
   }
 
   @override
-  String get drvHomeAny => 'Any';
+  String get drvHomeAny => 'Кез келген';
 
   @override
-  String get drvHomeLower => 'Lower';
+  String get drvHomeLower => 'Азайту';
 
   @override
-  String get drvHomeRaise => 'Raise';
+  String get drvHomeRaise => 'Көбейту';
 
   @override
-  String get drvHomeMaxPickupDistance => 'Max pickup distance';
+  String get drvHomeMaxPickupDistance => 'Отырғызуға дейінгі ең үлкен қашықтық';
 
   @override
   String drvHomeAdminAllowsRange(String min, String max) {
-    return 'Admin allows $min to $max';
+    return 'Әкімші $min мен $max аралығына рұқсат етеді';
   }
 
   @override
-  String get drvHomeCloser => 'Closer';
+  String get drvHomeCloser => 'Жақынырақ';
 
   @override
-  String get drvHomeFurther => 'Further';
+  String get drvHomeFurther => 'Алысырақ';
 
   @override
-  String get drvHomeSortBy => 'Sort by';
+  String get drvHomeSortBy => 'Сұрыптау';
 
   @override
   String get drvHomeFiltersNote =>
-      'Filters only hide requests from your list; your acceptance rate doesn\'t count hidden ones. Saved on this phone and your account.';
+      'Сүзгілер тапсырыстарды тек тізіміңізден жасырады; жасырылғандар қабылдау көрсеткішіне есептелмейді. Осы телефонда және аккаунтыңызда сақталады.';
 
   @override
-  String get drvHomeReset => 'Reset';
+  String get drvHomeReset => 'Қалпына келтіру';
 
   @override
-  String get drvHomeShowRequests => 'Show requests';
+  String get drvHomeShowRequests => 'Тапсырыстарды көрсету';
 
   @override
-  String get drvHomeMakeAnOffer => 'Make an offer';
+  String get drvHomeMakeAnOffer => 'Ұсыныс жасау';
 
   @override
   String drvHomeRiderAsksFor(String fare, String pickup, String drop) {
-    return 'The rider asks $fare for $pickup to $drop.';
+    return 'Жолаушы $pickup – $drop үшін $fare сұрайды.';
   }
 
   @override
-  String get drvHomeYourPrice => 'Your price';
+  String get drvHomeYourPrice => 'Сіздің бағаңыз';
 
   @override
   String drvHomeOfferAmount(String fare) {
-    return 'Offer $fare';
+    return '$fare ұсыну';
   }
 
   @override
   String get drvHomeOfferTimedOut =>
-      'The rider did not answer in time. Your offer was withdrawn.';
+      'Жолаушы уақытында жауап бермеді. Ұсынысыңыз қайтарылды.';
 
   @override
-  String get drvHomeAnotherDriverGotRide => 'Another driver got this ride.';
+  String get drvHomeAnotherDriverGotRide => 'Бұл сапарды басқа жүргізуші алды.';
 
   @override
   String get drvHomeRiderRaisedFare =>
-      'The rider raised the fare. You can accept it or offer again.';
+      'Жолаушы бағаны көтерді. Оны қабылдауға немесе қайта ұсыныс жасауға болады.';
 
   @override
-  String get drvHomeRiderDeclinedOffer => 'The rider declined your offer.';
+  String get drvHomeRiderDeclinedOffer => 'Жолаушы ұсынысыңыздан бас тартты.';
 
   @override
   String get drvHomeRiderCancelledRequest =>
-      'The rider cancelled this request.';
+      'Жолаушы бұл тапсырыстан бас тартты.';
 
   @override
   String drvHomeRiderRaisedFareTo(String fare) {
-    return 'The rider raised the fare to $fare. You can accept it or offer again.';
+    return 'Жолаушы бағаны $fare дейін көтерді. Оны қабылдауға немесе қайта ұсыныс жасауға болады.';
   }
 
   @override
-  String get drvHomeSentToPassenger => 'Sent to the passenger';
+  String get drvHomeSentToPassenger => 'Жолаушыға жіберілді';
 
   @override
-  String get drvHomeOfferSent => 'Offer sent';
+  String get drvHomeOfferSent => 'Ұсыныс жіберілді';
 
   @override
-  String get drvHomeOfferClosed => 'Offer closed';
+  String get drvHomeOfferClosed => 'Ұсыныс жабылды';
 
   @override
   String drvHomeYouAcceptedWaiting(String fare) {
-    return 'You accepted $fare. Waiting for the passenger to confirm…';
+    return 'Сіз $fare қабылдадыңыз. Жолаушының растауы күтілуде…';
   }
 
   @override
   String drvHomeYouOfferedWaiting(String fare) {
-    return 'You offered $fare. Waiting for the rider…';
+    return 'Сіз $fare ұсындыңыз. Жолаушы күтілуде…';
   }
 
   @override
   String drvHomeSecondsShort(String seconds) {
-    return '${seconds}s';
+    return '$seconds с';
   }
 
   @override
   String drvHomeClosingIn(String seconds) {
-    return 'Closing in ${seconds}s';
+    return '$seconds с ішінде жабылады';
   }
 
   @override
-  String get drvHomeWithdrawOffer => 'Withdraw offer';
+  String get drvHomeWithdrawOffer => 'Ұсынысты қайтару';
 
   @override
   String get drvHomeOk => 'OK';
 
   @override
-  String get drvHomeOfferYourFare => 'Offer your fare';
+  String get drvHomeOfferYourFare => 'Бағаңызды ұсыныңыз';
 
   @override
   String drvHomeDemoAskedNothingSent(String name, String fare) {
-    return '$name asked $fare. Demo: nothing is sent.';
+    return '$name $fare сұрады. Демо: ештеңе жіберілмейді.';
   }
 
   @override
   String drvHomePlaceToPlace(String pickup, String drop) {
-    return '$pickup to $drop';
+    return '$pickup – $drop';
   }
 
   @override
@@ -1472,1298 +1478,1300 @@ class AppLocalizationsKk extends AppLocalizations {
     String pax,
     String bags,
   ) {
-    return '$km km · $minutes min · $payment · $pax pax · $bags bags';
+    return '$km км · $minutes мин · $payment · $pax жолаушы · $bags сөмке';
   }
 
   @override
   String drvHomeDemoDeclined(String name, String fare) {
-    return '$name declined $fare (demo).';
+    return '$name $fare бағасынан бас тартты (демо).';
   }
 
   @override
   String drvHomeDemoOfferedWaiting(String fare, String name) {
-    return 'You offered $fare. Waiting for $name…';
+    return 'Сіз $fare ұсындыңыз. $name күтілуде…';
   }
 
   @override
-  String get drvHomeOfferAFare => 'Offer a fare';
+  String get drvHomeOfferAFare => 'Баға ұсыну';
 
   @override
-  String get drvHomeDecline => 'Decline';
+  String get drvHomeDecline => 'Бас тарту';
 
   @override
-  String get drvHomeAccept => 'Accept';
+  String get drvHomeAccept => 'Қабылдау';
 
   @override
   String drvHomeHeadingTo(String place) {
-    return 'Heading to $place';
+    return '$place бағытына бара жатырсыз';
   }
 
   @override
-  String get drvHomeArrivedAtPickup => 'Arrived at pickup';
+  String get drvHomeArrivedAtPickup => 'Отырғызу орнына келдім';
 
   @override
   String drvHomeWaitingFor(String name) {
-    return 'Waiting for $name';
+    return '$name күтілуде';
   }
 
   @override
-  String get drvHomeStartTrip => 'Start trip';
+  String get drvHomeStartTrip => 'Сапарды бастау';
 
   @override
   String drvHomeDrivingTo(String place) {
-    return 'Driving to $place';
+    return '$place бағытына жүріп келесіз';
   }
 
   @override
-  String get drvHomeArrivedAtDestination => 'Arrived at destination';
+  String get drvHomeArrivedAtDestination => 'Межелі жерге келдім';
 
   @override
   String drvHomeArrivedAt(String place) {
-    return 'Arrived at $place';
+    return '$place орнына келдіңіз';
   }
 
   @override
-  String get drvHomeCompleteTrip => 'Complete trip';
+  String get drvHomeCompleteTrip => 'Сапарды аяқтау';
 
   @override
-  String get drvHomeTripComplete => 'Trip complete';
+  String get drvHomeTripComplete => 'Сапар аяқталды';
 
   @override
-  String get drvHomeDemoJob => 'Demo job';
+  String get drvHomeDemoJob => 'Демо тапсырыс';
 
   @override
   String get drvHomeDemoJobNote =>
-      'A demo job: there is no passenger and nothing is paid.';
+      'Демо тапсырыс: жолаушы жоқ және ештеңе төленбейді.';
 
   @override
-  String get drvHomeChat => 'Chat';
+  String get drvHomeChat => 'Чат';
 
   @override
-  String get drvHomePassenger => 'Passenger';
+  String get drvHomePassenger => 'Жолаушы';
 
   @override
-  String get drvHomeCall => 'Call';
+  String get drvHomeCall => 'Қоңырау';
 
   @override
-  String get drvHomeSosEmergency => 'SOS · Emergency';
+  String get drvHomeSosEmergency => 'SOS · Төтенше жағдай';
 
   @override
-  String get drvHomeBackToDrive => 'Back to Drive';
+  String get drvHomeBackToDrive => 'Жүргізуге оралу';
 
   @override
-  String get drvHomeBookedYouDirectly => 'Booked you directly';
+  String get drvHomeBookedYouDirectly => 'Сізді тікелей таңдады';
 
   @override
-  String get drvHomeMeter => 'Meter';
+  String get drvHomeMeter => 'Таксометр';
 
   @override
-  String get drvHomeYourRegularRider => 'Your regular rider';
+  String get drvHomeYourRegularRider => 'Тұрақты жолаушыңыз';
 
   @override
   String get drvHomeRegularRiderForYouFirst =>
-      'Your regular rider · for you first';
+      'Тұрақты жолаушыңыз · алдымен сізге';
 
   @override
   String drvHomeMinutesShort(String minutes) {
-    return '$minutes min';
+    return '$minutes мин';
   }
 
   @override
   String drvHomeToPickupChip(String time, String distance) {
-    return 'To pickup\n$time · $distance';
+    return 'Отырғызуға дейін\n$time · $distance';
   }
 
   @override
   String drvHomeTripChip(String details) {
-    return 'Trip\n$details';
+    return 'Сапар\n$details';
   }
 
   @override
-  String get drvHomeRideRequest => 'Ride request';
+  String get drvHomeRideRequest => 'Сапар тапсырысы';
 
   @override
-  String get drvHomeZoomIn => 'Zoom in';
+  String get drvHomeZoomIn => 'Жақындату';
 
   @override
-  String get drvHomeZoomOut => 'Zoom out';
+  String get drvHomeZoomOut => 'Алыстату';
 
   @override
-  String get drvHomeJustNow => 'just now';
+  String get drvHomeJustNow => 'жаңа ғана';
 
   @override
   String drvHomeSecondsAgo(String seconds) {
-    return '$seconds s ago';
+    return '$seconds с бұрын';
   }
 
   @override
   String drvHomeMinutesAgo(String minutes) {
-    return '$minutes min ago';
+    return '$minutes мин бұрын';
   }
 
   @override
-  String get drvHomeBookedForSomeoneElse => 'Booked for someone else';
+  String get drvHomeBookedForSomeoneElse => 'Басқа адам үшін тапсырыс берілген';
 
   @override
   String drvHomeRiderTripOne(String count) {
-    return '$count trip';
+    return '$count сапар';
   }
 
   @override
   String drvHomeRiderTrips(String count) {
-    return '$count trips';
+    return '$count сапар';
   }
 
   @override
   String drvHomeHireKmIncluded(String title, String km) {
-    return '$title · $km km included';
+    return '$title · $km км кіреді';
   }
 
   @override
-  String get drvHomePassedOn => ' (passed on)';
+  String get drvHomePassedOn => ' (берілді)';
 
   @override
   String drvHomePassengerRaisedFare(String from, String to) {
-    return 'The passenger raised the fare from $from to $to.';
+    return 'Жолаушы бағаны $from сомасынан $to сомасына көтерді.';
   }
 
   @override
   String drvHomePickupDoor(String door) {
-    return 'Pickup door: $door';
+    return 'Отырғызу есігі: $door';
   }
 
   @override
-  String get drvHomeNoDropOffSet => 'No drop-off set';
+  String get drvHomeNoDropOffSet => 'Түсіру орны көрсетілмеген';
 
   @override
   String drvHomeDropOffDoor(String door) {
-    return 'Drop-off door: $door';
+    return 'Түсіру есігі: $door';
   }
 
   @override
   String drvHomePax(String count) {
-    return '$count pax';
+    return '$count жолаушы';
   }
 
   @override
   String drvHomeBagOne(String count) {
-    return '$count bag';
+    return '$count сөмке';
   }
 
   @override
   String drvHomeBags(String count) {
-    return '$count bags';
+    return '$count сөмке';
   }
 
   @override
   String drvHomeStopOne(String count) {
-    return '$count stop';
+    return '$count аялдама';
   }
 
   @override
   String drvHomeStops(String count) {
-    return '$count stops';
+    return '$count аялдама';
   }
 
   @override
-  String get drvHomeTowardDestination => 'Toward your destination';
+  String get drvHomeTowardDestination => 'Сіздің межеңізге қарай';
 
   @override
   String drvHomeAcceptFor(String fare) {
-    return 'Accept for $fare';
+    return '$fare бағасымен қабылдау';
   }
 
   @override
-  String get drvHomeOfferAnotherFare => 'Offer another fare';
+  String get drvHomeOfferAnotherFare => 'Басқа баға ұсыну';
 
   @override
-  String get drvHomeSkip => 'Skip';
+  String get drvHomeSkip => 'Өткізу';
 
   @override
   String get drvHomeDeviceCannotGoOnline =>
-      'Service Not Available. This device cannot go online.';
+      'Қызмет қолжетімсіз. Бұл құрылғы желіге шыға алмайды.';
 
   @override
-  String get drvHomeUpdateRequiredDocuments => 'Update required documents';
+  String get drvHomeUpdateRequiredDocuments => 'Қажетті құжаттарды жаңартыңыз';
 
   @override
   String drvHomeDocsBeforeMeter(String issues) {
-    return 'Before you can start the meter, please update the following:\n\n$issues';
+    return 'Таксометрді іске қоспас бұрын мыналарды жаңартыңыз:\n\n$issues';
   }
 
   @override
   String drvHomeDocsBeforeOnline(String issues) {
-    return 'Before you can go online, please update the following:\n\n$issues';
+    return 'Желіге шықпас бұрын мыналарды жаңартыңыз:\n\n$issues';
   }
 
   @override
-  String get drvHomeUpdateExpiredDocument => 'Update expired document';
+  String get drvHomeUpdateExpiredDocument => 'Мерзімі өткен құжатты жаңартыңыз';
 
   @override
   String drvHomeExpiredDocBody(String documents) {
-    return 'This vehicle is not approved while a document is expired, so it can\'t go online. Upload the renewed document and it is approved again once checked.\n\n$documents';
+    return 'Құжаттың мерзімі өткенде бұл көлік мақұлданбаған болып саналады, сондықтан желіге шыға алмайды. Жаңартылған құжатты жүктеңіз, тексерілгеннен кейін қайта мақұлданады.\n\n$documents';
   }
 
   @override
-  String get drvHomeUseAnotherVehicle => 'Use another vehicle';
+  String get drvHomeUseAnotherVehicle => 'Басқа көлікті пайдалану';
 
   @override
-  String get drvHomeUpdateDocument => 'Update document';
+  String get drvHomeUpdateDocument => 'Құжатты жаңарту';
 
   @override
-  String get drvHomeStreetHailNotHere => 'Street hail not available here';
+  String get drvHomeStreetHailNotHere => 'Мұнда көшеден ұстау қолжетімсіз';
 
   @override
-  String get drvHomeNotAvailableHere => 'Not available here';
+  String get drvHomeNotAvailableHere => 'Мұнда қолжетімсіз';
 
   @override
   String get drvHomeTypeNotOfferedHere =>
-      'Your Partner Service type is not offered here.';
+      'Сіздің Серіктес қызметі түріңіз мұнда ұсынылмайды.';
 
   @override
-  String get drvHomeCantGoOnlineYet => 'You can\'t go online yet';
+  String get drvHomeCantGoOnlineYet => 'Әзірге желіге шыға алмайсыз';
 
   @override
-  String get drvHomeMyPermit => 'My permit';
+  String get drvHomeMyPermit => 'Менің рұқсатым';
 
   @override
   String drvHomeServiceNeedsDoc(String services, String document) {
-    return '$services needs $document for this vehicle.';
+    return 'Бұл көлік үшін $services қызметіне $document қажет.';
   }
 
   @override
-  String get drvHomeListAnd => ' and ';
+  String get drvHomeListAnd => ' және ';
 
   @override
-  String get drvHomeADocumentIsNeeded => 'A document is needed';
+  String get drvHomeADocumentIsNeeded => 'Құжат қажет';
 
   @override
   String drvHomeServiceDocBody(String lines) {
-    return '$lines\n\nUntil it is uploaded and approved, that service stays off. You can go online now for your other services.';
+    return '$lines\n\nЖүктеліп мақұлданғанша сол қызмет өшірулі тұрады. Басқа қызметтеріңіз үшін қазір желіге шыға аласыз.';
   }
 
   @override
-  String get drvHomeGoOnlineWithoutIt => 'Go online without it';
+  String get drvHomeGoOnlineWithoutIt => 'Онсыз желіге шығу';
 
   @override
-  String get drvHomeUploadNow => 'Upload now';
+  String get drvHomeUploadNow => 'Қазір жүктеу';
 
   @override
-  String get drvHomeNoVehicleChosen => 'No vehicle chosen';
+  String get drvHomeNoVehicleChosen => 'Көлік таңдалмаған';
 
   @override
-  String get drvHomeNoVehicleNeeded => 'No vehicle needed';
+  String get drvHomeNoVehicleNeeded => 'Көлік қажет емес';
 
   @override
   String drvHomeDrivingVehicle(String vehicle) {
-    return 'Driving $vehicle';
+    return '$vehicle жүргізілуде';
   }
 
   @override
-  String get drvHomeActionStartMeter => 'start the meter';
+  String get drvHomeActionStartMeter => 'таксометрді іске қосу';
 
   @override
-  String get drvHomeActionGoOnline => 'go online';
+  String get drvHomeActionGoOnline => 'желіге шығу';
 
   @override
-  String get drvHomeActionAcceptRequest => 'accept a request';
+  String get drvHomeActionAcceptRequest => 'тапсырысты қабылдау';
 
   @override
-  String get drvHomeActionSendOffer => 'send an offer';
+  String get drvHomeActionSendOffer => 'ұсыныс жіберу';
 
   @override
-  String get drvHomeYourVehicle => 'Your vehicle';
+  String get drvHomeYourVehicle => 'Сіздің көлігіңіз';
 
   @override
-  String get drvHomeFinishYourVehicle => 'Finish your vehicle';
+  String get drvHomeFinishYourVehicle => 'Көлігіңізді аяқтаңыз';
 
   @override
   String drvHomeFinishVehicleBody(String vehicle, String step, String action) {
-    return '$vehicle isn\'t set up yet: $step is still missing. Finish it before you can $action.';
+    return '$vehicle әлі бапталмаған: $step әлі жоқ. $action үшін алдымен оны аяқтаңыз.';
   }
 
   @override
-  String get drvHomeFinishVehicle => 'Finish vehicle';
+  String get drvHomeFinishVehicle => 'Көлікті аяқтау';
 
   @override
-  String get drvHomeNoVehicleReady => 'No vehicle ready to drive';
+  String get drvHomeNoVehicleReady => 'Жүргізуге дайын көлік жоқ';
 
   @override
   String drvHomeNoVehicleReadyBody(String action, String reasons) {
-    return 'You need a vehicle before you can $action, and none of yours can be driven yet.\n\n$reasons';
+    return '$action үшін көлік қажет, бірақ сіздің көліктеріңіздің ешқайсысын әлі жүргізуге болмайды.\n\n$reasons';
   }
 
   @override
-  String get drvHomeMyVehicles => 'My vehicles';
+  String get drvHomeMyVehicles => 'Менің көліктерім';
 
   @override
-  String get drvHomeChooseAVehicle => 'Choose a vehicle';
+  String get drvHomeChooseAVehicle => 'Көлік таңдаңыз';
 
   @override
   String drvHomeNeedVehicleAdd(String action) {
-    return 'You need a vehicle before you can $action. Add the vehicle you drive.';
+    return '$action үшін көлік қажет. Өзіңіз жүргізетін көлікті қосыңыз.';
   }
 
   @override
-  String get drvHomeAddAVehicle => 'Add a vehicle';
+  String get drvHomeAddAVehicle => 'Көлік қосу';
 
   @override
   String drvHomeNeedVehiclePick(String action) {
-    return 'You need a vehicle before you can $action. Pick the one you are driving.';
+    return '$action үшін көлік қажет. Жүргізіп жүрген көлігіңізді таңдаңыз.';
   }
 
   @override
-  String get drvHomeChooseVehicle => 'Choose vehicle';
+  String get drvHomeChooseVehicle => 'Көлік таңдау';
 
   @override
-  String get drvHomeChooseVehicleFirst => 'Choose a vehicle first';
+  String get drvHomeChooseVehicleFirst => 'Алдымен көлік таңдаңыз';
 
   @override
-  String get drvHomePremiumNeedsMore => 'Premium needs more';
+  String get drvHomePremiumNeedsMore => 'Premium үшін көбірек қажет';
 
   @override
   String get drvHomeAnotherDriverTookRequest =>
-      'Another driver already took this request.';
+      'Бұл тапсырысты басқа жүргізуші алып қойды.';
 
   @override
-  String get drvHomeRequestNoLongerOpen => 'This request is no longer open.';
+  String get drvHomeRequestNoLongerOpen => 'Бұл тапсырыс енді ашық емес.';
 
   @override
-  String get drvHomeYourDestination => 'Your destination';
+  String get drvHomeYourDestination => 'Сіздің межеңіз';
 
   @override
-  String get drvHomeYourDestinations => 'Your destinations';
+  String get drvHomeYourDestinations => 'Сіздің межелеріңіз';
 
   @override
   String drvHomeSaveUpTo(String count) {
-    return 'Save up to $count. Requests heading to the one you pick come first.';
+    return '$count дейін сақтаңыз. Таңдаған межеңізге баратын тапсырыстар бірінші келеді.';
   }
 
   @override
-  String get drvHomeRemove => 'Remove';
+  String get drvHomeRemove => 'Жою';
 
   @override
-  String get drvHomeAddDestination => 'Add destination';
+  String get drvHomeAddDestination => 'Меже қосу';
 
   @override
-  String get drvHomeDestinationMode => 'Destination mode';
+  String get drvHomeDestinationMode => 'Меже режимі';
 
   @override
   String drvHomeHeadingToDestination(String place) {
-    return 'Heading to $place';
+    return '$place бағытына бара жатырсыз';
   }
 
   @override
   String get drvHomeSetWhereHeading =>
-      'Set where you are heading to see trips that way first';
+      'Сол бағыттағы сапарларды бірінші көру үшін қайда баратыныңызды көрсетіңіз';
 
   @override
   String drvHomeSavedTapToPick(String count) {
-    return '$count saved. Tap to pick where you are heading';
+    return '$count сақталған. Қайда баратыныңызды таңдау үшін басыңыз';
   }
 
   @override
   String get drvHomeTripsTowardFirst =>
-      'Trips toward it come first; auto-accept takes only those';
+      'Сол бағыттағы сапарлар бірінші келеді; автоқабылдау тек соларды алады';
 
   @override
-  String get drvHomeOffTapToChange => 'Off. Tap to change the destination';
+  String get drvHomeOffTapToChange => 'Өшірулі. Межені өзгерту үшін басыңыз';
 
   @override
-  String get drvHomeBecomePartner => 'Become a GET.ride partner';
+  String get drvHomeBecomePartner => 'GET.ride серіктесі болыңыз';
 
   @override
   String get drvHomeBecomePartnerBody =>
-      'Earn by driving with GET.ride. Add your details and documents, and you can take jobs here once an admin approves your account.';
+      'GET.ride-пен жүргізіп табыс табыңыз. Мәліметтеріңіз бен құжаттарыңызды қосыңыз, әкімші аккаунтыңызды мақұлдағанда осында тапсырыс ала аласыз.';
 
   @override
-  String get drvHomeGetStarted => 'Get started';
+  String get drvHomeGetStarted => 'Бастау';
 
   @override
   String get drvHomeNoJobsForType =>
-      'No jobs for your Partner Service type here';
+      'Мұнда Серіктес қызметі түріңізге тапсырыс жоқ';
 
   @override
   String get drvHomeTypeNotOfferedArea =>
-      'Your Partner Service type is not offered in this area.';
+      'Сіздің Серіктес қызметі түріңіз бұл аймақта ұсынылмайды.';
 
   @override
-  String get drvHomeBackOnline => 'You\'re back online';
+  String get drvHomeBackOnline => 'Сіз қайта желідесіз';
 
   @override
-  String get drvHomeYouAreOnline => 'You are online';
+  String get drvHomeYouAreOnline => 'Сіз желідесіз';
 
   @override
-  String get drvHomeYouAreOffline => 'You are offline';
+  String get drvHomeYouAreOffline => 'Сіз желіден тыссыз';
 
   @override
-  String get drvHomeAutoAccept => 'Auto-accept';
+  String get drvHomeAutoAccept => 'Автоқабылдау';
 
   @override
   String get drvHomeAutoAcceptOn =>
-      'Accepting new requests automatically, nearest first';
+      'Жаңа тапсырыстар автоматты түрде қабылдануда, ең жақыны бірінші';
 
   @override
-  String get drvHomeAutoAcceptOff => 'Manually review each request';
+  String get drvHomeAutoAcceptOff => 'Әр тапсырысты қолмен қарау';
 
   @override
-  String get drvHomeAllowOfferMe => 'Allow OfferMe requests';
+  String get drvHomeAllowOfferMe => 'OfferMe тапсырыстарына рұқсат беру';
 
   @override
   String get drvHomeOfferMeOn =>
-      'You can offer your own price where the rider allows it';
+      'Жолаушы рұқсат еткен жерде өз бағаңызды ұсына аласыз';
 
   @override
-  String get drvHomeOfferMeOff => 'Take requests at the rider\'s price only';
+  String get drvHomeOfferMeOff => 'Тапсырыстарды тек жолаушының бағасымен алу';
 
   @override
-  String get drvHomeGoOnlineToReceive => 'Go online to receive ride requests';
+  String get drvHomeGoOnlineToReceive =>
+      'Сапар тапсырыстарын алу үшін желіге шығыңыз';
 
   @override
-  String get drvHomeMenu => 'Menu';
+  String get drvHomeMenu => 'Мәзір';
 
   @override
-  String get drvHomeNeedsActiveVehicle => 'Needs an active vehicle';
+  String get drvHomeNeedsActiveVehicle => 'Белсенді көлік қажет';
 
   @override
-  String get drvHomeDriverPermit => 'Driver permit';
+  String get drvHomeDriverPermit => 'Жүргізуші рұқсаты';
 
   @override
-  String get drvHomeMygigHotspots => 'myGiG hotspots';
+  String get drvHomeMygigHotspots => 'myGiG қызу нүктелері';
 
   @override
-  String get drvHomeScheduledMygig => 'Scheduled myGiG';
+  String get drvHomeScheduledMygig => 'Жоспарланған myGiG';
 
   @override
   String drvHomeScheduledMygigCount(String count) {
-    return 'Scheduled myGiG: $count';
+    return 'Жоспарланған myGiG: $count';
   }
 
   @override
-  String get drvHomeScheduledRides => 'Scheduled rides';
+  String get drvHomeScheduledRides => 'Жоспарланған сапарлар';
 
   @override
-  String get drvHomeWaitingForRequests => 'Waiting for requests…';
+  String get drvHomeWaitingForRequests => 'Тапсырыстар күтілуде…';
 
   @override
-  String get drvHomeNewRequestsAppear => 'New requests appear here instantly.';
+  String get drvHomeNewRequestsAppear =>
+      'Жаңа тапсырыстар осында бірден шығады.';
 
   @override
-  String get drvHomeRide => 'Ride';
+  String get drvHomeRide => 'Сапар';
 
   @override
   String get drvHomePlusMemberFullFare =>
-      'GET.Plus member: you\'re paid the full fare';
+      'GET.Plus мүшесі: сізге толық баға төленеді';
 
   @override
   String drvHomeDistanceAway(String distance) {
-    return '$distance away';
+    return '$distance қашықтықта';
   }
 
   @override
   String drvHomeDistanceTrip(String distance) {
-    return '$distance trip';
+    return '$distance сапар';
   }
 
   @override
   String drvHomeStopOnTheWay(String count) {
-    return '$count stop on the way';
+    return 'Жолда $count аялдама';
   }
 
   @override
   String drvHomeStopsOnTheWay(String count) {
-    return '$count stops on the way';
+    return 'Жолда $count аялдама';
   }
 
   @override
   String drvHomeDriverHasOffered(String fare) {
-    return 'A driver has offered $fare';
+    return 'Жүргізуші $fare ұсынды';
   }
 
   @override
-  String get drvHomeOfferPrice => 'Offer price';
+  String get drvHomeOfferPrice => 'Баға ұсыну';
 
   @override
-  String get drvHomeFareRaised => 'Fare raised';
+  String get drvHomeFareRaised => 'Баға көтерілді';
 
   @override
-  String get drvHomeNewRequest => 'New request';
+  String get drvHomeNewRequest => 'Жаңа тапсырыс';
 
   @override
   String drvHomeSecondsSpaced(String seconds) {
-    return '$seconds s';
+    return '$seconds с';
   }
 
   @override
   String drvHomeRiderTripCount(String count) {
-    return '$count trip';
+    return '$count сапар';
   }
 
   @override
   String drvHomeRiderTripsCount(String count) {
-    return '$count trips';
+    return '$count сапар';
   }
 
   @override
   String drvHomeAboutMinutes(String minutes) {
-    return '~$minutes min';
+    return '~$minutes мин';
   }
 
   @override
   String drvHomeAcceptFare(String fare) {
-    return 'Accept $fare';
+    return '$fare қабылдау';
   }
 
   @override
-  String get drvHomeAcceptByMeter => 'Accept · by meter';
+  String get drvHomeAcceptByMeter => 'Қабылдау · таксометрмен';
 
   @override
-  String get drvTripHistoryTitle => 'Trip history';
+  String get drvTripHistoryTitle => 'Сапарлар тарихы';
 
   @override
   String drvTripRateName(String name) {
-    return 'Rate $name';
+    return '$name бағалау';
   }
 
   @override
   String drvTripRateRoute(String pickup, String drop, String fare) {
-    return '$pickup to $drop · $fare';
+    return '$pickup – $drop · $fare';
   }
 
   @override
-  String get drvTripOneStar => '1 star';
+  String get drvTripOneStar => '1 жұлдыз';
 
   @override
   String drvTripStars(String count) {
-    return '$count stars';
+    return '$count жұлдыз';
   }
 
   @override
-  String get drvTripTapStar => 'Tap a star. It saves straight away.';
+  String get drvTripTapStar => 'Жұлдызды басыңыз. Бірден сақталады.';
 
   @override
-  String get drvTripDone => 'Done';
+  String get drvTripDone => 'Дайын';
 
   @override
-  String get drvTripSkip => 'Skip';
+  String get drvTripSkip => 'Өткізу';
 
   @override
   String get drvTripMyRideExplainer =>
-      'Passengers scan this or type the code in My Ride to add you as their driver.';
+      'Жолаушылар сізді жүргізуші ретінде қосу үшін осыны сканерлейді немесе кодты My Ride бөліміне енгізеді.';
 
   @override
   String drvTripMyRideShare(String code) {
-    return 'Add me as your driver on GET.ride: open My Ride and enter my code $code.';
+    return 'Мені GET.ride-та жүргізушің ретінде қос: My Ride ашып, $code кодымды енгіз.';
   }
 
   @override
   String drvTripRiderAdded(String date) {
-    return 'Added $date';
+    return 'Қосылған күні $date';
   }
 
   @override
-  String get drvTripNoRidesTogether => 'No rides together yet';
+  String get drvTripNoRidesTogether => 'Әзірге бірге сапар жоқ';
 
   @override
-  String get drvTripOneRideTogether => '1 ride together';
+  String get drvTripOneRideTogether => 'Бірге 1 сапар';
 
   @override
   String drvTripRidesTogether(String count) {
-    return '$count rides together';
+    return 'Бірге $count сапар';
   }
 
   @override
-  String get drvTripCodeCopied => 'Code copied';
+  String get drvTripCodeCopied => 'Код көшірілді';
 
   @override
-  String get drvTripChangeCodeTitle => 'Change your code?';
+  String get drvTripChangeCodeTitle => 'Кодыңызды өзгертесіз бе?';
 
   @override
   String get drvTripChangeCodeBody =>
-      'Your current code and QR stop working, so new passengers will need the new one.\n\nPassengers who already added you keep you: they are linked to you, not to the code.';
+      'Қазіргі кодыңыз бен QR жұмыс істемей қалады, сондықтан жаңа жолаушыларға жаңасы қажет болады.\n\nСізді бұрын қосқан жолаушылар сізді сақтайды: олар кодқа емес, сізге байланған.';
 
   @override
-  String get drvTripCancel => 'Cancel';
+  String get drvTripCancel => 'Бас тарту';
 
   @override
-  String get drvTripChangeCode => 'Change code';
+  String get drvTripChangeCode => 'Кодты өзгерту';
 
   @override
-  String get drvTripMyRideNotYet => 'My Ride isn\'t available yet.';
+  String get drvTripMyRideNotYet => 'My Ride әзірге қолжетімсіз.';
 
   @override
   String drvTripNewCode(String code) {
-    return 'Your new code is $code';
+    return 'Жаңа кодыңыз: $code';
   }
 
   @override
   String drvTripHideTitle(String name) {
-    return 'Hide $name?';
+    return '$name жасырасыз ба?';
   }
 
   @override
   String get drvTripHideBody =>
-      'Their requests won\'t be sent to you first and won\'t be starred for you. They aren\'t told: you just show as unavailable to them.\n\nYou can unhide them here at any time.';
+      'Олардың тапсырыстары сізге бірінші жіберілмейді және сіз үшін жұлдызшамен белгіленбейді. Оларға хабарланбайды: сіз оларға тек бос емес болып көрінесіз.\n\nОларды осы жерде кез келген уақытта қайта көрсете аласыз.';
 
   @override
-  String get drvTripHide => 'Hide';
+  String get drvTripHide => 'Жасыру';
 
   @override
   String get drvTripNoLongerFavourite =>
-      'This passenger no longer has you as a favourite.';
+      'Бұл жолаушыда сіз енді таңдаулы емессіз.';
 
   @override
   String drvTripRiderHidden(String name) {
-    return '$name is hidden';
+    return '$name жасырылды';
   }
 
   @override
   String drvTripRiderUnhidden(String name) {
-    return '$name can find you again';
+    return '$name сізді қайта таба алады';
   }
 
   @override
-  String get drvTripMyRideCodeTitle => 'My Ride code';
+  String get drvTripMyRideCodeTitle => 'My Ride коды';
 
   @override
-  String get drvTripAfterApproval => 'Available after approval';
+  String get drvTripAfterApproval => 'Мақұлданғаннан кейін қолжетімді';
 
   @override
   String get drvTripAfterApprovalBody =>
-      'Your My Ride code appears here once an admin approves your partner account.';
+      'Әкімші серіктес аккаунтыңызды мақұлдағанда My Ride кодыңыз осында шығады.';
 
   @override
-  String get drvTripMyRideOff => 'My Ride is not available yet';
+  String get drvTripMyRideOff => 'My Ride әзірге қолжетімсіз';
 
   @override
   String get drvTripMyRideOffBody =>
-      'Your My Ride code will appear here once it is switched on for your account.';
+      'My Ride кодыңыз аккаунтыңыз үшін қосылғанда осында шығады.';
 
   @override
-  String get drvTripYourCode => 'YOUR CODE';
+  String get drvTripYourCode => 'СІЗДІҢ КОДЫҢЫЗ';
 
   @override
   String drvTripQrCaption(String code) {
-    return 'My Ride code $code';
+    return 'My Ride коды $code';
   }
 
   @override
-  String get drvTripShareSubject => 'My GET.ride code';
+  String get drvTripShareSubject => 'Менің GET.ride кодым';
 
   @override
-  String get drvTripCopyCode => 'Copy code';
+  String get drvTripCopyCode => 'Кодты көшіру';
 
   @override
-  String get drvTripRidersTitle => 'Passengers who added you';
+  String get drvTripRidersTitle => 'Сізді қосқан жолаушылар';
 
   @override
   String get drvTripRidersHint =>
-      'Hide one and their requests aren\'t sent to you first or starred.';
+      'Біреуін жасырсаңыз, оның тапсырыстары сізге бірінші жіберілмейді және жұлдызшамен белгіленбейді.';
 
   @override
-  String get drvTripRidersLoadFailed => 'Couldn\'t load your passengers';
+  String get drvTripRidersLoadFailed => 'Жолаушыларыңыз жүктелмеді';
 
   @override
-  String get drvTripRetry => 'Retry';
+  String get drvTripRetry => 'Қайталау';
 
   @override
-  String get drvTripNoRiders => 'No passengers yet';
+  String get drvTripNoRiders => 'Әзірге жолаушы жоқ';
 
   @override
   String get drvTripNoRidersBody =>
-      'Share your code and they will show here once they add you.';
+      'Кодыңызды бөлісіңіз, олар сізді қосқанда осында шығады.';
 
   @override
   String drvTripRiderHiddenLine(String details) {
-    return 'Hidden · $details';
+    return 'Жасырылған · $details';
   }
 
   @override
   String drvTripUnhideName(String name) {
-    return 'Unhide $name';
+    return '$name қайта көрсету';
   }
 
   @override
   String drvTripHideName(String name) {
-    return 'Hide $name';
+    return '$name жасыру';
   }
 
   @override
-  String get drvTripExtrasTitle => 'Ride extras I take';
+  String get drvTripExtrasTitle => 'Мен алатын сапар қосымшалары';
 
   @override
-  String get drvTripExtrasAll => 'All of them';
+  String get drvTripExtrasAll => 'Барлығы';
 
   @override
   String drvTripExtrasOffCount(String count) {
-    return '$count turned off';
+    return '$count өшірулі';
   }
 
   @override
   String get drvTripExtrasIntro =>
-      'Requests with an extra you turn off are not offered to you. Everything is on until you turn it off.';
+      'Сіз өшірген қосымшасы бар тапсырыстар сізге ұсынылмайды. Өшірмегенше бәрі қосулы.';
 
   @override
-  String get drvTripExtrasSearch => 'Search extras';
+  String get drvTripExtrasSearch => 'Қосымшаларды іздеу';
 
   @override
-  String get drvTripExtrasTakeThese => 'I take these';
+  String get drvTripExtrasTakeThese => 'Мен бұларды аламын';
 
   @override
-  String get drvTripAccept => 'Accept';
+  String get drvTripAccept => 'Қабылдау';
 
   @override
-  String get drvTripOfferFare => 'Offer fare';
+  String get drvTripOfferFare => 'Баға ұсыну';
 
   @override
-  String get drvTripExtrasDialogTitle => 'Passenger added extras';
+  String get drvTripExtrasDialogTitle => 'Жолаушы қосқан қосымшалар';
 
   @override
   String get drvTripExtrasOnlyAccept =>
-      'Only accept if you can take these. Don\'t want rides like this? Turn them off and they won\'t show again.';
+      'Бұларды орындай алсаңыз ғана қабылдаңыз. Мұндай сапарлар керек емес пе? Оларды өшіріңіз, қайта көрсетілмейді.';
 
   @override
   String get drvTripExtrasOnlyOffer =>
-      'Only offer if you can take these. Don\'t want rides like this? Turn them off and they won\'t show again.';
+      'Бұларды орындай алсаңыз ғана ұсыныс жасаңыз. Мұндай сапарлар керек емес пе? Оларды өшіріңіз, қайта көрсетілмейді.';
 
   @override
   String drvTripExtrasStop(String extra) {
-    return 'Stop showing $extra rides';
+    return '$extra сапарларын көрсетпеу';
   }
 
   @override
-  String get drvTripCodSettled => 'Delivered, COD settled';
+  String get drvTripCodSettled => 'Жеткізілді, қолма-қол төлем есептелді';
 
   @override
   String drvTripCodSettledBody(String amount, String fee) {
-    return '$amount moved from your GET.wallet to the sender, less the $fee COD fee. Keep the cash; it replaces what left your wallet.';
+    return '$amount сомасы $fee қолма-қол төлем комиссиясы шегеріліп, GET.wallet-тен жіберушіге аударылды. Қолма-қол ақшаны өзіңізде қалдырыңыз; ол әмияныңыздан шыққанның орнын толтырады.';
   }
 
   @override
-  String get drvTripCodRefuseTitle => 'Recipient won\'t pay?';
+  String get drvTripCodRefuseTitle => 'Алушы төлемей ме?';
 
   @override
   String get drvTripCodRefuseBody =>
-      'The trip becomes a return to the sender at the return rate, and the sender is told. Keep the parcel safe until then.';
+      'Сапар қайтару тарифімен жіберушіге қайтаруға айналады, жіберушіге хабарланады. Оған дейін сәлемдемені сақтаңыз.';
 
   @override
-  String get drvTripBack => 'Back';
+  String get drvTripBack => 'Артқа';
 
   @override
-  String get drvTripBringItBack => 'Bring it back';
+  String get drvTripBringItBack => 'Қайтарып әкелу';
 
   @override
   String drvTripWaitAdded(String amount) {
-    return 'The wait at the drop-off added $amount to the fare.';
+    return 'Түсіру орнындағы күту бағаға $amount қосты.';
   }
 
   @override
   String drvTripCodCollect(String amount) {
-    return 'Collect $amount cash for the item';
+    return 'Тауар үшін $amount қолма-қол алыңыз';
   }
 
   @override
   String get drvTripCodHandOver =>
-      'Hand over the parcel only after you have the cash. Your delivery fee is paid as usual.';
+      'Сәлемдемені тек қолма-қол ақшаны алғаннан кейін тапсырыңыз. Жеткізу ақыңыз әдеттегідей төленеді.';
 
   @override
-  String get drvTripBringParcelBack => 'Bring the parcel back';
+  String get drvTripBringParcelBack => 'Сәлемдемені қайтарып әкелу';
 
   @override
   String get drvTripCodRefusedBody =>
-      'The trip becomes a return to the sender at the return rate; the sender is told. Keep the parcel safe until then.';
+      'Сапар қайтару тарифімен жіберушіге қайтаруға айналады; жіберушіге хабарланады. Оған дейін сәлемдемені сақтаңыз.';
 
   @override
   String drvTripCodHaveCash(String amount) {
-    return 'I have the $amount cash';
+    return '$amount қолма-қол менде';
   }
 
   @override
-  String get drvTripCodRefuse => 'Recipient won\'t pay';
+  String get drvTripCodRefuse => 'Алушы төлемейді';
 
   @override
   String drvTripCodCarry(String amount) {
-    return 'Cash you hold for COD is taken from your GET.wallet at hand-over and paid to the sender. You can carry up to $amount of COD at a time.';
+    return 'Қолма-қол төлем үшін ұстаған ақшаңыз тапсыру кезінде GET.wallet-тен алынып, жіберушіге төленеді. Бір мезгілде $amount дейін қолма-қол төлем алып жүре аласыз.';
   }
 
   @override
-  String get drvTripCoveredParcel => 'Covered parcel';
+  String get drvTripCoveredParcel => 'Сақтандырылған сәлемдеме';
 
   @override
   String drvTripCoveredParcelDeclared(String amount) {
-    return 'Covered parcel · declared $amount';
+    return 'Сақтандырылған сәлемдеме · жарияланған $amount';
   }
 
   @override
   String get drvTripCoverPhotos =>
-      'Take a photo at pickup and at hand-over; they are kept with the trip for any claim.';
+      'Отырғызу және тапсыру кезінде суретке түсіріңіз; олар кез келген талап үшін сапармен бірге сақталады.';
 
   @override
-  String get drvTripPickupPhoto => 'Pickup photo';
+  String get drvTripPickupPhoto => 'Алу кезіндегі сурет';
 
   @override
-  String get drvTripHandoverPhoto => 'Hand-over photo';
+  String get drvTripHandoverPhoto => 'Тапсыру кезіндегі сурет';
 
   @override
   String drvTripReturnOutward(String waitLabel, String waitRule) {
-    return 'After the drop-off, come back to the pickup. $waitLabel, $waitRule.';
+    return 'Түсіргеннен кейін алу орнына оралыңыз. $waitLabel, $waitRule.';
   }
 
   @override
   String drvTripReturnWaiting(String timer, String waitLabel, String fee) {
-    return 'Waiting at the drop-off: $timer. $waitLabel; so far $fee.';
+    return 'Түсіру орнында күту: $timer. $waitLabel; әзірге $fee.';
   }
 
   @override
   String get drvTripReturnBringing =>
-      'Return leg: bringing the parcel back to the sender.';
+      'Қайту жолы: сәлемдеме жіберушіге қайтарылуда.';
 
   @override
-  String get drvTripReturnHeading => 'Return leg: heading back to the pickup.';
+  String get drvTripReturnHeading => 'Қайту жолы: алу орнына оралудасыз.';
 
   @override
   String drvTripReturnHeadingWait(String fee) {
-    return 'Return leg: heading back to the pickup. The wait added $fee.';
+    return 'Қайту жолы: алу орнына оралудасыз. Күту $fee қосты.';
   }
 
   @override
-  String get drvTripRoundTrip => 'Round trip';
+  String get drvTripRoundTrip => 'Барып-қайту';
 
   @override
-  String get drvTripReturnToSender => 'Return to the sender';
+  String get drvTripReturnToSender => 'Жіберушіге қайтару';
 
   @override
-  String get drvTripAtDropoff => 'I\'m at the drop-off';
+  String get drvTripAtDropoff => 'Түсіру орнындамын';
 
   @override
-  String get drvTripStartReturn => 'Start the return leg';
+  String get drvTripStartReturn => 'Қайту жолын бастау';
 
   @override
   String drvTripStairs(String pickup, String drop) {
-    return 'Stairs without a lift: $pickup at pickup, $drop at drop-off';
+    return 'Лифтісіз баспалдақ: алуда $pickup, түсіруде $drop қабат';
   }
 
   @override
   String drvTripColdTruck(String level) {
-    return 'Cold truck: $level';
+    return 'Тоңазытқыш жүк көлігі: $level';
   }
 
   @override
   String get drvTripCodPendingProblem =>
-      'Collect the cash for the item, or tap Recipient won\'t pay, first.';
+      'Алдымен тауардың ақшасын алыңыз немесе «Алушы төлемейді» түймесін басыңыз.';
 
   @override
   String get drvTripReturnPendingProblem =>
-      'Start the return leg at the drop-off; the trip ends back at the pickup.';
+      'Қайту жолын түсіру орнында бастаңыз; сапар алу орнында аяқталады.';
 
   @override
-  String get drvTripHandover => 'Hand over trip';
+  String get drvTripHandover => 'Сапарды тапсыру';
 
   @override
-  String get drvTripHandoverToPartner => 'Hand over to a partner';
+  String get drvTripHandoverToPartner => 'Серіктеске тапсыру';
 
   @override
   String get drvTripHandoverCodeBody =>
-      'Scan their QR, or type their My Ride code. They\'ll be asked once the passenger approves.';
+      'Олардың QR-ын сканерлеңіз немесе My Ride кодын енгізіңіз. Жолаушы мақұлдағанда олардан сұралады.';
 
   @override
-  String get drvTripAskThem => 'Ask them';
+  String get drvTripAskThem => 'Олардан сұрау';
 
   @override
-  String get drvTripAskedPassenger => 'Asked the passenger to approve.';
+  String get drvTripAskedPassenger => 'Жолаушыдан мақұлдау сұралды.';
 
   @override
-  String get drvTripHandoverThis => 'Hand over this trip';
+  String get drvTripHandoverThis => 'Бұл сапарды тапсыру';
 
   @override
   String get drvTripHandoverExplain =>
-      'The passenger approves first. The partner who takes over meets you where the car is, collects the fare and pays the commission, and passes you a share of the net earnings as GET credit when the trip ends.';
+      'Алдымен жолаушы мақұлдайды. Сапарды қабылдаған серіктес сізбен көлік тұрған жерде кездеседі, бағаны алып, комиссияны төлейді, ал сапар аяқталғанда таза табыстың бір бөлігін сізге GET credit ретінде береді.';
 
   @override
-  String get drvTripReasonOptional => 'Reason (optional)';
+  String get drvTripReasonOptional => 'Себебі (міндетті емес)';
 
   @override
-  String get drvTripReasonHint => 'e.g. car trouble';
+  String get drvTripReasonHint => 'мыс. көлік ақауы';
 
   @override
-  String get drvTripPartnerIChoose => 'A partner I choose';
+  String get drvTripPartnerIChoose => 'Мен таңдаған серіктес';
 
   @override
-  String get drvTripScanOrEnter => 'Scan their QR or enter their code';
+  String get drvTripScanOrEnter =>
+      'Олардың QR-ын сканерлеңіз немесе кодын енгізіңіз';
 
   @override
-  String get drvTripPartnersNearby => 'Partners nearby';
+  String get drvTripPartnersNearby => 'Жақын маңдағы серіктестер';
 
   @override
   String drvTripNearbyWithin(String km) {
-    return 'Online within $km km · the first to accept takes it';
+    return '$km км ішінде желіде · бірінші қабылдаған алады';
   }
 
   @override
   String get drvTripKeepDriving =>
-      'Keep driving until another partner takes over.';
+      'Басқа серіктес қабылдағанша жүргізе беріңіз.';
 
   @override
-  String get drvTripWithdraw => 'Withdraw';
+  String get drvTripWithdraw => 'Қайтару';
 
   @override
-  String get drvTripTheDriver => 'the driver';
+  String get drvTripTheDriver => 'жүргізуші';
 
   @override
   String drvTripMeetAt(String driver, String passenger) {
-    return 'Meet $driver and $passenger where the car is';
+    return '$driver және $passenger адамдарымен көлік тұрған жерде кездесіңіз';
   }
 
   @override
-  String get drvTripThem => 'them';
+  String get drvTripThem => 'олар';
 
   @override
   String drvTripMeetShareSome(String name) {
-    return 'You collect the fare and pay the commission. A share of the net goes to $name as GET credit when the trip ends.';
+    return 'Бағаны сіз алып, комиссияны төлейсіз. Сапар аяқталғанда таза табыстың бір бөлігі $name үшін GET credit ретінде беріледі.';
   }
 
   @override
   String drvTripMeetSharePct(String percent, String name) {
-    return 'You collect the fare and pay the commission. $percent% of the net goes to $name as GET credit when the trip ends.';
+    return 'Бағаны сіз алып, комиссияны төлейсіз. Сапар аяқталғанда таза табыстың $percent% $name үшін GET credit ретінде беріледі.';
   }
 
   @override
-  String get drvTripPassengerWithMe => 'The passenger is with me';
+  String get drvTripPassengerWithMe => 'Жолаушы менімен бірге';
 
   @override
-  String get drvTripHandedOver => 'Trip handed over';
+  String get drvTripHandedOver => 'Сапар тапсырылды';
 
   @override
-  String get drvTripAnotherPartner => 'Another partner';
+  String get drvTripAnotherPartner => 'Басқа серіктес';
 
   @override
   String drvTripHandedOverBody(String partner, String passenger) {
-    return '$partner is taking $passenger the rest of the way. Wait with the passenger until they arrive.';
+    return '$partner $passenger жолаушысын қалған жолға апарады. Ол келгенше жолаушымен бірге күтіңіз.';
   }
 
   @override
-  String get drvTripBackToRequests => 'Back to requests';
+  String get drvTripBackToRequests => 'Тапсырыстарға оралу';
 
   @override
   String drvTripToAddress(String address) {
-    return 'To $address';
+    return 'Баратын жері: $address';
   }
 
   @override
   String drvTripMeetAnswerBy(String time) {
-    return 'Meet them where the car is · answer by $time';
+    return 'Олармен көлік тұрған жерде кездесіңіз · $time дейін жауап беріңіз';
   }
 
   @override
-  String get drvTripDecline => 'Decline';
+  String get drvTripDecline => 'Бас тарту';
 
   @override
-  String get drvTripTakeOver => 'Take over';
+  String get drvTripTakeOver => 'Қабылдап алу';
 
   @override
-  String get drvTripStillNoMatch => 'Still doesn\'t match';
+  String get drvTripStillNoMatch => 'Әлі сәйкес емес';
 
   @override
-  String get drvTripVehicleMismatch => 'Vehicle mismatch';
+  String get drvTripVehicleMismatch => 'Көлік сәйкес емес';
 
   @override
   String drvTripPickedNotPermit(String picked, String permit) {
-    return 'The vehicle you picked ($picked) is not the one on your permit ($permit).';
+    return 'Сіз таңдаған көлік ($picked) рұқсатыңыздағы көлік ($permit) емес.';
   }
 
   @override
   String drvTripMismatchBody(String permit, String selected) {
-    return 'The selected vehicle does not match your permit.\n\nPermit vehicle: $permit\nSelected vehicle: $selected\n\nPlease select the vehicle that matches your permit.';
+    return 'Таңдалған көлік рұқсатыңызға сәйкес келмейді.\n\nРұқсаттағы көлік: $permit\nТаңдалған көлік: $selected\n\nРұқсатыңызға сәйкес көлікті таңдаңыз.';
   }
 
   @override
-  String get drvTripChooseAnother => 'Choose another';
+  String get drvTripChooseAnother => 'Басқасын таңдау';
 
   @override
-  String get drvTripSelectVehicle => 'Select vehicle';
+  String get drvTripSelectVehicle => 'Көлік таңдау';
 
   @override
-  String get drvTripSelectTariff => 'Select tariff';
+  String get drvTripSelectTariff => 'Тарифті таңдау';
 
   @override
-  String get drvTripTariffHint => 'Choose the fare structure for this pickup.';
+  String get drvTripTariffHint => 'Осы отырғызу үшін баға құрылымын таңдаңыз.';
 
   @override
-  String get drvTripServices => 'Services';
+  String get drvTripServices => 'Қызметтер';
 
   @override
   String get drvTripOk => 'OK';
 
   @override
-  String get drvTripCurrentLocation => 'Current location';
+  String get drvTripCurrentLocation => 'Қазіргі орын';
 
   @override
-  String get drvTripSummary => 'Trip summary';
+  String get drvTripSummary => 'Сапар қорытындысы';
 
   @override
   String drvTripHeadingTo(String place) {
-    return 'Heading to $place';
+    return '$place бағытына бара жатырсыз';
   }
 
   @override
-  String get drvTripDistance => 'Distance';
+  String get drvTripDistance => 'Қашықтық';
 
   @override
-  String get drvTripDuration => 'Duration';
+  String get drvTripDuration => 'Ұзақтығы';
 
   @override
-  String get drvTripEdit => 'Edit';
+  String get drvTripEdit => 'Өңдеу';
 
   @override
-  String get drvTripStartDriving => 'Start driving';
+  String get drvTripStartDriving => 'Жүргізуді бастау';
 
   @override
-  String get drvTripEstimatedFare => 'Estimated fare';
+  String get drvTripEstimatedFare => 'Болжамды баға';
 
   @override
-  String get drvTripReadyToRoll => 'READY TO ROLL';
+  String get drvTripReadyToRoll => 'ЖОЛҒА ДАЙЫН';
 
   @override
-  String get drvTripConfirmTrip => 'Confirm your trip';
+  String get drvTripConfirmTrip => 'Сапарыңызды растаңыз';
 
   @override
-  String get drvTripPickupCaps => 'PICKUP';
+  String get drvTripPickupCaps => 'ОТЫРҒЫЗУ';
 
   @override
-  String get drvTripDropoffCaps => 'DROP-OFF';
+  String get drvTripDropoffCaps => 'ТҮСІРУ';
 
   @override
   String get drvTripDriveSafely =>
-      'Drive safely. Fare is an estimate; the meter bills the actual route and traffic.';
+      'Абай жүргізіңіз. Баға болжамды; таксометр нақты бағыт пен кептеліске қарай есептейді.';
 
   @override
-  String get drvTripStart => 'Start';
+  String get drvTripStart => 'Бастау';
 
   @override
-  String get drvTripScheduledTitle => 'Scheduled rides';
+  String get drvTripScheduledTitle => 'Жоспарланған сапарлар';
 
   @override
-  String get drvTripUpcoming => 'Upcoming';
+  String get drvTripUpcoming => 'Алдағы';
 
   @override
-  String get drvTripMyRides => 'My rides';
+  String get drvTripMyRides => 'Менің сапарларым';
 
   @override
   String drvTripUpcomingNow(String now) {
-    return 'Every booking still without a driver, from now ($now).';
+    return 'Қазірден бастап ($now) әлі жүргізушісі жоқ барлық брондау.';
   }
 
   @override
   String drvTripUpcomingAdvance(String minutes) {
-    return 'Book one to make it yours. It is sent to you $minutes minutes before pickup.';
+    return 'Өзіңізге алу үшін біреуін брондаңыз. Ол отырғызудан $minutes минут бұрын сізге жіберіледі.';
   }
 
   @override
   String drvTripUpcomingInterest(String notice) {
-    return 'Mark the ones you\'d like. $notice before pickup you\'re told you can accept them: the first driver to accept gets it.';
+    return 'Өзіңізге керектерін белгілеңіз. Отырғызудан $notice бұрын оларды қабылдай алатыныңыз хабарланады: бірінші қабылдаған жүргізуші алады.';
   }
 
   @override
   String drvTripUpcomingRelease(String minutes) {
-    return 'Each one comes to drivers nearby as a request $minutes minutes before pickup.';
+    return 'Әрқайсысы отырғызудан $minutes минут бұрын жақын маңдағы жүргізушілерге тапсырыс ретінде келеді.';
   }
 
   @override
-  String get drvTripNoBookingsWaiting => 'No bookings waiting for a driver';
+  String get drvTripNoBookingsWaiting => 'Жүргізуші күтіп тұрған брондау жоқ';
 
   @override
-  String get drvTripOneHour => '1 hour';
+  String get drvTripOneHour => '1 сағат';
 
   @override
   String drvTripHours(String count) {
-    return '$count hours';
+    return '$count сағат';
   }
 
   @override
   String drvTripMinutes(String count) {
-    return '$count minutes';
+    return '$count минут';
   }
 
   @override
   String drvTripTellYouAt(String time) {
-    return 'We\'ll tell you at $time when you can accept it.';
+    return 'Қабылдай алатыныңызды $time кезінде хабарлаймыз.';
   }
 
   @override
   String get drvTripGetAsRequest =>
-      'You\'ll get it as a request when it is released.';
+      'Ол шығарылғанда сізге тапсырыс ретінде келеді.';
 
   @override
   String drvTripRideBooked(String time) {
-    return 'Ride booked for $time. The passenger is told.';
+    return 'Сапар $time уақытына брондалды. Жолаушыға хабарланды.';
   }
 
   @override
-  String get drvTripBookThisRide => 'Book this ride';
+  String get drvTripBookThisRide => 'Осы сапарды брондау';
 
   @override
-  String get drvTripInterested => 'Interested';
+  String get drvTripInterested => 'Қызығушылық бар';
 
   @override
   String get drvTripMarkedTell =>
-      'Marked. We\'ll tell you when you can accept it.';
+      'Белгіленді. Қабылдай алатын кезде хабарлаймыз.';
 
   @override
-  String get drvTripMarked => 'Marked.';
+  String get drvTripMarked => 'Белгіленді.';
 
   @override
-  String get drvTripImInterested => 'I\'m interested';
+  String get drvTripImInterested => 'Маған қызық';
 
   @override
-  String get drvTripRequestsForYou => 'Requests for you';
+  String get drvTripRequestsForYou => 'Сізге арналған тапсырыстар';
 
   @override
-  String get drvTripNoScheduled => 'No scheduled rides yet';
+  String get drvTripNoScheduled => 'Әзірге жоспарланған сапар жоқ';
 
   @override
   String drvTripNoScheduledAdvance(String minutes) {
-    return 'Book one on Upcoming. It is sent to you $minutes minutes before pickup.';
+    return '«Алдағы» бөлімінде біреуін брондаңыз. Ол отырғызудан $minutes минут бұрын сізге жіберіледі.';
   }
 
   @override
   String get drvTripNoScheduledInterest =>
-      'Mark bookings on Upcoming that you\'d like, and accept one when you\'re told. Other drivers and passengers can also send you a ride here.';
+      '«Алдағы» бөлімінде өзіңізге керек брондауларды белгілеп, хабарланғанда біреуін қабылдаңыз. Басқа жүргізушілер мен жолаушылар да сізге осы жерге сапар жібере алады.';
 
   @override
-  String get drvTripYourScheduled => 'Your scheduled rides';
+  String get drvTripYourScheduled => 'Сіздің жоспарланған сапарларыңыз';
 
   @override
   String drvTripAnswerBy(String time) {
-    return 'Answer by $time.';
+    return '$time дейін жауап беріңіз.';
   }
 
   @override
-  String get drvTripDeclined => 'Declined.';
+  String get drvTripDeclined => 'Бас тартылды.';
 
   @override
-  String get drvTripHandOverRide => 'Hand over this ride';
+  String get drvTripHandOverRide => 'Бұл сапарды тапсыру';
 
   @override
   String get drvTripHandOverRideBody =>
-      'Enter the other driver\'s My Ride code or scan their GET.me QR. The ride stays yours until they accept it; the passenger is told when they do.';
+      'Басқа жүргізушінің My Ride кодын енгізіңіз немесе GET.me QR-ын сканерлеңіз. Ол қабылдағанша сапар сіздікі болып қалады; қабылдағанда жолаушыға хабарланады.';
 
   @override
-  String get drvTripSend => 'Send';
+  String get drvTripSend => 'Жіберу';
 
   @override
-  String get drvTripHandOverSent =>
-      'Sent. The ride is yours until they accept it.';
+  String get drvTripHandOverSent => 'Жіберілді. Ол қабылдағанша сапар сіздікі.';
 
   @override
-  String get drvTripCantMakeItTitle => 'Can\'t make it?';
+  String get drvTripCantMakeItTitle => 'Үлгере алмайсыз ба?';
 
   @override
   String get drvTripCantMakeItBody =>
-      'The ride goes back to other drivers and the passenger is told we are finding them another driver.';
+      'Сапар басқа жүргізушілерге қайтарылады, ал жолаушыға басқа жүргізуші іздеп жатқанымыз хабарланады.';
 
   @override
-  String get drvTripKeepRide => 'Keep ride';
+  String get drvTripKeepRide => 'Сапарды қалдыру';
 
   @override
-  String get drvTripGiveUpRide => 'Give up ride';
+  String get drvTripGiveUpRide => 'Сапардан бас тарту';
 
   @override
-  String get drvTripOpenTrip => 'Open trip';
+  String get drvTripOpenTrip => 'Сапарды ашу';
 
   @override
-  String get drvTripHandoverWithdrawn => 'Handover withdrawn.';
+  String get drvTripHandoverWithdrawn => 'Тапсыру қайтарылды.';
 
   @override
-  String get drvTripWithdrawHandover => 'Withdraw handover';
+  String get drvTripWithdrawHandover => 'Тапсыруды қайтару';
 
   @override
-  String get drvTripHandOver => 'Hand over';
+  String get drvTripHandOver => 'Тапсыру';
 
   @override
-  String get drvTripCantMakeIt => 'Can\'t make it';
+  String get drvTripCantMakeIt => 'Үлгере алмаймын';
 
   @override
-  String get drvTripRide => 'Ride';
+  String get drvTripRide => 'Сапар';
 
   @override
-  String get drvTripPassedOn => ' (passed on)';
+  String get drvTripPassedOn => ' (берілді)';
 
   @override
   String drvTripFromAddress(String address) {
-    return 'From $address';
+    return 'Шығу орны: $address';
   }
 
   @override
-  String get drvTripPickupLower => 'pickup';
+  String get drvTripPickupLower => 'отырғызу орны';
 
   @override
-  String get drvTripNoDropoffSet => 'no drop-off set';
+  String get drvTripNoDropoffSet => 'түсіру орны көрсетілмеген';
 
   @override
-  String get drvTripDestinationLower => 'destination';
+  String get drvTripDestinationLower => 'межелі жер';
 
   @override
-  String get drvTripScheduledRide => 'Scheduled ride';
+  String get drvTripScheduledRide => 'Жоспарланған сапар';
 
   @override
   String drvTripPlusMore(String count) {
-    return '+$count more';
+    return 'тағы +$count';
   }
 
   @override
-  String get drvTripPickup => 'Pickup';
+  String get drvTripPickup => 'Отырғызу орны';
 
   @override
-  String get drvTripPassengerAskedCancel => 'The passenger asked to cancel.';
+  String get drvTripPassengerAskedCancel => 'Жолаушы бас тартуды сұрады.';
 
   @override
   String drvTripPassengerAskedCancelWhy(String reason) {
-    return 'The passenger asked to cancel: $reason';
+    return 'Жолаушы бас тартуды сұрады: $reason';
   }
 
   @override
-  String get drvTripRideCancelled => 'Ride cancelled';
+  String get drvTripRideCancelled => 'Сапар тоқтатылды';
 
   @override
   String get drvTripPhotoParcelPickup =>
-      'Take the photo of the parcel at pickup first.';
+      'Алдымен алу кезінде сәлемдемені суретке түсіріңіз.';
 
   @override
   String get drvTripPhotoCargoPickup =>
-      'Take the photo of the cargo at pickup first.';
+      'Алдымен алу кезінде жүкті суретке түсіріңіз.';
 
   @override
   String get drvTripPhotoParcelDrop =>
-      'Take the photo of the parcel at drop-off first.';
+      'Алдымен түсіру кезінде сәлемдемені суретке түсіріңіз.';
 
   @override
   String get drvTripPhotoCargoDrop =>
-      'Take the photo of the cargo at drop-off first.';
+      'Алдымен түсіру кезінде жүкті суретке түсіріңіз.';
 
   @override
   String drvTripCheckChild(String name) {
-    return 'Check $name\'s photo and enter the pickup code first.';
+    return 'Алдымен $name суретін тексеріп, отырғызу кодын енгізіңіз.';
   }
 
   @override
   String get drvTripCantCancelNow =>
-      'This ride can\'t be cancelled now: the passenger is on board or it has ended.';
+      'Бұл сапардан қазір бас тарту мүмкін емес: жолаушы көлікте немесе сапар аяқталды.';
 
   @override
   String drvTripCollectMoreTrip(String amount) {
-    return 'Collect $amount more first: send the passenger a payment link, or take it in cash. The trip completes once it is paid.';
+    return 'Алдымен тағы $amount алыңыз: жолаушыға төлем сілтемесін жіберіңіз немесе қолма-қол алыңыз. Төленгенде сапар аяқталады.';
   }
 
   @override
   String drvTripCollectMoreHire(String amount) {
-    return 'Collect $amount more first (overtime, extra km, tolls or parking): send the passenger a payment link, or take it in cash. The day ends once it is paid.';
+    return 'Алдымен тағы $amount алыңыз (қосымша уақыт, қосымша км, жол ақысы немесе тұрақ): жолаушыға төлем сілтемесін жіберіңіз немесе қолма-қол алыңыз. Төленгенде күн аяқталады.';
   }
 
   @override
-  String get drvTripEndEarlyTitle => 'End ride early?';
+  String get drvTripEndEarlyTitle => 'Сапарды ертерек аяқтайсыз ба?';
 
   @override
-  String get drvTripNotAtDropoff => 'You haven\'t reached the drop-off yet.';
+  String get drvTripNotAtDropoff => 'Сіз әлі түсіру орнына жеткен жоқсыз.';
 
   @override
   String drvTripEarlyRecalc(
@@ -2772,1165 +2780,1169 @@ class AppLocalizationsKk extends AppLocalizations {
     String fare,
     String agreed,
   ) {
-    return 'The fare is recalculated for the $driven km driven of the $planned km booked: $fare instead of $agreed.';
+    return 'Баға брондалған $planned км-ден жүрілген $driven км үшін қайта есептеледі: $agreed орнына $fare.';
   }
 
   @override
   String drvTripEarlyNoDistance(String fare) {
-    return 'The distance driven can\'t be measured, so the booked fare of $fare stands.';
+    return 'Жүрілген қашықтықты өлшеу мүмкін емес, сондықтан брондалған $fare бағасы күшінде қалады.';
   }
 
   @override
-  String get drvTripKeepDrivingBtn => 'Keep driving';
+  String get drvTripKeepDrivingBtn => 'Жүргізуді жалғастыру';
 
   @override
-  String get drvTripEndRideHere => 'End ride here';
+  String get drvTripEndRideHere => 'Сапарды осы жерде аяқтау';
 
   @override
-  String get drvTripFinishToLeave => 'Finish the trip to leave this screen.';
+  String get drvTripFinishToLeave => 'Бұл экраннан шығу үшін сапарды аяқтаңыз.';
 
   @override
-  String get drvTripStopReadAloud => 'Stop reading messages aloud';
+  String get drvTripStopReadAloud => 'Хабарларды дауыстап оқуды тоқтату';
 
   @override
-  String get drvTripReadAloud => 'Read messages aloud';
+  String get drvTripReadAloud => 'Хабарларды дауыстап оқу';
 
   @override
-  String get drvTripReadAloudOff => 'Messages won\'t be read aloud.';
+  String get drvTripReadAloudOff => 'Хабарлар дауыстап оқылмайды.';
 
   @override
-  String get drvTripReadAloudOn => 'Passenger messages will be read aloud.';
+  String get drvTripReadAloudOn => 'Жолаушы хабарлары дауыстап оқылады.';
 
   @override
-  String get drvTripCurrentTrip => 'Current trip';
+  String get drvTripCurrentTrip => 'Ағымдағы сапар';
 
   @override
-  String get drvTripArrived => 'I\'ve arrived';
+  String get drvTripArrived => 'Мен келдім';
 
   @override
-  String get drvTripStartTrip => 'Start trip';
+  String get drvTripStartTrip => 'Сапарды бастау';
 
   @override
   String drvTripCompleteCollect(String fare) {
-    return 'Complete trip · collect $fare';
+    return 'Сапарды аяқтау · $fare алу';
   }
 
   @override
-  String get drvTripMeetTheCar => 'Meet the car';
+  String get drvTripMeetTheCar => 'Көлікті қарсы алу';
 
   @override
-  String get drvTripHeadToPickup => 'Head to pickup';
+  String get drvTripHeadToPickup => 'Отырғызу орнына бару';
 
   @override
-  String get drvTripWaitingPassenger => 'Waiting for passenger';
+  String get drvTripWaitingPassenger => 'Жолаушы күтілуде';
 
   @override
-  String get drvTripDriveToDestination => 'Drive to destination';
+  String get drvTripDriveToDestination => 'Межелі жерге жүру';
 
   @override
-  String get drvTripOnePassenger => '1 passenger';
+  String get drvTripOnePassenger => '1 жолаушы';
 
   @override
   String drvTripPassengers(String count) {
-    return '$count passengers';
+    return '$count жолаушы';
   }
 
   @override
-  String get drvTripAnotherRider => 'another rider';
+  String get drvTripAnotherRider => 'басқа жолаушы';
 
   @override
   String drvTripBookedBy(String name) {
-    return 'Booked by $name';
+    return 'Брондаған: $name';
   }
 
   @override
   String drvTripMessageName(String name) {
-    return 'Message $name';
+    return '$name хабар жазу';
   }
 
   @override
   String drvTripPickupDoor(String door) {
-    return 'Pickup door: $door';
+    return 'Отырғызу есігі: $door';
   }
 
   @override
   String drvTripDropDoor(String door) {
-    return 'Drop-off door: $door';
+    return 'Түсіру есігі: $door';
   }
 
   @override
-  String get drvTripParcel => 'Parcel';
+  String get drvTripParcel => 'Сәлемдеме';
 
   @override
-  String get drvTripCargo => 'Cargo';
+  String get drvTripCargo => 'Жүк';
 
   @override
-  String get drvTripPetsRiding => 'Pets riding along';
+  String get drvTripPetsRiding => 'Үй жануарлары бірге жүреді';
 
   @override
   String drvTripKmDriven(String km) {
-    return '$km km driven';
+    return '$km км жүрілді';
   }
 
   @override
-  String get drvTripNavigate => 'Navigate';
+  String get drvTripNavigate => 'Навигация';
 
   @override
-  String get drvTripCancelRide => 'Cancel ride';
+  String get drvTripCancelRide => 'Сапардан бас тарту';
 
   @override
-  String get drvTripViewReceipt => 'View receipt';
+  String get drvTripViewReceipt => 'Түбіртекті көру';
 
   @override
   String drvTripBackToRequestsIn(String seconds) {
-    return 'Back to requests ($seconds)';
+    return 'Тапсырыстарға оралу ($seconds)';
   }
 
   @override
   String get drvTripVoiceRecording =>
-      'VoiceProtection recording. Your passenger sees that it is on.';
+      'VoiceProtection жазбасы. Жолаушыңыз оның қосулы екенін көреді.';
 
   @override
-  String get drvTripEnterCode => 'Enter trip code';
+  String get drvTripEnterCode => 'Сапар кодын енгізіңіз';
 
   @override
   String get drvTripAskCode =>
-      'Ask the passenger for the 4-digit code shown in their app.';
+      'Жолаушыдан қолданбасында көрсетілген 4 таңбалы кодты сұраңыз.';
 
   @override
-  String get drvTripCompleteTrip => 'Complete trip';
+  String get drvTripCompleteTrip => 'Сапарды аяқтау';
 
   @override
   String get drvTripAddCharges =>
-      'Add any tolls or other charges the passenger owes on top of the fare.';
+      'Жолаушы бағадан бөлек төлеуге тиіс жол ақысын немесе басқа төлемдерді қосыңыз.';
 
   @override
-  String get drvTripTolls => 'Tolls';
+  String get drvTripTolls => 'Жол ақысы';
 
   @override
-  String get drvTripOtherCharges => 'Other charges';
+  String get drvTripOtherCharges => 'Басқа төлемдер';
 
   @override
-  String get drvTripChargesFor => 'What are they for?';
+  String get drvTripChargesFor => 'Не үшін?';
 
   @override
-  String get drvTripChargesForHint => 'e.g. Parking';
+  String get drvTripChargesForHint => 'мыс. Тұрақ';
 
   @override
   String drvTripCollectAmount(String amount) {
-    return 'Collect $amount';
+    return '$amount алу';
   }
 
   @override
-  String get drvTripComplete => 'Complete';
+  String get drvTripComplete => 'Аяқтау';
 
   @override
-  String get drvTripTripFare => 'Trip fare';
+  String get drvTripTripFare => 'Сапар бағасы';
 
   @override
   String drvTripOtherChargesNote(String note) {
-    return 'Other charges · $note';
+    return 'Басқа төлемдер · $note';
   }
 
   @override
-  String get drvTripTotalDue => 'Total due';
+  String get drvTripTotalDue => 'Төлеуге барлығы';
 
   @override
-  String get drvTripPaidCoin => 'Paid with GET.coin';
+  String get drvTripPaidCoin => 'GET.coin арқылы төленді';
 
   @override
-  String get drvTripAddedToWallet => 'Added to your GET.wallet';
+  String get drvTripAddedToWallet => 'GET.wallet-ке қосылды';
 
   @override
   String drvTripPromo(String code) {
-    return 'Promo $code';
+    return 'Промо $code';
   }
 
   @override
-  String get drvTripPlusDiscount => 'GET.Plus member discount';
+  String get drvTripPlusDiscount => 'GET.Plus мүшесінің жеңілдігі';
 
   @override
-  String get drvTripPaidWallet => 'Paid with GET.wallet';
+  String get drvTripPaidWallet => 'GET.wallet арқылы төленді';
 
   @override
-  String get drvTripCollectFromPassenger => 'Collect from passenger';
+  String get drvTripCollectFromPassenger => 'Жолаушыдан алу';
 
   @override
-  String get drvTripWaitingPay => 'Waiting for the passenger to pay';
+  String get drvTripWaitingPay => 'Жолаушының төлемі күтілуде';
 
   @override
-  String get drvTripPaidCashConfirm => 'Paid you in cash? Confirm it below.';
+  String get drvTripPaidCashConfirm =>
+      'Сізге қолма-қол төледі ме? Төменде растаңыз.';
 
   @override
-  String get drvTripPassengerPaidCash => 'Passenger paid in cash';
+  String get drvTripPassengerPaidCash => 'Жолаушы қолма-қол төледі';
 
   @override
   String drvTripConfirmReceived(String amount) {
-    return 'Confirm you received $amount';
+    return '$amount алғаныңызды растаңыз';
   }
 
   @override
-  String get drvTripCashReceived => 'Cash received';
+  String get drvTripCashReceived => 'Қолма-қол алынды';
 
   @override
-  String get drvTripPaidBusiness => 'Paid by the business account';
+  String get drvTripPaidBusiness => 'Бизнес аккаунтынан төленді';
 
   @override
-  String get drvTripPaid => 'Paid';
+  String get drvTripPaid => 'Төленді';
 
   @override
-  String get drvTripConfirmCash => 'Confirm cash received';
+  String get drvTripConfirmCash => 'Қолма-қол алғанын растау';
 
   @override
-  String get drvTripCancelThisRide => 'Cancel this ride?';
+  String get drvTripCancelThisRide => 'Бұл сапардан бас тартасыз ба?';
 
   @override
   String get drvTripCancelBody =>
-      'The passenger will be told you cancelled. You can\'t cancel once they\'re on board.';
+      'Жолаушыға сіздің бас тартқаныңыз хабарланады. Олар көлікке отырғаннан кейін бас тарта алмайсыз.';
 
   @override
-  String get drvTripWhyCancel => 'Why are you cancelling?';
+  String get drvTripWhyCancel => 'Неге бас тартасыз?';
 
   @override
-  String get drvTripTellUsMore => 'Tell us more';
+  String get drvTripTellUsMore => 'Толығырақ айтыңыз';
 
   @override
-  String get drvVehNewVehicle => 'New vehicle';
+  String get drvVehNewVehicle => 'Жаңа көлік';
 
   @override
-  String get drvVehRemoveDraftQ => 'Remove this draft?';
+  String get drvVehRemoveDraftQ => 'Бұл жобаны жоясыз ба?';
 
   @override
   String drvVehRemovePlateQ(String plate) {
-    return 'Remove $plate?';
+    return '$plate жоясыз ба?';
   }
 
   @override
   String get drvVehRemoveDraftBody =>
-      'This draft vehicle and what you entered for it will be removed. You can add it again later.';
+      'Бұл жоба көлік және оған енгізгеніңіз жойылады. Кейін қайта қоса аласыз.';
 
   @override
-  String get drvVehKeep => 'Keep';
+  String get drvVehKeep => 'Қалдыру';
 
   @override
-  String get drvVehRemove => 'Remove';
+  String get drvVehRemove => 'Жою';
 
   @override
-  String get drvVehDraftRemoved => 'Draft removed.';
+  String get drvVehDraftRemoved => 'Жоба жойылды.';
 
   @override
   String drvVehPlateRemoved(String plate) {
-    return '$plate removed.';
+    return '$plate жойылды.';
   }
 
   @override
   String get drvVehCantRemove =>
-      'This vehicle can\'t be removed any more: it has been sent for review or is in use. Contact support if it should go.';
+      'Бұл көлікті енді жою мүмкін емес: ол тексеруге жіберілген немесе пайдаланылуда. Жою керек болса, қолдау қызметіне хабарласыңыз.';
 
   @override
-  String get drvVehAddVehicle => 'Add vehicle';
+  String get drvVehAddVehicle => 'Көлік қосу';
 
   @override
-  String get drvVehMyVehicles => 'My vehicles';
+  String get drvVehMyVehicles => 'Менің көліктерім';
 
   @override
-  String get drvVehLoadVehiclesError => 'Could not load your vehicles';
+  String get drvVehLoadVehiclesError => 'Көліктеріңіз жүктелмеді';
 
   @override
-  String get drvVehTryAgain => 'Try again';
+  String get drvVehTryAgain => 'Қайталау';
 
   @override
-  String get drvVehNoVehicles => 'No vehicles yet';
+  String get drvVehNoVehicles => 'Әзірге көлік жоқ';
 
   @override
   String get drvVehNoVehiclesBody =>
-      'Add the vehicle you will drive. An admin reviews it before you can use it.';
+      'Өзіңіз жүргізетін көлікті қосыңыз. Пайдаланар алдында оны әкімші тексереді.';
 
   @override
-  String get drvVehDriverRequestOne => '1 driver request';
+  String get drvVehDriverRequestOne => '1 жүргізуші сұрауы';
 
   @override
   String drvVehDriverRequests(String count) {
-    return '$count driver requests';
+    return '$count жүргізуші сұрауы';
   }
 
   @override
   String get drvVehDriverRequestsBody =>
-      'Approve or decline drivers added to your vehicles.';
+      'Көліктеріңізге қосылған жүргізушілерді мақұлдаңыз немесе бас тартыңыз.';
 
   @override
   String drvVehStatus(String status) {
-    return 'Status: $status';
+    return 'Күйі: $status';
   }
 
   @override
   String drvVehDraftNext(String step) {
-    return 'Draft · $step next';
+    return 'Жоба · келесі: $step';
   }
 
   @override
   String drvVehRemoveDraftTooltip(String plate) {
-    return 'Remove draft $plate';
+    return '$plate жобасын жою';
   }
 
   @override
-  String get drvVehAddGrantFirst => 'Add your vehicle grant first.';
+  String get drvVehAddGrantFirst => 'Алдымен көлік куәлігін қосыңыз.';
 
   @override
-  String get drvVehEnterPlate => 'Enter the plate number';
+  String get drvVehEnterPlate => 'Нөмір белгісін енгізіңіз';
 
   @override
   String drvVehGrantWrongPlate(String read, String plate) {
-    return 'This grant is for $read, not $plate. Add the grant for $plate.';
+    return 'Бұл куәлік $plate үшін емес, $read үшін. $plate куәлігін қосыңыз.';
   }
 
   @override
   String get drvVehEnterMakeModel =>
-      'Enter the make and model as they are on your grant.';
+      'Маркасы мен моделін куәлігіңіздегідей енгізіңіз.';
 
   @override
   String get drvVehUploadAllFirst =>
-      'Please upload every compulsory document before submitting.';
+      'Жібермес бұрын барлық міндетті құжаттарды жүктеңіз.';
 
   @override
   String get drvVehKeepOneService =>
-      'Keep at least one service for this vehicle.';
+      'Бұл көлік үшін кемінде бір қызмет қалдырыңыз.';
 
   @override
   String drvVehRemoveServiceQ(String service) {
-    return 'Don\'t use this vehicle for $service?';
+    return 'Бұл көлікті $service үшін пайдаланбайсыз ба?';
   }
 
   @override
   String drvVehRemoveServiceBody(String service) {
-    return 'Its $service documents won\'t be asked for. You can add $service back here later.';
+    return 'Оның $service құжаттары сұралмайды. $service қызметін кейін осы жерден қайта қоса аласыз.';
   }
 
   @override
-  String get drvVehCancel => 'Cancel';
+  String get drvVehCancel => 'Бас тарту';
 
   @override
   String drvVehRemoveService(String service) {
-    return 'Remove $service';
+    return '$service алып тастау';
   }
 
   @override
-  String get drvVehServicesTitle => 'Services for this vehicle';
+  String get drvVehServicesTitle => 'Осы көліктің қызметтері';
 
   @override
   String get drvVehServicesBody =>
-      'Take off a service you won\'t use it for: its documents are then not asked for.';
+      'Пайдаланбайтын қызметті алып тастаңыз: сонда оның құжаттары сұралмайды.';
 
   @override
   String drvVehDocOnlyFor(String document, String services) {
-    return '$document is only needed for $services. You can submit without it: $services stays off for this vehicle until it is uploaded and approved, and you will be asked for it when you go online.';
+    return '$document тек $services үшін қажет. Онсыз жібере аласыз: ол жүктеліп мақұлданғанша $services бұл көлік үшін өшірулі тұрады, ал желіге шыққанда сізден сұралады.';
   }
 
   @override
-  String get drvVehAndJoin => ' and ';
+  String get drvVehAndJoin => ' және ';
 
   @override
-  String get drvVehRemovedTitle => 'This vehicle was removed';
+  String get drvVehRemovedTitle => 'Бұл көлік жойылды';
 
   @override
   String get drvVehRemovedBody =>
-      'It is no longer on your account. Add your vehicle again or pick another one.';
+      'Ол енді аккаунтыңызда жоқ. Көлігіңізді қайта қосыңыз немесе басқасын таңдаңыз.';
 
   @override
-  String get drvVehLoadVehicleError => 'Could not load the vehicle';
+  String get drvVehLoadVehicleError => 'Көлік жүктелмеді';
 
   @override
-  String get drvVehAllStepsComplete => 'All steps complete';
+  String get drvVehAllStepsComplete => 'Барлық қадам аяқталды';
 
   @override
   String drvVehStepOf(String step, String total) {
-    return 'Step $step of $total';
+    return '$step/$total қадам';
   }
 
   @override
-  String get drvVehSaveAndContinue => 'Save and continue';
+  String get drvVehSaveAndContinue => 'Сақтап, жалғастыру';
 
   @override
-  String get drvVehYearColourTitle => 'Year and colour';
+  String get drvVehYearColourTitle => 'Жылы және түсі';
 
   @override
-  String get drvVehYearColourBody => 'As shown on the registration card.';
+  String get drvVehYearColourBody => 'Тіркеу куәлігінде көрсетілгендей.';
 
   @override
-  String get drvVehYear => 'Year';
+  String get drvVehYear => 'Жылы';
 
   @override
-  String get drvVehAddingPage1 => 'Adding page 1…';
+  String get drvVehAddingPage1 => '1-бет қосылуда…';
 
   @override
-  String get drvVehAddingPage2 => 'Adding page 2…';
+  String get drvVehAddingPage2 => '2-бет қосылуда…';
 
   @override
-  String get drvVehReadingGrant => 'Reading your grant…';
+  String get drvVehReadingGrant => 'Куәлігіңіз оқылуда…';
 
   @override
-  String get drvVehAddGrant => 'Add your vehicle grant';
+  String get drvVehAddGrant => 'Көлік куәлігін қосыңыз';
 
   @override
   String get drvVehAddGrantBody =>
-      'The vehicle grant (geran kenderaan) or MyJPJ e-VOC. We read the plate, make and model, year and owner from it. If you started registering this vehicle before, you will carry on where you stopped.';
+      'Көлік куәлігі (geran kenderaan) немесе MyJPJ e-VOC. Одан нөмір белгісін, маркасы мен моделін, жылын және иесін оқимыз. Бұл көлікті бұрын тіркей бастаған болсаңыз, тоқтаған жеріңізден жалғастырасыз.';
 
   @override
   String get drvVehGrantPhotoHint =>
-      'Take a photo of each page (up to 2) or upload the PDF, in good light so every line can be read.';
+      'Әр беттің (2-ге дейін) суретін түсіріңіз немесе PDF жүктеңіз, әр жол оқылуы үшін жақсы жарықта.';
 
   @override
-  String get drvVehIsThisPlate => 'Is this your plate?';
+  String get drvVehIsThisPlate => 'Бұл сіздің нөмір белгіңіз бе?';
 
   @override
-  String get drvVehCouldntReadPlate => 'We couldn\'t read the plate';
+  String get drvVehCouldntReadPlate => 'Нөмір белгісін оқи алмадық';
 
   @override
   String get drvVehPlateReadBody =>
-      'Read from your vehicle grant. The make and model come from it too.';
+      'Көлік куәлігіңізден оқылды. Маркасы мен моделі де одан алынады.';
 
   @override
   String get drvVehPlateTypeBody =>
-      'Type the plate number as it is on your grant, or add a clearer photo.';
+      'Нөмір белгісін куәлігіңіздегідей енгізіңіз немесе анығырақ сурет қосыңыз.';
 
   @override
-  String get drvVehPlateNumber => 'Plate number';
+  String get drvVehPlateNumber => 'Нөмір белгісі';
 
   @override
-  String get drvVehFromGrant => 'From your vehicle grant';
+  String get drvVehFromGrant => 'Көлік куәлігіңізден';
 
   @override
-  String get drvVehContinue => 'Continue';
+  String get drvVehContinue => 'Жалғастыру';
 
   @override
-  String get drvVehAddGrantAgain => 'Add the grant again';
+  String get drvVehAddGrantAgain => 'Куәлікті қайта қосу';
 
   @override
-  String get drvVehMakeModel => 'Make and model';
+  String get drvVehMakeModel => 'Маркасы мен моделі';
 
   @override
   String get drvVehMakeModelNoGrant =>
-      'They come from your vehicle grant. Add it to carry on.';
+      'Олар көлік куәлігіңізден алынады. Жалғастыру үшін оны қосыңыз.';
 
   @override
-  String get drvVehAsOnGrant => 'As on your vehicle grant.';
+  String get drvVehAsOnGrant => 'Көлік куәлігіңіздегідей.';
 
   @override
-  String get drvVehAsRegistered => 'As registered for this vehicle.';
+  String get drvVehAsRegistered => 'Бұл көлік үшін тіркелгендей.';
 
   @override
   String get drvVehCouldntReadMakeModel =>
-      'We couldn\'t read them from your grant. Type them as they are on it.';
+      'Оларды куәлігіңізден оқи алмадық. Куәліктегідей енгізіңіз.';
 
   @override
-  String get drvVehAddGrantToConfirm => 'Add your grant to confirm it';
+  String get drvVehAddGrantToConfirm => 'Растау үшін куәлігіңізді қосыңыз';
 
   @override
-  String get drvVehMake => 'Make';
+  String get drvVehMake => 'Маркасы';
 
   @override
-  String get drvVehModel => 'Model';
+  String get drvVehModel => 'Моделі';
 
   @override
-  String get drvVehPhotosTitle => 'Photos of the vehicle';
+  String get drvVehPhotosTitle => 'Көліктің суреттері';
 
   @override
   String get drvVehPhotosBody =>
-      'One from each side: front, left, right and back, with the plate readable at the front or back.';
+      'Әр жағынан біреуден: алды, сол жағы, оң жағы және арты; нөмір белгісі алдында немесе артында оқылатын болсын.';
 
   @override
-  String get drvVehPhotoFront => 'Front';
+  String get drvVehPhotoFront => 'Алды';
 
   @override
-  String get drvVehPhotoLeft => 'Left';
+  String get drvVehPhotoLeft => 'Сол жағы';
 
   @override
-  String get drvVehPhotoRight => 'Right';
+  String get drvVehPhotoRight => 'Оң жағы';
 
   @override
-  String get drvVehPhotoBack => 'Back';
+  String get drvVehPhotoBack => 'Арты';
 
   @override
-  String get drvVehAddAllPhotos => 'Add all four photos';
+  String get drvVehAddAllPhotos => 'Төрт суретті де қосыңыз';
 
   @override
-  String get drvVehOwnerTitle => 'Who owns the vehicle?';
+  String get drvVehOwnerTitle => 'Көліктің иесі кім?';
 
   @override
-  String get drvVehOwnerBody =>
-      'The registered owner, as on the registration card.';
+  String get drvVehOwnerBody => 'Тіркеу куәлігіндегідей тіркелген иесі.';
 
   @override
-  String get drvVehOwnQ => 'Is this your own vehicle?';
+  String get drvVehOwnQ => 'Бұл өз көлігіңіз бе?';
 
   @override
-  String get drvVehOwnYes => 'It\'s my own vehicle';
+  String get drvVehOwnYes => 'Өз көлігім';
 
   @override
-  String get drvVehOwnNo => 'It\'s someone else\'s';
+  String get drvVehOwnNo => 'Басқа біреудікі';
 
   @override
-  String get drvVehOwnerName => 'Owner\'s name';
+  String get drvVehOwnerName => 'Иесінің аты';
 
   @override
-  String get drvVehOwnerPhone => 'Owner\'s phone';
+  String get drvVehOwnerPhone => 'Иесінің телефоны';
 
   @override
-  String get drvVehOwnerId => 'Owner\'s ID number';
+  String get drvVehOwnerId => 'Иесінің куәлік нөмірі';
 
   @override
-  String get drvVehSelectOption => 'Select an option to continue';
+  String get drvVehSelectOption => 'Жалғастыру үшін нұсқаны таңдаңыз';
 
   @override
-  String get drvVehDocsTitle => 'Vehicle documents';
+  String get drvVehDocsTitle => 'Көлік құжаттары';
 
   @override
   String get drvVehDocsBody =>
-      'Tap each document to upload it. Every compulsory one is needed before you can submit.';
+      'Жүктеу үшін әр құжатты басыңыз. Жіберу үшін барлық міндетті құжат қажет.';
 
   @override
-  String get drvVehVehicleAge => 'Vehicle age';
+  String get drvVehVehicleAge => 'Көліктің жасы';
 
   @override
   String drvVehMadeYear(String year) {
-    return 'Made $year';
+    return 'Шығарылған $year';
   }
 
   @override
-  String get drvVehRequiredDocs => 'Required vehicle documents';
+  String get drvVehRequiredDocs => 'Қажетті көлік құжаттары';
 
   @override
-  String get drvVehSubmitForReview => 'Submit for review';
+  String get drvVehSubmitForReview => 'Тексеруге жіберу';
 
   @override
-  String get drvVehUploadEveryDoc => 'Upload every compulsory document';
+  String get drvVehUploadEveryDoc => 'Барлық міндетті құжатты жүктеңіз';
 
   @override
-  String get drvVehPermit => 'Permit';
+  String get drvVehPermit => 'Рұқсат';
 
   @override
   String get drvVehPermitBody =>
-      'The permits for this vehicle, to show when asked';
+      'Сұралғанда көрсету үшін осы көліктің рұқсаттары';
 
   @override
   String get drvVehReuploadHint =>
-      'A rejected or expired document can be uploaded again here.';
+      'Қабылданбаған немесе мерзімі өткен құжатты осы жерде қайта жүктеуге болады.';
 
   @override
-  String get drvVehDone => 'Done';
+  String get drvVehDone => 'Дайын';
 
   @override
   String drvVehHandBackQ(String plate) {
-    return 'Hand back $plate?';
+    return '$plate қайтарасыз ба?';
   }
 
   @override
   String get drvVehHandBackBody =>
-      'You stop driving this vehicle, so another assigned driver can take it.';
+      'Бұл көлікті жүргізуді тоқтатасыз, сонда тағайындалған басқа жүргізуші оны ала алады.';
 
   @override
-  String get drvVehHandBack => 'Hand back';
+  String get drvVehHandBack => 'Қайтару';
 
   @override
-  String get drvVehCouldntLoadVehicles => 'Couldn\'t load your vehicles';
+  String get drvVehCouldntLoadVehicles => 'Көліктеріңіз жүктелмеді';
 
   @override
-  String get drvVehLoading => 'Loading…';
+  String get drvVehLoading => 'Жүктелуде…';
 
   @override
-  String get drvVehRetry => 'Retry';
+  String get drvVehRetry => 'Қайталау';
 
   @override
   String get drvVehPickerNoVehicles =>
-      'No vehicles yet. Add yours, or ask an admin to assign you to one.';
+      'Әзірге көлік жоқ. Өз көлігіңізді қосыңыз немесе әкімшіден сізді көлікке тағайындауды сұраңыз.';
 
   @override
-  String get drvVehServices => 'Services';
+  String get drvVehServices => 'Қызметтер';
 
   @override
-  String get drvVehChange => 'Change';
+  String get drvVehChange => 'Өзгерту';
 
   @override
-  String get drvVehNoVehicleSelected => 'No vehicle selected';
+  String get drvVehNoVehicleSelected => 'Көлік таңдалмаған';
 
   @override
-  String get drvVehSelect => 'Select';
+  String get drvVehSelect => 'Таңдау';
 
   @override
-  String get drvVehDriving => 'Driving';
+  String get drvVehDriving => 'Жүргізілуде';
 
   @override
-  String get drvVehVehicle => 'Vehicle';
+  String get drvVehVehicle => 'Көлік';
 
   @override
-  String get drvVehChooseVehicle => 'Choose a vehicle';
+  String get drvVehChooseVehicle => 'Көлік таңдаңыз';
 
   @override
   String get drvVehOneDriverAtATime =>
-      'Only one driver can use a vehicle at a time.';
+      'Бір көлікті бір уақытта тек бір жүргізуші пайдалана алады.';
 
   @override
-  String get drvVehSearchPlateModel => 'Search plate or model';
+  String get drvVehSearchPlateModel => 'Нөмір немесе модель бойынша іздеу';
 
   @override
-  String get drvVehAddOrFinish => 'Add a vehicle or finish setting one up';
+  String get drvVehAddOrFinish => 'Көлік қосыңыз немесе баптауды аяқтаңыз';
 
   @override
-  String get drvVehSetByGetRide => 'Set by GET.ride';
+  String get drvVehSetByGetRide => 'GET.ride белгілеген';
 
   @override
-  String get drvVehServiceLabel => 'Vehicle service *';
+  String get drvVehServiceLabel => 'Көлік қызметі *';
 
   @override
   String get drvVehServiceHelper =>
-      'The jobs this vehicle takes. GET.ride checks it at review. When the make & model has a service set by GET.ride, it is filled in for you.';
+      'Бұл көлік алатын тапсырыстар. GET.ride оны тексеру кезінде қарайды. Марка мен модельге GET.ride қызмет белгілеген болса, ол сіз үшін толтырылады.';
 
   @override
   String drvVehServiceFromMakeModel(String service) {
-    return '$service · from make & model';
+    return '$service · марка мен модельден';
   }
 
   @override
   String drvVehAgeYearsOld(String label, String years) {
-    return '$label: $years years old';
+    return '$label: $years жыл';
   }
 
   @override
   String get drvVehAgePausedBody =>
-      'You can carry on. The other services work with this vehicle; the paused one turns on when you add a newer vehicle later.';
+      'Жалғастыра аласыз. Басқа қызметтер бұл көлікпен жұмыс істейді; тоқтатылғаны кейін жаңарақ көлік қосқанда қосылады.';
 
   @override
-  String get drvVehAgeRemindBody =>
-      'We remind you a year before a limit is reached.';
+  String get drvVehAgeRemindBody => 'Шекке жетуден бір жыл бұрын еске саламыз.';
 
   @override
-  String get drvVehPermitsTitle => 'Vehicle permits';
+  String get drvVehPermitsTitle => 'Көлік рұқсаттары';
 
   @override
   String get drvVehPermitsBody =>
-      'You don\'t upload these; we tell you when each one is ready.';
+      'Бұларды сіз жүктемейсіз; әрқайсысы дайын болғанда хабарлаймыз.';
 
   @override
-  String get drvVehDriverRequestsTitle => 'Driver requests';
+  String get drvVehDriverRequestsTitle => 'Жүргізуші сұраулары';
 
   @override
-  String get drvVehNoDriverRequests => 'No driver requests';
+  String get drvVehNoDriverRequests => 'Жүргізуші сұраулары жоқ';
 
   @override
   String get drvVehNoDriverRequestsBody =>
-      'When someone is added as a driver of your vehicle, their request appears here for you to approve or decline.';
+      'Біреу көлігіңіздің жүргізушісі ретінде қосылғанда, оның сұрауы мақұлдау немесе бас тарту үшін осында шығады.';
 
   @override
   String drvVehCanNowDriveYours(String name) {
-    return '$name can now drive your vehicle.';
+    return '$name енді көлігіңізді жүргізе алады.';
   }
 
   @override
   String drvVehCanNowDrivePlate(String name, String plate) {
-    return '$name can now drive $plate.';
+    return '$name енді $plate көлігін жүргізе алады.';
   }
 
   @override
   String drvVehDeclinedDriver(String name) {
-    return 'Declined $name.';
+    return '$name сұрауынан бас тартылды.';
   }
 
   @override
-  String get drvVehNotYourVehicle => 'That vehicle isn\'t registered to you.';
+  String get drvVehNotYourVehicle => 'Бұл көлік сізге тіркелмеген.';
 
   @override
-  String get drvVehCouldntSave => 'Couldn\'t save. Try again.';
+  String get drvVehCouldntSave => 'Сақталмады. Қайталап көріңіз.';
 
   @override
-  String get drvVehWantsToDriveYours => 'Wants to drive your vehicle';
+  String get drvVehWantsToDriveYours => 'Көлігіңізді жүргізгісі келеді';
 
   @override
   String drvVehWantsToDrive(String vehicle) {
-    return 'Wants to drive $vehicle';
+    return '$vehicle көлігін жүргізгісі келеді';
   }
 
   @override
-  String get drvVehDecline => 'Decline';
+  String get drvVehDecline => 'Бас тарту';
 
   @override
-  String get drvVehApprove => 'Approve';
+  String get drvVehApprove => 'Мақұлдау';
 
   @override
-  String get drvVehDriverPermit => 'Driver permit';
+  String get drvVehDriverPermit => 'Жүргізуші рұқсаты';
 
   @override
-  String get drvVehPermitWaiting => 'Your permit is waiting for approval';
+  String get drvVehPermitWaiting => 'Рұқсатыңыз мақұлдауды күтуде';
 
   @override
-  String get drvVehNoPermit => 'No taxi driver permit uploaded';
+  String get drvVehNoPermit => 'Такси жүргізушісінің рұқсаты жүктелмеген';
 
   @override
   String get drvVehPermitShowsOnceApproved =>
-      'Your permit shows here, with Start pickup, once an admin approves your partner account.';
+      'Әкімші серіктес аккаунтыңызды мақұлдағанда рұқсатыңыз «Отырғызуды бастау» түймесімен бірге осында шығады.';
 
   @override
-  String get drvVehUpdateDocuments => 'Update documents';
+  String get drvVehUpdateDocuments => 'Құжаттарды жаңарту';
 
   @override
-  String get drvVehDriverPermitCaps => 'DRIVER PERMIT';
+  String get drvVehDriverPermitCaps => 'ЖҮРГІЗУШІ РҰҚСАТЫ';
 
   @override
   String get drvVehPermitIntro =>
-      'Review your active permit details below, then start your pickup when you\'re ready to drive.';
+      'Төменде белсенді рұқсат мәліметтерін қарап шығыңыз, жүргізуге дайын болғанда отырғызуды бастаңыз.';
 
   @override
   String get drvVehUploadPermitHint =>
-      'Upload your permit with your partner documents to show it here.';
+      'Осында көрсетілуі үшін рұқсатыңызды серіктес құжаттарымен бірге жүктеңіз.';
 
   @override
   String drvVehTaxiPermitCompany(String company) {
-    return 'TAXI DRIVER PERMIT · $company';
+    return 'ТАКСИ ЖҮРГІЗУШІСІНІҢ РҰҚСАТЫ · $company';
   }
 
   @override
-  String get drvVehVerified => 'VERIFIED';
+  String get drvVehVerified => 'РАСТАЛҒАН';
 
   @override
-  String get drvVehIcNo => 'IC no.';
+  String get drvVehIcNo => 'Куәлік нөмірі';
 
   @override
-  String get drvVehPermitNo => 'Permit no.';
+  String get drvVehPermitNo => 'Рұқсат нөмірі';
 
   @override
-  String get drvVehClass => 'Class';
+  String get drvVehClass => 'Санаты';
 
   @override
-  String get drvVehValidFrom => 'Valid from';
+  String get drvVehValidFrom => 'Жарамды басталуы';
 
   @override
-  String get drvVehValidTo => 'Valid to';
+  String get drvVehValidTo => 'Жарамды мерзімі';
 
   @override
-  String get drvVehAddress => 'Address';
+  String get drvVehAddress => 'Мекенжай';
 
   @override
-  String get drvVehScanToVerify => 'SCAN TO VERIFY';
+  String get drvVehScanToVerify => 'ТЕКСЕРУ ҮШІН СКАНЕРЛЕҢІЗ';
 
   @override
   String get drvVehScanBody =>
-      'Authorities can scan this to check your permit number, IC, vehicle and expiry.';
+      'Уәкілетті органдар рұқсат нөміріңізді, куәлігіңізді, көлігіңізді және мерзімін тексеру үшін мұны сканерлей алады.';
 
   @override
   String drvVehReviewStatus(String status) {
-    return 'Review: $status';
+    return 'Тексеру: $status';
   }
 
   @override
-  String get drvVehExpiredDayAgo => 'Expired 1 day ago';
+  String get drvVehExpiredDayAgo => '1 күн бұрын мерзімі өтті';
 
   @override
   String drvVehExpiredDaysAgo(String days) {
-    return 'Expired $days days ago';
+    return '$days күн бұрын мерзімі өтті';
   }
 
   @override
-  String get drvVehExpiresToday => 'Expires today';
+  String get drvVehExpiresToday => 'Бүгін мерзімі бітеді';
 
   @override
-  String get drvVehExpiresInDay => 'Expires in 1 day';
+  String get drvVehExpiresInDay => '1 күннен кейін мерзімі бітеді';
 
   @override
   String drvVehExpiresInDays(String days) {
-    return 'Expires in $days days';
+    return '$days күннен кейін мерзімі бітеді';
   }
 
   @override
-  String get drvVehReadyToDrive => 'Ready to drive';
+  String get drvVehReadyToDrive => 'Жүргізуге дайын';
 
   @override
-  String get drvVehNoVehicleYet => 'No vehicle selected yet';
+  String get drvVehNoVehicleYet => 'Әзірге көлік таңдалмаған';
 
   @override
   String drvVehDrivingPlate(String plate) {
-    return 'Driving $plate';
+    return '$plate жүргізілуде';
   }
 
   @override
-  String get drvVehStartPickup => 'Start Pickup';
+  String get drvVehStartPickup => 'Отырғызуды бастау';
 
   @override
-  String get drvVehViewPermit => 'View uploaded permit';
+  String get drvVehViewPermit => 'Жүктелген рұқсатты көру';
 
   @override
   String get drvVehMeterDigital => 'Meter Digital';
 
   @override
-  String get drvVehIcMismatch => 'IC number mismatch';
+  String get drvVehIcMismatch => 'Куәлік нөмірі сәйкес емес';
 
   @override
-  String get drvVehPermitExpired => 'Permit expired';
+  String get drvVehPermitExpired => 'Рұқсат мерзімі өтті';
 
   @override
-  String get drvVehVehicleMismatch => 'Vehicle mismatch';
+  String get drvVehVehicleMismatch => 'Көлік сәйкес емес';
 
   @override
-  String get drvVehClose => 'Close';
+  String get drvVehClose => 'Жабу';
 
   @override
-  String get drvVehChooseVehicleBtn => 'Choose vehicle';
+  String get drvVehChooseVehicleBtn => 'Көлік таңдау';
 
   @override
-  String get drvVehMyPermit => 'My permit';
+  String get drvVehMyPermit => 'Менің рұқсатым';
 
   @override
-  String get drvVehLoadPermitsError => 'Could not load your permits';
+  String get drvVehLoadPermitsError => 'Рұқсаттарыңыз жүктелмеді';
 
   @override
-  String get drvVehNoPermits => 'No permits';
+  String get drvVehNoPermits => 'Рұқсат жоқ';
 
   @override
   String get drvVehNoPermitsBody =>
-      'No permit is needed for your vehicle where it is registered.';
+      'Көлігіңіз тіркелген жерде рұқсат қажет емес.';
 
   @override
-  String get drvVehOwnPermits => 'Your own permits';
+  String get drvVehOwnPermits => 'Өз рұқсаттарыңыз';
 
   @override
   String get drvVehShowOfficer =>
-      'Show it to an enforcement officer when asked.';
+      'Сұралғанда тексеруші қызметкерге көрсетіңіз.';
 
   @override
   String drvVehTemporaryPass(String date) {
-    return 'Temporary pass until $date · no permit shown to passengers';
+    return '$date дейін уақытша рұқсатнама · жолаушыларға рұқсат көрсетілмейді';
   }
 
   @override
-  String get drvVehContactSupport => 'Contact support';
+  String get drvVehContactSupport => 'Қолдау қызметіне хабарласу';
 
   @override
   String get drvVehRequestSent =>
-      'Request sent. You\'ll be notified when GET.ride has acted on it.';
+      'Сұрау жіберілді. GET.ride шара қолданғанда хабарланады.';
 
   @override
   String drvVehRequestedOn(String date) {
-    return 'Requested on $date · waiting for GET.ride';
+    return '$date күні сұралды · GET.ride күтілуде';
   }
 
   @override
-  String get drvVehRequestPermit => 'Request permit';
+  String get drvVehRequestPermit => 'Рұқсат сұрау';
 
   @override
   String drvVehRequestNamed(String permit) {
-    return 'Request $permit';
+    return '$permit сұрау';
   }
 
   @override
   String drvVehRequestBody(String permit) {
-    return 'GET.ride will be asked for the $permit. They can give you a temporary exemption or upload the permit. You\'ll be notified.';
+    return 'GET.ride-тан $permit сұралады. Олар сізге уақытша босату бере алады немесе рұқсатты жүктей алады. Сізге хабарланады.';
   }
 
   @override
   String drvVehRequestBodyPlate(String permit, String plate) {
-    return 'GET.ride will be asked for the $permit for $plate. They can give you a temporary exemption or upload the permit. You\'ll be notified.';
+    return 'GET.ride-тан $plate үшін $permit сұралады. Олар сізге уақытша босату бере алады немесе рұқсатты жүктей алады. Сізге хабарланады.';
   }
 
   @override
-  String get drvVehNoteOptional => 'Note (optional)';
+  String get drvVehNoteOptional => 'Ескертпе (міндетті емес)';
 
   @override
-  String get drvVehSendRequest => 'Send request';
+  String get drvVehSendRequest => 'Сұрау жіберу';
 
   @override
-  String get drvVehNoteExpired => 'expired';
+  String get drvVehNoteExpired => 'мерзімі өткен';
 
   @override
-  String get drvVehNoteBypass => 'bypass';
+  String get drvVehNoteBypass => 'босату';
 
   @override
-  String get drvVehNoteExpiring => 'expiring';
+  String get drvVehNoteExpiring => 'мерзімі бітуде';
 
   @override
-  String get drvVehServicesPage => 'Services';
+  String get drvVehServicesPage => 'Қызметтер';
 
   @override
-  String get drvVehNoDeliveryServices => 'No delivery services for this car.';
+  String get drvVehNoDeliveryServices =>
+      'Бұл көлік үшін жеткізу қызметтері жоқ.';
 
   @override
-  String get drvVehNoRideServices => 'No ride services for this car.';
+  String get drvVehNoRideServices => 'Бұл көлік үшін сапар қызметтері жоқ.';
 
   @override
   String drvVehPremiumCanTake(String service) {
-    return 'You can take $service requests';
+    return '$service тапсырыстарын ала аласыз';
   }
 
   @override
   String drvVehPremiumNotYet(String service) {
-    return 'You don\'t qualify for $service yet';
+    return 'Сіз әлі $service талаптарына сай емессіз';
   }
 
   @override
   String drvVehPremiumMeetsRules(String service) {
-    return 'Your car, rating and trips meet the $service rules here.';
+    return 'Көлігіңіз, рейтингіңіз және сапарларыңыз мұндағы $service талаптарына сай.';
   }
 
   @override
   String drvVehPremiumNoRules(String service) {
-    return 'No $service rules apply here.';
+    return 'Мұнда $service талаптары қолданылмайды.';
   }
 
   @override
-  String get drvVehChangeCar => 'Change car';
+  String get drvVehChangeCar => 'Көлікті ауыстыру';
 
   @override
   String drvVehUploadDoc(String document) {
-    return 'Upload $document';
+    return '$document жүктеу';
   }
 
   @override
   String drvVehLockUntil(String lock, String date) {
-    return '$lock until $date';
+    return '$date дейін $lock';
   }
 
   @override
-  String get drvVehChooseCarTitle => 'Choose the car you are driving';
+  String get drvVehChooseCarTitle => 'Жүргізіп жүрген көлігіңізді таңдаңыз';
 
   @override
   String get drvVehChooseCarBody =>
-      'Services are kept for each car. Choose one to see what it can take.';
+      'Қызметтер әр көлік үшін бөлек сақталады. Нені ала алатынын көру үшін біреуін таңдаңыз.';
 
   @override
-  String get drvVehChooseCar => 'Choose a car';
+  String get drvVehChooseCar => 'Көлік таңдаңыз';
 
   @override
-  String get drvVehCouldntDoThat => 'Couldn\'t do that. Try again.';
+  String get drvVehCouldntDoThat =>
+      'Мұны орындау мүмкін болмады. Қайталап көріңіз.';
 
   @override
-  String get drvVehStandGroups => 'Stand groups';
+  String get drvVehStandGroups => 'Тұрақ топтары';
 
   @override
   String get drvVehStandGroupsIntro =>
-      'Taxi stands, hotels, malls and terminals send their customers to the drivers of a group. Ask to join the ones where you work; you get their orders once approved.';
+      'Такси тұрақтары, қонақүйлер, сауда орталықтары мен терминалдар өз клиенттерін топ жүргізушілеріне жібереді. Жұмыс істейтін жерлеріңіздегі топтарға қосылуды сұраңыз; мақұлданғанда олардың тапсырыстарын аласыз.';
 
   @override
-  String get drvVehNoGroups => 'No groups to join yet';
+  String get drvVehNoGroups => 'Әзірге қосылатын топ жоқ';
 
   @override
-  String get drvVehSearchGroups => 'Search groups';
+  String get drvVehSearchGroups => 'Топтарды іздеу';
 
   @override
   String drvVehWaitingFor(String approver) {
-    return 'Waiting for $approver.';
+    return '$approver күтілуде.';
   }
 
   @override
-  String get drvVehAskedToJoin => 'Asked to join';
+  String get drvVehAskedToJoin => 'Қосылуды сұрадыңыз';
 
   @override
-  String get drvVehAskToJoin => 'Ask to join';
+  String get drvVehAskToJoin => 'Қосылуды сұрау';
 
   @override
-  String get drvVehRequestWithdrawn => 'Request withdrawn';
+  String get drvVehRequestWithdrawn => 'Сұрау қайтарылды';
 
   @override
-  String get drvVehWithdraw => 'Withdraw';
+  String get drvVehWithdraw => 'Қайтару';
 
   @override
-  String get drvVehLeftGroup => 'Left the group';
+  String get drvVehLeftGroup => 'Топтан шықтыңыз';
 
   @override
-  String get drvVehLeave => 'Leave';
+  String get drvVehLeave => 'Шығу';
 
   @override
-  String get drvCityPostWhereStarts => 'Where the trip starts';
+  String get drvCityPostWhereStarts => 'Сапар басталатын жер';
 
   @override
-  String get drvCityPostWhereEnds => 'Where the trip ends';
+  String get drvCityPostWhereEnds => 'Сапар аяқталатын жер';
 
   @override
   String get drvCityPostNoRoad =>
-      'Couldn\'t find a road between them. Pick the places again.';
+      'Олардың арасынан жол табылмады. Орындарды қайта таңдаңыз.';
 
   @override
-  String get drvCityPostTimeToLeave => 'Time to leave';
+  String get drvCityPostTimeToLeave => 'Шығу уақыты';
 
   @override
-  String get drvCityPostMeetingPoint => 'Meeting point';
+  String get drvCityPostMeetingPoint => 'Кездесу орны';
 
   @override
   String drvCityPostWhenAtPlace(String place) {
-    return 'When you are at $place';
+    return '$place орнында болғаныңызда';
   }
 
   @override
   String get drvCityPostPointLimit =>
-      'A meeting point is up to 4 hours after leaving.';
+      'Кездесу орны шыққаннан кейін 4 сағатқа дейін болуы мүмкін.';
 
   @override
-  String get drvCityPostPickEnds => 'Pick where the trip starts and ends.';
+  String get drvCityPostPickEnds =>
+      'Сапар басталатын және аяқталатын жерді таңдаңыз.';
 
   @override
-  String get drvCityPostPickAgain => 'Pick the places again.';
+  String get drvCityPostPickAgain => 'Орындарды қайта таңдаңыз.';
 
   @override
-  String get drvCityPostPickDay => 'Pick the day you leave.';
+  String get drvCityPostPickDay => 'Шығатын күнді таңдаңыз.';
 
   @override
-  String get drvCityPostLeadTime => 'Leave at least 1 hour from now.';
+  String get drvCityPostLeadTime =>
+      'Қазірден кемінде 1 сағаттан кейін шығыңыз.';
 
   @override
   String drvCityPostAheadDays(String days) {
-    return 'Post up to $days days ahead.';
+    return '$days күн алдын ала дейін жариялаңыз.';
   }
 
   @override
-  String get drvCityPostAddPointProblem => 'Add a meeting point.';
+  String get drvCityPostAddPointProblem => 'Кездесу орнын қосыңыз.';
 
   @override
-  String get drvCityPostPriceSeatProblem => 'Price a seat.';
+  String get drvCityPostPriceSeatProblem => 'Орын бағасын белгілеңіз.';
 
   @override
-  String get drvCityPostRepeatUntilProblem => 'Pick the last day to repeat.';
+  String get drvCityPostRepeatUntilProblem =>
+      'Қайталаудың соңғы күнін таңдаңыз.';
 
   @override
   String drvCityPostPostedMany(String count) {
-    return 'Posted $count trips.';
+    return '$count сапар жарияланды.';
   }
 
   @override
   String drvCityPostSkipped(String count) {
-    return '$count skipped: you had another trip then.';
+    return '$count өткізілді: ол уақытта басқа сапарыңыз болды.';
   }
 
   @override
   String get drvCityPostPosted =>
-      'Trip posted. Riders can book your seats now.';
+      'Сапар жарияланды. Жолаушылар енді орындарыңызды брондай алады.';
 
   @override
-  String get drvCityPostPick => 'Pick';
+  String get drvCityPostPick => 'Таңдау';
 
   @override
-  String get drvCityPostATrip => 'Post a trip';
+  String get drvCityPostATrip => 'Сапар жариялау';
 
   @override
-  String get drvCityPostFromCity => 'From city';
+  String get drvCityPostFromCity => 'Шығатын қала';
 
   @override
-  String get drvCityPostToCity => 'To city';
+  String get drvCityPostToCity => 'Баратын қала';
 
   @override
-  String get drvCityPostCantPost => 'Can\'t post this trip';
+  String get drvCityPostCantPost => 'Бұл сапарды жариялау мүмкін емес';
 
   @override
-  String get drvCityPostLeaving => 'Leaving';
+  String get drvCityPostLeaving => 'Шығу';
 
   @override
-  String get drvCityPostDate => 'Date';
+  String get drvCityPostDate => 'Күні';
 
   @override
-  String get drvCityPostMeetingPoints => 'Meeting points';
+  String get drvCityPostMeetingPoints => 'Кездесу орындары';
 
   @override
   String drvCityPostPointAfter(String minutes, String place) {
-    return '+$minutes min  $place';
+    return '+$minutes мин  $place';
   }
 
   @override
   String drvCityPostRemovePlace(String place) {
-    return 'Remove $place';
+    return '$place жою';
   }
 
   @override
-  String get drvCityPostAddPoint => 'Add a meeting point';
+  String get drvCityPostAddPoint => 'Кездесу орнын қосу';
 
   @override
-  String get drvCityPostWomenOnly => 'Women only';
+  String get drvCityPostWomenOnly => 'Тек әйелдер';
 
   @override
-  String get drvCityPostRepeat => 'Repeat this trip';
+  String get drvCityPostRepeat => 'Бұл сапарды қайталау';
 
   @override
-  String get drvCityPostLastDay => 'Last day';
+  String get drvCityPostLastDay => 'Соңғы күн';
 
   @override
   String drvCityPostRepeatHelper(String weeks, String trips) {
-    return 'Up to $weeks weeks; $trips trips';
+    return '$weeks аптаға дейін; $trips сапар';
   }
 
   @override
-  String get drvCityPostTakeParcels => 'Take parcels in the boot';
+  String get drvCityPostTakeParcels => 'Жүксалғышта сәлемдеме алу';
 
   @override
-  String get drvCityPostParcelSlots => 'Parcel slots';
+  String get drvCityPostParcelSlots => 'Сәлемдеме орындары';
 
   @override
   String drvCityPostUpTo(String count) {
-    return 'Up to $count';
+    return '$count дейін';
   }
 
   @override
-  String get drvCityPostPriceParcel => 'Price a parcel';
+  String get drvCityPostPriceParcel => 'Сәлемдеме бағасы';
 
   @override
   String drvCityPostMoneyRange(String low, String high) {
-    return '$low to $high';
+    return '$low – $high';
   }
 
   @override
-  String get drvCityPostInstant => 'Instant booking';
+  String get drvCityPostInstant => 'Жедел брондау';
 
   @override
-  String get drvCityPostIApprove => 'I approve riders';
+  String get drvCityPostIApprove => 'Жолаушыларды өзім мақұлдаймын';
 
   @override
-  String get drvCityPostInstantFixed => 'Riders book at once here.';
+  String get drvCityPostInstantFixed => 'Мұнда жолаушылар бірден брондайды.';
 
   @override
-  String get drvCityPostApproveFixed => 'You approve each rider here.';
+  String get drvCityPostApproveFixed => 'Мұнда әр жолаушыны сіз мақұлдайсыз.';
 
   @override
-  String get drvCityPostFreeSeats => 'Free seats';
+  String get drvCityPostFreeSeats => 'Бос орындар';
 
   @override
-  String get drvCityPostSeatsHint => 'Up to the seats in your car';
+  String get drvCityPostSeatsHint => 'Көлігіңіздегі орын санына дейін';
 
   @override
-  String get drvCityPostPriceSeat => 'Price a seat';
+  String get drvCityPostPriceSeat => 'Орын бағасы';
 
   @override
-  String get drvCityPostLuggage => 'Luggage room';
+  String get drvCityPostLuggage => 'Жүк орны';
 
   @override
-  String get drvCityPostSmallBags => 'Small bags only';
+  String get drvCityPostSmallBags => 'Тек шағын сөмкелер';
 
   @override
-  String get drvCityPostSuitcase => '1 suitcase each';
+  String get drvCityPostSuitcase => 'Әрқайсысына 1 чемодан';
 
   @override
-  String get drvCityPostIfFull => 'If every seat is booked';
+  String get drvCityPostIfFull => 'Барлық орын брондалса';
 
   @override
-  String get drvCityLess => 'Less';
+  String get drvCityLess => 'Азайту';
 
   @override
-  String get drvCityMore => 'More';
+  String get drvCityMore => 'Көбейту';
 
   @override
-  String get drvCityPostSellTitle => 'Post a trip and sell seats';
+  String get drvCityPostSellTitle => 'Сапар жариялап, орын сатыңыз';
 
   @override
   String get drvCityPostSellBody =>
-      'Going to another city anyway? Post the trip; riders book seats and pay per seat.';
+      'Бәрібір басқа қалаға бара жатырсыз ба? Сапарды жариялаңыз; жолаушылар орын брондап, әр орын үшін төлейді.';
 
   @override
-  String get drvCityNoPostedTitle => 'No posted trips yet';
+  String get drvCityNoPostedTitle => 'Әзірге жарияланған сапар жоқ';
 
   @override
   String get drvCityNoPostedBody =>
-      'Your posted trips and their riders show here.';
+      'Жарияланған сапарларыңыз бен олардың жолаушылары осында шығады.';
 
   @override
   String drvCityRequestCountOne(String count) {
-    return '$count request';
+    return '$count сұрау';
   }
 
   @override
   String drvCityRequestCountMany(String count) {
-    return '$count requests';
+    return '$count сұрау';
   }
 
   @override
@@ -3940,70 +3952,71 @@ class AppLocalizationsKk extends AppLocalizations {
     String total,
     String price,
   ) {
-    return '$when · $booked of $total seats booked · $price a seat';
+    return '$when · $total орынның $booked брондалған · бір орын $price';
   }
 
   @override
-  String get drvCitySeatDeclineTitle => 'Decline this request?';
+  String get drvCitySeatDeclineTitle => 'Бұл сұраудан бас тартасыз ба?';
 
   @override
   String drvCitySeatDeclineBody(String rider) {
-    return '$rider is told, and any fare held goes back to them.';
+    return '$rider хабардар етіледі, ал ұсталған кез келген ақы оған қайтарылады.';
   }
 
   @override
-  String get drvCityKeep => 'Keep';
+  String get drvCityKeep => 'Қалдыру';
 
   @override
-  String get drvCityDecline => 'Decline';
+  String get drvCityDecline => 'Бас тарту';
 
   @override
   String get drvCitySeatTripFinished =>
-      'Trip finished. In-app fares are paid to you less commission.';
+      'Сапар аяқталды. Қолданбадағы төлемдер комиссия шегеріліп сізге төленеді.';
 
   @override
-  String get drvCityCancelTitle => 'Cancel this trip?';
+  String get drvCityCancelTitle => 'Бұл сапардан бас тартасыз ба?';
 
   @override
   String get drvCityCancelNoRider =>
-      'No rider is booked yet. Requests waiting are declined.';
+      'Әзірге ешбір жолаушы брондамаған. Күтудегі сұраулардан бас тартылады.';
 
   @override
   String drvCityCancelBookingsOne(String count) {
-    return '$count booking is cancelled and the riders told. The give-up fee of each rider\'s region may apply to you, once for each.';
+    return '$count брондаудан бас тартылып, жолаушыларға хабарланады. Әр жолаушы аймағының бас тарту ақысы сізге әрқайсысы үшін бір рет қолданылуы мүмкін.';
   }
 
   @override
   String drvCityCancelBookingsMany(String count) {
-    return '$count bookings are cancelled and the riders told. The give-up fee of each rider\'s region may apply to you, once for each.';
+    return '$count брондаудан бас тартылып, жолаушыларға хабарланады. Әр жолаушы аймағының бас тарту ақысы сізге әрқайсысы үшін бір рет қолданылуы мүмкін.';
   }
 
   @override
   String get drvCityCancelSeries =>
-      'Also cancel the later trips of this repeat';
+      'Осы қайталаудың кейінгі сапарларынан да бас тарту';
 
   @override
-  String get drvCityKeepTrip => 'Keep trip';
+  String get drvCityKeepTrip => 'Сапарды қалдыру';
 
   @override
-  String get drvCityCancelTrip => 'Cancel trip';
+  String get drvCityCancelTrip => 'Сапардан бас тарту';
 
   @override
   String drvCityCancelledFees(String amount) {
-    return 'Trip cancelled. Give-up fees of $amount were charged.';
+    return 'Сапардан бас тартылды. $amount бас тарту ақысы алынды.';
   }
 
   @override
-  String get drvCityCancelledTold => 'Trip cancelled. The riders were told.';
+  String get drvCityCancelledTold =>
+      'Сапардан бас тартылды. Жолаушыларға хабарланды.';
 
   @override
-  String get drvCityNoPhone => 'The rider\'s phone number isn\'t available.';
+  String get drvCityNoPhone => 'Жолаушының телефон нөмірі қолжетімсіз.';
 
   @override
-  String get drvCityYourPostedTrip => 'Your posted trip';
+  String get drvCityYourPostedTrip => 'Сіз жариялаған сапар';
 
   @override
-  String get drvCityTripNotFound => 'Trip not found';
+  String get drvCityTripNotFound => 'Сапар табылмады';
 
   @override
   String drvCitySeatTripLine(
@@ -4012,741 +4025,744 @@ class AppLocalizationsKk extends AppLocalizations {
     String price,
     String mode,
   ) {
-    return '$booked of $total seats booked · $price a seat · $mode';
+    return '$total орынның $booked брондалған · бір орын $price · $mode';
   }
 
   @override
-  String get drvCityModeInstant => 'instant';
+  String get drvCityModeInstant => 'бірден';
 
   @override
-  String get drvCityModeApprove => 'you approve';
+  String get drvCityModeApprove => 'сіз мақұлдайсыз';
 
   @override
-  String get drvCityRequests => 'Requests';
+  String get drvCityRequests => 'Сұраулар';
 
   @override
-  String get drvCityNoPassengers => 'No passengers yet';
+  String get drvCityNoPassengers => 'Әзірге жолаушы жоқ';
 
   @override
-  String get drvCityPassengers => 'Passengers';
+  String get drvCityPassengers => 'Жолаушылар';
 
   @override
   String drvCityParcelTo(String name) {
-    return 'To: $name';
+    return 'Алушы: $name';
   }
 
   @override
-  String get drvCityChat => 'Chat';
+  String get drvCityChat => 'Чат';
 
   @override
-  String get drvCityCall => 'Call';
+  String get drvCityCall => 'Қоңырау';
 
   @override
-  String get drvCityStartTrip => 'Start trip';
+  String get drvCityStartTrip => 'Сапарды бастау';
 
   @override
-  String get drvCityFinishTrip => 'Finish trip';
+  String get drvCityFinishTrip => 'Сапарды аяқтау';
 
   @override
   String drvCityAnswerWithin(String time) {
-    return 'answer within $time';
+    return '$time ішінде жауап беріңіз';
   }
 
   @override
-  String get drvCityApprove => 'Approve';
+  String get drvCityApprove => 'Мақұлдау';
 
   @override
-  String get drvCityTripRequest => 'Trip request';
+  String get drvCityTripRequest => 'Сапар сұрауы';
 
   @override
-  String get drvCityTripDone => 'Trip done';
+  String get drvCityTripDone => 'Сапар аяқталды';
 
   @override
-  String get drvCityYourTrip => 'Your trip';
+  String get drvCityYourTrip => 'Сіздің сапарыңыз';
 
   @override
-  String get drvCityGoneTitle => 'This request is no longer open';
+  String get drvCityGoneTitle => 'Бұл сұрау енді ашық емес';
 
   @override
   String get drvCityGoneBody =>
-      'Another driver was picked, or the rider cancelled it.';
+      'Басқа жүргізуші таңдалды немесе жолаушы бас тартты.';
 
   @override
   String drvCityNote(String note) {
-    return 'Note: $note';
+    return 'Ескертпе: $note';
   }
 
   @override
   String drvCityFixedFareLine(String amount) {
-    return 'Fixed fare $amount on this route.';
+    return 'Бұл бағытта тұрақты баға $amount.';
   }
 
   @override
   String drvCityOfferBetween(String low, String high) {
-    return 'Offer between $low and $high.';
+    return '$low мен $high аралығында ұсыныңыз.';
   }
 
   @override
-  String get drvCityRidersFare => 'Rider\'s fare';
+  String get drvCityRidersFare => 'Жолаушының бағасы';
 
   @override
-  String get drvCityUploadPermit => 'Upload permit';
+  String get drvCityUploadPermit => 'Рұқсат жүктеу';
 
   @override
-  String get drvCityAddDate => 'Add date';
+  String get drvCityAddDate => 'Күнді қосу';
 
   @override
   String drvCityAtKeep(String keep) {
-    return 'At $keep.';
+    return '$keep бойынша.';
   }
 
   @override
   String drvCityCanLeaveAt(String time) {
-    return 'You can leave at $time.';
+    return '$time кезінде шыға аласыз.';
   }
 
   @override
-  String get drvCityWithdrawOffer => 'Withdraw offer';
+  String get drvCityWithdrawOffer => 'Ұсынысты қайтару';
 
   @override
-  String get drvCityChangeOffer => 'Change offer';
+  String get drvCityChangeOffer => 'Ұсынысты өзгерту';
 
   @override
-  String get drvCityMakeOffer => 'Make offer';
+  String get drvCityMakeOffer => 'Ұсыныс жасау';
 
   @override
   String drvCityAccept(String amount) {
-    return 'Accept $amount';
+    return '$amount қабылдау';
   }
 
   @override
-  String get drvCityYourOffer => 'Your offer';
+  String get drvCityYourOffer => 'Сіздің ұсынысыңыз';
 
   @override
   String drvCityLowerBy(String amount) {
-    return 'Lower by $amount';
+    return '$amount азайту';
   }
 
   @override
   String drvCityRaiseBy(String amount) {
-    return 'Raise by $amount';
+    return '$amount көбейту';
   }
 
   @override
-  String get drvCityFixedFareRoute => 'This route has a fixed fare.';
+  String get drvCityFixedFareRoute => 'Бұл бағыттың тұрақты бағасы бар.';
 
   @override
   String drvCityDiffOnRiders(String diff, String fare) {
-    return '$diff on the rider\'s $fare';
+    return 'Жолаушының $fare бағасына $diff';
   }
 
   @override
-  String get drvCityWhenLeave => 'When can you leave?';
+  String get drvCityWhenLeave => 'Қашан шыға аласыз?';
 
   @override
   String get drvCityFlexible =>
-      'The rider is fine with 30 minutes either side.';
+      'Жолаушыға 30 минут ерте не кеш болса да болады.';
 
   @override
-  String get drvCityExactTime => 'The rider needs this exact time.';
+  String get drvCityExactTime => 'Жолаушыға дәл осы уақыт қажет.';
 
   @override
   String drvCitySendOffer(String amount) {
-    return 'Send offer $amount';
+    return '$amount ұсынысын жіберу';
   }
 
   @override
   String get drvCityDrivingSinceSaved =>
-      'Saved. Routes that need more years of driving open as you reach them.';
+      'Сақталды. Көбірек жүргізу өтілін қажет ететін бағыттар оған жеткенде ашылады.';
 
   @override
-  String get drvCityDrivingSinceTitle => 'When did you start driving?';
+  String get drvCityDrivingSinceTitle => 'Көлік жүргізуді қашан бастадыңыз?';
 
   @override
   String get drvCityDrivingSinceBody =>
-      'The date your driving licence was first issued. You can set it once; support can change it.';
+      'Жүргізуші куәлігіңіз алғаш берілген күн. Оны бір рет орната аласыз; қолдау қызметі өзгерте алады.';
 
   @override
-  String get drvCityLicenceIssued => 'Licence first issued';
+  String get drvCityLicenceIssued => 'Куәлік алғаш берілген күн';
 
   @override
-  String get drvCityDateNotFuture => 'The date can\'t be in the future';
+  String get drvCityDateNotFuture => 'Күн болашақта болмауы керек';
 
   @override
-  String get drvCityNotNow => 'Not now';
+  String get drvCityNotNow => 'Қазір емес';
 
   @override
-  String get drvCitySave => 'Save';
+  String get drvCitySave => 'Сақтау';
 
   @override
-  String get drvCityCompleteTitle => 'Complete this trip?';
+  String get drvCityCompleteTitle => 'Бұл сапарды аяқтайсыз ба?';
 
   @override
   String drvCityCollectCash(String amount) {
-    return 'Collect $amount in cash from the rider first.';
+    return 'Алдымен жолаушыдан $amount қолма-қол алыңыз.';
   }
 
   @override
-  String get drvCityAtDropOff => 'The rider is at the drop-off.';
+  String get drvCityAtDropOff => 'Жолаушы түсіру орнында.';
 
   @override
-  String get drvCityNotYet => 'Not yet';
+  String get drvCityNotYet => 'Әлі емес';
 
   @override
-  String get drvCityCompleteTrip => 'Complete trip';
+  String get drvCityCompleteTrip => 'Сапарды аяқтау';
 
   @override
   String drvCityMarkedCollected(String amount) {
-    return 'Marked collected: $amount is charged to your GET.credit, as you hold it in cash.';
+    return 'Алынды деп белгіленді: $amount қолма-қол сізде болғандықтан GET.credit-тен шегеріледі.';
   }
 
   @override
   String get drvCityNothingToCollect =>
-      'Nothing left to collect: the rider has already paid it.';
+      'Алатын ештеңе қалмады: жолаушы оны төлеп қойған.';
 
   @override
   String drvCityGiveUpFee(String amount) {
-    return 'You pay $amount from your GET wallet for giving it up now.';
+    return 'Қазір бас тартқаныңыз үшін GET wallet-тен $amount төлейсіз.';
   }
 
   @override
-  String get drvCityNoFee => 'There is no fee.';
+  String get drvCityNoFee => 'Ақы жоқ.';
 
   @override
   String get drvCityGivenUp =>
-      'Trip given up. The rider can pick another driver.';
+      'Сапардан бас тартылды. Жолаушы басқа жүргізушіні таңдай алады.';
 
   @override
-  String get drvCityOnWay => 'On your way to the pickup';
+  String get drvCityOnWay => 'Отырғызу орнына бара жатырсыз';
 
   @override
-  String get drvCityRiderOnBoard => 'Rider on board';
+  String get drvCityRiderOnBoard => 'Жолаушы көлікте';
 
   @override
-  String get drvCityBookedStatus => 'Booked';
+  String get drvCityBookedStatus => 'Брондалған';
 
   @override
   String drvCityBannerLine(String ref, String keep) {
-    return 'Booking $ref · whole car · $keep';
+    return 'Брондау $ref · бүкіл көлік · $keep';
   }
 
   @override
-  String get drvCityPickupAtAddress => 'Pickup at the address';
+  String get drvCityPickupAtAddress => 'Мекенжайдан отырғызу';
 
   @override
-  String get drvCityCollected => 'Collected';
+  String get drvCityCollected => 'Алынды';
 
   @override
-  String get drvCityNavigateDrop => 'Navigate to drop-off';
+  String get drvCityNavigateDrop => 'Түсіру орнына навигация';
 
   @override
-  String get drvCityNavigatePickup => 'Navigate to pickup';
+  String get drvCityNavigatePickup => 'Отырғызу орнына навигация';
 
   @override
-  String get drvCityCantMakeIt => 'Can\'t make it?';
+  String get drvCityCantMakeIt => 'Үлгере алмайсыз ба?';
 
   @override
   String get drvCityGiveUpHint =>
-      'Give the trip up before the time to leave. It goes back to drivers in the area.';
+      'Шығу уақытына дейін сапардан бас тартыңыз. Ол аймақтағы жүргізушілерге қайтарылады.';
 
   @override
-  String get drvCityGiveUpTrip => 'Give up trip';
+  String get drvCityGiveUpTrip => 'Сапардан бас тарту';
 
   @override
-  String get drvCityGiveUpTitle => 'Give up this trip?';
+  String get drvCityGiveUpTitle => 'Бұл сапардан бас тартасыз ба?';
 
   @override
   String drvCityGiveUpBody(String fee) {
-    return 'The request goes back to drivers in the area so the rider can pick another, and the rider is told. $fee';
+    return 'Жолаушы басқасын таңдай алуы үшін сұрау аймақтағы жүргізушілерге қайтарылады, ал жолаушыға хабарланады. $fee';
   }
 
   @override
-  String get drvCityWhyOptional => 'Why? (optional)';
+  String get drvCityWhyOptional => 'Неге? (міндетті емес)';
 
   @override
-  String get drvCityTripCompleted => 'Trip completed';
+  String get drvCityTripCompleted => 'Сапар аяқталды';
 
   @override
   String drvCityDoneCash(String ref, String amount) {
-    return 'Booking $ref · $amount in cash';
+    return 'Брондау $ref · $amount қолма-қол';
   }
 
   @override
   String drvCityDoneApp(String ref, String amount) {
-    return 'Booking $ref · $amount in the app';
+    return 'Брондау $ref · $amount қолданбада';
   }
 
   @override
   String drvCityDoneCommission(String commission, String keep) {
-    return 'Commission $commission, you keep $keep';
+    return 'Комиссия $commission, сізде қалады $keep';
   }
 
   @override
   String drvCityBookingRef(String ref) {
-    return 'Booking $ref';
+    return 'Брондау $ref';
   }
 
   @override
-  String get drvCityRiderRated => 'The rider rated you';
+  String get drvCityRiderRated => 'Жолаушы сізді бағалады';
 
   @override
-  String get drvCityTitle => 'City to City';
+  String get drvCityTitle => 'Қаладан қалаға';
 
   @override
-  String get drvCityBlockedTitle => 'You can\'t take City to City trips yet';
+  String get drvCityBlockedTitle =>
+      'Әзірге Қаладан қалаға сапарларын ала алмайсыз';
 
   @override
-  String get drvCitySkipNoPenalty => 'Skip any request: no penalty';
+  String get drvCitySkipNoPenalty =>
+      'Кез келген сұрауды өткізіп жіберіңіз: айыппұл жоқ';
 
   @override
-  String get drvCityNoRequestsTitle => 'No City to City requests right now';
+  String get drvCityNoRequestsTitle => 'Қазір Қаладан қалаға сұраулары жоқ';
 
   @override
   String get drvCityNoRequestsBody =>
-      'Requests from your service area show here as riders send them.';
+      'Қызмет аймағыңыздағы сұраулар жолаушылар жібергенде осында шығады.';
 
   @override
   String drvCityPickupArea(String place) {
-    return 'Pickup: $place';
+    return 'Отырғызу: $place';
   }
 
   @override
   String drvCityDropArea(String place) {
-    return 'Drop-off: $place';
+    return 'Түсіру: $place';
   }
 
   @override
-  String get drvCityWithdraw => 'Withdraw';
+  String get drvCityWithdraw => 'Қайтару';
 
   @override
-  String get drvCityPickATime => 'Pick a time';
+  String get drvCityPickATime => 'Уақытты таңдаңыз';
 
   @override
   String drvCityOfferAmount(String amount) {
-    return 'Offer $amount';
+    return '$amount ұсыну';
   }
 
   @override
-  String get drvCityRouteTo => 'to';
+  String get drvCityRouteTo => '–';
 
   @override
   String get drvCityDrivingSinceCard =>
-      'Most routes need a few years of driving. Add when your licence was first issued.';
+      'Көп бағыттарға бірнеше жыл жүргізу өтілі қажет. Куәлігіңіз алғаш берілген күнді қосыңыз.';
 
   @override
-  String get drvCityNoTripsTitle => 'No City to City trips yet';
+  String get drvCityNoTripsTitle => 'Әзірге Қаладан қалаға сапарлары жоқ';
 
   @override
   String get drvCityNoTripsBody =>
-      'Offer on a request. When the rider picks you, the trip shows here.';
+      'Сұрауға ұсыныс жасаңыз. Жолаушы сізді таңдағанда сапар осында шығады.';
 
   @override
-  String get drvCityToday => 'Today';
+  String get drvCityToday => 'Бүгін';
 
   @override
-  String get drvCityBookedHeading => 'Booked';
+  String get drvCityBookedHeading => 'Брондалған';
 
   @override
-  String get drvCityOfferedHeading => 'Offered';
+  String get drvCityOfferedHeading => 'Ұсынылған';
 
   @override
-  String get drvCityOfferedTag => 'Offered';
+  String get drvCityOfferedTag => 'Ұсынылды';
 
   @override
-  String get drvCityDoneHeading => 'Done';
+  String get drvCityDoneHeading => 'Аяқталған';
 
   @override
   String get drvCityCarPlateNote =>
-      'Riders see your car and plate once booked.';
+      'Брондалғаннан кейін жолаушылар көлігіңізді және нөмір белгісін көреді.';
 
   @override
-  String get drvCityCardSub => 'Whole-car trips to other cities';
+  String get drvCityCardSub => 'Басқа қалаларға бүкіл көлікпен сапарлар';
 
   @override
   String drvCityNextTrip(String route, String when) {
-    return 'Next: $route, $when';
+    return 'Келесі: $route, $when';
   }
 
   @override
-  String get drvMoneyEarnings => 'Earnings';
+  String get drvMoneyEarnings => 'Табыс';
 
   @override
-  String get drvMoneyStatements => 'Statements';
+  String get drvMoneyStatements => 'Есеп үзінділері';
 
   @override
-  String get drvMoneyMyRatings => 'My ratings';
+  String get drvMoneyMyRatings => 'Менің рейтингім';
 
   @override
-  String get drvMoneyExportTodayCsv => 'Export today as CSV';
+  String get drvMoneyExportTodayCsv => 'Бүгінгіні CSV ретінде экспорттау';
 
   @override
-  String get drvMoneyExportWeekCsv => 'Export this week as CSV';
+  String get drvMoneyExportWeekCsv => 'Осы аптаны CSV ретінде экспорттау';
 
   @override
-  String get drvMoneyExportMonthCsv => 'Export this month as CSV';
+  String get drvMoneyExportMonthCsv => 'Осы айды CSV ретінде экспорттау';
 
   @override
-  String get drvMoneyPeriodToday => 'Today';
+  String get drvMoneyPeriodToday => 'Бүгін';
 
   @override
-  String get drvMoneyPeriodThisWeek => 'This week';
+  String get drvMoneyPeriodThisWeek => 'Осы апта';
 
   @override
-  String get drvMoneyPeriodThisMonth => 'This month';
+  String get drvMoneyPeriodThisMonth => 'Осы ай';
 
   @override
-  String get drvMoneyPeriodWeekShort => 'Week';
+  String get drvMoneyPeriodWeekShort => 'Апта';
 
   @override
-  String get drvMoneyPeriodMonthShort => 'Month';
+  String get drvMoneyPeriodMonthShort => 'Ай';
 
   @override
-  String get drvMoneyNoCompletedTrips => 'No completed trips';
+  String get drvMoneyNoCompletedTrips => 'Аяқталған сапар жоқ';
 
   @override
   String get drvMoneyNoCompletedTripsMessage =>
-      'Trips you complete in this period show up here.';
+      'Осы кезеңде аяқтаған сапарларыңыз осында шығады.';
 
   @override
-  String get drvMoneyByDay => 'By day';
+  String get drvMoneyByDay => 'Күн бойынша';
 
   @override
-  String get drvMoneyOneTrip => '1 trip';
+  String get drvMoneyOneTrip => '1 сапар';
 
   @override
   String drvMoneyTrips(String count) {
-    return '$count trips';
+    return '$count сапар';
   }
 
   @override
   String drvMoneyKm(String km) {
-    return '$km km';
+    return '$km км';
   }
 
   @override
   String drvMoneyCommissionAmount(String amount) {
-    return 'commission $amount';
+    return 'комиссия $amount';
   }
 
   @override
-  String get drvMoneyTripHistory => 'Trip history and receipts';
+  String get drvMoneyTripHistory => 'Сапарлар тарихы мен түбіртектер';
 
   @override
   String get drvMoneyNoTripsToExportToday =>
-      'No completed trips today to export.';
+      'Бүгін экспорттайтын аяқталған сапар жоқ.';
 
   @override
   String get drvMoneyNoTripsToExportWeek =>
-      'No completed trips this week to export.';
+      'Осы аптада экспорттайтын аяқталған сапар жоқ.';
 
   @override
   String get drvMoneyNoTripsToExportMonth =>
-      'No completed trips this month to export.';
+      'Осы айда экспорттайтын аяқталған сапар жоқ.';
 
   @override
-  String get drvMoneyDownloaded => 'Downloaded.';
+  String get drvMoneyDownloaded => 'Жүктеп алынды.';
 
   @override
   String get drvMoneyCsvCopied =>
-      'Couldn\'t open sharing; the CSV is on your clipboard.';
+      'Бөлісу ашылмады; CSV алмасу буферіне көшірілді.';
 
   @override
-  String get drvMoneyCsvFailed => 'Couldn\'t export the CSV.';
+  String get drvMoneyCsvFailed => 'CSV экспортталмады.';
 
   @override
-  String get drvMoneyDayToday => 'Today';
+  String get drvMoneyDayToday => 'Бүгін';
 
   @override
-  String get drvMoneyDayYesterday => 'Yesterday';
+  String get drvMoneyDayYesterday => 'Кеше';
 
   @override
-  String get drvMoneyYouEarned => 'You earned';
+  String get drvMoneyYouEarned => 'Сіздің табысыңыз';
 
   @override
-  String get drvMoneyCompletedTrips => 'Completed trips';
+  String get drvMoneyCompletedTrips => 'Аяқталған сапарлар';
 
   @override
-  String get drvMoneyMeterTrips => 'Of which meter / TEKSI';
+  String get drvMoneyMeterTrips => 'Оның ішінде таксометр / TEKSI';
 
   @override
-  String get drvMoneyFares => 'Fares';
+  String get drvMoneyFares => 'Бағалар';
 
   @override
-  String get drvMoneySurcharges => 'Surcharges';
+  String get drvMoneySurcharges => 'Үстемеақылар';
 
   @override
-  String get drvMoneyFeesCollected => 'Fees collected for GET.ride';
+  String get drvMoneyFeesCollected => 'GET.ride үшін алынған ақылар';
 
   @override
-  String get drvMoneyIncentives => 'Incentives';
+  String get drvMoneyIncentives => 'Ынталандырулар';
 
   @override
-  String get drvMoneyHandoverIn => 'Handover share received';
+  String get drvMoneyHandoverIn => 'Алынған тапсыру үлесі';
 
   @override
-  String get drvMoneyTips => 'Tips';
+  String get drvMoneyTips => 'Шайпұлдар';
 
   @override
-  String get drvMoneyCommission => 'Commission';
+  String get drvMoneyCommission => 'Комиссия';
 
   @override
-  String get drvMoneyPlatformFees => 'Platform fees';
+  String get drvMoneyPlatformFees => 'Платформа ақылары';
 
   @override
-  String get drvMoneyHandoverOut => 'Handover share paid';
+  String get drvMoneyHandoverOut => 'Төленген тапсыру үлесі';
 
   @override
-  String get drvMoneyAdjustments => 'Adjustments';
+  String get drvMoneyAdjustments => 'Түзетулер';
 
   @override
   String drvMoneyCashTipsOne(String count) {
-    return 'Cash tips you marked ($count trip)';
+    return 'Сіз белгілеген қолма-қол шайпұлдар ($count сапар)';
   }
 
   @override
   String drvMoneyCashTipsMany(String count) {
-    return 'Cash tips you marked ($count trips)';
+    return 'Сіз белгілеген қолма-қол шайпұлдар ($count сапар)';
   }
 
   @override
-  String get drvMoneyNotCounted => 'Not counted';
+  String get drvMoneyNotCounted => 'Есептелмейді';
 
   @override
   String drvMoneyCollectedForOthers(String amount) {
-    return 'Collected for others $amount';
+    return 'Басқалар үшін алынған $amount';
   }
 
   @override
   String get drvMoneyCollectedForOthersHint =>
-      'Taxes and tolls: not part of what you earned';
+      'Салықтар мен жол ақылары: табысыңызға кірмейді';
 
   @override
-  String get drvMoneyTaxes => 'Taxes';
+  String get drvMoneyTaxes => 'Салықтар';
 
   @override
-  String get drvMoneyTolls => 'Tolls';
+  String get drvMoneyTolls => 'Жол ақылары';
 
   @override
-  String get drvMoneyOtherCharges => 'Other charges';
+  String get drvMoneyOtherCharges => 'Басқа төлемдер';
 
   @override
-  String get drvMoneyOtherSurcharges => 'Other surcharges';
+  String get drvMoneyOtherSurcharges => 'Басқа үстемеақылар';
 
   @override
-  String get drvMoneyHoursOnline => 'Hours online';
+  String get drvMoneyHoursOnline => 'Желідегі сағаттар';
 
   @override
-  String get drvMoneyDistance => 'Distance';
+  String get drvMoneyDistance => 'Қашықтық';
 
   @override
   String drvMoneyLastWeeks(String count) {
-    return 'Last $count weeks';
+    return 'Соңғы $count апта';
   }
 
   @override
   String drvMoneyNoEarningsLastWeeks(String count) {
-    return 'No earnings in the last $count weeks';
+    return 'Соңғы $count аптада табыс жоқ';
   }
 
   @override
   String drvMoneyWeekReadout(String date, String amount, String trips) {
-    return 'Week of $date · $amount · $trips';
+    return '$date аптасы · $amount · $trips';
   }
 
   @override
   String drvMoneyWeekSemantics(String date, String amount, String count) {
-    return 'Week of $date: $amount, $count trips';
+    return '$date аптасы: $amount, $count сапар';
   }
 
   @override
-  String get drvMoneyTypeWeekly => 'Weekly';
+  String get drvMoneyTypeWeekly => 'Апталық';
 
   @override
-  String get drvMoneyTypeMonthly => 'Monthly';
+  String get drvMoneyTypeMonthly => 'Айлық';
 
   @override
-  String get drvMoneyTypeAnnual => 'Annual';
+  String get drvMoneyTypeAnnual => 'Жылдық';
 
   @override
   String drvMoneyStatementTitleWeekly(String period) {
-    return 'Weekly statement · $period';
+    return 'Апталық есеп · $period';
   }
 
   @override
   String drvMoneyStatementTitleMonthly(String period) {
-    return 'Monthly statement · $period';
+    return 'Айлық есеп · $period';
   }
 
   @override
   String drvMoneyStatementTitleAnnual(String period) {
-    return 'Annual statement · $period';
+    return 'Жылдық есеп · $period';
   }
 
   @override
   String get drvMoneyStatementOfflineCopy =>
-      'Couldn\'t reach GET.ride: this is the copy saved on this device.';
+      'GET.ride-қа қосылу мүмкін болмады: бұл осы құрылғыда сақталған көшірме.';
 
   @override
-  String get drvMoneyStatusProvisional => 'Provisional';
+  String get drvMoneyStatusProvisional => 'Алдын ала';
 
   @override
-  String get drvMoneyStatusFinal => 'Final';
+  String get drvMoneyStatusFinal => 'Соңғы';
 
   @override
-  String get drvMoneyStatusRevised => 'Revised';
+  String get drvMoneyStatusRevised => 'Қайта қаралған';
 
   @override
-  String get drvMoneyNoStatementsYet => 'No statements yet';
+  String get drvMoneyNoStatementsYet => 'Әзірге есеп жоқ';
 
   @override
   String get drvMoneyStatementsNotApproved =>
-      'Statements start from your first week as an approved driver.';
+      'Есептер мақұлданған жүргізуші ретіндегі бірінші аптаңыздан басталады.';
 
   @override
-  String get drvMoneyStatementsLoadError => 'Couldn\'t load your statements';
+  String get drvMoneyStatementsLoadError => 'Есептеріңіз жүктелмеді';
 
   @override
-  String get drvMoneyTryAgain => 'Try again';
+  String get drvMoneyTryAgain => 'Қайталау';
 
   @override
   String get drvMoneyStatementsEmpty =>
-      'Statements start from the week you joined as a driver.';
+      'Есептер жүргізуші ретінде қосылған аптаңыздан басталады.';
 
   @override
-  String get drvMoneyShowEarlier => 'Show earlier';
+  String get drvMoneyShowEarlier => 'Ертеректегілерді көрсету';
 
   @override
   String drvMoneyNetAmount(String amount) {
-    return 'net $amount';
+    return 'таза $amount';
   }
 
   @override
   String drvMoneyAnnualStatementYear(String year) {
-    return '$year annual statement';
+    return '$year жылдық есеп';
   }
 
   @override
   String get drvMoneyTaxPinSubtitle =>
-      'For your income tax return (Borang B/BE)';
+      'Табыс салығы декларациясы үшін (Borang B/BE)';
 
   @override
-  String get drvMoneyAddPayoutAccount => 'Add your payout account';
+  String get drvMoneyAddPayoutAccount => 'Төлем шотыңызды қосыңыз';
 
   @override
-  String get drvMoneyShownOnStatements => 'Shown on your statements';
+  String get drvMoneyShownOnStatements => 'Есептеріңізде көрсетіледі';
 
   @override
-  String get drvMoneyPayoutAccount => 'Payout account';
+  String get drvMoneyPayoutAccount => 'Төлем шоты';
 
   @override
-  String get drvMoneyBank => 'Bank';
+  String get drvMoneyBank => 'Банк';
 
   @override
-  String get drvMoneyEwallet => 'e-Wallet';
+  String get drvMoneyEwallet => 'Электрондық әмиян';
 
   @override
-  String get drvMoneyAccountNumber => 'Account number';
+  String get drvMoneyAccountNumber => 'Шот нөмірі';
 
   @override
-  String get drvMoneyAccountHolder => 'Account holder';
+  String get drvMoneyAccountHolder => 'Шот иесі';
 
   @override
-  String get drvMoneyRequired => 'Required';
+  String get drvMoneyRequired => 'Міндетті';
 
   @override
   String get drvMoneyAccountNumberInvalid =>
-      'Enter the 6 to 20 digit account number.';
+      '6–20 цифрлы шот нөмірін енгізіңіз.';
 
   @override
-  String get drvMoneyCancel => 'Cancel';
+  String get drvMoneyCancel => 'Бас тарту';
 
   @override
-  String get drvMoneySave => 'Save';
+  String get drvMoneySave => 'Сақтау';
 
   @override
-  String get drvMoneyVerifyTitle => 'Verify a statement';
+  String get drvMoneyVerifyTitle => 'Есепті тексеру';
 
   @override
-  String get drvMoneyVerifyNotOurs => 'Not a GET.ride statement';
+  String get drvMoneyVerifyNotOurs => 'GET.ride есебі емес';
 
   @override
   String get drvMoneyVerifyNotOursMessage =>
-      'This code doesn\'t match any statement GET.ride issued. Check the link or ask the driver for the original.';
+      'Бұл код GET.ride берген ешбір есепке сәйкес келмейді. Сілтемені тексеріңіз немесе жүргізушіден түпнұсқасын сұраңыз.';
 
   @override
-  String get drvMoneyVerifyIssuedBy => 'Issued by GET.ride';
+  String get drvMoneyVerifyIssuedBy => 'GET.ride берген';
 
   @override
-  String get drvMoneyStatementNo => 'Statement no.';
+  String get drvMoneyStatementNo => 'Есеп нөмірі';
 
   @override
-  String get drvMoneyDriver => 'Driver';
+  String get drvMoneyDriver => 'Жүргізуші';
 
   @override
-  String get drvMoneyPeriod => 'Period';
+  String get drvMoneyPeriod => 'Кезең';
 
   @override
-  String get drvMoneyNetEarnings => 'Net earnings';
+  String get drvMoneyNetEarnings => 'Таза табыс';
 
   @override
-  String get drvMoneyStatus => 'Status';
+  String get drvMoneyStatus => 'Күйі';
 
   @override
-  String get drvMoneyRevisedOn => 'Revised on';
+  String get drvMoneyRevisedOn => 'Қайта қаралған күні';
 
   @override
-  String get drvMoneyIssued => 'Issued';
+  String get drvMoneyIssued => 'Берілген күні';
 
   @override
   String get drvMoneyVerifyProvisionalNote =>
-      'A provisional statement covers a period that was still open: its numbers may have changed since.';
+      'Алдын ала есеп әлі ашық кезеңді қамтиды: оның сандары содан бері өзгеруі мүмкін.';
 
   @override
   String get drvMoneyVerifyCompareNote =>
-      'Compare these with the statement you were given. If they differ, the statement was altered.';
+      'Бұларды сізге берілген есеппен салыстырыңыз. Айырмашылық болса, есеп өзгертілген.';
 
   @override
-  String get drvMoneyRatingsLoadError => 'Couldn\'t load your ratings';
+  String get drvMoneyRatingsLoadError => 'Рейтингіңіз жүктелмеді';
 
   @override
   String drvMoneyRatedFromOne(String count, String days) {
-    return 'From $count rated trip · last $days days';
+    return '$count бағаланған сапардан · соңғы $days күн';
   }
 
   @override
   String drvMoneyRatedFromMany(String count, String days) {
-    return 'From $count rated trips · last $days days';
+    return '$count бағаланған сапардан · соңғы $days күн';
   }
 
   @override
-  String get drvMoneyRidersLiked => 'What riders liked';
+  String get drvMoneyRidersLiked => 'Жолаушыларға ұнағаны';
 
   @override
-  String get drvMoneyNoTagsYet => 'No tags yet.';
+  String get drvMoneyNoTagsYet => 'Әзірге белгі жоқ.';
 
   @override
-  String get drvMoneyToWorkOn => 'To work on';
+  String get drvMoneyToWorkOn => 'Жақсартатын жайлар';
 
   @override
-  String get drvMoneyNothingToWorkOn => 'Nothing here. Keep it up.';
+  String get drvMoneyNothingToWorkOn =>
+      'Мұнда ештеңе жоқ. Осылай жалғастырыңыз.';
 
   @override
   String get drvMoneyTotalsOnly =>
-      'Totals only. Riders and trips behind them are never shown.';
+      'Тек жалпы сандар. Олардың артындағы жолаушылар мен сапарлар ешқашан көрсетілмейді.';
 
   @override
-  String get drvMoneyTelematics => 'Telematics';
+  String get drvMoneyTelematics => 'Телематика';
 
   @override
-  String get drvMoneyVehicle => 'Vehicle';
+  String get drvMoneyVehicle => 'Көлік';
 
   @override
-  String get drvMoneyAllMyVehicles => 'All my vehicles';
+  String get drvMoneyAllMyVehicles => 'Барлық көліктерім';
 
   @override
-  String get drvMoneyTelematicsLoadError => 'Couldn\'t load your telematics';
+  String get drvMoneyTelematicsLoadError => 'Телематика деректері жүктелмеді';
 
   @override
   String get drvMoneyTelematicsKmNote =>
-      'Kilometres are counted while you are online in the app, from your phone\'s location (or the car\'s odometer when an OBD-II reader is connected).';
+      'Километрлер қолданбада желіде болғаныңызда телефоныңыздың орналасуы бойынша (немесе OBD-II оқу құралы қосулы болса, көліктің одометрі бойынша) есептеледі.';
 }

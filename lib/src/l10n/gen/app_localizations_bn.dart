@@ -49,1419 +49,1418 @@ class AppLocalizationsBn extends AppLocalizations {
   String get backend => 'সার্ভার';
 
   @override
-  String get drvRegAddVehicleGrant => 'Add your vehicle grant';
+  String get drvRegAddVehicleGrant => 'আপনার গাড়ির গ্রান্ট যোগ করুন';
 
   @override
-  String get drvRegAddPage2 => 'Add page 2';
+  String get drvRegAddPage2 => 'পৃষ্ঠা ২ যোগ করুন';
 
   @override
-  String get drvRegTakePhoto => 'Take a photo';
+  String get drvRegTakePhoto => 'ছবি তুলুন';
 
   @override
-  String get drvRegChooseFromGallery => 'Choose from gallery';
+  String get drvRegChooseFromGallery => 'গ্যালারি থেকে বেছে নিন';
 
   @override
-  String get drvRegChoosePhoto => 'Choose a photo';
+  String get drvRegChoosePhoto => 'একটি ছবি বেছে নিন';
 
   @override
-  String get drvRegUploadPdf => 'Upload a PDF';
+  String get drvRegUploadPdf => 'PDF আপলোড করুন';
 
   @override
-  String get drvRegUploadPdfExample => 'e.g. MyJPJ e-VOC';
+  String get drvRegUploadPdfExample => 'যেমন MyJPJ e-VOC';
 
   @override
   String drvRegGrantPageTitle(String page) {
-    return 'Vehicle grant · page $page';
+    return 'গাড়ির গ্রান্ট · পৃষ্ঠা $page';
   }
 
   @override
   String get drvRegPdfNotOpened =>
-      'That PDF couldn\'t be opened. Take a photo of it instead.';
+      'PDF টি খোলা যায়নি। এর বদলে এটির ছবি তুলুন।';
 
   @override
-  String get drvRegAddPage2Q => 'Add page 2?';
+  String get drvRegAddPage2Q => 'পৃষ্ঠা ২ যোগ করবেন?';
 
   @override
   String get drvRegAddPage2Body =>
-      'If your grant has a back or a second page, add it too so every detail can be read.';
+      'আপনার গ্রান্টের পেছনের দিক বা দ্বিতীয় পৃষ্ঠা থাকলে সেটিও যোগ করুন, যাতে সব তথ্য পড়া যায়।';
 
   @override
-  String get drvRegNoReadIt => 'No, read it';
+  String get drvRegNoReadIt => 'না, পড়ে নিন';
 
   @override
   String get drvRegIdCheckFailed =>
-      'We couldn\'t check your identity just now. Please check your connection and try again.';
+      'এই মুহূর্তে আপনার পরিচয় যাচাই করা যায়নি। আপনার সংযোগ দেখে আবার চেষ্টা করুন।';
 
   @override
-  String get drvRegIdReviewWhat => 'carry on with your partner registration';
+  String get drvRegIdReviewWhat => 'আপনার পার্টনার নিবন্ধন চালিয়ে যেতে পারবেন';
 
   @override
   String get drvRegIdVerifiedMsg =>
-      'Identity verified. You can continue your registration.';
+      'পরিচয় যাচাই হয়েছে। আপনি নিবন্ধন চালিয়ে যেতে পারেন।';
 
   @override
   String get drvRegIdPendingMsg =>
-      'Thanks. Your ID is with our team for review. We\'ll let you know once it\'s approved, and then you can carry on with your registration.';
+      'ধন্যবাদ। আপনার আইডি আমাদের টিম পর্যালোচনা করছে। অনুমোদন হলে আমরা জানাব, তারপর আপনি নিবন্ধন চালিয়ে যেতে পারবেন।';
 
   @override
-  String get drvRegVerifyCitizenId => 'Verify your citizen ID';
+  String get drvRegVerifyCitizenId => 'আপনার নাগরিক আইডি যাচাই করুন';
 
   @override
-  String get drvRegVerifyIdToRegister => 'Verify your identity to register';
+  String get drvRegVerifyIdToRegister =>
+      'নিবন্ধনের জন্য আপনার পরিচয় যাচাই করুন';
 
   @override
   String get drvRegCitizenReverifyBody =>
-      'A service you picked is for citizens only. Verify a national ID that shows you are a citizen to take it on. It takes a minute.';
+      'আপনার বেছে নেওয়া একটি সেবা শুধু নাগরিকদের জন্য। এটি নিতে, আপনি নাগরিক তা দেখায় এমন জাতীয় আইডি যাচাই করুন। এক মিনিট লাগবে।';
 
   @override
   String get drvRegVerifyIdBody =>
-      'We need to confirm who you are before you register. It takes a minute, once.';
+      'নিবন্ধনের আগে আপনি কে তা আমাদের নিশ্চিত করতে হবে। এক মিনিট লাগবে, একবারই।';
 
   @override
-  String get drvRegScanId => 'Scan your ID';
+  String get drvRegScanId => 'আপনার আইডি স্ক্যান করুন';
 
   @override
-  String get drvRegQuickSelfie => 'Take a quick selfie, matched to your ID';
+  String get drvRegQuickSelfie =>
+      'একটি দ্রুত সেলফি তুলুন, যা আপনার আইডির সাথে মেলানো হবে';
 
   @override
-  String get drvRegNotNow => 'Not now';
+  String get drvRegNotNow => 'এখন না';
 
   @override
-  String get drvRegVerify => 'Verify';
+  String get drvRegVerify => 'যাচাই করুন';
 
   @override
-  String get drvRegResendQ => 'Send for review again?';
+  String get drvRegResendQ => 'আবার পর্যালোচনার জন্য পাঠাবেন?';
 
   @override
   String get drvRegResendBody =>
-      'Your changes go to the admin. Drive stays locked until your application is approved.';
+      'আপনার পরিবর্তনগুলো অ্যাডমিনের কাছে যাবে। আবেদন অনুমোদন না হওয়া পর্যন্ত Drive লক থাকবে।';
 
   @override
-  String get drvRegNotYet => 'Not yet';
+  String get drvRegNotYet => 'এখনো না';
 
   @override
-  String get drvRegSend => 'Send';
+  String get drvRegSend => 'পাঠান';
 
   @override
-  String get drvRegSentForReview => 'Sent for review';
+  String get drvRegSentForReview => 'পর্যালোচনার জন্য পাঠানো হয়েছে';
 
   @override
   String get drvRegSentForReviewBody =>
-      'An admin will check your changes. We will notify you when it is done.';
+      'একজন অ্যাডমিন আপনার পরিবর্তনগুলো দেখবেন। শেষ হলে আমরা আপনাকে জানাব।';
 
   @override
-  String get drvRegChangesNeeded => 'Changes needed';
+  String get drvRegChangesNeeded => 'পরিবর্তন প্রয়োজন';
 
   @override
   String get drvRegChangesNeededBody =>
-      'An admin checked your application. Tap a line marked below to see why and fix it.';
+      'একজন অ্যাডমিন আপনার আবেদন দেখেছেন। কারণ দেখতে ও ঠিক করতে নিচে চিহ্নিত লাইনে ট্যাপ করুন।';
 
   @override
-  String get drvRegSendForReviewAgain => 'Send for review again';
+  String get drvRegSendForReviewAgain => 'আবার পর্যালোচনার জন্য পাঠান';
 
   @override
   String get drvRegAllFixed =>
-      'Everything rejected is fixed. Admin edits can be kept as they are or changed.';
+      'প্রত্যাখ্যাত সব কিছু ঠিক করা হয়েছে। অ্যাডমিনের সম্পাদনা যেমন আছে রাখতে বা বদলাতে পারেন।';
 
   @override
   String drvRegItemsLeftToFix(String count) {
-    return '$count rejected item(s) left to fix. Admin edits can be kept as they are or changed.';
+    return 'আরও $countটি প্রত্যাখ্যাত আইটেম ঠিক করতে বাকি। অ্যাডমিনের সম্পাদনা যেমন আছে রাখতে বা বদলাতে পারেন।';
   }
 
   @override
-  String get drvRegContactSupport => 'Contact support';
+  String get drvRegContactSupport => 'সাপোর্টে যোগাযোগ করুন';
 
   @override
-  String get drvRegApproved => 'Approved';
+  String get drvRegApproved => 'অনুমোদিত';
 
   @override
-  String get drvRegRejected => 'Rejected';
+  String get drvRegRejected => 'প্রত্যাখ্যাত';
 
   @override
-  String get drvRegChangedByAdmin => 'Changed by admin';
+  String get drvRegChangedByAdmin => 'অ্যাডমিন পরিবর্তন করেছেন';
 
   @override
-  String get drvRegAdminsNote => 'Admin\'s note';
+  String get drvRegAdminsNote => 'অ্যাডমিনের নোট';
 
   @override
-  String get drvRegYouEntered => 'You entered';
+  String get drvRegYouEntered => 'আপনি যা দিয়েছিলেন';
 
   @override
-  String get drvRegNow => 'Now';
+  String get drvRegNow => 'এখন';
 
   @override
-  String get drvRegValue => 'Value';
+  String get drvRegValue => 'মান';
 
   @override
-  String get drvRegNewFileAdded => 'New file added';
+  String get drvRegNewFileAdded => 'নতুন ফাইল যোগ হয়েছে';
 
   @override
-  String get drvRegChanged => 'Changed';
+  String get drvRegChanged => 'পরিবর্তিত';
 
   @override
-  String get drvRegKeepAndClose => 'Keep and close';
+  String get drvRegKeepAndClose => 'রেখে বন্ধ করুন';
 
   @override
-  String get drvRegDone => 'Done';
+  String get drvRegDone => 'সম্পন্ন';
 
   @override
-  String get drvRegNotSubmitted => 'Not submitted';
+  String get drvRegNotSubmitted => 'জমা দেওয়া হয়নি';
 
   @override
-  String get drvRegOk => 'OK';
+  String get drvRegOk => 'ঠিক আছে';
 
   @override
-  String get drvRegBeforeYouSubmit => 'Before you submit';
+  String get drvRegBeforeYouSubmit => 'জমা দেওয়ার আগে';
 
   @override
   String get drvRegNeededLaterNote =>
-      '\"Needed\" items stop the submission. \"Later\" items only pause that service until you add them.';
+      '\"প্রয়োজন\" আইটেমগুলো জমা দেওয়া আটকে দেয়। \"পরে\" আইটেমগুলো যোগ না করা পর্যন্ত শুধু সেই সেবাটি থামিয়ে রাখে।';
 
   @override
   String drvRegNeededBeforeSubmit(String count) {
-    return '$count needed before you can submit';
+    return 'জমা দেওয়ার আগে $countটি প্রয়োজন';
   }
 
   @override
-  String get drvRegFixFirstOne => 'Fix the first one';
+  String get drvRegFixFirstOne => 'প্রথমটি ঠিক করুন';
 
   @override
-  String get drvRegSubmitAnyway => 'Submit anyway';
+  String get drvRegSubmitAnyway => 'তবুও জমা দিন';
 
   @override
   String get drvRegSubmitAnywayNote =>
-      'Submit anyway sends it; the server answers with the reason.';
+      'তবুও জমা দিন চাপলে এটি পাঠানো হবে; সার্ভার কারণসহ উত্তর দেবে।';
 
   @override
-  String get drvRegYourArea => 'your area';
+  String get drvRegYourArea => 'আপনার এলাকা';
 
   @override
-  String get drvRegSomeCitizensOnly => 'Some services are for citizens only';
+  String get drvRegSomeCitizensOnly => 'কিছু সেবা শুধু নাগরিকদের জন্য';
 
   @override
   String drvRegCitizensOnlyIn(String area) {
-    return 'Citizens only in $area: ';
+    return '$area-এ শুধু নাগরিক: ';
   }
 
   @override
-  String get drvRegOpenToEveryone => 'Open to everyone: ';
+  String get drvRegOpenToEveryone => 'সবার জন্য খোলা: ';
 
   @override
   String get drvRegNationalityChecked =>
-      'Your nationality is checked against your ID in the next steps.';
+      'পরবর্তী ধাপে আপনার জাতীয়তা আপনার আইডির সাথে মিলিয়ে দেখা হবে।';
 
   @override
-  String get drvRegDriverPermit => 'Driver permit';
+  String get drvRegDriverPermit => 'ড্রাইভার পারমিট';
 
   @override
-  String get drvRegVehicleService => 'Vehicle service';
+  String get drvRegVehicleService => 'গাড়ির সেবা';
 
   @override
-  String get drvRegNoVehicle => 'No vehicle';
+  String get drvRegNoVehicle => 'গাড়ি লাগবে না';
 
   @override
   String drvRegCardCitizensOnly(String details) {
-    return '$details · Citizens only';
+    return '$details · শুধু নাগরিক';
   }
 
   @override
   String get drvRegNoServiceTypes =>
-      'No Partner Service type is offered in this area yet. Change the service area, or contact support.';
+      'এই এলাকায় এখনো কোনো পার্টনার সার্ভিস ধরন নেই। সেবার এলাকা বদলান, অথবা সাপোর্টে যোগাযোগ করুন।';
 
   @override
-  String get drvRegSearchServiceTypes => 'Search Partner Service types';
+  String get drvRegSearchServiceTypes => 'পার্টনার সার্ভিসের ধরন খুঁজুন';
 
   @override
   String get drvRegMayNotBeEligible =>
-      'You may not be eligible to join some services';
+      'আপনি হয়তো কিছু সেবায় যোগ দেওয়ার যোগ্য নন';
 
   @override
   String drvRegEligibilityLead(String lead) {
-    return '$lead These services are for citizens only in your area:';
+    return '$lead আপনার এলাকায় এই সেবাগুলো শুধু নাগরিকদের জন্য:';
   }
 
   @override
-  String get drvRegYouPicked => 'You picked: ';
+  String get drvRegYouPicked => 'আপনি বেছে নিয়েছেন: ';
 
   @override
   String drvRegYouPickedCarryOn(String services) {
-    return '$services. You can carry on; the admin decides when reviewing your application.';
+    return '$services। আপনি চালিয়ে যেতে পারেন; আবেদন পর্যালোচনার সময় অ্যাডমিন সিদ্ধান্ত নেবেন।';
   }
 
   @override
   String drvRegOpenToYou(String services) {
-    return 'Open to you: $services.';
+    return 'আপনার জন্য খোলা: $services।';
   }
 
   @override
-  String get drvRegChangeMyServices => 'Change my services';
+  String get drvRegChangeMyServices => 'আমার সেবা বদলান';
 
   @override
-  String get drvRegContinue => 'Continue';
+  String get drvRegContinue => 'চালিয়ে যান';
 
   @override
-  String get drvRegCancel => 'Cancel';
+  String get drvRegCancel => 'বাতিল';
 
   @override
   String drvRegTypeIdNumber(String idType) {
-    return 'Type your $idType number.';
+    return 'আপনার $idType নম্বর লিখুন।';
   }
 
   @override
   String drvRegIdNumber12Digits(String idType) {
-    return 'A $idType number has 12 digits, like 900101-14-5678.';
+    return '$idType নম্বরে ১২টি অঙ্ক থাকে, যেমন 900101-14-5678।';
   }
 
   @override
   String get drvRegPassportNumberRule =>
-      'A passport number has 5 to 12 letters and digits.';
+      'পাসপোর্ট নম্বরে ৫ থেকে ১২টি অক্ষর ও অঙ্ক থাকে।';
 
   @override
-  String get drvRegNationalIdNumber => 'Your national ID number';
+  String get drvRegNationalIdNumber => 'আপনার জাতীয় আইডি নম্বর';
 
   @override
   String drvRegIdTypeNumber(String idType) {
-    return '$idType number';
+    return '$idType নম্বর';
   }
 
   @override
   String drvRegTypeExactly(String hint) {
-    return '$hint Type the number exactly as it is on your ID. It is used to check your ID photos.';
+    return '$hint আইডিতে যেমন আছে ঠিক তেমন নম্বরটি লিখুন। এটি আপনার আইডির ছবি যাচাইয়ে ব্যবহার হয়।';
   }
 
   @override
-  String get drvRegIsThisYourIdNumber => 'Is this your ID number?';
+  String get drvRegIsThisYourIdNumber => 'এটি কি আপনার আইডি নম্বর?';
 
   @override
   String get drvRegCheckEveryDigit =>
-      'Check every digit. Your ID photos must show this number.';
+      'প্রতিটি অঙ্ক দেখে নিন। আপনার আইডির ছবিতে এই নম্বরটি থাকতে হবে।';
 
   @override
-  String get drvRegYesCorrect => 'Yes, this is correct';
+  String get drvRegYesCorrect => 'হ্যাঁ, এটি সঠিক';
 
   @override
-  String get drvRegEditNumber => 'Edit number';
+  String get drvRegEditNumber => 'নম্বর সম্পাদনা করুন';
 
   @override
-  String get drvRegTakeIdPhotos => 'Take photos of your ID';
+  String get drvRegTakeIdPhotos => 'আপনার আইডির ছবি তুলুন';
 
   @override
   String drvRegIdNumberConfirmed(String idType) {
-    return '$idType number (confirmed)';
+    return '$idType নম্বর (নিশ্চিত)';
   }
 
   @override
-  String get drvRegChange => 'Change';
+  String get drvRegChange => 'বদলান';
 
   @override
-  String get drvRegAdded => 'Added';
+  String get drvRegAdded => 'যোগ হয়েছে';
 
   @override
-  String get drvRegRequired => 'Required';
+  String get drvRegRequired => 'প্রয়োজন';
 
   @override
   String get drvRegBothPhotosRequired =>
-      'Both photos are required. The next screen checks the number on the card against the one you confirmed, and shows the other details we read.';
+      'দুটি ছবিই প্রয়োজন। পরের স্ক্রিন কার্ডের নম্বর আপনার নিশ্চিত করা নম্বরের সাথে মেলাবে এবং আমরা যা পড়েছি সেই অন্যান্য তথ্য দেখাবে।';
 
   @override
-  String get drvRegReadMyId => 'Read my ID';
+  String get drvRegReadMyId => 'আমার আইডি পড়ুন';
 
   @override
-  String get drvRegIdShort => 'ID';
+  String get drvRegIdShort => 'আইডি';
 
   @override
   String get drvRegIdNumberMismatch =>
-      'The number on your ID doesn\'t match the one you typed';
+      'আপনার আইডির নম্বর আপনার লেখা নম্বরের সাথে মেলেনি';
 
   @override
   String drvRegIdMismatchBody(String typed, String read) {
-    return 'You typed $typed; the card reads $read. Retake the photo or correct the number. If the number you typed is right, keep it: an admin will check it against your ID photo.';
+    return 'আপনি লিখেছেন $typed; কার্ডে পড়া গেছে $read। আবার ছবি তুলুন বা নম্বরটি ঠিক করুন। আপনার লেখা নম্বর সঠিক হলে রেখে দিন: অ্যাডমিন আপনার আইডির ছবির সাথে মিলিয়ে দেখবেন।';
   }
 
   @override
-  String get drvRegKeepAsTyped => 'Keep it as typed';
+  String get drvRegKeepAsTyped => 'যেমন লিখেছি তেমন রাখুন';
 
   @override
-  String get drvRegGoBack => 'Go back';
+  String get drvRegGoBack => 'ফিরে যান';
 
   @override
   String drvRegDobProblem(String problem) {
-    return 'Date of birth: $problem.';
+    return 'জন্ম তারিখ: $problem।';
   }
 
   @override
-  String get drvRegCheckYourDetails => 'Check your details';
+  String get drvRegCheckYourDetails => 'আপনার তথ্য দেখে নিন';
 
   @override
-  String get drvRegReadingId => 'Reading your ID…';
+  String get drvRegReadingId => 'আপনার আইডি পড়া হচ্ছে…';
 
   @override
   String drvRegReadFromId(String idType) {
-    return 'Read from your $idType. Check each line, then confirm.';
+    return 'আপনার $idType থেকে পড়া হয়েছে। প্রতিটি লাইন দেখে নিশ্চিত করুন।';
   }
 
   @override
   String get drvRegIdUnread =>
-      'We couldn\'t read your ID. Type your details exactly as they are on it.';
+      'আমরা আপনার আইডি পড়তে পারিনি। আইডিতে যেমন আছে ঠিক তেমন আপনার তথ্য লিখুন।';
 
   @override
   String get drvRegFaceMatchNote =>
-      'Your selfie is matched to the photo on your ID, so your account is really you.';
+      'আপনার সেলফি আইডির ছবির সাথে মেলানো হয়, যাতে অ্যাকাউন্টটি সত্যিই আপনার হয়।';
 
   @override
-  String get drvRegYouTyped => 'You typed';
+  String get drvRegYouTyped => 'আপনি লিখেছেন';
 
   @override
-  String get drvRegOnTheCard => 'On the card';
+  String get drvRegOnTheCard => 'কার্ডে আছে';
 
   @override
-  String get drvRegNotRead => 'Not read';
+  String get drvRegNotRead => 'পড়া যায়নি';
 
   @override
-  String get drvRegMatches => 'Matches';
+  String get drvRegMatches => 'মিলেছে';
 
   @override
-  String get drvRegRetakePhoto => 'Retake photo';
+  String get drvRegRetakePhoto => 'আবার ছবি তুলুন';
 
   @override
-  String get drvRegCorrectTheNumber => 'Correct the number';
+  String get drvRegCorrectTheNumber => 'নম্বর ঠিক করুন';
 
   @override
-  String get drvRegCorrectNumberTitle => 'Correct the number';
+  String get drvRegCorrectNumberTitle => 'নম্বর ঠিক করুন';
 
   @override
-  String get drvRegNationality => 'Nationality';
+  String get drvRegNationality => 'জাতীয়তা';
 
   @override
-  String get drvRegMayNotBeEligibleSome =>
-      'You may not be eligible for some services';
+  String get drvRegMayNotBeEligibleSome => 'আপনি হয়তো কিছু সেবার যোগ্য নন';
 
   @override
-  String get drvRegTapToSeeWhich => 'Tap to see which';
+  String get drvRegTapToSeeWhich => 'কোনগুলো দেখতে ট্যাপ করুন';
 
   @override
-  String get drvRegFullNameAsOnId => 'Full name (as on ID)';
+  String get drvRegFullNameAsOnId => 'পুরো নাম (আইডিতে যেমন আছে)';
 
   @override
-  String get drvRegDateOfBirth => 'Date of birth';
+  String get drvRegDateOfBirth => 'জন্ম তারিখ';
 
   @override
-  String get drvRegAddressFromId => 'Address (from your verified ID)';
+  String get drvRegAddressFromId => 'ঠিকানা (আপনার যাচাইকৃত আইডি থেকে)';
 
   @override
-  String get drvRegAddressAsOnId => 'Address (as on ID)';
+  String get drvRegAddressAsOnId => 'ঠিকানা (আইডিতে যেমন আছে)';
 
   @override
-  String get drvRegCurrentAddress => 'Current address, if different (optional)';
+  String get drvRegCurrentAddress => 'বর্তমান ঠিকানা, ভিন্ন হলে (ঐচ্ছিক)';
 
   @override
   String get drvRegDetailsNote =>
-      'The ID number, full name and date of birth are what the admin checks against the ID photo. If a line was read wrongly, correct it here.';
+      'আইডি নম্বর, পুরো নাম ও জন্ম তারিখ অ্যাডমিন আইডির ছবির সাথে মিলিয়ে দেখেন। কোনো লাইন ভুল পড়া হলে এখানে ঠিক করুন।';
 
   @override
   String drvRegDetailsNoteDob(String idType) {
-    return 'The ID number, full name and date of birth are what the admin checks against the ID photo. For a $idType, the date of birth must match the first six digits of the number. If a line was read wrongly, correct it here.';
+    return 'আইডি নম্বর, পুরো নাম ও জন্ম তারিখ অ্যাডমিন আইডির ছবির সাথে মিলিয়ে দেখেন। $idType-এর ক্ষেত্রে জন্ম তারিখ নম্বরের প্রথম ছয় অঙ্কের সাথে মিলতে হবে। কোনো লাইন ভুল পড়া হলে এখানে ঠিক করুন।';
   }
 
   @override
-  String get drvRegConfirmDetails => 'Confirm details';
+  String get drvRegConfirmDetails => 'তথ্য নিশ্চিত করুন';
 
   @override
-  String get drvRegSave => 'Save';
+  String get drvRegSave => 'সংরক্ষণ করুন';
 
   @override
   String get drvRegEnterCompanyNameReg =>
-      'Enter the company name and its registration number.';
+      'কোম্পানির নাম ও নিবন্ধন নম্বর লিখুন।';
 
   @override
   String drvRegNeedsBusinessOne(String services) {
-    return '$services needs a registered business in your area.';
+    return 'আপনার এলাকায় $services-এর জন্য নিবন্ধিত ব্যবসা প্রয়োজন।';
   }
 
   @override
   String drvRegNeedsBusinessMany(String services) {
-    return '$services need a registered business in your area.';
+    return 'আপনার এলাকায় $services-এর জন্য নিবন্ধিত ব্যবসা প্রয়োজন।';
   }
 
   @override
-  String get drvRegCompanyRegistration => 'Your company registration';
+  String get drvRegCompanyRegistration => 'আপনার কোম্পানির নিবন্ধন';
 
   @override
   String get drvRegCompanyRegistrationSub =>
-      'Upload your company registration or company profile. We read your company details from it and add them to your partner profile.';
+      'আপনার কোম্পানির নিবন্ধন বা কোম্পানি প্রোফাইল আপলোড করুন। আমরা সেখান থেকে কোম্পানির তথ্য পড়ে আপনার পার্টনার প্রোফাইলে যোগ করব।';
 
   @override
   String get drvRegSsmDocs =>
-      'SSM certificate / company profile (Form 9, Section 17, or e-Info printout)';
+      'SSM সার্টিফিকেট / কোম্পানি প্রোফাইল (Form 9, Section 17, বা e-Info প্রিন্টআউট)';
 
   @override
-  String get drvRegPhotoOfDocument => 'Photo of the document';
+  String get drvRegPhotoOfDocument => 'ডকুমেন্টের ছবি';
 
   @override
-  String get drvRegOrUploadPdf => 'Or upload the PDF';
+  String get drvRegOrUploadPdf => 'অথবা PDF আপলোড করুন';
 
   @override
-  String get drvRegCheckCompanyDetails => 'Check your company details';
+  String get drvRegCheckCompanyDetails => 'আপনার কোম্পানির তথ্য দেখে নিন';
 
   @override
   String get drvRegCompanyUnread =>
-      'We couldn\'t read the document. Type the details as they are on it.';
+      'আমরা ডকুমেন্টটি পড়তে পারিনি। এতে যেমন আছে তেমন তথ্য লিখুন।';
 
   @override
   String get drvRegCompanyRead =>
-      'Read from your company document. These go on your partner profile.';
+      'আপনার কোম্পানির ডকুমেন্ট থেকে পড়া হয়েছে। এগুলো আপনার পার্টনার প্রোফাইলে যাবে।';
 
   @override
-  String get drvRegCompanyDocument => 'Company document';
+  String get drvRegCompanyDocument => 'কোম্পানির ডকুমেন্ট';
 
   @override
-  String get drvRegSavedToPartnerProfile => 'Saved to your partner profile';
+  String get drvRegSavedToPartnerProfile => 'আপনার পার্টনার প্রোফাইলে সংরক্ষিত';
 
   @override
-  String get drvRegReplace => 'Replace';
+  String get drvRegReplace => 'বদলান';
 
   @override
-  String get drvRegCompanyName => 'Company name';
+  String get drvRegCompanyName => 'কোম্পানির নাম';
 
   @override
-  String get drvRegRegistrationNoSsm => 'Registration no. (SSM)';
+  String get drvRegRegistrationNoSsm => 'নিবন্ধন নং (SSM)';
 
   @override
-  String get drvRegCompanyType => 'Type';
+  String get drvRegCompanyType => 'ধরন';
 
   @override
-  String get drvRegRegisteredOnLabel => 'Registered on';
+  String get drvRegRegisteredOnLabel => 'নিবন্ধনের তারিখ';
 
   @override
-  String get drvRegBusinessAddress => 'Business address';
+  String get drvRegBusinessAddress => 'ব্যবসার ঠিকানা';
 
   @override
-  String get drvRegDirectorsOwners => 'Directors / owners';
+  String get drvRegDirectorsOwners => 'পরিচালক / মালিক';
 
   @override
-  String get drvRegSeparateWithCommas => 'Separate names with commas';
+  String get drvRegSeparateWithCommas => 'নামগুলো কমা দিয়ে আলাদা করুন';
 
   @override
-  String get drvRegListedAsDirector => 'You are listed as a director.';
+  String get drvRegListedAsDirector => 'আপনি পরিচালক হিসেবে তালিকাভুক্ত।';
 
   @override
   String get drvRegNotListedAsDirector =>
-      'You aren\'t listed as a director or owner. The admin checks how you drive for this company.';
+      'আপনি পরিচালক বা মালিক হিসেবে তালিকাভুক্ত নন। আপনি এই কোম্পানির হয়ে কীভাবে গাড়ি চালান তা অ্যাডমিন দেখবেন।';
 
   @override
-  String get drvRegConfirmCompany => 'Confirm company';
+  String get drvRegConfirmCompany => 'কোম্পানি নিশ্চিত করুন';
 
   @override
-  String get drvRegEnterPermitCardNo => 'Enter the permit card number.';
+  String get drvRegEnterPermitCardNo => 'পারমিট কার্ডের নম্বর লিখুন।';
 
   @override
-  String get drvRegPermitCantSubmit => 'This permit can\'t be submitted';
+  String get drvRegPermitCantSubmit => 'এই পারমিট জমা দেওয়া যাবে না';
 
   @override
-  String get drvRegSomeChecksFailed => 'Some checks didn\'t pass';
+  String get drvRegSomeChecksFailed => 'কিছু যাচাই পাস হয়নি';
 
   @override
   String drvRegChecksFailedBody(String problems) {
-    return '$problems\n\nLook again at what was read. If it is right, confirm it: the admin checks it when reviewing your application.';
+    return '$problems\n\nযা পড়া হয়েছে তা আবার দেখুন। সঠিক হলে নিশ্চিত করুন: আবেদন পর্যালোচনার সময় অ্যাডমিন এটি দেখবেন।';
   }
 
   @override
-  String get drvRegConfirmAnyway => 'Confirm anyway';
+  String get drvRegConfirmAnyway => 'তবুও নিশ্চিত করুন';
 
   @override
-  String get drvRegLookAgain => 'Look again';
+  String get drvRegLookAgain => 'আবার দেখুন';
 
   @override
   String drvRegIssuedBy(String issuer) {
-    return ' issued by $issuer';
+    return ' যা $issuer কর্তৃক ইস্যু করা';
   }
 
   @override
-  String get drvRegUploadPermit => 'Upload your driver permit';
+  String get drvRegUploadPermit => 'আপনার ড্রাইভার পারমিট আপলোড করুন';
 
   @override
   String get drvRegUploadPermitSub =>
-      'We read the permit and add its details to your driver profile.';
+      'আমরা পারমিটটি পড়ে এর তথ্য আপনার ড্রাইভার প্রোফাইলে যোগ করব।';
 
   @override
-  String get drvRegYourService => 'Your service';
+  String get drvRegYourService => 'আপনার সেবা';
 
   @override
   String drvRegNeedsPermit(String service, String permit, String issuer) {
-    return '$service needs a driver permit in your area: $permit$issuer.';
+    return 'আপনার এলাকায় $service-এর জন্য ড্রাইভার পারমিট প্রয়োজন: $permit$issuer।';
   }
 
   @override
-  String get drvRegDocFront => 'Front';
+  String get drvRegDocFront => 'সামনে';
 
   @override
-  String get drvRegDocBack => 'Back';
+  String get drvRegDocBack => 'পেছনে';
 
   @override
   String get drvRegPermitPrintoutFine =>
-      'A printout of the permit is fine. Photograph it in good light so every line can be read.';
+      'পারমিটের প্রিন্টআউটও চলবে। ভালো আলোতে ছবি তুলুন যাতে প্রতিটি লাইন পড়া যায়।';
 
   @override
-  String get drvRegReadMyPermit => 'Read my permit';
+  String get drvRegReadMyPermit => 'আমার পারমিট পড়ুন';
 
   @override
-  String get drvRegCheckPermitDetails => 'Check your permit details';
+  String get drvRegCheckPermitDetails => 'আপনার পারমিটের তথ্য দেখে নিন';
 
   @override
   String get drvRegPermitUnread =>
-      'We couldn\'t read the permit. Type the details as they are on it.';
+      'আমরা পারমিটটি পড়তে পারিনি। এতে যেমন আছে তেমন তথ্য লিখুন।';
 
   @override
   String drvRegReadFromPermit(String permit) {
-    return 'Read from your $permit. These go on your driver profile.';
+    return 'আপনার $permit থেকে পড়া হয়েছে। এগুলো আপনার ড্রাইভার প্রোফাইলে যাবে।';
   }
 
   @override
-  String get drvRegSectionCard => 'Card';
+  String get drvRegSectionCard => 'কার্ড';
 
   @override
   String drvRegPermitNumber(String permit) {
-    return '$permit number';
+    return '$permit নম্বর';
   }
 
   @override
-  String get drvRegValidFrom => 'Valid from';
+  String get drvRegValidFrom => 'বৈধ শুরু';
 
   @override
-  String get drvRegValidUntil => 'Valid until';
+  String get drvRegValidUntil => 'বৈধ পর্যন্ত';
 
   @override
   String get drvRegExpiredPermitHelper =>
-      'An expired permit can\'t be submitted';
+      'মেয়াদোত্তীর্ণ পারমিট জমা দেওয়া যাবে না';
 
   @override
-  String get drvRegServiceType => 'Service type';
+  String get drvRegServiceType => 'সেবার ধরন';
 
   @override
-  String get drvRegIssuedByLabel => 'Issued by';
+  String get drvRegIssuedByLabel => 'ইস্যুকারী';
 
   @override
-  String get drvRegSectionDriver => 'Driver';
+  String get drvRegSectionDriver => 'ড্রাইভার';
 
   @override
-  String get drvRegName => 'Name';
+  String get drvRegName => 'নাম';
 
   @override
-  String get drvRegMyKadNumber => 'MyKad number';
+  String get drvRegMyKadNumber => 'MyKad নম্বর';
 
   @override
-  String get drvRegSectionOperator => 'Operator';
+  String get drvRegSectionOperator => 'অপারেটর';
 
   @override
-  String get drvRegCompanyOperator => 'Company / operator';
+  String get drvRegCompanyOperator => 'কোম্পানি / অপারেটর';
 
   @override
-  String get drvRegOperatorLicence => 'Operator licence (permit) number';
+  String get drvRegOperatorLicence => 'অপারেটর লাইসেন্স (পারমিট) নম্বর';
 
   @override
-  String get drvRegSectionVehicle => 'Vehicle';
+  String get drvRegSectionVehicle => 'গাড়ি';
 
   @override
-  String get drvRegVehicleRegNumber => 'Vehicle registration number';
+  String get drvRegVehicleRegNumber => 'গাড়ির নিবন্ধন নম্বর';
 
   @override
-  String get drvRegDriverForVehicle => 'Driver for this vehicle';
+  String get drvRegDriverForVehicle => 'এই গাড়ির ড্রাইভার';
 
   @override
-  String get drvRegSectionChecks => 'Checks';
+  String get drvRegSectionChecks => 'যাচাই';
 
   @override
   String get drvRegChecksNote =>
-      'A failed check asks you to look again; if you confirm it anyway, the admin checks it. An expired card can\'t be submitted.';
+      'কোনো যাচাই ব্যর্থ হলে আবার দেখতে বলা হবে; তবুও নিশ্চিত করলে অ্যাডমিন দেখবেন। মেয়াদোত্তীর্ণ কার্ড জমা দেওয়া যাবে না।';
 
   @override
-  String get drvRegUploadPermitAgain => 'Upload the permit again';
+  String get drvRegUploadPermitAgain => 'পারমিট আবার আপলোড করুন';
 
   @override
-  String get drvRegConfirmPermit => 'Confirm permit';
+  String get drvRegConfirmPermit => 'পারমিট নিশ্চিত করুন';
 
   @override
-  String get drvRegEnterPlateMakeModel =>
-      'Enter the plate number, make and model.';
+  String get drvRegEnterPlateMakeModel => 'প্লেট নম্বর, নির্মাতা ও মডেল লিখুন।';
 
   @override
-  String get drvRegEnterRegisteredDate =>
-      'Enter the date the vehicle was registered.';
+  String get drvRegEnterRegisteredDate => 'গাড়িটি নিবন্ধনের তারিখ লিখুন।';
 
   @override
-  String get drvRegEnterOwnerName => 'Enter the registered owner\'s name.';
+  String get drvRegEnterOwnerName => 'নিবন্ধিত মালিকের নাম লিখুন।';
 
   @override
-  String get drvRegShowPlate => 'Show the number plate';
+  String get drvRegShowPlate => 'নম্বর প্লেট দেখান';
 
   @override
   String drvRegShowPlateBody(String plate) {
-    return 'None of the four photos shows the number plate $plate. Retake the front or back photo with the plate clear and straight on, so your vehicle can be approved automatically.';
+    return 'চারটি ছবির কোনোটিতেই নম্বর প্লেট $plate দেখা যাচ্ছে না। প্লেট পরিষ্কার ও সোজাসুজি রেখে সামনের বা পেছনের ছবি আবার তুলুন, যাতে আপনার গাড়ি স্বয়ংক্রিয়ভাবে অনুমোদিত হতে পারে।';
   }
 
   @override
-  String get drvRegRetakeAPhoto => 'Retake a photo';
+  String get drvRegRetakeAPhoto => 'আবার একটি ছবি তুলুন';
 
   @override
-  String get drvRegContinueAnyway => 'Continue anyway';
+  String get drvRegContinueAnyway => 'তবুও চালিয়ে যান';
 
   @override
-  String get drvRegAddAllFourPhotos => 'Add all four photos of the vehicle.';
+  String get drvRegAddAllFourPhotos => 'গাড়ির চারটি ছবিই যোগ করুন।';
 
   @override
-  String get drvRegAddAuthorisationLetter =>
-      'Add the owner\'s authorisation letter.';
+  String get drvRegAddAuthorisationLetter => 'মালিকের অনুমতিপত্র যোগ করুন।';
 
   @override
-  String get drvRegRegisterVehicle => 'Register your vehicle';
+  String get drvRegRegisterVehicle => 'আপনার গাড়ি নিবন্ধন করুন';
 
   @override
   String get drvRegRegisterVehicleSub =>
-      'Start with your vehicle grant. We keep it on your vehicle record and fill in the vehicle details from it.';
+      'আপনার গাড়ির গ্রান্ট দিয়ে শুরু করুন। আমরা এটি আপনার গাড়ির রেকর্ডে রাখব এবং এখান থেকে গাড়ির তথ্য পূরণ করব।';
 
   @override
-  String get drvRegGrantVoc => 'Vehicle grant (geran kenderaan) / VOC';
+  String get drvRegGrantVoc => 'গাড়ির গ্রান্ট (geran kenderaan) / VOC';
 
   @override
   String get drvRegGrantHowTo =>
-      'Take a photo of each page (up to 2) or upload the PDF. We read it for you.';
+      'প্রতিটি পৃষ্ঠার ছবি তুলুন (সর্বোচ্চ ২টি) বা PDF আপলোড করুন। আমরা আপনার জন্য পড়ে নেব।';
 
   @override
-  String get drvRegAddingPage1 => 'Adding page 1…';
+  String get drvRegAddingPage1 => 'পৃষ্ঠা ১ যোগ করা হচ্ছে…';
 
   @override
-  String get drvRegAddingPage2 => 'Adding page 2…';
+  String get drvRegAddingPage2 => 'পৃষ্ঠা ২ যোগ করা হচ্ছে…';
 
   @override
-  String get drvRegReadingGrant => 'Reading your grant…';
+  String get drvRegReadingGrant => 'আপনার গ্রান্ট পড়া হচ্ছে…';
 
   @override
   String get drvRegPhotographWholePage =>
-      'Photograph the whole page in good light so every line can be read.';
+      'পুরো পৃষ্ঠাটি ভালো আলোতে তুলুন যাতে প্রতিটি লাইন পড়া যায়।';
 
   @override
-  String get drvRegCheckVehicleDetails => 'Check your vehicle details';
+  String get drvRegCheckVehicleDetails => 'আপনার গাড়ির তথ্য দেখে নিন';
 
   @override
   String get drvRegGrantUnread =>
-      'We couldn\'t read the grant. Type the details as they are on it.';
+      'আমরা গ্রান্টটি পড়তে পারিনি। এতে যেমন আছে তেমন তথ্য লিখুন।';
 
   @override
   String get drvRegGrantRead =>
-      'Read from your vehicle grant. Check each line, then continue.';
+      'আপনার গাড়ির গ্রান্ট থেকে পড়া হয়েছে। প্রতিটি লাইন দেখে চালিয়ে যান।';
 
   @override
-  String get drvRegVehicleGrant => 'Vehicle grant (geran kenderaan)';
+  String get drvRegVehicleGrant => 'গাড়ির গ্রান্ট (geran kenderaan)';
 
   @override
-  String get drvRegSavedToVehicleRecord => 'Saved to this vehicle\'s record';
+  String get drvRegSavedToVehicleRecord => 'এই গাড়ির রেকর্ডে সংরক্ষিত';
 
   @override
-  String get drvRegPlateNumber => 'Plate number';
+  String get drvRegPlateNumber => 'প্লেট নম্বর';
 
   @override
-  String get drvRegMake => 'Make';
+  String get drvRegMake => 'নির্মাতা';
 
   @override
-  String get drvRegModel => 'Model';
+  String get drvRegModel => 'মডেল';
 
   @override
-  String get drvRegYearMade => 'Year made';
+  String get drvRegYearMade => 'তৈরির বছর';
 
   @override
-  String get drvRegEngineNumber => 'Engine number';
+  String get drvRegEngineNumber => 'ইঞ্জিন নম্বর';
 
   @override
-  String get drvRegChassisNumber => 'Chassis number';
+  String get drvRegChassisNumber => 'চেসিস নম্বর';
 
   @override
-  String get drvRegEngineCc => 'Engine capacity (cc)';
+  String get drvRegEngineCc => 'ইঞ্জিনের ক্ষমতা (cc)';
 
   @override
   String drvRegRegisteredYear(String year) {
-    return 'Registered $year';
+    return 'নিবন্ধিত $year';
   }
 
   @override
-  String get drvRegRegisteredOwner => 'Registered owner';
+  String get drvRegRegisteredOwner => 'নিবন্ধিত মালিক';
 
   @override
-  String get drvRegOwnerIdNumber => 'Owner\'s ID or company number (No. ID)';
+  String get drvRegOwnerIdNumber => 'মালিকের আইডি বা কোম্পানি নম্বর (No. ID)';
 
   @override
   String get drvRegOwnerMatchesId =>
-      'Owner matches your ID. Nothing more is needed.';
+      'মালিক আপনার আইডির সাথে মিলেছে। আর কিছু লাগবে না।';
 
   @override
   String get drvRegOwnerMatchesCompany =>
-      'Owner matches your company. Nothing more is needed.';
+      'মালিক আপনার কোম্পানির সাথে মিলেছে। আর কিছু লাগবে না।';
 
   @override
-  String get drvRegSaveVehicle => 'Save vehicle';
+  String get drvRegSaveVehicle => 'গাড়ি সংরক্ষণ করুন';
 
   @override
-  String get drvRegOneDetailMissing => 'One detail is not on your grant';
+  String get drvRegOneDetailMissing => 'একটি তথ্য আপনার গ্রান্টে নেই';
 
   @override
-  String get drvRegSomeDetailsMissing => 'Some details are not on your grant';
+  String get drvRegSomeDetailsMissing => 'কিছু তথ্য আপনার গ্রান্টে নেই';
 
   @override
   String get drvRegKeyInMissing =>
-      'Key in what is missing, as it is on your vehicle, then save.';
+      'যা নেই তা আপনার গাড়িতে যেমন আছে তেমন লিখে সংরক্ষণ করুন।';
 
   @override
-  String get drvRegBackToDetails => 'Back to the details';
+  String get drvRegBackToDetails => 'তথ্যে ফিরে যান';
 
   @override
-  String get drvRegYourVehicle => 'Your vehicle';
+  String get drvRegYourVehicle => 'আপনার গাড়ি';
 
   @override
   String get drvRegAllPhotosAdded =>
-      'All photos added. Continue to finish registering it.';
+      'সব ছবি যোগ হয়েছে। নিবন্ধন শেষ করতে চালিয়ে যান।';
 
   @override
-  String get drvRegAddPhotosToFinish =>
-      'Add the photos to finish registering it.';
+  String get drvRegAddPhotosToFinish => 'নিবন্ধন শেষ করতে ছবিগুলো যোগ করুন।';
 
   @override
   String drvRegRegisteredOn(String date) {
-    return 'Registered $date';
+    return 'নিবন্ধিত $date';
   }
 
   @override
-  String get drvRegEdit => 'Edit';
+  String get drvRegEdit => 'সম্পাদনা';
 
   @override
-  String get drvRegAuthorisationLetter => 'Authorisation letter from the owner';
+  String get drvRegAuthorisationLetter => 'মালিকের অনুমতিপত্র';
 
   @override
   String drvRegAuthorisationLetterHint(String plate) {
-    return 'Required · on letterhead, naming you and plate $plate';
+    return 'প্রয়োজন · লেটারহেডে, আপনার নাম ও প্লেট $plate উল্লেখসহ';
   }
 
   @override
-  String get drvRegUploaded => 'Uploaded';
+  String get drvRegUploaded => 'আপলোড হয়েছে';
 
   @override
-  String get drvRegHireAgreement => 'Rental / hire-purchase agreement';
+  String get drvRegHireAgreement => 'ভাড়া / কিস্তিতে ক্রয় চুক্তি';
 
   @override
-  String get drvRegOptional => 'Optional';
+  String get drvRegOptional => 'ঐচ্ছিক';
 
   @override
-  String get drvRegPhotosOfVehicle => 'Photos of the vehicle';
+  String get drvRegPhotosOfVehicle => 'গাড়ির ছবি';
 
   @override
-  String get drvRegPhotoFront => 'Front';
+  String get drvRegPhotoFront => 'সামনে';
 
   @override
-  String get drvRegPhotoLeft => 'Left';
+  String get drvRegPhotoLeft => 'বাম';
 
   @override
-  String get drvRegPhotoRight => 'Right';
+  String get drvRegPhotoRight => 'ডান';
 
   @override
-  String get drvRegPhotoBack => 'Back';
+  String get drvRegPhotoBack => 'পেছনে';
 
   @override
-  String get drvRegCheckingPlate => 'Checking the photos for the plate…';
+  String get drvRegCheckingPlate => 'ছবিতে প্লেট খোঁজা হচ্ছে…';
 
   @override
-  String get drvRegVerifyIdentity => 'Verify your identity';
+  String get drvRegVerifyIdentity => 'আপনার পরিচয় যাচাই করুন';
 
   @override
   String get drvRegVerifyIdentitySub =>
-      'Before you register, confirm who you are with your ID and a quick selfie. It takes a minute, and you will not be asked for your ID again later.';
+      'নিবন্ধনের আগে আপনার আইডি ও একটি দ্রুত সেলফি দিয়ে পরিচয় নিশ্চিত করুন। এক মিনিট লাগবে, পরে আর আইডি চাওয়া হবে না।';
 
   @override
-  String get drvRegIdentityVerified => 'Your identity is verified.';
+  String get drvRegIdentityVerified => 'আপনার পরিচয় যাচাই হয়েছে।';
 
   @override
-  String get drvRegVerifyMyIdentity => 'Verify my identity';
+  String get drvRegVerifyMyIdentity => 'আমার পরিচয় যাচাই করুন';
 
   @override
   String get drvRegSelectArea =>
-      'Please select at least one country, state and city you will serve.';
+      'আপনি সেবা দেবেন এমন অন্তত একটি দেশ, রাজ্য ও শহর বেছে নিন।';
 
   @override
   String get drvRegSelectServiceType =>
-      'Please select at least one Partner Service type.';
+      'অন্তত একটি পার্টনার সার্ভিসের ধরন বেছে নিন।';
 
   @override
   String drvRegNotOfferedInArea(String services) {
-    return '$services is not offered in your service area.';
+    return 'আপনার সেবার এলাকায় $services পাওয়া যায় না।';
   }
 
   @override
   String get drvRegUploadVehicleDocsFirst =>
-      'Please upload every compulsory vehicle document first.';
+      'আগে গাড়ির সব বাধ্যতামূলক ডকুমেন্ট আপলোড করুন।';
 
   @override
   String get drvRegUploadDocsBeforeSubmit =>
-      'Please upload every compulsory document before submitting.';
+      'জমা দেওয়ার আগে সব বাধ্যতামূলক ডকুমেন্ট আপলোড করুন।';
 
   @override
-  String get drvRegCouldNotLoad => 'Could not load your partner profile';
+  String get drvRegCouldNotLoad => 'আপনার পার্টনার প্রোফাইল লোড করা যায়নি';
 
   @override
-  String get drvRegTryAgain => 'Try again';
+  String get drvRegTryAgain => 'আবার চেষ্টা করুন';
 
   @override
-  String get drvRegLoadingApplication => 'Loading your application…';
+  String get drvRegLoadingApplication => 'আপনার আবেদন লোড হচ্ছে…';
 
   @override
-  String get drvRegTakingLonger => 'This is taking longer than usual.';
+  String get drvRegTakingLonger => 'এতে স্বাভাবিকের চেয়ে বেশি সময় লাগছে।';
 
   @override
-  String get drvRegRetry => 'Retry';
+  String get drvRegRetry => 'আবার চেষ্টা';
 
   @override
-  String get drvRegPartnerApplication => 'Partner application';
+  String get drvRegPartnerApplication => 'পার্টনার আবেদন';
 
   @override
-  String get drvRegBecomePartner => 'Become a partner';
+  String get drvRegBecomePartner => 'পার্টনার হোন';
 
   @override
-  String get drvRegAllStepsComplete => 'All steps complete';
+  String get drvRegAllStepsComplete => 'সব ধাপ সম্পন্ন';
 
   @override
   String drvRegStepOf(String current, String total, String step) {
-    return 'Step $current of $total · $step';
+    return 'ধাপ $current/$total · $step';
   }
 
   @override
   String drvRegStepDoneSemantics(String step) {
-    return '$step, done';
+    return '$step, সম্পন্ন';
   }
 
   @override
   String drvRegStepCurrentSemantics(String step) {
-    return '$step, current step';
+    return '$step, বর্তমান ধাপ';
   }
 
   @override
-  String get drvRegDoneOpenToReview => 'Done: open to review';
+  String get drvRegDoneOpenToReview => 'সম্পন্ন: দেখতে খুলুন';
 
   @override
-  String get drvRegCurrentStep => 'Current step';
+  String get drvRegCurrentStep => 'বর্তমান ধাপ';
 
   @override
-  String get drvRegWhereWork => 'Where will you work?';
+  String get drvRegWhereWork => 'আপনি কোথায় কাজ করবেন?';
 
   @override
   String get drvRegWhereWorkSub =>
-      'Choose every country, state and city you will take jobs in. Your service area decides which services you can join on the next screen.';
+      'যেসব দেশ, রাজ্য ও শহরে আপনি কাজ নেবেন সবগুলো বেছে নিন। পরের স্ক্রিনে কোন সেবায় যোগ দিতে পারবেন তা আপনার সেবার এলাকা ঠিক করে।';
 
   @override
   String get drvRegAreaFromLocation =>
-      'Filled in from your current location. Change it if you will work somewhere else.';
+      'আপনার বর্তমান অবস্থান থেকে পূরণ করা হয়েছে। অন্য কোথাও কাজ করলে বদলে নিন।';
 
   @override
-  String get drvRegChooseServiceType => 'Choose your Partner Service type';
+  String get drvRegChooseServiceType => 'আপনার পার্টনার সার্ভিসের ধরন বেছে নিন';
 
   @override
   String drvRegChooseServiceTypeSub(String area) {
-    return 'Offered in $area. Pick every service you will offer. Services marked Vehicle service add the vehicle steps.';
+    return '$area-এ পাওয়া যায়। আপনি যেসব সেবা দেবেন সবগুলো বেছে নিন। গাড়ির সেবা চিহ্নিত সেবাগুলোতে গাড়ির ধাপ যোগ হয়।';
   }
 
   @override
   String drvRegNoServicesIn(String area) {
-    return 'No services offered in $area yet';
+    return '$area-এ এখনো কোনো সেবা নেই';
   }
 
   @override
   String get drvRegPickAnotherArea =>
-      'Pick another area to see what you can drive for there.';
+      'সেখানে কী চালাতে পারবেন দেখতে অন্য এলাকা বেছে নিন।';
 
   @override
-  String get drvRegChangeArea => 'Change area';
+  String get drvRegChangeArea => 'এলাকা বদলান';
 
   @override
-  String get drvRegSaveAndContinue => 'Save and continue';
+  String get drvRegSaveAndContinue => 'সংরক্ষণ করে চালিয়ে যান';
 
   @override
-  String get drvRegPermitsGetRideProvides => 'Permits GET.ride provides';
+  String get drvRegPermitsGetRideProvides => 'GET.ride যেসব পারমিট দেয়';
 
   @override
   String get drvRegProvidedPermitsNote =>
-      'You never upload these — GET.ride uploads them for your vehicle. They show here so you can see what each service is waiting for.';
+      'এগুলো আপনাকে কখনো আপলোড করতে হবে না — GET.ride আপনার গাড়ির জন্য আপলোড করে। প্রতিটি সেবা কিসের অপেক্ষায় আছে তা দেখাতে এগুলো এখানে দেখানো হয়।';
 
   @override
   String drvRegPermitForService(String permit, String service) {
-    return '$permit for $service';
+    return '$service-এর জন্য $permit';
   }
 
   @override
   String drvRegProvidedPermitWaiting(String service) {
-    return 'GET.ride uploads it for your vehicle after approval. $service turns on once it is in.';
+    return 'অনুমোদনের পর GET.ride আপনার গাড়ির জন্য এটি আপলোড করবে। এটি যোগ হলে $service চালু হবে।';
   }
 
   @override
-  String get drvRegProvidedPermitOnFile => 'On file — uploaded by GET.ride.';
+  String get drvRegProvidedPermitOnFile =>
+      'সংরক্ষিত আছে — GET.ride আপলোড করেছে।';
 
   @override
-  String get drvRegYourServices => 'Your services';
+  String get drvRegYourServices => 'আপনার সেবাসমূহ';
 
   @override
   String get drvRegServicesReadinessNote =>
-      'Each service turns on by itself once its own documents are approved — the others keep waiting, they don’t hold it up.';
+      'নিজস্ব ডকুমেন্ট অনুমোদিত হলে প্রতিটি সেবা নিজে থেকেই চালু হয় — বাকিগুলো অপেক্ষায় থাকে, এটিকে আটকায় না।';
 
   @override
-  String get drvRegServiceReady => 'Ready — its documents are approved.';
+  String get drvRegServiceReady => 'প্রস্তুত — এর ডকুমেন্ট অনুমোদিত।';
 
   @override
   String drvRegWaitingOnDocs(String documents) {
-    return 'Waiting on your documents:\n$documents';
+    return 'আপনার ডকুমেন্টের অপেক্ষায়:\n$documents';
   }
 
   @override
-  String get drvRegAddProfilePhoto => 'Add a profile photo';
+  String get drvRegAddProfilePhoto => 'প্রোফাইল ছবি যোগ করুন';
 
   @override
   String get drvRegLiveSelfieNeeded =>
-      'Partners need a live selfie: the photo is taken after two moves, when you look straight at the camera. Riders see it before pickup.';
+      'পার্টনারদের লাইভ সেলফি লাগবে: দুটি নড়াচড়ার পর, ক্যামেরার দিকে সোজা তাকালে ছবি তোলা হয়। পিকআপের আগে যাত্রীরা এটি দেখেন।';
 
   @override
   String get drvRegClearPhotoNeeded =>
-      'Partners need a clear photo of their face. Riders see it before pickup.';
+      'পার্টনারদের মুখের পরিষ্কার ছবি লাগবে। পিকআপের আগে যাত্রীরা এটি দেখেন।';
 
   @override
-  String get drvRegTakeSelfie => 'Take a selfie';
+  String get drvRegTakeSelfie => 'সেলফি তুলুন';
 
   @override
-  String get drvRegTakeNewSelfie => 'Take a new selfie';
+  String get drvRegTakeNewSelfie => 'নতুন সেলফি তুলুন';
 
   @override
-  String get drvRegKeepThisPhoto => 'Keep this photo';
+  String get drvRegKeepThisPhoto => 'এই ছবিটি রাখুন';
 
   @override
-  String get drvRegUploadVehicleDocs => 'Upload vehicle documents';
+  String get drvRegUploadVehicleDocs => 'গাড়ির ডকুমেন্ট আপলোড করুন';
 
   @override
-  String get drvRegRegisterVehicleFirst => 'Register your vehicle first.';
+  String get drvRegRegisterVehicleFirst => 'আগে আপনার গাড়ি নিবন্ধন করুন।';
 
   @override
-  String get drvRegRegisterVehicleButton => 'Register vehicle';
+  String get drvRegRegisterVehicleButton => 'গাড়ি নিবন্ধন করুন';
 
   @override
   String drvRegForVehicleTapEach(String vehicle) {
-    return 'For $vehicle. Tap each document to upload it.';
+    return '$vehicle-এর জন্য। আপলোড করতে প্রতিটি ডকুমেন্টে ট্যাপ করুন।';
   }
 
   @override
-  String get drvRegYourVehicleLower => 'your vehicle';
+  String get drvRegYourVehicleLower => 'আপনার গাড়ি';
 
   @override
-  String get drvRegVehicleDocuments => 'Vehicle documents';
+  String get drvRegVehicleDocuments => 'গাড়ির ডকুমেন্ট';
 
   @override
-  String get drvRegUploadEveryCompulsory => 'Upload every compulsory document';
+  String get drvRegUploadEveryCompulsory =>
+      'সব বাধ্যতামূলক ডকুমেন্ট আপলোড করুন';
 
   @override
-  String get drvRegUploadServiceDocs => 'Upload service documents';
+  String get drvRegUploadServiceDocs => 'সেবার ডকুমেন্ট আপলোড করুন';
 
   @override
   String drvRegServicesNeed(String services) {
-    return 'What your chosen services need: $services.';
+    return 'আপনার বেছে নেওয়া সেবাগুলোর যা লাগবে: $services।';
   }
 
   @override
   String drvRegServicesNeedNothing(String services) {
-    return 'What your chosen services need: $services. Nothing is set up for these services yet, so you can submit straight away.';
+    return 'আপনার বেছে নেওয়া সেবাগুলোর যা লাগবে: $services। এই সেবাগুলোর জন্য এখনো কিছু সেট করা হয়নি, তাই এখনই জমা দিতে পারেন।';
   }
 
   @override
-  String get drvRegServiceDocuments => 'Service documents';
+  String get drvRegServiceDocuments => 'সেবার ডকুমেন্ট';
 
   @override
-  String get drvRegSubmitForReview => 'Submit for review';
+  String get drvRegSubmitForReview => 'পর্যালোচনার জন্য জমা দিন';
 
   @override
-  String get drvRegPendingApproval => 'Pending admin approval';
+  String get drvRegPendingApproval => 'অ্যাডমিনের অনুমোদনের অপেক্ষায়';
 
   @override
-  String get drvRegApplicationSubmitted => 'Application submitted';
+  String get drvRegApplicationSubmitted => 'আবেদন জমা হয়েছে';
 
   @override
   String get drvRegAdminChecking =>
-      'An admin is checking your ID, documents. We will notify you when it is done.';
+      'একজন অ্যাডমিন আপনার আইডি ও ডকুমেন্ট দেখছেন। শেষ হলে আমরা জানাব।';
 
   @override
   String get drvRegAdminCheckingWithVehicle =>
-      'An admin is checking your ID, documents and vehicle. We will notify you when it is done.';
+      'একজন অ্যাডমিন আপনার আইডি, ডকুমেন্ট ও গাড়ি দেখছেন। শেষ হলে আমরা জানাব।';
 
   @override
   String get drvRegAdminAskedChanges =>
-      'An admin asked for some changes. Go back to Drive to see each one and fix it.';
+      'একজন অ্যাডমিন কিছু পরিবর্তন চেয়েছেন। প্রতিটি দেখে ঠিক করতে Drive-এ ফিরে যান।';
 
   @override
   String drvRegAccountStatus(String status) {
-    return 'Account status: $status.';
+    return 'অ্যাকাউন্টের অবস্থা: $status।';
   }
 
   @override
   String drvRegServiceNotActive(String service) {
-    return '$service not active';
+    return '$service সক্রিয় নয়';
   }
 
   @override
   String drvRegVehicleOverAge(String years) {
-    return 'Your vehicle is over the $years-year limit. Add a newer vehicle any time from My vehicles to turn it on.';
+    return 'আপনার গাড়ি $years বছরের সীমা পেরিয়ে গেছে। এটি চালু করতে যেকোনো সময় আমার গাড়ি থেকে নতুন গাড়ি যোগ করুন।';
   }
 
   @override
   String get drvRegDriveLockedWithVehicle =>
-      'Drive stays locked until approved. Partner and vehicle are reviewed together.';
+      'অনুমোদন না হওয়া পর্যন্ত Drive লক থাকবে। পার্টনার ও গাড়ি একসাথে পর্যালোচনা করা হয়।';
 
   @override
   String get drvRegDriveLockedNoVehicle =>
-      'Drive stays locked until approved. No vehicle needed for these services.';
+      'অনুমোদন না হওয়া পর্যন্ত Drive লক থাকবে। এই সেবাগুলোর জন্য গাড়ি লাগবে না।';
 
   @override
-  String get drvRegYourDocuments => 'Your documents';
+  String get drvRegYourDocuments => 'আপনার ডকুমেন্ট';
 
   @override
   String drvRegRenewNote(String days) {
-    return 'You can update any document that isn\'t approved. Approved documents with an expiry date can be renewed in the $days days before they expire; uploading a new file moves it back to Pending Review.';
+    return 'অনুমোদিত নয় এমন যেকোনো ডকুমেন্ট আপডেট করতে পারেন। মেয়াদের তারিখ আছে এমন অনুমোদিত ডকুমেন্ট মেয়াদ শেষের $days দিন আগে থেকে নবায়ন করা যায়; নতুন ফাইল আপলোড করলে এটি আবার পর্যালোচনার অপেক্ষায় চলে যায়।';
   }
 
   @override
-  String get drvRegAddManageVehicles => 'Add or manage your vehicles';
+  String get drvRegAddManageVehicles => 'আপনার গাড়ি যোগ বা পরিচালনা করুন';
 
   @override
-  String get drvRegBackToDrive => 'Back to Drive';
+  String get drvRegBackToDrive => 'Drive-এ ফিরে যান';
 
   @override
   String drvRegStepNextSemantics(String step) {
-    return '$step, next. Opens once the steps before it are done';
+    return '$step, পরবর্তী। আগের ধাপগুলো শেষ হলে খুলবে';
   }
 
   @override
   String drvRegStepLockedSemantics(String step) {
-    return '$step, locked. Opens once the steps before it are done';
+    return '$step, লক করা। আগের ধাপগুলো শেষ হলে খুলবে';
   }
 
   @override
   String drvRegStepNext(String step) {
-    return '$step · next';
+    return '$step · পরবর্তী';
   }
 
   @override
-  String get drvHomeSendForReviewAgainQ => 'Send for review again?';
+  String get drvHomeSendForReviewAgainQ => 'আবার পর্যালোচনার জন্য পাঠাবেন?';
 
   @override
   String get drvHomeResubmitBody =>
-      'Make sure you have fixed what the admin pointed out and updated your documents. Your application goes back to the admin to review.';
+      'অ্যাডমিন যা দেখিয়েছেন তা ঠিক করেছেন এবং ডকুমেন্ট আপডেট করেছেন কিনা নিশ্চিত হোন। আপনার আবেদন আবার অ্যাডমিনের কাছে পর্যালোচনায় যাবে।';
 
   @override
-  String get drvHomeNotYet => 'Not yet';
+  String get drvHomeNotYet => 'এখনো না';
 
   @override
-  String get drvHomeSend => 'Send';
+  String get drvHomeSend => 'পাঠান';
 
   @override
   String get drvHomeResubmitSent =>
-      'Sent. An admin will review your application again.';
+      'পাঠানো হয়েছে। একজন অ্যাডমিন আবার আপনার আবেদন পর্যালোচনা করবেন।';
 
   @override
-  String get drvHomeContactSupport => 'Contact support';
+  String get drvHomeContactSupport => 'সাপোর্টে যোগাযোগ করুন';
 
   @override
-  String get drvHomeContinue => 'Continue';
+  String get drvHomeContinue => 'চালিয়ে যান';
 
   @override
   String drvHomeContinueStep(String step) {
-    return 'Continue: $step';
+    return 'চালিয়ে যান: $step';
   }
 
   @override
-  String get drvHomeUpdateDocuments => 'Update documents';
+  String get drvHomeUpdateDocuments => 'ডকুমেন্ট আপডেট করুন';
 
   @override
-  String get drvHomeViewApplication => 'View application';
+  String get drvHomeViewApplication => 'আবেদন দেখুন';
 
   @override
-  String get drvHomeSendForReviewAgain => 'Send for review again';
+  String get drvHomeSendForReviewAgain => 'আবার পর্যালোচনার জন্য পাঠান';
 
   @override
   String drvHomeStepOfLabel(String step, String total, String label) {
-    return 'Step $step of $total · $label';
+    return 'ধাপ $step/$total · $label';
   }
 
   @override
-  String get drvHomePartnerApplication => 'Partner application';
+  String get drvHomePartnerApplication => 'পার্টনার আবেদন';
 
   @override
   String drvHomeStepOf(String step, String total) {
-    return 'Step $step of $total';
+    return 'ধাপ $step/$total';
   }
 
   @override
-  String get drvHomeReasonFromAdmin => 'Reason from the admin';
+  String get drvHomeReasonFromAdmin => 'অ্যাডমিনের দেওয়া কারণ';
 
   @override
   String drvHomeSentForReviewOn(String date) {
-    return 'Sent for review on $date';
+    return '$date তারিখে পর্যালোচনার জন্য পাঠানো হয়েছে';
   }
 
   @override
   String get drvHomeSelfieWaitingOnPhone =>
-      'A selfie check is waiting on your phone.';
+      'আপনার ফোনে একটি সেলফি যাচাই অপেক্ষা করছে।';
 
   @override
-  String get drvHomeSelfieOnYourPhone => 'Selfie check on your phone';
+  String get drvHomeSelfieOnYourPhone => 'আপনার ফোনে সেলফি যাচাই';
 
   @override
-  String get drvHomeTimeIsUp => 'Time is up';
+  String get drvHomeTimeIsUp => 'সময় শেষ';
 
   @override
   String get drvHomeSelfieTimeUpBody =>
-      'You didn\'t take the selfie in time, so you stay offline. Tap Go online to try again.';
+      'আপনি সময়মতো সেলফি তোলেননি, তাই আপনি অফলাইন থাকবেন। আবার চেষ্টা করতে অনলাইনে যান-এ ট্যাপ করুন।';
 
   @override
   String get drvHomeSelfieNotSentTryAgain =>
-      'The selfie couldn\'t be sent. Try again.';
+      'সেলফি পাঠানো যায়নি। আবার চেষ্টা করুন।';
 
   @override
-  String get drvHomeCouldntSendSelfie => 'Couldn\'t send the selfie';
+  String get drvHomeCouldntSendSelfie => 'সেলফি পাঠানো যায়নি';
 
   @override
-  String get drvHomeSelfieCheck => 'Selfie check';
+  String get drvHomeSelfieCheck => 'সেলফি যাচাই';
 
   @override
   String get drvHomeSelfieLiveHint =>
-      'Live check: follow the arrows, then look straight at the camera. Photos from a file can\'t be used.';
+      'লাইভ যাচাই: তীরগুলো অনুসরণ করুন, তারপর ক্যামেরার দিকে সোজা তাকান। ফাইল থেকে ছবি ব্যবহার করা যাবে না।';
 
   @override
   String drvHomeSelfieTimeLeft(String time) {
-    return '$time left to answer, then you stay offline';
+    return 'উত্তর দিতে $time বাকি, এরপর আপনি অফলাইন থাকবেন';
   }
 
   @override
-  String get drvHomeNotNowStayOffline => 'Not now (stay offline)';
+  String get drvHomeNotNowStayOffline => 'এখন না (অফলাইন থাকুন)';
 
   @override
-  String get drvHomeTakeSelfie => 'Take selfie';
+  String get drvHomeTakeSelfie => 'সেলফি তুলুন';
 
   @override
-  String get drvHomeCheckingSelfie => 'Checking your selfie…';
+  String get drvHomeCheckingSelfie => 'আপনার সেলফি যাচাই হচ্ছে…';
 
   @override
-  String get drvHomeItIsYou => 'It is you';
+  String get drvHomeItIsYou => 'এটি আপনিই';
 
   @override
   String drvHomePercentMatch(String percent) {
-    return '$percent% match';
+    return '$percent% মিল';
   }
 
   @override
-  String get drvHomeLowMatch => 'Low match';
+  String get drvHomeLowMatch => 'কম মিল';
 
   @override
-  String get drvHomeNotChecked => 'Not checked';
+  String get drvHomeNotChecked => 'যাচাই হয়নি';
 
   @override
-  String get drvHomeStartDriving => 'Start driving';
+  String get drvHomeStartDriving => 'চালানো শুরু করুন';
 
   @override
   String drvHomeToGoOnline(String reason) {
-    return 'To go online: $reason';
+    return 'অনলাইনে যেতে: $reason';
   }
 
   @override
   String get drvHomeStayOfflineUntilDone =>
-      'You stay offline until this is done.';
+      'এটি শেষ না হওয়া পর্যন্ত আপনি অফলাইন থাকবেন।';
 
   @override
-  String get drvHomeNotNow => 'Not now';
+  String get drvHomeNotNow => 'এখন না';
 
   @override
-  String get drvHomeModeTaxiDesc => 'Traditional taxi service';
+  String get drvHomeModeTaxiDesc => 'প্রচলিত ট্যাক্সি সেবা';
 
   @override
-  String get drvHomeModeEhailingDesc => 'On-demand ride requests';
+  String get drvHomeModeEhailingDesc => 'চাহিবামাত্র রাইডের অনুরোধ';
 
   @override
-  String get drvHomeSelectServiceMode => 'Select your service mode';
+  String get drvHomeSelectServiceMode => 'আপনার সেবার মোড বেছে নিন';
 
   @override
-  String get drvHomeClose => 'Close';
+  String get drvHomeClose => 'বন্ধ করুন';
 
   @override
-  String get drvHomeChooseHowEarn => 'Choose how do you want to earn today';
+  String get drvHomeChooseHowEarn => 'আজ কীভাবে আয় করতে চান বেছে নিন';
 
   @override
-  String get drvHomeChooseAssigned =>
-      'Choose from the services assigned to you';
+  String get drvHomeChooseAssigned => 'আপনাকে দেওয়া সেবাগুলো থেকে বেছে নিন';
 
   @override
-  String get drvHomeSignOutQ => 'Sign out?';
+  String get drvHomeSignOutQ => 'সাইন আউট করবেন?';
 
   @override
-  String get drvHomeCancel => 'Cancel';
+  String get drvHomeCancel => 'বাতিল';
 
   @override
-  String get drvHomeSignOut => 'Sign out';
+  String get drvHomeSignOut => 'সাইন আউট';
 
   @override
-  String get drvHomeHideActions => 'Hide actions';
+  String get drvHomeHideActions => 'অ্যাকশন লুকান';
 
   @override
-  String get drvHomeShowActions => 'Show actions';
+  String get drvHomeShowActions => 'অ্যাকশন দেখান';
 
   @override
-  String get drvHomeCreditBelowZero => 'GET.credit is below zero';
+  String get drvHomeCreditBelowZero => 'GET.credit শূন্যের নিচে';
 
   @override
   String drvHomeCreditBelow(String amount) {
-    return 'GET.credit is below $amount';
+    return 'GET.credit $amount-এর নিচে';
   }
 
   @override
   String get drvHomeTopUpCreditBody =>
-      'Top up GET.credit to go online and take trips again.';
+      'অনলাইনে গিয়ে আবার ট্রিপ নিতে GET.credit টপ আপ করুন।';
 
   @override
-  String get drvHomeTopUp => 'Top up';
+  String get drvHomeTopUp => 'টপ আপ';
 
   @override
-  String get drvHomeFiltersOn => 'Filters on';
+  String get drvHomeFiltersOn => 'ফিল্টার চালু';
 
   @override
-  String get drvHomeRequestFilters => 'Request filters';
+  String get drvHomeRequestFilters => 'অনুরোধ ফিল্টার';
 
   @override
-  String get drvHomeFilterRequests => 'Filter requests';
+  String get drvHomeFilterRequests => 'অনুরোধ ফিল্টার করুন';
 
   @override
-  String get drvHomeMinimumFare => 'Minimum fare';
+  String get drvHomeMinimumFare => 'সর্বনিম্ন ভাড়া';
 
   @override
   String drvHomeAdminAllowsUpTo(String amount) {
-    return 'Admin allows up to $amount';
+    return 'অ্যাডমিন $amount পর্যন্ত অনুমতি দেন';
   }
 
   @override
-  String get drvHomeAny => 'Any';
+  String get drvHomeAny => 'যেকোনো';
 
   @override
-  String get drvHomeLower => 'Lower';
+  String get drvHomeLower => 'কমান';
 
   @override
-  String get drvHomeRaise => 'Raise';
+  String get drvHomeRaise => 'বাড়ান';
 
   @override
-  String get drvHomeMaxPickupDistance => 'Max pickup distance';
+  String get drvHomeMaxPickupDistance => 'পিকআপের সর্বোচ্চ দূরত্ব';
 
   @override
   String drvHomeAdminAllowsRange(String min, String max) {
-    return 'Admin allows $min to $max';
+    return 'অ্যাডমিন $min থেকে $max অনুমতি দেন';
   }
 
   @override
-  String get drvHomeCloser => 'Closer';
+  String get drvHomeCloser => 'আরও কাছে';
 
   @override
-  String get drvHomeFurther => 'Further';
+  String get drvHomeFurther => 'আরও দূরে';
 
   @override
-  String get drvHomeSortBy => 'Sort by';
+  String get drvHomeSortBy => 'সাজান';
 
   @override
   String get drvHomeFiltersNote =>
-      'Filters only hide requests from your list; your acceptance rate doesn\'t count hidden ones. Saved on this phone and your account.';
+      'ফিল্টার শুধু তালিকা থেকে অনুরোধ লুকায়; লুকানো অনুরোধ আপনার গ্রহণের হারে গোনা হয় না। এই ফোনে ও আপনার অ্যাকাউন্টে সংরক্ষিত।';
 
   @override
-  String get drvHomeReset => 'Reset';
+  String get drvHomeReset => 'রিসেট';
 
   @override
-  String get drvHomeShowRequests => 'Show requests';
+  String get drvHomeShowRequests => 'অনুরোধ দেখান';
 
   @override
-  String get drvHomeMakeAnOffer => 'Make an offer';
+  String get drvHomeMakeAnOffer => 'অফার দিন';
 
   @override
   String drvHomeRiderAsksFor(String fare, String pickup, String drop) {
-    return 'The rider asks $fare for $pickup to $drop.';
+    return 'যাত্রী $pickup থেকে $drop পর্যন্ত $fare চাইছেন।';
   }
 
   @override
-  String get drvHomeYourPrice => 'Your price';
+  String get drvHomeYourPrice => 'আপনার দাম';
 
   @override
   String drvHomeOfferAmount(String fare) {
-    return 'Offer $fare';
+    return '$fare অফার করুন';
   }
 
   @override
   String get drvHomeOfferTimedOut =>
-      'The rider did not answer in time. Your offer was withdrawn.';
+      'যাত্রী সময়মতো উত্তর দেননি। আপনার অফার তুলে নেওয়া হয়েছে।';
 
   @override
-  String get drvHomeAnotherDriverGotRide => 'Another driver got this ride.';
+  String get drvHomeAnotherDriverGotRide =>
+      'অন্য একজন ড্রাইভার এই রাইডটি পেয়েছেন।';
 
   @override
   String get drvHomeRiderRaisedFare =>
-      'The rider raised the fare. You can accept it or offer again.';
+      'যাত্রী ভাড়া বাড়িয়েছেন। আপনি গ্রহণ করতে বা আবার অফার দিতে পারেন।';
 
   @override
-  String get drvHomeRiderDeclinedOffer => 'The rider declined your offer.';
+  String get drvHomeRiderDeclinedOffer =>
+      'যাত্রী আপনার অফার প্রত্যাখ্যান করেছেন।';
 
   @override
-  String get drvHomeRiderCancelledRequest =>
-      'The rider cancelled this request.';
+  String get drvHomeRiderCancelledRequest => 'যাত্রী এই অনুরোধ বাতিল করেছেন।';
 
   @override
   String drvHomeRiderRaisedFareTo(String fare) {
-    return 'The rider raised the fare to $fare. You can accept it or offer again.';
+    return 'যাত্রী ভাড়া বাড়িয়ে $fare করেছেন। আপনি গ্রহণ করতে বা আবার অফার দিতে পারেন।';
   }
 
   @override
-  String get drvHomeSentToPassenger => 'Sent to the passenger';
+  String get drvHomeSentToPassenger => 'যাত্রীর কাছে পাঠানো হয়েছে';
 
   @override
-  String get drvHomeOfferSent => 'Offer sent';
+  String get drvHomeOfferSent => 'অফার পাঠানো হয়েছে';
 
   @override
-  String get drvHomeOfferClosed => 'Offer closed';
+  String get drvHomeOfferClosed => 'অফার বন্ধ';
 
   @override
   String drvHomeYouAcceptedWaiting(String fare) {
-    return 'You accepted $fare. Waiting for the passenger to confirm…';
+    return 'আপনি $fare গ্রহণ করেছেন। যাত্রীর নিশ্চিতকরণের অপেক্ষায়…';
   }
 
   @override
   String drvHomeYouOfferedWaiting(String fare) {
-    return 'You offered $fare. Waiting for the rider…';
+    return 'আপনি $fare অফার করেছেন। যাত্রীর অপেক্ষায়…';
   }
 
   @override
   String drvHomeSecondsShort(String seconds) {
-    return '${seconds}s';
+    return '$seconds সে';
   }
 
   @override
   String drvHomeClosingIn(String seconds) {
-    return 'Closing in ${seconds}s';
+    return '$seconds সেকেন্ডে বন্ধ হবে';
   }
 
   @override
-  String get drvHomeWithdrawOffer => 'Withdraw offer';
+  String get drvHomeWithdrawOffer => 'অফার তুলে নিন';
 
   @override
-  String get drvHomeOk => 'OK';
+  String get drvHomeOk => 'ঠিক আছে';
 
   @override
-  String get drvHomeOfferYourFare => 'Offer your fare';
+  String get drvHomeOfferYourFare => 'আপনার ভাড়া অফার করুন';
 
   @override
   String drvHomeDemoAskedNothingSent(String name, String fare) {
-    return '$name asked $fare. Demo: nothing is sent.';
+    return '$name $fare চেয়েছেন। ডেমো: কিছুই পাঠানো হয় না।';
   }
 
   @override
   String drvHomePlaceToPlace(String pickup, String drop) {
-    return '$pickup to $drop';
+    return '$pickup থেকে $drop';
   }
 
   @override
@@ -1472,1298 +1471,1298 @@ class AppLocalizationsBn extends AppLocalizations {
     String pax,
     String bags,
   ) {
-    return '$km km · $minutes min · $payment · $pax pax · $bags bags';
+    return '$km কিমি · $minutes মিনিট · $payment · $pax যাত্রী · $bags ব্যাগ';
   }
 
   @override
   String drvHomeDemoDeclined(String name, String fare) {
-    return '$name declined $fare (demo).';
+    return '$name $fare প্রত্যাখ্যান করেছেন (ডেমো)।';
   }
 
   @override
   String drvHomeDemoOfferedWaiting(String fare, String name) {
-    return 'You offered $fare. Waiting for $name…';
+    return 'আপনি $fare অফার করেছেন। $name-এর অপেক্ষায়…';
   }
 
   @override
-  String get drvHomeOfferAFare => 'Offer a fare';
+  String get drvHomeOfferAFare => 'ভাড়া অফার করুন';
 
   @override
-  String get drvHomeDecline => 'Decline';
+  String get drvHomeDecline => 'প্রত্যাখ্যান';
 
   @override
-  String get drvHomeAccept => 'Accept';
+  String get drvHomeAccept => 'গ্রহণ করুন';
 
   @override
   String drvHomeHeadingTo(String place) {
-    return 'Heading to $place';
+    return '$place-এর দিকে যাচ্ছেন';
   }
 
   @override
-  String get drvHomeArrivedAtPickup => 'Arrived at pickup';
+  String get drvHomeArrivedAtPickup => 'পিকআপে পৌঁছেছেন';
 
   @override
   String drvHomeWaitingFor(String name) {
-    return 'Waiting for $name';
+    return '$name-এর অপেক্ষায়';
   }
 
   @override
-  String get drvHomeStartTrip => 'Start trip';
+  String get drvHomeStartTrip => 'ট্রিপ শুরু করুন';
 
   @override
   String drvHomeDrivingTo(String place) {
-    return 'Driving to $place';
+    return '$place-এ যাচ্ছেন';
   }
 
   @override
-  String get drvHomeArrivedAtDestination => 'Arrived at destination';
+  String get drvHomeArrivedAtDestination => 'গন্তব্যে পৌঁছেছেন';
 
   @override
   String drvHomeArrivedAt(String place) {
-    return 'Arrived at $place';
+    return '$place-এ পৌঁছেছেন';
   }
 
   @override
-  String get drvHomeCompleteTrip => 'Complete trip';
+  String get drvHomeCompleteTrip => 'ট্রিপ শেষ করুন';
 
   @override
-  String get drvHomeTripComplete => 'Trip complete';
+  String get drvHomeTripComplete => 'ট্রিপ সম্পন্ন';
 
   @override
-  String get drvHomeDemoJob => 'Demo job';
+  String get drvHomeDemoJob => 'ডেমো কাজ';
 
   @override
   String get drvHomeDemoJobNote =>
-      'A demo job: there is no passenger and nothing is paid.';
+      'একটি ডেমো কাজ: কোনো যাত্রী নেই, কিছু পরিশোধও হয় না।';
 
   @override
-  String get drvHomeChat => 'Chat';
+  String get drvHomeChat => 'চ্যাট';
 
   @override
-  String get drvHomePassenger => 'Passenger';
+  String get drvHomePassenger => 'যাত্রী';
 
   @override
-  String get drvHomeCall => 'Call';
+  String get drvHomeCall => 'কল করুন';
 
   @override
-  String get drvHomeSosEmergency => 'SOS · Emergency';
+  String get drvHomeSosEmergency => 'SOS · জরুরি';
 
   @override
-  String get drvHomeBackToDrive => 'Back to Drive';
+  String get drvHomeBackToDrive => 'Drive-এ ফিরে যান';
 
   @override
-  String get drvHomeBookedYouDirectly => 'Booked you directly';
+  String get drvHomeBookedYouDirectly => 'সরাসরি আপনাকে বুক করেছেন';
 
   @override
-  String get drvHomeMeter => 'Meter';
+  String get drvHomeMeter => 'মিটার';
 
   @override
-  String get drvHomeYourRegularRider => 'Your regular rider';
+  String get drvHomeYourRegularRider => 'আপনার নিয়মিত যাত্রী';
 
   @override
   String get drvHomeRegularRiderForYouFirst =>
-      'Your regular rider · for you first';
+      'আপনার নিয়মিত যাত্রী · আগে আপনার জন্য';
 
   @override
   String drvHomeMinutesShort(String minutes) {
-    return '$minutes min';
+    return '$minutes মিনিট';
   }
 
   @override
   String drvHomeToPickupChip(String time, String distance) {
-    return 'To pickup\n$time · $distance';
+    return 'পিকআপে যেতে\n$time · $distance';
   }
 
   @override
   String drvHomeTripChip(String details) {
-    return 'Trip\n$details';
+    return 'ট্রিপ\n$details';
   }
 
   @override
-  String get drvHomeRideRequest => 'Ride request';
+  String get drvHomeRideRequest => 'রাইডের অনুরোধ';
 
   @override
-  String get drvHomeZoomIn => 'Zoom in';
+  String get drvHomeZoomIn => 'জুম ইন';
 
   @override
-  String get drvHomeZoomOut => 'Zoom out';
+  String get drvHomeZoomOut => 'জুম আউট';
 
   @override
-  String get drvHomeJustNow => 'just now';
+  String get drvHomeJustNow => 'এইমাত্র';
 
   @override
   String drvHomeSecondsAgo(String seconds) {
-    return '$seconds s ago';
+    return '$seconds সে আগে';
   }
 
   @override
   String drvHomeMinutesAgo(String minutes) {
-    return '$minutes min ago';
+    return '$minutes মিনিট আগে';
   }
 
   @override
-  String get drvHomeBookedForSomeoneElse => 'Booked for someone else';
+  String get drvHomeBookedForSomeoneElse => 'অন্য কারও জন্য বুক করা';
 
   @override
   String drvHomeRiderTripOne(String count) {
-    return '$count trip';
+    return '$count ট্রিপ';
   }
 
   @override
   String drvHomeRiderTrips(String count) {
-    return '$count trips';
+    return '$count ট্রিপ';
   }
 
   @override
   String drvHomeHireKmIncluded(String title, String km) {
-    return '$title · $km km included';
+    return '$title · $km কিমি সহ';
   }
 
   @override
-  String get drvHomePassedOn => ' (passed on)';
+  String get drvHomePassedOn => ' (হস্তান্তরিত)';
 
   @override
   String drvHomePassengerRaisedFare(String from, String to) {
-    return 'The passenger raised the fare from $from to $to.';
+    return 'যাত্রী ভাড়া $from থেকে বাড়িয়ে $to করেছেন।';
   }
 
   @override
   String drvHomePickupDoor(String door) {
-    return 'Pickup door: $door';
+    return 'পিকআপ গেট: $door';
   }
 
   @override
-  String get drvHomeNoDropOffSet => 'No drop-off set';
+  String get drvHomeNoDropOffSet => 'ড্রপ-অফ ঠিক করা নেই';
 
   @override
   String drvHomeDropOffDoor(String door) {
-    return 'Drop-off door: $door';
+    return 'ড্রপ-অফ গেট: $door';
   }
 
   @override
   String drvHomePax(String count) {
-    return '$count pax';
+    return '$count যাত্রী';
   }
 
   @override
   String drvHomeBagOne(String count) {
-    return '$count bag';
+    return '$countটি ব্যাগ';
   }
 
   @override
   String drvHomeBags(String count) {
-    return '$count bags';
+    return '$countটি ব্যাগ';
   }
 
   @override
   String drvHomeStopOne(String count) {
-    return '$count stop';
+    return '$countটি স্টপ';
   }
 
   @override
   String drvHomeStops(String count) {
-    return '$count stops';
+    return '$countটি স্টপ';
   }
 
   @override
-  String get drvHomeTowardDestination => 'Toward your destination';
+  String get drvHomeTowardDestination => 'আপনার গন্তব্যের দিকে';
 
   @override
   String drvHomeAcceptFor(String fare) {
-    return 'Accept for $fare';
+    return '$fare-এ গ্রহণ করুন';
   }
 
   @override
-  String get drvHomeOfferAnotherFare => 'Offer another fare';
+  String get drvHomeOfferAnotherFare => 'অন্য ভাড়া অফার করুন';
 
   @override
-  String get drvHomeSkip => 'Skip';
+  String get drvHomeSkip => 'বাদ দিন';
 
   @override
   String get drvHomeDeviceCannotGoOnline =>
-      'Service Not Available. This device cannot go online.';
+      'সেবা পাওয়া যাচ্ছে না। এই ডিভাইস অনলাইনে যেতে পারবে না।';
 
   @override
-  String get drvHomeUpdateRequiredDocuments => 'Update required documents';
+  String get drvHomeUpdateRequiredDocuments =>
+      'প্রয়োজনীয় ডকুমেন্ট আপডেট করুন';
 
   @override
   String drvHomeDocsBeforeMeter(String issues) {
-    return 'Before you can start the meter, please update the following:\n\n$issues';
+    return 'মিটার চালু করার আগে নিচেরগুলো আপডেট করুন:\n\n$issues';
   }
 
   @override
   String drvHomeDocsBeforeOnline(String issues) {
-    return 'Before you can go online, please update the following:\n\n$issues';
+    return 'অনলাইনে যাওয়ার আগে নিচেরগুলো আপডেট করুন:\n\n$issues';
   }
 
   @override
-  String get drvHomeUpdateExpiredDocument => 'Update expired document';
+  String get drvHomeUpdateExpiredDocument =>
+      'মেয়াদোত্তীর্ণ ডকুমেন্ট আপডেট করুন';
 
   @override
   String drvHomeExpiredDocBody(String documents) {
-    return 'This vehicle is not approved while a document is expired, so it can\'t go online. Upload the renewed document and it is approved again once checked.\n\n$documents';
+    return 'কোনো ডকুমেন্টের মেয়াদ শেষ থাকলে এই গাড়ি অনুমোদিত থাকে না, তাই এটি অনলাইনে যেতে পারবে না। নবায়ন করা ডকুমেন্ট আপলোড করুন, যাচাইয়ের পর আবার অনুমোদিত হবে।\n\n$documents';
   }
 
   @override
-  String get drvHomeUseAnotherVehicle => 'Use another vehicle';
+  String get drvHomeUseAnotherVehicle => 'অন্য গাড়ি ব্যবহার করুন';
 
   @override
-  String get drvHomeUpdateDocument => 'Update document';
+  String get drvHomeUpdateDocument => 'ডকুমেন্ট আপডেট করুন';
 
   @override
-  String get drvHomeStreetHailNotHere => 'Street hail not available here';
+  String get drvHomeStreetHailNotHere =>
+      'এখানে রাস্তা থেকে যাত্রী তোলা যাবে না';
 
   @override
-  String get drvHomeNotAvailableHere => 'Not available here';
+  String get drvHomeNotAvailableHere => 'এখানে পাওয়া যায় না';
 
   @override
   String get drvHomeTypeNotOfferedHere =>
-      'Your Partner Service type is not offered here.';
+      'আপনার পার্টনার সার্ভিসের ধরন এখানে পাওয়া যায় না।';
 
   @override
-  String get drvHomeCantGoOnlineYet => 'You can\'t go online yet';
+  String get drvHomeCantGoOnlineYet => 'আপনি এখনো অনলাইনে যেতে পারবেন না';
 
   @override
-  String get drvHomeMyPermit => 'My permit';
+  String get drvHomeMyPermit => 'আমার পারমিট';
 
   @override
   String drvHomeServiceNeedsDoc(String services, String document) {
-    return '$services needs $document for this vehicle.';
+    return 'এই গাড়ির জন্য $services-এর $document প্রয়োজন।';
   }
 
   @override
-  String get drvHomeListAnd => ' and ';
+  String get drvHomeListAnd => ' ও ';
 
   @override
-  String get drvHomeADocumentIsNeeded => 'A document is needed';
+  String get drvHomeADocumentIsNeeded => 'একটি ডকুমেন্ট প্রয়োজন';
 
   @override
   String drvHomeServiceDocBody(String lines) {
-    return '$lines\n\nUntil it is uploaded and approved, that service stays off. You can go online now for your other services.';
+    return '$lines\n\nএটি আপলোড ও অনুমোদিত না হওয়া পর্যন্ত সেই সেবা বন্ধ থাকবে। আপনার অন্যান্য সেবার জন্য এখনই অনলাইনে যেতে পারেন।';
   }
 
   @override
-  String get drvHomeGoOnlineWithoutIt => 'Go online without it';
+  String get drvHomeGoOnlineWithoutIt => 'এটি ছাড়াই অনলাইনে যান';
 
   @override
-  String get drvHomeUploadNow => 'Upload now';
+  String get drvHomeUploadNow => 'এখনই আপলোড করুন';
 
   @override
-  String get drvHomeNoVehicleChosen => 'No vehicle chosen';
+  String get drvHomeNoVehicleChosen => 'কোনো গাড়ি বাছাই করা হয়নি';
 
   @override
-  String get drvHomeNoVehicleNeeded => 'No vehicle needed';
+  String get drvHomeNoVehicleNeeded => 'গাড়ি লাগবে না';
 
   @override
   String drvHomeDrivingVehicle(String vehicle) {
-    return 'Driving $vehicle';
+    return '$vehicle চালাচ্ছেন';
   }
 
   @override
-  String get drvHomeActionStartMeter => 'start the meter';
+  String get drvHomeActionStartMeter => 'মিটার চালু করার';
 
   @override
-  String get drvHomeActionGoOnline => 'go online';
+  String get drvHomeActionGoOnline => 'অনলাইনে যাওয়ার';
 
   @override
-  String get drvHomeActionAcceptRequest => 'accept a request';
+  String get drvHomeActionAcceptRequest => 'অনুরোধ গ্রহণ করার';
 
   @override
-  String get drvHomeActionSendOffer => 'send an offer';
+  String get drvHomeActionSendOffer => 'অফার পাঠানোর';
 
   @override
-  String get drvHomeYourVehicle => 'Your vehicle';
+  String get drvHomeYourVehicle => 'আপনার গাড়ি';
 
   @override
-  String get drvHomeFinishYourVehicle => 'Finish your vehicle';
+  String get drvHomeFinishYourVehicle => 'আপনার গাড়ির কাজ শেষ করুন';
 
   @override
   String drvHomeFinishVehicleBody(String vehicle, String step, String action) {
-    return '$vehicle isn\'t set up yet: $step is still missing. Finish it before you can $action.';
+    return '$vehicle এখনো সেট আপ হয়নি: $step এখনো বাকি। $action আগে এটি শেষ করুন।';
   }
 
   @override
-  String get drvHomeFinishVehicle => 'Finish vehicle';
+  String get drvHomeFinishVehicle => 'গাড়ির কাজ শেষ করুন';
 
   @override
-  String get drvHomeNoVehicleReady => 'No vehicle ready to drive';
+  String get drvHomeNoVehicleReady => 'চালানোর মতো কোনো গাড়ি প্রস্তুত নেই';
 
   @override
   String drvHomeNoVehicleReadyBody(String action, String reasons) {
-    return 'You need a vehicle before you can $action, and none of yours can be driven yet.\n\n$reasons';
+    return '$action আগে আপনার একটি গাড়ি লাগবে, কিন্তু আপনার কোনো গাড়ি এখনো চালানো যাবে না।\n\n$reasons';
   }
 
   @override
-  String get drvHomeMyVehicles => 'My vehicles';
+  String get drvHomeMyVehicles => 'আমার গাড়ি';
 
   @override
-  String get drvHomeChooseAVehicle => 'Choose a vehicle';
+  String get drvHomeChooseAVehicle => 'একটি গাড়ি বেছে নিন';
 
   @override
   String drvHomeNeedVehicleAdd(String action) {
-    return 'You need a vehicle before you can $action. Add the vehicle you drive.';
+    return '$action আগে আপনার একটি গাড়ি লাগবে। আপনি যে গাড়ি চালান তা যোগ করুন।';
   }
 
   @override
-  String get drvHomeAddAVehicle => 'Add a vehicle';
+  String get drvHomeAddAVehicle => 'গাড়ি যোগ করুন';
 
   @override
   String drvHomeNeedVehiclePick(String action) {
-    return 'You need a vehicle before you can $action. Pick the one you are driving.';
+    return '$action আগে আপনার একটি গাড়ি লাগবে। যেটি চালাচ্ছেন সেটি বেছে নিন।';
   }
 
   @override
-  String get drvHomeChooseVehicle => 'Choose vehicle';
+  String get drvHomeChooseVehicle => 'গাড়ি বেছে নিন';
 
   @override
-  String get drvHomeChooseVehicleFirst => 'Choose a vehicle first';
+  String get drvHomeChooseVehicleFirst => 'আগে একটি গাড়ি বেছে নিন';
 
   @override
-  String get drvHomePremiumNeedsMore => 'Premium needs more';
+  String get drvHomePremiumNeedsMore => 'Premium-এর জন্য আরও প্রয়োজন';
 
   @override
   String get drvHomeAnotherDriverTookRequest =>
-      'Another driver already took this request.';
+      'অন্য একজন ড্রাইভার এই অনুরোধটি নিয়ে নিয়েছেন।';
 
   @override
-  String get drvHomeRequestNoLongerOpen => 'This request is no longer open.';
+  String get drvHomeRequestNoLongerOpen => 'এই অনুরোধটি আর খোলা নেই।';
 
   @override
-  String get drvHomeYourDestination => 'Your destination';
+  String get drvHomeYourDestination => 'আপনার গন্তব্য';
 
   @override
-  String get drvHomeYourDestinations => 'Your destinations';
+  String get drvHomeYourDestinations => 'আপনার গন্তব্যসমূহ';
 
   @override
   String drvHomeSaveUpTo(String count) {
-    return 'Save up to $count. Requests heading to the one you pick come first.';
+    return 'সর্বোচ্চ $countটি সংরক্ষণ করুন। আপনি যেটি বাছবেন সেদিকে যাওয়া অনুরোধ আগে আসবে।';
   }
 
   @override
-  String get drvHomeRemove => 'Remove';
+  String get drvHomeRemove => 'সরান';
 
   @override
-  String get drvHomeAddDestination => 'Add destination';
+  String get drvHomeAddDestination => 'গন্তব্য যোগ করুন';
 
   @override
-  String get drvHomeDestinationMode => 'Destination mode';
+  String get drvHomeDestinationMode => 'গন্তব্য মোড';
 
   @override
   String drvHomeHeadingToDestination(String place) {
-    return 'Heading to $place';
+    return '$place-এর দিকে যাচ্ছেন';
   }
 
   @override
   String get drvHomeSetWhereHeading =>
-      'Set where you are heading to see trips that way first';
+      'কোথায় যাচ্ছেন ঠিক করুন, ওদিকের ট্রিপ আগে দেখবেন';
 
   @override
   String drvHomeSavedTapToPick(String count) {
-    return '$count saved. Tap to pick where you are heading';
+    return '$countটি সংরক্ষিত। কোথায় যাচ্ছেন বাছতে ট্যাপ করুন';
   }
 
   @override
   String get drvHomeTripsTowardFirst =>
-      'Trips toward it come first; auto-accept takes only those';
+      'ওদিকের ট্রিপ আগে আসে; অটো-গ্রহণ শুধু সেগুলোই নেয়';
 
   @override
-  String get drvHomeOffTapToChange => 'Off. Tap to change the destination';
+  String get drvHomeOffTapToChange => 'বন্ধ। গন্তব্য বদলাতে ট্যাপ করুন';
 
   @override
-  String get drvHomeBecomePartner => 'Become a GET.ride partner';
+  String get drvHomeBecomePartner => 'GET.ride পার্টনার হোন';
 
   @override
   String get drvHomeBecomePartnerBody =>
-      'Earn by driving with GET.ride. Add your details and documents, and you can take jobs here once an admin approves your account.';
+      'GET.ride-এর সাথে গাড়ি চালিয়ে আয় করুন। আপনার তথ্য ও ডকুমেন্ট যোগ করুন, অ্যাডমিন অ্যাকাউন্ট অনুমোদন করলে এখানে কাজ নিতে পারবেন।';
 
   @override
-  String get drvHomeGetStarted => 'Get started';
+  String get drvHomeGetStarted => 'শুরু করুন';
 
   @override
   String get drvHomeNoJobsForType =>
-      'No jobs for your Partner Service type here';
+      'এখানে আপনার পার্টনার সার্ভিসের ধরনের জন্য কোনো কাজ নেই';
 
   @override
   String get drvHomeTypeNotOfferedArea =>
-      'Your Partner Service type is not offered in this area.';
+      'এই এলাকায় আপনার পার্টনার সার্ভিসের ধরন পাওয়া যায় না।';
 
   @override
-  String get drvHomeBackOnline => 'You\'re back online';
+  String get drvHomeBackOnline => 'আপনি আবার অনলাইনে';
 
   @override
-  String get drvHomeYouAreOnline => 'You are online';
+  String get drvHomeYouAreOnline => 'আপনি অনলাইনে আছেন';
 
   @override
-  String get drvHomeYouAreOffline => 'You are offline';
+  String get drvHomeYouAreOffline => 'আপনি অফলাইনে আছেন';
 
   @override
-  String get drvHomeAutoAccept => 'Auto-accept';
+  String get drvHomeAutoAccept => 'অটো-গ্রহণ';
 
   @override
   String get drvHomeAutoAcceptOn =>
-      'Accepting new requests automatically, nearest first';
+      'নতুন অনুরোধ স্বয়ংক্রিয়ভাবে গ্রহণ হচ্ছে, সবচেয়ে কাছেরটি আগে';
 
   @override
-  String get drvHomeAutoAcceptOff => 'Manually review each request';
+  String get drvHomeAutoAcceptOff => 'প্রতিটি অনুরোধ নিজে দেখে নিন';
 
   @override
-  String get drvHomeAllowOfferMe => 'Allow OfferMe requests';
+  String get drvHomeAllowOfferMe => 'OfferMe অনুরোধের অনুমতি দিন';
 
   @override
   String get drvHomeOfferMeOn =>
-      'You can offer your own price where the rider allows it';
+      'যাত্রী অনুমতি দিলে আপনি নিজের দাম অফার করতে পারেন';
 
   @override
-  String get drvHomeOfferMeOff => 'Take requests at the rider\'s price only';
+  String get drvHomeOfferMeOff => 'শুধু যাত্রীর দামে অনুরোধ নিন';
 
   @override
-  String get drvHomeGoOnlineToReceive => 'Go online to receive ride requests';
+  String get drvHomeGoOnlineToReceive => 'রাইডের অনুরোধ পেতে অনলাইনে যান';
 
   @override
-  String get drvHomeMenu => 'Menu';
+  String get drvHomeMenu => 'মেনু';
 
   @override
-  String get drvHomeNeedsActiveVehicle => 'Needs an active vehicle';
+  String get drvHomeNeedsActiveVehicle => 'সক্রিয় গাড়ি প্রয়োজন';
 
   @override
-  String get drvHomeDriverPermit => 'Driver permit';
+  String get drvHomeDriverPermit => 'ড্রাইভার পারমিট';
 
   @override
-  String get drvHomeMygigHotspots => 'myGiG hotspots';
+  String get drvHomeMygigHotspots => 'myGiG হটস্পট';
 
   @override
-  String get drvHomeScheduledMygig => 'Scheduled myGiG';
+  String get drvHomeScheduledMygig => 'নির্ধারিত myGiG';
 
   @override
   String drvHomeScheduledMygigCount(String count) {
-    return 'Scheduled myGiG: $count';
+    return 'নির্ধারিত myGiG: $count';
   }
 
   @override
-  String get drvHomeScheduledRides => 'Scheduled rides';
+  String get drvHomeScheduledRides => 'নির্ধারিত রাইড';
 
   @override
-  String get drvHomeWaitingForRequests => 'Waiting for requests…';
+  String get drvHomeWaitingForRequests => 'অনুরোধের অপেক্ষায়…';
 
   @override
-  String get drvHomeNewRequestsAppear => 'New requests appear here instantly.';
+  String get drvHomeNewRequestsAppear =>
+      'নতুন অনুরোধ সঙ্গে সঙ্গে এখানে দেখা যাবে।';
 
   @override
-  String get drvHomeRide => 'Ride';
+  String get drvHomeRide => 'রাইড';
 
   @override
   String get drvHomePlusMemberFullFare =>
-      'GET.Plus member: you\'re paid the full fare';
+      'GET.Plus সদস্য: আপনি পুরো ভাড়া পাবেন';
 
   @override
   String drvHomeDistanceAway(String distance) {
-    return '$distance away';
+    return '$distance দূরে';
   }
 
   @override
   String drvHomeDistanceTrip(String distance) {
-    return '$distance trip';
+    return '$distance ট্রিপ';
   }
 
   @override
   String drvHomeStopOnTheWay(String count) {
-    return '$count stop on the way';
+    return 'পথে $countটি স্টপ';
   }
 
   @override
   String drvHomeStopsOnTheWay(String count) {
-    return '$count stops on the way';
+    return 'পথে $countটি স্টপ';
   }
 
   @override
   String drvHomeDriverHasOffered(String fare) {
-    return 'A driver has offered $fare';
+    return 'একজন ড্রাইভার $fare অফার করেছেন';
   }
 
   @override
-  String get drvHomeOfferPrice => 'Offer price';
+  String get drvHomeOfferPrice => 'দাম অফার করুন';
 
   @override
-  String get drvHomeFareRaised => 'Fare raised';
+  String get drvHomeFareRaised => 'ভাড়া বাড়ানো হয়েছে';
 
   @override
-  String get drvHomeNewRequest => 'New request';
+  String get drvHomeNewRequest => 'নতুন অনুরোধ';
 
   @override
   String drvHomeSecondsSpaced(String seconds) {
-    return '$seconds s';
+    return '$seconds সে';
   }
 
   @override
   String drvHomeRiderTripCount(String count) {
-    return '$count trip';
+    return '$countটি ট্রিপ';
   }
 
   @override
   String drvHomeRiderTripsCount(String count) {
-    return '$count trips';
+    return '$countটি ট্রিপ';
   }
 
   @override
   String drvHomeAboutMinutes(String minutes) {
-    return '~$minutes min';
+    return '~$minutes মিনিট';
   }
 
   @override
   String drvHomeAcceptFare(String fare) {
-    return 'Accept $fare';
+    return '$fare গ্রহণ করুন';
   }
 
   @override
-  String get drvHomeAcceptByMeter => 'Accept · by meter';
+  String get drvHomeAcceptByMeter => 'গ্রহণ করুন · মিটারে';
 
   @override
-  String get drvTripHistoryTitle => 'Trip history';
+  String get drvTripHistoryTitle => 'ট্রিপের ইতিহাস';
 
   @override
   String drvTripRateName(String name) {
-    return 'Rate $name';
+    return '$name-কে রেটিং দিন';
   }
 
   @override
   String drvTripRateRoute(String pickup, String drop, String fare) {
-    return '$pickup to $drop · $fare';
+    return '$pickup থেকে $drop · $fare';
   }
 
   @override
-  String get drvTripOneStar => '1 star';
+  String get drvTripOneStar => '১ তারা';
 
   @override
   String drvTripStars(String count) {
-    return '$count stars';
+    return '$count তারা';
   }
 
   @override
-  String get drvTripTapStar => 'Tap a star. It saves straight away.';
+  String get drvTripTapStar =>
+      'একটি তারায় ট্যাপ করুন। সঙ্গে সঙ্গে সংরক্ষিত হবে।';
 
   @override
-  String get drvTripDone => 'Done';
+  String get drvTripDone => 'সম্পন্ন';
 
   @override
-  String get drvTripSkip => 'Skip';
+  String get drvTripSkip => 'বাদ দিন';
 
   @override
   String get drvTripMyRideExplainer =>
-      'Passengers scan this or type the code in My Ride to add you as their driver.';
+      'যাত্রীরা আপনাকে তাদের ড্রাইভার হিসেবে যোগ করতে এটি স্ক্যান করেন বা My Ride-এ কোডটি লেখেন।';
 
   @override
   String drvTripMyRideShare(String code) {
-    return 'Add me as your driver on GET.ride: open My Ride and enter my code $code.';
+    return 'GET.ride-এ আমাকে আপনার ড্রাইভার হিসেবে যোগ করুন: My Ride খুলে আমার কোড $code লিখুন।';
   }
 
   @override
   String drvTripRiderAdded(String date) {
-    return 'Added $date';
+    return 'যোগ করেছেন $date';
   }
 
   @override
-  String get drvTripNoRidesTogether => 'No rides together yet';
+  String get drvTripNoRidesTogether => 'এখনো একসাথে কোনো রাইড নেই';
 
   @override
-  String get drvTripOneRideTogether => '1 ride together';
+  String get drvTripOneRideTogether => 'একসাথে ১টি রাইড';
 
   @override
   String drvTripRidesTogether(String count) {
-    return '$count rides together';
+    return 'একসাথে $countটি রাইড';
   }
 
   @override
-  String get drvTripCodeCopied => 'Code copied';
+  String get drvTripCodeCopied => 'কোড কপি হয়েছে';
 
   @override
-  String get drvTripChangeCodeTitle => 'Change your code?';
+  String get drvTripChangeCodeTitle => 'আপনার কোড বদলাবেন?';
 
   @override
   String get drvTripChangeCodeBody =>
-      'Your current code and QR stop working, so new passengers will need the new one.\n\nPassengers who already added you keep you: they are linked to you, not to the code.';
+      'আপনার বর্তমান কোড ও QR আর কাজ করবে না, তাই নতুন যাত্রীদের নতুনটি লাগবে।\n\nযেসব যাত্রী আপনাকে আগেই যোগ করেছেন তারা থাকবেন: তারা আপনার সাথে যুক্ত, কোডের সাথে নয়।';
 
   @override
-  String get drvTripCancel => 'Cancel';
+  String get drvTripCancel => 'বাতিল';
 
   @override
-  String get drvTripChangeCode => 'Change code';
+  String get drvTripChangeCode => 'কোড বদলান';
 
   @override
-  String get drvTripMyRideNotYet => 'My Ride isn\'t available yet.';
+  String get drvTripMyRideNotYet => 'My Ride এখনো চালু নেই।';
 
   @override
   String drvTripNewCode(String code) {
-    return 'Your new code is $code';
+    return 'আপনার নতুন কোড $code';
   }
 
   @override
   String drvTripHideTitle(String name) {
-    return 'Hide $name?';
+    return '$name-কে লুকাবেন?';
   }
 
   @override
   String get drvTripHideBody =>
-      'Their requests won\'t be sent to you first and won\'t be starred for you. They aren\'t told: you just show as unavailable to them.\n\nYou can unhide them here at any time.';
+      'তাদের অনুরোধ আর আগে আপনার কাছে আসবে না এবং আপনার জন্য তারা-চিহ্নিত হবে না। তাদের জানানো হবে না: তারা শুধু আপনাকে অনুপলব্ধ দেখবেন।\n\nযেকোনো সময় এখান থেকে তাদের আবার দেখাতে পারেন।';
 
   @override
-  String get drvTripHide => 'Hide';
+  String get drvTripHide => 'লুকান';
 
   @override
   String get drvTripNoLongerFavourite =>
-      'This passenger no longer has you as a favourite.';
+      'এই যাত্রীর পছন্দের তালিকায় আপনি আর নেই।';
 
   @override
   String drvTripRiderHidden(String name) {
-    return '$name is hidden';
+    return '$name লুকানো হয়েছে';
   }
 
   @override
   String drvTripRiderUnhidden(String name) {
-    return '$name can find you again';
+    return '$name আবার আপনাকে খুঁজে পাবেন';
   }
 
   @override
-  String get drvTripMyRideCodeTitle => 'My Ride code';
+  String get drvTripMyRideCodeTitle => 'My Ride কোড';
 
   @override
-  String get drvTripAfterApproval => 'Available after approval';
+  String get drvTripAfterApproval => 'অনুমোদনের পর পাওয়া যাবে';
 
   @override
   String get drvTripAfterApprovalBody =>
-      'Your My Ride code appears here once an admin approves your partner account.';
+      'অ্যাডমিন আপনার পার্টনার অ্যাকাউন্ট অনুমোদন করলে আপনার My Ride কোড এখানে দেখা যাবে।';
 
   @override
-  String get drvTripMyRideOff => 'My Ride is not available yet';
+  String get drvTripMyRideOff => 'My Ride এখনো চালু নেই';
 
   @override
   String get drvTripMyRideOffBody =>
-      'Your My Ride code will appear here once it is switched on for your account.';
+      'আপনার অ্যাকাউন্টে চালু হলে My Ride কোড এখানে দেখা যাবে।';
 
   @override
-  String get drvTripYourCode => 'YOUR CODE';
+  String get drvTripYourCode => 'আপনার কোড';
 
   @override
   String drvTripQrCaption(String code) {
-    return 'My Ride code $code';
+    return 'My Ride কোড $code';
   }
 
   @override
-  String get drvTripShareSubject => 'My GET.ride code';
+  String get drvTripShareSubject => 'আমার GET.ride কোড';
 
   @override
-  String get drvTripCopyCode => 'Copy code';
+  String get drvTripCopyCode => 'কোড কপি করুন';
 
   @override
-  String get drvTripRidersTitle => 'Passengers who added you';
+  String get drvTripRidersTitle => 'যেসব যাত্রী আপনাকে যোগ করেছেন';
 
   @override
   String get drvTripRidersHint =>
-      'Hide one and their requests aren\'t sent to you first or starred.';
+      'কাউকে লুকালে তার অনুরোধ আর আগে আপনার কাছে আসবে না বা তারা-চিহ্নিত হবে না।';
 
   @override
-  String get drvTripRidersLoadFailed => 'Couldn\'t load your passengers';
+  String get drvTripRidersLoadFailed => 'আপনার যাত্রীদের লোড করা যায়নি';
 
   @override
-  String get drvTripRetry => 'Retry';
+  String get drvTripRetry => 'আবার চেষ্টা';
 
   @override
-  String get drvTripNoRiders => 'No passengers yet';
+  String get drvTripNoRiders => 'এখনো কোনো যাত্রী নেই';
 
   @override
   String get drvTripNoRidersBody =>
-      'Share your code and they will show here once they add you.';
+      'আপনার কোড শেয়ার করুন, তারা আপনাকে যোগ করলে এখানে দেখা যাবে।';
 
   @override
   String drvTripRiderHiddenLine(String details) {
-    return 'Hidden · $details';
+    return 'লুকানো · $details';
   }
 
   @override
   String drvTripUnhideName(String name) {
-    return 'Unhide $name';
+    return '$name-কে দেখান';
   }
 
   @override
   String drvTripHideName(String name) {
-    return 'Hide $name';
+    return '$name-কে লুকান';
   }
 
   @override
-  String get drvTripExtrasTitle => 'Ride extras I take';
+  String get drvTripExtrasTitle => 'যেসব রাইড এক্সট্রা আমি নিই';
 
   @override
-  String get drvTripExtrasAll => 'All of them';
+  String get drvTripExtrasAll => 'সবগুলো';
 
   @override
   String drvTripExtrasOffCount(String count) {
-    return '$count turned off';
+    return '$countটি বন্ধ';
   }
 
   @override
   String get drvTripExtrasIntro =>
-      'Requests with an extra you turn off are not offered to you. Everything is on until you turn it off.';
+      'আপনি যে এক্সট্রা বন্ধ করেছেন তা থাকা অনুরোধ আপনাকে দেওয়া হবে না। বন্ধ না করা পর্যন্ত সবকিছু চালু থাকে।';
 
   @override
-  String get drvTripExtrasSearch => 'Search extras';
+  String get drvTripExtrasSearch => 'এক্সট্রা খুঁজুন';
 
   @override
-  String get drvTripExtrasTakeThese => 'I take these';
+  String get drvTripExtrasTakeThese => 'আমি এগুলো নিই';
 
   @override
-  String get drvTripAccept => 'Accept';
+  String get drvTripAccept => 'গ্রহণ করুন';
 
   @override
-  String get drvTripOfferFare => 'Offer fare';
+  String get drvTripOfferFare => 'ভাড়া অফার করুন';
 
   @override
-  String get drvTripExtrasDialogTitle => 'Passenger added extras';
+  String get drvTripExtrasDialogTitle => 'যাত্রী এক্সট্রা যোগ করেছেন';
 
   @override
   String get drvTripExtrasOnlyAccept =>
-      'Only accept if you can take these. Don\'t want rides like this? Turn them off and they won\'t show again.';
+      'এগুলো নিতে পারলে তবেই গ্রহণ করুন। এমন রাইড চান না? বন্ধ করে দিন, আর দেখা যাবে না।';
 
   @override
   String get drvTripExtrasOnlyOffer =>
-      'Only offer if you can take these. Don\'t want rides like this? Turn them off and they won\'t show again.';
+      'এগুলো নিতে পারলে তবেই অফার দিন। এমন রাইড চান না? বন্ধ করে দিন, আর দেখা যাবে না।';
 
   @override
   String drvTripExtrasStop(String extra) {
-    return 'Stop showing $extra rides';
+    return '$extra রাইড আর দেখাবেন না';
   }
 
   @override
-  String get drvTripCodSettled => 'Delivered, COD settled';
+  String get drvTripCodSettled => 'ডেলিভারি হয়েছে, COD নিষ্পত্তি হয়েছে';
 
   @override
   String drvTripCodSettledBody(String amount, String fee) {
-    return '$amount moved from your GET.wallet to the sender, less the $fee COD fee. Keep the cash; it replaces what left your wallet.';
+    return '$fee COD ফি বাদে $amount আপনার GET.wallet থেকে প্রেরকের কাছে গেছে। নগদ টাকা রেখে দিন; ওয়ালেট থেকে যা গেছে এটি তার বদলে।';
   }
 
   @override
-  String get drvTripCodRefuseTitle => 'Recipient won\'t pay?';
+  String get drvTripCodRefuseTitle => 'প্রাপক টাকা দেবেন না?';
 
   @override
   String get drvTripCodRefuseBody =>
-      'The trip becomes a return to the sender at the return rate, and the sender is told. Keep the parcel safe until then.';
+      'ট্রিপটি রিটার্ন রেটে প্রেরকের কাছে ফেরত যাত্রায় পরিণত হবে, এবং প্রেরককে জানানো হবে। ততক্ষণ পার্সেলটি নিরাপদে রাখুন।';
 
   @override
-  String get drvTripBack => 'Back';
+  String get drvTripBack => 'ফিরে যান';
 
   @override
-  String get drvTripBringItBack => 'Bring it back';
+  String get drvTripBringItBack => 'ফেরত আনুন';
 
   @override
   String drvTripWaitAdded(String amount) {
-    return 'The wait at the drop-off added $amount to the fare.';
+    return 'ড্রপ-অফে অপেক্ষার জন্য ভাড়ায় $amount যোগ হয়েছে।';
   }
 
   @override
   String drvTripCodCollect(String amount) {
-    return 'Collect $amount cash for the item';
+    return 'জিনিসটির জন্য $amount নগদ নিন';
   }
 
   @override
   String get drvTripCodHandOver =>
-      'Hand over the parcel only after you have the cash. Your delivery fee is paid as usual.';
+      'নগদ টাকা হাতে পাওয়ার পরই পার্সেল দিন। আপনার ডেলিভারি ফি যথারীতি পরিশোধ হবে।';
 
   @override
-  String get drvTripBringParcelBack => 'Bring the parcel back';
+  String get drvTripBringParcelBack => 'পার্সেল ফেরত আনুন';
 
   @override
   String get drvTripCodRefusedBody =>
-      'The trip becomes a return to the sender at the return rate; the sender is told. Keep the parcel safe until then.';
+      'ট্রিপটি রিটার্ন রেটে প্রেরকের কাছে ফেরত যাত্রায় পরিণত হবে; প্রেরককে জানানো হবে। ততক্ষণ পার্সেলটি নিরাপদে রাখুন।';
 
   @override
   String drvTripCodHaveCash(String amount) {
-    return 'I have the $amount cash';
+    return 'আমি $amount নগদ পেয়েছি';
   }
 
   @override
-  String get drvTripCodRefuse => 'Recipient won\'t pay';
+  String get drvTripCodRefuse => 'প্রাপক টাকা দেবেন না';
 
   @override
   String drvTripCodCarry(String amount) {
-    return 'Cash you hold for COD is taken from your GET.wallet at hand-over and paid to the sender. You can carry up to $amount of COD at a time.';
+    return 'COD-এর জন্য আপনার কাছে থাকা নগদ টাকা হস্তান্তরের সময় আপনার GET.wallet থেকে কেটে প্রেরককে দেওয়া হয়। একসাথে সর্বোচ্চ $amount COD বহন করতে পারেন।';
   }
 
   @override
-  String get drvTripCoveredParcel => 'Covered parcel';
+  String get drvTripCoveredParcel => 'বিমাকৃত পার্সেল';
 
   @override
   String drvTripCoveredParcelDeclared(String amount) {
-    return 'Covered parcel · declared $amount';
+    return 'বিমাকৃত পার্সেল · ঘোষিত মূল্য $amount';
   }
 
   @override
   String get drvTripCoverPhotos =>
-      'Take a photo at pickup and at hand-over; they are kept with the trip for any claim.';
+      'পিকআপে ও হস্তান্তরের সময় ছবি তুলুন; যেকোনো দাবির জন্য এগুলো ট্রিপের সাথে রাখা হয়।';
 
   @override
-  String get drvTripPickupPhoto => 'Pickup photo';
+  String get drvTripPickupPhoto => 'পিকআপের ছবি';
 
   @override
-  String get drvTripHandoverPhoto => 'Hand-over photo';
+  String get drvTripHandoverPhoto => 'হস্তান্তরের ছবি';
 
   @override
   String drvTripReturnOutward(String waitLabel, String waitRule) {
-    return 'After the drop-off, come back to the pickup. $waitLabel, $waitRule.';
+    return 'ড্রপ-অফের পর পিকআপে ফিরে আসুন। $waitLabel, $waitRule।';
   }
 
   @override
   String drvTripReturnWaiting(String timer, String waitLabel, String fee) {
-    return 'Waiting at the drop-off: $timer. $waitLabel; so far $fee.';
+    return 'ড্রপ-অফে অপেক্ষা: $timer। $waitLabel; এ পর্যন্ত $fee।';
   }
 
   @override
   String get drvTripReturnBringing =>
-      'Return leg: bringing the parcel back to the sender.';
+      'ফেরার পথ: পার্সেল প্রেরকের কাছে ফেরত নেওয়া হচ্ছে।';
 
   @override
-  String get drvTripReturnHeading => 'Return leg: heading back to the pickup.';
+  String get drvTripReturnHeading => 'ফেরার পথ: পিকআপে ফিরে যাচ্ছেন।';
 
   @override
   String drvTripReturnHeadingWait(String fee) {
-    return 'Return leg: heading back to the pickup. The wait added $fee.';
+    return 'ফেরার পথ: পিকআপে ফিরে যাচ্ছেন। অপেক্ষার জন্য $fee যোগ হয়েছে।';
   }
 
   @override
-  String get drvTripRoundTrip => 'Round trip';
+  String get drvTripRoundTrip => 'আসা-যাওয়া';
 
   @override
-  String get drvTripReturnToSender => 'Return to the sender';
+  String get drvTripReturnToSender => 'প্রেরকের কাছে ফেরত';
 
   @override
-  String get drvTripAtDropoff => 'I\'m at the drop-off';
+  String get drvTripAtDropoff => 'আমি ড্রপ-অফে আছি';
 
   @override
-  String get drvTripStartReturn => 'Start the return leg';
+  String get drvTripStartReturn => 'ফেরার যাত্রা শুরু করুন';
 
   @override
   String drvTripStairs(String pickup, String drop) {
-    return 'Stairs without a lift: $pickup at pickup, $drop at drop-off';
+    return 'লিফট ছাড়া সিঁড়ি: পিকআপে $pickup, ড্রপ-অফে $drop';
   }
 
   @override
   String drvTripColdTruck(String level) {
-    return 'Cold truck: $level';
+    return 'কোল্ড ট্রাক: $level';
   }
 
   @override
   String get drvTripCodPendingProblem =>
-      'Collect the cash for the item, or tap Recipient won\'t pay, first.';
+      'আগে জিনিসটির নগদ টাকা নিন, অথবা প্রাপক টাকা দেবেন না-তে ট্যাপ করুন।';
 
   @override
   String get drvTripReturnPendingProblem =>
-      'Start the return leg at the drop-off; the trip ends back at the pickup.';
+      'ড্রপ-অফ থেকে ফেরার যাত্রা শুরু করুন; ট্রিপ পিকআপে ফিরে শেষ হবে।';
 
   @override
-  String get drvTripHandover => 'Hand over trip';
+  String get drvTripHandover => 'ট্রিপ হস্তান্তর করুন';
 
   @override
-  String get drvTripHandoverToPartner => 'Hand over to a partner';
+  String get drvTripHandoverToPartner => 'একজন পার্টনারকে হস্তান্তর করুন';
 
   @override
   String get drvTripHandoverCodeBody =>
-      'Scan their QR, or type their My Ride code. They\'ll be asked once the passenger approves.';
+      'তাদের QR স্ক্যান করুন, বা তাদের My Ride কোড লিখুন। যাত্রী অনুমোদন দিলে তাদের জিজ্ঞেস করা হবে।';
 
   @override
-  String get drvTripAskThem => 'Ask them';
+  String get drvTripAskThem => 'তাদের জিজ্ঞেস করুন';
 
   @override
-  String get drvTripAskedPassenger => 'Asked the passenger to approve.';
+  String get drvTripAskedPassenger => 'যাত্রীকে অনুমোদনের জন্য বলা হয়েছে।';
 
   @override
-  String get drvTripHandoverThis => 'Hand over this trip';
+  String get drvTripHandoverThis => 'এই ট্রিপ হস্তান্তর করুন';
 
   @override
   String get drvTripHandoverExplain =>
-      'The passenger approves first. The partner who takes over meets you where the car is, collects the fare and pays the commission, and passes you a share of the net earnings as GET credit when the trip ends.';
+      'প্রথমে যাত্রী অনুমোদন দেন। যে পার্টনার দায়িত্ব নেবেন তিনি গাড়ির কাছে আপনার সাথে দেখা করবেন, ভাড়া নেবেন ও কমিশন দেবেন, এবং ট্রিপ শেষে নিট আয়ের একটি অংশ GET credit হিসেবে আপনাকে দেবেন।';
 
   @override
-  String get drvTripReasonOptional => 'Reason (optional)';
+  String get drvTripReasonOptional => 'কারণ (ঐচ্ছিক)';
 
   @override
-  String get drvTripReasonHint => 'e.g. car trouble';
+  String get drvTripReasonHint => 'যেমন গাড়িতে সমস্যা';
 
   @override
-  String get drvTripPartnerIChoose => 'A partner I choose';
+  String get drvTripPartnerIChoose => 'আমার বাছাই করা পার্টনার';
 
   @override
-  String get drvTripScanOrEnter => 'Scan their QR or enter their code';
+  String get drvTripScanOrEnter => 'তাদের QR স্ক্যান করুন বা কোড লিখুন';
 
   @override
-  String get drvTripPartnersNearby => 'Partners nearby';
+  String get drvTripPartnersNearby => 'কাছাকাছি পার্টনার';
 
   @override
   String drvTripNearbyWithin(String km) {
-    return 'Online within $km km · the first to accept takes it';
+    return '$km কিমির মধ্যে অনলাইন · যিনি প্রথম গ্রহণ করবেন তিনি পাবেন';
   }
 
   @override
   String get drvTripKeepDriving =>
-      'Keep driving until another partner takes over.';
+      'অন্য পার্টনার দায়িত্ব না নেওয়া পর্যন্ত চালাতে থাকুন।';
 
   @override
-  String get drvTripWithdraw => 'Withdraw';
+  String get drvTripWithdraw => 'তুলে নিন';
 
   @override
-  String get drvTripTheDriver => 'the driver';
+  String get drvTripTheDriver => 'ড্রাইভার';
 
   @override
   String drvTripMeetAt(String driver, String passenger) {
-    return 'Meet $driver and $passenger where the car is';
+    return 'গাড়ির কাছে $driver ও $passenger-এর সাথে দেখা করুন';
   }
 
   @override
-  String get drvTripThem => 'them';
+  String get drvTripThem => 'তাদের';
 
   @override
   String drvTripMeetShareSome(String name) {
-    return 'You collect the fare and pay the commission. A share of the net goes to $name as GET credit when the trip ends.';
+    return 'আপনি ভাড়া নেবেন ও কমিশন দেবেন। ট্রিপ শেষে নিট আয়ের একটি অংশ GET credit হিসেবে $name-এর কাছে যাবে।';
   }
 
   @override
   String drvTripMeetSharePct(String percent, String name) {
-    return 'You collect the fare and pay the commission. $percent% of the net goes to $name as GET credit when the trip ends.';
+    return 'আপনি ভাড়া নেবেন ও কমিশন দেবেন। ট্রিপ শেষে নিট আয়ের $percent% GET credit হিসেবে $name-এর কাছে যাবে।';
   }
 
   @override
-  String get drvTripPassengerWithMe => 'The passenger is with me';
+  String get drvTripPassengerWithMe => 'যাত্রী আমার সাথে আছেন';
 
   @override
-  String get drvTripHandedOver => 'Trip handed over';
+  String get drvTripHandedOver => 'ট্রিপ হস্তান্তর হয়েছে';
 
   @override
-  String get drvTripAnotherPartner => 'Another partner';
+  String get drvTripAnotherPartner => 'অন্য একজন পার্টনার';
 
   @override
   String drvTripHandedOverBody(String partner, String passenger) {
-    return '$partner is taking $passenger the rest of the way. Wait with the passenger until they arrive.';
+    return '$partner বাকি পথ $passenger-কে নিয়ে যাবেন। তিনি না আসা পর্যন্ত যাত্রীর সাথে অপেক্ষা করুন।';
   }
 
   @override
-  String get drvTripBackToRequests => 'Back to requests';
+  String get drvTripBackToRequests => 'অনুরোধে ফিরে যান';
 
   @override
   String drvTripToAddress(String address) {
-    return 'To $address';
+    return '$address-এ';
   }
 
   @override
   String drvTripMeetAnswerBy(String time) {
-    return 'Meet them where the car is · answer by $time';
+    return 'গাড়ির কাছে তাদের সাথে দেখা করুন · $time-এর মধ্যে উত্তর দিন';
   }
 
   @override
-  String get drvTripDecline => 'Decline';
+  String get drvTripDecline => 'প্রত্যাখ্যান';
 
   @override
-  String get drvTripTakeOver => 'Take over';
+  String get drvTripTakeOver => 'দায়িত্ব নিন';
 
   @override
-  String get drvTripStillNoMatch => 'Still doesn\'t match';
+  String get drvTripStillNoMatch => 'এখনো মিলছে না';
 
   @override
-  String get drvTripVehicleMismatch => 'Vehicle mismatch';
+  String get drvTripVehicleMismatch => 'গাড়ি মেলেনি';
 
   @override
   String drvTripPickedNotPermit(String picked, String permit) {
-    return 'The vehicle you picked ($picked) is not the one on your permit ($permit).';
+    return 'আপনার বাছাই করা গাড়ি ($picked) আপনার পারমিটের গাড়ি ($permit) নয়।';
   }
 
   @override
   String drvTripMismatchBody(String permit, String selected) {
-    return 'The selected vehicle does not match your permit.\n\nPermit vehicle: $permit\nSelected vehicle: $selected\n\nPlease select the vehicle that matches your permit.';
+    return 'বাছাই করা গাড়ি আপনার পারমিটের সাথে মেলেনি।\n\nপারমিটের গাড়ি: $permit\nবাছাই করা গাড়ি: $selected\n\nআপনার পারমিটের সাথে মেলে এমন গাড়ি বেছে নিন।';
   }
 
   @override
-  String get drvTripChooseAnother => 'Choose another';
+  String get drvTripChooseAnother => 'অন্যটি বেছে নিন';
 
   @override
-  String get drvTripSelectVehicle => 'Select vehicle';
+  String get drvTripSelectVehicle => 'গাড়ি বেছে নিন';
 
   @override
-  String get drvTripSelectTariff => 'Select tariff';
+  String get drvTripSelectTariff => 'ট্যারিফ বেছে নিন';
 
   @override
-  String get drvTripTariffHint => 'Choose the fare structure for this pickup.';
+  String get drvTripTariffHint => 'এই পিকআপের জন্য ভাড়ার কাঠামো বেছে নিন।';
 
   @override
-  String get drvTripServices => 'Services';
+  String get drvTripServices => 'সেবাসমূহ';
 
   @override
-  String get drvTripOk => 'OK';
+  String get drvTripOk => 'ঠিক আছে';
 
   @override
-  String get drvTripCurrentLocation => 'Current location';
+  String get drvTripCurrentLocation => 'বর্তমান অবস্থান';
 
   @override
-  String get drvTripSummary => 'Trip summary';
+  String get drvTripSummary => 'ট্রিপের সারসংক্ষেপ';
 
   @override
   String drvTripHeadingTo(String place) {
-    return 'Heading to $place';
+    return '$place-এর দিকে যাচ্ছেন';
   }
 
   @override
-  String get drvTripDistance => 'Distance';
+  String get drvTripDistance => 'দূরত্ব';
 
   @override
-  String get drvTripDuration => 'Duration';
+  String get drvTripDuration => 'সময়কাল';
 
   @override
-  String get drvTripEdit => 'Edit';
+  String get drvTripEdit => 'সম্পাদনা';
 
   @override
-  String get drvTripStartDriving => 'Start driving';
+  String get drvTripStartDriving => 'চালানো শুরু করুন';
 
   @override
-  String get drvTripEstimatedFare => 'Estimated fare';
+  String get drvTripEstimatedFare => 'আনুমানিক ভাড়া';
 
   @override
-  String get drvTripReadyToRoll => 'READY TO ROLL';
+  String get drvTripReadyToRoll => 'যাত্রার জন্য প্রস্তুত';
 
   @override
-  String get drvTripConfirmTrip => 'Confirm your trip';
+  String get drvTripConfirmTrip => 'আপনার ট্রিপ নিশ্চিত করুন';
 
   @override
-  String get drvTripPickupCaps => 'PICKUP';
+  String get drvTripPickupCaps => 'পিকআপ';
 
   @override
-  String get drvTripDropoffCaps => 'DROP-OFF';
+  String get drvTripDropoffCaps => 'ড্রপ-অফ';
 
   @override
   String get drvTripDriveSafely =>
-      'Drive safely. Fare is an estimate; the meter bills the actual route and traffic.';
+      'সাবধানে চালান। ভাড়া আনুমানিক; মিটার আসল রুট ও যানজট অনুযায়ী বিল করে।';
 
   @override
-  String get drvTripStart => 'Start';
+  String get drvTripStart => 'শুরু';
 
   @override
-  String get drvTripScheduledTitle => 'Scheduled rides';
+  String get drvTripScheduledTitle => 'নির্ধারিত রাইড';
 
   @override
-  String get drvTripUpcoming => 'Upcoming';
+  String get drvTripUpcoming => 'আসন্ন';
 
   @override
-  String get drvTripMyRides => 'My rides';
+  String get drvTripMyRides => 'আমার রাইড';
 
   @override
   String drvTripUpcomingNow(String now) {
-    return 'Every booking still without a driver, from now ($now).';
+    return 'এখন ($now) থেকে যেসব বুকিংয়ে এখনো ড্রাইভার নেই।';
   }
 
   @override
   String drvTripUpcomingAdvance(String minutes) {
-    return 'Book one to make it yours. It is sent to you $minutes minutes before pickup.';
+    return 'একটি বুক করে নিজের করে নিন। পিকআপের $minutes মিনিট আগে এটি আপনার কাছে পাঠানো হবে।';
   }
 
   @override
   String drvTripUpcomingInterest(String notice) {
-    return 'Mark the ones you\'d like. $notice before pickup you\'re told you can accept them: the first driver to accept gets it.';
+    return 'যেগুলো চান চিহ্নিত করুন। পিকআপের $notice আগে আপনাকে জানানো হবে যে গ্রহণ করতে পারেন: যে ড্রাইভার প্রথম গ্রহণ করবেন তিনি পাবেন।';
   }
 
   @override
   String drvTripUpcomingRelease(String minutes) {
-    return 'Each one comes to drivers nearby as a request $minutes minutes before pickup.';
+    return 'পিকআপের $minutes মিনিট আগে প্রতিটি কাছাকাছি ড্রাইভারদের কাছে অনুরোধ হিসেবে যায়।';
   }
 
   @override
-  String get drvTripNoBookingsWaiting => 'No bookings waiting for a driver';
+  String get drvTripNoBookingsWaiting => 'ড্রাইভারের অপেক্ষায় কোনো বুকিং নেই';
 
   @override
-  String get drvTripOneHour => '1 hour';
+  String get drvTripOneHour => '১ ঘণ্টা';
 
   @override
   String drvTripHours(String count) {
-    return '$count hours';
+    return '$count ঘণ্টা';
   }
 
   @override
   String drvTripMinutes(String count) {
-    return '$count minutes';
+    return '$count মিনিট';
   }
 
   @override
   String drvTripTellYouAt(String time) {
-    return 'We\'ll tell you at $time when you can accept it.';
+    return 'কখন গ্রহণ করতে পারবেন তা আমরা $time-এ জানাব।';
   }
 
   @override
-  String get drvTripGetAsRequest =>
-      'You\'ll get it as a request when it is released.';
+  String get drvTripGetAsRequest => 'ছাড়া হলে আপনি এটি অনুরোধ হিসেবে পাবেন।';
 
   @override
   String drvTripRideBooked(String time) {
-    return 'Ride booked for $time. The passenger is told.';
+    return '$time-এর জন্য রাইড বুক হয়েছে। যাত্রীকে জানানো হয়েছে।';
   }
 
   @override
-  String get drvTripBookThisRide => 'Book this ride';
+  String get drvTripBookThisRide => 'এই রাইড বুক করুন';
 
   @override
-  String get drvTripInterested => 'Interested';
+  String get drvTripInterested => 'আগ্রহী';
 
   @override
   String get drvTripMarkedTell =>
-      'Marked. We\'ll tell you when you can accept it.';
+      'চিহ্নিত হয়েছে। কখন গ্রহণ করতে পারবেন তা আমরা জানাব।';
 
   @override
-  String get drvTripMarked => 'Marked.';
+  String get drvTripMarked => 'চিহ্নিত হয়েছে।';
 
   @override
-  String get drvTripImInterested => 'I\'m interested';
+  String get drvTripImInterested => 'আমি আগ্রহী';
 
   @override
-  String get drvTripRequestsForYou => 'Requests for you';
+  String get drvTripRequestsForYou => 'আপনার জন্য অনুরোধ';
 
   @override
-  String get drvTripNoScheduled => 'No scheduled rides yet';
+  String get drvTripNoScheduled => 'এখনো কোনো নির্ধারিত রাইড নেই';
 
   @override
   String drvTripNoScheduledAdvance(String minutes) {
-    return 'Book one on Upcoming. It is sent to you $minutes minutes before pickup.';
+    return 'আসন্ন থেকে একটি বুক করুন। পিকআপের $minutes মিনিট আগে এটি আপনার কাছে পাঠানো হবে।';
   }
 
   @override
   String get drvTripNoScheduledInterest =>
-      'Mark bookings on Upcoming that you\'d like, and accept one when you\'re told. Other drivers and passengers can also send you a ride here.';
+      'আসন্ন-এ যেসব বুকিং চান চিহ্নিত করুন, জানানো হলে একটি গ্রহণ করুন। অন্য ড্রাইভার ও যাত্রীরাও এখানে আপনাকে রাইড পাঠাতে পারেন।';
 
   @override
-  String get drvTripYourScheduled => 'Your scheduled rides';
+  String get drvTripYourScheduled => 'আপনার নির্ধারিত রাইড';
 
   @override
   String drvTripAnswerBy(String time) {
-    return 'Answer by $time.';
+    return '$time-এর মধ্যে উত্তর দিন।';
   }
 
   @override
-  String get drvTripDeclined => 'Declined.';
+  String get drvTripDeclined => 'প্রত্যাখ্যাত।';
 
   @override
-  String get drvTripHandOverRide => 'Hand over this ride';
+  String get drvTripHandOverRide => 'এই রাইড হস্তান্তর করুন';
 
   @override
   String get drvTripHandOverRideBody =>
-      'Enter the other driver\'s My Ride code or scan their GET.me QR. The ride stays yours until they accept it; the passenger is told when they do.';
+      'অন্য ড্রাইভারের My Ride কোড লিখুন বা তার GET.me QR স্ক্যান করুন। তিনি গ্রহণ না করা পর্যন্ত রাইডটি আপনার থাকবে; গ্রহণ করলে যাত্রীকে জানানো হবে।';
 
   @override
-  String get drvTripSend => 'Send';
+  String get drvTripSend => 'পাঠান';
 
   @override
   String get drvTripHandOverSent =>
-      'Sent. The ride is yours until they accept it.';
+      'পাঠানো হয়েছে। তিনি গ্রহণ না করা পর্যন্ত রাইডটি আপনার।';
 
   @override
-  String get drvTripCantMakeItTitle => 'Can\'t make it?';
+  String get drvTripCantMakeItTitle => 'আসতে পারবেন না?';
 
   @override
   String get drvTripCantMakeItBody =>
-      'The ride goes back to other drivers and the passenger is told we are finding them another driver.';
+      'রাইডটি অন্য ড্রাইভারদের কাছে ফিরে যাবে এবং যাত্রীকে জানানো হবে যে আমরা অন্য ড্রাইভার খুঁজছি।';
 
   @override
-  String get drvTripKeepRide => 'Keep ride';
+  String get drvTripKeepRide => 'রাইড রাখুন';
 
   @override
-  String get drvTripGiveUpRide => 'Give up ride';
+  String get drvTripGiveUpRide => 'রাইড ছেড়ে দিন';
 
   @override
-  String get drvTripOpenTrip => 'Open trip';
+  String get drvTripOpenTrip => 'ট্রিপ খুলুন';
 
   @override
-  String get drvTripHandoverWithdrawn => 'Handover withdrawn.';
+  String get drvTripHandoverWithdrawn => 'হস্তান্তর তুলে নেওয়া হয়েছে।';
 
   @override
-  String get drvTripWithdrawHandover => 'Withdraw handover';
+  String get drvTripWithdrawHandover => 'হস্তান্তর তুলে নিন';
 
   @override
-  String get drvTripHandOver => 'Hand over';
+  String get drvTripHandOver => 'হস্তান্তর করুন';
 
   @override
-  String get drvTripCantMakeIt => 'Can\'t make it';
+  String get drvTripCantMakeIt => 'আসতে পারব না';
 
   @override
-  String get drvTripRide => 'Ride';
+  String get drvTripRide => 'রাইড';
 
   @override
-  String get drvTripPassedOn => ' (passed on)';
+  String get drvTripPassedOn => ' (হস্তান্তরিত)';
 
   @override
   String drvTripFromAddress(String address) {
-    return 'From $address';
+    return '$address থেকে';
   }
 
   @override
-  String get drvTripPickupLower => 'pickup';
+  String get drvTripPickupLower => 'পিকআপ';
 
   @override
-  String get drvTripNoDropoffSet => 'no drop-off set';
+  String get drvTripNoDropoffSet => 'ড্রপ-অফ ঠিক করা নেই';
 
   @override
-  String get drvTripDestinationLower => 'destination';
+  String get drvTripDestinationLower => 'গন্তব্য';
 
   @override
-  String get drvTripScheduledRide => 'Scheduled ride';
+  String get drvTripScheduledRide => 'নির্ধারিত রাইড';
 
   @override
   String drvTripPlusMore(String count) {
-    return '+$count more';
+    return 'আরও +$countটি';
   }
 
   @override
-  String get drvTripPickup => 'Pickup';
+  String get drvTripPickup => 'পিকআপ';
 
   @override
-  String get drvTripPassengerAskedCancel => 'The passenger asked to cancel.';
+  String get drvTripPassengerAskedCancel => 'যাত্রী বাতিল করতে চেয়েছেন।';
 
   @override
   String drvTripPassengerAskedCancelWhy(String reason) {
-    return 'The passenger asked to cancel: $reason';
+    return 'যাত্রী বাতিল করতে চেয়েছেন: $reason';
   }
 
   @override
-  String get drvTripRideCancelled => 'Ride cancelled';
+  String get drvTripRideCancelled => 'রাইড বাতিল হয়েছে';
 
   @override
-  String get drvTripPhotoParcelPickup =>
-      'Take the photo of the parcel at pickup first.';
+  String get drvTripPhotoParcelPickup => 'আগে পিকআপে পার্সেলের ছবি তুলুন।';
 
   @override
-  String get drvTripPhotoCargoPickup =>
-      'Take the photo of the cargo at pickup first.';
+  String get drvTripPhotoCargoPickup => 'আগে পিকআপে মালামালের ছবি তুলুন।';
 
   @override
-  String get drvTripPhotoParcelDrop =>
-      'Take the photo of the parcel at drop-off first.';
+  String get drvTripPhotoParcelDrop => 'আগে ড্রপ-অফে পার্সেলের ছবি তুলুন।';
 
   @override
-  String get drvTripPhotoCargoDrop =>
-      'Take the photo of the cargo at drop-off first.';
+  String get drvTripPhotoCargoDrop => 'আগে ড্রপ-অফে মালামালের ছবি তুলুন।';
 
   @override
   String drvTripCheckChild(String name) {
-    return 'Check $name\'s photo and enter the pickup code first.';
+    return 'আগে $name-এর ছবি দেখে পিকআপ কোড লিখুন।';
   }
 
   @override
   String get drvTripCantCancelNow =>
-      'This ride can\'t be cancelled now: the passenger is on board or it has ended.';
+      'এই রাইড এখন বাতিল করা যাবে না: যাত্রী গাড়িতে উঠেছেন বা রাইড শেষ হয়েছে।';
 
   @override
   String drvTripCollectMoreTrip(String amount) {
-    return 'Collect $amount more first: send the passenger a payment link, or take it in cash. The trip completes once it is paid.';
+    return 'আগে আরও $amount নিন: যাত্রীকে পেমেন্ট লিংক পাঠান, বা নগদ নিন। পরিশোধ হলে ট্রিপ সম্পন্ন হবে।';
   }
 
   @override
   String drvTripCollectMoreHire(String amount) {
-    return 'Collect $amount more first (overtime, extra km, tolls or parking): send the passenger a payment link, or take it in cash. The day ends once it is paid.';
+    return 'আগে আরও $amount নিন (ওভারটাইম, অতিরিক্ত কিমি, টোল বা পার্কিং): যাত্রীকে পেমেন্ট লিংক পাঠান, বা নগদ নিন। পরিশোধ হলে দিনটি শেষ হবে।';
   }
 
   @override
-  String get drvTripEndEarlyTitle => 'End ride early?';
+  String get drvTripEndEarlyTitle => 'রাইড আগেই শেষ করবেন?';
 
   @override
-  String get drvTripNotAtDropoff => 'You haven\'t reached the drop-off yet.';
+  String get drvTripNotAtDropoff => 'আপনি এখনো ড্রপ-অফে পৌঁছাননি।';
 
   @override
   String drvTripEarlyRecalc(
@@ -2772,1165 +2771,1164 @@ class AppLocalizationsBn extends AppLocalizations {
     String fare,
     String agreed,
   ) {
-    return 'The fare is recalculated for the $driven km driven of the $planned km booked: $fare instead of $agreed.';
+    return 'বুক করা $planned কিমির মধ্যে চালানো $driven কিমির জন্য ভাড়া আবার হিসাব হয়েছে: $agreed-এর বদলে $fare।';
   }
 
   @override
   String drvTripEarlyNoDistance(String fare) {
-    return 'The distance driven can\'t be measured, so the booked fare of $fare stands.';
+    return 'চালানো দূরত্ব মাপা যায়নি, তাই বুক করা ভাড়া $fare-ই থাকবে।';
   }
 
   @override
-  String get drvTripKeepDrivingBtn => 'Keep driving';
+  String get drvTripKeepDrivingBtn => 'চালাতে থাকুন';
 
   @override
-  String get drvTripEndRideHere => 'End ride here';
+  String get drvTripEndRideHere => 'এখানেই রাইড শেষ করুন';
 
   @override
-  String get drvTripFinishToLeave => 'Finish the trip to leave this screen.';
+  String get drvTripFinishToLeave => 'এই স্ক্রিন ছাড়তে ট্রিপ শেষ করুন।';
 
   @override
-  String get drvTripStopReadAloud => 'Stop reading messages aloud';
+  String get drvTripStopReadAloud => 'মেসেজ জোরে পড়া বন্ধ করুন';
 
   @override
-  String get drvTripReadAloud => 'Read messages aloud';
+  String get drvTripReadAloud => 'মেসেজ জোরে পড়ুন';
 
   @override
-  String get drvTripReadAloudOff => 'Messages won\'t be read aloud.';
+  String get drvTripReadAloudOff => 'মেসেজ জোরে পড়া হবে না।';
 
   @override
-  String get drvTripReadAloudOn => 'Passenger messages will be read aloud.';
+  String get drvTripReadAloudOn => 'যাত্রীর মেসেজ জোরে পড়া হবে।';
 
   @override
-  String get drvTripCurrentTrip => 'Current trip';
+  String get drvTripCurrentTrip => 'বর্তমান ট্রিপ';
 
   @override
-  String get drvTripArrived => 'I\'ve arrived';
+  String get drvTripArrived => 'আমি পৌঁছেছি';
 
   @override
-  String get drvTripStartTrip => 'Start trip';
+  String get drvTripStartTrip => 'ট্রিপ শুরু করুন';
 
   @override
   String drvTripCompleteCollect(String fare) {
-    return 'Complete trip · collect $fare';
+    return 'ট্রিপ শেষ করুন · $fare নিন';
   }
 
   @override
-  String get drvTripMeetTheCar => 'Meet the car';
+  String get drvTripMeetTheCar => 'গাড়ির কাছে যান';
 
   @override
-  String get drvTripHeadToPickup => 'Head to pickup';
+  String get drvTripHeadToPickup => 'পিকআপে যান';
 
   @override
-  String get drvTripWaitingPassenger => 'Waiting for passenger';
+  String get drvTripWaitingPassenger => 'যাত্রীর অপেক্ষায়';
 
   @override
-  String get drvTripDriveToDestination => 'Drive to destination';
+  String get drvTripDriveToDestination => 'গন্তব্যে যান';
 
   @override
-  String get drvTripOnePassenger => '1 passenger';
+  String get drvTripOnePassenger => '1 যাত্রী';
 
   @override
   String drvTripPassengers(String count) {
-    return '$count passengers';
+    return '$count যাত্রী';
   }
 
   @override
-  String get drvTripAnotherRider => 'another rider';
+  String get drvTripAnotherRider => 'অন্য একজন যাত্রী';
 
   @override
   String drvTripBookedBy(String name) {
-    return 'Booked by $name';
+    return 'বুক করেছেন $name';
   }
 
   @override
   String drvTripMessageName(String name) {
-    return 'Message $name';
+    return '$name-কে মেসেজ করুন';
   }
 
   @override
   String drvTripPickupDoor(String door) {
-    return 'Pickup door: $door';
+    return 'পিকআপ গেট: $door';
   }
 
   @override
   String drvTripDropDoor(String door) {
-    return 'Drop-off door: $door';
+    return 'ড্রপ-অফ গেট: $door';
   }
 
   @override
-  String get drvTripParcel => 'Parcel';
+  String get drvTripParcel => 'পার্সেল';
 
   @override
-  String get drvTripCargo => 'Cargo';
+  String get drvTripCargo => 'মালামাল';
 
   @override
-  String get drvTripPetsRiding => 'Pets riding along';
+  String get drvTripPetsRiding => 'পোষা প্রাণী সাথে আছে';
 
   @override
   String drvTripKmDriven(String km) {
-    return '$km km driven';
+    return '$km কিমি চালানো হয়েছে';
   }
 
   @override
-  String get drvTripNavigate => 'Navigate';
+  String get drvTripNavigate => 'নেভিগেট করুন';
 
   @override
-  String get drvTripCancelRide => 'Cancel ride';
+  String get drvTripCancelRide => 'রাইড বাতিল করুন';
 
   @override
-  String get drvTripViewReceipt => 'View receipt';
+  String get drvTripViewReceipt => 'রসিদ দেখুন';
 
   @override
   String drvTripBackToRequestsIn(String seconds) {
-    return 'Back to requests ($seconds)';
+    return 'অনুরোধে ফিরে যান ($seconds)';
   }
 
   @override
   String get drvTripVoiceRecording =>
-      'VoiceProtection recording. Your passenger sees that it is on.';
+      'VoiceProtection রেকর্ডিং চলছে। আপনার যাত্রী দেখতে পাচ্ছেন যে এটি চালু।';
 
   @override
-  String get drvTripEnterCode => 'Enter trip code';
+  String get drvTripEnterCode => 'ট্রিপ কোড লিখুন';
 
   @override
   String get drvTripAskCode =>
-      'Ask the passenger for the 4-digit code shown in their app.';
+      'যাত্রীর অ্যাপে দেখানো ৪ অঙ্কের কোডটি তার কাছে চান।';
 
   @override
-  String get drvTripCompleteTrip => 'Complete trip';
+  String get drvTripCompleteTrip => 'ট্রিপ শেষ করুন';
 
   @override
   String get drvTripAddCharges =>
-      'Add any tolls or other charges the passenger owes on top of the fare.';
+      'ভাড়ার উপর যাত্রীর দেয় টোল বা অন্য কোনো চার্জ যোগ করুন।';
 
   @override
-  String get drvTripTolls => 'Tolls';
+  String get drvTripTolls => 'টোল';
 
   @override
-  String get drvTripOtherCharges => 'Other charges';
+  String get drvTripOtherCharges => 'অন্যান্য চার্জ';
 
   @override
-  String get drvTripChargesFor => 'What are they for?';
+  String get drvTripChargesFor => 'এগুলো কিসের জন্য?';
 
   @override
-  String get drvTripChargesForHint => 'e.g. Parking';
+  String get drvTripChargesForHint => 'যেমন পার্কিং';
 
   @override
   String drvTripCollectAmount(String amount) {
-    return 'Collect $amount';
+    return '$amount নিন';
   }
 
   @override
-  String get drvTripComplete => 'Complete';
+  String get drvTripComplete => 'সম্পন্ন করুন';
 
   @override
-  String get drvTripTripFare => 'Trip fare';
+  String get drvTripTripFare => 'ট্রিপের ভাড়া';
 
   @override
   String drvTripOtherChargesNote(String note) {
-    return 'Other charges · $note';
+    return 'অন্যান্য চার্জ · $note';
   }
 
   @override
-  String get drvTripTotalDue => 'Total due';
+  String get drvTripTotalDue => 'মোট প্রাপ্য';
 
   @override
-  String get drvTripPaidCoin => 'Paid with GET.coin';
+  String get drvTripPaidCoin => 'GET.coin দিয়ে পরিশোধিত';
 
   @override
-  String get drvTripAddedToWallet => 'Added to your GET.wallet';
+  String get drvTripAddedToWallet => 'আপনার GET.wallet-এ যোগ হয়েছে';
 
   @override
   String drvTripPromo(String code) {
-    return 'Promo $code';
+    return 'প্রোমো $code';
   }
 
   @override
-  String get drvTripPlusDiscount => 'GET.Plus member discount';
+  String get drvTripPlusDiscount => 'GET.Plus সদস্য ছাড়';
 
   @override
-  String get drvTripPaidWallet => 'Paid with GET.wallet';
+  String get drvTripPaidWallet => 'GET.wallet দিয়ে পরিশোধিত';
 
   @override
-  String get drvTripCollectFromPassenger => 'Collect from passenger';
+  String get drvTripCollectFromPassenger => 'যাত্রীর কাছ থেকে নিন';
 
   @override
-  String get drvTripWaitingPay => 'Waiting for the passenger to pay';
+  String get drvTripWaitingPay => 'যাত্রীর পরিশোধের অপেক্ষায়';
 
   @override
-  String get drvTripPaidCashConfirm => 'Paid you in cash? Confirm it below.';
+  String get drvTripPaidCashConfirm => 'নগদে পরিশোধ করেছেন? নিচে নিশ্চিত করুন।';
 
   @override
-  String get drvTripPassengerPaidCash => 'Passenger paid in cash';
+  String get drvTripPassengerPaidCash => 'যাত্রী নগদে পরিশোধ করেছেন';
 
   @override
   String drvTripConfirmReceived(String amount) {
-    return 'Confirm you received $amount';
+    return 'আপনি $amount পেয়েছেন তা নিশ্চিত করুন';
   }
 
   @override
-  String get drvTripCashReceived => 'Cash received';
+  String get drvTripCashReceived => 'নগদ পাওয়া গেছে';
 
   @override
-  String get drvTripPaidBusiness => 'Paid by the business account';
+  String get drvTripPaidBusiness => 'ব্যবসায়িক অ্যাকাউন্ট থেকে পরিশোধিত';
 
   @override
-  String get drvTripPaid => 'Paid';
+  String get drvTripPaid => 'পরিশোধিত';
 
   @override
-  String get drvTripConfirmCash => 'Confirm cash received';
+  String get drvTripConfirmCash => 'নগদ প্রাপ্তি নিশ্চিত করুন';
 
   @override
-  String get drvTripCancelThisRide => 'Cancel this ride?';
+  String get drvTripCancelThisRide => 'এই রাইড বাতিল করবেন?';
 
   @override
   String get drvTripCancelBody =>
-      'The passenger will be told you cancelled. You can\'t cancel once they\'re on board.';
+      'যাত্রীকে জানানো হবে যে আপনি বাতিল করেছেন। তিনি গাড়িতে উঠলে আর বাতিল করা যাবে না।';
 
   @override
-  String get drvTripWhyCancel => 'Why are you cancelling?';
+  String get drvTripWhyCancel => 'কেন বাতিল করছেন?';
 
   @override
-  String get drvTripTellUsMore => 'Tell us more';
+  String get drvTripTellUsMore => 'আরও বলুন';
 
   @override
-  String get drvVehNewVehicle => 'New vehicle';
+  String get drvVehNewVehicle => 'নতুন গাড়ি';
 
   @override
-  String get drvVehRemoveDraftQ => 'Remove this draft?';
+  String get drvVehRemoveDraftQ => 'এই খসড়া সরাবেন?';
 
   @override
   String drvVehRemovePlateQ(String plate) {
-    return 'Remove $plate?';
+    return '$plate সরাবেন?';
   }
 
   @override
   String get drvVehRemoveDraftBody =>
-      'This draft vehicle and what you entered for it will be removed. You can add it again later.';
+      'এই খসড়া গাড়ি ও এর জন্য আপনি যা লিখেছেন তা সরানো হবে। পরে আবার যোগ করতে পারবেন।';
 
   @override
-  String get drvVehKeep => 'Keep';
+  String get drvVehKeep => 'রাখুন';
 
   @override
-  String get drvVehRemove => 'Remove';
+  String get drvVehRemove => 'সরান';
 
   @override
-  String get drvVehDraftRemoved => 'Draft removed.';
+  String get drvVehDraftRemoved => 'খসড়া সরানো হয়েছে।';
 
   @override
   String drvVehPlateRemoved(String plate) {
-    return '$plate removed.';
+    return '$plate সরানো হয়েছে।';
   }
 
   @override
   String get drvVehCantRemove =>
-      'This vehicle can\'t be removed any more: it has been sent for review or is in use. Contact support if it should go.';
+      'এই গাড়ি আর সরানো যাবে না: এটি পর্যালোচনায় পাঠানো হয়েছে বা ব্যবহৃত হচ্ছে। সরানো দরকার হলে সাপোর্টে যোগাযোগ করুন।';
 
   @override
-  String get drvVehAddVehicle => 'Add vehicle';
+  String get drvVehAddVehicle => 'গাড়ি যোগ করুন';
 
   @override
-  String get drvVehMyVehicles => 'My vehicles';
+  String get drvVehMyVehicles => 'আমার গাড়ি';
 
   @override
-  String get drvVehLoadVehiclesError => 'Could not load your vehicles';
+  String get drvVehLoadVehiclesError => 'আপনার গাড়িগুলো লোড করা যায়নি';
 
   @override
-  String get drvVehTryAgain => 'Try again';
+  String get drvVehTryAgain => 'আবার চেষ্টা করুন';
 
   @override
-  String get drvVehNoVehicles => 'No vehicles yet';
+  String get drvVehNoVehicles => 'এখনো কোনো গাড়ি নেই';
 
   @override
   String get drvVehNoVehiclesBody =>
-      'Add the vehicle you will drive. An admin reviews it before you can use it.';
+      'যে গাড়ি চালাবেন তা যোগ করুন। ব্যবহারের আগে অ্যাডমিন এটি পর্যালোচনা করবেন।';
 
   @override
-  String get drvVehDriverRequestOne => '1 driver request';
+  String get drvVehDriverRequestOne => '১টি ড্রাইভার অনুরোধ';
 
   @override
   String drvVehDriverRequests(String count) {
-    return '$count driver requests';
+    return '$countটি ড্রাইভার অনুরোধ';
   }
 
   @override
   String get drvVehDriverRequestsBody =>
-      'Approve or decline drivers added to your vehicles.';
+      'আপনার গাড়িতে যোগ করা ড্রাইভারদের অনুমোদন বা প্রত্যাখ্যান করুন।';
 
   @override
   String drvVehStatus(String status) {
-    return 'Status: $status';
+    return 'অবস্থা: $status';
   }
 
   @override
   String drvVehDraftNext(String step) {
-    return 'Draft · $step next';
+    return 'খসড়া · এরপর $step';
   }
 
   @override
   String drvVehRemoveDraftTooltip(String plate) {
-    return 'Remove draft $plate';
+    return 'খসড়া $plate সরান';
   }
 
   @override
-  String get drvVehAddGrantFirst => 'Add your vehicle grant first.';
+  String get drvVehAddGrantFirst => 'আগে আপনার গাড়ির গ্রান্ট যোগ করুন।';
 
   @override
-  String get drvVehEnterPlate => 'Enter the plate number';
+  String get drvVehEnterPlate => 'প্লেট নম্বর লিখুন';
 
   @override
   String drvVehGrantWrongPlate(String read, String plate) {
-    return 'This grant is for $read, not $plate. Add the grant for $plate.';
+    return 'এই গ্রান্টটি $read-এর, $plate-এর নয়। $plate-এর গ্রান্ট যোগ করুন।';
   }
 
   @override
   String get drvVehEnterMakeModel =>
-      'Enter the make and model as they are on your grant.';
+      'আপনার গ্রান্টে যেমন আছে তেমন নির্মাতা ও মডেল লিখুন।';
 
   @override
   String get drvVehUploadAllFirst =>
-      'Please upload every compulsory document before submitting.';
+      'জমা দেওয়ার আগে সব বাধ্যতামূলক ডকুমেন্ট আপলোড করুন।';
 
   @override
-  String get drvVehKeepOneService =>
-      'Keep at least one service for this vehicle.';
+  String get drvVehKeepOneService => 'এই গাড়ির জন্য অন্তত একটি সেবা রাখুন।';
 
   @override
   String drvVehRemoveServiceQ(String service) {
-    return 'Don\'t use this vehicle for $service?';
+    return 'এই গাড়ি $service-এর জন্য ব্যবহার করবেন না?';
   }
 
   @override
   String drvVehRemoveServiceBody(String service) {
-    return 'Its $service documents won\'t be asked for. You can add $service back here later.';
+    return 'এর $service ডকুমেন্ট আর চাওয়া হবে না। পরে এখানে আবার $service যোগ করতে পারবেন।';
   }
 
   @override
-  String get drvVehCancel => 'Cancel';
+  String get drvVehCancel => 'বাতিল';
 
   @override
   String drvVehRemoveService(String service) {
-    return 'Remove $service';
+    return '$service সরান';
   }
 
   @override
-  String get drvVehServicesTitle => 'Services for this vehicle';
+  String get drvVehServicesTitle => 'এই গাড়ির সেবাসমূহ';
 
   @override
   String get drvVehServicesBody =>
-      'Take off a service you won\'t use it for: its documents are then not asked for.';
+      'যে সেবায় এটি ব্যবহার করবেন না তা সরান: তখন এর ডকুমেন্ট চাওয়া হবে না।';
 
   @override
   String drvVehDocOnlyFor(String document, String services) {
-    return '$document is only needed for $services. You can submit without it: $services stays off for this vehicle until it is uploaded and approved, and you will be asked for it when you go online.';
+    return '$document শুধু $services-এর জন্য প্রয়োজন। এটি ছাড়াই জমা দিতে পারেন: এটি আপলোড ও অনুমোদিত না হওয়া পর্যন্ত এই গাড়ির জন্য $services বন্ধ থাকবে, এবং অনলাইনে গেলে এটি চাওয়া হবে।';
   }
 
   @override
-  String get drvVehAndJoin => ' and ';
+  String get drvVehAndJoin => ' ও ';
 
   @override
-  String get drvVehRemovedTitle => 'This vehicle was removed';
+  String get drvVehRemovedTitle => 'এই গাড়িটি সরানো হয়েছে';
 
   @override
   String get drvVehRemovedBody =>
-      'It is no longer on your account. Add your vehicle again or pick another one.';
+      'এটি আর আপনার অ্যাকাউন্টে নেই। আপনার গাড়ি আবার যোগ করুন বা অন্যটি বেছে নিন।';
 
   @override
-  String get drvVehLoadVehicleError => 'Could not load the vehicle';
+  String get drvVehLoadVehicleError => 'গাড়িটি লোড করা যায়নি';
 
   @override
-  String get drvVehAllStepsComplete => 'All steps complete';
+  String get drvVehAllStepsComplete => 'সব ধাপ সম্পন্ন';
 
   @override
   String drvVehStepOf(String step, String total) {
-    return 'Step $step of $total';
+    return 'ধাপ $step/$total';
   }
 
   @override
-  String get drvVehSaveAndContinue => 'Save and continue';
+  String get drvVehSaveAndContinue => 'সংরক্ষণ করে চালিয়ে যান';
 
   @override
-  String get drvVehYearColourTitle => 'Year and colour';
+  String get drvVehYearColourTitle => 'বছর ও রং';
 
   @override
-  String get drvVehYearColourBody => 'As shown on the registration card.';
+  String get drvVehYearColourBody => 'নিবন্ধন কার্ডে যেমন আছে।';
 
   @override
-  String get drvVehYear => 'Year';
+  String get drvVehYear => 'বছর';
 
   @override
-  String get drvVehAddingPage1 => 'Adding page 1…';
+  String get drvVehAddingPage1 => 'পৃষ্ঠা ১ যোগ করা হচ্ছে…';
 
   @override
-  String get drvVehAddingPage2 => 'Adding page 2…';
+  String get drvVehAddingPage2 => 'পৃষ্ঠা ২ যোগ করা হচ্ছে…';
 
   @override
-  String get drvVehReadingGrant => 'Reading your grant…';
+  String get drvVehReadingGrant => 'আপনার গ্রান্ট পড়া হচ্ছে…';
 
   @override
-  String get drvVehAddGrant => 'Add your vehicle grant';
+  String get drvVehAddGrant => 'আপনার গাড়ির গ্রান্ট যোগ করুন';
 
   @override
   String get drvVehAddGrantBody =>
-      'The vehicle grant (geran kenderaan) or MyJPJ e-VOC. We read the plate, make and model, year and owner from it. If you started registering this vehicle before, you will carry on where you stopped.';
+      'গাড়ির গ্রান্ট (geran kenderaan) বা MyJPJ e-VOC। এখান থেকে আমরা প্লেট, নির্মাতা ও মডেল, বছর ও মালিক পড়ি। আগে এই গাড়ির নিবন্ধন শুরু করে থাকলে যেখানে থেমেছিলেন সেখান থেকে চালিয়ে যাবেন।';
 
   @override
   String get drvVehGrantPhotoHint =>
-      'Take a photo of each page (up to 2) or upload the PDF, in good light so every line can be read.';
+      'প্রতিটি পৃষ্ঠার ছবি তুলুন (সর্বোচ্চ ২টি) বা PDF আপলোড করুন, ভালো আলোতে যাতে প্রতিটি লাইন পড়া যায়।';
 
   @override
-  String get drvVehIsThisPlate => 'Is this your plate?';
+  String get drvVehIsThisPlate => 'এটি কি আপনার প্লেট?';
 
   @override
-  String get drvVehCouldntReadPlate => 'We couldn\'t read the plate';
+  String get drvVehCouldntReadPlate => 'আমরা প্লেটটি পড়তে পারিনি';
 
   @override
   String get drvVehPlateReadBody =>
-      'Read from your vehicle grant. The make and model come from it too.';
+      'আপনার গাড়ির গ্রান্ট থেকে পড়া হয়েছে। নির্মাতা ও মডেলও এখান থেকে আসে।';
 
   @override
   String get drvVehPlateTypeBody =>
-      'Type the plate number as it is on your grant, or add a clearer photo.';
+      'আপনার গ্রান্টে যেমন আছে তেমন প্লেট নম্বর লিখুন, বা আরও পরিষ্কার ছবি যোগ করুন।';
 
   @override
-  String get drvVehPlateNumber => 'Plate number';
+  String get drvVehPlateNumber => 'প্লেট নম্বর';
 
   @override
-  String get drvVehFromGrant => 'From your vehicle grant';
+  String get drvVehFromGrant => 'আপনার গাড়ির গ্রান্ট থেকে';
 
   @override
-  String get drvVehContinue => 'Continue';
+  String get drvVehContinue => 'চালিয়ে যান';
 
   @override
-  String get drvVehAddGrantAgain => 'Add the grant again';
+  String get drvVehAddGrantAgain => 'আবার গ্রান্ট যোগ করুন';
 
   @override
-  String get drvVehMakeModel => 'Make and model';
+  String get drvVehMakeModel => 'নির্মাতা ও মডেল';
 
   @override
   String get drvVehMakeModelNoGrant =>
-      'They come from your vehicle grant. Add it to carry on.';
+      'এগুলো আপনার গাড়ির গ্রান্ট থেকে আসে। চালিয়ে যেতে এটি যোগ করুন।';
 
   @override
-  String get drvVehAsOnGrant => 'As on your vehicle grant.';
+  String get drvVehAsOnGrant => 'আপনার গাড়ির গ্রান্টে যেমন আছে।';
 
   @override
-  String get drvVehAsRegistered => 'As registered for this vehicle.';
+  String get drvVehAsRegistered => 'এই গাড়ির জন্য যেমন নিবন্ধিত।';
 
   @override
   String get drvVehCouldntReadMakeModel =>
-      'We couldn\'t read them from your grant. Type them as they are on it.';
+      'আপনার গ্রান্ট থেকে এগুলো পড়া যায়নি। এতে যেমন আছে তেমন লিখুন।';
 
   @override
-  String get drvVehAddGrantToConfirm => 'Add your grant to confirm it';
+  String get drvVehAddGrantToConfirm => 'নিশ্চিত করতে আপনার গ্রান্ট যোগ করুন';
 
   @override
-  String get drvVehMake => 'Make';
+  String get drvVehMake => 'নির্মাতা';
 
   @override
-  String get drvVehModel => 'Model';
+  String get drvVehModel => 'মডেল';
 
   @override
-  String get drvVehPhotosTitle => 'Photos of the vehicle';
+  String get drvVehPhotosTitle => 'গাড়ির ছবি';
 
   @override
   String get drvVehPhotosBody =>
-      'One from each side: front, left, right and back, with the plate readable at the front or back.';
+      'প্রতিটি দিক থেকে একটি: সামনে, বাম, ডান ও পেছনে, সামনে বা পেছনে প্লেট যেন পড়া যায়।';
 
   @override
-  String get drvVehPhotoFront => 'Front';
+  String get drvVehPhotoFront => 'সামনে';
 
   @override
-  String get drvVehPhotoLeft => 'Left';
+  String get drvVehPhotoLeft => 'বাম';
 
   @override
-  String get drvVehPhotoRight => 'Right';
+  String get drvVehPhotoRight => 'ডান';
 
   @override
-  String get drvVehPhotoBack => 'Back';
+  String get drvVehPhotoBack => 'পেছনে';
 
   @override
-  String get drvVehAddAllPhotos => 'Add all four photos';
+  String get drvVehAddAllPhotos => 'চারটি ছবিই যোগ করুন';
 
   @override
-  String get drvVehOwnerTitle => 'Who owns the vehicle?';
+  String get drvVehOwnerTitle => 'গাড়িটির মালিক কে?';
 
   @override
-  String get drvVehOwnerBody =>
-      'The registered owner, as on the registration card.';
+  String get drvVehOwnerBody => 'নিবন্ধিত মালিক, নিবন্ধন কার্ডে যেমন আছে।';
 
   @override
-  String get drvVehOwnQ => 'Is this your own vehicle?';
+  String get drvVehOwnQ => 'এটি কি আপনার নিজের গাড়ি?';
 
   @override
-  String get drvVehOwnYes => 'It\'s my own vehicle';
+  String get drvVehOwnYes => 'এটি আমার নিজের গাড়ি';
 
   @override
-  String get drvVehOwnNo => 'It\'s someone else\'s';
+  String get drvVehOwnNo => 'এটি অন্য কারও';
 
   @override
-  String get drvVehOwnerName => 'Owner\'s name';
+  String get drvVehOwnerName => 'মালিকের নাম';
 
   @override
-  String get drvVehOwnerPhone => 'Owner\'s phone';
+  String get drvVehOwnerPhone => 'মালিকের ফোন';
 
   @override
-  String get drvVehOwnerId => 'Owner\'s ID number';
+  String get drvVehOwnerId => 'মালিকের আইডি নম্বর';
 
   @override
-  String get drvVehSelectOption => 'Select an option to continue';
+  String get drvVehSelectOption => 'চালিয়ে যেতে একটি বিকল্প বেছে নিন';
 
   @override
-  String get drvVehDocsTitle => 'Vehicle documents';
+  String get drvVehDocsTitle => 'গাড়ির ডকুমেন্ট';
 
   @override
   String get drvVehDocsBody =>
-      'Tap each document to upload it. Every compulsory one is needed before you can submit.';
+      'আপলোড করতে প্রতিটি ডকুমেন্টে ট্যাপ করুন। জমা দেওয়ার আগে সব বাধ্যতামূলক ডকুমেন্ট লাগবে।';
 
   @override
-  String get drvVehVehicleAge => 'Vehicle age';
+  String get drvVehVehicleAge => 'গাড়ির বয়স';
 
   @override
   String drvVehMadeYear(String year) {
-    return 'Made $year';
+    return 'তৈরি $year';
   }
 
   @override
-  String get drvVehRequiredDocs => 'Required vehicle documents';
+  String get drvVehRequiredDocs => 'গাড়ির প্রয়োজনীয় ডকুমেন্ট';
 
   @override
-  String get drvVehSubmitForReview => 'Submit for review';
+  String get drvVehSubmitForReview => 'পর্যালোচনার জন্য জমা দিন';
 
   @override
-  String get drvVehUploadEveryDoc => 'Upload every compulsory document';
+  String get drvVehUploadEveryDoc => 'সব বাধ্যতামূলক ডকুমেন্ট আপলোড করুন';
 
   @override
-  String get drvVehPermit => 'Permit';
+  String get drvVehPermit => 'পারমিট';
 
   @override
-  String get drvVehPermitBody =>
-      'The permits for this vehicle, to show when asked';
+  String get drvVehPermitBody => 'এই গাড়ির পারমিট, চাওয়া হলে দেখানোর জন্য';
 
   @override
   String get drvVehReuploadHint =>
-      'A rejected or expired document can be uploaded again here.';
+      'প্রত্যাখ্যাত বা মেয়াদোত্তীর্ণ ডকুমেন্ট এখানে আবার আপলোড করা যায়।';
 
   @override
-  String get drvVehDone => 'Done';
+  String get drvVehDone => 'সম্পন্ন';
 
   @override
   String drvVehHandBackQ(String plate) {
-    return 'Hand back $plate?';
+    return '$plate ফেরত দেবেন?';
   }
 
   @override
   String get drvVehHandBackBody =>
-      'You stop driving this vehicle, so another assigned driver can take it.';
+      'আপনি এই গাড়ি চালানো বন্ধ করবেন, যাতে অন্য নির্ধারিত ড্রাইভার এটি নিতে পারেন।';
 
   @override
-  String get drvVehHandBack => 'Hand back';
+  String get drvVehHandBack => 'ফেরত দিন';
 
   @override
-  String get drvVehCouldntLoadVehicles => 'Couldn\'t load your vehicles';
+  String get drvVehCouldntLoadVehicles => 'আপনার গাড়িগুলো লোড করা যায়নি';
 
   @override
-  String get drvVehLoading => 'Loading…';
+  String get drvVehLoading => 'লোড হচ্ছে…';
 
   @override
-  String get drvVehRetry => 'Retry';
+  String get drvVehRetry => 'আবার চেষ্টা';
 
   @override
   String get drvVehPickerNoVehicles =>
-      'No vehicles yet. Add yours, or ask an admin to assign you to one.';
+      'এখনো কোনো গাড়ি নেই। আপনারটি যোগ করুন, বা অ্যাডমিনকে একটিতে আপনাকে নির্ধারণ করতে বলুন।';
 
   @override
-  String get drvVehServices => 'Services';
+  String get drvVehServices => 'সেবাসমূহ';
 
   @override
-  String get drvVehChange => 'Change';
+  String get drvVehChange => 'বদলান';
 
   @override
-  String get drvVehNoVehicleSelected => 'No vehicle selected';
+  String get drvVehNoVehicleSelected => 'কোনো গাড়ি বাছাই করা হয়নি';
 
   @override
-  String get drvVehSelect => 'Select';
+  String get drvVehSelect => 'বেছে নিন';
 
   @override
-  String get drvVehDriving => 'Driving';
+  String get drvVehDriving => 'চালাচ্ছেন';
 
   @override
-  String get drvVehVehicle => 'Vehicle';
+  String get drvVehVehicle => 'গাড়ি';
 
   @override
-  String get drvVehChooseVehicle => 'Choose a vehicle';
+  String get drvVehChooseVehicle => 'একটি গাড়ি বেছে নিন';
 
   @override
   String get drvVehOneDriverAtATime =>
-      'Only one driver can use a vehicle at a time.';
+      'একটি গাড়ি একসময়ে শুধু একজন ড্রাইভার ব্যবহার করতে পারেন।';
 
   @override
-  String get drvVehSearchPlateModel => 'Search plate or model';
+  String get drvVehSearchPlateModel => 'প্লেট বা মডেল খুঁজুন';
 
   @override
-  String get drvVehAddOrFinish => 'Add a vehicle or finish setting one up';
+  String get drvVehAddOrFinish => 'গাড়ি যোগ করুন বা একটির সেটআপ শেষ করুন';
 
   @override
-  String get drvVehSetByGetRide => 'Set by GET.ride';
+  String get drvVehSetByGetRide => 'GET.ride নির্ধারিত';
 
   @override
-  String get drvVehServiceLabel => 'Vehicle service *';
+  String get drvVehServiceLabel => 'গাড়ির সেবা *';
 
   @override
   String get drvVehServiceHelper =>
-      'The jobs this vehicle takes. GET.ride checks it at review. When the make & model has a service set by GET.ride, it is filled in for you.';
+      'এই গাড়ি যেসব কাজ নেয়। পর্যালোচনায় GET.ride এটি যাচাই করে। নির্মাতা ও মডেলের জন্য GET.ride সেবা ঠিক করে দিলে এটি আপনাআপনি পূরণ হয়।';
 
   @override
   String drvVehServiceFromMakeModel(String service) {
-    return '$service · from make & model';
+    return '$service · নির্মাতা ও মডেল থেকে';
   }
 
   @override
   String drvVehAgeYearsOld(String label, String years) {
-    return '$label: $years years old';
+    return '$label: $years বছর পুরোনো';
   }
 
   @override
   String get drvVehAgePausedBody =>
-      'You can carry on. The other services work with this vehicle; the paused one turns on when you add a newer vehicle later.';
+      'আপনি চালিয়ে যেতে পারেন। অন্য সেবাগুলো এই গাড়িতে চলে; পরে নতুন গাড়ি যোগ করলে স্থগিতটি চালু হবে।';
 
   @override
   String get drvVehAgeRemindBody =>
-      'We remind you a year before a limit is reached.';
+      'সীমায় পৌঁছানোর এক বছর আগে আমরা মনে করিয়ে দেব।';
 
   @override
-  String get drvVehPermitsTitle => 'Vehicle permits';
+  String get drvVehPermitsTitle => 'গাড়ির পারমিট';
 
   @override
   String get drvVehPermitsBody =>
-      'You don\'t upload these; we tell you when each one is ready.';
+      'এগুলো আপনাকে আপলোড করতে হবে না; প্রতিটি প্রস্তুত হলে আমরা জানাব।';
 
   @override
-  String get drvVehDriverRequestsTitle => 'Driver requests';
+  String get drvVehDriverRequestsTitle => 'ড্রাইভার অনুরোধ';
 
   @override
-  String get drvVehNoDriverRequests => 'No driver requests';
+  String get drvVehNoDriverRequests => 'কোনো ড্রাইভার অনুরোধ নেই';
 
   @override
   String get drvVehNoDriverRequestsBody =>
-      'When someone is added as a driver of your vehicle, their request appears here for you to approve or decline.';
+      'কাউকে আপনার গাড়ির ড্রাইভার হিসেবে যোগ করা হলে, অনুমোদন বা প্রত্যাখ্যানের জন্য তার অনুরোধ এখানে দেখা যাবে।';
 
   @override
   String drvVehCanNowDriveYours(String name) {
-    return '$name can now drive your vehicle.';
+    return '$name এখন আপনার গাড়ি চালাতে পারবেন।';
   }
 
   @override
   String drvVehCanNowDrivePlate(String name, String plate) {
-    return '$name can now drive $plate.';
+    return '$name এখন $plate চালাতে পারবেন।';
   }
 
   @override
   String drvVehDeclinedDriver(String name) {
-    return 'Declined $name.';
+    return '$name-কে প্রত্যাখ্যান করা হয়েছে।';
   }
 
   @override
-  String get drvVehNotYourVehicle => 'That vehicle isn\'t registered to you.';
+  String get drvVehNotYourVehicle => 'ওই গাড়িটি আপনার নামে নিবন্ধিত নয়।';
 
   @override
-  String get drvVehCouldntSave => 'Couldn\'t save. Try again.';
+  String get drvVehCouldntSave => 'সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।';
 
   @override
-  String get drvVehWantsToDriveYours => 'Wants to drive your vehicle';
+  String get drvVehWantsToDriveYours => 'আপনার গাড়ি চালাতে চান';
 
   @override
   String drvVehWantsToDrive(String vehicle) {
-    return 'Wants to drive $vehicle';
+    return '$vehicle চালাতে চান';
   }
 
   @override
-  String get drvVehDecline => 'Decline';
+  String get drvVehDecline => 'প্রত্যাখ্যান';
 
   @override
-  String get drvVehApprove => 'Approve';
+  String get drvVehApprove => 'অনুমোদন দিন';
 
   @override
-  String get drvVehDriverPermit => 'Driver permit';
+  String get drvVehDriverPermit => 'ড্রাইভার পারমিট';
 
   @override
-  String get drvVehPermitWaiting => 'Your permit is waiting for approval';
+  String get drvVehPermitWaiting => 'আপনার পারমিট অনুমোদনের অপেক্ষায়';
 
   @override
-  String get drvVehNoPermit => 'No taxi driver permit uploaded';
+  String get drvVehNoPermit => 'কোনো ট্যাক্সি ড্রাইভার পারমিট আপলোড করা হয়নি';
 
   @override
   String get drvVehPermitShowsOnceApproved =>
-      'Your permit shows here, with Start pickup, once an admin approves your partner account.';
+      'অ্যাডমিন আপনার পার্টনার অ্যাকাউন্ট অনুমোদন করলে পিকআপ শুরু করুন-সহ আপনার পারমিট এখানে দেখা যাবে।';
 
   @override
-  String get drvVehUpdateDocuments => 'Update documents';
+  String get drvVehUpdateDocuments => 'ডকুমেন্ট আপডেট করুন';
 
   @override
-  String get drvVehDriverPermitCaps => 'DRIVER PERMIT';
+  String get drvVehDriverPermitCaps => 'ড্রাইভার পারমিট';
 
   @override
   String get drvVehPermitIntro =>
-      'Review your active permit details below, then start your pickup when you\'re ready to drive.';
+      'নিচে আপনার সক্রিয় পারমিটের তথ্য দেখুন, তারপর চালাতে প্রস্তুত হলে পিকআপ শুরু করুন।';
 
   @override
   String get drvVehUploadPermitHint =>
-      'Upload your permit with your partner documents to show it here.';
+      'এখানে দেখাতে আপনার পার্টনার ডকুমেন্টের সাথে পারমিট আপলোড করুন।';
 
   @override
   String drvVehTaxiPermitCompany(String company) {
-    return 'TAXI DRIVER PERMIT · $company';
+    return 'ট্যাক্সি ড্রাইভার পারমিট · $company';
   }
 
   @override
-  String get drvVehVerified => 'VERIFIED';
+  String get drvVehVerified => 'যাচাইকৃত';
 
   @override
-  String get drvVehIcNo => 'IC no.';
+  String get drvVehIcNo => 'IC নং';
 
   @override
-  String get drvVehPermitNo => 'Permit no.';
+  String get drvVehPermitNo => 'পারমিট নং';
 
   @override
-  String get drvVehClass => 'Class';
+  String get drvVehClass => 'শ্রেণি';
 
   @override
-  String get drvVehValidFrom => 'Valid from';
+  String get drvVehValidFrom => 'বৈধ শুরু';
 
   @override
-  String get drvVehValidTo => 'Valid to';
+  String get drvVehValidTo => 'বৈধ পর্যন্ত';
 
   @override
-  String get drvVehAddress => 'Address';
+  String get drvVehAddress => 'ঠিকানা';
 
   @override
-  String get drvVehScanToVerify => 'SCAN TO VERIFY';
+  String get drvVehScanToVerify => 'যাচাই করতে স্ক্যান করুন';
 
   @override
   String get drvVehScanBody =>
-      'Authorities can scan this to check your permit number, IC, vehicle and expiry.';
+      'কর্তৃপক্ষ এটি স্ক্যান করে আপনার পারমিট নম্বর, IC, গাড়ি ও মেয়াদ যাচাই করতে পারে।';
 
   @override
   String drvVehReviewStatus(String status) {
-    return 'Review: $status';
+    return 'পর্যালোচনা: $status';
   }
 
   @override
-  String get drvVehExpiredDayAgo => 'Expired 1 day ago';
+  String get drvVehExpiredDayAgo => '১ দিন আগে মেয়াদ শেষ';
 
   @override
   String drvVehExpiredDaysAgo(String days) {
-    return 'Expired $days days ago';
+    return '$days দিন আগে মেয়াদ শেষ';
   }
 
   @override
-  String get drvVehExpiresToday => 'Expires today';
+  String get drvVehExpiresToday => 'আজ মেয়াদ শেষ';
 
   @override
-  String get drvVehExpiresInDay => 'Expires in 1 day';
+  String get drvVehExpiresInDay => '১ দিনে মেয়াদ শেষ';
 
   @override
   String drvVehExpiresInDays(String days) {
-    return 'Expires in $days days';
+    return '$days দিনে মেয়াদ শেষ';
   }
 
   @override
-  String get drvVehReadyToDrive => 'Ready to drive';
+  String get drvVehReadyToDrive => 'চালাতে প্রস্তুত';
 
   @override
-  String get drvVehNoVehicleYet => 'No vehicle selected yet';
+  String get drvVehNoVehicleYet => 'এখনো কোনো গাড়ি বাছাই করা হয়নি';
 
   @override
   String drvVehDrivingPlate(String plate) {
-    return 'Driving $plate';
+    return '$plate চালাচ্ছেন';
   }
 
   @override
-  String get drvVehStartPickup => 'Start Pickup';
+  String get drvVehStartPickup => 'পিকআপ শুরু করুন';
 
   @override
-  String get drvVehViewPermit => 'View uploaded permit';
+  String get drvVehViewPermit => 'আপলোড করা পারমিট দেখুন';
 
   @override
   String get drvVehMeterDigital => 'Meter Digital';
 
   @override
-  String get drvVehIcMismatch => 'IC number mismatch';
+  String get drvVehIcMismatch => 'IC নম্বর মেলেনি';
 
   @override
-  String get drvVehPermitExpired => 'Permit expired';
+  String get drvVehPermitExpired => 'পারমিটের মেয়াদ শেষ';
 
   @override
-  String get drvVehVehicleMismatch => 'Vehicle mismatch';
+  String get drvVehVehicleMismatch => 'গাড়ি মেলেনি';
 
   @override
-  String get drvVehClose => 'Close';
+  String get drvVehClose => 'বন্ধ করুন';
 
   @override
-  String get drvVehChooseVehicleBtn => 'Choose vehicle';
+  String get drvVehChooseVehicleBtn => 'গাড়ি বেছে নিন';
 
   @override
-  String get drvVehMyPermit => 'My permit';
+  String get drvVehMyPermit => 'আমার পারমিট';
 
   @override
-  String get drvVehLoadPermitsError => 'Could not load your permits';
+  String get drvVehLoadPermitsError => 'আপনার পারমিট লোড করা যায়নি';
 
   @override
-  String get drvVehNoPermits => 'No permits';
+  String get drvVehNoPermits => 'কোনো পারমিট নেই';
 
   @override
   String get drvVehNoPermitsBody =>
-      'No permit is needed for your vehicle where it is registered.';
+      'আপনার গাড়ি যেখানে নিবন্ধিত সেখানে কোনো পারমিট লাগে না।';
 
   @override
-  String get drvVehOwnPermits => 'Your own permits';
+  String get drvVehOwnPermits => 'আপনার নিজের পারমিট';
 
   @override
   String get drvVehShowOfficer =>
-      'Show it to an enforcement officer when asked.';
+      'চাওয়া হলে আইন প্রয়োগকারী কর্মকর্তাকে দেখান।';
 
   @override
   String drvVehTemporaryPass(String date) {
-    return 'Temporary pass until $date · no permit shown to passengers';
+    return '$date পর্যন্ত অস্থায়ী পাস · যাত্রীদের কোনো পারমিট দেখানো হয় না';
   }
 
   @override
-  String get drvVehContactSupport => 'Contact support';
+  String get drvVehContactSupport => 'সাপোর্টে যোগাযোগ করুন';
 
   @override
   String get drvVehRequestSent =>
-      'Request sent. You\'ll be notified when GET.ride has acted on it.';
+      'অনুরোধ পাঠানো হয়েছে। GET.ride ব্যবস্থা নিলে আপনাকে জানানো হবে।';
 
   @override
   String drvVehRequestedOn(String date) {
-    return 'Requested on $date · waiting for GET.ride';
+    return '$date-এ অনুরোধ করা হয়েছে · GET.ride-এর অপেক্ষায়';
   }
 
   @override
-  String get drvVehRequestPermit => 'Request permit';
+  String get drvVehRequestPermit => 'পারমিটের অনুরোধ করুন';
 
   @override
   String drvVehRequestNamed(String permit) {
-    return 'Request $permit';
+    return '$permit-এর অনুরোধ';
   }
 
   @override
   String drvVehRequestBody(String permit) {
-    return 'GET.ride will be asked for the $permit. They can give you a temporary exemption or upload the permit. You\'ll be notified.';
+    return 'GET.ride-এর কাছে $permit চাওয়া হবে। তারা আপনাকে অস্থায়ী ছাড় দিতে বা পারমিট আপলোড করতে পারে। আপনাকে জানানো হবে।';
   }
 
   @override
   String drvVehRequestBodyPlate(String permit, String plate) {
-    return 'GET.ride will be asked for the $permit for $plate. They can give you a temporary exemption or upload the permit. You\'ll be notified.';
+    return 'GET.ride-এর কাছে $plate-এর জন্য $permit চাওয়া হবে। তারা আপনাকে অস্থায়ী ছাড় দিতে বা পারমিট আপলোড করতে পারে। আপনাকে জানানো হবে।';
   }
 
   @override
-  String get drvVehNoteOptional => 'Note (optional)';
+  String get drvVehNoteOptional => 'নোট (ঐচ্ছিক)';
 
   @override
-  String get drvVehSendRequest => 'Send request';
+  String get drvVehSendRequest => 'অনুরোধ পাঠান';
 
   @override
-  String get drvVehNoteExpired => 'expired';
+  String get drvVehNoteExpired => 'মেয়াদোত্তীর্ণ';
 
   @override
-  String get drvVehNoteBypass => 'bypass';
+  String get drvVehNoteBypass => 'ছাড়';
 
   @override
-  String get drvVehNoteExpiring => 'expiring';
+  String get drvVehNoteExpiring => 'মেয়াদ শেষ হচ্ছে';
 
   @override
-  String get drvVehServicesPage => 'Services';
+  String get drvVehServicesPage => 'সেবাসমূহ';
 
   @override
-  String get drvVehNoDeliveryServices => 'No delivery services for this car.';
+  String get drvVehNoDeliveryServices =>
+      'এই গাড়ির জন্য কোনো ডেলিভারি সেবা নেই।';
 
   @override
-  String get drvVehNoRideServices => 'No ride services for this car.';
+  String get drvVehNoRideServices => 'এই গাড়ির জন্য কোনো রাইড সেবা নেই।';
 
   @override
   String drvVehPremiumCanTake(String service) {
-    return 'You can take $service requests';
+    return 'আপনি $service অনুরোধ নিতে পারেন';
   }
 
   @override
   String drvVehPremiumNotYet(String service) {
-    return 'You don\'t qualify for $service yet';
+    return 'আপনি এখনো $service-এর যোগ্য নন';
   }
 
   @override
   String drvVehPremiumMeetsRules(String service) {
-    return 'Your car, rating and trips meet the $service rules here.';
+    return 'আপনার গাড়ি, রেটিং ও ট্রিপ এখানে $service-এর নিয়ম পূরণ করে।';
   }
 
   @override
   String drvVehPremiumNoRules(String service) {
-    return 'No $service rules apply here.';
+    return 'এখানে $service-এর কোনো নিয়ম প্রযোজ্য নয়।';
   }
 
   @override
-  String get drvVehChangeCar => 'Change car';
+  String get drvVehChangeCar => 'গাড়ি বদলান';
 
   @override
   String drvVehUploadDoc(String document) {
-    return 'Upload $document';
+    return '$document আপলোড করুন';
   }
 
   @override
   String drvVehLockUntil(String lock, String date) {
-    return '$lock until $date';
+    return '$date পর্যন্ত $lock';
   }
 
   @override
-  String get drvVehChooseCarTitle => 'Choose the car you are driving';
+  String get drvVehChooseCarTitle => 'আপনি যে গাড়ি চালাচ্ছেন তা বেছে নিন';
 
   @override
   String get drvVehChooseCarBody =>
-      'Services are kept for each car. Choose one to see what it can take.';
+      'প্রতিটি গাড়ির জন্য সেবা আলাদা রাখা হয়। কী নিতে পারে দেখতে একটি বেছে নিন।';
 
   @override
-  String get drvVehChooseCar => 'Choose a car';
+  String get drvVehChooseCar => 'একটি গাড়ি বেছে নিন';
 
   @override
-  String get drvVehCouldntDoThat => 'Couldn\'t do that. Try again.';
+  String get drvVehCouldntDoThat => 'এটি করা যায়নি। আবার চেষ্টা করুন।';
 
   @override
-  String get drvVehStandGroups => 'Stand groups';
+  String get drvVehStandGroups => 'স্ট্যান্ড গ্রুপ';
 
   @override
   String get drvVehStandGroupsIntro =>
-      'Taxi stands, hotels, malls and terminals send their customers to the drivers of a group. Ask to join the ones where you work; you get their orders once approved.';
+      'ট্যাক্সি স্ট্যান্ড, হোটেল, মল ও টার্মিনাল তাদের গ্রাহকদের একটি গ্রুপের ড্রাইভারদের কাছে পাঠায়। আপনি যেখানে কাজ করেন সেগুলোতে যোগ দিতে অনুরোধ করুন; অনুমোদনের পর তাদের অর্ডার পাবেন।';
 
   @override
-  String get drvVehNoGroups => 'No groups to join yet';
+  String get drvVehNoGroups => 'যোগ দেওয়ার মতো এখনো কোনো গ্রুপ নেই';
 
   @override
-  String get drvVehSearchGroups => 'Search groups';
+  String get drvVehSearchGroups => 'গ্রুপ খুঁজুন';
 
   @override
   String drvVehWaitingFor(String approver) {
-    return 'Waiting for $approver.';
+    return '$approver-এর অপেক্ষায়।';
   }
 
   @override
-  String get drvVehAskedToJoin => 'Asked to join';
+  String get drvVehAskedToJoin => 'যোগ দিতে অনুরোধ করেছেন';
 
   @override
-  String get drvVehAskToJoin => 'Ask to join';
+  String get drvVehAskToJoin => 'যোগ দিতে অনুরোধ করুন';
 
   @override
-  String get drvVehRequestWithdrawn => 'Request withdrawn';
+  String get drvVehRequestWithdrawn => 'অনুরোধ তুলে নেওয়া হয়েছে';
 
   @override
-  String get drvVehWithdraw => 'Withdraw';
+  String get drvVehWithdraw => 'তুলে নিন';
 
   @override
-  String get drvVehLeftGroup => 'Left the group';
+  String get drvVehLeftGroup => 'গ্রুপ ছেড়েছেন';
 
   @override
-  String get drvVehLeave => 'Leave';
+  String get drvVehLeave => 'ছেড়ে দিন';
 
   @override
-  String get drvCityPostWhereStarts => 'Where the trip starts';
+  String get drvCityPostWhereStarts => 'ট্রিপ কোথা থেকে শুরু';
 
   @override
-  String get drvCityPostWhereEnds => 'Where the trip ends';
+  String get drvCityPostWhereEnds => 'ট্রিপ কোথায় শেষ';
 
   @override
   String get drvCityPostNoRoad =>
-      'Couldn\'t find a road between them. Pick the places again.';
+      'এদের মধ্যে কোনো রাস্তা পাওয়া যায়নি। আবার জায়গাগুলো বেছে নিন।';
 
   @override
-  String get drvCityPostTimeToLeave => 'Time to leave';
+  String get drvCityPostTimeToLeave => 'রওনার সময়';
 
   @override
-  String get drvCityPostMeetingPoint => 'Meeting point';
+  String get drvCityPostMeetingPoint => 'মিলনস্থল';
 
   @override
   String drvCityPostWhenAtPlace(String place) {
-    return 'When you are at $place';
+    return 'যখন আপনি $place-এ';
   }
 
   @override
   String get drvCityPostPointLimit =>
-      'A meeting point is up to 4 hours after leaving.';
+      'মিলনস্থল রওনার পর সর্বোচ্চ ৪ ঘণ্টার মধ্যে।';
 
   @override
-  String get drvCityPostPickEnds => 'Pick where the trip starts and ends.';
+  String get drvCityPostPickEnds => 'ট্রিপ কোথায় শুরু ও শেষ হবে বেছে নিন।';
 
   @override
-  String get drvCityPostPickAgain => 'Pick the places again.';
+  String get drvCityPostPickAgain => 'আবার জায়গাগুলো বেছে নিন।';
 
   @override
-  String get drvCityPostPickDay => 'Pick the day you leave.';
+  String get drvCityPostPickDay => 'আপনি কোন দিন রওনা দেবেন বেছে নিন।';
 
   @override
-  String get drvCityPostLeadTime => 'Leave at least 1 hour from now.';
+  String get drvCityPostLeadTime => 'এখন থেকে অন্তত ১ ঘণ্টা পরে রওনা দিন।';
 
   @override
   String drvCityPostAheadDays(String days) {
-    return 'Post up to $days days ahead.';
+    return 'সর্বোচ্চ $days দিন আগে পোস্ট করুন।';
   }
 
   @override
-  String get drvCityPostAddPointProblem => 'Add a meeting point.';
+  String get drvCityPostAddPointProblem => 'একটি মিলনস্থল যোগ করুন।';
 
   @override
-  String get drvCityPostPriceSeatProblem => 'Price a seat.';
+  String get drvCityPostPriceSeatProblem => 'একটি সিটের দাম ঠিক করুন।';
 
   @override
-  String get drvCityPostRepeatUntilProblem => 'Pick the last day to repeat.';
+  String get drvCityPostRepeatUntilProblem => 'পুনরাবৃত্তির শেষ দিন বেছে নিন।';
 
   @override
   String drvCityPostPostedMany(String count) {
-    return 'Posted $count trips.';
+    return '$countটি ট্রিপ পোস্ট হয়েছে।';
   }
 
   @override
   String drvCityPostSkipped(String count) {
-    return '$count skipped: you had another trip then.';
+    return '$countটি বাদ গেছে: তখন আপনার অন্য ট্রিপ ছিল।';
   }
 
   @override
   String get drvCityPostPosted =>
-      'Trip posted. Riders can book your seats now.';
+      'ট্রিপ পোস্ট হয়েছে। যাত্রীরা এখন আপনার সিট বুক করতে পারবেন।';
 
   @override
-  String get drvCityPostPick => 'Pick';
+  String get drvCityPostPick => 'বেছে নিন';
 
   @override
-  String get drvCityPostATrip => 'Post a trip';
+  String get drvCityPostATrip => 'ট্রিপ পোস্ট করুন';
 
   @override
-  String get drvCityPostFromCity => 'From city';
+  String get drvCityPostFromCity => 'যে শহর থেকে';
 
   @override
-  String get drvCityPostToCity => 'To city';
+  String get drvCityPostToCity => 'যে শহরে';
 
   @override
-  String get drvCityPostCantPost => 'Can\'t post this trip';
+  String get drvCityPostCantPost => 'এই ট্রিপ পোস্ট করা যাচ্ছে না';
 
   @override
-  String get drvCityPostLeaving => 'Leaving';
+  String get drvCityPostLeaving => 'রওনা';
 
   @override
-  String get drvCityPostDate => 'Date';
+  String get drvCityPostDate => 'তারিখ';
 
   @override
-  String get drvCityPostMeetingPoints => 'Meeting points';
+  String get drvCityPostMeetingPoints => 'মিলনস্থলসমূহ';
 
   @override
   String drvCityPostPointAfter(String minutes, String place) {
-    return '+$minutes min  $place';
+    return '+$minutes মিনিট  $place';
   }
 
   @override
   String drvCityPostRemovePlace(String place) {
-    return 'Remove $place';
+    return '$place সরান';
   }
 
   @override
-  String get drvCityPostAddPoint => 'Add a meeting point';
+  String get drvCityPostAddPoint => 'মিলনস্থল যোগ করুন';
 
   @override
-  String get drvCityPostWomenOnly => 'Women only';
+  String get drvCityPostWomenOnly => 'শুধু নারী';
 
   @override
-  String get drvCityPostRepeat => 'Repeat this trip';
+  String get drvCityPostRepeat => 'এই ট্রিপ পুনরাবৃত্তি করুন';
 
   @override
-  String get drvCityPostLastDay => 'Last day';
+  String get drvCityPostLastDay => 'শেষ দিন';
 
   @override
   String drvCityPostRepeatHelper(String weeks, String trips) {
-    return 'Up to $weeks weeks; $trips trips';
+    return 'সর্বোচ্চ $weeks সপ্তাহ; $tripsটি ট্রিপ';
   }
 
   @override
-  String get drvCityPostTakeParcels => 'Take parcels in the boot';
+  String get drvCityPostTakeParcels => 'বুটে পার্সেল নিন';
 
   @override
-  String get drvCityPostParcelSlots => 'Parcel slots';
+  String get drvCityPostParcelSlots => 'পার্সেলের জায়গা';
 
   @override
   String drvCityPostUpTo(String count) {
-    return 'Up to $count';
+    return 'সর্বোচ্চ $count';
   }
 
   @override
-  String get drvCityPostPriceParcel => 'Price a parcel';
+  String get drvCityPostPriceParcel => 'একটি পার্সেলের দাম';
 
   @override
   String drvCityPostMoneyRange(String low, String high) {
-    return '$low to $high';
+    return '$low থেকে $high';
   }
 
   @override
-  String get drvCityPostInstant => 'Instant booking';
+  String get drvCityPostInstant => 'তাৎক্ষণিক বুকিং';
 
   @override
-  String get drvCityPostIApprove => 'I approve riders';
+  String get drvCityPostIApprove => 'আমি যাত্রী অনুমোদন করি';
 
   @override
-  String get drvCityPostInstantFixed => 'Riders book at once here.';
+  String get drvCityPostInstantFixed => 'এখানে যাত্রীরা সঙ্গে সঙ্গে বুক করেন।';
 
   @override
-  String get drvCityPostApproveFixed => 'You approve each rider here.';
+  String get drvCityPostApproveFixed =>
+      'এখানে আপনি প্রতিটি যাত্রী অনুমোদন করেন।';
 
   @override
-  String get drvCityPostFreeSeats => 'Free seats';
+  String get drvCityPostFreeSeats => 'খালি সিট';
 
   @override
-  String get drvCityPostSeatsHint => 'Up to the seats in your car';
+  String get drvCityPostSeatsHint => 'আপনার গাড়ির সিট সংখ্যা পর্যন্ত';
 
   @override
-  String get drvCityPostPriceSeat => 'Price a seat';
+  String get drvCityPostPriceSeat => 'একটি সিটের দাম';
 
   @override
-  String get drvCityPostLuggage => 'Luggage room';
+  String get drvCityPostLuggage => 'লাগেজের জায়গা';
 
   @override
-  String get drvCityPostSmallBags => 'Small bags only';
+  String get drvCityPostSmallBags => 'শুধু ছোট ব্যাগ';
 
   @override
-  String get drvCityPostSuitcase => '1 suitcase each';
+  String get drvCityPostSuitcase => 'প্রত্যেকে ১টি স্যুটকেস';
 
   @override
-  String get drvCityPostIfFull => 'If every seat is booked';
+  String get drvCityPostIfFull => 'সব সিট বুক হয়ে গেলে';
 
   @override
-  String get drvCityLess => 'Less';
+  String get drvCityLess => 'কম';
 
   @override
-  String get drvCityMore => 'More';
+  String get drvCityMore => 'বেশি';
 
   @override
-  String get drvCityPostSellTitle => 'Post a trip and sell seats';
+  String get drvCityPostSellTitle => 'ট্রিপ পোস্ট করুন ও সিট বিক্রি করুন';
 
   @override
   String get drvCityPostSellBody =>
-      'Going to another city anyway? Post the trip; riders book seats and pay per seat.';
+      'এমনিতেই অন্য শহরে যাচ্ছেন? ট্রিপটি পোস্ট করুন; যাত্রীরা সিট বুক করে প্রতি সিটের জন্য টাকা দেন।';
 
   @override
-  String get drvCityNoPostedTitle => 'No posted trips yet';
+  String get drvCityNoPostedTitle => 'এখনো কোনো পোস্ট করা ট্রিপ নেই';
 
   @override
   String get drvCityNoPostedBody =>
-      'Your posted trips and their riders show here.';
+      'আপনার পোস্ট করা ট্রিপ ও তাদের যাত্রীরা এখানে দেখা যাবে।';
 
   @override
   String drvCityRequestCountOne(String count) {
-    return '$count request';
+    return '$countটি অনুরোধ';
   }
 
   @override
   String drvCityRequestCountMany(String count) {
-    return '$count requests';
+    return '$countটি অনুরোধ';
   }
 
   @override
@@ -3940,70 +3938,71 @@ class AppLocalizationsBn extends AppLocalizations {
     String total,
     String price,
   ) {
-    return '$when · $booked of $total seats booked · $price a seat';
+    return '$when · $totalটির মধ্যে $bookedটি সিট বুক · প্রতি সিট $price';
   }
 
   @override
-  String get drvCitySeatDeclineTitle => 'Decline this request?';
+  String get drvCitySeatDeclineTitle => 'এই অনুরোধ প্রত্যাখ্যান করবেন?';
 
   @override
   String drvCitySeatDeclineBody(String rider) {
-    return '$rider is told, and any fare held goes back to them.';
+    return '$rider-কে জানানো হবে, এবং আটকে রাখা ভাড়া তাকে ফেরত দেওয়া হবে।';
   }
 
   @override
-  String get drvCityKeep => 'Keep';
+  String get drvCityKeep => 'রাখুন';
 
   @override
-  String get drvCityDecline => 'Decline';
+  String get drvCityDecline => 'প্রত্যাখ্যান';
 
   @override
   String get drvCitySeatTripFinished =>
-      'Trip finished. In-app fares are paid to you less commission.';
+      'ট্রিপ শেষ। অ্যাপে দেওয়া ভাড়া কমিশন বাদে আপনাকে দেওয়া হবে।';
 
   @override
-  String get drvCityCancelTitle => 'Cancel this trip?';
+  String get drvCityCancelTitle => 'এই ট্রিপ বাতিল করবেন?';
 
   @override
   String get drvCityCancelNoRider =>
-      'No rider is booked yet. Requests waiting are declined.';
+      'এখনো কোনো যাত্রী বুক করেননি। অপেক্ষমাণ অনুরোধগুলো প্রত্যাখ্যাত হবে।';
 
   @override
   String drvCityCancelBookingsOne(String count) {
-    return '$count booking is cancelled and the riders told. The give-up fee of each rider\'s region may apply to you, once for each.';
+    return '$countটি বুকিং বাতিল হবে এবং যাত্রীদের জানানো হবে। প্রত্যেক যাত্রীর অঞ্চলের ছেড়ে দেওয়ার ফি আপনার উপর প্রযোজ্য হতে পারে, প্রত্যেকের জন্য একবার।';
   }
 
   @override
   String drvCityCancelBookingsMany(String count) {
-    return '$count bookings are cancelled and the riders told. The give-up fee of each rider\'s region may apply to you, once for each.';
+    return '$countটি বুকিং বাতিল হবে এবং যাত্রীদের জানানো হবে। প্রত্যেক যাত্রীর অঞ্চলের ছেড়ে দেওয়ার ফি আপনার উপর প্রযোজ্য হতে পারে, প্রত্যেকের জন্য একবার।';
   }
 
   @override
   String get drvCityCancelSeries =>
-      'Also cancel the later trips of this repeat';
+      'এই পুনরাবৃত্তির পরের ট্রিপগুলোও বাতিল করুন';
 
   @override
-  String get drvCityKeepTrip => 'Keep trip';
+  String get drvCityKeepTrip => 'ট্রিপ রাখুন';
 
   @override
-  String get drvCityCancelTrip => 'Cancel trip';
+  String get drvCityCancelTrip => 'ট্রিপ বাতিল করুন';
 
   @override
   String drvCityCancelledFees(String amount) {
-    return 'Trip cancelled. Give-up fees of $amount were charged.';
+    return 'ট্রিপ বাতিল হয়েছে। $amount ছেড়ে দেওয়ার ফি কাটা হয়েছে।';
   }
 
   @override
-  String get drvCityCancelledTold => 'Trip cancelled. The riders were told.';
+  String get drvCityCancelledTold =>
+      'ট্রিপ বাতিল হয়েছে। যাত্রীদের জানানো হয়েছে।';
 
   @override
-  String get drvCityNoPhone => 'The rider\'s phone number isn\'t available.';
+  String get drvCityNoPhone => 'যাত্রীর ফোন নম্বর পাওয়া যাচ্ছে না।';
 
   @override
-  String get drvCityYourPostedTrip => 'Your posted trip';
+  String get drvCityYourPostedTrip => 'আপনার পোস্ট করা ট্রিপ';
 
   @override
-  String get drvCityTripNotFound => 'Trip not found';
+  String get drvCityTripNotFound => 'ট্রিপ পাওয়া যায়নি';
 
   @override
   String drvCitySeatTripLine(
@@ -4012,741 +4011,742 @@ class AppLocalizationsBn extends AppLocalizations {
     String price,
     String mode,
   ) {
-    return '$booked of $total seats booked · $price a seat · $mode';
+    return '$totalটির মধ্যে $bookedটি সিট বুক · প্রতি সিট $price · $mode';
   }
 
   @override
-  String get drvCityModeInstant => 'instant';
+  String get drvCityModeInstant => 'তাৎক্ষণিক';
 
   @override
-  String get drvCityModeApprove => 'you approve';
+  String get drvCityModeApprove => 'আপনি অনুমোদন করেন';
 
   @override
-  String get drvCityRequests => 'Requests';
+  String get drvCityRequests => 'অনুরোধ';
 
   @override
-  String get drvCityNoPassengers => 'No passengers yet';
+  String get drvCityNoPassengers => 'এখনো কোনো যাত্রী নেই';
 
   @override
-  String get drvCityPassengers => 'Passengers';
+  String get drvCityPassengers => 'যাত্রীরা';
 
   @override
   String drvCityParcelTo(String name) {
-    return 'To: $name';
+    return 'প্রাপক: $name';
   }
 
   @override
-  String get drvCityChat => 'Chat';
+  String get drvCityChat => 'চ্যাট';
 
   @override
-  String get drvCityCall => 'Call';
+  String get drvCityCall => 'কল করুন';
 
   @override
-  String get drvCityStartTrip => 'Start trip';
+  String get drvCityStartTrip => 'ট্রিপ শুরু করুন';
 
   @override
-  String get drvCityFinishTrip => 'Finish trip';
+  String get drvCityFinishTrip => 'ট্রিপ শেষ করুন';
 
   @override
   String drvCityAnswerWithin(String time) {
-    return 'answer within $time';
+    return '$time-এর মধ্যে উত্তর দিন';
   }
 
   @override
-  String get drvCityApprove => 'Approve';
+  String get drvCityApprove => 'অনুমোদন দিন';
 
   @override
-  String get drvCityTripRequest => 'Trip request';
+  String get drvCityTripRequest => 'ট্রিপের অনুরোধ';
 
   @override
-  String get drvCityTripDone => 'Trip done';
+  String get drvCityTripDone => 'ট্রিপ সম্পন্ন';
 
   @override
-  String get drvCityYourTrip => 'Your trip';
+  String get drvCityYourTrip => 'আপনার ট্রিপ';
 
   @override
-  String get drvCityGoneTitle => 'This request is no longer open';
+  String get drvCityGoneTitle => 'এই অনুরোধটি আর খোলা নেই';
 
   @override
   String get drvCityGoneBody =>
-      'Another driver was picked, or the rider cancelled it.';
+      'অন্য ড্রাইভার বাছাই হয়েছেন, অথবা যাত্রী এটি বাতিল করেছেন।';
 
   @override
   String drvCityNote(String note) {
-    return 'Note: $note';
+    return 'নোট: $note';
   }
 
   @override
   String drvCityFixedFareLine(String amount) {
-    return 'Fixed fare $amount on this route.';
+    return 'এই রুটে নির্দিষ্ট ভাড়া $amount।';
   }
 
   @override
   String drvCityOfferBetween(String low, String high) {
-    return 'Offer between $low and $high.';
+    return '$low থেকে $high-এর মধ্যে অফার দিন।';
   }
 
   @override
-  String get drvCityRidersFare => 'Rider\'s fare';
+  String get drvCityRidersFare => 'যাত্রীর ভাড়া';
 
   @override
-  String get drvCityUploadPermit => 'Upload permit';
+  String get drvCityUploadPermit => 'পারমিট আপলোড করুন';
 
   @override
-  String get drvCityAddDate => 'Add date';
+  String get drvCityAddDate => 'তারিখ যোগ করুন';
 
   @override
   String drvCityAtKeep(String keep) {
-    return 'At $keep.';
+    return '$keep-এ।';
   }
 
   @override
   String drvCityCanLeaveAt(String time) {
-    return 'You can leave at $time.';
+    return 'আপনি $time-এ রওনা দিতে পারেন।';
   }
 
   @override
-  String get drvCityWithdrawOffer => 'Withdraw offer';
+  String get drvCityWithdrawOffer => 'অফার তুলে নিন';
 
   @override
-  String get drvCityChangeOffer => 'Change offer';
+  String get drvCityChangeOffer => 'অফার বদলান';
 
   @override
-  String get drvCityMakeOffer => 'Make offer';
+  String get drvCityMakeOffer => 'অফার দিন';
 
   @override
   String drvCityAccept(String amount) {
-    return 'Accept $amount';
+    return '$amount গ্রহণ করুন';
   }
 
   @override
-  String get drvCityYourOffer => 'Your offer';
+  String get drvCityYourOffer => 'আপনার অফার';
 
   @override
   String drvCityLowerBy(String amount) {
-    return 'Lower by $amount';
+    return '$amount কমান';
   }
 
   @override
   String drvCityRaiseBy(String amount) {
-    return 'Raise by $amount';
+    return '$amount বাড়ান';
   }
 
   @override
-  String get drvCityFixedFareRoute => 'This route has a fixed fare.';
+  String get drvCityFixedFareRoute => 'এই রুটে ভাড়া নির্দিষ্ট।';
 
   @override
   String drvCityDiffOnRiders(String diff, String fare) {
-    return '$diff on the rider\'s $fare';
+    return 'যাত্রীর $fare-এর উপর $diff';
   }
 
   @override
-  String get drvCityWhenLeave => 'When can you leave?';
+  String get drvCityWhenLeave => 'কখন রওনা দিতে পারবেন?';
 
   @override
-  String get drvCityFlexible =>
-      'The rider is fine with 30 minutes either side.';
+  String get drvCityFlexible => 'যাত্রীর জন্য ৩০ মিনিট আগে-পরে চলবে।';
 
   @override
-  String get drvCityExactTime => 'The rider needs this exact time.';
+  String get drvCityExactTime => 'যাত্রীর ঠিক এই সময়টিই দরকার।';
 
   @override
   String drvCitySendOffer(String amount) {
-    return 'Send offer $amount';
+    return '$amount অফার পাঠান';
   }
 
   @override
   String get drvCityDrivingSinceSaved =>
-      'Saved. Routes that need more years of driving open as you reach them.';
+      'সংরক্ষিত। বেশি বছরের ড্রাইভিং অভিজ্ঞতা লাগে এমন রুট আপনি সেই সময়ে পৌঁছালে খুলবে।';
 
   @override
-  String get drvCityDrivingSinceTitle => 'When did you start driving?';
+  String get drvCityDrivingSinceTitle => 'আপনি কবে থেকে গাড়ি চালাচ্ছেন?';
 
   @override
   String get drvCityDrivingSinceBody =>
-      'The date your driving licence was first issued. You can set it once; support can change it.';
+      'আপনার ড্রাইভিং লাইসেন্স প্রথম ইস্যুর তারিখ। এটি একবার সেট করতে পারবেন; সাপোর্ট এটি বদলাতে পারে।';
 
   @override
-  String get drvCityLicenceIssued => 'Licence first issued';
+  String get drvCityLicenceIssued => 'লাইসেন্স প্রথম ইস্যু';
 
   @override
-  String get drvCityDateNotFuture => 'The date can\'t be in the future';
+  String get drvCityDateNotFuture => 'তারিখ ভবিষ্যতের হতে পারবে না';
 
   @override
-  String get drvCityNotNow => 'Not now';
+  String get drvCityNotNow => 'এখন না';
 
   @override
-  String get drvCitySave => 'Save';
+  String get drvCitySave => 'সংরক্ষণ করুন';
 
   @override
-  String get drvCityCompleteTitle => 'Complete this trip?';
+  String get drvCityCompleteTitle => 'এই ট্রিপ সম্পন্ন করবেন?';
 
   @override
   String drvCityCollectCash(String amount) {
-    return 'Collect $amount in cash from the rider first.';
+    return 'আগে যাত্রীর কাছ থেকে $amount নগদ নিন।';
   }
 
   @override
-  String get drvCityAtDropOff => 'The rider is at the drop-off.';
+  String get drvCityAtDropOff => 'যাত্রী ড্রপ-অফে আছেন।';
 
   @override
-  String get drvCityNotYet => 'Not yet';
+  String get drvCityNotYet => 'এখনো না';
 
   @override
-  String get drvCityCompleteTrip => 'Complete trip';
+  String get drvCityCompleteTrip => 'ট্রিপ সম্পন্ন করুন';
 
   @override
   String drvCityMarkedCollected(String amount) {
-    return 'Marked collected: $amount is charged to your GET.credit, as you hold it in cash.';
+    return 'সংগৃহীত হিসেবে চিহ্নিত: $amount আপনার GET.credit থেকে কাটা হয়েছে, কারণ এটি আপনার কাছে নগদে আছে।';
   }
 
   @override
   String get drvCityNothingToCollect =>
-      'Nothing left to collect: the rider has already paid it.';
+      'আর কিছু নেওয়ার নেই: যাত্রী আগেই পরিশোধ করেছেন।';
 
   @override
   String drvCityGiveUpFee(String amount) {
-    return 'You pay $amount from your GET wallet for giving it up now.';
+    return 'এখন ছেড়ে দেওয়ার জন্য আপনার GET wallet থেকে $amount দেবেন।';
   }
 
   @override
-  String get drvCityNoFee => 'There is no fee.';
+  String get drvCityNoFee => 'কোনো ফি নেই।';
 
   @override
   String get drvCityGivenUp =>
-      'Trip given up. The rider can pick another driver.';
+      'ট্রিপ ছেড়ে দেওয়া হয়েছে। যাত্রী অন্য ড্রাইভার বেছে নিতে পারেন।';
 
   @override
-  String get drvCityOnWay => 'On your way to the pickup';
+  String get drvCityOnWay => 'পিকআপের পথে';
 
   @override
-  String get drvCityRiderOnBoard => 'Rider on board';
+  String get drvCityRiderOnBoard => 'যাত্রী গাড়িতে আছেন';
 
   @override
-  String get drvCityBookedStatus => 'Booked';
+  String get drvCityBookedStatus => 'বুক করা';
 
   @override
   String drvCityBannerLine(String ref, String keep) {
-    return 'Booking $ref · whole car · $keep';
+    return 'বুকিং $ref · পুরো গাড়ি · $keep';
   }
 
   @override
-  String get drvCityPickupAtAddress => 'Pickup at the address';
+  String get drvCityPickupAtAddress => 'ঠিকানা থেকে পিকআপ';
 
   @override
-  String get drvCityCollected => 'Collected';
+  String get drvCityCollected => 'নেওয়া হয়েছে';
 
   @override
-  String get drvCityNavigateDrop => 'Navigate to drop-off';
+  String get drvCityNavigateDrop => 'ড্রপ-অফে নেভিগেট করুন';
 
   @override
-  String get drvCityNavigatePickup => 'Navigate to pickup';
+  String get drvCityNavigatePickup => 'পিকআপে নেভিগেট করুন';
 
   @override
-  String get drvCityCantMakeIt => 'Can\'t make it?';
+  String get drvCityCantMakeIt => 'আসতে পারবেন না?';
 
   @override
   String get drvCityGiveUpHint =>
-      'Give the trip up before the time to leave. It goes back to drivers in the area.';
+      'রওনার সময়ের আগে ট্রিপটি ছেড়ে দিন। এটি এলাকার ড্রাইভারদের কাছে ফিরে যাবে।';
 
   @override
-  String get drvCityGiveUpTrip => 'Give up trip';
+  String get drvCityGiveUpTrip => 'ট্রিপ ছেড়ে দিন';
 
   @override
-  String get drvCityGiveUpTitle => 'Give up this trip?';
+  String get drvCityGiveUpTitle => 'এই ট্রিপ ছেড়ে দেবেন?';
 
   @override
   String drvCityGiveUpBody(String fee) {
-    return 'The request goes back to drivers in the area so the rider can pick another, and the rider is told. $fee';
+    return 'অনুরোধটি এলাকার ড্রাইভারদের কাছে ফিরে যাবে যাতে যাত্রী অন্য কাউকে বেছে নিতে পারেন, এবং যাত্রীকে জানানো হবে। $fee';
   }
 
   @override
-  String get drvCityWhyOptional => 'Why? (optional)';
+  String get drvCityWhyOptional => 'কেন? (ঐচ্ছিক)';
 
   @override
-  String get drvCityTripCompleted => 'Trip completed';
+  String get drvCityTripCompleted => 'ট্রিপ সম্পন্ন হয়েছে';
 
   @override
   String drvCityDoneCash(String ref, String amount) {
-    return 'Booking $ref · $amount in cash';
+    return 'বুকিং $ref · নগদে $amount';
   }
 
   @override
   String drvCityDoneApp(String ref, String amount) {
-    return 'Booking $ref · $amount in the app';
+    return 'বুকিং $ref · অ্যাপে $amount';
   }
 
   @override
   String drvCityDoneCommission(String commission, String keep) {
-    return 'Commission $commission, you keep $keep';
+    return 'কমিশন $commission, আপনি পাবেন $keep';
   }
 
   @override
   String drvCityBookingRef(String ref) {
-    return 'Booking $ref';
+    return 'বুকিং $ref';
   }
 
   @override
-  String get drvCityRiderRated => 'The rider rated you';
+  String get drvCityRiderRated => 'যাত্রী আপনাকে রেটিং দিয়েছেন';
 
   @override
   String get drvCityTitle => 'City to City';
 
   @override
-  String get drvCityBlockedTitle => 'You can\'t take City to City trips yet';
+  String get drvCityBlockedTitle =>
+      'আপনি এখনো City to City ট্রিপ নিতে পারবেন না';
 
   @override
-  String get drvCitySkipNoPenalty => 'Skip any request: no penalty';
+  String get drvCitySkipNoPenalty => 'যেকোনো অনুরোধ বাদ দিন: কোনো জরিমানা নেই';
 
   @override
-  String get drvCityNoRequestsTitle => 'No City to City requests right now';
+  String get drvCityNoRequestsTitle =>
+      'এই মুহূর্তে কোনো City to City অনুরোধ নেই';
 
   @override
   String get drvCityNoRequestsBody =>
-      'Requests from your service area show here as riders send them.';
+      'যাত্রীরা পাঠালে আপনার সেবার এলাকার অনুরোধ এখানে দেখা যাবে।';
 
   @override
   String drvCityPickupArea(String place) {
-    return 'Pickup: $place';
+    return 'পিকআপ: $place';
   }
 
   @override
   String drvCityDropArea(String place) {
-    return 'Drop-off: $place';
+    return 'ড্রপ-অফ: $place';
   }
 
   @override
-  String get drvCityWithdraw => 'Withdraw';
+  String get drvCityWithdraw => 'তুলে নিন';
 
   @override
-  String get drvCityPickATime => 'Pick a time';
+  String get drvCityPickATime => 'সময় বেছে নিন';
 
   @override
   String drvCityOfferAmount(String amount) {
-    return 'Offer $amount';
+    return '$amount অফার করুন';
   }
 
   @override
-  String get drvCityRouteTo => 'to';
+  String get drvCityRouteTo => 'থেকে';
 
   @override
   String get drvCityDrivingSinceCard =>
-      'Most routes need a few years of driving. Add when your licence was first issued.';
+      'বেশিরভাগ রুটে কয়েক বছরের ড্রাইভিং লাগে। আপনার লাইসেন্স প্রথম কবে ইস্যু হয়েছিল তা যোগ করুন।';
 
   @override
-  String get drvCityNoTripsTitle => 'No City to City trips yet';
+  String get drvCityNoTripsTitle => 'এখনো কোনো City to City ট্রিপ নেই';
 
   @override
   String get drvCityNoTripsBody =>
-      'Offer on a request. When the rider picks you, the trip shows here.';
+      'একটি অনুরোধে অফার দিন। যাত্রী আপনাকে বাছলে ট্রিপটি এখানে দেখা যাবে।';
 
   @override
-  String get drvCityToday => 'Today';
+  String get drvCityToday => 'আজ';
 
   @override
-  String get drvCityBookedHeading => 'Booked';
+  String get drvCityBookedHeading => 'বুক করা';
 
   @override
-  String get drvCityOfferedHeading => 'Offered';
+  String get drvCityOfferedHeading => 'অফার দেওয়া';
 
   @override
-  String get drvCityOfferedTag => 'Offered';
+  String get drvCityOfferedTag => 'অফার দেওয়া';
 
   @override
-  String get drvCityDoneHeading => 'Done';
+  String get drvCityDoneHeading => 'সম্পন্ন';
 
   @override
   String get drvCityCarPlateNote =>
-      'Riders see your car and plate once booked.';
+      'বুক হলে যাত্রীরা আপনার গাড়ি ও প্লেট দেখতে পান।';
 
   @override
-  String get drvCityCardSub => 'Whole-car trips to other cities';
+  String get drvCityCardSub => 'অন্য শহরে পুরো গাড়ির ট্রিপ';
 
   @override
   String drvCityNextTrip(String route, String when) {
-    return 'Next: $route, $when';
+    return 'পরবর্তী: $route, $when';
   }
 
   @override
-  String get drvMoneyEarnings => 'Earnings';
+  String get drvMoneyEarnings => 'আয়';
 
   @override
-  String get drvMoneyStatements => 'Statements';
+  String get drvMoneyStatements => 'স্টেটমেন্ট';
 
   @override
-  String get drvMoneyMyRatings => 'My ratings';
+  String get drvMoneyMyRatings => 'আমার রেটিং';
 
   @override
-  String get drvMoneyExportTodayCsv => 'Export today as CSV';
+  String get drvMoneyExportTodayCsv => 'আজকেরটি CSV হিসেবে এক্সপোর্ট করুন';
 
   @override
-  String get drvMoneyExportWeekCsv => 'Export this week as CSV';
+  String get drvMoneyExportWeekCsv => 'এই সপ্তাহেরটি CSV হিসেবে এক্সপোর্ট করুন';
 
   @override
-  String get drvMoneyExportMonthCsv => 'Export this month as CSV';
+  String get drvMoneyExportMonthCsv => 'এই মাসেরটি CSV হিসেবে এক্সপোর্ট করুন';
 
   @override
-  String get drvMoneyPeriodToday => 'Today';
+  String get drvMoneyPeriodToday => 'আজ';
 
   @override
-  String get drvMoneyPeriodThisWeek => 'This week';
+  String get drvMoneyPeriodThisWeek => 'এই সপ্তাহ';
 
   @override
-  String get drvMoneyPeriodThisMonth => 'This month';
+  String get drvMoneyPeriodThisMonth => 'এই মাস';
 
   @override
-  String get drvMoneyPeriodWeekShort => 'Week';
+  String get drvMoneyPeriodWeekShort => 'সপ্তাহ';
 
   @override
-  String get drvMoneyPeriodMonthShort => 'Month';
+  String get drvMoneyPeriodMonthShort => 'মাস';
 
   @override
-  String get drvMoneyNoCompletedTrips => 'No completed trips';
+  String get drvMoneyNoCompletedTrips => 'কোনো সম্পন্ন ট্রিপ নেই';
 
   @override
   String get drvMoneyNoCompletedTripsMessage =>
-      'Trips you complete in this period show up here.';
+      'এই সময়ে আপনার সম্পন্ন ট্রিপ এখানে দেখা যাবে।';
 
   @override
-  String get drvMoneyByDay => 'By day';
+  String get drvMoneyByDay => 'দিন অনুযায়ী';
 
   @override
-  String get drvMoneyOneTrip => '1 trip';
+  String get drvMoneyOneTrip => '১টি ট্রিপ';
 
   @override
   String drvMoneyTrips(String count) {
-    return '$count trips';
+    return '$countটি ট্রিপ';
   }
 
   @override
   String drvMoneyKm(String km) {
-    return '$km km';
+    return '$km কিমি';
   }
 
   @override
   String drvMoneyCommissionAmount(String amount) {
-    return 'commission $amount';
+    return 'কমিশন $amount';
   }
 
   @override
-  String get drvMoneyTripHistory => 'Trip history and receipts';
+  String get drvMoneyTripHistory => 'ট্রিপের ইতিহাস ও রসিদ';
 
   @override
   String get drvMoneyNoTripsToExportToday =>
-      'No completed trips today to export.';
+      'আজ এক্সপোর্ট করার মতো কোনো সম্পন্ন ট্রিপ নেই।';
 
   @override
   String get drvMoneyNoTripsToExportWeek =>
-      'No completed trips this week to export.';
+      'এই সপ্তাহে এক্সপোর্ট করার মতো কোনো সম্পন্ন ট্রিপ নেই।';
 
   @override
   String get drvMoneyNoTripsToExportMonth =>
-      'No completed trips this month to export.';
+      'এই মাসে এক্সপোর্ট করার মতো কোনো সম্পন্ন ট্রিপ নেই।';
 
   @override
-  String get drvMoneyDownloaded => 'Downloaded.';
+  String get drvMoneyDownloaded => 'ডাউনলোড হয়েছে।';
 
   @override
   String get drvMoneyCsvCopied =>
-      'Couldn\'t open sharing; the CSV is on your clipboard.';
+      'শেয়ার খোলা যায়নি; CSV আপনার ক্লিপবোর্ডে আছে।';
 
   @override
-  String get drvMoneyCsvFailed => 'Couldn\'t export the CSV.';
+  String get drvMoneyCsvFailed => 'CSV এক্সপোর্ট করা যায়নি।';
 
   @override
-  String get drvMoneyDayToday => 'Today';
+  String get drvMoneyDayToday => 'আজ';
 
   @override
-  String get drvMoneyDayYesterday => 'Yesterday';
+  String get drvMoneyDayYesterday => 'গতকাল';
 
   @override
-  String get drvMoneyYouEarned => 'You earned';
+  String get drvMoneyYouEarned => 'আপনার আয়';
 
   @override
-  String get drvMoneyCompletedTrips => 'Completed trips';
+  String get drvMoneyCompletedTrips => 'সম্পন্ন ট্রিপ';
 
   @override
-  String get drvMoneyMeterTrips => 'Of which meter / TEKSI';
+  String get drvMoneyMeterTrips => 'এর মধ্যে মিটার / TEKSI';
 
   @override
-  String get drvMoneyFares => 'Fares';
+  String get drvMoneyFares => 'ভাড়া';
 
   @override
-  String get drvMoneySurcharges => 'Surcharges';
+  String get drvMoneySurcharges => 'সারচার্জ';
 
   @override
-  String get drvMoneyFeesCollected => 'Fees collected for GET.ride';
+  String get drvMoneyFeesCollected => 'GET.ride-এর জন্য সংগৃহীত ফি';
 
   @override
-  String get drvMoneyIncentives => 'Incentives';
+  String get drvMoneyIncentives => 'প্রণোদনা';
 
   @override
-  String get drvMoneyHandoverIn => 'Handover share received';
+  String get drvMoneyHandoverIn => 'হস্তান্তরের অংশ পাওয়া গেছে';
 
   @override
-  String get drvMoneyTips => 'Tips';
+  String get drvMoneyTips => 'টিপস';
 
   @override
-  String get drvMoneyCommission => 'Commission';
+  String get drvMoneyCommission => 'কমিশন';
 
   @override
-  String get drvMoneyPlatformFees => 'Platform fees';
+  String get drvMoneyPlatformFees => 'প্ল্যাটফর্ম ফি';
 
   @override
-  String get drvMoneyHandoverOut => 'Handover share paid';
+  String get drvMoneyHandoverOut => 'হস্তান্তরের অংশ দেওয়া হয়েছে';
 
   @override
-  String get drvMoneyAdjustments => 'Adjustments';
+  String get drvMoneyAdjustments => 'সমন্বয়';
 
   @override
   String drvMoneyCashTipsOne(String count) {
-    return 'Cash tips you marked ($count trip)';
+    return 'আপনার চিহ্নিত নগদ টিপস ($countটি ট্রিপ)';
   }
 
   @override
   String drvMoneyCashTipsMany(String count) {
-    return 'Cash tips you marked ($count trips)';
+    return 'আপনার চিহ্নিত নগদ টিপস ($countটি ট্রিপ)';
   }
 
   @override
-  String get drvMoneyNotCounted => 'Not counted';
+  String get drvMoneyNotCounted => 'গণনা করা হয়নি';
 
   @override
   String drvMoneyCollectedForOthers(String amount) {
-    return 'Collected for others $amount';
+    return 'অন্যদের জন্য সংগৃহীত $amount';
   }
 
   @override
-  String get drvMoneyCollectedForOthersHint =>
-      'Taxes and tolls: not part of what you earned';
+  String get drvMoneyCollectedForOthersHint => 'কর ও টোল: আপনার আয়ের অংশ নয়';
 
   @override
-  String get drvMoneyTaxes => 'Taxes';
+  String get drvMoneyTaxes => 'কর';
 
   @override
-  String get drvMoneyTolls => 'Tolls';
+  String get drvMoneyTolls => 'টোল';
 
   @override
-  String get drvMoneyOtherCharges => 'Other charges';
+  String get drvMoneyOtherCharges => 'অন্যান্য চার্জ';
 
   @override
-  String get drvMoneyOtherSurcharges => 'Other surcharges';
+  String get drvMoneyOtherSurcharges => 'অন্যান্য সারচার্জ';
 
   @override
-  String get drvMoneyHoursOnline => 'Hours online';
+  String get drvMoneyHoursOnline => 'অনলাইনে থাকার সময়';
 
   @override
-  String get drvMoneyDistance => 'Distance';
+  String get drvMoneyDistance => 'দূরত্ব';
 
   @override
   String drvMoneyLastWeeks(String count) {
-    return 'Last $count weeks';
+    return 'গত $count সপ্তাহ';
   }
 
   @override
   String drvMoneyNoEarningsLastWeeks(String count) {
-    return 'No earnings in the last $count weeks';
+    return 'গত $count সপ্তাহে কোনো আয় নেই';
   }
 
   @override
   String drvMoneyWeekReadout(String date, String amount, String trips) {
-    return 'Week of $date · $amount · $trips';
+    return '$date-এর সপ্তাহ · $amount · $trips';
   }
 
   @override
   String drvMoneyWeekSemantics(String date, String amount, String count) {
-    return 'Week of $date: $amount, $count trips';
+    return '$date-এর সপ্তাহ: $amount, $countটি ট্রিপ';
   }
 
   @override
-  String get drvMoneyTypeWeekly => 'Weekly';
+  String get drvMoneyTypeWeekly => 'সাপ্তাহিক';
 
   @override
-  String get drvMoneyTypeMonthly => 'Monthly';
+  String get drvMoneyTypeMonthly => 'মাসিক';
 
   @override
-  String get drvMoneyTypeAnnual => 'Annual';
+  String get drvMoneyTypeAnnual => 'বার্ষিক';
 
   @override
   String drvMoneyStatementTitleWeekly(String period) {
-    return 'Weekly statement · $period';
+    return 'সাপ্তাহিক স্টেটমেন্ট · $period';
   }
 
   @override
   String drvMoneyStatementTitleMonthly(String period) {
-    return 'Monthly statement · $period';
+    return 'মাসিক স্টেটমেন্ট · $period';
   }
 
   @override
   String drvMoneyStatementTitleAnnual(String period) {
-    return 'Annual statement · $period';
+    return 'বার্ষিক স্টেটমেন্ট · $period';
   }
 
   @override
   String get drvMoneyStatementOfflineCopy =>
-      'Couldn\'t reach GET.ride: this is the copy saved on this device.';
+      'GET.ride-এ সংযোগ করা যায়নি: এটি এই ডিভাইসে সংরক্ষিত কপি।';
 
   @override
-  String get drvMoneyStatusProvisional => 'Provisional';
+  String get drvMoneyStatusProvisional => 'অস্থায়ী';
 
   @override
-  String get drvMoneyStatusFinal => 'Final';
+  String get drvMoneyStatusFinal => 'চূড়ান্ত';
 
   @override
-  String get drvMoneyStatusRevised => 'Revised';
+  String get drvMoneyStatusRevised => 'সংশোধিত';
 
   @override
-  String get drvMoneyNoStatementsYet => 'No statements yet';
+  String get drvMoneyNoStatementsYet => 'এখনো কোনো স্টেটমেন্ট নেই';
 
   @override
   String get drvMoneyStatementsNotApproved =>
-      'Statements start from your first week as an approved driver.';
+      'অনুমোদিত ড্রাইভার হিসেবে আপনার প্রথম সপ্তাহ থেকে স্টেটমেন্ট শুরু হয়।';
 
   @override
-  String get drvMoneyStatementsLoadError => 'Couldn\'t load your statements';
+  String get drvMoneyStatementsLoadError => 'আপনার স্টেটমেন্ট লোড করা যায়নি';
 
   @override
-  String get drvMoneyTryAgain => 'Try again';
+  String get drvMoneyTryAgain => 'আবার চেষ্টা করুন';
 
   @override
   String get drvMoneyStatementsEmpty =>
-      'Statements start from the week you joined as a driver.';
+      'ড্রাইভার হিসেবে যোগ দেওয়ার সপ্তাহ থেকে স্টেটমেন্ট শুরু হয়।';
 
   @override
-  String get drvMoneyShowEarlier => 'Show earlier';
+  String get drvMoneyShowEarlier => 'আগেরগুলো দেখান';
 
   @override
   String drvMoneyNetAmount(String amount) {
-    return 'net $amount';
+    return 'নিট $amount';
   }
 
   @override
   String drvMoneyAnnualStatementYear(String year) {
-    return '$year annual statement';
+    return '$year সালের বার্ষিক স্টেটমেন্ট';
   }
 
   @override
   String get drvMoneyTaxPinSubtitle =>
-      'For your income tax return (Borang B/BE)';
+      'আপনার আয়কর রিটার্নের জন্য (Borang B/BE)';
 
   @override
-  String get drvMoneyAddPayoutAccount => 'Add your payout account';
+  String get drvMoneyAddPayoutAccount => 'আপনার পেআউট অ্যাকাউন্ট যোগ করুন';
 
   @override
-  String get drvMoneyShownOnStatements => 'Shown on your statements';
+  String get drvMoneyShownOnStatements => 'আপনার স্টেটমেন্টে দেখানো হয়';
 
   @override
-  String get drvMoneyPayoutAccount => 'Payout account';
+  String get drvMoneyPayoutAccount => 'পেআউট অ্যাকাউন্ট';
 
   @override
-  String get drvMoneyBank => 'Bank';
+  String get drvMoneyBank => 'ব্যাংক';
 
   @override
-  String get drvMoneyEwallet => 'e-Wallet';
+  String get drvMoneyEwallet => 'ই-ওয়ালেট';
 
   @override
-  String get drvMoneyAccountNumber => 'Account number';
+  String get drvMoneyAccountNumber => 'অ্যাকাউন্ট নম্বর';
 
   @override
-  String get drvMoneyAccountHolder => 'Account holder';
+  String get drvMoneyAccountHolder => 'অ্যাকাউন্টধারী';
 
   @override
-  String get drvMoneyRequired => 'Required';
+  String get drvMoneyRequired => 'আবশ্যক';
 
   @override
   String get drvMoneyAccountNumberInvalid =>
-      'Enter the 6 to 20 digit account number.';
+      '৬ থেকে ২০ অঙ্কের অ্যাকাউন্ট নম্বর লিখুন।';
 
   @override
-  String get drvMoneyCancel => 'Cancel';
+  String get drvMoneyCancel => 'বাতিল';
 
   @override
-  String get drvMoneySave => 'Save';
+  String get drvMoneySave => 'সংরক্ষণ করুন';
 
   @override
-  String get drvMoneyVerifyTitle => 'Verify a statement';
+  String get drvMoneyVerifyTitle => 'স্টেটমেন্ট যাচাই করুন';
 
   @override
-  String get drvMoneyVerifyNotOurs => 'Not a GET.ride statement';
+  String get drvMoneyVerifyNotOurs => 'এটি GET.ride-এর স্টেটমেন্ট নয়';
 
   @override
   String get drvMoneyVerifyNotOursMessage =>
-      'This code doesn\'t match any statement GET.ride issued. Check the link or ask the driver for the original.';
+      'এই কোড GET.ride-এর ইস্যু করা কোনো স্টেটমেন্টের সাথে মেলে না। লিংকটি দেখুন বা ড্রাইভারের কাছে আসলটি চান।';
 
   @override
-  String get drvMoneyVerifyIssuedBy => 'Issued by GET.ride';
+  String get drvMoneyVerifyIssuedBy => 'GET.ride কর্তৃক ইস্যুকৃত';
 
   @override
-  String get drvMoneyStatementNo => 'Statement no.';
+  String get drvMoneyStatementNo => 'স্টেটমেন্ট নং';
 
   @override
-  String get drvMoneyDriver => 'Driver';
+  String get drvMoneyDriver => 'ড্রাইভার';
 
   @override
-  String get drvMoneyPeriod => 'Period';
+  String get drvMoneyPeriod => 'সময়কাল';
 
   @override
-  String get drvMoneyNetEarnings => 'Net earnings';
+  String get drvMoneyNetEarnings => 'নিট আয়';
 
   @override
-  String get drvMoneyStatus => 'Status';
+  String get drvMoneyStatus => 'অবস্থা';
 
   @override
-  String get drvMoneyRevisedOn => 'Revised on';
+  String get drvMoneyRevisedOn => 'সংশোধনের তারিখ';
 
   @override
-  String get drvMoneyIssued => 'Issued';
+  String get drvMoneyIssued => 'ইস্যুর তারিখ';
 
   @override
   String get drvMoneyVerifyProvisionalNote =>
-      'A provisional statement covers a period that was still open: its numbers may have changed since.';
+      'অস্থায়ী স্টেটমেন্ট তখনো খোলা থাকা সময়কালের: এর পর থেকে সংখ্যাগুলো বদলে থাকতে পারে।';
 
   @override
   String get drvMoneyVerifyCompareNote =>
-      'Compare these with the statement you were given. If they differ, the statement was altered.';
+      'আপনাকে দেওয়া স্টেটমেন্টের সাথে এগুলো মিলিয়ে দেখুন। আলাদা হলে স্টেটমেন্টটি পরিবর্তন করা হয়েছে।';
 
   @override
-  String get drvMoneyRatingsLoadError => 'Couldn\'t load your ratings';
+  String get drvMoneyRatingsLoadError => 'আপনার রেটিং লোড করা যায়নি';
 
   @override
   String drvMoneyRatedFromOne(String count, String days) {
-    return 'From $count rated trip · last $days days';
+    return '$countটি রেটিং পাওয়া ট্রিপ থেকে · গত $days দিন';
   }
 
   @override
   String drvMoneyRatedFromMany(String count, String days) {
-    return 'From $count rated trips · last $days days';
+    return '$countটি রেটিং পাওয়া ট্রিপ থেকে · গত $days দিন';
   }
 
   @override
-  String get drvMoneyRidersLiked => 'What riders liked';
+  String get drvMoneyRidersLiked => 'যাত্রীরা যা পছন্দ করেছেন';
 
   @override
-  String get drvMoneyNoTagsYet => 'No tags yet.';
+  String get drvMoneyNoTagsYet => 'এখনো কোনো ট্যাগ নেই।';
 
   @override
-  String get drvMoneyToWorkOn => 'To work on';
+  String get drvMoneyToWorkOn => 'যা উন্নত করতে হবে';
 
   @override
-  String get drvMoneyNothingToWorkOn => 'Nothing here. Keep it up.';
+  String get drvMoneyNothingToWorkOn => 'এখানে কিছু নেই। এভাবেই চালিয়ে যান।';
 
   @override
   String get drvMoneyTotalsOnly =>
-      'Totals only. Riders and trips behind them are never shown.';
+      'শুধু মোট সংখ্যা। এর পেছনের যাত্রী ও ট্রিপ কখনো দেখানো হয় না।';
 
   @override
-  String get drvMoneyTelematics => 'Telematics';
+  String get drvMoneyTelematics => 'টেলিম্যাটিক্স';
 
   @override
-  String get drvMoneyVehicle => 'Vehicle';
+  String get drvMoneyVehicle => 'গাড়ি';
 
   @override
-  String get drvMoneyAllMyVehicles => 'All my vehicles';
+  String get drvMoneyAllMyVehicles => 'আমার সব গাড়ি';
 
   @override
-  String get drvMoneyTelematicsLoadError => 'Couldn\'t load your telematics';
+  String get drvMoneyTelematicsLoadError =>
+      'আপনার টেলিম্যাটিক্স লোড করা যায়নি';
 
   @override
   String get drvMoneyTelematicsKmNote =>
-      'Kilometres are counted while you are online in the app, from your phone\'s location (or the car\'s odometer when an OBD-II reader is connected).';
+      'অ্যাপে অনলাইনে থাকাকালীন আপনার ফোনের অবস্থান থেকে (বা OBD-II রিডার যুক্ত থাকলে গাড়ির ওডোমিটার থেকে) কিলোমিটার গোনা হয়।';
 }

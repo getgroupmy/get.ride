@@ -49,1419 +49,1350 @@ class AppLocalizationsZh extends AppLocalizations {
   String get backend => '服务器';
 
   @override
-  String get drvRegAddVehicleGrant => 'Add your vehicle grant';
+  String get drvRegAddVehicleGrant => '添加您的车辆注册证（Grant）';
 
   @override
-  String get drvRegAddPage2 => 'Add page 2';
+  String get drvRegAddPage2 => '添加第 2 页';
 
   @override
-  String get drvRegTakePhoto => 'Take a photo';
+  String get drvRegTakePhoto => '拍照';
 
   @override
-  String get drvRegChooseFromGallery => 'Choose from gallery';
+  String get drvRegChooseFromGallery => '从相册选择';
 
   @override
-  String get drvRegChoosePhoto => 'Choose a photo';
+  String get drvRegChoosePhoto => '选择照片';
 
   @override
-  String get drvRegUploadPdf => 'Upload a PDF';
+  String get drvRegUploadPdf => '上传 PDF';
 
   @override
-  String get drvRegUploadPdfExample => 'e.g. MyJPJ e-VOC';
+  String get drvRegUploadPdfExample => '例如 MyJPJ e-VOC';
 
   @override
   String drvRegGrantPageTitle(String page) {
-    return 'Vehicle grant · page $page';
+    return '车辆注册证 · 第 $page 页';
   }
 
   @override
-  String get drvRegPdfNotOpened =>
-      'That PDF couldn\'t be opened. Take a photo of it instead.';
+  String get drvRegPdfNotOpened => '无法打开该 PDF，请改为拍照。';
 
   @override
-  String get drvRegAddPage2Q => 'Add page 2?';
+  String get drvRegAddPage2Q => '添加第 2 页？';
 
   @override
-  String get drvRegAddPage2Body =>
-      'If your grant has a back or a second page, add it too so every detail can be read.';
+  String get drvRegAddPage2Body => '如果您的注册证有背面或第二页，请一并添加，以便读取所有资料。';
 
   @override
-  String get drvRegNoReadIt => 'No, read it';
+  String get drvRegNoReadIt => '不用，直接读取';
 
   @override
-  String get drvRegIdCheckFailed =>
-      'We couldn\'t check your identity just now. Please check your connection and try again.';
+  String get drvRegIdCheckFailed => '目前无法验证您的身份。请检查网络连接后重试。';
 
   @override
-  String get drvRegIdReviewWhat => 'carry on with your partner registration';
+  String get drvRegIdReviewWhat => '继续您的伙伴注册';
 
   @override
-  String get drvRegIdVerifiedMsg =>
-      'Identity verified. You can continue your registration.';
+  String get drvRegIdVerifiedMsg => '身份已验证。您可以继续注册。';
 
   @override
-  String get drvRegIdPendingMsg =>
-      'Thanks. Your ID is with our team for review. We\'ll let you know once it\'s approved, and then you can carry on with your registration.';
+  String get drvRegIdPendingMsg => '谢谢。您的证件正在由我们的团队审核。获批后我们会通知您，届时您即可继续注册。';
 
   @override
-  String get drvRegVerifyCitizenId => 'Verify your citizen ID';
+  String get drvRegVerifyCitizenId => '验证您的公民身份证件';
 
   @override
-  String get drvRegVerifyIdToRegister => 'Verify your identity to register';
+  String get drvRegVerifyIdToRegister => '验证身份以注册';
 
   @override
   String get drvRegCitizenReverifyBody =>
-      'A service you picked is for citizens only. Verify a national ID that shows you are a citizen to take it on. It takes a minute.';
+      '您选择的一项服务仅限公民。请验证能证明您公民身份的国民身份证件以加入该服务。只需一分钟。';
 
   @override
-  String get drvRegVerifyIdBody =>
-      'We need to confirm who you are before you register. It takes a minute, once.';
+  String get drvRegVerifyIdBody => '注册前我们需要确认您的身份。只需一分钟，仅需一次。';
 
   @override
-  String get drvRegScanId => 'Scan your ID';
+  String get drvRegScanId => '扫描您的证件';
 
   @override
-  String get drvRegQuickSelfie => 'Take a quick selfie, matched to your ID';
+  String get drvRegQuickSelfie => '快速自拍，与您的证件进行比对';
 
   @override
-  String get drvRegNotNow => 'Not now';
+  String get drvRegNotNow => '暂不';
 
   @override
-  String get drvRegVerify => 'Verify';
+  String get drvRegVerify => '验证';
 
   @override
-  String get drvRegResendQ => 'Send for review again?';
+  String get drvRegResendQ => '重新提交审核？';
 
   @override
-  String get drvRegResendBody =>
-      'Your changes go to the admin. Drive stays locked until your application is approved.';
+  String get drvRegResendBody => '您的修改将发送给管理员。在申请获批前，Drive 将保持锁定。';
 
   @override
-  String get drvRegNotYet => 'Not yet';
+  String get drvRegNotYet => '还没';
 
   @override
-  String get drvRegSend => 'Send';
+  String get drvRegSend => '提交';
 
   @override
-  String get drvRegSentForReview => 'Sent for review';
+  String get drvRegSentForReview => '已提交审核';
 
   @override
-  String get drvRegSentForReviewBody =>
-      'An admin will check your changes. We will notify you when it is done.';
+  String get drvRegSentForReviewBody => '管理员将审核您的修改。完成后我们会通知您。';
 
   @override
-  String get drvRegChangesNeeded => 'Changes needed';
+  String get drvRegChangesNeeded => '需要修改';
 
   @override
-  String get drvRegChangesNeededBody =>
-      'An admin checked your application. Tap a line marked below to see why and fix it.';
+  String get drvRegChangesNeededBody => '管理员已审核您的申请。点击下方标记的项目查看原因并修正。';
 
   @override
-  String get drvRegSendForReviewAgain => 'Send for review again';
+  String get drvRegSendForReviewAgain => '重新提交审核';
 
   @override
-  String get drvRegAllFixed =>
-      'Everything rejected is fixed. Admin edits can be kept as they are or changed.';
+  String get drvRegAllFixed => '所有被拒项目均已修正。管理员的修改可以保留或更改。';
 
   @override
   String drvRegItemsLeftToFix(String count) {
-    return '$count rejected item(s) left to fix. Admin edits can be kept as they are or changed.';
+    return '还有 $count 个被拒项目待修正。管理员的修改可以保留或更改。';
   }
 
   @override
-  String get drvRegContactSupport => 'Contact support';
+  String get drvRegContactSupport => '联系客服';
 
   @override
-  String get drvRegApproved => 'Approved';
+  String get drvRegApproved => '已批准';
 
   @override
-  String get drvRegRejected => 'Rejected';
+  String get drvRegRejected => '已拒绝';
 
   @override
-  String get drvRegChangedByAdmin => 'Changed by admin';
+  String get drvRegChangedByAdmin => '已由管理员修改';
 
   @override
-  String get drvRegAdminsNote => 'Admin\'s note';
+  String get drvRegAdminsNote => '管理员备注';
 
   @override
-  String get drvRegYouEntered => 'You entered';
+  String get drvRegYouEntered => '您填写的';
 
   @override
-  String get drvRegNow => 'Now';
+  String get drvRegNow => '现在';
 
   @override
-  String get drvRegValue => 'Value';
+  String get drvRegValue => '内容';
 
   @override
-  String get drvRegNewFileAdded => 'New file added';
+  String get drvRegNewFileAdded => '已添加新文件';
 
   @override
-  String get drvRegChanged => 'Changed';
+  String get drvRegChanged => '已修改';
 
   @override
-  String get drvRegKeepAndClose => 'Keep and close';
+  String get drvRegKeepAndClose => '保留并关闭';
 
   @override
-  String get drvRegDone => 'Done';
+  String get drvRegDone => '完成';
 
   @override
-  String get drvRegNotSubmitted => 'Not submitted';
+  String get drvRegNotSubmitted => '未提交';
 
   @override
-  String get drvRegOk => 'OK';
+  String get drvRegOk => '好的';
 
   @override
-  String get drvRegBeforeYouSubmit => 'Before you submit';
+  String get drvRegBeforeYouSubmit => '提交前';
 
   @override
-  String get drvRegNeededLaterNote =>
-      '\"Needed\" items stop the submission. \"Later\" items only pause that service until you add them.';
+  String get drvRegNeededLaterNote => '\"必需\"项目会阻止提交。\"稍后\"项目只会暂停该服务，直到您补上为止。';
 
   @override
   String drvRegNeededBeforeSubmit(String count) {
-    return '$count needed before you can submit';
+    return '提交前还需 $count 项';
   }
 
   @override
-  String get drvRegFixFirstOne => 'Fix the first one';
+  String get drvRegFixFirstOne => '修正第一项';
 
   @override
-  String get drvRegSubmitAnyway => 'Submit anyway';
+  String get drvRegSubmitAnyway => '仍然提交';
 
   @override
-  String get drvRegSubmitAnywayNote =>
-      'Submit anyway sends it; the server answers with the reason.';
+  String get drvRegSubmitAnywayNote => '\"仍然提交\"会直接提交；服务器会回复原因。';
 
   @override
-  String get drvRegYourArea => 'your area';
+  String get drvRegYourArea => '您的地区';
 
   @override
-  String get drvRegSomeCitizensOnly => 'Some services are for citizens only';
+  String get drvRegSomeCitizensOnly => '部分服务仅限公民';
 
   @override
   String drvRegCitizensOnlyIn(String area) {
-    return 'Citizens only in $area: ';
+    return '$area 仅限公民： ';
   }
 
   @override
-  String get drvRegOpenToEveryone => 'Open to everyone: ';
+  String get drvRegOpenToEveryone => '对所有人开放： ';
 
   @override
-  String get drvRegNationalityChecked =>
-      'Your nationality is checked against your ID in the next steps.';
+  String get drvRegNationalityChecked => '您的国籍将在接下来的步骤中与您的证件进行核对。';
 
   @override
-  String get drvRegDriverPermit => 'Driver permit';
+  String get drvRegDriverPermit => '驾驶准证';
 
   @override
-  String get drvRegVehicleService => 'Vehicle service';
+  String get drvRegVehicleService => '车辆服务';
 
   @override
-  String get drvRegNoVehicle => 'No vehicle';
+  String get drvRegNoVehicle => '无需车辆';
 
   @override
   String drvRegCardCitizensOnly(String details) {
-    return '$details · Citizens only';
+    return '$details · 仅限公民';
   }
 
   @override
-  String get drvRegNoServiceTypes =>
-      'No Partner Service type is offered in this area yet. Change the service area, or contact support.';
+  String get drvRegNoServiceTypes => '此地区暂未提供任何伙伴服务类型。请更改服务地区，或联系客服。';
 
   @override
-  String get drvRegSearchServiceTypes => 'Search Partner Service types';
+  String get drvRegSearchServiceTypes => '搜索伙伴服务类型';
 
   @override
-  String get drvRegMayNotBeEligible =>
-      'You may not be eligible to join some services';
+  String get drvRegMayNotBeEligible => '您可能不符合加入部分服务的资格';
 
   @override
   String drvRegEligibilityLead(String lead) {
-    return '$lead These services are for citizens only in your area:';
+    return '$lead 以下服务在您的地区仅限公民：';
   }
 
   @override
-  String get drvRegYouPicked => 'You picked: ';
+  String get drvRegYouPicked => '您已选择： ';
 
   @override
   String drvRegYouPickedCarryOn(String services) {
-    return '$services. You can carry on; the admin decides when reviewing your application.';
+    return '$services。您可以继续；管理员会在审核您的申请时决定。';
   }
 
   @override
   String drvRegOpenToYou(String services) {
-    return 'Open to you: $services.';
+    return '您可参加：$services。';
   }
 
   @override
-  String get drvRegChangeMyServices => 'Change my services';
+  String get drvRegChangeMyServices => '更改我的服务';
 
   @override
-  String get drvRegContinue => 'Continue';
+  String get drvRegContinue => '继续';
 
   @override
-  String get drvRegCancel => 'Cancel';
+  String get drvRegCancel => '取消';
 
   @override
   String drvRegTypeIdNumber(String idType) {
-    return 'Type your $idType number.';
+    return '请输入您的 $idType 号码。';
   }
 
   @override
   String drvRegIdNumber12Digits(String idType) {
-    return 'A $idType number has 12 digits, like 900101-14-5678.';
+    return '$idType 号码有 12 位数字，例如 900101-14-5678。';
   }
 
   @override
-  String get drvRegPassportNumberRule =>
-      'A passport number has 5 to 12 letters and digits.';
+  String get drvRegPassportNumberRule => '护照号码由 5 至 12 个字母和数字组成。';
 
   @override
-  String get drvRegNationalIdNumber => 'Your national ID number';
+  String get drvRegNationalIdNumber => '您的国民身份证号码';
 
   @override
   String drvRegIdTypeNumber(String idType) {
-    return '$idType number';
+    return '$idType 号码';
   }
 
   @override
   String drvRegTypeExactly(String hint) {
-    return '$hint Type the number exactly as it is on your ID. It is used to check your ID photos.';
+    return '$hint 请按证件上的号码准确输入。该号码将用于核对您的证件照片。';
   }
 
   @override
-  String get drvRegIsThisYourIdNumber => 'Is this your ID number?';
+  String get drvRegIsThisYourIdNumber => '这是您的证件号码吗？';
 
   @override
-  String get drvRegCheckEveryDigit =>
-      'Check every digit. Your ID photos must show this number.';
+  String get drvRegCheckEveryDigit => '请核对每一位数字。您的证件照片必须显示此号码。';
 
   @override
-  String get drvRegYesCorrect => 'Yes, this is correct';
+  String get drvRegYesCorrect => '是的，正确';
 
   @override
-  String get drvRegEditNumber => 'Edit number';
+  String get drvRegEditNumber => '修改号码';
 
   @override
-  String get drvRegTakeIdPhotos => 'Take photos of your ID';
+  String get drvRegTakeIdPhotos => '拍摄您的证件';
 
   @override
   String drvRegIdNumberConfirmed(String idType) {
-    return '$idType number (confirmed)';
+    return '$idType 号码（已确认）';
   }
 
   @override
-  String get drvRegChange => 'Change';
+  String get drvRegChange => '更改';
 
   @override
-  String get drvRegAdded => 'Added';
+  String get drvRegAdded => '已添加';
 
   @override
-  String get drvRegRequired => 'Required';
+  String get drvRegRequired => '必填';
 
   @override
   String get drvRegBothPhotosRequired =>
-      'Both photos are required. The next screen checks the number on the card against the one you confirmed, and shows the other details we read.';
+      '两张照片都必须提供。下一个画面会将证件上的号码与您确认的号码进行比对，并显示我们读取到的其他资料。';
 
   @override
-  String get drvRegReadMyId => 'Read my ID';
+  String get drvRegReadMyId => '读取我的证件';
 
   @override
-  String get drvRegIdShort => 'ID';
+  String get drvRegIdShort => '证件';
 
   @override
-  String get drvRegIdNumberMismatch =>
-      'The number on your ID doesn\'t match the one you typed';
+  String get drvRegIdNumberMismatch => '您证件上的号码与您输入的不一致';
 
   @override
   String drvRegIdMismatchBody(String typed, String read) {
-    return 'You typed $typed; the card reads $read. Retake the photo or correct the number. If the number you typed is right, keep it: an admin will check it against your ID photo.';
+    return '您输入的是 $typed；证件上读取到的是 $read。请重拍照片或修正号码。如果您输入的号码正确，请保留：管理员会对照您的证件照片核实。';
   }
 
   @override
-  String get drvRegKeepAsTyped => 'Keep it as typed';
+  String get drvRegKeepAsTyped => '保留输入的号码';
 
   @override
-  String get drvRegGoBack => 'Go back';
+  String get drvRegGoBack => '返回';
 
   @override
   String drvRegDobProblem(String problem) {
-    return 'Date of birth: $problem.';
+    return '出生日期：$problem。';
   }
 
   @override
-  String get drvRegCheckYourDetails => 'Check your details';
+  String get drvRegCheckYourDetails => '核对您的资料';
 
   @override
-  String get drvRegReadingId => 'Reading your ID…';
+  String get drvRegReadingId => '正在读取您的证件…';
 
   @override
   String drvRegReadFromId(String idType) {
-    return 'Read from your $idType. Check each line, then confirm.';
+    return '读取自您的 $idType。请核对每一行，然后确认。';
   }
 
   @override
-  String get drvRegIdUnread =>
-      'We couldn\'t read your ID. Type your details exactly as they are on it.';
+  String get drvRegIdUnread => '无法读取您的证件。请按证件上的内容准确输入您的资料。';
 
   @override
-  String get drvRegFaceMatchNote =>
-      'Your selfie is matched to the photo on your ID, so your account is really you.';
+  String get drvRegFaceMatchNote => '您的自拍会与证件上的照片比对，确保账户确实是您本人。';
 
   @override
-  String get drvRegYouTyped => 'You typed';
+  String get drvRegYouTyped => '您输入的';
 
   @override
-  String get drvRegOnTheCard => 'On the card';
+  String get drvRegOnTheCard => '证件上';
 
   @override
-  String get drvRegNotRead => 'Not read';
+  String get drvRegNotRead => '未读取';
 
   @override
-  String get drvRegMatches => 'Matches';
+  String get drvRegMatches => '一致';
 
   @override
-  String get drvRegRetakePhoto => 'Retake photo';
+  String get drvRegRetakePhoto => '重拍照片';
 
   @override
-  String get drvRegCorrectTheNumber => 'Correct the number';
+  String get drvRegCorrectTheNumber => '修正号码';
 
   @override
-  String get drvRegCorrectNumberTitle => 'Correct the number';
+  String get drvRegCorrectNumberTitle => '修正号码';
 
   @override
-  String get drvRegNationality => 'Nationality';
+  String get drvRegNationality => '国籍';
 
   @override
-  String get drvRegMayNotBeEligibleSome =>
-      'You may not be eligible for some services';
+  String get drvRegMayNotBeEligibleSome => '您可能不符合部分服务的资格';
 
   @override
-  String get drvRegTapToSeeWhich => 'Tap to see which';
+  String get drvRegTapToSeeWhich => '点击查看是哪些';
 
   @override
-  String get drvRegFullNameAsOnId => 'Full name (as on ID)';
+  String get drvRegFullNameAsOnId => '全名（与证件相同）';
 
   @override
-  String get drvRegDateOfBirth => 'Date of birth';
+  String get drvRegDateOfBirth => '出生日期';
 
   @override
-  String get drvRegAddressFromId => 'Address (from your verified ID)';
+  String get drvRegAddressFromId => '地址（来自您已验证的证件）';
 
   @override
-  String get drvRegAddressAsOnId => 'Address (as on ID)';
+  String get drvRegAddressAsOnId => '地址（与证件相同）';
 
   @override
-  String get drvRegCurrentAddress => 'Current address, if different (optional)';
+  String get drvRegCurrentAddress => '现住址（如不同，可选填）';
 
   @override
-  String get drvRegDetailsNote =>
-      'The ID number, full name and date of birth are what the admin checks against the ID photo. If a line was read wrongly, correct it here.';
+  String get drvRegDetailsNote => '管理员会将证件号码、全名和出生日期与证件照片进行核对。如有读取错误，请在此修正。';
 
   @override
   String drvRegDetailsNoteDob(String idType) {
-    return 'The ID number, full name and date of birth are what the admin checks against the ID photo. For a $idType, the date of birth must match the first six digits of the number. If a line was read wrongly, correct it here.';
+    return '管理员会将证件号码、全名和出生日期与证件照片进行核对。对于 $idType，出生日期必须与号码的前六位数字一致。如有读取错误，请在此修正。';
   }
 
   @override
-  String get drvRegConfirmDetails => 'Confirm details';
+  String get drvRegConfirmDetails => '确认资料';
 
   @override
-  String get drvRegSave => 'Save';
+  String get drvRegSave => '保存';
 
   @override
-  String get drvRegEnterCompanyNameReg =>
-      'Enter the company name and its registration number.';
+  String get drvRegEnterCompanyNameReg => '请输入公司名称及其注册号码。';
 
   @override
   String drvRegNeedsBusinessOne(String services) {
-    return '$services needs a registered business in your area.';
+    return '$services 在您的地区需要注册公司。';
   }
 
   @override
   String drvRegNeedsBusinessMany(String services) {
-    return '$services need a registered business in your area.';
+    return '$services 在您的地区需要注册公司。';
   }
 
   @override
-  String get drvRegCompanyRegistration => 'Your company registration';
+  String get drvRegCompanyRegistration => '您的公司注册';
 
   @override
   String get drvRegCompanyRegistrationSub =>
-      'Upload your company registration or company profile. We read your company details from it and add them to your partner profile.';
+      '请上传您的公司注册文件或公司资料。我们会从中读取公司资料并添加到您的伙伴档案。';
 
   @override
-  String get drvRegSsmDocs =>
-      'SSM certificate / company profile (Form 9, Section 17, or e-Info printout)';
+  String get drvRegSsmDocs => 'SSM 证书 / 公司资料（Form 9、Section 17 或 e-Info 打印件）';
 
   @override
-  String get drvRegPhotoOfDocument => 'Photo of the document';
+  String get drvRegPhotoOfDocument => '文件照片';
 
   @override
-  String get drvRegOrUploadPdf => 'Or upload the PDF';
+  String get drvRegOrUploadPdf => '或上传 PDF';
 
   @override
-  String get drvRegCheckCompanyDetails => 'Check your company details';
+  String get drvRegCheckCompanyDetails => '核对您的公司资料';
 
   @override
-  String get drvRegCompanyUnread =>
-      'We couldn\'t read the document. Type the details as they are on it.';
+  String get drvRegCompanyUnread => '无法读取该文件。请按文件上的内容输入资料。';
 
   @override
-  String get drvRegCompanyRead =>
-      'Read from your company document. These go on your partner profile.';
+  String get drvRegCompanyRead => '读取自您的公司文件。这些资料将显示在您的伙伴档案中。';
 
   @override
-  String get drvRegCompanyDocument => 'Company document';
+  String get drvRegCompanyDocument => '公司文件';
 
   @override
-  String get drvRegSavedToPartnerProfile => 'Saved to your partner profile';
+  String get drvRegSavedToPartnerProfile => '已保存到您的伙伴档案';
 
   @override
-  String get drvRegReplace => 'Replace';
+  String get drvRegReplace => '替换';
 
   @override
-  String get drvRegCompanyName => 'Company name';
+  String get drvRegCompanyName => '公司名称';
 
   @override
-  String get drvRegRegistrationNoSsm => 'Registration no. (SSM)';
+  String get drvRegRegistrationNoSsm => '注册号码（SSM）';
 
   @override
-  String get drvRegCompanyType => 'Type';
+  String get drvRegCompanyType => '类型';
 
   @override
-  String get drvRegRegisteredOnLabel => 'Registered on';
+  String get drvRegRegisteredOnLabel => '注册日期';
 
   @override
-  String get drvRegBusinessAddress => 'Business address';
+  String get drvRegBusinessAddress => '营业地址';
 
   @override
-  String get drvRegDirectorsOwners => 'Directors / owners';
+  String get drvRegDirectorsOwners => '董事 / 东主';
 
   @override
-  String get drvRegSeparateWithCommas => 'Separate names with commas';
+  String get drvRegSeparateWithCommas => '用逗号分隔姓名';
 
   @override
-  String get drvRegListedAsDirector => 'You are listed as a director.';
+  String get drvRegListedAsDirector => '您已被列为董事。';
 
   @override
-  String get drvRegNotListedAsDirector =>
-      'You aren\'t listed as a director or owner. The admin checks how you drive for this company.';
+  String get drvRegNotListedAsDirector => '您未被列为董事或东主。管理员会核查您为这家公司驾驶的方式。';
 
   @override
-  String get drvRegConfirmCompany => 'Confirm company';
+  String get drvRegConfirmCompany => '确认公司';
 
   @override
-  String get drvRegEnterPermitCardNo => 'Enter the permit card number.';
+  String get drvRegEnterPermitCardNo => '请输入准证卡号码。';
 
   @override
-  String get drvRegPermitCantSubmit => 'This permit can\'t be submitted';
+  String get drvRegPermitCantSubmit => '此准证无法提交';
 
   @override
-  String get drvRegSomeChecksFailed => 'Some checks didn\'t pass';
+  String get drvRegSomeChecksFailed => '部分检查未通过';
 
   @override
   String drvRegChecksFailedBody(String problems) {
-    return '$problems\n\nLook again at what was read. If it is right, confirm it: the admin checks it when reviewing your application.';
+    return '$problems\n\n请再看一下读取的内容。如果正确，请确认：管理员会在审核您的申请时进行核查。';
   }
 
   @override
-  String get drvRegConfirmAnyway => 'Confirm anyway';
+  String get drvRegConfirmAnyway => '仍然确认';
 
   @override
-  String get drvRegLookAgain => 'Look again';
+  String get drvRegLookAgain => '再看一下';
 
   @override
   String drvRegIssuedBy(String issuer) {
-    return ' issued by $issuer';
+    return ' 由 $issuer 签发';
   }
 
   @override
-  String get drvRegUploadPermit => 'Upload your driver permit';
+  String get drvRegUploadPermit => '上传您的驾驶准证';
 
   @override
-  String get drvRegUploadPermitSub =>
-      'We read the permit and add its details to your driver profile.';
+  String get drvRegUploadPermitSub => '我们会读取准证并将其资料添加到您的司机档案。';
 
   @override
-  String get drvRegYourService => 'Your service';
+  String get drvRegYourService => '您的服务';
 
   @override
   String drvRegNeedsPermit(String service, String permit, String issuer) {
-    return '$service needs a driver permit in your area: $permit$issuer.';
+    return '$service 在您的地区需要驾驶准证：$permit$issuer。';
   }
 
   @override
-  String get drvRegDocFront => 'Front';
+  String get drvRegDocFront => '正面';
 
   @override
-  String get drvRegDocBack => 'Back';
+  String get drvRegDocBack => '背面';
 
   @override
-  String get drvRegPermitPrintoutFine =>
-      'A printout of the permit is fine. Photograph it in good light so every line can be read.';
+  String get drvRegPermitPrintoutFine => '准证打印件也可以。请在光线充足的地方拍照，以便读取每一行。';
 
   @override
-  String get drvRegReadMyPermit => 'Read my permit';
+  String get drvRegReadMyPermit => '读取我的准证';
 
   @override
-  String get drvRegCheckPermitDetails => 'Check your permit details';
+  String get drvRegCheckPermitDetails => '核对您的准证资料';
 
   @override
-  String get drvRegPermitUnread =>
-      'We couldn\'t read the permit. Type the details as they are on it.';
+  String get drvRegPermitUnread => '无法读取该准证。请按准证上的内容输入资料。';
 
   @override
   String drvRegReadFromPermit(String permit) {
-    return 'Read from your $permit. These go on your driver profile.';
+    return '读取自您的 $permit。这些资料将显示在您的司机档案中。';
   }
 
   @override
-  String get drvRegSectionCard => 'Card';
+  String get drvRegSectionCard => '卡片';
 
   @override
   String drvRegPermitNumber(String permit) {
-    return '$permit number';
+    return '$permit 号码';
   }
 
   @override
-  String get drvRegValidFrom => 'Valid from';
+  String get drvRegValidFrom => '有效期自';
 
   @override
-  String get drvRegValidUntil => 'Valid until';
+  String get drvRegValidUntil => '有效期至';
 
   @override
-  String get drvRegExpiredPermitHelper =>
-      'An expired permit can\'t be submitted';
+  String get drvRegExpiredPermitHelper => '已过期的准证无法提交';
 
   @override
-  String get drvRegServiceType => 'Service type';
+  String get drvRegServiceType => '服务类型';
 
   @override
-  String get drvRegIssuedByLabel => 'Issued by';
+  String get drvRegIssuedByLabel => '签发机构';
 
   @override
-  String get drvRegSectionDriver => 'Driver';
+  String get drvRegSectionDriver => '司机';
 
   @override
-  String get drvRegName => 'Name';
+  String get drvRegName => '姓名';
 
   @override
-  String get drvRegMyKadNumber => 'MyKad number';
+  String get drvRegMyKadNumber => 'MyKad 号码';
 
   @override
-  String get drvRegSectionOperator => 'Operator';
+  String get drvRegSectionOperator => '营运商';
 
   @override
-  String get drvRegCompanyOperator => 'Company / operator';
+  String get drvRegCompanyOperator => '公司 / 营运商';
 
   @override
-  String get drvRegOperatorLicence => 'Operator licence (permit) number';
+  String get drvRegOperatorLicence => '营运商执照（准证）号码';
 
   @override
-  String get drvRegSectionVehicle => 'Vehicle';
+  String get drvRegSectionVehicle => '车辆';
 
   @override
-  String get drvRegVehicleRegNumber => 'Vehicle registration number';
+  String get drvRegVehicleRegNumber => '车牌号码';
 
   @override
-  String get drvRegDriverForVehicle => 'Driver for this vehicle';
+  String get drvRegDriverForVehicle => '此车辆的司机';
 
   @override
-  String get drvRegSectionChecks => 'Checks';
+  String get drvRegSectionChecks => '检查';
 
   @override
-  String get drvRegChecksNote =>
-      'A failed check asks you to look again; if you confirm it anyway, the admin checks it. An expired card can\'t be submitted.';
+  String get drvRegChecksNote => '未通过的检查会请您再看一下；如果您仍然确认，管理员会进行核查。已过期的卡片无法提交。';
 
   @override
-  String get drvRegUploadPermitAgain => 'Upload the permit again';
+  String get drvRegUploadPermitAgain => '重新上传准证';
 
   @override
-  String get drvRegConfirmPermit => 'Confirm permit';
+  String get drvRegConfirmPermit => '确认准证';
 
   @override
-  String get drvRegEnterPlateMakeModel =>
-      'Enter the plate number, make and model.';
+  String get drvRegEnterPlateMakeModel => '请输入车牌号码、品牌和型号。';
 
   @override
-  String get drvRegEnterRegisteredDate =>
-      'Enter the date the vehicle was registered.';
+  String get drvRegEnterRegisteredDate => '请输入车辆注册日期。';
 
   @override
-  String get drvRegEnterOwnerName => 'Enter the registered owner\'s name.';
+  String get drvRegEnterOwnerName => '请输入注册车主姓名。';
 
   @override
-  String get drvRegShowPlate => 'Show the number plate';
+  String get drvRegShowPlate => '显示车牌';
 
   @override
   String drvRegShowPlateBody(String plate) {
-    return 'None of the four photos shows the number plate $plate. Retake the front or back photo with the plate clear and straight on, so your vehicle can be approved automatically.';
+    return '四张照片都没有拍到车牌 $plate。请重拍正面或背面照片，确保车牌清晰且正对镜头，以便您的车辆自动获批。';
   }
 
   @override
-  String get drvRegRetakeAPhoto => 'Retake a photo';
+  String get drvRegRetakeAPhoto => '重拍照片';
 
   @override
-  String get drvRegContinueAnyway => 'Continue anyway';
+  String get drvRegContinueAnyway => '仍然继续';
 
   @override
-  String get drvRegAddAllFourPhotos => 'Add all four photos of the vehicle.';
+  String get drvRegAddAllFourPhotos => '请添加车辆的全部四张照片。';
 
   @override
-  String get drvRegAddAuthorisationLetter =>
-      'Add the owner\'s authorisation letter.';
+  String get drvRegAddAuthorisationLetter => '请添加车主授权书。';
 
   @override
-  String get drvRegRegisterVehicle => 'Register your vehicle';
+  String get drvRegRegisterVehicle => '登记您的车辆';
 
   @override
   String get drvRegRegisterVehicleSub =>
-      'Start with your vehicle grant. We keep it on your vehicle record and fill in the vehicle details from it.';
+      '请先从车辆注册证开始。我们会将其保存在您的车辆记录中，并据此填写车辆资料。';
 
   @override
-  String get drvRegGrantVoc => 'Vehicle grant (geran kenderaan) / VOC';
+  String get drvRegGrantVoc => '车辆注册证（geran kenderaan）/ VOC';
 
   @override
-  String get drvRegGrantHowTo =>
-      'Take a photo of each page (up to 2) or upload the PDF. We read it for you.';
+  String get drvRegGrantHowTo => '拍摄每一页（最多 2 页）或上传 PDF。我们会为您读取。';
 
   @override
-  String get drvRegAddingPage1 => 'Adding page 1…';
+  String get drvRegAddingPage1 => '正在添加第 1 页…';
 
   @override
-  String get drvRegAddingPage2 => 'Adding page 2…';
+  String get drvRegAddingPage2 => '正在添加第 2 页…';
 
   @override
-  String get drvRegReadingGrant => 'Reading your grant…';
+  String get drvRegReadingGrant => '正在读取您的注册证…';
 
   @override
-  String get drvRegPhotographWholePage =>
-      'Photograph the whole page in good light so every line can be read.';
+  String get drvRegPhotographWholePage => '请在光线充足的地方拍摄整页，以便读取每一行。';
 
   @override
-  String get drvRegCheckVehicleDetails => 'Check your vehicle details';
+  String get drvRegCheckVehicleDetails => '核对您的车辆资料';
 
   @override
-  String get drvRegGrantUnread =>
-      'We couldn\'t read the grant. Type the details as they are on it.';
+  String get drvRegGrantUnread => '无法读取该注册证。请按注册证上的内容输入资料。';
 
   @override
-  String get drvRegGrantRead =>
-      'Read from your vehicle grant. Check each line, then continue.';
+  String get drvRegGrantRead => '读取自您的车辆注册证。请核对每一行，然后继续。';
 
   @override
-  String get drvRegVehicleGrant => 'Vehicle grant (geran kenderaan)';
+  String get drvRegVehicleGrant => '车辆注册证（geran kenderaan）';
 
   @override
-  String get drvRegSavedToVehicleRecord => 'Saved to this vehicle\'s record';
+  String get drvRegSavedToVehicleRecord => '已保存到此车辆的记录';
 
   @override
-  String get drvRegPlateNumber => 'Plate number';
+  String get drvRegPlateNumber => '车牌号码';
 
   @override
-  String get drvRegMake => 'Make';
+  String get drvRegMake => '品牌';
 
   @override
-  String get drvRegModel => 'Model';
+  String get drvRegModel => '型号';
 
   @override
-  String get drvRegYearMade => 'Year made';
+  String get drvRegYearMade => '制造年份';
 
   @override
-  String get drvRegEngineNumber => 'Engine number';
+  String get drvRegEngineNumber => '引擎号码';
 
   @override
-  String get drvRegChassisNumber => 'Chassis number';
+  String get drvRegChassisNumber => '底盘号码';
 
   @override
-  String get drvRegEngineCc => 'Engine capacity (cc)';
+  String get drvRegEngineCc => '引擎容量（cc）';
 
   @override
   String drvRegRegisteredYear(String year) {
-    return 'Registered $year';
+    return '注册于 $year';
   }
 
   @override
-  String get drvRegRegisteredOwner => 'Registered owner';
+  String get drvRegRegisteredOwner => '注册车主';
 
   @override
-  String get drvRegOwnerIdNumber => 'Owner\'s ID or company number (No. ID)';
+  String get drvRegOwnerIdNumber => '车主身份证或公司号码（No. ID）';
 
   @override
-  String get drvRegOwnerMatchesId =>
-      'Owner matches your ID. Nothing more is needed.';
+  String get drvRegOwnerMatchesId => '车主与您的证件一致。无需其他资料。';
 
   @override
-  String get drvRegOwnerMatchesCompany =>
-      'Owner matches your company. Nothing more is needed.';
+  String get drvRegOwnerMatchesCompany => '车主与您的公司一致。无需其他资料。';
 
   @override
-  String get drvRegSaveVehicle => 'Save vehicle';
+  String get drvRegSaveVehicle => '保存车辆';
 
   @override
-  String get drvRegOneDetailMissing => 'One detail is not on your grant';
+  String get drvRegOneDetailMissing => '您的注册证上缺少一项资料';
 
   @override
-  String get drvRegSomeDetailsMissing => 'Some details are not on your grant';
+  String get drvRegSomeDetailsMissing => '您的注册证上缺少部分资料';
 
   @override
-  String get drvRegKeyInMissing =>
-      'Key in what is missing, as it is on your vehicle, then save.';
+  String get drvRegKeyInMissing => '请按您车辆上的实际情况补填缺少的资料，然后保存。';
 
   @override
-  String get drvRegBackToDetails => 'Back to the details';
+  String get drvRegBackToDetails => '返回资料';
 
   @override
-  String get drvRegYourVehicle => 'Your vehicle';
+  String get drvRegYourVehicle => '您的车辆';
 
   @override
-  String get drvRegAllPhotosAdded =>
-      'All photos added. Continue to finish registering it.';
+  String get drvRegAllPhotosAdded => '所有照片已添加。请继续以完成登记。';
 
   @override
-  String get drvRegAddPhotosToFinish =>
-      'Add the photos to finish registering it.';
+  String get drvRegAddPhotosToFinish => '添加照片以完成登记。';
 
   @override
   String drvRegRegisteredOn(String date) {
-    return 'Registered $date';
+    return '注册于 $date';
   }
 
   @override
-  String get drvRegEdit => 'Edit';
+  String get drvRegEdit => '编辑';
 
   @override
-  String get drvRegAuthorisationLetter => 'Authorisation letter from the owner';
+  String get drvRegAuthorisationLetter => '车主授权书';
 
   @override
   String drvRegAuthorisationLetterHint(String plate) {
-    return 'Required · on letterhead, naming you and plate $plate';
+    return '必填 · 须使用公司信笺，注明您的姓名及车牌 $plate';
   }
 
   @override
-  String get drvRegUploaded => 'Uploaded';
+  String get drvRegUploaded => '已上传';
 
   @override
-  String get drvRegHireAgreement => 'Rental / hire-purchase agreement';
+  String get drvRegHireAgreement => '租赁 / 分期付款协议';
 
   @override
-  String get drvRegOptional => 'Optional';
+  String get drvRegOptional => '可选';
 
   @override
-  String get drvRegPhotosOfVehicle => 'Photos of the vehicle';
+  String get drvRegPhotosOfVehicle => '车辆照片';
 
   @override
-  String get drvRegPhotoFront => 'Front';
+  String get drvRegPhotoFront => '正面';
 
   @override
-  String get drvRegPhotoLeft => 'Left';
+  String get drvRegPhotoLeft => '左侧';
 
   @override
-  String get drvRegPhotoRight => 'Right';
+  String get drvRegPhotoRight => '右侧';
 
   @override
-  String get drvRegPhotoBack => 'Back';
+  String get drvRegPhotoBack => '后面';
 
   @override
-  String get drvRegCheckingPlate => 'Checking the photos for the plate…';
+  String get drvRegCheckingPlate => '正在检查照片中的车牌…';
 
   @override
-  String get drvRegVerifyIdentity => 'Verify your identity';
+  String get drvRegVerifyIdentity => '验证您的身份';
 
   @override
   String get drvRegVerifyIdentitySub =>
-      'Before you register, confirm who you are with your ID and a quick selfie. It takes a minute, and you will not be asked for your ID again later.';
+      '注册前，请用您的证件和快速自拍确认身份。只需一分钟，之后不会再要求您提供证件。';
 
   @override
-  String get drvRegIdentityVerified => 'Your identity is verified.';
+  String get drvRegIdentityVerified => '您的身份已验证。';
 
   @override
-  String get drvRegVerifyMyIdentity => 'Verify my identity';
+  String get drvRegVerifyMyIdentity => '验证我的身份';
 
   @override
-  String get drvRegSelectArea =>
-      'Please select at least one country, state and city you will serve.';
+  String get drvRegSelectArea => '请至少选择一个您将提供服务的国家、州属和城市。';
 
   @override
-  String get drvRegSelectServiceType =>
-      'Please select at least one Partner Service type.';
+  String get drvRegSelectServiceType => '请至少选择一种伙伴服务类型。';
 
   @override
   String drvRegNotOfferedInArea(String services) {
-    return '$services is not offered in your service area.';
+    return '您的服务地区未提供 $services。';
   }
 
   @override
-  String get drvRegUploadVehicleDocsFirst =>
-      'Please upload every compulsory vehicle document first.';
+  String get drvRegUploadVehicleDocsFirst => '请先上传所有必需的车辆文件。';
 
   @override
-  String get drvRegUploadDocsBeforeSubmit =>
-      'Please upload every compulsory document before submitting.';
+  String get drvRegUploadDocsBeforeSubmit => '提交前请上传所有必需文件。';
 
   @override
-  String get drvRegCouldNotLoad => 'Could not load your partner profile';
+  String get drvRegCouldNotLoad => '无法加载您的伙伴档案';
 
   @override
-  String get drvRegTryAgain => 'Try again';
+  String get drvRegTryAgain => '重试';
 
   @override
-  String get drvRegLoadingApplication => 'Loading your application…';
+  String get drvRegLoadingApplication => '正在加载您的申请…';
 
   @override
-  String get drvRegTakingLonger => 'This is taking longer than usual.';
+  String get drvRegTakingLonger => '这比平时花费更长时间。';
 
   @override
-  String get drvRegRetry => 'Retry';
+  String get drvRegRetry => '重试';
 
   @override
-  String get drvRegPartnerApplication => 'Partner application';
+  String get drvRegPartnerApplication => '伙伴申请';
 
   @override
-  String get drvRegBecomePartner => 'Become a partner';
+  String get drvRegBecomePartner => '成为伙伴';
 
   @override
-  String get drvRegAllStepsComplete => 'All steps complete';
+  String get drvRegAllStepsComplete => '所有步骤已完成';
 
   @override
   String drvRegStepOf(String current, String total, String step) {
-    return 'Step $current of $total · $step';
+    return '第 $current 步，共 $total 步 · $step';
   }
 
   @override
   String drvRegStepDoneSemantics(String step) {
-    return '$step, done';
+    return '$step，已完成';
   }
 
   @override
   String drvRegStepCurrentSemantics(String step) {
-    return '$step, current step';
+    return '$step，当前步骤';
   }
 
   @override
-  String get drvRegDoneOpenToReview => 'Done: open to review';
+  String get drvRegDoneOpenToReview => '已完成：点击查看';
 
   @override
-  String get drvRegCurrentStep => 'Current step';
+  String get drvRegCurrentStep => '当前步骤';
 
   @override
-  String get drvRegWhereWork => 'Where will you work?';
+  String get drvRegWhereWork => '您将在哪里工作？';
 
   @override
-  String get drvRegWhereWorkSub =>
-      'Choose every country, state and city you will take jobs in. Your service area decides which services you can join on the next screen.';
+  String get drvRegWhereWorkSub => '选择您将接单的所有国家、州属和城市。您的服务地区决定您在下一个画面可加入哪些服务。';
 
   @override
-  String get drvRegAreaFromLocation =>
-      'Filled in from your current location. Change it if you will work somewhere else.';
+  String get drvRegAreaFromLocation => '已根据您当前的位置填写。如果您将在其他地方工作，请更改。';
 
   @override
-  String get drvRegChooseServiceType => 'Choose your Partner Service type';
+  String get drvRegChooseServiceType => '选择您的伙伴服务类型';
 
   @override
   String drvRegChooseServiceTypeSub(String area) {
-    return 'Offered in $area. Pick every service you will offer. Services marked Vehicle service add the vehicle steps.';
+    return '$area 提供。请选择您将提供的所有服务。标有\"车辆服务\"的服务会增加车辆步骤。';
   }
 
   @override
   String drvRegNoServicesIn(String area) {
-    return 'No services offered in $area yet';
+    return '$area 暂未提供任何服务';
   }
 
   @override
-  String get drvRegPickAnotherArea =>
-      'Pick another area to see what you can drive for there.';
+  String get drvRegPickAnotherArea => '选择其他地区，查看您可以在那里驾驶哪些服务。';
 
   @override
-  String get drvRegChangeArea => 'Change area';
+  String get drvRegChangeArea => '更改地区';
 
   @override
-  String get drvRegSaveAndContinue => 'Save and continue';
+  String get drvRegSaveAndContinue => '保存并继续';
 
   @override
-  String get drvRegPermitsGetRideProvides => 'Permits GET.ride provides';
+  String get drvRegPermitsGetRideProvides => 'GET.ride 提供的准证';
 
   @override
   String get drvRegProvidedPermitsNote =>
-      'You never upload these — GET.ride uploads them for your vehicle. They show here so you can see what each service is waiting for.';
+      '您无需上传这些 — GET.ride 会为您的车辆上传。显示在这里是为了让您了解每项服务还在等待什么。';
 
   @override
   String drvRegPermitForService(String permit, String service) {
-    return '$permit for $service';
+    return '$service 的 $permit';
   }
 
   @override
   String drvRegProvidedPermitWaiting(String service) {
-    return 'GET.ride uploads it for your vehicle after approval. $service turns on once it is in.';
+    return 'GET.ride 会在获批后为您的车辆上传。上传后 $service 即会开启。';
   }
 
   @override
-  String get drvRegProvidedPermitOnFile => 'On file — uploaded by GET.ride.';
+  String get drvRegProvidedPermitOnFile => '已存档 — 由 GET.ride 上传。';
 
   @override
-  String get drvRegYourServices => 'Your services';
+  String get drvRegYourServices => '您的服务';
 
   @override
   String get drvRegServicesReadinessNote =>
-      'Each service turns on by itself once its own documents are approved — the others keep waiting, they don’t hold it up.';
+      '每项服务在其文件获批后就会自动开启 — 其他服务会继续等待，但不会耽误它。';
 
   @override
-  String get drvRegServiceReady => 'Ready — its documents are approved.';
+  String get drvRegServiceReady => '已就绪 — 文件已获批。';
 
   @override
   String drvRegWaitingOnDocs(String documents) {
-    return 'Waiting on your documents:\n$documents';
+    return '等待您的文件：\n$documents';
   }
 
   @override
-  String get drvRegAddProfilePhoto => 'Add a profile photo';
+  String get drvRegAddProfilePhoto => '添加头像照片';
 
   @override
   String get drvRegLiveSelfieNeeded =>
-      'Partners need a live selfie: the photo is taken after two moves, when you look straight at the camera. Riders see it before pickup.';
+      '伙伴需要实时自拍：完成两个动作后，当您直视镜头时会拍下照片。乘客在上车前会看到它。';
 
   @override
-  String get drvRegClearPhotoNeeded =>
-      'Partners need a clear photo of their face. Riders see it before pickup.';
+  String get drvRegClearPhotoNeeded => '伙伴需要一张清晰的脸部照片。乘客在上车前会看到它。';
 
   @override
-  String get drvRegTakeSelfie => 'Take a selfie';
+  String get drvRegTakeSelfie => '自拍';
 
   @override
-  String get drvRegTakeNewSelfie => 'Take a new selfie';
+  String get drvRegTakeNewSelfie => '重新自拍';
 
   @override
-  String get drvRegKeepThisPhoto => 'Keep this photo';
+  String get drvRegKeepThisPhoto => '保留这张照片';
 
   @override
-  String get drvRegUploadVehicleDocs => 'Upload vehicle documents';
+  String get drvRegUploadVehicleDocs => '上传车辆文件';
 
   @override
-  String get drvRegRegisterVehicleFirst => 'Register your vehicle first.';
+  String get drvRegRegisterVehicleFirst => '请先登记您的车辆。';
 
   @override
-  String get drvRegRegisterVehicleButton => 'Register vehicle';
+  String get drvRegRegisterVehicleButton => '登记车辆';
 
   @override
   String drvRegForVehicleTapEach(String vehicle) {
-    return 'For $vehicle. Tap each document to upload it.';
+    return '用于 $vehicle。点击每份文件进行上传。';
   }
 
   @override
-  String get drvRegYourVehicleLower => 'your vehicle';
+  String get drvRegYourVehicleLower => '您的车辆';
 
   @override
-  String get drvRegVehicleDocuments => 'Vehicle documents';
+  String get drvRegVehicleDocuments => '车辆文件';
 
   @override
-  String get drvRegUploadEveryCompulsory => 'Upload every compulsory document';
+  String get drvRegUploadEveryCompulsory => '上传所有必需文件';
 
   @override
-  String get drvRegUploadServiceDocs => 'Upload service documents';
+  String get drvRegUploadServiceDocs => '上传服务文件';
 
   @override
   String drvRegServicesNeed(String services) {
-    return 'What your chosen services need: $services.';
+    return '您所选服务需要的文件：$services。';
   }
 
   @override
   String drvRegServicesNeedNothing(String services) {
-    return 'What your chosen services need: $services. Nothing is set up for these services yet, so you can submit straight away.';
+    return '您所选服务需要的文件：$services。这些服务尚未设置任何要求，您可以直接提交。';
   }
 
   @override
-  String get drvRegServiceDocuments => 'Service documents';
+  String get drvRegServiceDocuments => '服务文件';
 
   @override
-  String get drvRegSubmitForReview => 'Submit for review';
+  String get drvRegSubmitForReview => '提交审核';
 
   @override
-  String get drvRegPendingApproval => 'Pending admin approval';
+  String get drvRegPendingApproval => '等待管理员批准';
 
   @override
-  String get drvRegApplicationSubmitted => 'Application submitted';
+  String get drvRegApplicationSubmitted => '申请已提交';
 
   @override
-  String get drvRegAdminChecking =>
-      'An admin is checking your ID, documents. We will notify you when it is done.';
+  String get drvRegAdminChecking => '管理员正在核查您的证件和文件。完成后我们会通知您。';
 
   @override
-  String get drvRegAdminCheckingWithVehicle =>
-      'An admin is checking your ID, documents and vehicle. We will notify you when it is done.';
+  String get drvRegAdminCheckingWithVehicle => '管理员正在核查您的证件、文件和车辆。完成后我们会通知您。';
 
   @override
-  String get drvRegAdminAskedChanges =>
-      'An admin asked for some changes. Go back to Drive to see each one and fix it.';
+  String get drvRegAdminAskedChanges => '管理员要求进行一些修改。请返回 Drive 查看并逐一修正。';
 
   @override
   String drvRegAccountStatus(String status) {
-    return 'Account status: $status.';
+    return '账户状态：$status。';
   }
 
   @override
   String drvRegServiceNotActive(String service) {
-    return '$service not active';
+    return '$service 未开启';
   }
 
   @override
   String drvRegVehicleOverAge(String years) {
-    return 'Your vehicle is over the $years-year limit. Add a newer vehicle any time from My vehicles to turn it on.';
+    return '您的车辆已超过 $years 年的车龄限制。您可随时在\"我的车辆\"中添加较新的车辆来开启它。';
   }
 
   @override
-  String get drvRegDriveLockedWithVehicle =>
-      'Drive stays locked until approved. Partner and vehicle are reviewed together.';
+  String get drvRegDriveLockedWithVehicle => '在获批前 Drive 将保持锁定。伙伴和车辆会一起审核。';
 
   @override
-  String get drvRegDriveLockedNoVehicle =>
-      'Drive stays locked until approved. No vehicle needed for these services.';
+  String get drvRegDriveLockedNoVehicle => '在获批前 Drive 将保持锁定。这些服务无需车辆。';
 
   @override
-  String get drvRegYourDocuments => 'Your documents';
+  String get drvRegYourDocuments => '您的文件';
 
   @override
   String drvRegRenewNote(String days) {
-    return 'You can update any document that isn\'t approved. Approved documents with an expiry date can be renewed in the $days days before they expire; uploading a new file moves it back to Pending Review.';
+    return '您可以更新任何未获批的文件。有到期日的已批准文件可在到期前 $days 天内续期；上传新文件后会回到\"等待审核\"。';
   }
 
   @override
-  String get drvRegAddManageVehicles => 'Add or manage your vehicles';
+  String get drvRegAddManageVehicles => '添加或管理您的车辆';
 
   @override
-  String get drvRegBackToDrive => 'Back to Drive';
+  String get drvRegBackToDrive => '返回 Drive';
 
   @override
   String drvRegStepNextSemantics(String step) {
-    return '$step, next. Opens once the steps before it are done';
+    return '$step，下一步。完成前面的步骤后开启';
   }
 
   @override
   String drvRegStepLockedSemantics(String step) {
-    return '$step, locked. Opens once the steps before it are done';
+    return '$step，已锁定。完成前面的步骤后开启';
   }
 
   @override
   String drvRegStepNext(String step) {
-    return '$step · next';
+    return '$step · 下一步';
   }
 
   @override
-  String get drvHomeSendForReviewAgainQ => 'Send for review again?';
+  String get drvHomeSendForReviewAgainQ => '重新提交审核？';
 
   @override
-  String get drvHomeResubmitBody =>
-      'Make sure you have fixed what the admin pointed out and updated your documents. Your application goes back to the admin to review.';
+  String get drvHomeResubmitBody => '请确保您已修正管理员指出的问题并更新了文件。您的申请将退回给管理员审核。';
 
   @override
-  String get drvHomeNotYet => 'Not yet';
+  String get drvHomeNotYet => '还没';
 
   @override
-  String get drvHomeSend => 'Send';
+  String get drvHomeSend => '提交';
 
   @override
-  String get drvHomeResubmitSent =>
-      'Sent. An admin will review your application again.';
+  String get drvHomeResubmitSent => '已提交。管理员将再次审核您的申请。';
 
   @override
-  String get drvHomeContactSupport => 'Contact support';
+  String get drvHomeContactSupport => '联系客服';
 
   @override
-  String get drvHomeContinue => 'Continue';
+  String get drvHomeContinue => '继续';
 
   @override
   String drvHomeContinueStep(String step) {
-    return 'Continue: $step';
+    return '继续：$step';
   }
 
   @override
-  String get drvHomeUpdateDocuments => 'Update documents';
+  String get drvHomeUpdateDocuments => '更新文件';
 
   @override
-  String get drvHomeViewApplication => 'View application';
+  String get drvHomeViewApplication => '查看申请';
 
   @override
-  String get drvHomeSendForReviewAgain => 'Send for review again';
+  String get drvHomeSendForReviewAgain => '重新提交审核';
 
   @override
   String drvHomeStepOfLabel(String step, String total, String label) {
-    return 'Step $step of $total · $label';
+    return '第 $step 步，共 $total 步 · $label';
   }
 
   @override
-  String get drvHomePartnerApplication => 'Partner application';
+  String get drvHomePartnerApplication => '伙伴申请';
 
   @override
   String drvHomeStepOf(String step, String total) {
-    return 'Step $step of $total';
+    return '第 $step 步，共 $total 步';
   }
 
   @override
-  String get drvHomeReasonFromAdmin => 'Reason from the admin';
+  String get drvHomeReasonFromAdmin => '管理员给出的原因';
 
   @override
   String drvHomeSentForReviewOn(String date) {
-    return 'Sent for review on $date';
+    return '已于 $date 提交审核';
   }
 
   @override
-  String get drvHomeSelfieWaitingOnPhone =>
-      'A selfie check is waiting on your phone.';
+  String get drvHomeSelfieWaitingOnPhone => '您的手机上有一项自拍检查待完成。';
 
   @override
-  String get drvHomeSelfieOnYourPhone => 'Selfie check on your phone';
+  String get drvHomeSelfieOnYourPhone => '手机上的自拍检查';
 
   @override
-  String get drvHomeTimeIsUp => 'Time is up';
+  String get drvHomeTimeIsUp => '时间到了';
 
   @override
-  String get drvHomeSelfieTimeUpBody =>
-      'You didn\'t take the selfie in time, so you stay offline. Tap Go online to try again.';
+  String get drvHomeSelfieTimeUpBody => '您未能及时自拍，因此保持离线。点击\"上线\"重试。';
 
   @override
-  String get drvHomeSelfieNotSentTryAgain =>
-      'The selfie couldn\'t be sent. Try again.';
+  String get drvHomeSelfieNotSentTryAgain => '无法发送自拍。请重试。';
 
   @override
-  String get drvHomeCouldntSendSelfie => 'Couldn\'t send the selfie';
+  String get drvHomeCouldntSendSelfie => '无法发送自拍';
 
   @override
-  String get drvHomeSelfieCheck => 'Selfie check';
+  String get drvHomeSelfieCheck => '自拍检查';
 
   @override
-  String get drvHomeSelfieLiveHint =>
-      'Live check: follow the arrows, then look straight at the camera. Photos from a file can\'t be used.';
+  String get drvHomeSelfieLiveHint => '实时检查：按箭头动作，然后直视镜头。不能使用文件中的照片。';
 
   @override
   String drvHomeSelfieTimeLeft(String time) {
-    return '$time left to answer, then you stay offline';
+    return '剩余 $time 作答，之后您将保持离线';
   }
 
   @override
-  String get drvHomeNotNowStayOffline => 'Not now (stay offline)';
+  String get drvHomeNotNowStayOffline => '暂不（保持离线）';
 
   @override
-  String get drvHomeTakeSelfie => 'Take selfie';
+  String get drvHomeTakeSelfie => '自拍';
 
   @override
-  String get drvHomeCheckingSelfie => 'Checking your selfie…';
+  String get drvHomeCheckingSelfie => '正在检查您的自拍…';
 
   @override
-  String get drvHomeItIsYou => 'It is you';
+  String get drvHomeItIsYou => '是您本人';
 
   @override
   String drvHomePercentMatch(String percent) {
-    return '$percent% match';
+    return '$percent% 相符';
   }
 
   @override
-  String get drvHomeLowMatch => 'Low match';
+  String get drvHomeLowMatch => '相符度低';
 
   @override
-  String get drvHomeNotChecked => 'Not checked';
+  String get drvHomeNotChecked => '未检查';
 
   @override
-  String get drvHomeStartDriving => 'Start driving';
+  String get drvHomeStartDriving => '开始驾驶';
 
   @override
   String drvHomeToGoOnline(String reason) {
-    return 'To go online: $reason';
+    return '要上线：$reason';
   }
 
   @override
-  String get drvHomeStayOfflineUntilDone =>
-      'You stay offline until this is done.';
+  String get drvHomeStayOfflineUntilDone => '完成此项之前您将保持离线。';
 
   @override
-  String get drvHomeNotNow => 'Not now';
+  String get drvHomeNotNow => '暂不';
 
   @override
-  String get drvHomeModeTaxiDesc => 'Traditional taxi service';
+  String get drvHomeModeTaxiDesc => '传统德士服务';
 
   @override
-  String get drvHomeModeEhailingDesc => 'On-demand ride requests';
+  String get drvHomeModeEhailingDesc => '即时叫车请求';
 
   @override
-  String get drvHomeSelectServiceMode => 'Select your service mode';
+  String get drvHomeSelectServiceMode => '选择您的服务模式';
 
   @override
-  String get drvHomeClose => 'Close';
+  String get drvHomeClose => '关闭';
 
   @override
-  String get drvHomeChooseHowEarn => 'Choose how do you want to earn today';
+  String get drvHomeChooseHowEarn => '选择您今天想如何赚钱';
 
   @override
-  String get drvHomeChooseAssigned =>
-      'Choose from the services assigned to you';
+  String get drvHomeChooseAssigned => '从分配给您的服务中选择';
 
   @override
-  String get drvHomeSignOutQ => 'Sign out?';
+  String get drvHomeSignOutQ => '要退出登录吗？';
 
   @override
-  String get drvHomeCancel => 'Cancel';
+  String get drvHomeCancel => '取消';
 
   @override
-  String get drvHomeSignOut => 'Sign out';
+  String get drvHomeSignOut => '退出登录';
 
   @override
-  String get drvHomeHideActions => 'Hide actions';
+  String get drvHomeHideActions => '隐藏操作';
 
   @override
-  String get drvHomeShowActions => 'Show actions';
+  String get drvHomeShowActions => '显示操作';
 
   @override
-  String get drvHomeCreditBelowZero => 'GET.credit is below zero';
+  String get drvHomeCreditBelowZero => 'GET.credit 低于零';
 
   @override
   String drvHomeCreditBelow(String amount) {
-    return 'GET.credit is below $amount';
+    return 'GET.credit 低于 $amount';
   }
 
   @override
-  String get drvHomeTopUpCreditBody =>
-      'Top up GET.credit to go online and take trips again.';
+  String get drvHomeTopUpCreditBody => '请为 GET.credit 充值，以便重新上线接单。';
 
   @override
-  String get drvHomeTopUp => 'Top up';
+  String get drvHomeTopUp => '充值';
 
   @override
-  String get drvHomeFiltersOn => 'Filters on';
+  String get drvHomeFiltersOn => '筛选已开启';
 
   @override
-  String get drvHomeRequestFilters => 'Request filters';
+  String get drvHomeRequestFilters => '请求筛选';
 
   @override
-  String get drvHomeFilterRequests => 'Filter requests';
+  String get drvHomeFilterRequests => '筛选请求';
 
   @override
-  String get drvHomeMinimumFare => 'Minimum fare';
+  String get drvHomeMinimumFare => '最低车资';
 
   @override
   String drvHomeAdminAllowsUpTo(String amount) {
-    return 'Admin allows up to $amount';
+    return '管理员允许最高 $amount';
   }
 
   @override
-  String get drvHomeAny => 'Any';
+  String get drvHomeAny => '不限';
 
   @override
-  String get drvHomeLower => 'Lower';
+  String get drvHomeLower => '降低';
 
   @override
-  String get drvHomeRaise => 'Raise';
+  String get drvHomeRaise => '提高';
 
   @override
-  String get drvHomeMaxPickupDistance => 'Max pickup distance';
+  String get drvHomeMaxPickupDistance => '最远接客距离';
 
   @override
   String drvHomeAdminAllowsRange(String min, String max) {
-    return 'Admin allows $min to $max';
+    return '管理员允许 $min 至 $max';
   }
 
   @override
-  String get drvHomeCloser => 'Closer';
+  String get drvHomeCloser => '更近';
 
   @override
-  String get drvHomeFurther => 'Further';
+  String get drvHomeFurther => '更远';
 
   @override
-  String get drvHomeSortBy => 'Sort by';
+  String get drvHomeSortBy => '排序方式';
 
   @override
   String get drvHomeFiltersNote =>
-      'Filters only hide requests from your list; your acceptance rate doesn\'t count hidden ones. Saved on this phone and your account.';
+      '筛选只会把请求从您的列表中隐藏；被隐藏的请求不计入您的接单率。设置保存在此手机和您的账户中。';
 
   @override
-  String get drvHomeReset => 'Reset';
+  String get drvHomeReset => '重置';
 
   @override
-  String get drvHomeShowRequests => 'Show requests';
+  String get drvHomeShowRequests => '显示请求';
 
   @override
-  String get drvHomeMakeAnOffer => 'Make an offer';
+  String get drvHomeMakeAnOffer => '出价';
 
   @override
   String drvHomeRiderAsksFor(String fare, String pickup, String drop) {
-    return 'The rider asks $fare for $pickup to $drop.';
+    return '乘客出价 $fare，从 $pickup 到 $drop。';
   }
 
   @override
-  String get drvHomeYourPrice => 'Your price';
+  String get drvHomeYourPrice => '您的价格';
 
   @override
   String drvHomeOfferAmount(String fare) {
-    return 'Offer $fare';
+    return '出价 $fare';
   }
 
   @override
-  String get drvHomeOfferTimedOut =>
-      'The rider did not answer in time. Your offer was withdrawn.';
+  String get drvHomeOfferTimedOut => '乘客未及时回应。您的出价已撤回。';
 
   @override
-  String get drvHomeAnotherDriverGotRide => 'Another driver got this ride.';
+  String get drvHomeAnotherDriverGotRide => '另一位司机已接下这趟行程。';
 
   @override
-  String get drvHomeRiderRaisedFare =>
-      'The rider raised the fare. You can accept it or offer again.';
+  String get drvHomeRiderRaisedFare => '乘客提高了车资。您可以接受或重新出价。';
 
   @override
-  String get drvHomeRiderDeclinedOffer => 'The rider declined your offer.';
+  String get drvHomeRiderDeclinedOffer => '乘客拒绝了您的出价。';
 
   @override
-  String get drvHomeRiderCancelledRequest =>
-      'The rider cancelled this request.';
+  String get drvHomeRiderCancelledRequest => '乘客取消了此请求。';
 
   @override
   String drvHomeRiderRaisedFareTo(String fare) {
-    return 'The rider raised the fare to $fare. You can accept it or offer again.';
+    return '乘客将车资提高到 $fare。您可以接受或重新出价。';
   }
 
   @override
-  String get drvHomeSentToPassenger => 'Sent to the passenger';
+  String get drvHomeSentToPassenger => '已发送给乘客';
 
   @override
-  String get drvHomeOfferSent => 'Offer sent';
+  String get drvHomeOfferSent => '出价已发送';
 
   @override
-  String get drvHomeOfferClosed => 'Offer closed';
+  String get drvHomeOfferClosed => '出价已结束';
 
   @override
   String drvHomeYouAcceptedWaiting(String fare) {
-    return 'You accepted $fare. Waiting for the passenger to confirm…';
+    return '您已接受 $fare。正在等待乘客确认…';
   }
 
   @override
   String drvHomeYouOfferedWaiting(String fare) {
-    return 'You offered $fare. Waiting for the rider…';
+    return '您出价 $fare。正在等待乘客…';
   }
 
   @override
   String drvHomeSecondsShort(String seconds) {
-    return '${seconds}s';
+    return '$seconds 秒';
   }
 
   @override
   String drvHomeClosingIn(String seconds) {
-    return 'Closing in ${seconds}s';
+    return '$seconds 秒后关闭';
   }
 
   @override
-  String get drvHomeWithdrawOffer => 'Withdraw offer';
+  String get drvHomeWithdrawOffer => '撤回出价';
 
   @override
-  String get drvHomeOk => 'OK';
+  String get drvHomeOk => '好的';
 
   @override
-  String get drvHomeOfferYourFare => 'Offer your fare';
+  String get drvHomeOfferYourFare => '提出您的车资';
 
   @override
   String drvHomeDemoAskedNothingSent(String name, String fare) {
-    return '$name asked $fare. Demo: nothing is sent.';
+    return '$name 出价 $fare。演示：不会发送任何内容。';
   }
 
   @override
   String drvHomePlaceToPlace(String pickup, String drop) {
-    return '$pickup to $drop';
+    return '$pickup 到 $drop';
   }
 
   @override
@@ -1472,1298 +1403,1259 @@ class AppLocalizationsZh extends AppLocalizations {
     String pax,
     String bags,
   ) {
-    return '$km km · $minutes min · $payment · $pax pax · $bags bags';
+    return '$km 公里 · $minutes 分钟 · $payment · $pax 位乘客 · $bags 件行李';
   }
 
   @override
   String drvHomeDemoDeclined(String name, String fare) {
-    return '$name declined $fare (demo).';
+    return '$name 拒绝了 $fare（演示）。';
   }
 
   @override
   String drvHomeDemoOfferedWaiting(String fare, String name) {
-    return 'You offered $fare. Waiting for $name…';
+    return '您出价 $fare。正在等待 $name…';
   }
 
   @override
-  String get drvHomeOfferAFare => 'Offer a fare';
+  String get drvHomeOfferAFare => '提出车资';
 
   @override
-  String get drvHomeDecline => 'Decline';
+  String get drvHomeDecline => '拒绝';
 
   @override
-  String get drvHomeAccept => 'Accept';
+  String get drvHomeAccept => '接受';
 
   @override
   String drvHomeHeadingTo(String place) {
-    return 'Heading to $place';
+    return '前往 $place';
   }
 
   @override
-  String get drvHomeArrivedAtPickup => 'Arrived at pickup';
+  String get drvHomeArrivedAtPickup => '已到达上车地点';
 
   @override
   String drvHomeWaitingFor(String name) {
-    return 'Waiting for $name';
+    return '等待 $name';
   }
 
   @override
-  String get drvHomeStartTrip => 'Start trip';
+  String get drvHomeStartTrip => '开始行程';
 
   @override
   String drvHomeDrivingTo(String place) {
-    return 'Driving to $place';
+    return '驶往 $place';
   }
 
   @override
-  String get drvHomeArrivedAtDestination => 'Arrived at destination';
+  String get drvHomeArrivedAtDestination => '已到达目的地';
 
   @override
   String drvHomeArrivedAt(String place) {
-    return 'Arrived at $place';
+    return '已到达 $place';
   }
 
   @override
-  String get drvHomeCompleteTrip => 'Complete trip';
+  String get drvHomeCompleteTrip => '完成行程';
 
   @override
-  String get drvHomeTripComplete => 'Trip complete';
+  String get drvHomeTripComplete => '行程已完成';
 
   @override
-  String get drvHomeDemoJob => 'Demo job';
+  String get drvHomeDemoJob => '演示订单';
 
   @override
-  String get drvHomeDemoJobNote =>
-      'A demo job: there is no passenger and nothing is paid.';
+  String get drvHomeDemoJobNote => '演示订单：没有乘客，也不会付款。';
 
   @override
-  String get drvHomeChat => 'Chat';
+  String get drvHomeChat => '聊天';
 
   @override
-  String get drvHomePassenger => 'Passenger';
+  String get drvHomePassenger => '乘客';
 
   @override
-  String get drvHomeCall => 'Call';
+  String get drvHomeCall => '拨打';
 
   @override
-  String get drvHomeSosEmergency => 'SOS · Emergency';
+  String get drvHomeSosEmergency => 'SOS · 紧急求助';
 
   @override
-  String get drvHomeBackToDrive => 'Back to Drive';
+  String get drvHomeBackToDrive => '返回 Drive';
 
   @override
-  String get drvHomeBookedYouDirectly => 'Booked you directly';
+  String get drvHomeBookedYouDirectly => '直接预订了您';
 
   @override
-  String get drvHomeMeter => 'Meter';
+  String get drvHomeMeter => '计价表';
 
   @override
-  String get drvHomeYourRegularRider => 'Your regular rider';
+  String get drvHomeYourRegularRider => '您的常客';
 
   @override
-  String get drvHomeRegularRiderForYouFirst =>
-      'Your regular rider · for you first';
+  String get drvHomeRegularRiderForYouFirst => '您的常客 · 优先派给您';
 
   @override
   String drvHomeMinutesShort(String minutes) {
-    return '$minutes min';
+    return '$minutes 分钟';
   }
 
   @override
   String drvHomeToPickupChip(String time, String distance) {
-    return 'To pickup\n$time · $distance';
+    return '前往上车地点\n$time · $distance';
   }
 
   @override
   String drvHomeTripChip(String details) {
-    return 'Trip\n$details';
+    return '行程\n$details';
   }
 
   @override
-  String get drvHomeRideRequest => 'Ride request';
+  String get drvHomeRideRequest => '行程请求';
 
   @override
-  String get drvHomeZoomIn => 'Zoom in';
+  String get drvHomeZoomIn => '放大';
 
   @override
-  String get drvHomeZoomOut => 'Zoom out';
+  String get drvHomeZoomOut => '缩小';
 
   @override
-  String get drvHomeJustNow => 'just now';
+  String get drvHomeJustNow => '刚刚';
 
   @override
   String drvHomeSecondsAgo(String seconds) {
-    return '$seconds s ago';
+    return '$seconds 秒前';
   }
 
   @override
   String drvHomeMinutesAgo(String minutes) {
-    return '$minutes min ago';
+    return '$minutes 分钟前';
   }
 
   @override
-  String get drvHomeBookedForSomeoneElse => 'Booked for someone else';
+  String get drvHomeBookedForSomeoneElse => '为他人预订';
 
   @override
   String drvHomeRiderTripOne(String count) {
-    return '$count trip';
+    return '$count 次行程';
   }
 
   @override
   String drvHomeRiderTrips(String count) {
-    return '$count trips';
+    return '$count 次行程';
   }
 
   @override
   String drvHomeHireKmIncluded(String title, String km) {
-    return '$title · $km km included';
+    return '$title · 含 $km 公里';
   }
 
   @override
-  String get drvHomePassedOn => ' (passed on)';
+  String get drvHomePassedOn => ' （转交场所）';
 
   @override
   String drvHomePassengerRaisedFare(String from, String to) {
-    return 'The passenger raised the fare from $from to $to.';
+    return '乘客将车资从 $from 提高到 $to。';
   }
 
   @override
   String drvHomePickupDoor(String door) {
-    return 'Pickup door: $door';
+    return '上车门：$door';
   }
 
   @override
-  String get drvHomeNoDropOffSet => 'No drop-off set';
+  String get drvHomeNoDropOffSet => '未设下车地点';
 
   @override
   String drvHomeDropOffDoor(String door) {
-    return 'Drop-off door: $door';
+    return '下车门：$door';
   }
 
   @override
   String drvHomePax(String count) {
-    return '$count pax';
+    return '$count 位乘客';
   }
 
   @override
   String drvHomeBagOne(String count) {
-    return '$count bag';
+    return '$count 件行李';
   }
 
   @override
   String drvHomeBags(String count) {
-    return '$count bags';
+    return '$count 件行李';
   }
 
   @override
   String drvHomeStopOne(String count) {
-    return '$count stop';
+    return '$count 个停靠点';
   }
 
   @override
   String drvHomeStops(String count) {
-    return '$count stops';
+    return '$count 个停靠点';
   }
 
   @override
-  String get drvHomeTowardDestination => 'Toward your destination';
+  String get drvHomeTowardDestination => '顺路往您的目的地';
 
   @override
   String drvHomeAcceptFor(String fare) {
-    return 'Accept for $fare';
+    return '以 $fare 接受';
   }
 
   @override
-  String get drvHomeOfferAnotherFare => 'Offer another fare';
+  String get drvHomeOfferAnotherFare => '提出其他车资';
 
   @override
-  String get drvHomeSkip => 'Skip';
+  String get drvHomeSkip => '跳过';
 
   @override
-  String get drvHomeDeviceCannotGoOnline =>
-      'Service Not Available. This device cannot go online.';
+  String get drvHomeDeviceCannotGoOnline => '服务不可用。此设备无法上线。';
 
   @override
-  String get drvHomeUpdateRequiredDocuments => 'Update required documents';
+  String get drvHomeUpdateRequiredDocuments => '更新所需文件';
 
   @override
   String drvHomeDocsBeforeMeter(String issues) {
-    return 'Before you can start the meter, please update the following:\n\n$issues';
+    return '开始计价表前，请更新以下内容：\n\n$issues';
   }
 
   @override
   String drvHomeDocsBeforeOnline(String issues) {
-    return 'Before you can go online, please update the following:\n\n$issues';
+    return '上线前，请更新以下内容：\n\n$issues';
   }
 
   @override
-  String get drvHomeUpdateExpiredDocument => 'Update expired document';
+  String get drvHomeUpdateExpiredDocument => '更新已过期文件';
 
   @override
   String drvHomeExpiredDocBody(String documents) {
-    return 'This vehicle is not approved while a document is expired, so it can\'t go online. Upload the renewed document and it is approved again once checked.\n\n$documents';
+    return '文件过期期间此车辆不获批准，因此无法上线。请上传续期后的文件，审核后即会重新获批。\n\n$documents';
   }
 
   @override
-  String get drvHomeUseAnotherVehicle => 'Use another vehicle';
+  String get drvHomeUseAnotherVehicle => '使用其他车辆';
 
   @override
-  String get drvHomeUpdateDocument => 'Update document';
+  String get drvHomeUpdateDocument => '更新文件';
 
   @override
-  String get drvHomeStreetHailNotHere => 'Street hail not available here';
+  String get drvHomeStreetHailNotHere => '此处不提供路边扬招';
 
   @override
-  String get drvHomeNotAvailableHere => 'Not available here';
+  String get drvHomeNotAvailableHere => '此处不可用';
 
   @override
-  String get drvHomeTypeNotOfferedHere =>
-      'Your Partner Service type is not offered here.';
+  String get drvHomeTypeNotOfferedHere => '此处不提供您的伙伴服务类型。';
 
   @override
-  String get drvHomeCantGoOnlineYet => 'You can\'t go online yet';
+  String get drvHomeCantGoOnlineYet => '您暂时无法上线';
 
   @override
-  String get drvHomeMyPermit => 'My permit';
+  String get drvHomeMyPermit => '我的准证';
 
   @override
   String drvHomeServiceNeedsDoc(String services, String document) {
-    return '$services needs $document for this vehicle.';
+    return '$services 需要此车辆的 $document。';
   }
 
   @override
-  String get drvHomeListAnd => ' and ';
+  String get drvHomeListAnd => ' 和 ';
 
   @override
-  String get drvHomeADocumentIsNeeded => 'A document is needed';
+  String get drvHomeADocumentIsNeeded => '需要一份文件';
 
   @override
   String drvHomeServiceDocBody(String lines) {
-    return '$lines\n\nUntil it is uploaded and approved, that service stays off. You can go online now for your other services.';
+    return '$lines\n\n在上传并获批之前，该服务将保持关闭。您现在可以为其他服务上线。';
   }
 
   @override
-  String get drvHomeGoOnlineWithoutIt => 'Go online without it';
+  String get drvHomeGoOnlineWithoutIt => '不带它上线';
 
   @override
-  String get drvHomeUploadNow => 'Upload now';
+  String get drvHomeUploadNow => '立即上传';
 
   @override
-  String get drvHomeNoVehicleChosen => 'No vehicle chosen';
+  String get drvHomeNoVehicleChosen => '未选择车辆';
 
   @override
-  String get drvHomeNoVehicleNeeded => 'No vehicle needed';
+  String get drvHomeNoVehicleNeeded => '无需车辆';
 
   @override
   String drvHomeDrivingVehicle(String vehicle) {
-    return 'Driving $vehicle';
+    return '驾驶 $vehicle';
   }
 
   @override
-  String get drvHomeActionStartMeter => 'start the meter';
+  String get drvHomeActionStartMeter => '开始计价表';
 
   @override
-  String get drvHomeActionGoOnline => 'go online';
+  String get drvHomeActionGoOnline => '上线';
 
   @override
-  String get drvHomeActionAcceptRequest => 'accept a request';
+  String get drvHomeActionAcceptRequest => '接受请求';
 
   @override
-  String get drvHomeActionSendOffer => 'send an offer';
+  String get drvHomeActionSendOffer => '发送出价';
 
   @override
-  String get drvHomeYourVehicle => 'Your vehicle';
+  String get drvHomeYourVehicle => '您的车辆';
 
   @override
-  String get drvHomeFinishYourVehicle => 'Finish your vehicle';
+  String get drvHomeFinishYourVehicle => '完成您的车辆设置';
 
   @override
   String drvHomeFinishVehicleBody(String vehicle, String step, String action) {
-    return '$vehicle isn\'t set up yet: $step is still missing. Finish it before you can $action.';
+    return '$vehicle 尚未设置完成：仍缺少 $step。请先完成，才能$action。';
   }
 
   @override
-  String get drvHomeFinishVehicle => 'Finish vehicle';
+  String get drvHomeFinishVehicle => '完成车辆设置';
 
   @override
-  String get drvHomeNoVehicleReady => 'No vehicle ready to drive';
+  String get drvHomeNoVehicleReady => '没有可驾驶的车辆';
 
   @override
   String drvHomeNoVehicleReadyBody(String action, String reasons) {
-    return 'You need a vehicle before you can $action, and none of yours can be driven yet.\n\n$reasons';
+    return '您需要一辆车才能$action，但您的车辆目前都无法驾驶。\n\n$reasons';
   }
 
   @override
-  String get drvHomeMyVehicles => 'My vehicles';
+  String get drvHomeMyVehicles => '我的车辆';
 
   @override
-  String get drvHomeChooseAVehicle => 'Choose a vehicle';
+  String get drvHomeChooseAVehicle => '选择车辆';
 
   @override
   String drvHomeNeedVehicleAdd(String action) {
-    return 'You need a vehicle before you can $action. Add the vehicle you drive.';
+    return '您需要一辆车才能$action。请添加您驾驶的车辆。';
   }
 
   @override
-  String get drvHomeAddAVehicle => 'Add a vehicle';
+  String get drvHomeAddAVehicle => '添加车辆';
 
   @override
   String drvHomeNeedVehiclePick(String action) {
-    return 'You need a vehicle before you can $action. Pick the one you are driving.';
+    return '您需要一辆车才能$action。请选择您正在驾驶的车辆。';
   }
 
   @override
-  String get drvHomeChooseVehicle => 'Choose vehicle';
+  String get drvHomeChooseVehicle => '选择车辆';
 
   @override
-  String get drvHomeChooseVehicleFirst => 'Choose a vehicle first';
+  String get drvHomeChooseVehicleFirst => '请先选择车辆';
 
   @override
-  String get drvHomePremiumNeedsMore => 'Premium needs more';
+  String get drvHomePremiumNeedsMore => 'Premium 需要更多条件';
 
   @override
-  String get drvHomeAnotherDriverTookRequest =>
-      'Another driver already took this request.';
+  String get drvHomeAnotherDriverTookRequest => '另一位司机已接下此请求。';
 
   @override
-  String get drvHomeRequestNoLongerOpen => 'This request is no longer open.';
+  String get drvHomeRequestNoLongerOpen => '此请求已不再开放。';
 
   @override
-  String get drvHomeYourDestination => 'Your destination';
+  String get drvHomeYourDestination => '您的目的地';
 
   @override
-  String get drvHomeYourDestinations => 'Your destinations';
+  String get drvHomeYourDestinations => '您的目的地';
 
   @override
   String drvHomeSaveUpTo(String count) {
-    return 'Save up to $count. Requests heading to the one you pick come first.';
+    return '最多保存 $count 个。前往您所选目的地的请求会优先显示。';
   }
 
   @override
-  String get drvHomeRemove => 'Remove';
+  String get drvHomeRemove => '移除';
 
   @override
-  String get drvHomeAddDestination => 'Add destination';
+  String get drvHomeAddDestination => '添加目的地';
 
   @override
-  String get drvHomeDestinationMode => 'Destination mode';
+  String get drvHomeDestinationMode => '目的地模式';
 
   @override
   String drvHomeHeadingToDestination(String place) {
-    return 'Heading to $place';
+    return '前往 $place';
   }
 
   @override
-  String get drvHomeSetWhereHeading =>
-      'Set where you are heading to see trips that way first';
+  String get drvHomeSetWhereHeading => '设置您要去的地方，优先查看顺路的行程';
 
   @override
   String drvHomeSavedTapToPick(String count) {
-    return '$count saved. Tap to pick where you are heading';
+    return '已保存 $count 个。点击选择您要去的地方';
   }
 
   @override
-  String get drvHomeTripsTowardFirst =>
-      'Trips toward it come first; auto-accept takes only those';
+  String get drvHomeTripsTowardFirst => '顺路的行程优先；自动接单只接这些';
 
   @override
-  String get drvHomeOffTapToChange => 'Off. Tap to change the destination';
+  String get drvHomeOffTapToChange => '已关闭。点击更改目的地';
 
   @override
-  String get drvHomeBecomePartner => 'Become a GET.ride partner';
+  String get drvHomeBecomePartner => '成为 GET.ride 伙伴';
 
   @override
   String get drvHomeBecomePartnerBody =>
-      'Earn by driving with GET.ride. Add your details and documents, and you can take jobs here once an admin approves your account.';
+      '与 GET.ride 一起驾驶赚钱。添加您的资料和文件，管理员批准您的账户后，您就可以在这里接单。';
 
   @override
-  String get drvHomeGetStarted => 'Get started';
+  String get drvHomeGetStarted => '开始';
 
   @override
-  String get drvHomeNoJobsForType =>
-      'No jobs for your Partner Service type here';
+  String get drvHomeNoJobsForType => '此处没有适合您伙伴服务类型的订单';
 
   @override
-  String get drvHomeTypeNotOfferedArea =>
-      'Your Partner Service type is not offered in this area.';
+  String get drvHomeTypeNotOfferedArea => '此地区不提供您的伙伴服务类型。';
 
   @override
-  String get drvHomeBackOnline => 'You\'re back online';
+  String get drvHomeBackOnline => '您已重新上线';
 
   @override
-  String get drvHomeYouAreOnline => 'You are online';
+  String get drvHomeYouAreOnline => '您已上线';
 
   @override
-  String get drvHomeYouAreOffline => 'You are offline';
+  String get drvHomeYouAreOffline => '您已离线';
 
   @override
-  String get drvHomeAutoAccept => 'Auto-accept';
+  String get drvHomeAutoAccept => '自动接单';
 
   @override
-  String get drvHomeAutoAcceptOn =>
-      'Accepting new requests automatically, nearest first';
+  String get drvHomeAutoAcceptOn => '自动接受新请求，最近的优先';
 
   @override
-  String get drvHomeAutoAcceptOff => 'Manually review each request';
+  String get drvHomeAutoAcceptOff => '手动查看每个请求';
 
   @override
-  String get drvHomeAllowOfferMe => 'Allow OfferMe requests';
+  String get drvHomeAllowOfferMe => '允许 OfferMe 请求';
 
   @override
-  String get drvHomeOfferMeOn =>
-      'You can offer your own price where the rider allows it';
+  String get drvHomeOfferMeOn => '乘客允许时，您可以提出自己的价格';
 
   @override
-  String get drvHomeOfferMeOff => 'Take requests at the rider\'s price only';
+  String get drvHomeOfferMeOff => '只按乘客的价格接单';
 
   @override
-  String get drvHomeGoOnlineToReceive => 'Go online to receive ride requests';
+  String get drvHomeGoOnlineToReceive => '上线以接收行程请求';
 
   @override
-  String get drvHomeMenu => 'Menu';
+  String get drvHomeMenu => '菜单';
 
   @override
-  String get drvHomeNeedsActiveVehicle => 'Needs an active vehicle';
+  String get drvHomeNeedsActiveVehicle => '需要一辆已启用的车辆';
 
   @override
-  String get drvHomeDriverPermit => 'Driver permit';
+  String get drvHomeDriverPermit => '驾驶准证';
 
   @override
-  String get drvHomeMygigHotspots => 'myGiG hotspots';
+  String get drvHomeMygigHotspots => 'myGiG 热点';
 
   @override
-  String get drvHomeScheduledMygig => 'Scheduled myGiG';
+  String get drvHomeScheduledMygig => '预约 myGiG';
 
   @override
   String drvHomeScheduledMygigCount(String count) {
-    return 'Scheduled myGiG: $count';
+    return '预约 myGiG：$count';
   }
 
   @override
-  String get drvHomeScheduledRides => 'Scheduled rides';
+  String get drvHomeScheduledRides => '预约行程';
 
   @override
-  String get drvHomeWaitingForRequests => 'Waiting for requests…';
+  String get drvHomeWaitingForRequests => '正在等待请求…';
 
   @override
-  String get drvHomeNewRequestsAppear => 'New requests appear here instantly.';
+  String get drvHomeNewRequestsAppear => '新请求会即时显示在这里。';
 
   @override
-  String get drvHomeRide => 'Ride';
+  String get drvHomeRide => '行程';
 
   @override
-  String get drvHomePlusMemberFullFare =>
-      'GET.Plus member: you\'re paid the full fare';
+  String get drvHomePlusMemberFullFare => 'GET.Plus 会员：您可获得全额车资';
 
   @override
   String drvHomeDistanceAway(String distance) {
-    return '$distance away';
+    return '距离 $distance';
   }
 
   @override
   String drvHomeDistanceTrip(String distance) {
-    return '$distance trip';
+    return '$distance 行程';
   }
 
   @override
   String drvHomeStopOnTheWay(String count) {
-    return '$count stop on the way';
+    return '途中 $count 个停靠点';
   }
 
   @override
   String drvHomeStopsOnTheWay(String count) {
-    return '$count stops on the way';
+    return '途中 $count 个停靠点';
   }
 
   @override
   String drvHomeDriverHasOffered(String fare) {
-    return 'A driver has offered $fare';
+    return '有司机出价 $fare';
   }
 
   @override
-  String get drvHomeOfferPrice => 'Offer price';
+  String get drvHomeOfferPrice => '出价';
 
   @override
-  String get drvHomeFareRaised => 'Fare raised';
+  String get drvHomeFareRaised => '车资已提高';
 
   @override
-  String get drvHomeNewRequest => 'New request';
+  String get drvHomeNewRequest => '新请求';
 
   @override
   String drvHomeSecondsSpaced(String seconds) {
-    return '$seconds s';
+    return '$seconds 秒';
   }
 
   @override
   String drvHomeRiderTripCount(String count) {
-    return '$count trip';
+    return '$count 次行程';
   }
 
   @override
   String drvHomeRiderTripsCount(String count) {
-    return '$count trips';
+    return '$count 次行程';
   }
 
   @override
   String drvHomeAboutMinutes(String minutes) {
-    return '~$minutes min';
+    return '约 $minutes 分钟';
   }
 
   @override
   String drvHomeAcceptFare(String fare) {
-    return 'Accept $fare';
+    return '接受 $fare';
   }
 
   @override
-  String get drvHomeAcceptByMeter => 'Accept · by meter';
+  String get drvHomeAcceptByMeter => '接受 · 按计价表';
 
   @override
-  String get drvTripHistoryTitle => 'Trip history';
+  String get drvTripHistoryTitle => '行程记录';
 
   @override
   String drvTripRateName(String name) {
-    return 'Rate $name';
+    return '为 $name 评分';
   }
 
   @override
   String drvTripRateRoute(String pickup, String drop, String fare) {
-    return '$pickup to $drop · $fare';
+    return '$pickup 到 $drop · $fare';
   }
 
   @override
-  String get drvTripOneStar => '1 star';
+  String get drvTripOneStar => '1 星';
 
   @override
   String drvTripStars(String count) {
-    return '$count stars';
+    return '$count 星';
   }
 
   @override
-  String get drvTripTapStar => 'Tap a star. It saves straight away.';
+  String get drvTripTapStar => '点击星星，即刻保存。';
 
   @override
-  String get drvTripDone => 'Done';
+  String get drvTripDone => '完成';
 
   @override
-  String get drvTripSkip => 'Skip';
+  String get drvTripSkip => '跳过';
 
   @override
-  String get drvTripMyRideExplainer =>
-      'Passengers scan this or type the code in My Ride to add you as their driver.';
+  String get drvTripMyRideExplainer => '乘客扫描此码或在 My Ride 中输入代码，即可将您添加为他们的司机。';
 
   @override
   String drvTripMyRideShare(String code) {
-    return 'Add me as your driver on GET.ride: open My Ride and enter my code $code.';
+    return '在 GET.ride 上将我添加为您的司机：打开 My Ride 并输入我的代码 $code。';
   }
 
   @override
   String drvTripRiderAdded(String date) {
-    return 'Added $date';
+    return '添加于 $date';
   }
 
   @override
-  String get drvTripNoRidesTogether => 'No rides together yet';
+  String get drvTripNoRidesTogether => '尚未一起搭乘过';
 
   @override
-  String get drvTripOneRideTogether => '1 ride together';
+  String get drvTripOneRideTogether => '一起搭乘 1 次';
 
   @override
   String drvTripRidesTogether(String count) {
-    return '$count rides together';
+    return '一起搭乘 $count 次';
   }
 
   @override
-  String get drvTripCodeCopied => 'Code copied';
+  String get drvTripCodeCopied => '代码已复制';
 
   @override
-  String get drvTripChangeCodeTitle => 'Change your code?';
+  String get drvTripChangeCodeTitle => '更改您的代码？';
 
   @override
   String get drvTripChangeCodeBody =>
-      'Your current code and QR stop working, so new passengers will need the new one.\n\nPassengers who already added you keep you: they are linked to you, not to the code.';
+      '您当前的代码和 QR 将失效，新乘客需要使用新的代码。\n\n已添加您的乘客不受影响：他们关联的是您本人，而不是代码。';
 
   @override
-  String get drvTripCancel => 'Cancel';
+  String get drvTripCancel => '取消';
 
   @override
-  String get drvTripChangeCode => 'Change code';
+  String get drvTripChangeCode => '更改代码';
 
   @override
-  String get drvTripMyRideNotYet => 'My Ride isn\'t available yet.';
+  String get drvTripMyRideNotYet => 'My Ride 暂未开放。';
 
   @override
   String drvTripNewCode(String code) {
-    return 'Your new code is $code';
+    return '您的新代码是 $code';
   }
 
   @override
   String drvTripHideTitle(String name) {
-    return 'Hide $name?';
+    return '隐藏 $name？';
   }
 
   @override
   String get drvTripHideBody =>
-      'Their requests won\'t be sent to you first and won\'t be starred for you. They aren\'t told: you just show as unavailable to them.\n\nYou can unhide them here at any time.';
+      '他们的请求不会优先发给您，也不会为您加星标。他们不会收到通知：对他们来说，您只是显示为不可用。\n\n您可以随时在这里取消隐藏。';
 
   @override
-  String get drvTripHide => 'Hide';
+  String get drvTripHide => '隐藏';
 
   @override
-  String get drvTripNoLongerFavourite =>
-      'This passenger no longer has you as a favourite.';
+  String get drvTripNoLongerFavourite => '这位乘客已不再将您设为收藏。';
 
   @override
   String drvTripRiderHidden(String name) {
-    return '$name is hidden';
+    return '$name 已隐藏';
   }
 
   @override
   String drvTripRiderUnhidden(String name) {
-    return '$name can find you again';
+    return '$name 可以再次找到您';
   }
 
   @override
-  String get drvTripMyRideCodeTitle => 'My Ride code';
+  String get drvTripMyRideCodeTitle => 'My Ride 代码';
 
   @override
-  String get drvTripAfterApproval => 'Available after approval';
+  String get drvTripAfterApproval => '获批后可用';
 
   @override
-  String get drvTripAfterApprovalBody =>
-      'Your My Ride code appears here once an admin approves your partner account.';
+  String get drvTripAfterApprovalBody => '管理员批准您的伙伴账户后，您的 My Ride 代码会显示在这里。';
 
   @override
-  String get drvTripMyRideOff => 'My Ride is not available yet';
+  String get drvTripMyRideOff => 'My Ride 暂未开放';
 
   @override
-  String get drvTripMyRideOffBody =>
-      'Your My Ride code will appear here once it is switched on for your account.';
+  String get drvTripMyRideOffBody => '您的账户开通 My Ride 后，代码会显示在这里。';
 
   @override
-  String get drvTripYourCode => 'YOUR CODE';
+  String get drvTripYourCode => '您的代码';
 
   @override
   String drvTripQrCaption(String code) {
-    return 'My Ride code $code';
+    return 'My Ride 代码 $code';
   }
 
   @override
-  String get drvTripShareSubject => 'My GET.ride code';
+  String get drvTripShareSubject => '我的 GET.ride 代码';
 
   @override
-  String get drvTripCopyCode => 'Copy code';
+  String get drvTripCopyCode => '复制代码';
 
   @override
-  String get drvTripRidersTitle => 'Passengers who added you';
+  String get drvTripRidersTitle => '添加了您的乘客';
 
   @override
-  String get drvTripRidersHint =>
-      'Hide one and their requests aren\'t sent to you first or starred.';
+  String get drvTripRidersHint => '隐藏后，他们的请求不会优先发给您，也不会加星标。';
 
   @override
-  String get drvTripRidersLoadFailed => 'Couldn\'t load your passengers';
+  String get drvTripRidersLoadFailed => '无法加载您的乘客';
 
   @override
-  String get drvTripRetry => 'Retry';
+  String get drvTripRetry => '重试';
 
   @override
-  String get drvTripNoRiders => 'No passengers yet';
+  String get drvTripNoRiders => '还没有乘客';
 
   @override
-  String get drvTripNoRidersBody =>
-      'Share your code and they will show here once they add you.';
+  String get drvTripNoRidersBody => '分享您的代码，乘客添加您后会显示在这里。';
 
   @override
   String drvTripRiderHiddenLine(String details) {
-    return 'Hidden · $details';
+    return '已隐藏 · $details';
   }
 
   @override
   String drvTripUnhideName(String name) {
-    return 'Unhide $name';
+    return '取消隐藏 $name';
   }
 
   @override
   String drvTripHideName(String name) {
-    return 'Hide $name';
+    return '隐藏 $name';
   }
 
   @override
-  String get drvTripExtrasTitle => 'Ride extras I take';
+  String get drvTripExtrasTitle => '我接受的行程附加项';
 
   @override
-  String get drvTripExtrasAll => 'All of them';
+  String get drvTripExtrasAll => '全部';
 
   @override
   String drvTripExtrasOffCount(String count) {
-    return '$count turned off';
+    return '已关闭 $count 项';
   }
 
   @override
-  String get drvTripExtrasIntro =>
-      'Requests with an extra you turn off are not offered to you. Everything is on until you turn it off.';
+  String get drvTripExtrasIntro => '带有您已关闭附加项的请求不会派给您。所有附加项默认开启，直到您关闭为止。';
 
   @override
-  String get drvTripExtrasSearch => 'Search extras';
+  String get drvTripExtrasSearch => '搜索附加项';
 
   @override
-  String get drvTripExtrasTakeThese => 'I take these';
+  String get drvTripExtrasTakeThese => '我接受这些';
 
   @override
-  String get drvTripAccept => 'Accept';
+  String get drvTripAccept => '接受';
 
   @override
-  String get drvTripOfferFare => 'Offer fare';
+  String get drvTripOfferFare => '出价';
 
   @override
-  String get drvTripExtrasDialogTitle => 'Passenger added extras';
+  String get drvTripExtrasDialogTitle => '乘客添加了附加项';
 
   @override
-  String get drvTripExtrasOnlyAccept =>
-      'Only accept if you can take these. Don\'t want rides like this? Turn them off and they won\'t show again.';
+  String get drvTripExtrasOnlyAccept => '只有在您能接受这些时才接单。不想接这类行程？关闭后将不再显示。';
 
   @override
-  String get drvTripExtrasOnlyOffer =>
-      'Only offer if you can take these. Don\'t want rides like this? Turn them off and they won\'t show again.';
+  String get drvTripExtrasOnlyOffer => '只有在您能接受这些时才出价。不想接这类行程？关闭后将不再显示。';
 
   @override
   String drvTripExtrasStop(String extra) {
-    return 'Stop showing $extra rides';
+    return '不再显示 $extra 行程';
   }
 
   @override
-  String get drvTripCodSettled => 'Delivered, COD settled';
+  String get drvTripCodSettled => '已送达，COD 已结清';
 
   @override
   String drvTripCodSettledBody(String amount, String fee) {
-    return '$amount moved from your GET.wallet to the sender, less the $fee COD fee. Keep the cash; it replaces what left your wallet.';
+    return '$amount 已从您的 GET.wallet 转给寄件人，扣除 $fee 的 COD 手续费。请保留现金，它抵消了从您钱包扣除的金额。';
   }
 
   @override
-  String get drvTripCodRefuseTitle => 'Recipient won\'t pay?';
+  String get drvTripCodRefuseTitle => '收件人不付款？';
 
   @override
-  String get drvTripCodRefuseBody =>
-      'The trip becomes a return to the sender at the return rate, and the sender is told. Keep the parcel safe until then.';
+  String get drvTripCodRefuseBody => '行程将改为按退回费率退回寄件人，并会通知寄件人。在此之前请妥善保管包裹。';
 
   @override
-  String get drvTripBack => 'Back';
+  String get drvTripBack => '返回';
 
   @override
-  String get drvTripBringItBack => 'Bring it back';
+  String get drvTripBringItBack => '带回去';
 
   @override
   String drvTripWaitAdded(String amount) {
-    return 'The wait at the drop-off added $amount to the fare.';
+    return '在下车地点的等候时间使车资增加了 $amount。';
   }
 
   @override
   String drvTripCodCollect(String amount) {
-    return 'Collect $amount cash for the item';
+    return '为物品收取 $amount 现金';
   }
 
   @override
-  String get drvTripCodHandOver =>
-      'Hand over the parcel only after you have the cash. Your delivery fee is paid as usual.';
+  String get drvTripCodHandOver => '收到现金后才交付包裹。您的配送费照常支付。';
 
   @override
-  String get drvTripBringParcelBack => 'Bring the parcel back';
+  String get drvTripBringParcelBack => '把包裹带回去';
 
   @override
-  String get drvTripCodRefusedBody =>
-      'The trip becomes a return to the sender at the return rate; the sender is told. Keep the parcel safe until then.';
+  String get drvTripCodRefusedBody => '行程将改为按退回费率退回寄件人；会通知寄件人。在此之前请妥善保管包裹。';
 
   @override
   String drvTripCodHaveCash(String amount) {
-    return 'I have the $amount cash';
+    return '我已收到 $amount 现金';
   }
 
   @override
-  String get drvTripCodRefuse => 'Recipient won\'t pay';
+  String get drvTripCodRefuse => '收件人不付款';
 
   @override
   String drvTripCodCarry(String amount) {
-    return 'Cash you hold for COD is taken from your GET.wallet at hand-over and paid to the sender. You can carry up to $amount of COD at a time.';
+    return '您代收的 COD 现金会在交付时从您的 GET.wallet 扣除并支付给寄件人。您一次最多可携带 $amount 的 COD。';
   }
 
   @override
-  String get drvTripCoveredParcel => 'Covered parcel';
+  String get drvTripCoveredParcel => '受保包裹';
 
   @override
   String drvTripCoveredParcelDeclared(String amount) {
-    return 'Covered parcel · declared $amount';
+    return '受保包裹 · 申报价值 $amount';
   }
 
   @override
-  String get drvTripCoverPhotos =>
-      'Take a photo at pickup and at hand-over; they are kept with the trip for any claim.';
+  String get drvTripCoverPhotos => '在取件和交付时各拍一张照片；照片会随行程保存，以备索赔。';
 
   @override
-  String get drvTripPickupPhoto => 'Pickup photo';
+  String get drvTripPickupPhoto => '取件照片';
 
   @override
-  String get drvTripHandoverPhoto => 'Hand-over photo';
+  String get drvTripHandoverPhoto => '交付照片';
 
   @override
   String drvTripReturnOutward(String waitLabel, String waitRule) {
-    return 'After the drop-off, come back to the pickup. $waitLabel, $waitRule.';
+    return '下车后，请返回上车地点。$waitLabel，$waitRule。';
   }
 
   @override
   String drvTripReturnWaiting(String timer, String waitLabel, String fee) {
-    return 'Waiting at the drop-off: $timer. $waitLabel; so far $fee.';
+    return '在下车地点等候：$timer。$waitLabel；目前 $fee。';
   }
 
   @override
-  String get drvTripReturnBringing =>
-      'Return leg: bringing the parcel back to the sender.';
+  String get drvTripReturnBringing => '回程：将包裹带回给寄件人。';
 
   @override
-  String get drvTripReturnHeading => 'Return leg: heading back to the pickup.';
+  String get drvTripReturnHeading => '回程：返回上车地点。';
 
   @override
   String drvTripReturnHeadingWait(String fee) {
-    return 'Return leg: heading back to the pickup. The wait added $fee.';
+    return '回程：返回上车地点。等候费增加了 $fee。';
   }
 
   @override
-  String get drvTripRoundTrip => 'Round trip';
+  String get drvTripRoundTrip => '往返';
 
   @override
-  String get drvTripReturnToSender => 'Return to the sender';
+  String get drvTripReturnToSender => '退回寄件人';
 
   @override
-  String get drvTripAtDropoff => 'I\'m at the drop-off';
+  String get drvTripAtDropoff => '我已到达下车地点';
 
   @override
-  String get drvTripStartReturn => 'Start the return leg';
+  String get drvTripStartReturn => '开始回程';
 
   @override
   String drvTripStairs(String pickup, String drop) {
-    return 'Stairs without a lift: $pickup at pickup, $drop at drop-off';
+    return '无电梯楼梯：上车点 $pickup 层，下车点 $drop 层';
   }
 
   @override
   String drvTripColdTruck(String level) {
-    return 'Cold truck: $level';
+    return '冷藏车：$level';
   }
 
   @override
-  String get drvTripCodPendingProblem =>
-      'Collect the cash for the item, or tap Recipient won\'t pay, first.';
+  String get drvTripCodPendingProblem => '请先为物品收取现金，或点击\"收件人不付款\"。';
 
   @override
-  String get drvTripReturnPendingProblem =>
-      'Start the return leg at the drop-off; the trip ends back at the pickup.';
+  String get drvTripReturnPendingProblem => '在下车地点开始回程；行程在上车地点结束。';
 
   @override
-  String get drvTripHandover => 'Hand over trip';
+  String get drvTripHandover => '转交行程';
 
   @override
-  String get drvTripHandoverToPartner => 'Hand over to a partner';
+  String get drvTripHandoverToPartner => '转交给伙伴';
 
   @override
   String get drvTripHandoverCodeBody =>
-      'Scan their QR, or type their My Ride code. They\'ll be asked once the passenger approves.';
+      '扫描对方的 QR，或输入对方的 My Ride 代码。乘客同意后会询问对方。';
 
   @override
-  String get drvTripAskThem => 'Ask them';
+  String get drvTripAskThem => '询问对方';
 
   @override
-  String get drvTripAskedPassenger => 'Asked the passenger to approve.';
+  String get drvTripAskedPassenger => '已请乘客同意。';
 
   @override
-  String get drvTripHandoverThis => 'Hand over this trip';
+  String get drvTripHandoverThis => '转交此行程';
 
   @override
   String get drvTripHandoverExplain =>
-      'The passenger approves first. The partner who takes over meets you where the car is, collects the fare and pays the commission, and passes you a share of the net earnings as GET credit when the trip ends.';
+      '需先经乘客同意。接手的伙伴会在车辆所在处与您会面，收取车资并支付佣金，行程结束时将净收入的一部分以 GET credit 转给您。';
 
   @override
-  String get drvTripReasonOptional => 'Reason (optional)';
+  String get drvTripReasonOptional => '原因（可选）';
 
   @override
-  String get drvTripReasonHint => 'e.g. car trouble';
+  String get drvTripReasonHint => '例如：车子故障';
 
   @override
-  String get drvTripPartnerIChoose => 'A partner I choose';
+  String get drvTripPartnerIChoose => '我选择的伙伴';
 
   @override
-  String get drvTripScanOrEnter => 'Scan their QR or enter their code';
+  String get drvTripScanOrEnter => '扫描对方的 QR 或输入对方的代码';
 
   @override
-  String get drvTripPartnersNearby => 'Partners nearby';
+  String get drvTripPartnersNearby => '附近的伙伴';
 
   @override
   String drvTripNearbyWithin(String km) {
-    return 'Online within $km km · the first to accept takes it';
+    return '$km 公里内在线 · 先接受者接手';
   }
 
   @override
-  String get drvTripKeepDriving =>
-      'Keep driving until another partner takes over.';
+  String get drvTripKeepDriving => '请继续驾驶，直到另一位伙伴接手。';
 
   @override
-  String get drvTripWithdraw => 'Withdraw';
+  String get drvTripWithdraw => '撤回';
 
   @override
-  String get drvTripTheDriver => 'the driver';
+  String get drvTripTheDriver => '司机';
 
   @override
   String drvTripMeetAt(String driver, String passenger) {
-    return 'Meet $driver and $passenger where the car is';
+    return '在车辆所在处与 $driver 和 $passenger 会面';
   }
 
   @override
-  String get drvTripThem => 'them';
+  String get drvTripThem => '对方';
 
   @override
   String drvTripMeetShareSome(String name) {
-    return 'You collect the fare and pay the commission. A share of the net goes to $name as GET credit when the trip ends.';
+    return '您收取车资并支付佣金。行程结束时，净收入的一部分将以 GET credit 转给 $name。';
   }
 
   @override
   String drvTripMeetSharePct(String percent, String name) {
-    return 'You collect the fare and pay the commission. $percent% of the net goes to $name as GET credit when the trip ends.';
+    return '您收取车资并支付佣金。行程结束时，净收入的 $percent% 将以 GET credit 转给 $name。';
   }
 
   @override
-  String get drvTripPassengerWithMe => 'The passenger is with me';
+  String get drvTripPassengerWithMe => '乘客和我在一起';
 
   @override
-  String get drvTripHandedOver => 'Trip handed over';
+  String get drvTripHandedOver => '行程已转交';
 
   @override
-  String get drvTripAnotherPartner => 'Another partner';
+  String get drvTripAnotherPartner => '另一位伙伴';
 
   @override
   String drvTripHandedOverBody(String partner, String passenger) {
-    return '$partner is taking $passenger the rest of the way. Wait with the passenger until they arrive.';
+    return '$partner 将载送 $passenger 完成剩余路程。请陪乘客等候，直到对方到达。';
   }
 
   @override
-  String get drvTripBackToRequests => 'Back to requests';
+  String get drvTripBackToRequests => '返回请求';
 
   @override
   String drvTripToAddress(String address) {
-    return 'To $address';
+    return '前往 $address';
   }
 
   @override
   String drvTripMeetAnswerBy(String time) {
-    return 'Meet them where the car is · answer by $time';
+    return '在车辆所在处会面 · 请在 $time 前回复';
   }
 
   @override
-  String get drvTripDecline => 'Decline';
+  String get drvTripDecline => '拒绝';
 
   @override
-  String get drvTripTakeOver => 'Take over';
+  String get drvTripTakeOver => '接手';
 
   @override
-  String get drvTripStillNoMatch => 'Still doesn\'t match';
+  String get drvTripStillNoMatch => '仍然不一致';
 
   @override
-  String get drvTripVehicleMismatch => 'Vehicle mismatch';
+  String get drvTripVehicleMismatch => '车辆不一致';
 
   @override
   String drvTripPickedNotPermit(String picked, String permit) {
-    return 'The vehicle you picked ($picked) is not the one on your permit ($permit).';
+    return '您选择的车辆（$picked）不是您准证上的车辆（$permit）。';
   }
 
   @override
   String drvTripMismatchBody(String permit, String selected) {
-    return 'The selected vehicle does not match your permit.\n\nPermit vehicle: $permit\nSelected vehicle: $selected\n\nPlease select the vehicle that matches your permit.';
+    return '所选车辆与您的准证不一致。\n\n准证车辆：$permit\n所选车辆：$selected\n\n请选择与您准证相符的车辆。';
   }
 
   @override
-  String get drvTripChooseAnother => 'Choose another';
+  String get drvTripChooseAnother => '选择其他';
 
   @override
-  String get drvTripSelectVehicle => 'Select vehicle';
+  String get drvTripSelectVehicle => '选择车辆';
 
   @override
-  String get drvTripSelectTariff => 'Select tariff';
+  String get drvTripSelectTariff => '选择收费标准';
 
   @override
-  String get drvTripTariffHint => 'Choose the fare structure for this pickup.';
+  String get drvTripTariffHint => '为此次接客选择车资结构。';
 
   @override
-  String get drvTripServices => 'Services';
+  String get drvTripServices => '服务';
 
   @override
-  String get drvTripOk => 'OK';
+  String get drvTripOk => '好的';
 
   @override
-  String get drvTripCurrentLocation => 'Current location';
+  String get drvTripCurrentLocation => '当前位置';
 
   @override
-  String get drvTripSummary => 'Trip summary';
+  String get drvTripSummary => '行程摘要';
 
   @override
   String drvTripHeadingTo(String place) {
-    return 'Heading to $place';
+    return '前往 $place';
   }
 
   @override
-  String get drvTripDistance => 'Distance';
+  String get drvTripDistance => '距离';
 
   @override
-  String get drvTripDuration => 'Duration';
+  String get drvTripDuration => '时长';
 
   @override
-  String get drvTripEdit => 'Edit';
+  String get drvTripEdit => '编辑';
 
   @override
-  String get drvTripStartDriving => 'Start driving';
+  String get drvTripStartDriving => '开始驾驶';
 
   @override
-  String get drvTripEstimatedFare => 'Estimated fare';
+  String get drvTripEstimatedFare => '预计车资';
 
   @override
-  String get drvTripReadyToRoll => 'READY TO ROLL';
+  String get drvTripReadyToRoll => '准备出发';
 
   @override
-  String get drvTripConfirmTrip => 'Confirm your trip';
+  String get drvTripConfirmTrip => '确认您的行程';
 
   @override
-  String get drvTripPickupCaps => 'PICKUP';
+  String get drvTripPickupCaps => '上车地点';
 
   @override
-  String get drvTripDropoffCaps => 'DROP-OFF';
+  String get drvTripDropoffCaps => '下车地点';
 
   @override
-  String get drvTripDriveSafely =>
-      'Drive safely. Fare is an estimate; the meter bills the actual route and traffic.';
+  String get drvTripDriveSafely => '请安全驾驶。车资仅为估算；计价表按实际路线和交通收费。';
 
   @override
-  String get drvTripStart => 'Start';
+  String get drvTripStart => '开始';
 
   @override
-  String get drvTripScheduledTitle => 'Scheduled rides';
+  String get drvTripScheduledTitle => '预约行程';
 
   @override
-  String get drvTripUpcoming => 'Upcoming';
+  String get drvTripUpcoming => '即将到来';
 
   @override
-  String get drvTripMyRides => 'My rides';
+  String get drvTripMyRides => '我的行程';
 
   @override
   String drvTripUpcomingNow(String now) {
-    return 'Every booking still without a driver, from now ($now).';
+    return '从现在（$now）起，所有仍未有司机的预订。';
   }
 
   @override
   String drvTripUpcomingAdvance(String minutes) {
-    return 'Book one to make it yours. It is sent to you $minutes minutes before pickup.';
+    return '预订一个即归您所有。它会在接客前 $minutes 分钟发送给您。';
   }
 
   @override
   String drvTripUpcomingInterest(String notice) {
-    return 'Mark the ones you\'d like. $notice before pickup you\'re told you can accept them: the first driver to accept gets it.';
+    return '标记您想要的预订。接客前 $notice 会通知您可以接受：最先接受的司机获得该行程。';
   }
 
   @override
   String drvTripUpcomingRelease(String minutes) {
-    return 'Each one comes to drivers nearby as a request $minutes minutes before pickup.';
+    return '每个预订会在接客前 $minutes 分钟作为请求发送给附近的司机。';
   }
 
   @override
-  String get drvTripNoBookingsWaiting => 'No bookings waiting for a driver';
+  String get drvTripNoBookingsWaiting => '没有等待司机的预订';
 
   @override
-  String get drvTripOneHour => '1 hour';
+  String get drvTripOneHour => '1 小时';
 
   @override
   String drvTripHours(String count) {
-    return '$count hours';
+    return '$count 小时';
   }
 
   @override
   String drvTripMinutes(String count) {
-    return '$count minutes';
+    return '$count 分钟';
   }
 
   @override
   String drvTripTellYouAt(String time) {
-    return 'We\'ll tell you at $time when you can accept it.';
+    return '我们会在 $time 通知您何时可以接受。';
   }
 
   @override
-  String get drvTripGetAsRequest =>
-      'You\'ll get it as a request when it is released.';
+  String get drvTripGetAsRequest => '释放后您会以请求的形式收到它。';
 
   @override
   String drvTripRideBooked(String time) {
-    return 'Ride booked for $time. The passenger is told.';
+    return '已预订 $time 的行程。已通知乘客。';
   }
 
   @override
-  String get drvTripBookThisRide => 'Book this ride';
+  String get drvTripBookThisRide => '预订此行程';
 
   @override
-  String get drvTripInterested => 'Interested';
+  String get drvTripInterested => '有兴趣';
 
   @override
-  String get drvTripMarkedTell =>
-      'Marked. We\'ll tell you when you can accept it.';
+  String get drvTripMarkedTell => '已标记。可以接受时我们会通知您。';
 
   @override
-  String get drvTripMarked => 'Marked.';
+  String get drvTripMarked => '已标记。';
 
   @override
-  String get drvTripImInterested => 'I\'m interested';
+  String get drvTripImInterested => '我有兴趣';
 
   @override
-  String get drvTripRequestsForYou => 'Requests for you';
+  String get drvTripRequestsForYou => '给您的请求';
 
   @override
-  String get drvTripNoScheduled => 'No scheduled rides yet';
+  String get drvTripNoScheduled => '还没有预约行程';
 
   @override
   String drvTripNoScheduledAdvance(String minutes) {
-    return 'Book one on Upcoming. It is sent to you $minutes minutes before pickup.';
+    return '在\"即将到来\"中预订一个。它会在接客前 $minutes 分钟发送给您。';
   }
 
   @override
   String get drvTripNoScheduledInterest =>
-      'Mark bookings on Upcoming that you\'d like, and accept one when you\'re told. Other drivers and passengers can also send you a ride here.';
+      '在\"即将到来\"中标记您想要的预订，收到通知后接受其中一个。其他司机和乘客也可以在这里发送行程给您。';
 
   @override
-  String get drvTripYourScheduled => 'Your scheduled rides';
+  String get drvTripYourScheduled => '您的预约行程';
 
   @override
   String drvTripAnswerBy(String time) {
-    return 'Answer by $time.';
+    return '请在 $time 前回复。';
   }
 
   @override
-  String get drvTripDeclined => 'Declined.';
+  String get drvTripDeclined => '已拒绝。';
 
   @override
-  String get drvTripHandOverRide => 'Hand over this ride';
+  String get drvTripHandOverRide => '转交此行程';
 
   @override
   String get drvTripHandOverRideBody =>
-      'Enter the other driver\'s My Ride code or scan their GET.me QR. The ride stays yours until they accept it; the passenger is told when they do.';
+      '输入另一位司机的 My Ride 代码或扫描对方的 GET.me QR。在对方接受之前，行程仍归您；对方接受时会通知乘客。';
 
   @override
-  String get drvTripSend => 'Send';
+  String get drvTripSend => '发送';
 
   @override
-  String get drvTripHandOverSent =>
-      'Sent. The ride is yours until they accept it.';
+  String get drvTripHandOverSent => '已发送。在对方接受之前，行程仍归您。';
 
   @override
-  String get drvTripCantMakeItTitle => 'Can\'t make it?';
+  String get drvTripCantMakeItTitle => '来不了吗？';
 
   @override
-  String get drvTripCantMakeItBody =>
-      'The ride goes back to other drivers and the passenger is told we are finding them another driver.';
+  String get drvTripCantMakeItBody => '该行程将重新派给其他司机，并会通知乘客我们正在为其寻找另一位司机。';
 
   @override
-  String get drvTripKeepRide => 'Keep ride';
+  String get drvTripKeepRide => '保留行程';
 
   @override
-  String get drvTripGiveUpRide => 'Give up ride';
+  String get drvTripGiveUpRide => '放弃行程';
 
   @override
-  String get drvTripOpenTrip => 'Open trip';
+  String get drvTripOpenTrip => '打开行程';
 
   @override
-  String get drvTripHandoverWithdrawn => 'Handover withdrawn.';
+  String get drvTripHandoverWithdrawn => '已撤回转交。';
 
   @override
-  String get drvTripWithdrawHandover => 'Withdraw handover';
+  String get drvTripWithdrawHandover => '撤回转交';
 
   @override
-  String get drvTripHandOver => 'Hand over';
+  String get drvTripHandOver => '转交';
 
   @override
-  String get drvTripCantMakeIt => 'Can\'t make it';
+  String get drvTripCantMakeIt => '来不了';
 
   @override
-  String get drvTripRide => 'Ride';
+  String get drvTripRide => '行程';
 
   @override
-  String get drvTripPassedOn => ' (passed on)';
+  String get drvTripPassedOn => ' （转付他人）';
 
   @override
   String drvTripFromAddress(String address) {
-    return 'From $address';
+    return '从 $address';
   }
 
   @override
-  String get drvTripPickupLower => 'pickup';
+  String get drvTripPickupLower => '上车地点';
 
   @override
-  String get drvTripNoDropoffSet => 'no drop-off set';
+  String get drvTripNoDropoffSet => '未设下车地点';
 
   @override
-  String get drvTripDestinationLower => 'destination';
+  String get drvTripDestinationLower => '目的地';
 
   @override
-  String get drvTripScheduledRide => 'Scheduled ride';
+  String get drvTripScheduledRide => '预约行程';
 
   @override
   String drvTripPlusMore(String count) {
-    return '+$count more';
+    return '还有 $count 个';
   }
 
   @override
-  String get drvTripPickup => 'Pickup';
+  String get drvTripPickup => '上车地点';
 
   @override
-  String get drvTripPassengerAskedCancel => 'The passenger asked to cancel.';
+  String get drvTripPassengerAskedCancel => '乘客要求取消。';
 
   @override
   String drvTripPassengerAskedCancelWhy(String reason) {
-    return 'The passenger asked to cancel: $reason';
+    return '乘客要求取消：$reason';
   }
 
   @override
-  String get drvTripRideCancelled => 'Ride cancelled';
+  String get drvTripRideCancelled => '行程已取消';
 
   @override
-  String get drvTripPhotoParcelPickup =>
-      'Take the photo of the parcel at pickup first.';
+  String get drvTripPhotoParcelPickup => '请先在取件时拍摄包裹照片。';
 
   @override
-  String get drvTripPhotoCargoPickup =>
-      'Take the photo of the cargo at pickup first.';
+  String get drvTripPhotoCargoPickup => '请先在取货时拍摄货物照片。';
 
   @override
-  String get drvTripPhotoParcelDrop =>
-      'Take the photo of the parcel at drop-off first.';
+  String get drvTripPhotoParcelDrop => '请先在送达地点拍摄包裹照片。';
 
   @override
-  String get drvTripPhotoCargoDrop =>
-      'Take the photo of the cargo at drop-off first.';
+  String get drvTripPhotoCargoDrop => '请先在送达地点拍摄货物照片。';
 
   @override
   String drvTripCheckChild(String name) {
-    return 'Check $name\'s photo and enter the pickup code first.';
+    return '请先核对 $name 的照片并输入接送码。';
   }
 
   @override
-  String get drvTripCantCancelNow =>
-      'This ride can\'t be cancelled now: the passenger is on board or it has ended.';
+  String get drvTripCantCancelNow => '此行程现在无法取消：乘客已上车或行程已结束。';
 
   @override
   String drvTripCollectMoreTrip(String amount) {
-    return 'Collect $amount more first: send the passenger a payment link, or take it in cash. The trip completes once it is paid.';
+    return '请先再收取 $amount：向乘客发送付款链接，或收取现金。付款后行程即完成。';
   }
 
   @override
   String drvTripCollectMoreHire(String amount) {
-    return 'Collect $amount more first (overtime, extra km, tolls or parking): send the passenger a payment link, or take it in cash. The day ends once it is paid.';
+    return '请先再收取 $amount（超时、额外公里、过路费或停车费）：向乘客发送付款链接，或收取现金。付款后当天即结束。';
   }
 
   @override
-  String get drvTripEndEarlyTitle => 'End ride early?';
+  String get drvTripEndEarlyTitle => '提前结束行程？';
 
   @override
-  String get drvTripNotAtDropoff => 'You haven\'t reached the drop-off yet.';
+  String get drvTripNotAtDropoff => '您还未到达下车地点。';
 
   @override
   String drvTripEarlyRecalc(
@@ -2772,1165 +2664,1123 @@ class AppLocalizationsZh extends AppLocalizations {
     String fare,
     String agreed,
   ) {
-    return 'The fare is recalculated for the $driven km driven of the $planned km booked: $fare instead of $agreed.';
+    return '车资按已预订 $planned 公里中实际行驶的 $driven 公里重新计算：$fare，而非 $agreed。';
   }
 
   @override
   String drvTripEarlyNoDistance(String fare) {
-    return 'The distance driven can\'t be measured, so the booked fare of $fare stands.';
+    return '无法测量行驶距离，因此维持预订车资 $fare。';
   }
 
   @override
-  String get drvTripKeepDrivingBtn => 'Keep driving';
+  String get drvTripKeepDrivingBtn => '继续驾驶';
 
   @override
-  String get drvTripEndRideHere => 'End ride here';
+  String get drvTripEndRideHere => '在此结束行程';
 
   @override
-  String get drvTripFinishToLeave => 'Finish the trip to leave this screen.';
+  String get drvTripFinishToLeave => '完成行程后才能离开此画面。';
 
   @override
-  String get drvTripStopReadAloud => 'Stop reading messages aloud';
+  String get drvTripStopReadAloud => '停止朗读消息';
 
   @override
-  String get drvTripReadAloud => 'Read messages aloud';
+  String get drvTripReadAloud => '朗读消息';
 
   @override
-  String get drvTripReadAloudOff => 'Messages won\'t be read aloud.';
+  String get drvTripReadAloudOff => '消息将不会被朗读。';
 
   @override
-  String get drvTripReadAloudOn => 'Passenger messages will be read aloud.';
+  String get drvTripReadAloudOn => '乘客的消息将被朗读。';
 
   @override
-  String get drvTripCurrentTrip => 'Current trip';
+  String get drvTripCurrentTrip => '当前行程';
 
   @override
-  String get drvTripArrived => 'I\'ve arrived';
+  String get drvTripArrived => '我已到达';
 
   @override
-  String get drvTripStartTrip => 'Start trip';
+  String get drvTripStartTrip => '开始行程';
 
   @override
   String drvTripCompleteCollect(String fare) {
-    return 'Complete trip · collect $fare';
+    return '完成行程 · 收取 $fare';
   }
 
   @override
-  String get drvTripMeetTheCar => 'Meet the car';
+  String get drvTripMeetTheCar => '到车辆处会面';
 
   @override
-  String get drvTripHeadToPickup => 'Head to pickup';
+  String get drvTripHeadToPickup => '前往上车地点';
 
   @override
-  String get drvTripWaitingPassenger => 'Waiting for passenger';
+  String get drvTripWaitingPassenger => '等待乘客';
 
   @override
-  String get drvTripDriveToDestination => 'Drive to destination';
+  String get drvTripDriveToDestination => '驶往目的地';
 
   @override
-  String get drvTripOnePassenger => '1 passenger';
+  String get drvTripOnePassenger => '1 位乘客';
 
   @override
   String drvTripPassengers(String count) {
-    return '$count passengers';
+    return '$count 位乘客';
   }
 
   @override
-  String get drvTripAnotherRider => 'another rider';
+  String get drvTripAnotherRider => '另一位乘客';
 
   @override
   String drvTripBookedBy(String name) {
-    return 'Booked by $name';
+    return '由 $name 预订';
   }
 
   @override
   String drvTripMessageName(String name) {
-    return 'Message $name';
+    return '发消息给 $name';
   }
 
   @override
   String drvTripPickupDoor(String door) {
-    return 'Pickup door: $door';
+    return '上车门：$door';
   }
 
   @override
   String drvTripDropDoor(String door) {
-    return 'Drop-off door: $door';
+    return '下车门：$door';
   }
 
   @override
-  String get drvTripParcel => 'Parcel';
+  String get drvTripParcel => '包裹';
 
   @override
-  String get drvTripCargo => 'Cargo';
+  String get drvTripCargo => '货物';
 
   @override
-  String get drvTripPetsRiding => 'Pets riding along';
+  String get drvTripPetsRiding => '携带宠物';
 
   @override
   String drvTripKmDriven(String km) {
-    return '$km km driven';
+    return '已行驶 $km 公里';
   }
 
   @override
-  String get drvTripNavigate => 'Navigate';
+  String get drvTripNavigate => '导航';
 
   @override
-  String get drvTripCancelRide => 'Cancel ride';
+  String get drvTripCancelRide => '取消行程';
 
   @override
-  String get drvTripViewReceipt => 'View receipt';
+  String get drvTripViewReceipt => '查看收据';
 
   @override
   String drvTripBackToRequestsIn(String seconds) {
-    return 'Back to requests ($seconds)';
+    return '返回请求（$seconds）';
   }
 
   @override
-  String get drvTripVoiceRecording =>
-      'VoiceProtection recording. Your passenger sees that it is on.';
+  String get drvTripVoiceRecording => 'VoiceProtection 正在录音。您的乘客可看到它已开启。';
 
   @override
-  String get drvTripEnterCode => 'Enter trip code';
+  String get drvTripEnterCode => '输入行程码';
 
   @override
-  String get drvTripAskCode =>
-      'Ask the passenger for the 4-digit code shown in their app.';
+  String get drvTripAskCode => '请向乘客索取其应用程序中显示的 4 位数代码。';
 
   @override
-  String get drvTripCompleteTrip => 'Complete trip';
+  String get drvTripCompleteTrip => '完成行程';
 
   @override
-  String get drvTripAddCharges =>
-      'Add any tolls or other charges the passenger owes on top of the fare.';
+  String get drvTripAddCharges => '添加乘客在车资之外需支付的过路费或其他费用。';
 
   @override
-  String get drvTripTolls => 'Tolls';
+  String get drvTripTolls => '过路费';
 
   @override
-  String get drvTripOtherCharges => 'Other charges';
+  String get drvTripOtherCharges => '其他费用';
 
   @override
-  String get drvTripChargesFor => 'What are they for?';
+  String get drvTripChargesFor => '用途是什么？';
 
   @override
-  String get drvTripChargesForHint => 'e.g. Parking';
+  String get drvTripChargesForHint => '例如：停车费';
 
   @override
   String drvTripCollectAmount(String amount) {
-    return 'Collect $amount';
+    return '收取 $amount';
   }
 
   @override
-  String get drvTripComplete => 'Complete';
+  String get drvTripComplete => '完成';
 
   @override
-  String get drvTripTripFare => 'Trip fare';
+  String get drvTripTripFare => '行程车资';
 
   @override
   String drvTripOtherChargesNote(String note) {
-    return 'Other charges · $note';
+    return '其他费用 · $note';
   }
 
   @override
-  String get drvTripTotalDue => 'Total due';
+  String get drvTripTotalDue => '应付总额';
 
   @override
-  String get drvTripPaidCoin => 'Paid with GET.coin';
+  String get drvTripPaidCoin => '已用 GET.coin 支付';
 
   @override
-  String get drvTripAddedToWallet => 'Added to your GET.wallet';
+  String get drvTripAddedToWallet => '已存入您的 GET.wallet';
 
   @override
   String drvTripPromo(String code) {
-    return 'Promo $code';
+    return '优惠 $code';
   }
 
   @override
-  String get drvTripPlusDiscount => 'GET.Plus member discount';
+  String get drvTripPlusDiscount => 'GET.Plus 会员折扣';
 
   @override
-  String get drvTripPaidWallet => 'Paid with GET.wallet';
+  String get drvTripPaidWallet => '已用 GET.wallet 支付';
 
   @override
-  String get drvTripCollectFromPassenger => 'Collect from passenger';
+  String get drvTripCollectFromPassenger => '向乘客收取';
 
   @override
-  String get drvTripWaitingPay => 'Waiting for the passenger to pay';
+  String get drvTripWaitingPay => '等待乘客付款';
 
   @override
-  String get drvTripPaidCashConfirm => 'Paid you in cash? Confirm it below.';
+  String get drvTripPaidCashConfirm => '乘客用现金付给您了吗？请在下方确认。';
 
   @override
-  String get drvTripPassengerPaidCash => 'Passenger paid in cash';
+  String get drvTripPassengerPaidCash => '乘客已用现金支付';
 
   @override
   String drvTripConfirmReceived(String amount) {
-    return 'Confirm you received $amount';
+    return '确认您已收到 $amount';
   }
 
   @override
-  String get drvTripCashReceived => 'Cash received';
+  String get drvTripCashReceived => '已收到现金';
 
   @override
-  String get drvTripPaidBusiness => 'Paid by the business account';
+  String get drvTripPaidBusiness => '由企业账户支付';
 
   @override
-  String get drvTripPaid => 'Paid';
+  String get drvTripPaid => '已付款';
 
   @override
-  String get drvTripConfirmCash => 'Confirm cash received';
+  String get drvTripConfirmCash => '确认已收到现金';
 
   @override
-  String get drvTripCancelThisRide => 'Cancel this ride?';
+  String get drvTripCancelThisRide => '取消此行程？';
 
   @override
-  String get drvTripCancelBody =>
-      'The passenger will be told you cancelled. You can\'t cancel once they\'re on board.';
+  String get drvTripCancelBody => '乘客会收到您已取消的通知。乘客上车后便无法取消。';
 
   @override
-  String get drvTripWhyCancel => 'Why are you cancelling?';
+  String get drvTripWhyCancel => '您为什么要取消？';
 
   @override
-  String get drvTripTellUsMore => 'Tell us more';
+  String get drvTripTellUsMore => '告诉我们更多';
 
   @override
-  String get drvVehNewVehicle => 'New vehicle';
+  String get drvVehNewVehicle => '新车辆';
 
   @override
-  String get drvVehRemoveDraftQ => 'Remove this draft?';
+  String get drvVehRemoveDraftQ => '删除此草稿？';
 
   @override
   String drvVehRemovePlateQ(String plate) {
-    return 'Remove $plate?';
+    return '删除 $plate？';
   }
 
   @override
-  String get drvVehRemoveDraftBody =>
-      'This draft vehicle and what you entered for it will be removed. You can add it again later.';
+  String get drvVehRemoveDraftBody => '此草稿车辆及您为其填写的内容将被删除。您之后可以重新添加。';
 
   @override
-  String get drvVehKeep => 'Keep';
+  String get drvVehKeep => '保留';
 
   @override
-  String get drvVehRemove => 'Remove';
+  String get drvVehRemove => '删除';
 
   @override
-  String get drvVehDraftRemoved => 'Draft removed.';
+  String get drvVehDraftRemoved => '草稿已删除。';
 
   @override
   String drvVehPlateRemoved(String plate) {
-    return '$plate removed.';
+    return '$plate 已删除。';
   }
 
   @override
-  String get drvVehCantRemove =>
-      'This vehicle can\'t be removed any more: it has been sent for review or is in use. Contact support if it should go.';
+  String get drvVehCantRemove => '此车辆已无法删除：它已提交审核或正在使用中。如需删除，请联系客服。';
 
   @override
-  String get drvVehAddVehicle => 'Add vehicle';
+  String get drvVehAddVehicle => '添加车辆';
 
   @override
-  String get drvVehMyVehicles => 'My vehicles';
+  String get drvVehMyVehicles => '我的车辆';
 
   @override
-  String get drvVehLoadVehiclesError => 'Could not load your vehicles';
+  String get drvVehLoadVehiclesError => '无法加载您的车辆';
 
   @override
-  String get drvVehTryAgain => 'Try again';
+  String get drvVehTryAgain => '重试';
 
   @override
-  String get drvVehNoVehicles => 'No vehicles yet';
+  String get drvVehNoVehicles => '还没有车辆';
 
   @override
-  String get drvVehNoVehiclesBody =>
-      'Add the vehicle you will drive. An admin reviews it before you can use it.';
+  String get drvVehNoVehiclesBody => '添加您将驾驶的车辆。管理员审核后您才能使用。';
 
   @override
-  String get drvVehDriverRequestOne => '1 driver request';
+  String get drvVehDriverRequestOne => '1 个司机请求';
 
   @override
   String drvVehDriverRequests(String count) {
-    return '$count driver requests';
+    return '$count 个司机请求';
   }
 
   @override
-  String get drvVehDriverRequestsBody =>
-      'Approve or decline drivers added to your vehicles.';
+  String get drvVehDriverRequestsBody => '批准或拒绝添加到您车辆的司机。';
 
   @override
   String drvVehStatus(String status) {
-    return 'Status: $status';
+    return '状态：$status';
   }
 
   @override
   String drvVehDraftNext(String step) {
-    return 'Draft · $step next';
+    return '草稿 · 下一步：$step';
   }
 
   @override
   String drvVehRemoveDraftTooltip(String plate) {
-    return 'Remove draft $plate';
+    return '删除草稿 $plate';
   }
 
   @override
-  String get drvVehAddGrantFirst => 'Add your vehicle grant first.';
+  String get drvVehAddGrantFirst => '请先添加您的车辆注册证。';
 
   @override
-  String get drvVehEnterPlate => 'Enter the plate number';
+  String get drvVehEnterPlate => '输入车牌号码';
 
   @override
   String drvVehGrantWrongPlate(String read, String plate) {
-    return 'This grant is for $read, not $plate. Add the grant for $plate.';
+    return '此注册证属于 $read，而不是 $plate。请添加 $plate 的注册证。';
   }
 
   @override
-  String get drvVehEnterMakeModel =>
-      'Enter the make and model as they are on your grant.';
+  String get drvVehEnterMakeModel => '请按注册证上的内容输入品牌和型号。';
 
   @override
-  String get drvVehUploadAllFirst =>
-      'Please upload every compulsory document before submitting.';
+  String get drvVehUploadAllFirst => '提交前请上传所有必需文件。';
 
   @override
-  String get drvVehKeepOneService =>
-      'Keep at least one service for this vehicle.';
+  String get drvVehKeepOneService => '请为此车辆至少保留一项服务。';
 
   @override
   String drvVehRemoveServiceQ(String service) {
-    return 'Don\'t use this vehicle for $service?';
+    return '不将此车辆用于 $service？';
   }
 
   @override
   String drvVehRemoveServiceBody(String service) {
-    return 'Its $service documents won\'t be asked for. You can add $service back here later.';
+    return '将不会要求提供其 $service 文件。您之后可以在这里重新添加 $service。';
   }
 
   @override
-  String get drvVehCancel => 'Cancel';
+  String get drvVehCancel => '取消';
 
   @override
   String drvVehRemoveService(String service) {
-    return 'Remove $service';
+    return '移除 $service';
   }
 
   @override
-  String get drvVehServicesTitle => 'Services for this vehicle';
+  String get drvVehServicesTitle => '此车辆的服务';
 
   @override
-  String get drvVehServicesBody =>
-      'Take off a service you won\'t use it for: its documents are then not asked for.';
+  String get drvVehServicesBody => '移除您不会使用的服务：将不再要求其文件。';
 
   @override
   String drvVehDocOnlyFor(String document, String services) {
-    return '$document is only needed for $services. You can submit without it: $services stays off for this vehicle until it is uploaded and approved, and you will be asked for it when you go online.';
+    return '$document 仅 $services 需要。您可以不带它提交：在上传并获批之前，此车辆的 $services 将保持关闭，上线时会要求您提供。';
   }
 
   @override
-  String get drvVehAndJoin => ' and ';
+  String get drvVehAndJoin => ' 和 ';
 
   @override
-  String get drvVehRemovedTitle => 'This vehicle was removed';
+  String get drvVehRemovedTitle => '此车辆已被删除';
 
   @override
-  String get drvVehRemovedBody =>
-      'It is no longer on your account. Add your vehicle again or pick another one.';
+  String get drvVehRemovedBody => '它已不在您的账户中。请重新添加您的车辆或选择其他车辆。';
 
   @override
-  String get drvVehLoadVehicleError => 'Could not load the vehicle';
+  String get drvVehLoadVehicleError => '无法加载车辆';
 
   @override
-  String get drvVehAllStepsComplete => 'All steps complete';
+  String get drvVehAllStepsComplete => '所有步骤已完成';
 
   @override
   String drvVehStepOf(String step, String total) {
-    return 'Step $step of $total';
+    return '第 $step 步，共 $total 步';
   }
 
   @override
-  String get drvVehSaveAndContinue => 'Save and continue';
+  String get drvVehSaveAndContinue => '保存并继续';
 
   @override
-  String get drvVehYearColourTitle => 'Year and colour';
+  String get drvVehYearColourTitle => '年份和颜色';
 
   @override
-  String get drvVehYearColourBody => 'As shown on the registration card.';
+  String get drvVehYearColourBody => '与注册卡上显示的一致。';
 
   @override
-  String get drvVehYear => 'Year';
+  String get drvVehYear => '年份';
 
   @override
-  String get drvVehAddingPage1 => 'Adding page 1…';
+  String get drvVehAddingPage1 => '正在添加第 1 页…';
 
   @override
-  String get drvVehAddingPage2 => 'Adding page 2…';
+  String get drvVehAddingPage2 => '正在添加第 2 页…';
 
   @override
-  String get drvVehReadingGrant => 'Reading your grant…';
+  String get drvVehReadingGrant => '正在读取您的注册证…';
 
   @override
-  String get drvVehAddGrant => 'Add your vehicle grant';
+  String get drvVehAddGrant => '添加您的车辆注册证';
 
   @override
   String get drvVehAddGrantBody =>
-      'The vehicle grant (geran kenderaan) or MyJPJ e-VOC. We read the plate, make and model, year and owner from it. If you started registering this vehicle before, you will carry on where you stopped.';
+      '车辆注册证（geran kenderaan）或 MyJPJ e-VOC。我们会从中读取车牌、品牌和型号、年份及车主。如果您之前已开始登记此车辆，将从您上次中断的地方继续。';
 
   @override
-  String get drvVehGrantPhotoHint =>
-      'Take a photo of each page (up to 2) or upload the PDF, in good light so every line can be read.';
+  String get drvVehGrantPhotoHint => '在光线充足的地方拍摄每一页（最多 2 页）或上传 PDF，以便读取每一行。';
 
   @override
-  String get drvVehIsThisPlate => 'Is this your plate?';
+  String get drvVehIsThisPlate => '这是您的车牌吗？';
 
   @override
-  String get drvVehCouldntReadPlate => 'We couldn\'t read the plate';
+  String get drvVehCouldntReadPlate => '无法读取车牌';
 
   @override
-  String get drvVehPlateReadBody =>
-      'Read from your vehicle grant. The make and model come from it too.';
+  String get drvVehPlateReadBody => '读取自您的车辆注册证。品牌和型号也来自注册证。';
 
   @override
-  String get drvVehPlateTypeBody =>
-      'Type the plate number as it is on your grant, or add a clearer photo.';
+  String get drvVehPlateTypeBody => '请按注册证上的内容输入车牌号码，或添加更清晰的照片。';
 
   @override
-  String get drvVehPlateNumber => 'Plate number';
+  String get drvVehPlateNumber => '车牌号码';
 
   @override
-  String get drvVehFromGrant => 'From your vehicle grant';
+  String get drvVehFromGrant => '来自您的车辆注册证';
 
   @override
-  String get drvVehContinue => 'Continue';
+  String get drvVehContinue => '继续';
 
   @override
-  String get drvVehAddGrantAgain => 'Add the grant again';
+  String get drvVehAddGrantAgain => '重新添加注册证';
 
   @override
-  String get drvVehMakeModel => 'Make and model';
+  String get drvVehMakeModel => '品牌和型号';
 
   @override
-  String get drvVehMakeModelNoGrant =>
-      'They come from your vehicle grant. Add it to carry on.';
+  String get drvVehMakeModelNoGrant => '这些来自您的车辆注册证。请添加注册证以继续。';
 
   @override
-  String get drvVehAsOnGrant => 'As on your vehicle grant.';
+  String get drvVehAsOnGrant => '与您的车辆注册证一致。';
 
   @override
-  String get drvVehAsRegistered => 'As registered for this vehicle.';
+  String get drvVehAsRegistered => '与此车辆的登记资料一致。';
 
   @override
-  String get drvVehCouldntReadMakeModel =>
-      'We couldn\'t read them from your grant. Type them as they are on it.';
+  String get drvVehCouldntReadMakeModel => '无法从您的注册证读取。请按注册证上的内容输入。';
 
   @override
-  String get drvVehAddGrantToConfirm => 'Add your grant to confirm it';
+  String get drvVehAddGrantToConfirm => '添加您的注册证以确认';
 
   @override
-  String get drvVehMake => 'Make';
+  String get drvVehMake => '品牌';
 
   @override
-  String get drvVehModel => 'Model';
+  String get drvVehModel => '型号';
 
   @override
-  String get drvVehPhotosTitle => 'Photos of the vehicle';
+  String get drvVehPhotosTitle => '车辆照片';
 
   @override
-  String get drvVehPhotosBody =>
-      'One from each side: front, left, right and back, with the plate readable at the front or back.';
+  String get drvVehPhotosBody => '每一面各一张：正面、左侧、右侧和后面，正面或后面的车牌须清晰可读。';
 
   @override
-  String get drvVehPhotoFront => 'Front';
+  String get drvVehPhotoFront => '正面';
 
   @override
-  String get drvVehPhotoLeft => 'Left';
+  String get drvVehPhotoLeft => '左侧';
 
   @override
-  String get drvVehPhotoRight => 'Right';
+  String get drvVehPhotoRight => '右侧';
 
   @override
-  String get drvVehPhotoBack => 'Back';
+  String get drvVehPhotoBack => '后面';
 
   @override
-  String get drvVehAddAllPhotos => 'Add all four photos';
+  String get drvVehAddAllPhotos => '添加全部四张照片';
 
   @override
-  String get drvVehOwnerTitle => 'Who owns the vehicle?';
+  String get drvVehOwnerTitle => '车主是谁？';
 
   @override
-  String get drvVehOwnerBody =>
-      'The registered owner, as on the registration card.';
+  String get drvVehOwnerBody => '注册车主，与注册卡上一致。';
 
   @override
-  String get drvVehOwnQ => 'Is this your own vehicle?';
+  String get drvVehOwnQ => '这是您自己的车辆吗？';
 
   @override
-  String get drvVehOwnYes => 'It\'s my own vehicle';
+  String get drvVehOwnYes => '是我自己的车辆';
 
   @override
-  String get drvVehOwnNo => 'It\'s someone else\'s';
+  String get drvVehOwnNo => '是别人的';
 
   @override
-  String get drvVehOwnerName => 'Owner\'s name';
+  String get drvVehOwnerName => '车主姓名';
 
   @override
-  String get drvVehOwnerPhone => 'Owner\'s phone';
+  String get drvVehOwnerPhone => '车主电话';
 
   @override
-  String get drvVehOwnerId => 'Owner\'s ID number';
+  String get drvVehOwnerId => '车主身份证号码';
 
   @override
-  String get drvVehSelectOption => 'Select an option to continue';
+  String get drvVehSelectOption => '请选择一个选项以继续';
 
   @override
-  String get drvVehDocsTitle => 'Vehicle documents';
+  String get drvVehDocsTitle => '车辆文件';
 
   @override
-  String get drvVehDocsBody =>
-      'Tap each document to upload it. Every compulsory one is needed before you can submit.';
+  String get drvVehDocsBody => '点击每份文件进行上传。提交前须上传所有必需文件。';
 
   @override
-  String get drvVehVehicleAge => 'Vehicle age';
+  String get drvVehVehicleAge => '车龄';
 
   @override
   String drvVehMadeYear(String year) {
-    return 'Made $year';
+    return '$year 年制造';
   }
 
   @override
-  String get drvVehRequiredDocs => 'Required vehicle documents';
+  String get drvVehRequiredDocs => '所需车辆文件';
 
   @override
-  String get drvVehSubmitForReview => 'Submit for review';
+  String get drvVehSubmitForReview => '提交审核';
 
   @override
-  String get drvVehUploadEveryDoc => 'Upload every compulsory document';
+  String get drvVehUploadEveryDoc => '上传所有必需文件';
 
   @override
-  String get drvVehPermit => 'Permit';
+  String get drvVehPermit => '准证';
 
   @override
-  String get drvVehPermitBody =>
-      'The permits for this vehicle, to show when asked';
+  String get drvVehPermitBody => '此车辆的准证，需要时出示';
 
   @override
-  String get drvVehReuploadHint =>
-      'A rejected or expired document can be uploaded again here.';
+  String get drvVehReuploadHint => '被拒或已过期的文件可在这里重新上传。';
 
   @override
-  String get drvVehDone => 'Done';
+  String get drvVehDone => '完成';
 
   @override
   String drvVehHandBackQ(String plate) {
-    return 'Hand back $plate?';
+    return '交还 $plate？';
   }
 
   @override
-  String get drvVehHandBackBody =>
-      'You stop driving this vehicle, so another assigned driver can take it.';
+  String get drvVehHandBackBody => '您将停止驾驶此车辆，让其他指派的司机可以使用。';
 
   @override
-  String get drvVehHandBack => 'Hand back';
+  String get drvVehHandBack => '交还';
 
   @override
-  String get drvVehCouldntLoadVehicles => 'Couldn\'t load your vehicles';
+  String get drvVehCouldntLoadVehicles => '无法加载您的车辆';
 
   @override
-  String get drvVehLoading => 'Loading…';
+  String get drvVehLoading => '加载中…';
 
   @override
-  String get drvVehRetry => 'Retry';
+  String get drvVehRetry => '重试';
 
   @override
-  String get drvVehPickerNoVehicles =>
-      'No vehicles yet. Add yours, or ask an admin to assign you to one.';
+  String get drvVehPickerNoVehicles => '还没有车辆。请添加您的车辆，或请管理员为您指派一辆。';
 
   @override
-  String get drvVehServices => 'Services';
+  String get drvVehServices => '服务';
 
   @override
-  String get drvVehChange => 'Change';
+  String get drvVehChange => '更换';
 
   @override
-  String get drvVehNoVehicleSelected => 'No vehicle selected';
+  String get drvVehNoVehicleSelected => '未选择车辆';
 
   @override
-  String get drvVehSelect => 'Select';
+  String get drvVehSelect => '选择';
 
   @override
-  String get drvVehDriving => 'Driving';
+  String get drvVehDriving => '正在驾驶';
 
   @override
-  String get drvVehVehicle => 'Vehicle';
+  String get drvVehVehicle => '车辆';
 
   @override
-  String get drvVehChooseVehicle => 'Choose a vehicle';
+  String get drvVehChooseVehicle => '选择车辆';
 
   @override
-  String get drvVehOneDriverAtATime =>
-      'Only one driver can use a vehicle at a time.';
+  String get drvVehOneDriverAtATime => '一辆车同一时间只能由一位司机使用。';
 
   @override
-  String get drvVehSearchPlateModel => 'Search plate or model';
+  String get drvVehSearchPlateModel => '搜索车牌或型号';
 
   @override
-  String get drvVehAddOrFinish => 'Add a vehicle or finish setting one up';
+  String get drvVehAddOrFinish => '添加车辆或完成车辆设置';
 
   @override
-  String get drvVehSetByGetRide => 'Set by GET.ride';
+  String get drvVehSetByGetRide => '由 GET.ride 设定';
 
   @override
-  String get drvVehServiceLabel => 'Vehicle service *';
+  String get drvVehServiceLabel => '车辆服务 *';
 
   @override
   String get drvVehServiceHelper =>
-      'The jobs this vehicle takes. GET.ride checks it at review. When the make & model has a service set by GET.ride, it is filled in for you.';
+      '此车辆可接的订单类型。GET.ride 会在审核时核查。如果该品牌和型号已有 GET.ride 设定的服务，会自动为您填写。';
 
   @override
   String drvVehServiceFromMakeModel(String service) {
-    return '$service · from make & model';
+    return '$service · 根据品牌和型号';
   }
 
   @override
   String drvVehAgeYearsOld(String label, String years) {
-    return '$label: $years years old';
+    return '$label：车龄 $years 年';
   }
 
   @override
-  String get drvVehAgePausedBody =>
-      'You can carry on. The other services work with this vehicle; the paused one turns on when you add a newer vehicle later.';
+  String get drvVehAgePausedBody => '您可以继续。其他服务可使用此车辆；暂停的服务会在您之后添加较新的车辆时开启。';
 
   @override
-  String get drvVehAgeRemindBody =>
-      'We remind you a year before a limit is reached.';
+  String get drvVehAgeRemindBody => '我们会在达到限制前一年提醒您。';
 
   @override
-  String get drvVehPermitsTitle => 'Vehicle permits';
+  String get drvVehPermitsTitle => '车辆准证';
 
   @override
-  String get drvVehPermitsBody =>
-      'You don\'t upload these; we tell you when each one is ready.';
+  String get drvVehPermitsBody => '这些无需您上传；每份准备好时我们会通知您。';
 
   @override
-  String get drvVehDriverRequestsTitle => 'Driver requests';
+  String get drvVehDriverRequestsTitle => '司机请求';
 
   @override
-  String get drvVehNoDriverRequests => 'No driver requests';
+  String get drvVehNoDriverRequests => '没有司机请求';
 
   @override
-  String get drvVehNoDriverRequestsBody =>
-      'When someone is added as a driver of your vehicle, their request appears here for you to approve or decline.';
+  String get drvVehNoDriverRequestsBody => '当有人被添加为您车辆的司机时，其请求会显示在这里，供您批准或拒绝。';
 
   @override
   String drvVehCanNowDriveYours(String name) {
-    return '$name can now drive your vehicle.';
+    return '$name 现在可以驾驶您的车辆。';
   }
 
   @override
   String drvVehCanNowDrivePlate(String name, String plate) {
-    return '$name can now drive $plate.';
+    return '$name 现在可以驾驶 $plate。';
   }
 
   @override
   String drvVehDeclinedDriver(String name) {
-    return 'Declined $name.';
+    return '已拒绝 $name。';
   }
 
   @override
-  String get drvVehNotYourVehicle => 'That vehicle isn\'t registered to you.';
+  String get drvVehNotYourVehicle => '该车辆未登记在您名下。';
 
   @override
-  String get drvVehCouldntSave => 'Couldn\'t save. Try again.';
+  String get drvVehCouldntSave => '无法保存。请重试。';
 
   @override
-  String get drvVehWantsToDriveYours => 'Wants to drive your vehicle';
+  String get drvVehWantsToDriveYours => '想驾驶您的车辆';
 
   @override
   String drvVehWantsToDrive(String vehicle) {
-    return 'Wants to drive $vehicle';
+    return '想驾驶 $vehicle';
   }
 
   @override
-  String get drvVehDecline => 'Decline';
+  String get drvVehDecline => '拒绝';
 
   @override
-  String get drvVehApprove => 'Approve';
+  String get drvVehApprove => '批准';
 
   @override
-  String get drvVehDriverPermit => 'Driver permit';
+  String get drvVehDriverPermit => '驾驶准证';
 
   @override
-  String get drvVehPermitWaiting => 'Your permit is waiting for approval';
+  String get drvVehPermitWaiting => '您的准证正在等待批准';
 
   @override
-  String get drvVehNoPermit => 'No taxi driver permit uploaded';
+  String get drvVehNoPermit => '未上传德士司机准证';
 
   @override
   String get drvVehPermitShowsOnceApproved =>
-      'Your permit shows here, with Start pickup, once an admin approves your partner account.';
+      '管理员批准您的伙伴账户后，您的准证会与\"开始接客\"一起显示在这里。';
 
   @override
-  String get drvVehUpdateDocuments => 'Update documents';
+  String get drvVehUpdateDocuments => '更新文件';
 
   @override
-  String get drvVehDriverPermitCaps => 'DRIVER PERMIT';
+  String get drvVehDriverPermitCaps => '驾驶准证';
 
   @override
-  String get drvVehPermitIntro =>
-      'Review your active permit details below, then start your pickup when you\'re ready to drive.';
+  String get drvVehPermitIntro => '请查看下方您有效准证的资料，准备好驾驶时即可开始接客。';
 
   @override
-  String get drvVehUploadPermitHint =>
-      'Upload your permit with your partner documents to show it here.';
+  String get drvVehUploadPermitHint => '请将您的准证与伙伴文件一起上传，即可在这里显示。';
 
   @override
   String drvVehTaxiPermitCompany(String company) {
-    return 'TAXI DRIVER PERMIT · $company';
+    return '德士司机准证 · $company';
   }
 
   @override
-  String get drvVehVerified => 'VERIFIED';
+  String get drvVehVerified => '已验证';
 
   @override
-  String get drvVehIcNo => 'IC no.';
+  String get drvVehIcNo => '身份证号码';
 
   @override
-  String get drvVehPermitNo => 'Permit no.';
+  String get drvVehPermitNo => '准证号码';
 
   @override
-  String get drvVehClass => 'Class';
+  String get drvVehClass => '级别';
 
   @override
-  String get drvVehValidFrom => 'Valid from';
+  String get drvVehValidFrom => '有效期自';
 
   @override
-  String get drvVehValidTo => 'Valid to';
+  String get drvVehValidTo => '有效期至';
 
   @override
-  String get drvVehAddress => 'Address';
+  String get drvVehAddress => '地址';
 
   @override
-  String get drvVehScanToVerify => 'SCAN TO VERIFY';
+  String get drvVehScanToVerify => '扫描验证';
 
   @override
-  String get drvVehScanBody =>
-      'Authorities can scan this to check your permit number, IC, vehicle and expiry.';
+  String get drvVehScanBody => '执法单位可扫描此码，核查您的准证号码、身份证、车辆和到期日。';
 
   @override
   String drvVehReviewStatus(String status) {
-    return 'Review: $status';
+    return '审核：$status';
   }
 
   @override
-  String get drvVehExpiredDayAgo => 'Expired 1 day ago';
+  String get drvVehExpiredDayAgo => '已过期 1 天';
 
   @override
   String drvVehExpiredDaysAgo(String days) {
-    return 'Expired $days days ago';
+    return '已过期 $days 天';
   }
 
   @override
-  String get drvVehExpiresToday => 'Expires today';
+  String get drvVehExpiresToday => '今天到期';
 
   @override
-  String get drvVehExpiresInDay => 'Expires in 1 day';
+  String get drvVehExpiresInDay => '1 天后到期';
 
   @override
   String drvVehExpiresInDays(String days) {
-    return 'Expires in $days days';
+    return '$days 天后到期';
   }
 
   @override
-  String get drvVehReadyToDrive => 'Ready to drive';
+  String get drvVehReadyToDrive => '准备驾驶';
 
   @override
-  String get drvVehNoVehicleYet => 'No vehicle selected yet';
+  String get drvVehNoVehicleYet => '尚未选择车辆';
 
   @override
   String drvVehDrivingPlate(String plate) {
-    return 'Driving $plate';
+    return '驾驶 $plate';
   }
 
   @override
-  String get drvVehStartPickup => 'Start Pickup';
+  String get drvVehStartPickup => '开始接客';
 
   @override
-  String get drvVehViewPermit => 'View uploaded permit';
+  String get drvVehViewPermit => '查看已上传的准证';
 
   @override
-  String get drvVehMeterDigital => 'Meter Digital';
+  String get drvVehMeterDigital => '数码计价表';
 
   @override
-  String get drvVehIcMismatch => 'IC number mismatch';
+  String get drvVehIcMismatch => '身份证号码不一致';
 
   @override
-  String get drvVehPermitExpired => 'Permit expired';
+  String get drvVehPermitExpired => '准证已过期';
 
   @override
-  String get drvVehVehicleMismatch => 'Vehicle mismatch';
+  String get drvVehVehicleMismatch => '车辆不一致';
 
   @override
-  String get drvVehClose => 'Close';
+  String get drvVehClose => '关闭';
 
   @override
-  String get drvVehChooseVehicleBtn => 'Choose vehicle';
+  String get drvVehChooseVehicleBtn => '选择车辆';
 
   @override
-  String get drvVehMyPermit => 'My permit';
+  String get drvVehMyPermit => '我的准证';
 
   @override
-  String get drvVehLoadPermitsError => 'Could not load your permits';
+  String get drvVehLoadPermitsError => '无法加载您的准证';
 
   @override
-  String get drvVehNoPermits => 'No permits';
+  String get drvVehNoPermits => '没有准证';
 
   @override
-  String get drvVehNoPermitsBody =>
-      'No permit is needed for your vehicle where it is registered.';
+  String get drvVehNoPermitsBody => '您的车辆在其注册地无需准证。';
 
   @override
-  String get drvVehOwnPermits => 'Your own permits';
+  String get drvVehOwnPermits => '您本人的准证';
 
   @override
-  String get drvVehShowOfficer =>
-      'Show it to an enforcement officer when asked.';
+  String get drvVehShowOfficer => '执法人员要求时请出示。';
 
   @override
   String drvVehTemporaryPass(String date) {
-    return 'Temporary pass until $date · no permit shown to passengers';
+    return '临时通行证至 $date · 不向乘客显示准证';
   }
 
   @override
-  String get drvVehContactSupport => 'Contact support';
+  String get drvVehContactSupport => '联系客服';
 
   @override
-  String get drvVehRequestSent =>
-      'Request sent. You\'ll be notified when GET.ride has acted on it.';
+  String get drvVehRequestSent => '请求已发送。GET.ride 处理后会通知您。';
 
   @override
   String drvVehRequestedOn(String date) {
-    return 'Requested on $date · waiting for GET.ride';
+    return '已于 $date 申请 · 等待 GET.ride 处理';
   }
 
   @override
-  String get drvVehRequestPermit => 'Request permit';
+  String get drvVehRequestPermit => '申请准证';
 
   @override
   String drvVehRequestNamed(String permit) {
-    return 'Request $permit';
+    return '申请 $permit';
   }
 
   @override
   String drvVehRequestBody(String permit) {
-    return 'GET.ride will be asked for the $permit. They can give you a temporary exemption or upload the permit. You\'ll be notified.';
+    return '将向 GET.ride 申请 $permit。他们可能给您临时豁免或上传准证。届时会通知您。';
   }
 
   @override
   String drvVehRequestBodyPlate(String permit, String plate) {
-    return 'GET.ride will be asked for the $permit for $plate. They can give you a temporary exemption or upload the permit. You\'ll be notified.';
+    return '将向 GET.ride 申请 $plate 的 $permit。他们可能给您临时豁免或上传准证。届时会通知您。';
   }
 
   @override
-  String get drvVehNoteOptional => 'Note (optional)';
+  String get drvVehNoteOptional => '备注（可选）';
 
   @override
-  String get drvVehSendRequest => 'Send request';
+  String get drvVehSendRequest => '发送请求';
 
   @override
-  String get drvVehNoteExpired => 'expired';
+  String get drvVehNoteExpired => '已过期';
 
   @override
-  String get drvVehNoteBypass => 'bypass';
+  String get drvVehNoteBypass => '豁免';
 
   @override
-  String get drvVehNoteExpiring => 'expiring';
+  String get drvVehNoteExpiring => '即将到期';
 
   @override
-  String get drvVehServicesPage => 'Services';
+  String get drvVehServicesPage => '服务';
 
   @override
-  String get drvVehNoDeliveryServices => 'No delivery services for this car.';
+  String get drvVehNoDeliveryServices => '此车辆没有配送服务。';
 
   @override
-  String get drvVehNoRideServices => 'No ride services for this car.';
+  String get drvVehNoRideServices => '此车辆没有载客服务。';
 
   @override
   String drvVehPremiumCanTake(String service) {
-    return 'You can take $service requests';
+    return '您可以接 $service 请求';
   }
 
   @override
   String drvVehPremiumNotYet(String service) {
-    return 'You don\'t qualify for $service yet';
+    return '您暂不符合 $service 资格';
   }
 
   @override
   String drvVehPremiumMeetsRules(String service) {
-    return 'Your car, rating and trips meet the $service rules here.';
+    return '您的车辆、评分和行程符合此处的 $service 规定。';
   }
 
   @override
   String drvVehPremiumNoRules(String service) {
-    return 'No $service rules apply here.';
+    return '此处没有 $service 规定。';
   }
 
   @override
-  String get drvVehChangeCar => 'Change car';
+  String get drvVehChangeCar => '更换车辆';
 
   @override
   String drvVehUploadDoc(String document) {
-    return 'Upload $document';
+    return '上传 $document';
   }
 
   @override
   String drvVehLockUntil(String lock, String date) {
-    return '$lock until $date';
+    return '$lock，至 $date';
   }
 
   @override
-  String get drvVehChooseCarTitle => 'Choose the car you are driving';
+  String get drvVehChooseCarTitle => '选择您正在驾驶的车辆';
 
   @override
-  String get drvVehChooseCarBody =>
-      'Services are kept for each car. Choose one to see what it can take.';
+  String get drvVehChooseCarBody => '服务按每辆车分别保存。选择一辆查看它可以接哪些订单。';
 
   @override
-  String get drvVehChooseCar => 'Choose a car';
+  String get drvVehChooseCar => '选择车辆';
 
   @override
-  String get drvVehCouldntDoThat => 'Couldn\'t do that. Try again.';
+  String get drvVehCouldntDoThat => '操作失败。请重试。';
 
   @override
-  String get drvVehStandGroups => 'Stand groups';
+  String get drvVehStandGroups => '站点群组';
 
   @override
   String get drvVehStandGroupsIntro =>
-      'Taxi stands, hotels, malls and terminals send their customers to the drivers of a group. Ask to join the ones where you work; you get their orders once approved.';
+      '德士站、酒店、商场和车站会将顾客派给群组内的司机。申请加入您工作地点的群组；获批后即可接收他们的订单。';
 
   @override
-  String get drvVehNoGroups => 'No groups to join yet';
+  String get drvVehNoGroups => '暂无可加入的群组';
 
   @override
-  String get drvVehSearchGroups => 'Search groups';
+  String get drvVehSearchGroups => '搜索群组';
 
   @override
   String drvVehWaitingFor(String approver) {
-    return 'Waiting for $approver.';
+    return '等待 $approver。';
   }
 
   @override
-  String get drvVehAskedToJoin => 'Asked to join';
+  String get drvVehAskedToJoin => '已申请加入';
 
   @override
-  String get drvVehAskToJoin => 'Ask to join';
+  String get drvVehAskToJoin => '申请加入';
 
   @override
-  String get drvVehRequestWithdrawn => 'Request withdrawn';
+  String get drvVehRequestWithdrawn => '请求已撤回';
 
   @override
-  String get drvVehWithdraw => 'Withdraw';
+  String get drvVehWithdraw => '撤回';
 
   @override
-  String get drvVehLeftGroup => 'Left the group';
+  String get drvVehLeftGroup => '已退出群组';
 
   @override
-  String get drvVehLeave => 'Leave';
+  String get drvVehLeave => '退出';
 
   @override
-  String get drvCityPostWhereStarts => 'Where the trip starts';
+  String get drvCityPostWhereStarts => '行程起点';
 
   @override
-  String get drvCityPostWhereEnds => 'Where the trip ends';
+  String get drvCityPostWhereEnds => '行程终点';
 
   @override
-  String get drvCityPostNoRoad =>
-      'Couldn\'t find a road between them. Pick the places again.';
+  String get drvCityPostNoRoad => '找不到两地之间的道路。请重新选择地点。';
 
   @override
-  String get drvCityPostTimeToLeave => 'Time to leave';
+  String get drvCityPostTimeToLeave => '出发时间';
 
   @override
-  String get drvCityPostMeetingPoint => 'Meeting point';
+  String get drvCityPostMeetingPoint => '集合点';
 
   @override
   String drvCityPostWhenAtPlace(String place) {
-    return 'When you are at $place';
+    return '当您在 $place 时';
   }
 
   @override
-  String get drvCityPostPointLimit =>
-      'A meeting point is up to 4 hours after leaving.';
+  String get drvCityPostPointLimit => '集合点须在出发后 4 小时内。';
 
   @override
-  String get drvCityPostPickEnds => 'Pick where the trip starts and ends.';
+  String get drvCityPostPickEnds => '选择行程的起点和终点。';
 
   @override
-  String get drvCityPostPickAgain => 'Pick the places again.';
+  String get drvCityPostPickAgain => '重新选择地点。';
 
   @override
-  String get drvCityPostPickDay => 'Pick the day you leave.';
+  String get drvCityPostPickDay => '选择出发日期。';
 
   @override
-  String get drvCityPostLeadTime => 'Leave at least 1 hour from now.';
+  String get drvCityPostLeadTime => '出发时间须至少在 1 小时后。';
 
   @override
   String drvCityPostAheadDays(String days) {
-    return 'Post up to $days days ahead.';
+    return '最多可提前 $days 天发布。';
   }
 
   @override
-  String get drvCityPostAddPointProblem => 'Add a meeting point.';
+  String get drvCityPostAddPointProblem => '添加集合点。';
 
   @override
-  String get drvCityPostPriceSeatProblem => 'Price a seat.';
+  String get drvCityPostPriceSeatProblem => '设定座位价格。';
 
   @override
-  String get drvCityPostRepeatUntilProblem => 'Pick the last day to repeat.';
+  String get drvCityPostRepeatUntilProblem => '选择最后一次重复的日期。';
 
   @override
   String drvCityPostPostedMany(String count) {
-    return 'Posted $count trips.';
+    return '已发布 $count 趟行程。';
   }
 
   @override
   String drvCityPostSkipped(String count) {
-    return '$count skipped: you had another trip then.';
+    return '已跳过 $count 趟：您当时已有其他行程。';
   }
 
   @override
-  String get drvCityPostPosted =>
-      'Trip posted. Riders can book your seats now.';
+  String get drvCityPostPosted => '行程已发布。乘客现在可以预订您的座位。';
 
   @override
-  String get drvCityPostPick => 'Pick';
+  String get drvCityPostPick => '选择';
 
   @override
-  String get drvCityPostATrip => 'Post a trip';
+  String get drvCityPostATrip => '发布行程';
 
   @override
-  String get drvCityPostFromCity => 'From city';
+  String get drvCityPostFromCity => '出发城市';
 
   @override
-  String get drvCityPostToCity => 'To city';
+  String get drvCityPostToCity => '到达城市';
 
   @override
-  String get drvCityPostCantPost => 'Can\'t post this trip';
+  String get drvCityPostCantPost => '无法发布此行程';
 
   @override
-  String get drvCityPostLeaving => 'Leaving';
+  String get drvCityPostLeaving => '出发';
 
   @override
-  String get drvCityPostDate => 'Date';
+  String get drvCityPostDate => '日期';
 
   @override
-  String get drvCityPostMeetingPoints => 'Meeting points';
+  String get drvCityPostMeetingPoints => '集合点';
 
   @override
   String drvCityPostPointAfter(String minutes, String place) {
-    return '+$minutes min  $place';
+    return '+$minutes 分钟  $place';
   }
 
   @override
   String drvCityPostRemovePlace(String place) {
-    return 'Remove $place';
+    return '移除 $place';
   }
 
   @override
-  String get drvCityPostAddPoint => 'Add a meeting point';
+  String get drvCityPostAddPoint => '添加集合点';
 
   @override
-  String get drvCityPostWomenOnly => 'Women only';
+  String get drvCityPostWomenOnly => '仅限女性';
 
   @override
-  String get drvCityPostRepeat => 'Repeat this trip';
+  String get drvCityPostRepeat => '重复此行程';
 
   @override
-  String get drvCityPostLastDay => 'Last day';
+  String get drvCityPostLastDay => '最后一天';
 
   @override
   String drvCityPostRepeatHelper(String weeks, String trips) {
-    return 'Up to $weeks weeks; $trips trips';
+    return '最多 $weeks 周；$trips 趟行程';
   }
 
   @override
-  String get drvCityPostTakeParcels => 'Take parcels in the boot';
+  String get drvCityPostTakeParcels => '在后备箱载包裹';
 
   @override
-  String get drvCityPostParcelSlots => 'Parcel slots';
+  String get drvCityPostParcelSlots => '包裹名额';
 
   @override
   String drvCityPostUpTo(String count) {
-    return 'Up to $count';
+    return '最多 $count';
   }
 
   @override
-  String get drvCityPostPriceParcel => 'Price a parcel';
+  String get drvCityPostPriceParcel => '包裹价格';
 
   @override
   String drvCityPostMoneyRange(String low, String high) {
-    return '$low to $high';
+    return '$low 至 $high';
   }
 
   @override
-  String get drvCityPostInstant => 'Instant booking';
+  String get drvCityPostInstant => '即时预订';
 
   @override
-  String get drvCityPostIApprove => 'I approve riders';
+  String get drvCityPostIApprove => '由我批准乘客';
 
   @override
-  String get drvCityPostInstantFixed => 'Riders book at once here.';
+  String get drvCityPostInstantFixed => '乘客可在此直接预订。';
 
   @override
-  String get drvCityPostApproveFixed => 'You approve each rider here.';
+  String get drvCityPostApproveFixed => '您在此逐一批准乘客。';
 
   @override
-  String get drvCityPostFreeSeats => 'Free seats';
+  String get drvCityPostFreeSeats => '空座位';
 
   @override
-  String get drvCityPostSeatsHint => 'Up to the seats in your car';
+  String get drvCityPostSeatsHint => '最多为您车内的座位数';
 
   @override
-  String get drvCityPostPriceSeat => 'Price a seat';
+  String get drvCityPostPriceSeat => '座位价格';
 
   @override
-  String get drvCityPostLuggage => 'Luggage room';
+  String get drvCityPostLuggage => '行李空间';
 
   @override
-  String get drvCityPostSmallBags => 'Small bags only';
+  String get drvCityPostSmallBags => '仅限小包';
 
   @override
-  String get drvCityPostSuitcase => '1 suitcase each';
+  String get drvCityPostSuitcase => '每人 1 个行李箱';
 
   @override
-  String get drvCityPostIfFull => 'If every seat is booked';
+  String get drvCityPostIfFull => '如果所有座位都被预订';
 
   @override
-  String get drvCityLess => 'Less';
+  String get drvCityLess => '减少';
 
   @override
-  String get drvCityMore => 'More';
+  String get drvCityMore => '增加';
 
   @override
-  String get drvCityPostSellTitle => 'Post a trip and sell seats';
+  String get drvCityPostSellTitle => '发布行程并出售座位';
 
   @override
-  String get drvCityPostSellBody =>
-      'Going to another city anyway? Post the trip; riders book seats and pay per seat.';
+  String get drvCityPostSellBody => '反正要去另一个城市？发布行程吧；乘客预订座位并按座位付费。';
 
   @override
-  String get drvCityNoPostedTitle => 'No posted trips yet';
+  String get drvCityNoPostedTitle => '还没有已发布的行程';
 
   @override
-  String get drvCityNoPostedBody =>
-      'Your posted trips and their riders show here.';
+  String get drvCityNoPostedBody => '您发布的行程及其乘客会显示在这里。';
 
   @override
   String drvCityRequestCountOne(String count) {
-    return '$count request';
+    return '$count 个请求';
   }
 
   @override
   String drvCityRequestCountMany(String count) {
-    return '$count requests';
+    return '$count 个请求';
   }
 
   @override
@@ -3940,70 +3790,67 @@ class AppLocalizationsZh extends AppLocalizations {
     String total,
     String price,
   ) {
-    return '$when · $booked of $total seats booked · $price a seat';
+    return '$when · 已预订 $booked/$total 个座位 · 每座 $price';
   }
 
   @override
-  String get drvCitySeatDeclineTitle => 'Decline this request?';
+  String get drvCitySeatDeclineTitle => '拒绝此请求？';
 
   @override
   String drvCitySeatDeclineBody(String rider) {
-    return '$rider is told, and any fare held goes back to them.';
+    return '会通知 $rider，已冻结的车资将退还给对方。';
   }
 
   @override
-  String get drvCityKeep => 'Keep';
+  String get drvCityKeep => '保留';
 
   @override
-  String get drvCityDecline => 'Decline';
+  String get drvCityDecline => '拒绝';
 
   @override
-  String get drvCitySeatTripFinished =>
-      'Trip finished. In-app fares are paid to you less commission.';
+  String get drvCitySeatTripFinished => '行程已完成。应用内车资扣除佣金后支付给您。';
 
   @override
-  String get drvCityCancelTitle => 'Cancel this trip?';
+  String get drvCityCancelTitle => '取消此行程？';
 
   @override
-  String get drvCityCancelNoRider =>
-      'No rider is booked yet. Requests waiting are declined.';
+  String get drvCityCancelNoRider => '还没有乘客预订。待处理的请求将被拒绝。';
 
   @override
   String drvCityCancelBookingsOne(String count) {
-    return '$count booking is cancelled and the riders told. The give-up fee of each rider\'s region may apply to you, once for each.';
+    return '$count 个预订已取消并已通知乘客。您可能需按每位乘客所在地区支付放弃费，每人一次。';
   }
 
   @override
   String drvCityCancelBookingsMany(String count) {
-    return '$count bookings are cancelled and the riders told. The give-up fee of each rider\'s region may apply to you, once for each.';
+    return '$count 个预订已取消并已通知乘客。您可能需按每位乘客所在地区支付放弃费，每人一次。';
   }
 
   @override
-  String get drvCityCancelSeries =>
-      'Also cancel the later trips of this repeat';
+  String get drvCityCancelSeries => '同时取消此重复行程的后续行程';
 
   @override
-  String get drvCityKeepTrip => 'Keep trip';
+  String get drvCityKeepTrip => '保留行程';
 
   @override
-  String get drvCityCancelTrip => 'Cancel trip';
+  String get drvCityCancelTrip => '取消行程';
 
   @override
   String drvCityCancelledFees(String amount) {
-    return 'Trip cancelled. Give-up fees of $amount were charged.';
+    return '行程已取消。已收取 $amount 的放弃费。';
   }
 
   @override
-  String get drvCityCancelledTold => 'Trip cancelled. The riders were told.';
+  String get drvCityCancelledTold => '行程已取消。已通知乘客。';
 
   @override
-  String get drvCityNoPhone => 'The rider\'s phone number isn\'t available.';
+  String get drvCityNoPhone => '无法获取乘客的电话号码。';
 
   @override
-  String get drvCityYourPostedTrip => 'Your posted trip';
+  String get drvCityYourPostedTrip => '您发布的行程';
 
   @override
-  String get drvCityTripNotFound => 'Trip not found';
+  String get drvCityTripNotFound => '找不到行程';
 
   @override
   String drvCitySeatTripLine(
@@ -4012,741 +3859,716 @@ class AppLocalizationsZh extends AppLocalizations {
     String price,
     String mode,
   ) {
-    return '$booked of $total seats booked · $price a seat · $mode';
+    return '已预订 $booked/$total 个座位 · 每座 $price · $mode';
   }
 
   @override
-  String get drvCityModeInstant => 'instant';
+  String get drvCityModeInstant => '即时';
 
   @override
-  String get drvCityModeApprove => 'you approve';
+  String get drvCityModeApprove => '由您批准';
 
   @override
-  String get drvCityRequests => 'Requests';
+  String get drvCityRequests => '请求';
 
   @override
-  String get drvCityNoPassengers => 'No passengers yet';
+  String get drvCityNoPassengers => '还没有乘客';
 
   @override
-  String get drvCityPassengers => 'Passengers';
+  String get drvCityPassengers => '乘客';
 
   @override
   String drvCityParcelTo(String name) {
-    return 'To: $name';
+    return '收件人：$name';
   }
 
   @override
-  String get drvCityChat => 'Chat';
+  String get drvCityChat => '聊天';
 
   @override
-  String get drvCityCall => 'Call';
+  String get drvCityCall => '拨打';
 
   @override
-  String get drvCityStartTrip => 'Start trip';
+  String get drvCityStartTrip => '开始行程';
 
   @override
-  String get drvCityFinishTrip => 'Finish trip';
+  String get drvCityFinishTrip => '结束行程';
 
   @override
   String drvCityAnswerWithin(String time) {
-    return 'answer within $time';
+    return '请在 $time 内回复';
   }
 
   @override
-  String get drvCityApprove => 'Approve';
+  String get drvCityApprove => '批准';
 
   @override
-  String get drvCityTripRequest => 'Trip request';
+  String get drvCityTripRequest => '行程请求';
 
   @override
-  String get drvCityTripDone => 'Trip done';
+  String get drvCityTripDone => '行程已完成';
 
   @override
-  String get drvCityYourTrip => 'Your trip';
+  String get drvCityYourTrip => '您的行程';
 
   @override
-  String get drvCityGoneTitle => 'This request is no longer open';
+  String get drvCityGoneTitle => '此请求已不再开放';
 
   @override
-  String get drvCityGoneBody =>
-      'Another driver was picked, or the rider cancelled it.';
+  String get drvCityGoneBody => '已选择其他司机，或乘客已取消。';
 
   @override
   String drvCityNote(String note) {
-    return 'Note: $note';
+    return '备注：$note';
   }
 
   @override
   String drvCityFixedFareLine(String amount) {
-    return 'Fixed fare $amount on this route.';
+    return '此路线固定车资 $amount。';
   }
 
   @override
   String drvCityOfferBetween(String low, String high) {
-    return 'Offer between $low and $high.';
+    return '出价范围 $low 至 $high。';
   }
 
   @override
-  String get drvCityRidersFare => 'Rider\'s fare';
+  String get drvCityRidersFare => '乘客车资';
 
   @override
-  String get drvCityUploadPermit => 'Upload permit';
+  String get drvCityUploadPermit => '上传准证';
 
   @override
-  String get drvCityAddDate => 'Add date';
+  String get drvCityAddDate => '添加日期';
 
   @override
   String drvCityAtKeep(String keep) {
-    return 'At $keep.';
+    return '$keep。';
   }
 
   @override
   String drvCityCanLeaveAt(String time) {
-    return 'You can leave at $time.';
+    return '您可以在 $time 出发。';
   }
 
   @override
-  String get drvCityWithdrawOffer => 'Withdraw offer';
+  String get drvCityWithdrawOffer => '撤回出价';
 
   @override
-  String get drvCityChangeOffer => 'Change offer';
+  String get drvCityChangeOffer => '更改出价';
 
   @override
-  String get drvCityMakeOffer => 'Make offer';
+  String get drvCityMakeOffer => '出价';
 
   @override
   String drvCityAccept(String amount) {
-    return 'Accept $amount';
+    return '接受 $amount';
   }
 
   @override
-  String get drvCityYourOffer => 'Your offer';
+  String get drvCityYourOffer => '您的出价';
 
   @override
   String drvCityLowerBy(String amount) {
-    return 'Lower by $amount';
+    return '降低 $amount';
   }
 
   @override
   String drvCityRaiseBy(String amount) {
-    return 'Raise by $amount';
+    return '提高 $amount';
   }
 
   @override
-  String get drvCityFixedFareRoute => 'This route has a fixed fare.';
+  String get drvCityFixedFareRoute => '此路线为固定车资。';
 
   @override
   String drvCityDiffOnRiders(String diff, String fare) {
-    return '$diff on the rider\'s $fare';
+    return '比乘客的 $fare $diff';
   }
 
   @override
-  String get drvCityWhenLeave => 'When can you leave?';
+  String get drvCityWhenLeave => '您什么时候可以出发？';
 
   @override
-  String get drvCityFlexible =>
-      'The rider is fine with 30 minutes either side.';
+  String get drvCityFlexible => '乘客可接受前后 30 分钟。';
 
   @override
-  String get drvCityExactTime => 'The rider needs this exact time.';
+  String get drvCityExactTime => '乘客需要准时在这个时间。';
 
   @override
   String drvCitySendOffer(String amount) {
-    return 'Send offer $amount';
+    return '发送出价 $amount';
   }
 
   @override
-  String get drvCityDrivingSinceSaved =>
-      'Saved. Routes that need more years of driving open as you reach them.';
+  String get drvCityDrivingSinceSaved => '已保存。需要更多驾龄的路线会在您达到要求时开放。';
 
   @override
-  String get drvCityDrivingSinceTitle => 'When did you start driving?';
+  String get drvCityDrivingSinceTitle => '您什么时候开始驾驶？';
 
   @override
-  String get drvCityDrivingSinceBody =>
-      'The date your driving licence was first issued. You can set it once; support can change it.';
+  String get drvCityDrivingSinceBody => '您的驾照首次签发日期。只能设置一次；客服可以更改。';
 
   @override
-  String get drvCityLicenceIssued => 'Licence first issued';
+  String get drvCityLicenceIssued => '驾照首次签发';
 
   @override
-  String get drvCityDateNotFuture => 'The date can\'t be in the future';
+  String get drvCityDateNotFuture => '日期不能是未来';
 
   @override
-  String get drvCityNotNow => 'Not now';
+  String get drvCityNotNow => '暂不';
 
   @override
-  String get drvCitySave => 'Save';
+  String get drvCitySave => '保存';
 
   @override
-  String get drvCityCompleteTitle => 'Complete this trip?';
+  String get drvCityCompleteTitle => '完成此行程？';
 
   @override
   String drvCityCollectCash(String amount) {
-    return 'Collect $amount in cash from the rider first.';
+    return '请先向乘客收取 $amount 现金。';
   }
 
   @override
-  String get drvCityAtDropOff => 'The rider is at the drop-off.';
+  String get drvCityAtDropOff => '乘客已到达下车地点。';
 
   @override
-  String get drvCityNotYet => 'Not yet';
+  String get drvCityNotYet => '还没';
 
   @override
-  String get drvCityCompleteTrip => 'Complete trip';
+  String get drvCityCompleteTrip => '完成行程';
 
   @override
   String drvCityMarkedCollected(String amount) {
-    return 'Marked collected: $amount is charged to your GET.credit, as you hold it in cash.';
+    return '已标记为已收款：由于现金在您手上，$amount 将从您的 GET.credit 扣除。';
   }
 
   @override
-  String get drvCityNothingToCollect =>
-      'Nothing left to collect: the rider has already paid it.';
+  String get drvCityNothingToCollect => '无需再收款：乘客已付款。';
 
   @override
   String drvCityGiveUpFee(String amount) {
-    return 'You pay $amount from your GET wallet for giving it up now.';
+    return '现在放弃，您需从 GET wallet 支付 $amount。';
   }
 
   @override
-  String get drvCityNoFee => 'There is no fee.';
+  String get drvCityNoFee => '无需费用。';
 
   @override
-  String get drvCityGivenUp =>
-      'Trip given up. The rider can pick another driver.';
+  String get drvCityGivenUp => '已放弃行程。乘客可以选择其他司机。';
 
   @override
-  String get drvCityOnWay => 'On your way to the pickup';
+  String get drvCityOnWay => '正在前往上车地点';
 
   @override
-  String get drvCityRiderOnBoard => 'Rider on board';
+  String get drvCityRiderOnBoard => '乘客已上车';
 
   @override
-  String get drvCityBookedStatus => 'Booked';
+  String get drvCityBookedStatus => '已预订';
 
   @override
   String drvCityBannerLine(String ref, String keep) {
-    return 'Booking $ref · whole car · $keep';
+    return '预订 $ref · 包车 · $keep';
   }
 
   @override
-  String get drvCityPickupAtAddress => 'Pickup at the address';
+  String get drvCityPickupAtAddress => '在地址接客';
 
   @override
-  String get drvCityCollected => 'Collected';
+  String get drvCityCollected => '已收款';
 
   @override
-  String get drvCityNavigateDrop => 'Navigate to drop-off';
+  String get drvCityNavigateDrop => '导航至下车地点';
 
   @override
-  String get drvCityNavigatePickup => 'Navigate to pickup';
+  String get drvCityNavigatePickup => '导航至上车地点';
 
   @override
-  String get drvCityCantMakeIt => 'Can\'t make it?';
+  String get drvCityCantMakeIt => '来不了吗？';
 
   @override
-  String get drvCityGiveUpHint =>
-      'Give the trip up before the time to leave. It goes back to drivers in the area.';
+  String get drvCityGiveUpHint => '请在出发时间前放弃行程。行程会重新派给该地区的司机。';
 
   @override
-  String get drvCityGiveUpTrip => 'Give up trip';
+  String get drvCityGiveUpTrip => '放弃行程';
 
   @override
-  String get drvCityGiveUpTitle => 'Give up this trip?';
+  String get drvCityGiveUpTitle => '放弃此行程？';
 
   @override
   String drvCityGiveUpBody(String fee) {
-    return 'The request goes back to drivers in the area so the rider can pick another, and the rider is told. $fee';
+    return '请求将重新派给该地区的司机，让乘客可以另选一位，并会通知乘客。$fee';
   }
 
   @override
-  String get drvCityWhyOptional => 'Why? (optional)';
+  String get drvCityWhyOptional => '为什么？（可选）';
 
   @override
-  String get drvCityTripCompleted => 'Trip completed';
+  String get drvCityTripCompleted => '行程已完成';
 
   @override
   String drvCityDoneCash(String ref, String amount) {
-    return 'Booking $ref · $amount in cash';
+    return '预订 $ref · 现金 $amount';
   }
 
   @override
   String drvCityDoneApp(String ref, String amount) {
-    return 'Booking $ref · $amount in the app';
+    return '预订 $ref · 应用内 $amount';
   }
 
   @override
   String drvCityDoneCommission(String commission, String keep) {
-    return 'Commission $commission, you keep $keep';
+    return '佣金 $commission，您得 $keep';
   }
 
   @override
   String drvCityBookingRef(String ref) {
-    return 'Booking $ref';
+    return '预订 $ref';
   }
 
   @override
-  String get drvCityRiderRated => 'The rider rated you';
+  String get drvCityRiderRated => '乘客为您评分了';
 
   @override
-  String get drvCityTitle => 'City to City';
+  String get drvCityTitle => '城际';
 
   @override
-  String get drvCityBlockedTitle => 'You can\'t take City to City trips yet';
+  String get drvCityBlockedTitle => '您暂时无法接城际行程';
 
   @override
-  String get drvCitySkipNoPenalty => 'Skip any request: no penalty';
+  String get drvCitySkipNoPenalty => '可跳过任何请求：无罚款';
 
   @override
-  String get drvCityNoRequestsTitle => 'No City to City requests right now';
+  String get drvCityNoRequestsTitle => '目前没有城际请求';
 
   @override
-  String get drvCityNoRequestsBody =>
-      'Requests from your service area show here as riders send them.';
+  String get drvCityNoRequestsBody => '乘客发出请求后，来自您服务地区的请求会显示在这里。';
 
   @override
   String drvCityPickupArea(String place) {
-    return 'Pickup: $place';
+    return '上车：$place';
   }
 
   @override
   String drvCityDropArea(String place) {
-    return 'Drop-off: $place';
+    return '下车：$place';
   }
 
   @override
-  String get drvCityWithdraw => 'Withdraw';
+  String get drvCityWithdraw => '撤回';
 
   @override
-  String get drvCityPickATime => 'Pick a time';
+  String get drvCityPickATime => '选择时间';
 
   @override
   String drvCityOfferAmount(String amount) {
-    return 'Offer $amount';
+    return '出价 $amount';
   }
 
   @override
-  String get drvCityRouteTo => 'to';
+  String get drvCityRouteTo => '至';
 
   @override
-  String get drvCityDrivingSinceCard =>
-      'Most routes need a few years of driving. Add when your licence was first issued.';
+  String get drvCityDrivingSinceCard => '大多数路线需要数年驾龄。请添加您驾照的首次签发日期。';
 
   @override
-  String get drvCityNoTripsTitle => 'No City to City trips yet';
+  String get drvCityNoTripsTitle => '还没有城际行程';
 
   @override
-  String get drvCityNoTripsBody =>
-      'Offer on a request. When the rider picks you, the trip shows here.';
+  String get drvCityNoTripsBody => '对请求出价。乘客选择您后，行程会显示在这里。';
 
   @override
-  String get drvCityToday => 'Today';
+  String get drvCityToday => '今天';
 
   @override
-  String get drvCityBookedHeading => 'Booked';
+  String get drvCityBookedHeading => '已预订';
 
   @override
-  String get drvCityOfferedHeading => 'Offered';
+  String get drvCityOfferedHeading => '已出价';
 
   @override
-  String get drvCityOfferedTag => 'Offered';
+  String get drvCityOfferedTag => '已出价';
 
   @override
-  String get drvCityDoneHeading => 'Done';
+  String get drvCityDoneHeading => '已结束';
 
   @override
-  String get drvCityCarPlateNote =>
-      'Riders see your car and plate once booked.';
+  String get drvCityCarPlateNote => '预订后，乘客可看到您的车辆和车牌。';
 
   @override
-  String get drvCityCardSub => 'Whole-car trips to other cities';
+  String get drvCityCardSub => '包车前往其他城市';
 
   @override
   String drvCityNextTrip(String route, String when) {
-    return 'Next: $route, $when';
+    return '下一趟：$route，$when';
   }
 
   @override
-  String get drvMoneyEarnings => 'Earnings';
+  String get drvMoneyEarnings => '收入';
 
   @override
-  String get drvMoneyStatements => 'Statements';
+  String get drvMoneyStatements => '结单';
 
   @override
-  String get drvMoneyMyRatings => 'My ratings';
+  String get drvMoneyMyRatings => '我的评分';
 
   @override
-  String get drvMoneyExportTodayCsv => 'Export today as CSV';
+  String get drvMoneyExportTodayCsv => '将今天导出为 CSV';
 
   @override
-  String get drvMoneyExportWeekCsv => 'Export this week as CSV';
+  String get drvMoneyExportWeekCsv => '将本周导出为 CSV';
 
   @override
-  String get drvMoneyExportMonthCsv => 'Export this month as CSV';
+  String get drvMoneyExportMonthCsv => '将本月导出为 CSV';
 
   @override
-  String get drvMoneyPeriodToday => 'Today';
+  String get drvMoneyPeriodToday => '今天';
 
   @override
-  String get drvMoneyPeriodThisWeek => 'This week';
+  String get drvMoneyPeriodThisWeek => '本周';
 
   @override
-  String get drvMoneyPeriodThisMonth => 'This month';
+  String get drvMoneyPeriodThisMonth => '本月';
 
   @override
-  String get drvMoneyPeriodWeekShort => 'Week';
+  String get drvMoneyPeriodWeekShort => '周';
 
   @override
-  String get drvMoneyPeriodMonthShort => 'Month';
+  String get drvMoneyPeriodMonthShort => '月';
 
   @override
-  String get drvMoneyNoCompletedTrips => 'No completed trips';
+  String get drvMoneyNoCompletedTrips => '没有已完成的行程';
 
   @override
-  String get drvMoneyNoCompletedTripsMessage =>
-      'Trips you complete in this period show up here.';
+  String get drvMoneyNoCompletedTripsMessage => '您在此期间完成的行程会显示在这里。';
 
   @override
-  String get drvMoneyByDay => 'By day';
+  String get drvMoneyByDay => '按日';
 
   @override
-  String get drvMoneyOneTrip => '1 trip';
+  String get drvMoneyOneTrip => '1 趟行程';
 
   @override
   String drvMoneyTrips(String count) {
-    return '$count trips';
+    return '$count 趟行程';
   }
 
   @override
   String drvMoneyKm(String km) {
-    return '$km km';
+    return '$km 公里';
   }
 
   @override
   String drvMoneyCommissionAmount(String amount) {
-    return 'commission $amount';
+    return '佣金 $amount';
   }
 
   @override
-  String get drvMoneyTripHistory => 'Trip history and receipts';
+  String get drvMoneyTripHistory => '行程记录和收据';
 
   @override
-  String get drvMoneyNoTripsToExportToday =>
-      'No completed trips today to export.';
+  String get drvMoneyNoTripsToExportToday => '今天没有已完成的行程可导出。';
 
   @override
-  String get drvMoneyNoTripsToExportWeek =>
-      'No completed trips this week to export.';
+  String get drvMoneyNoTripsToExportWeek => '本周没有已完成的行程可导出。';
 
   @override
-  String get drvMoneyNoTripsToExportMonth =>
-      'No completed trips this month to export.';
+  String get drvMoneyNoTripsToExportMonth => '本月没有已完成的行程可导出。';
 
   @override
-  String get drvMoneyDownloaded => 'Downloaded.';
+  String get drvMoneyDownloaded => '已下载。';
 
   @override
-  String get drvMoneyCsvCopied =>
-      'Couldn\'t open sharing; the CSV is on your clipboard.';
+  String get drvMoneyCsvCopied => '无法打开分享；CSV 已复制到剪贴板。';
 
   @override
-  String get drvMoneyCsvFailed => 'Couldn\'t export the CSV.';
+  String get drvMoneyCsvFailed => '无法导出 CSV。';
 
   @override
-  String get drvMoneyDayToday => 'Today';
+  String get drvMoneyDayToday => '今天';
 
   @override
-  String get drvMoneyDayYesterday => 'Yesterday';
+  String get drvMoneyDayYesterday => '昨天';
 
   @override
-  String get drvMoneyYouEarned => 'You earned';
+  String get drvMoneyYouEarned => '您的收入';
 
   @override
-  String get drvMoneyCompletedTrips => 'Completed trips';
+  String get drvMoneyCompletedTrips => '已完成行程';
 
   @override
-  String get drvMoneyMeterTrips => 'Of which meter / TEKSI';
+  String get drvMoneyMeterTrips => '其中计价表 / TEKSI';
 
   @override
-  String get drvMoneyFares => 'Fares';
+  String get drvMoneyFares => '车资';
 
   @override
-  String get drvMoneySurcharges => 'Surcharges';
+  String get drvMoneySurcharges => '附加费';
 
   @override
-  String get drvMoneyFeesCollected => 'Fees collected for GET.ride';
+  String get drvMoneyFeesCollected => '代 GET.ride 收取的费用';
 
   @override
-  String get drvMoneyIncentives => 'Incentives';
+  String get drvMoneyIncentives => '奖励';
 
   @override
-  String get drvMoneyHandoverIn => 'Handover share received';
+  String get drvMoneyHandoverIn => '收到的转交分成';
 
   @override
-  String get drvMoneyTips => 'Tips';
+  String get drvMoneyTips => '小费';
 
   @override
-  String get drvMoneyCommission => 'Commission';
+  String get drvMoneyCommission => '佣金';
 
   @override
-  String get drvMoneyPlatformFees => 'Platform fees';
+  String get drvMoneyPlatformFees => '平台费';
 
   @override
-  String get drvMoneyHandoverOut => 'Handover share paid';
+  String get drvMoneyHandoverOut => '支付的转交分成';
 
   @override
-  String get drvMoneyAdjustments => 'Adjustments';
+  String get drvMoneyAdjustments => '调整';
 
   @override
   String drvMoneyCashTipsOne(String count) {
-    return 'Cash tips you marked ($count trip)';
+    return '您标记的现金小费（$count 趟行程）';
   }
 
   @override
   String drvMoneyCashTipsMany(String count) {
-    return 'Cash tips you marked ($count trips)';
+    return '您标记的现金小费（$count 趟行程）';
   }
 
   @override
-  String get drvMoneyNotCounted => 'Not counted';
+  String get drvMoneyNotCounted => '不计入';
 
   @override
   String drvMoneyCollectedForOthers(String amount) {
-    return 'Collected for others $amount';
+    return '代他人收取 $amount';
   }
 
   @override
-  String get drvMoneyCollectedForOthersHint =>
-      'Taxes and tolls: not part of what you earned';
+  String get drvMoneyCollectedForOthersHint => '税费和过路费：不属于您的收入';
 
   @override
-  String get drvMoneyTaxes => 'Taxes';
+  String get drvMoneyTaxes => '税费';
 
   @override
-  String get drvMoneyTolls => 'Tolls';
+  String get drvMoneyTolls => '过路费';
 
   @override
-  String get drvMoneyOtherCharges => 'Other charges';
+  String get drvMoneyOtherCharges => '其他费用';
 
   @override
-  String get drvMoneyOtherSurcharges => 'Other surcharges';
+  String get drvMoneyOtherSurcharges => '其他附加费';
 
   @override
-  String get drvMoneyHoursOnline => 'Hours online';
+  String get drvMoneyHoursOnline => '在线时长';
 
   @override
-  String get drvMoneyDistance => 'Distance';
+  String get drvMoneyDistance => '距离';
 
   @override
   String drvMoneyLastWeeks(String count) {
-    return 'Last $count weeks';
+    return '最近 $count 周';
   }
 
   @override
   String drvMoneyNoEarningsLastWeeks(String count) {
-    return 'No earnings in the last $count weeks';
+    return '最近 $count 周没有收入';
   }
 
   @override
   String drvMoneyWeekReadout(String date, String amount, String trips) {
-    return 'Week of $date · $amount · $trips';
+    return '$date 当周 · $amount · $trips';
   }
 
   @override
   String drvMoneyWeekSemantics(String date, String amount, String count) {
-    return 'Week of $date: $amount, $count trips';
+    return '$date 当周：$amount，$count 趟行程';
   }
 
   @override
-  String get drvMoneyTypeWeekly => 'Weekly';
+  String get drvMoneyTypeWeekly => '每周';
 
   @override
-  String get drvMoneyTypeMonthly => 'Monthly';
+  String get drvMoneyTypeMonthly => '每月';
 
   @override
-  String get drvMoneyTypeAnnual => 'Annual';
+  String get drvMoneyTypeAnnual => '每年';
 
   @override
   String drvMoneyStatementTitleWeekly(String period) {
-    return 'Weekly statement · $period';
+    return '周结单 · $period';
   }
 
   @override
   String drvMoneyStatementTitleMonthly(String period) {
-    return 'Monthly statement · $period';
+    return '月结单 · $period';
   }
 
   @override
   String drvMoneyStatementTitleAnnual(String period) {
-    return 'Annual statement · $period';
+    return '年结单 · $period';
   }
 
   @override
-  String get drvMoneyStatementOfflineCopy =>
-      'Couldn\'t reach GET.ride: this is the copy saved on this device.';
+  String get drvMoneyStatementOfflineCopy => '无法连接 GET.ride：这是保存在此设备上的副本。';
 
   @override
-  String get drvMoneyStatusProvisional => 'Provisional';
+  String get drvMoneyStatusProvisional => '临时';
 
   @override
-  String get drvMoneyStatusFinal => 'Final';
+  String get drvMoneyStatusFinal => '最终';
 
   @override
-  String get drvMoneyStatusRevised => 'Revised';
+  String get drvMoneyStatusRevised => '已修订';
 
   @override
-  String get drvMoneyNoStatementsYet => 'No statements yet';
+  String get drvMoneyNoStatementsYet => '还没有结单';
 
   @override
-  String get drvMoneyStatementsNotApproved =>
-      'Statements start from your first week as an approved driver.';
+  String get drvMoneyStatementsNotApproved => '结单从您成为获批司机的第一周开始。';
 
   @override
-  String get drvMoneyStatementsLoadError => 'Couldn\'t load your statements';
+  String get drvMoneyStatementsLoadError => '无法加载您的结单';
 
   @override
-  String get drvMoneyTryAgain => 'Try again';
+  String get drvMoneyTryAgain => '重试';
 
   @override
-  String get drvMoneyStatementsEmpty =>
-      'Statements start from the week you joined as a driver.';
+  String get drvMoneyStatementsEmpty => '结单从您加入成为司机的那一周开始。';
 
   @override
-  String get drvMoneyShowEarlier => 'Show earlier';
+  String get drvMoneyShowEarlier => '显示更早的';
 
   @override
   String drvMoneyNetAmount(String amount) {
-    return 'net $amount';
+    return '净额 $amount';
   }
 
   @override
   String drvMoneyAnnualStatementYear(String year) {
-    return '$year annual statement';
+    return '$year 年度结单';
   }
 
   @override
-  String get drvMoneyTaxPinSubtitle =>
-      'For your income tax return (Borang B/BE)';
+  String get drvMoneyTaxPinSubtitle => '用于您的所得税申报（Borang B/BE）';
 
   @override
-  String get drvMoneyAddPayoutAccount => 'Add your payout account';
+  String get drvMoneyAddPayoutAccount => '添加您的收款账户';
 
   @override
-  String get drvMoneyShownOnStatements => 'Shown on your statements';
+  String get drvMoneyShownOnStatements => '显示在您的结单上';
 
   @override
-  String get drvMoneyPayoutAccount => 'Payout account';
+  String get drvMoneyPayoutAccount => '收款账户';
 
   @override
-  String get drvMoneyBank => 'Bank';
+  String get drvMoneyBank => '银行';
 
   @override
-  String get drvMoneyEwallet => 'e-Wallet';
+  String get drvMoneyEwallet => '电子钱包';
 
   @override
-  String get drvMoneyAccountNumber => 'Account number';
+  String get drvMoneyAccountNumber => '账号';
 
   @override
-  String get drvMoneyAccountHolder => 'Account holder';
+  String get drvMoneyAccountHolder => '账户持有人';
 
   @override
-  String get drvMoneyRequired => 'Required';
+  String get drvMoneyRequired => '必填';
 
   @override
-  String get drvMoneyAccountNumberInvalid =>
-      'Enter the 6 to 20 digit account number.';
+  String get drvMoneyAccountNumberInvalid => '请输入 6 至 20 位数的账号。';
 
   @override
-  String get drvMoneyCancel => 'Cancel';
+  String get drvMoneyCancel => '取消';
 
   @override
-  String get drvMoneySave => 'Save';
+  String get drvMoneySave => '保存';
 
   @override
-  String get drvMoneyVerifyTitle => 'Verify a statement';
+  String get drvMoneyVerifyTitle => '验证结单';
 
   @override
-  String get drvMoneyVerifyNotOurs => 'Not a GET.ride statement';
+  String get drvMoneyVerifyNotOurs => '不是 GET.ride 结单';
 
   @override
   String get drvMoneyVerifyNotOursMessage =>
-      'This code doesn\'t match any statement GET.ride issued. Check the link or ask the driver for the original.';
+      '此代码与 GET.ride 发出的任何结单都不相符。请检查链接或向司机索取原件。';
 
   @override
-  String get drvMoneyVerifyIssuedBy => 'Issued by GET.ride';
+  String get drvMoneyVerifyIssuedBy => '由 GET.ride 发出';
 
   @override
-  String get drvMoneyStatementNo => 'Statement no.';
+  String get drvMoneyStatementNo => '结单编号';
 
   @override
-  String get drvMoneyDriver => 'Driver';
+  String get drvMoneyDriver => '司机';
 
   @override
-  String get drvMoneyPeriod => 'Period';
+  String get drvMoneyPeriod => '期间';
 
   @override
-  String get drvMoneyNetEarnings => 'Net earnings';
+  String get drvMoneyNetEarnings => '净收入';
 
   @override
-  String get drvMoneyStatus => 'Status';
+  String get drvMoneyStatus => '状态';
 
   @override
-  String get drvMoneyRevisedOn => 'Revised on';
+  String get drvMoneyRevisedOn => '修订于';
 
   @override
-  String get drvMoneyIssued => 'Issued';
+  String get drvMoneyIssued => '发出日期';
 
   @override
-  String get drvMoneyVerifyProvisionalNote =>
-      'A provisional statement covers a period that was still open: its numbers may have changed since.';
+  String get drvMoneyVerifyProvisionalNote => '临时结单涵盖的期间当时仍未结束：其数字之后可能已有变动。';
 
   @override
-  String get drvMoneyVerifyCompareNote =>
-      'Compare these with the statement you were given. If they differ, the statement was altered.';
+  String get drvMoneyVerifyCompareNote => '请将这些与您收到的结单进行比对。如有不同，表示该结单已被篡改。';
 
   @override
-  String get drvMoneyRatingsLoadError => 'Couldn\'t load your ratings';
+  String get drvMoneyRatingsLoadError => '无法加载您的评分';
 
   @override
   String drvMoneyRatedFromOne(String count, String days) {
-    return 'From $count rated trip · last $days days';
+    return '来自 $count 趟已评分行程 · 最近 $days 天';
   }
 
   @override
   String drvMoneyRatedFromMany(String count, String days) {
-    return 'From $count rated trips · last $days days';
+    return '来自 $count 趟已评分行程 · 最近 $days 天';
   }
 
   @override
-  String get drvMoneyRidersLiked => 'What riders liked';
+  String get drvMoneyRidersLiked => '乘客喜欢的地方';
 
   @override
-  String get drvMoneyNoTagsYet => 'No tags yet.';
+  String get drvMoneyNoTagsYet => '还没有标签。';
 
   @override
-  String get drvMoneyToWorkOn => 'To work on';
+  String get drvMoneyToWorkOn => '待改进';
 
   @override
-  String get drvMoneyNothingToWorkOn => 'Nothing here. Keep it up.';
+  String get drvMoneyNothingToWorkOn => '这里没有内容。继续保持。';
 
   @override
-  String get drvMoneyTotalsOnly =>
-      'Totals only. Riders and trips behind them are never shown.';
+  String get drvMoneyTotalsOnly => '仅显示总数。绝不会显示背后的乘客和行程。';
 
   @override
-  String get drvMoneyTelematics => 'Telematics';
+  String get drvMoneyTelematics => '车载信息';
 
   @override
-  String get drvMoneyVehicle => 'Vehicle';
+  String get drvMoneyVehicle => '车辆';
 
   @override
-  String get drvMoneyAllMyVehicles => 'All my vehicles';
+  String get drvMoneyAllMyVehicles => '我的所有车辆';
 
   @override
-  String get drvMoneyTelematicsLoadError => 'Couldn\'t load your telematics';
+  String get drvMoneyTelematicsLoadError => '无法加载您的车载信息';
 
   @override
   String get drvMoneyTelematicsKmNote =>
-      'Kilometres are counted while you are online in the app, from your phone\'s location (or the car\'s odometer when an OBD-II reader is connected).';
+      '在应用内上线期间，根据您手机的位置计算公里数（连接 OBD-II 读取器时则使用车辆里程表）。';
 }
