@@ -4,6 +4,7 @@
 // book again), the driver's quick trips and regulars, and the admin's
 // dashboard. Pure logic: the server decides and charges; this reads what it
 // sends and words it.
+import '../l10n/l10n.dart' show appText;
 import 'mygig.dart' show MygigFee, mygigMoney;
 
 double _d(Object? v, [double fallback = 0]) =>
@@ -50,11 +51,11 @@ class MygigReassignRule {
 }
 
 /// The button on the driver's trip screen.
-String mygigReassignLabel({required bool onTrip}) => onTrip ? 'Hand over to another driver' : 'Reassign to another driver';
+String mygigReassignLabel({required bool onTrip}) => onTrip ? appText.kMygigExtrasHandOver : appText.kMygigExtrasReassign;
 
 /// What happens when the passenger doesn't answer, in words.
-String mygigNoAnswerText({required bool keep, String kept = 'the first driver keeps the ride'}) =>
-    keep ? kept : 'the ride is cancelled with no charge';
+String mygigNoAnswerText({required bool keep, String? kept}) =>
+    keep ? kept ?? appText.kMygigExtrasFirstDriverKeeps : appText.kMygigExtrasCancelledNoCharge;
 
 // ---- Reassign -------------------------------------------------------------------------------------------
 
@@ -64,7 +65,7 @@ class MygigDriverCard {
   final Map<String, dynamic> raw;
 
   String get id => '${raw['id'] ?? ''}';
-  String get name => _s(raw['name']) ?? 'Driver';
+  String get name => _s(raw['name']) ?? appText.kMygigExtrasDriver;
   double get rating => _d(raw['rating'], 5);
   String? get vehicle => _s(raw['vehicle']);
   String? get plate => _s(raw['plate']);
@@ -77,7 +78,7 @@ class MygigDriverCard {
       .join(' · ');
 
   /// "★ 4.9", or nothing when there is no rating yet.
-  String get ratingText => rating > 0 ? '★ ${rating.toStringAsFixed(1)}' : 'New';
+  String get ratingText => rating > 0 ? '★ ${rating.toStringAsFixed(1)}' : appText.kMygigExtrasNewRating;
 }
 
 /// A nearby driver the first driver may choose, and why not when they can't.
@@ -122,19 +123,20 @@ class MygigReassign {
   String? get bookingId => _s(raw['bookingId']);
   MygigReassignStage get stage => mygigReassignStageFrom(raw['stage']);
   bool get open => stage == MygigReassignStage.driver || stage == MygigReassignStage.passenger;
-  String get reason => _s(raw['reason']) ?? 'Other';
+  String get reason => _s(raw['reason']) ?? appText.kMygigExtrasOther;
   bool get during => _b(raw['during']);
 
   /// How the passenger confirms: app, sms, whatsapp or here (the first driver's phone).
   String get way => _s(raw['way']) ?? 'here';
   DateTime? get answerBy => DateTime.tryParse('${raw['answerBy'] ?? ''}')?.toLocal();
-  String get kindName => _s(raw['kindName']) ?? 'myGiG ride';
+  String get kindName => _s(raw['kindName']) ?? appText.kMygigExtrasRide;
   String get kind => _s(raw['kind']) ?? 'trip';
   String get when => _s(raw['when']) ?? 'now';
   Map<String, dynamic> get trip => _m(raw['trip']);
-  String get pickupName => _s(_m(trip['pickup'])['name']) ?? 'the pickup';
-  String get dropName => _b(trip['directed']) ? 'As directed' : _s(_m(trip['drop'])['name']) ?? 'the drop-off';
-  List<String> get stopNames => [for (final s in _l(trip['stops'])) _s(s['name']) ?? 'Stop'];
+  String get pickupName => _s(_m(trip['pickup'])['name']) ?? appText.kMygigExtrasThePickup;
+  String get dropName =>
+      _b(trip['directed']) ? appText.kMygigExtrasAsDirected : _s(_m(trip['drop'])['name']) ?? appText.kMygigExtrasTheDropOff;
+  List<String> get stopNames => [for (final s in _l(trip['stops'])) _s(s['name']) ?? appText.kMygigExtrasStop];
   int get pax => _i(raw['pax'], 1);
   int get bags => _m(raw['bags']).values.fold<int>(0, (a, v) => a + _i(v));
   double get total => _d(raw['total']);
@@ -157,54 +159,61 @@ class MygigReassign {
 
   /// "Now", "Now, meet Hafiz on the way to swap cars", or the booking's time.
   String get whenText => switch (when) {
-    'now' => 'Now',
-    'during' => 'Now: meet ${from.name} on the way to swap cars',
+    'now' => appText.kMygigExtrasNow,
+    'during' => appText.kMygigExtrasNowMeet(from.name),
     _ => when,
   };
 
   /// "1 passenger · 2 bags".
-  String get whoText => '$pax passenger${pax == 1 ? '' : 's'} · ${bags == 0 ? 'no luggage' : '$bags bag${bags == 1 ? '' : 's'}'}';
+  String get whoText => [
+        pax == 1 ? appText.kMygigExtrasPassengerOne('$pax') : appText.kMygigExtrasPassengerMany('$pax'),
+        bags == 0
+            ? appText.kMygigExtrasNoLuggage
+            : bags == 1
+            ? appText.kMygigExtrasBagOne('$bags')
+            : appText.kMygigExtrasBagMany('$bags'),
+      ].join(' · ');
 
   /// How it is paid, in words.
   String get payName => switch (pay) {
     'wallet' => 'GET.wallet',
     'family' => 'Family (GET.wallet)',
-    'business' => 'Business account',
-    'link' => 'Pay by link',
-    _ => 'Cash',
+    'business' => appText.kMygigExtrasBusinessAccount,
+    'link' => appText.kMygigExtrasPayByLink,
+    _ => appText.kMygigExtrasCash,
   };
 
   /// The money line the new driver reads.
   String get moneyLine => paidMoves > 0
-      ? 'Payment: $payName; ${mygigMoney(paidMoves)} already paid moves to you.'
-      : 'Payment: $payName.';
+      ? appText.kMygigExtrasMoneyLineMoves(payName, mygigMoney(paidMoves))
+      : appText.kMygigExtrasMoneyLine(payName);
 
   /// The same, as the passenger reads it.
   String passengerMoneyLine() => paidMoves > 0
-      ? '$payName. The ${mygigMoney(paidMoves)} you paid moves to ${to.name}. Nothing else changes.'
-      : '$payName. Nothing else changes.';
+      ? appText.kMygigExtrasPassengerMoneyMoves(payName, mygigMoney(paidMoves), to.name)
+      : appText.kMygigExtrasPassengerMoney(payName);
 }
 
 /// What the first driver's waiting card says at each stage.
 String mygigReassignStatusText(MygigReassign r) => switch (r.stage) {
-  MygigReassignStage.driver => 'Sent to ${r.to.name}. They see the trip and the same price, ${mygigMoney(r.total)}, and must '
-      'tick that they accept it at the agreed price.',
-  MygigReassignStage.passenger => '${r.to.name} accepted. Waiting for the passenger: ${mygigReassignReach(r.way)}. They confirm '
-      '${r.to.name}, keep you, or cancel free.',
-  MygigReassignStage.done => 'Handed over to ${r.to.name}.${r.kept > 0 ? ' You keep ${mygigMoney(r.kept)} for coming to the pickup.' : ''}',
-  MygigReassignStage.declined => '${r.to.name} can’t take it. The ride is still yours.',
-  MygigReassignStage.kept => 'The passenger keeps you. Nothing has changed.',
-  MygigReassignStage.cancelled => 'Cancelled with no charge to the passenger.',
-  MygigReassignStage.expired => 'No answer in time. The ride is still yours.',
-  MygigReassignStage.stopped => 'You stopped reassigning. The ride is still yours.',
+  MygigReassignStage.driver => appText.kMygigExtrasStatusDriver(r.to.name, mygigMoney(r.total)),
+  MygigReassignStage.passenger => appText.kMygigExtrasStatusPassenger(r.to.name, mygigReassignReach(r.way)),
+  MygigReassignStage.done => r.kept > 0
+      ? appText.kMygigExtrasStatusDoneKept(r.to.name, mygigMoney(r.kept))
+      : appText.kMygigExtrasStatusDone(r.to.name),
+  MygigReassignStage.declined => appText.kMygigExtrasStatusDeclined(r.to.name),
+  MygigReassignStage.kept => appText.kMygigExtrasStatusKept,
+  MygigReassignStage.cancelled => appText.kMygigExtrasStatusCancelled,
+  MygigReassignStage.expired => appText.kMygigExtrasStatusExpired,
+  MygigReassignStage.stopped => appText.kMygigExtrasStatusStopped,
 };
 
 /// Where the passenger is asked.
 String mygigReassignReach(String way) => switch (way) {
-  'app' => 'in their get.ride app',
-  'sms' => 'on the link sent by SMS',
-  'whatsapp' => 'on the WhatsApp link you send',
-  _ => 'on your phone (show it to them)',
+  'app' => appText.kMygigExtrasReachApp,
+  'sms' => appText.kMygigExtrasReachSms,
+  'whatsapp' => appText.kMygigExtrasReachWhatsapp,
+  _ => appText.kMygigExtrasReachHere,
 };
 
 /// A step of a reassign's history, in words (Admin and the first driver).
@@ -230,7 +239,7 @@ class MygigHotspotArea {
   const MygigHotspotArea(this.raw);
   final Map<String, dynamic> raw;
 
-  String get name => _s(raw['name']) ?? 'Area near you';
+  String get name => _s(raw['name']) ?? appText.kMygigExtrasAreaNearYou;
   double get lat => _d(raw['lat']);
   double get lng => _d(raw['lng']);
   int get count => _i(raw['count']);
@@ -264,7 +273,7 @@ class MygigHotspots {
 String mygigHourLabel(int h) {
   final x = h % 24;
   final n = x % 12 == 0 ? 12 : x % 12;
-  return '$n ${x < 12 ? 'am' : 'pm'}';
+  return x < 12 ? appText.kMygigExtrasHourAm('$n') : appText.kMygigExtrasHourPm('$n');
 }
 
 /// The busiest hours, most first (at most [n]), skipping hours with none.
@@ -277,10 +286,11 @@ List<int> mygigBestHours(List<int> counts, {int n = 3}) {
 /// The line under the hours: "Busiest at 6 pm, 8 pm and 4 pm."
 String mygigBestHoursText(List<int> counts) {
   final best = mygigBestHours(counts);
-  if (best.isEmpty) return 'Not enough myGiG rides here on this day yet.';
+  if (best.isEmpty) return appText.kMygigExtrasNotEnoughRides;
   final names = best.map(mygigHourLabel).toList();
-  final list = names.length == 1 ? names.first : '${names.sublist(0, names.length - 1).join(', ')} and ${names.last}';
-  return 'Busiest at $list.';
+  final list =
+      names.length == 1 ? names.first : appText.kMygigExtrasListAnd(names.sublist(0, names.length - 1).join(', '), names.last);
+  return appText.kMygigExtrasBusiestAt(list);
 }
 
 // ---- After the trip -------------------------------------------------------------------------------------
@@ -331,12 +341,14 @@ class MygigAppOffer {
   String get code => _s(raw['code']) ?? '';
   double get coins => _d(raw['coins']);
   bool get enabled => _b(raw['enabled'], true);
-  String get driver => _s(raw['driver']) ?? 'your driver';
+  String get driver => _s(raw['driver']) ?? appText.kMygigExtrasYourDriver;
 
-  String get title => 'Get the get.ride app';
-  String get body => '${enabled && code.isNotEmpty ? 'Sign up with $driver’s code $code'
-          '${coins > 0 ? ' and get ${coins.toStringAsFixed(coins == coins.roundToDouble() ? 0 : 2)} GET.coin' : ''}. ' : ''}'
-      'Book $driver or any driver, follow your rides and keep your receipts.';
+  String get title => appText.kMygigExtrasAppTitle;
+  String get body {
+    if (!enabled || code.isEmpty) return appText.kMygigExtrasAppBody(driver);
+    if (coins <= 0) return appText.kMygigExtrasAppBodyCode(driver, code);
+    return appText.kMygigExtrasAppBodyCoins(driver, code, coins.toStringAsFixed(coins == coins.roundToDouble() ? 0 : 2));
+  }
 }
 
 /// Each person's share when [owed] is split [n] ways: the others pay an
@@ -351,34 +363,33 @@ List<double> mygigSplitShares(double owed, int n) {
 
 /// Whether a typed tip is one the server takes (above 0, at most [max]).
 String? mygigTipProblem(double? amount, double max) {
-  if (amount == null || amount <= 0) return 'Enter a tip.';
-  if (amount > max) return 'The most tip is ${mygigMoney(max)}.';
+  if (amount == null || amount <= 0) return appText.kMygigExtrasEnterTip;
+  if (amount > max) return appText.kMygigExtrasTipMax(mygigMoney(max));
   return null;
 }
 
 /// The ID types an e-Invoice buyer gives when they have no TIN.
-const mygigEinvoiceIdTypes = <(String, String)>[
+List<(String, String)> get mygigEinvoiceIdTypes => <(String, String)>[
   ('nric', 'MyKad'),
-  ('passport', 'Passport'),
-  ('brn', 'Business registration'),
-  ('army', 'Army or police ID'),
+  ('passport', appText.kMygigExtrasIdPassport),
+  ('brn', appText.kMygigExtrasIdBrn),
+  ('army', appText.kMygigExtrasIdArmy),
 ];
 
 /// Why an e-Invoice request can't be sent yet, or null.
 String? mygigEinvoiceProblem({required String name, required String email, String tin = '', String? idType, String idNo = ''}) {
-  if (name.trim().isEmpty) return 'Enter the name on the invoice.';
-  if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(email.trim())) return 'Enter an email address for the e-Invoice.';
+  if (name.trim().isEmpty) return appText.kMygigExtrasEinvoiceName;
+  if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(email.trim())) return appText.kMygigExtrasEinvoiceEmail;
   final t = tin.replaceAll(RegExp(r'\s'), '');
-  if (t.isEmpty && (idType == null || idNo.trim().isEmpty)) return 'Enter your TIN, or your ID or passport number.';
-  if (t.isNotEmpty && !RegExp(r'^[A-Za-z0-9]{6,20}$').hasMatch(t)) return 'A TIN is 6 to 20 letters and numbers.';
-  if (t.isEmpty && idNo.trim().length < 4) return 'Enter the whole ID number.';
+  if (t.isEmpty && (idType == null || idNo.trim().isEmpty)) return appText.kMygigExtrasEinvoiceTinOrId;
+  if (t.isNotEmpty && !RegExp(r'^[A-Za-z0-9]{6,20}$').hasMatch(t)) return appText.kMygigExtrasEinvoiceTinShape;
+  if (t.isEmpty && idNo.trim().length < 4) return appText.kMygigExtrasEinvoiceWholeId;
   return null;
 }
 
 /// What the passenger is told after asking: no e-Invoice connection exists
 /// yet, so get.ride's team sends it.
-const mygigEinvoiceSavedText =
-    'Saved. get.ride sends it to LHDN MyInvois and emails you the e-Invoice once it is validated.';
+String get mygigEinvoiceSavedText => appText.kMygigExtrasEinvoiceSaved;
 
 // ---- Regulars and quick trips ----------------------------------------------------------------------------
 
@@ -404,8 +415,9 @@ class MygigRegular {
   int get trips => _i(raw['trips']);
   MygigPlace get drop => MygigPlace(_m(raw['drop']));
 
-  String get title => 'Usually goes to ${drop.name}';
-  String get subtitle => '$trips myGiG ride${trips == 1 ? '' : 's'} with you';
+  String get title => appText.kMygigExtrasUsuallyGoesTo(drop.name);
+  String get subtitle =>
+      trips == 1 ? appText.kMygigExtrasRidesWithYouOne('$trips') : appText.kMygigExtrasRidesWithYouMany('$trips');
 }
 
 /// Whether two places are the same drop-off (about 100 m apart).

@@ -7,6 +7,7 @@ library;
 import 'package:latlong2/latlong.dart';
 
 import '../data/geo_service.dart';
+import '../l10n/l10n.dart' show appText;
 
 /// Stops between pickup and drop-off. Expo allowed five destinations in all.
 const maxRideStops = 4;
@@ -41,4 +42,4 @@ List<Place> parseRideStops(Object? raw) {
 }
 
 /// "Stop 1", "Stop 2", …
-String stopLabel(int index) => 'Stop ${index + 1}';
+String stopLabel(int index) => appText.kRideStopsStopN('${index + 1}');

@@ -31505,5 +31505,1881 @@
         "type": "String"
       }
     }
+  },
+  "kDemoAccountWrongCode": "That isn't the demo code.",
+  "@kDemoAccountWrongCode": {
+    "description": "Sign-in with the demo number: the code typed is wrong."
+  },
+  "kDemoAccountOff": "The demo account is switched off right now. Go back and sign in with your own number.",
+  "kDemoAccountTooManyTriesMinute": "Too many tries. Try again in a minute.",
+  "@kDemoAccountTooManyTriesMinute": {
+    "description": "Sign-in with the demo number, too many tries."
+  },
+  "kDemoAccountTooManyTriesMinutes": "Too many tries. Try again in {minutes} minutes.",
+  "@kDemoAccountTooManyTriesMinutes": {
+    "description": "Sign-in with the demo number, too many tries; {minutes} is a whole number of minutes (2 or more).",
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "kDemoAccountEnterCode": "Enter the 6-digit demo code.",
+  "kDemoAccountUnreachable": "Couldn't reach sign-in. Check your connection and try again.",
+  "kDemoAccountGone": "This account was reset or removed, so you've been signed out. Sign in again to carry on.",
+  "@kDemoAccountGone": {
+    "description": "Popup when the account was deleted or the demo account reset."
+  },
+  "kRideStopsStopN": "Stop {number}",
+  "@kRideStopsStopN": {
+    "description": "{number} is the stop's place in order: 1, 2, 3 or 4.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "kStreetHailNoRoute": "No route found",
+  "@kStreetHailNoRoute": {
+    "description": "Street hail destination: no route could be found."
+  },
+  "kStreetHailRoute": "{km} km · ~{minutes} min",
+  "@kStreetHailRoute": {
+    "description": "Street hail route summary, e.g. \"8.2 km · ~18 min\"; {km} is the distance, {minutes} the minutes.",
+    "placeholders": {
+      "km": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "kTripChargesTollsNotAmount": "Enter the tolls as an amount, e.g. 5.50.",
+  "kTripChargesOtherNotAmount": "Enter the other charges as an amount, e.g. 3.00.",
+  "kTripChargesTooBig": "A charge can be at most {max}.",
+  "@kTripChargesTooBig": {
+    "description": "Trip charges check; {max} is the largest amount, e.g. \"10000\".",
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "kTripChargesSayWhatFor": "Say what the other charges are for.",
+  "kTripChargesNoteTooLong": "Keep the note under {max} characters.",
+  "@kTripChargesNoteTooLong": {
+    "description": "Trip charges check; {max} is a number of characters, e.g. \"200\".",
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "kTripProgressPassengerAgreedCancel": "The passenger agreed to cancel this ride.",
+  "kTripProgressRideCancelled": "This ride was cancelled.",
+  "kTripProgressPassengerCancelledWhy": "The passenger cancelled this ride: {reason}",
+  "@kTripProgressPassengerCancelledWhy": {
+    "description": "Driver popup; {reason} is the passenger's cancel reason, e.g. \"Changed my mind\".",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "kPaymentTypesCash": "Cash",
+  "@kPaymentTypesCash": {
+    "description": "Payment method: paying the driver in cash."
+  },
+  "kProvidedPermitsWaiting": "Waiting for GET.ride to upload it",
+  "@kProvidedPermitsWaiting": {
+    "description": "Beside a vehicle permit GET.ride provides: not uploaded yet."
+  },
+  "kProvidedPermitsUploaded": "Uploaded by GET.ride",
+  "@kProvidedPermitsUploaded": {
+    "description": "Beside a vehicle permit GET.ride provides: on file."
+  },
+  "kProvidedPermitsVehiclePermit": "Vehicle permit",
+  "@kProvidedPermitsVehiclePermit": {
+    "description": "A vehicle permit with no name of its own."
+  },
+  "kDriverPermitIcMismatch": "The IC number on your taxi driver permit ({permitIc}) does not match your profile ({profileIc}). Update your documents so they match.",
+  "@kDriverPermitIcMismatch": {
+    "description": "{permitIc} is the IC number read from the permit; {profileIc} the profile's IC number(s), joined with \" / \".",
+    "placeholders": {
+      "permitIc": {
+        "type": "String"
+      },
+      "profileIc": {
+        "type": "String"
+      }
+    }
+  },
+  "kDriverPermitExpired": "Your taxi driver permit has expired. Renew it and upload the new permit.",
+  "kDriverPermitPlateMismatch": "The vehicle you are driving ({plate}) is not the one on your permit ({permitPlate}). Choose the matching vehicle.",
+  "@kDriverPermitPlateMismatch": {
+    "description": "{plate} is the plate of the vehicle being driven (or \"—\"); {permitPlate} the plate on the permit.",
+    "placeholders": {
+      "plate": {
+        "type": "String"
+      },
+      "permitPlate": {
+        "type": "String"
+      }
+    }
+  },
+  "kDocumentAiDocumentNumberMultiple": "Document number (multiple found)",
+  "@kDocumentAiDocumentNumberMultiple": {
+    "description": "A field the AI filled in on a document form; several numbers were read."
+  },
+  "kDocumentAiDocumentNumber": "Document number",
+  "@kDocumentAiDocumentNumber": {
+    "description": "A field the AI filled in on a document form."
+  },
+  "kDocumentAiStartDate": "Start date",
+  "@kDocumentAiStartDate": {
+    "description": "A field the AI filled in on a document form."
+  },
+  "kDocumentAiExpiryDate": "Expiry date",
+  "@kDocumentAiExpiryDate": {
+    "description": "A field the AI filled in on a document form."
+  },
+  "kDocumentAiInsuranceProvider": "Insurance provider",
+  "@kDocumentAiInsuranceProvider": {
+    "description": "A field the AI filled in on a document form."
+  },
+  "kDocumentAiPwdFlag": "PWD flag",
+  "@kDocumentAiPwdFlag": {
+    "description": "A field the AI filled in on a document form: the person-with-disability flag."
+  },
+  "kDocumentAiNotSetUp": "AI checks are not set up. An admin will review it.",
+  "kDocumentAiOff": "An admin will review it.",
+  "kDocumentAiTooLarge": "The photo is too large to check automatically. An admin will review it.",
+  "kDocumentAiNotDeployed": "AI checks are not available yet. An admin will review it.",
+  "kDocumentAiSignedOut": "Sign in again to check documents automatically. An admin will review it.",
+  "kDocumentAiFailed": "Couldn't check it automatically. An admin will review it.",
+  "kHomeLayoutSearchDefault": "Where to & for how much?",
+  "@kHomeLayoutSearchDefault": {
+    "description": "The rider's home search bar, unless the admin words it."
+  },
+  "kRideSafetySosReminder": "Safety reports go to the safety team first, any time of day. In danger now? Use SOS.",
+  "@kRideSafetySosReminder": {
+    "description": "Report a trip: under a safety category. SOS is the emergency button."
+  },
+  "kRideSafetyCoverLine": "Passenger personal accident cover by {insurer}, policy {policy}, up to {amount}.",
+  "@kRideSafetyCoverLine": {
+    "description": "Receipt: {insurer} is the insurer's name, {policy} the policy number, {amount} the cover with currency, e.g. \"RM 50,000\".",
+    "placeholders": {
+      "insurer": {
+        "type": "String"
+      },
+      "policy": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kRideSafetyClaim": "To claim: report the trip below. Cover details are set by the admin per region.",
+  "@kRideSafetyClaim": {
+    "description": "Receipt: how to claim passenger cover."
+  },
+  "kRideSafetyClaimCall": "To claim: report the trip below or call {hotline}. Cover details are set by the admin per region.",
+  "@kRideSafetyClaimCall": {
+    "description": "Receipt: how to claim passenger cover; {hotline} is a phone number.",
+    "placeholders": {
+      "hotline": {
+        "type": "String"
+      }
+    }
+  },
+  "kRideSafetyClaimWithinOne": "To claim: report the trip below within {days} day. Cover details are set by the admin per region.",
+  "@kRideSafetyClaimWithinOne": {
+    "description": "Receipt: how to claim passenger cover; {days} is 1.",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "kRideSafetyClaimWithinMany": "To claim: report the trip below within {days} days. Cover details are set by the admin per region.",
+  "@kRideSafetyClaimWithinMany": {
+    "description": "Receipt: how to claim passenger cover; {days} is a number of days (not 1).",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "kRideSafetyClaimCallWithinOne": "To claim: report the trip below or call {hotline} within {days} day. Cover details are set by the admin per region.",
+  "@kRideSafetyClaimCallWithinOne": {
+    "description": "Receipt: how to claim passenger cover; {hotline} is a phone number, {days} is 1.",
+    "placeholders": {
+      "hotline": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "kRideSafetyClaimCallWithinMany": "To claim: report the trip below or call {hotline} within {days} days. Cover details are set by the admin per region.",
+  "@kRideSafetyClaimCallWithinMany": {
+    "description": "Receipt: how to claim passenger cover; {hotline} is a phone number, {days} a number of days (not 1).",
+    "placeholders": {
+      "hotline": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "kRideSafetyPermit": "Permit",
+  "@kRideSafetyPermit": {
+    "description": "A driver's permit with no name."
+  },
+  "kRideSafetyPermitLine": "Driver licensed: {permit}.",
+  "@kRideSafetyPermitLine": {
+    "description": "Receipt; {permit} is the permit's name, e.g. \"E-hailing vehicle permit (eVP)\".",
+    "placeholders": {
+      "permit": {
+        "type": "String"
+      }
+    }
+  },
+  "kRideSafetyPermitLineBy": "Driver licensed by {issuer}: {permit}.",
+  "@kRideSafetyPermitLineBy": {
+    "description": "Receipt; {issuer} is who issued it, e.g. \"APAD\"; {permit} the permit's name.",
+    "placeholders": {
+      "issuer": {
+        "type": "String"
+      },
+      "permit": {
+        "type": "String"
+      }
+    }
+  },
+  "kRideSafetyPermitLineUntil": "Driver licensed: {permit} valid to {date}.",
+  "@kRideSafetyPermitLineUntil": {
+    "description": "Receipt; {permit} is the permit's name; {date} the date it ends, e.g. \"30/06/2027\".",
+    "placeholders": {
+      "permit": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "kRideSafetyPermitLineByUntil": "Driver licensed by {issuer}: {permit} valid to {date}.",
+  "@kRideSafetyPermitLineByUntil": {
+    "description": "Receipt; {issuer} is who issued it, e.g. \"APAD\"; {permit} the permit's name; {date} the date it ends.",
+    "placeholders": {
+      "issuer": {
+        "type": "String"
+      },
+      "permit": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "kRideSafetyThisDriver": "this driver",
+  "@kRideSafetyThisDriver": {
+    "description": "Stands for the driver when their name is unknown, inside sentences such as \"Block this driver\"."
+  },
+  "kRideSafetyCoveredTitle": "You were covered on this trip",
+  "@kRideSafetyCoveredTitle": {
+    "description": "Receipt card title."
+  },
+  "kRideSafetyPermitTitle": "Your driver's permit",
+  "@kRideSafetyPermitTitle": {
+    "description": "Receipt card title when there is only the driver's permit."
+  },
+  "kRideSafetyReportSent": "Report sent: ticket. Support replies in Help › My tickets.",
+  "kRideSafetyReportSentNumber": "Report sent: ticket #{number}. Support replies in Help › My tickets.",
+  "@kRideSafetyReportSentNumber": {
+    "description": "{number} is the ticket number.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "kRideSafetyReportSentCategory": "Report sent: ticket ({category}). Support replies in Help › My tickets.",
+  "@kRideSafetyReportSentCategory": {
+    "description": "{category} is the report category, e.g. \"Safety\".",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "kRideSafetyReportSentNumberCategory": "Report sent: ticket #{number} ({category}). Support replies in Help › My tickets.",
+  "@kRideSafetyReportSentNumberCategory": {
+    "description": "{number} is the ticket number; {category} the report category, e.g. \"Safety\".",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "kRideSafetyDriverBlocked": "{driver} is blocked.",
+  "@kRideSafetyDriverBlocked": {
+    "description": "After a trip report; {driver} is the driver's name or \"this driver\".",
+    "placeholders": {
+      "driver": {
+        "type": "String"
+      }
+    }
+  },
+  "kRideSafetyCouldNotBlock": "We couldn't block {driver}: {error}",
+  "@kRideSafetyCouldNotBlock": {
+    "description": "After a trip report; {driver} is the driver's name or \"this driver\"; {error} the reason from the server.",
+    "placeholders": {
+      "driver": {
+        "type": "String"
+      },
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "kRideSafetyBlockSheet": "You won't be matched with {driver} again: they won't see your requests and you won't get their offers. They aren't told. You can unblock them in Settings › Blocked drivers.",
+  "@kRideSafetyBlockSheet": {
+    "description": "Block a driver sheet; {driver} is the driver's name or \"this driver\".",
+    "placeholders": {
+      "driver": {
+        "type": "String"
+      }
+    }
+  },
+  "kRideSafetyDriver": "Driver",
+  "@kRideSafetyDriver": {
+    "description": "A blocked driver with no name."
+  },
+  "kRideSafetyBlockedOn": "blocked {date}",
+  "@kRideSafetyBlockedOn": {
+    "description": "Blocked drivers list, after the vehicle; {date} is when, e.g. \"12/05/2027\".",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "kRideSafetySortNewest": "Newest",
+  "@kRideSafetySortNewest": {
+    "description": "Driver's request list sort choice."
+  },
+  "kRideSafetySortPrice": "Price",
+  "@kRideSafetySortPrice": {
+    "description": "Driver's request list sort choice."
+  },
+  "kRideSafetySortDistance": "Distance",
+  "@kRideSafetySortDistance": {
+    "description": "Driver's request list sort choice."
+  },
+  "kRideSafetyAllRequests": "All requests near you, nearest first",
+  "@kRideSafetyAllRequests": {
+    "description": "Driver's request filters summary when nothing is filtered."
+  },
+  "kRideSafetyFromFare": "From {fare}",
+  "@kRideSafetyFromFare": {
+    "description": "Driver's request filters summary part; {fare} is the minimum fare, e.g. \"RM 10\". Parts are joined with \" · \".",
+    "placeholders": {
+      "fare": {
+        "type": "String"
+      }
+    }
+  },
+  "kRideSafetyWithinKm": "within {km} km",
+  "@kRideSafetyWithinKm": {
+    "description": "Driver's request filters summary part; {km} is a distance. Parts are joined with \" · \".",
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "kRideSafetyNewestFirst": "newest first",
+  "@kRideSafetyNewestFirst": {
+    "description": "Driver's request filters summary part (sort order)."
+  },
+  "kRideSafetyHighestFareFirst": "highest fare first",
+  "@kRideSafetyHighestFareFirst": {
+    "description": "Driver's request filters summary part (sort order)."
+  },
+  "kRideSafetyNearestFirst": "nearest first",
+  "@kRideSafetyNearestFirst": {
+    "description": "Driver's request filters summary part (sort order)."
+  },
+  "kRideSafetyHiddenOne": "{count} request hidden by your filters",
+  "@kRideSafetyHiddenOne": {
+    "description": "Driver's requests; {count} is 1.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "kRideSafetyHiddenMany": "{count} requests hidden by your filters",
+  "@kRideSafetyHiddenMany": {
+    "description": "Driver's requests; {count} is a number (not 1).",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "kTelematicsMon": "Mon",
+  "@kTelematicsMon": {
+    "description": "Short day name under a chart bar."
+  },
+  "kTelematicsTue": "Tue",
+  "@kTelematicsTue": {
+    "description": "Short day name under a chart bar."
+  },
+  "kTelematicsWed": "Wed",
+  "@kTelematicsWed": {
+    "description": "Short day name under a chart bar."
+  },
+  "kTelematicsThu": "Thu",
+  "@kTelematicsThu": {
+    "description": "Short day name under a chart bar."
+  },
+  "kTelematicsFri": "Fri",
+  "@kTelematicsFri": {
+    "description": "Short day name under a chart bar."
+  },
+  "kTelematicsSat": "Sat",
+  "@kTelematicsSat": {
+    "description": "Short day name under a chart bar."
+  },
+  "kTelematicsSun": "Sun",
+  "@kTelematicsSun": {
+    "description": "Short day name under a chart bar."
+  },
+  "kTelematicsJan": "Jan",
+  "@kTelematicsJan": {
+    "description": "Short month name on a chart."
+  },
+  "kTelematicsFeb": "Feb",
+  "@kTelematicsFeb": {
+    "description": "Short month name on a chart."
+  },
+  "kTelematicsMar": "Mar",
+  "@kTelematicsMar": {
+    "description": "Short month name on a chart."
+  },
+  "kTelematicsApr": "Apr",
+  "@kTelematicsApr": {
+    "description": "Short month name on a chart."
+  },
+  "kTelematicsMay": "May",
+  "@kTelematicsMay": {
+    "description": "Short month name on a chart."
+  },
+  "kTelematicsJun": "Jun",
+  "@kTelematicsJun": {
+    "description": "Short month name on a chart."
+  },
+  "kTelematicsJul": "Jul",
+  "@kTelematicsJul": {
+    "description": "Short month name on a chart."
+  },
+  "kTelematicsAug": "Aug",
+  "@kTelematicsAug": {
+    "description": "Short month name on a chart."
+  },
+  "kTelematicsSep": "Sep",
+  "@kTelematicsSep": {
+    "description": "Short month name on a chart."
+  },
+  "kTelematicsOct": "Oct",
+  "@kTelematicsOct": {
+    "description": "Short month name on a chart."
+  },
+  "kTelematicsNov": "Nov",
+  "@kTelematicsNov": {
+    "description": "Short month name on a chart."
+  },
+  "kTelematicsDec": "Dec",
+  "@kTelematicsDec": {
+    "description": "Short month name on a chart."
+  },
+  "kTelematicsWeekOf": "Week of {date}",
+  "@kTelematicsWeekOf": {
+    "description": "Chart tooltip; {date} is the week's first day, e.g. \"20 Oct\".",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "kTelematicsRide": "Ride",
+  "@kTelematicsRide": {
+    "description": "Trip type: a ride with no service name."
+  },
+  "kTelematicsTaxiMeter": "Taxi (meter)",
+  "@kTelematicsTaxiMeter": {
+    "description": "Trip type."
+  },
+  "kTelematicsStandOrder": "Stand order",
+  "@kTelematicsStandOrder": {
+    "description": "Trip type: a taxi stand order."
+  },
+  "kTelematicsAirportQueue": "Airport queue",
+  "@kTelematicsAirportQueue": {
+    "description": "Trip type."
+  },
+  "kTelematicsScheduled": "Scheduled",
+  "@kTelematicsScheduled": {
+    "description": "Trip type: a scheduled ride."
+  },
+  "kTelematicsCallCentre": "Call centre",
+  "@kTelematicsCallCentre": {
+    "description": "Trip type: booked by the call centre."
+  },
+  "kTelematicsDriver": "Driver",
+  "@kTelematicsDriver": {
+    "description": "A driver with no name."
+  },
+  "kTelematicsDriverNotRecorded": "Driver not recorded",
+  "@kTelematicsDriverNotRecorded": {
+    "description": "Telematics list row without a driver."
+  },
+  "kTelematicsVehicleNotRecorded": "Vehicle not recorded",
+  "@kTelematicsVehicleNotRecorded": {
+    "description": "Telematics list row without a vehicle."
+  },
+  "kTelematicsNoPlate": "No plate",
+  "@kTelematicsNoPlate": {
+    "description": "A vehicle with no plate number."
+  },
+  "kMygigExtrasHandOver": "Hand over to another driver",
+  "@kMygigExtrasHandOver": {
+    "description": "Button on the driver's trip screen during the trip."
+  },
+  "kMygigExtrasReassign": "Reassign to another driver",
+  "@kMygigExtrasReassign": {
+    "description": "Button on the driver's trip screen before the trip."
+  },
+  "kMygigExtrasFirstDriverKeeps": "the first driver keeps the ride",
+  "@kMygigExtrasFirstDriverKeeps": {
+    "description": "What happens when the passenger doesn't answer; inside a longer sentence."
+  },
+  "kMygigExtrasCancelledNoCharge": "the ride is cancelled with no charge",
+  "@kMygigExtrasCancelledNoCharge": {
+    "description": "What happens when the passenger doesn't answer; inside a longer sentence."
+  },
+  "kMygigExtrasDriver": "Driver",
+  "@kMygigExtrasDriver": {
+    "description": "A driver with no name."
+  },
+  "kMygigExtrasNewRating": "New",
+  "@kMygigExtrasNewRating": {
+    "description": "A driver's rating when they have none yet."
+  },
+  "kMygigExtrasOther": "Other",
+  "@kMygigExtrasOther": {
+    "description": "A reassign reason when none is given."
+  },
+  "kMygigExtrasRide": "myGiG ride",
+  "@kMygigExtrasRide": {
+    "description": "What is being handed over when its kind has no name. myGiG is the product name."
+  },
+  "kMygigExtrasThePickup": "the pickup",
+  "@kMygigExtrasThePickup": {
+    "description": "Stands for the pickup place when it has no name, inside \"From …\"."
+  },
+  "kMygigExtrasAsDirected": "As directed",
+  "@kMygigExtrasAsDirected": {
+    "description": "Drop-off: the passenger says where on the way."
+  },
+  "kMygigExtrasTheDropOff": "the drop-off",
+  "@kMygigExtrasTheDropOff": {
+    "description": "Stands for the drop-off place when it has no name, inside \"To …\"."
+  },
+  "kMygigExtrasStop": "Stop",
+  "@kMygigExtrasStop": {
+    "description": "A stop on the way with no name."
+  },
+  "kMygigExtrasNow": "Now",
+  "@kMygigExtrasNow": {
+    "description": "When a handed-over ride happens."
+  },
+  "kMygigExtrasNowMeet": "Now: meet {driver} on the way to swap cars",
+  "@kMygigExtrasNowMeet": {
+    "description": "{driver} is the first driver's name.",
+    "placeholders": {
+      "driver": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigExtrasPassengerOne": "{count} passenger",
+  "@kMygigExtrasPassengerOne": {
+    "description": "{count} is 1. Joined with the luggage part by \" · \".",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigExtrasPassengerMany": "{count} passengers",
+  "@kMygigExtrasPassengerMany": {
+    "description": "{count} is a number (not 1). Joined with the luggage part by \" · \".",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigExtrasNoLuggage": "no luggage",
+  "@kMygigExtrasNoLuggage": {
+    "description": "After the passengers, e.g. \"1 passenger · no luggage\"."
+  },
+  "kMygigExtrasBagOne": "{count} bag",
+  "@kMygigExtrasBagOne": {
+    "description": "{count} is 1; after the passengers, e.g. \"1 passenger · 1 bag\".",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigExtrasBagMany": "{count} bags",
+  "@kMygigExtrasBagMany": {
+    "description": "{count} is a number (not 1); after the passengers, e.g. \"1 passenger · 2 bags\".",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigExtrasBusinessAccount": "Business account",
+  "@kMygigExtrasBusinessAccount": {
+    "description": "How a ride is paid."
+  },
+  "kMygigExtrasPayByLink": "Pay by link",
+  "@kMygigExtrasPayByLink": {
+    "description": "How a ride is paid."
+  },
+  "kMygigExtrasCash": "Cash",
+  "@kMygigExtrasCash": {
+    "description": "How a ride is paid."
+  },
+  "kMygigExtrasMoneyLineMoves": "Payment: {pay}; {amount} already paid moves to you.",
+  "@kMygigExtrasMoneyLineMoves": {
+    "description": "New driver's money line; {pay} is how it is paid, e.g. \"Cash\"; {amount} money, e.g. \"RM 12.00\".",
+    "placeholders": {
+      "pay": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigExtrasMoneyLine": "Payment: {pay}.",
+  "@kMygigExtrasMoneyLine": {
+    "description": "New driver's money line; {pay} is how it is paid, e.g. \"Cash\".",
+    "placeholders": {
+      "pay": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigExtrasPassengerMoneyMoves": "{pay}. The {amount} you paid moves to {driver}. Nothing else changes.",
+  "@kMygigExtrasPassengerMoneyMoves": {
+    "description": "Passenger's money line; {pay} is how it is paid, {amount} money, {driver} the new driver's name.",
+    "placeholders": {
+      "pay": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "driver": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigExtrasPassengerMoney": "{pay}. Nothing else changes.",
+  "@kMygigExtrasPassengerMoney": {
+    "description": "Passenger's money line; {pay} is how it is paid, e.g. \"Cash\".",
+    "placeholders": {
+      "pay": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigExtrasStatusDriver": "Sent to {driver}. They see the trip and the same price, {amount}, and must tick that they accept it at the agreed price.",
+  "@kMygigExtrasStatusDriver": {
+    "description": "{driver} is the new driver's name; {amount} the price.",
+    "placeholders": {
+      "driver": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigExtrasStatusPassenger": "{driver} accepted. Waiting for the passenger: {where}. They confirm {driver}, keep you, or cancel free.",
+  "@kMygigExtrasStatusPassenger": {
+    "description": "{driver} is the new driver's name; {where} is where the passenger is asked, e.g. \"on the link sent by SMS\".",
+    "placeholders": {
+      "driver": {
+        "type": "String"
+      },
+      "where": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigExtrasStatusDone": "Handed over to {driver}.",
+  "@kMygigExtrasStatusDone": {
+    "description": "{driver} is the new driver's name.",
+    "placeholders": {
+      "driver": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigExtrasStatusDoneKept": "Handed over to {driver}. You keep {amount} for coming to the pickup.",
+  "@kMygigExtrasStatusDoneKept": {
+    "description": "{driver} is the new driver's name; {amount} money.",
+    "placeholders": {
+      "driver": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigExtrasStatusDeclined": "{driver} can’t take it. The ride is still yours.",
+  "@kMygigExtrasStatusDeclined": {
+    "description": "{driver} is the new driver's name.",
+    "placeholders": {
+      "driver": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigExtrasStatusKept": "The passenger keeps you. Nothing has changed.",
+  "kMygigExtrasStatusCancelled": "Cancelled with no charge to the passenger.",
+  "kMygigExtrasStatusExpired": "No answer in time. The ride is still yours.",
+  "kMygigExtrasStatusStopped": "You stopped reassigning. The ride is still yours.",
+  "kMygigExtrasReachApp": "in their get.ride app",
+  "@kMygigExtrasReachApp": {
+    "description": "Where the passenger is asked; inside \"Waiting for the passenger: …\"."
+  },
+  "kMygigExtrasReachSms": "on the link sent by SMS",
+  "@kMygigExtrasReachSms": {
+    "description": "Where the passenger is asked; inside \"Waiting for the passenger: …\"."
+  },
+  "kMygigExtrasReachWhatsapp": "on the WhatsApp link you send",
+  "@kMygigExtrasReachWhatsapp": {
+    "description": "Where the passenger is asked; inside \"Waiting for the passenger: …\"."
+  },
+  "kMygigExtrasReachHere": "on your phone (show it to them)",
+  "@kMygigExtrasReachHere": {
+    "description": "Where the passenger is asked; inside \"Waiting for the passenger: …\"."
+  },
+  "kMygigExtrasAreaNearYou": "Area near you",
+  "@kMygigExtrasAreaNearYou": {
+    "description": "A hotspot area with no name."
+  },
+  "kMygigExtrasHourAm": "{hour} am",
+  "@kMygigExtrasHourAm": {
+    "description": "Hour of the day, e.g. \"6 am\"; {hour} is 1 to 12.",
+    "placeholders": {
+      "hour": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigExtrasHourPm": "{hour} pm",
+  "@kMygigExtrasHourPm": {
+    "description": "Hour of the day, e.g. \"6 pm\"; {hour} is 1 to 12.",
+    "placeholders": {
+      "hour": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigExtrasNotEnoughRides": "Not enough myGiG rides here on this day yet.",
+  "kMygigExtrasBusiestAt": "Busiest at {hours}.",
+  "@kMygigExtrasBusiestAt": {
+    "description": "{hours} is a list of hours, e.g. \"6 pm, 8 pm and 4 pm\".",
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigExtrasListAnd": "{items} and {last}",
+  "@kMygigExtrasListAnd": {
+    "description": "Joins a list: {items} is the first ones joined with \", \", {last} the last one, e.g. \"6 pm, 8 pm and 4 pm\".",
+    "placeholders": {
+      "items": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigExtrasYourDriver": "your driver",
+  "@kMygigExtrasYourDriver": {
+    "description": "Stands for the driver when their name is unknown, inside a sentence."
+  },
+  "kMygigExtrasAppTitle": "Get the get.ride app",
+  "@kMygigExtrasAppTitle": {
+    "description": "After a myGiG trip, to a passenger without the app."
+  },
+  "kMygigExtrasAppBody": "Book {driver} or any driver, follow your rides and keep your receipts.",
+  "@kMygigExtrasAppBody": {
+    "description": "{driver} is the driver's name or \"your driver\".",
+    "placeholders": {
+      "driver": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigExtrasAppBodyCode": "Sign up with {driver}’s code {code}. Book {driver} or any driver, follow your rides and keep your receipts.",
+  "@kMygigExtrasAppBodyCode": {
+    "description": "{driver} is the driver's name or \"your driver\"; {code} their referral code.",
+    "placeholders": {
+      "driver": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigExtrasAppBodyCoins": "Sign up with {driver}’s code {code} and get {coins} GET.coin. Book {driver} or any driver, follow your rides and keep your receipts.",
+  "@kMygigExtrasAppBodyCoins": {
+    "description": "{driver} is the driver's name or \"your driver\"; {code} their referral code; {coins} a number of coins.",
+    "placeholders": {
+      "driver": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      },
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigExtrasEnterTip": "Enter a tip.",
+  "kMygigExtrasTipMax": "The most tip is {amount}.",
+  "@kMygigExtrasTipMax": {
+    "description": "{amount} is the largest tip, e.g. \"RM 100.00\".",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigExtrasIdPassport": "Passport",
+  "@kMygigExtrasIdPassport": {
+    "description": "e-Invoice ID type."
+  },
+  "kMygigExtrasIdBrn": "Business registration",
+  "@kMygigExtrasIdBrn": {
+    "description": "e-Invoice ID type."
+  },
+  "kMygigExtrasIdArmy": "Army or police ID",
+  "@kMygigExtrasIdArmy": {
+    "description": "e-Invoice ID type."
+  },
+  "kMygigExtrasEinvoiceName": "Enter the name on the invoice.",
+  "kMygigExtrasEinvoiceEmail": "Enter an email address for the e-Invoice.",
+  "kMygigExtrasEinvoiceTinOrId": "Enter your TIN, or your ID or passport number.",
+  "@kMygigExtrasEinvoiceTinOrId": {
+    "description": "TIN is the tax number."
+  },
+  "kMygigExtrasEinvoiceTinShape": "A TIN is 6 to 20 letters and numbers.",
+  "@kMygigExtrasEinvoiceTinShape": {
+    "description": "TIN is the tax number."
+  },
+  "kMygigExtrasEinvoiceWholeId": "Enter the whole ID number.",
+  "kMygigExtrasEinvoiceSaved": "Saved. get.ride sends it to LHDN MyInvois and emails you the e-Invoice once it is validated.",
+  "@kMygigExtrasEinvoiceSaved": {
+    "description": "LHDN MyInvois is the official tax system; keep its name."
+  },
+  "kMygigExtrasUsuallyGoesTo": "Usually goes to {place}",
+  "@kMygigExtrasUsuallyGoesTo": {
+    "description": "A regular passenger; {place} is their usual drop-off.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigExtrasRidesWithYouOne": "{count} myGiG ride with you",
+  "@kMygigExtrasRidesWithYouOne": {
+    "description": "{count} is 1.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigExtrasRidesWithYouMany": "{count} myGiG rides with you",
+  "@kMygigExtrasRidesWithYouMany": {
+    "description": "{count} is a number (not 1).",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "kFreightUpToKg": "up to {kg} kg",
+  "@kFreightUpToKg": {
+    "description": "A vehicle's load, e.g. \"up to 500 kg\"; {kg} is a number.",
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
+  "kFreightSizeCm": "{length} x {width} x {height} cm",
+  "@kFreightSizeCm": {
+    "description": "A courier vehicle's size in centimetres; each placeholder is a number or \"-\".",
+    "placeholders": {
+      "length": {
+        "type": "String"
+      },
+      "width": {
+        "type": "String"
+      },
+      "height": {
+        "type": "String"
+      }
+    }
+  },
+  "kFreightSizeM": "len/wid/hgt {length}/{width}/{height} m",
+  "@kFreightSizeM": {
+    "description": "A freight vehicle's length, width and height in metres; each placeholder is a number or \"-\".",
+    "placeholders": {
+      "length": {
+        "type": "String"
+      },
+      "width": {
+        "type": "String"
+      },
+      "height": {
+        "type": "String"
+      }
+    }
+  },
+  "kFreightHelperOne": "The driver loads and carries, up to 30 kg per item",
+  "@kFreightHelperOne": {
+    "description": "Freight option explained."
+  },
+  "kFreightHelperTwo": "The driver plus one helper, heavier items",
+  "@kFreightHelperTwo": {
+    "description": "Freight option explained."
+  },
+  "kFreightClosedBody": "Only covered vans and lorries, for rain and dust",
+  "@kFreightClosedBody": {
+    "description": "Freight option explained."
+  },
+  "kFreightRideAlong": "One seat for you to travel with the cargo",
+  "@kFreightRideAlong": {
+    "description": "Freight option explained."
+  },
+  "kFreightFree": "Free",
+  "@kFreightFree": {
+    "description": "A freight option with no charge."
+  },
+  "kFreightPickupSoon": "10-20 min",
+  "@kFreightPickupSoon": {
+    "description": "When the cargo is picked up: in 10 to 20 minutes."
+  },
+  "kFreightPickupWithinHour": "Up to 1 hour",
+  "@kFreightPickupWithinHour": {
+    "description": "When the cargo is picked up."
+  },
+  "kFreightPickupSchedule": "Schedule",
+  "@kFreightPickupSchedule": {
+    "description": "When the cargo is picked up: at a time picked."
+  },
+  "kFreightSuggested": "Suggested {low} to {high} for this trip and vehicle.",
+  "@kFreightSuggested": {
+    "description": "{low} and {high} are money amounts, e.g. \"RM 120\" and \"RM 180\".",
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "kFreightEnterFare": "Enter your fare",
+  "kFreightAddPickup": "Add the pickup location.",
+  "kFreightAddDestination": "Add the destination.",
+  "kFreightDescribeCargo": "Describe your cargo.",
+  "kFreightChooseSize": "Choose a vehicle size.",
+  "kFreightEnterValue": "Enter the value of your items.",
+  "kFreightValueOverLimit": "The value of your items is over the limit here.",
+  "kFreightConfirmProhibited": "Confirm that your cargo has none of the prohibited items.",
+  "kFreightOfferFare": "Offer your fare.",
+  "kFreightWaitPhoto": "Wait for the photo to finish uploading.",
+  "kFreightStatusOpen": "Looking for drivers",
+  "@kFreightStatusOpen": {
+    "description": "A freight request's status."
+  },
+  "kFreightStatusAccepted": "Driver on the way",
+  "@kFreightStatusAccepted": {
+    "description": "A freight request's status."
+  },
+  "kFreightStatusArrived": "Driver has arrived",
+  "@kFreightStatusArrived": {
+    "description": "A freight request's status."
+  },
+  "kFreightStatusOnTrip": "On the way to the destination",
+  "@kFreightStatusOnTrip": {
+    "description": "A freight request's status."
+  },
+  "kFreightStatusCompleted": "Delivered",
+  "@kFreightStatusCompleted": {
+    "description": "A freight request's status."
+  },
+  "kFreightStatusCancelled": "Cancelled",
+  "@kFreightStatusCancelled": {
+    "description": "A freight request's status."
+  },
+  "kFreightStatusExpired": "No driver found",
+  "@kFreightStatusExpired": {
+    "description": "A freight request's status."
+  },
+  "kFreightMinFree": "{minutes} min free",
+  "@kFreightMinFree": {
+    "description": "Waiting rule; {minutes} is a number of minutes.",
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "kFreightMinFreeThen": "{minutes} min free, then {amount} a minute",
+  "@kFreightMinFreeThen": {
+    "description": "Waiting rule; {minutes} is a number of minutes; {amount} money, e.g. \"RM1\".",
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kFreightValueAtMost": "The value of your items can be at most {amount} here.",
+  "@kFreightValueAtMost": {
+    "description": "{amount} is the most allowed, e.g. \"RM 500\".",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kPartnerReviewGroupDetails": "Your details",
+  "@kPartnerReviewGroupDetails": {
+    "description": "Application review group heading (driver's \"Changes needed\")."
+  },
+  "kPartnerReviewGroupNationalId": "National ID",
+  "@kPartnerReviewGroupNationalId": {
+    "description": "Application review group heading."
+  },
+  "kPartnerReviewGroupCompany": "Your company",
+  "@kPartnerReviewGroupCompany": {
+    "description": "Application review group heading."
+  },
+  "kPartnerReviewGroupDriverPermit": "Driver permit",
+  "@kPartnerReviewGroupDriverPermit": {
+    "description": "Application review group heading."
+  },
+  "kPartnerReviewGroupServices": "Partner Service type",
+  "@kPartnerReviewGroupServices": {
+    "description": "Application review group heading."
+  },
+  "kPartnerReviewGroupVehicle": "Vehicle",
+  "@kPartnerReviewGroupVehicle": {
+    "description": "Application review group heading."
+  },
+  "kPartnerReviewGroupVehicleDocs": "Vehicle documents",
+  "@kPartnerReviewGroupVehicleDocs": {
+    "description": "Application review group heading."
+  },
+  "kPartnerReviewGroupServiceDocs": "Service documents",
+  "@kPartnerReviewGroupServiceDocs": {
+    "description": "Application review group heading."
+  },
+  "kPartnerReviewGroupVehiclePermits": "Vehicle permits",
+  "@kPartnerReviewGroupVehiclePermits": {
+    "description": "Application review group heading."
+  },
+  "kPartnerReviewFilesAdded": "{added} of {total} added",
+  "@kPartnerReviewFilesAdded": {
+    "description": "Photos or files of an application line; {added} and {total} are numbers.",
+    "placeholders": {
+      "added": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "kPartnerReviewValidUntil": "valid until {date}",
+  "@kPartnerReviewValidUntil": {
+    "description": "A document's expiry, after its number; {date} is a date.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "kPartnerReviewNotUploaded": "Not uploaded",
+  "@kPartnerReviewNotUploaded": {
+    "description": "A document of an application."
+  },
+  "kPartnerReviewUploaded": "Uploaded",
+  "@kPartnerReviewUploaded": {
+    "description": "A document of an application."
+  },
+  "kPartnerReviewFixed": "Fixed · will be sent with your application",
+  "@kPartnerReviewFixed": {
+    "description": "Driver's \"Changes needed\": a line they fixed."
+  },
+  "kPartnerReviewApproved": "Approved",
+  "@kPartnerReviewApproved": {
+    "description": "Driver's \"Changes needed\": a line the admin approved."
+  },
+  "kPartnerReviewRejected": "Rejected: {note}",
+  "@kPartnerReviewRejected": {
+    "description": "Driver's \"Changes needed\"; {note} is the admin's reason (may be empty).",
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "kPartnerReviewChangedByAdmin": "Changed by admin: {note}",
+  "@kPartnerReviewChangedByAdmin": {
+    "description": "Driver's \"Changes needed\"; {note} is the admin's note (may be empty).",
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "kPartnerReviewRetakePhoto": "Retake photo",
+  "@kPartnerReviewRetakePhoto": {
+    "description": "Button: fix an application line."
+  },
+  "kPartnerReviewEdit": "Edit",
+  "@kPartnerReviewEdit": {
+    "description": "Button: fix an application line."
+  },
+  "kPartnerReviewUploadAgain": "Upload again",
+  "@kPartnerReviewUploadAgain": {
+    "description": "Button: fix an application line."
+  },
+  "kPartnerReviewChangeServices": "Change services",
+  "@kPartnerReviewChangeServices": {
+    "description": "Button: fix an application line."
+  },
+  "kPartnerReviewView": "View",
+  "@kPartnerReviewView": {
+    "description": "Button: open an application line."
+  },
+  "kPartnerReviewFixAgain": "{action} again",
+  "@kPartnerReviewFixAgain": {
+    "description": "Button after a line was fixed once; {action} is the fix button's words, e.g. \"Retake photo\" or \"Edit\".",
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "kFamilyRuleNever": "Never",
+  "@kFamilyRuleNever": {
+    "description": "What the family host may see of a member's location."
+  },
+  "kFamilyRuleRide": "While on a ride",
+  "@kFamilyRuleRide": {
+    "description": "What the family host may see of a member's location."
+  },
+  "kFamilyRuleAlways": "Always, if the member allows",
+  "@kFamilyRuleAlways": {
+    "description": "What the family host may see of a member's location."
+  },
+  "kFamilyMemberLineNever": "Nobody in the family sees where you are.",
+  "kFamilyMemberLineRide": "Your host sees your location while you are on a ride. A \"Shared with family\" chip shows whenever this is on.",
+  "@kFamilyMemberLineRide": {
+    "description": "\"Shared with family\" is the chip's own words."
+  },
+  "kFamilyMemberLineAlways": "Your host may see your location at any time, but only after you turn on Share with family. A \"Shared with family\" chip shows whenever this is on.",
+  "@kFamilyMemberLineAlways": {
+    "description": "\"Share with family\" is a switch's name; \"Shared with family\" the chip's own words."
+  },
+  "kFamilyListAnd": "{items} and {last}",
+  "@kFamilyListAnd": {
+    "description": "Joins a list: {items} is the first ones joined with \", \", {last} the last one, e.g. \"Ride, Freight and Courier\".",
+    "placeholders": {
+      "items": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "kFamilyMember": "Member",
+  "@kFamilyMember": {
+    "description": "A family member with no name."
+  },
+  "kFamilySomeone": "Someone",
+  "@kFamilySomeone": {
+    "description": "A family host with no name, in an invitation."
+  },
+  "kFamilyNoServicesYet": "no services yet",
+  "@kFamilyNoServicesYet": {
+    "description": "What the family pays for, when nothing: inside \"…, for no services yet.\""
+  },
+  "kFamilyPayWith": "You can pay with {host}'s GET.wallet, for {services}.",
+  "@kFamilyPayWith": {
+    "description": "Invitation terms; {host} is the host's first name; {services} a list of services. Used when English writes the name with 's.",
+    "placeholders": {
+      "host": {
+        "type": "String"
+      },
+      "services": {
+        "type": "String"
+      }
+    }
+  },
+  "kFamilyPayWithS": "You can pay with {host}' GET.wallet, for {services}.",
+  "@kFamilyPayWithS": {
+    "description": "Same as kFamilyPayWith, used when the host's first name ends in s (English writes only an apostrophe); translate it the same way.",
+    "placeholders": {
+      "host": {
+        "type": "String"
+      },
+      "services": {
+        "type": "String"
+      }
+    }
+  },
+  "kFamilyPayWithMonth": "You can pay with {host}'s GET.wallet, up to {month} a month, for {services}.",
+  "@kFamilyPayWithMonth": {
+    "description": "Invitation terms; {host} is the host's first name; {month} money; {services} a list of services.",
+    "placeholders": {
+      "host": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      },
+      "services": {
+        "type": "String"
+      }
+    }
+  },
+  "kFamilyPayWithMonthS": "You can pay with {host}' GET.wallet, up to {month} a month, for {services}.",
+  "@kFamilyPayWithMonthS": {
+    "description": "Same as kFamilyPayWithMonth, for a first name ending in s; translate it the same way.",
+    "placeholders": {
+      "host": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      },
+      "services": {
+        "type": "String"
+      }
+    }
+  },
+  "kFamilyPayWithTrip": "You can pay with {host}'s GET.wallet and {trip} a trip, for {services}.",
+  "@kFamilyPayWithTrip": {
+    "description": "Invitation terms; {host} is the host's first name; {trip} the most per trip (money); {services} a list of services.",
+    "placeholders": {
+      "host": {
+        "type": "String"
+      },
+      "trip": {
+        "type": "String"
+      },
+      "services": {
+        "type": "String"
+      }
+    }
+  },
+  "kFamilyPayWithTripS": "You can pay with {host}' GET.wallet and {trip} a trip, for {services}.",
+  "@kFamilyPayWithTripS": {
+    "description": "Same as kFamilyPayWithTrip, for a first name ending in s; translate it the same way.",
+    "placeholders": {
+      "host": {
+        "type": "String"
+      },
+      "trip": {
+        "type": "String"
+      },
+      "services": {
+        "type": "String"
+      }
+    }
+  },
+  "kFamilyPayWithMonthTrip": "You can pay with {host}'s GET.wallet, up to {month} a month and {trip} a trip, for {services}.",
+  "@kFamilyPayWithMonthTrip": {
+    "description": "Invitation terms; {host} is the host's first name; {month} and {trip} money; {services} a list of services.",
+    "placeholders": {
+      "host": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      },
+      "trip": {
+        "type": "String"
+      },
+      "services": {
+        "type": "String"
+      }
+    }
+  },
+  "kFamilyPayWithMonthTripS": "You can pay with {host}' GET.wallet, up to {month} a month and {trip} a trip, for {services}.",
+  "@kFamilyPayWithMonthTripS": {
+    "description": "Same as kFamilyPayWithMonthTrip, for a first name ending in s; translate it the same way.",
+    "placeholders": {
+      "host": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      },
+      "trip": {
+        "type": "String"
+      },
+      "services": {
+        "type": "String"
+      }
+    }
+  },
+  "kFamilyTermsNever": "{host} doesn't see your location. {host} sees the trips the family pays for.",
+  "@kFamilyTermsNever": {
+    "description": "Invitation terms; {host} is the host's first name.",
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "kFamilyTermsRide": "{host} sees your location while you are on a ride the family covers, and those trips. A \"Shared with family\" chip shows whenever this is on.",
+  "@kFamilyTermsRide": {
+    "description": "Invitation terms; {host} is the host's first name.",
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "kFamilyTermsAlways": "{host} sees your location while you are on a ride, and at other times only if you turn on Share with family. A \"Shared with family\" chip shows whenever this is on.",
+  "@kFamilyTermsAlways": {
+    "description": "Invitation terms; {host} is the host's first name.",
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "kFamilyTermsPlus": "{host}'s GET.Plus covers you too while {host} is a member: member prices, priority matching and the family's free cancels each month.",
+  "@kFamilyTermsPlus": {
+    "description": "Invitation terms; {host} is the host's first name. GET.Plus is a product name.",
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "kFamilyTermsPlusS": "{host}' GET.Plus covers you too while {host} is a member: member prices, priority matching and the family's free cancels each month.",
+  "@kFamilyTermsPlusS": {
+    "description": "Same as kFamilyTermsPlus, for a first name ending in s; translate it the same way.",
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "kFamilyTermsVisibility": "You can always see who can see you. Nobody can watch you without you knowing.",
+  "@kFamilyTermsVisibility": {
+    "description": "Invitation terms."
+  },
+  "kFamilyTermsLeave": "You can leave at any time; sharing stops at once.",
+  "@kFamilyTermsLeave": {
+    "description": "Invitation terms."
+  },
+  "kFamilyPayLabel": "Family · {host}'s GET.wallet",
+  "@kFamilyPayLabel": {
+    "description": "Payment choice; {host} is the family host's first name. Family and GET.wallet are product names.",
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "kFamilyPayLabelS": "Family · {host}' GET.wallet",
+  "@kFamilyPayLabelS": {
+    "description": "Same as kFamilyPayLabel, for a first name ending in s; translate it the same way.",
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "kFamilyHost": "Family host",
+  "@kFamilyHost": {
+    "description": "The family host when their name is unknown."
+  },
+  "kFamilyLeftThisMonth": "{amount} left this month for you",
+  "@kFamilyLeftThisMonth": {
+    "description": "Family payment row; {amount} is money.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kFamilyNotAllowedService": "Not allowed for this service",
+  "@kFamilyNotAllowedService": {
+    "description": "Family payment row."
+  },
+  "kFamilyChildChip": "{name} (child)",
+  "@kFamilyChildChip": {
+    "description": "Who a booking is for; {name} is a child's name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "kFamilyViewerHost": "{name} (family host): {what}.",
+  "@kFamilyViewerHost": {
+    "description": "Who can see this ride; {name} is the host's name; {what} what they see, e.g. \"live location\".",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "kFamilyViewer": "{name}: {what}.",
+  "@kFamilyViewer": {
+    "description": "Who can see this ride; {name} is a family member's name; {what} what they see, e.g. \"live location\".",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "kFamilyLiveLocation": "live location",
+  "@kFamilyLiveLocation": {
+    "description": "What a family viewer sees; inside \"Name: live location.\""
+  },
+  "kFamilySafetyTeamSees": "GET.ride safety team: only when they open it for a report or SOS; every look is logged and you can ask to see the log.",
+  "@kFamilySafetyTeamSees": {
+    "description": "Who can see this ride."
+  },
+  "kFamilyOnARide": "On a ride",
+  "@kFamilyOnARide": {
+    "description": "A family member's live state."
+  },
+  "kFamilyOnARideRoute": "On a ride · {route}",
+  "@kFamilyOnARideRoute": {
+    "description": "A family member's live state; {route} is \"pickup to drop-off\" or one place.",
+    "placeholders": {
+      "route": {
+        "type": "String"
+      }
+    }
+  },
+  "kFamilyFromTo": "{from} to {to}",
+  "@kFamilyFromTo": {
+    "description": "A route: {from} is the pickup, {to} the drop-off.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "kFamilySharingLocation": "Sharing location",
+  "@kFamilySharingLocation": {
+    "description": "A family member's live state."
+  },
+  "kFamilyNear": "Near {area}",
+  "@kFamilyNear": {
+    "description": "A family member's live state; {area} is a place name.",
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "kFamilyParent": "Parent",
+  "@kFamilyParent": {
+    "description": "Who booked a child's ride, when unknown."
+  },
+  "kFamilyChild": "Child",
+  "@kFamilyChild": {
+    "description": "A child with no name."
+  },
+  "kFamilyChildIntro": "{name}, booked by {bookedBy}. Check the photo and ask for the 4-digit code before they get in.",
+  "@kFamilyChildIntro": {
+    "description": "Driver's child check; {name} is the child's name; {bookedBy} who booked, e.g. a name or \"Parent\".",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "bookedBy": {
+        "type": "String"
+      }
+    }
+  },
+  "kFamilyChildIntroAge": "{name}, {age}, booked by {bookedBy}. Check the photo and ask for the 4-digit code before they get in.",
+  "@kFamilyChildIntroAge": {
+    "description": "Driver's child check; {name} is the child's name; {age} their age; {bookedBy} who booked.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "age": {
+        "type": "String"
+      },
+      "bookedBy": {
+        "type": "String"
+      }
+    }
+  },
+  "kFamilyChildIntroAdult": "{name}, booked by {bookedBy}. Check the photo and ask for the 4-digit code before they get in (an adult rides along).",
+  "@kFamilyChildIntroAdult": {
+    "description": "Driver's child check; {name} is the child's name; {bookedBy} who booked.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "bookedBy": {
+        "type": "String"
+      }
+    }
+  },
+  "kFamilyChildIntroAgeAdult": "{name}, {age}, booked by {bookedBy}. Check the photo and ask for the 4-digit code before they get in (an adult rides along).",
+  "@kFamilyChildIntroAgeAdult": {
+    "description": "Driver's child check; {name} is the child's name; {age} their age; {bookedBy} who booked.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "age": {
+        "type": "String"
+      },
+      "bookedBy": {
+        "type": "String"
+      }
+    }
+  },
+  "kFamilySignInAgain": "Sign in again to do this.",
+  "kFamilyDidntWork": "That didn't work. Please try again.",
+  "kFamilyErrNotMember": "You are not in a family that pays for you.",
+  "kFamilyErrOff": "Family isn't available in your area.",
+  "@kFamilyErrOff": {
+    "description": "Family is the feature's name."
+  },
+  "kFamilyErrModuleOff": "Family payment isn't available for this service.",
+  "kFamilyErrServiceNotAllowed": "Your family doesn't cover this service.",
+  "kFamilyErrRideLimit": "This is over the family limit for one trip.",
+  "kFamilyErrLimitReached": "The family limit for this month doesn't cover this.",
+  "kFamilyErrNotHost": "Only the family host books for family members.",
+  "kFamilyErrBookForOff": "Booking for a family member isn't available for this service.",
+  "kFamilyErrChildNotAllowed": "Children can't be booked on this service.",
+  "kFamilyErrChildTooYoung": "This child rides with an adult.",
+  "kFamilyErrChildrenOff": "Rides for children aren't available in your area.",
+  "kFamilyErrOnlyForMember": "Family payment is for a member's own trip.",
+  "kFamilyErrWomenDriversOnly": "This is a child's trip: only women drivers take it.",
+  "kFamilyErrPickupCodeNeeded": "Enter the child's pickup code to start the trip.",
+  "kFamilyErrFull": "Your family is full. Ask for more members.",
+  "kFamilyErrAlreadyInvited": "This number is already in your family.",
+  "kFamilyErrAlreadyMember": "You are already in a family. Leave it first.",
+  "kFamilyErrCantInvite": "This number can't be invited.",
+  "kFamilyErrInviteGone": "This invitation has ended.",
+  "kFamilyErrMonthCap": "That monthly limit is higher than your area allows.",
+  "kFamilyErrPerRideChoice": "Pick one of the per-trip limits offered.",
+  "kFamilyErrLocationNotAllowed": "Your area doesn't allow that much location sharing.",
+  "kFamilyErrBadPhone": "Enter their phone number.",
+  "kFamilyErrNameNeeded": "Enter a name.",
+  "kFamilyErrChildAge": "A child is under 18. Invite an adult by phone.",
+  "kFamilyErrCapWanted": "Ask for more members than you have now.",
+  "kFamilyErrReasonNeeded": "Give the reason, in at least 10 characters.",
+  "kFamilyErrCodeUsed": "The child was already picked up.",
+  "kFamilyErrNotFamilyTrip": "The family doesn't pay for this trip.",
+  "kFamilyErrGone": "This family no longer exists.",
+  "kFamilyErrRequestGone": "This request was already decided.",
+  "kFamilyErrUnknownService": "Pick services from the list.",
+  "kFamilyErrFixed": "Who the trip is for can't be changed.",
+  "kFamilyErrBusiness": "A business trip is paid by the company, not the family.",
+  "kFamilyInvited": "Invited",
+  "@kFamilyInvited": {
+    "description": "Family member status."
+  },
+  "kFamilyInviteExpired": "Invite expired",
+  "@kFamilyInviteExpired": {
+    "description": "Family member status."
+  },
+  "kFamilyInvitedToday": "Invited · expires today",
+  "@kFamilyInvitedToday": {
+    "description": "Family member status."
+  },
+  "kFamilyInvitedDaysOne": "Invited · expires in {days} day",
+  "@kFamilyInvitedDaysOne": {
+    "description": "Family member status; {days} is 1.",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "kFamilyInvitedDaysMany": "Invited · expires in {days} days",
+  "@kFamilyInvitedDaysMany": {
+    "description": "Family member status; {days} is a number (not 1).",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "kFamilyOnARideNow": "On a ride now",
+  "@kFamilyOnARideNow": {
+    "description": "Family member status."
+  },
+  "kFamilyChildProfile": "Child profile · you book their rides",
+  "@kFamilyChildProfile": {
+    "description": "Family member status."
+  },
+  "kFamilyOnARideShared": "On a ride · shared with you",
+  "@kFamilyOnARideShared": {
+    "description": "Family member status."
+  },
+  "kFamilySpentOfLimit": "{spent} of {limit} this month",
+  "@kFamilySpentOfLimit": {
+    "description": "Family member status; {spent} and {limit} are money.",
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "kFamilyReasonReport": "A report",
+  "@kFamilyReasonReport": {
+    "description": "Why GET.ride looked at a family's location (the log)."
+  },
+  "kFamilyReasonSos": "An SOS",
+  "@kFamilyReasonSos": {
+    "description": "Why GET.ride looked at a family's location (the log)."
+  },
+  "kFamilyReasonLegal": "A legal request",
+  "@kFamilyReasonLegal": {
+    "description": "Why GET.ride looked at a family's location (the log)."
+  },
+  "kFamilyReasonSupport": "Support",
+  "@kFamilyReasonSupport": {
+    "description": "Why GET.ride looked at a family's location (the log)."
+  },
+  "kFamilyYoureIn": "You're in {host}'s family",
+  "@kFamilyYoureIn": {
+    "description": "Family page title; {host} is the host's first name.",
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "kFamilyYoureInS": "You're in {host}' family",
+  "@kFamilyYoureInS": {
+    "description": "Same as kFamilyYoureIn, for a first name ending in s; translate it the same way.",
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "kFamilyJoined": "You joined {host}'s family. You can leave at any time.",
+  "@kFamilyJoined": {
+    "description": "Popup; {host} is the host's first name.",
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "kFamilyJoinedS": "You joined {host}' family. You can leave at any time.",
+  "@kFamilyJoinedS": {
+    "description": "Same as kFamilyJoined, for a first name ending in s; translate it the same way.",
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "kFamilyOwnerGetWallet": "{owner}'s GET wallet",
+  "@kFamilyOwnerGetWallet": {
+    "description": "City to City payment; {owner} is the family host's first name. GET wallet is a product name.",
+    "placeholders": {
+      "owner": {
+        "type": "String"
+      }
+    }
+  },
+  "kFamilyOwnerGetWalletS": "{owner}' GET wallet",
+  "@kFamilyOwnerGetWalletS": {
+    "description": "Same as kFamilyOwnerGetWallet, for a first name ending in s; translate it the same way.",
+    "placeholders": {
+      "owner": {
+        "type": "String"
+      }
+    }
+  },
+  "kModelsStatusOpen": "Finding a driver",
+  "@kModelsStatusOpen": {
+    "description": "A ride's status."
+  },
+  "kModelsStatusAccepted": "Driver on the way",
+  "@kModelsStatusAccepted": {
+    "description": "A ride's status."
+  },
+  "kModelsStatusArrived": "Driver has arrived",
+  "@kModelsStatusArrived": {
+    "description": "A ride's status."
+  },
+  "kModelsStatusOnTrip": "On trip",
+  "@kModelsStatusOnTrip": {
+    "description": "A ride's status."
+  },
+  "kModelsStatusCompleted": "Completed",
+  "@kModelsStatusCompleted": {
+    "description": "A ride's status."
+  },
+  "kModelsStatusCancelled": "Cancelled",
+  "@kModelsStatusCancelled": {
+    "description": "A ride's status."
+  },
+  "kModelsStatusExpired": "No driver found",
+  "@kModelsStatusExpired": {
+    "description": "A ride's status."
+  },
+  "kModelsPassenger": "Passenger",
+  "@kModelsPassenger": {
+    "description": "The passenger when their name is unknown."
+  },
+  "kModelsNewDropOff": "new drop-off",
+  "@kModelsNewDropOff": {
+    "description": "A proposed new drop-off with no name or address."
+  },
+  "kModelsSupport": "Support",
+  "@kModelsSupport": {
+    "description": "A support ticket with no subject."
+  },
+  "kDispatchRepositoryCantGiveRole": "You can't give that role.",
+  "@kDispatchRepositoryCantGiveRole": {
+    "description": "Dispatch: adding staff to a stand."
+  },
+  "kDispatchRepositoryAlreadyAdmin": "They are already the stand admin there.",
+  "@kDispatchRepositoryAlreadyAdmin": {
+    "description": "Dispatch: adding staff to a taxi stand."
+  },
+  "kDispatchRepositorySelf": "You can't add yourself as staff.",
+  "@kDispatchRepositorySelf": {
+    "description": "Dispatch: adding staff to a stand."
+  },
+  "kDispatchRepositoryCheckNamePhone": "Check the name and phone number.",
+  "@kDispatchRepositoryCheckNamePhone": {
+    "description": "Dispatch: adding staff to a stand."
+  },
+  "kDispatchRepositoryCouldntCreateId": "Couldn't create the ID ({code}). Try again.",
+  "@kDispatchRepositoryCouldntCreateId": {
+    "description": "Dispatch: adding staff; {code} is a technical error code.",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "kDispatchRepositoryNoGateway": "No payment gateway set for dispatch: take it at the counter.",
+  "kDispatchRepositoryFareUnknown": "The link is made once the fare is known.",
+  "@kDispatchRepositoryFareUnknown": {
+    "description": "Dispatch payment link."
+  },
+  "kDispatchRepositoryAlreadyPaid": "This order is already paid.",
+  "kDispatchRepositoryOrderClosed": "This order is closed.",
+  "kDispatchRepositoryGatewayNeedsForm": "This payment gateway can't send a link. Pick another for dispatch payment links.",
+  "kDispatchRepositoryNotAuthorized": "Only this stand's people can send its payment link.",
+  "kDispatchRepositoryLinkFailed": "The payment link couldn't be made. Try again.",
+  "kApproverInboxRepositoryRegistrationDate": "Registration date",
+  "@kApproverInboxRepositoryRegistrationDate": {
+    "description": "Field of a vehicle grant (VOC) document."
+  },
+  "kApproverInboxRepositoryStartDate": "Start date",
+  "@kApproverInboxRepositoryStartDate": {
+    "description": "Field of a document."
+  },
+  "kApproverInboxRepositoryUser": "User",
+  "@kApproverInboxRepositoryUser": {
+    "description": "A person with no name."
+  },
+  "kApproverInboxRepositoryDocument": "Document",
+  "@kApproverInboxRepositoryDocument": {
+    "description": "A document with no name."
+  },
+  "kApproverInboxRepositoryFront": "Front",
+  "@kApproverInboxRepositoryFront": {
+    "description": "Vehicle photo: from the front."
+  },
+  "kApproverInboxRepositoryBack": "Back",
+  "@kApproverInboxRepositoryBack": {
+    "description": "Vehicle photo: from the back."
+  },
+  "kApproverInboxRepositoryLeft": "Left",
+  "@kApproverInboxRepositoryLeft": {
+    "description": "Vehicle photo: the left side."
+  },
+  "kApproverInboxRepositoryRight": "Right",
+  "@kApproverInboxRepositoryRight": {
+    "description": "Vehicle photo: the right side."
   }
 }

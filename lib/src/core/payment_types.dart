@@ -4,18 +4,21 @@
 /// method's name, which is what the driver sees. Pure.
 library;
 
+import '../l10n/l10n.dart' show appText;
+
 /// What a method is, for its icon and colour. [business]: charged to a
 /// business account the rider belongs to (0313).
 enum PaymentKind { cash, wallet, card, other, business }
 
 class PaymentChoice {
-  const PaymentChoice(this.value, this.label, this.kind, {this.icon});
+  const PaymentChoice(this.value, String label, this.kind, {this.icon}) : _label = label;
 
   /// Stored on the ride as `payment_mode`.
   final String value;
 
-  /// Shown to the rider.
-  final String label;
+  /// Shown to the rider: the built-in cash method in the app's language.
+  String get label => _label == 'Cash' && value == 'Cash' && kind == PaymentKind.cash ? appText.kPaymentTypesCash : _label;
+  final String _label;
   final PaymentKind kind;
 
   /// The admin's icon for it (Admin → Payment Type): a built-in icon name
@@ -24,13 +27,13 @@ class PaymentChoice {
 
   @override
   bool operator ==(Object other) =>
-      other is PaymentChoice && other.value == value && other.label == label && other.kind == kind && other.icon == icon;
+      other is PaymentChoice && other.value == value && other._label == _label && other.kind == kind && other.icon == icon;
 
   @override
-  int get hashCode => Object.hash(value, label, kind, icon);
+  int get hashCode => Object.hash(value, _label, kind, icon);
 
   @override
-  String toString() => 'PaymentChoice($value, $label, ${kind.name})';
+  String toString() => 'PaymentChoice($value, $_label, ${kind.name})';
 }
 
 /// What the confirm sheet offers when the admin list is empty or cannot be

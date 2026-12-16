@@ -8,6 +8,7 @@ library;
 import 'dart:convert';
 import 'dart:typed_data';
 
+import '../l10n/l10n.dart' show appText;
 import 'image_crop.dart';
 
 /// The function refuses images above this (after decoding).
@@ -176,15 +177,15 @@ docAiAutofill(
   bool? pwd;
   if (requireDocumentNumber && documentNumber.trim().isEmpty && r.documentNumber != null) {
     number = r.documentNumber;
-    filled.add(r.candidateNumbers.length > 1 ? 'Document number (multiple found)' : 'Document number');
+    filled.add(r.candidateNumbers.length > 1 ? appText.kDocumentAiDocumentNumberMultiple : appText.kDocumentAiDocumentNumber);
   }
   if (requireStartDate && startDate.trim().isEmpty && r.startDate != null) {
     start = r.startDate;
-    filled.add('Start date');
+    filled.add(appText.kDocumentAiStartDate);
   }
   if (requireExpiryDate && expiryDate.trim().isEmpty && r.expiryDate != null) {
     expiry = r.expiryDate;
-    filled.add('Expiry date');
+    filled.add(appText.kDocumentAiExpiryDate);
   }
   final readInsurer = r.insuranceProviderName?.toLowerCase();
   if (requireInsuranceProvider && insurerId == null && readInsurer != null) {
@@ -193,24 +194,24 @@ docAiAutofill(
       if (name.isEmpty) continue;
       if (name == readInsurer || name.contains(readInsurer) || readInsurer.contains(name)) {
         insurer = p.id;
-        filled.add('Insurance provider');
+        filled.add(appText.kDocumentAiInsuranceProvider);
         break;
       }
     }
   }
   if (pwdFlag && !isPwd && r.isPwd == true) {
     pwd = true;
-    filled.add('PWD flag');
+    filled.add(appText.kDocumentAiPwdFlag);
   }
   return (documentNumber: number, startDate: start, expiryDate: expiry, insurerId: insurer, isPwd: pwd, filled: filled);
 }
 
 /// Why there is no verdict, in words for the partner.
 String docAiUnavailableText(String? reason) => switch (reason) {
-  'disabled' || 'no_keys' || 'provider_no_vision' => 'AI checks are not set up. An admin will review it.',
-  'off' => 'An admin will review it.',
-  'image_too_large' => 'The photo is too large to check automatically. An admin will review it.',
-  'not_deployed' => 'AI checks are not available yet. An admin will review it.',
-  'signed_out' => 'Sign in again to check documents automatically. An admin will review it.',
-  _ => "Couldn't check it automatically. An admin will review it.",
+  'disabled' || 'no_keys' || 'provider_no_vision' => appText.kDocumentAiNotSetUp,
+  'off' => appText.kDocumentAiOff,
+  'image_too_large' => appText.kDocumentAiTooLarge,
+  'not_deployed' => appText.kDocumentAiNotDeployed,
+  'signed_out' => appText.kDocumentAiSignedOut,
+  _ => appText.kDocumentAiFailed,
 };

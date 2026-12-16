@@ -12,6 +12,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../core/god_view.dart' show GodViewSnapshot, GodViewUnlocated;
 import '../providers.dart';
+import '../l10n/l10n.dart' show appText;
 import 'permits_repository.dart' show VehiclePermits;
 
 /// What the caller may do as an approver; null when they are not one.
@@ -142,7 +143,7 @@ class ApproverDoc {
   }
 
   /// What the start date is called on this document.
-  String get startDateLabel => isVehicleGrant ? 'Registration date' : 'Start date';
+  String get startDateLabel => isVehicleGrant ? appText.kApproverInboxRepositoryRegistrationDate : appText.kApproverInboxRepositoryStartDate;
 
   /// Whether this document type captures any field an approver can correct.
   /// identity is never editable here (the server refuses it).
@@ -165,10 +166,10 @@ class ApproverDoc {
         source: j['source'] as String,
         id: j['doc_pk'] as String,
         ownerId: j['owner_id'] as String,
-        ownerName: (j['owner_name'] as String?) ?? 'User',
+        ownerName: (j['owner_name'] as String?) ?? appText.kApproverInboxRepositoryUser,
         ownerPhone: j['owner_phone'] as String?,
         docKey: (j['doc_key'] as String?) ?? '',
-        docLabel: (j['doc_label'] as String?) ?? 'Document',
+        docLabel: (j['doc_label'] as String?) ?? appText.kApproverInboxRepositoryDocument,
         fileUrl: j['file_url'] as String?,
         fileUrlBack: j['file_url_back'] as String?,
         status: (j['status'] as String?)?.trim(),
@@ -276,7 +277,7 @@ class TeamMember {
   static TeamMember fromJson(Map<String, dynamic> j) => TeamMember(
         id: j['owner_id'] as String,
         displayId: _s(j['display_id']),
-        name: (j['name'] as String?)?.trim().isNotEmpty == true ? (j['name'] as String).trim() : 'User',
+        name: (j['name'] as String?)?.trim().isNotEmpty == true ? (j['name'] as String).trim() : appText.kApproverInboxRepositoryUser,
         phone: _s(j['phone']),
         avatarUrl: _s(j['avatar_url']),
         status: _s(j['status']),
@@ -359,7 +360,7 @@ class CoveredVehicle {
         status: _s(j['status']),
         usage: _s(j['usage']),
         ownerId: '${j['owner_id']}',
-        ownerName: _s(j['owner_name']) ?? 'User',
+        ownerName: _s(j['owner_name']) ?? appText.kApproverInboxRepositoryUser,
         ownerDisplayId: _s(j['owner_display_id']),
         serviceCity: _s(j['service_city']),
       );
@@ -761,10 +762,10 @@ class VehicleDetail {
 
   /// The four photos as (label, url) pairs that are present, in sheet order.
   List<(String, String)> get photos => [
-        if (photoFront != null) ('Front', photoFront!),
-        if (photoBack != null) ('Back', photoBack!),
-        if (photoLeft != null) ('Left', photoLeft!),
-        if (photoRight != null) ('Right', photoRight!),
+        if (photoFront != null) (appText.kApproverInboxRepositoryFront, photoFront!),
+        if (photoBack != null) (appText.kApproverInboxRepositoryBack, photoBack!),
+        if (photoLeft != null) (appText.kApproverInboxRepositoryLeft, photoLeft!),
+        if (photoRight != null) (appText.kApproverInboxRepositoryRight, photoRight!),
       ];
 
   static String? _s(Object? v) {
@@ -808,7 +809,7 @@ class VehicleDetail {
           VehicleDriver(
             assignmentId: '${(e as Map)['assignment_id']}',
             driverId: '${e['driver_id']}',
-            name: '${e['name'] ?? 'User'}',
+            name: '${e['name'] ?? appText.kApproverInboxRepositoryUser}',
             driverNo: _s(e['driver_no']),
             state: '${e['state'] ?? 'active'}',
             permitPlate: _s(e['permit_plate']),
@@ -821,7 +822,7 @@ class VehicleDetail {
         for (final e in (j['documents'] as List? ?? const []))
           VehicleDoc(
             id: '${(e as Map)['id']}',
-            name: '${e['doc_name'] ?? 'Document'}',
+            name: '${e['doc_name'] ?? appText.kApproverInboxRepositoryDocument}',
             status: _s(e['status']),
             expiry: _s(e['expiry_date']),
             provider: _s(e['provider']),
@@ -955,7 +956,7 @@ class AddableDoc {
 
   static AddableDoc fromJson(Map<String, dynamic> j) => AddableDoc(
         docId: '${j['doc_id']}',
-        name: '${j['name'] ?? 'Document'}',
+        name: '${j['name'] ?? appText.kApproverInboxRepositoryDocument}',
         required: j['required'] == true,
         isPwd: j['is_pwd'] == true,
       );
@@ -1030,11 +1031,11 @@ class PendingUpload {
 
   static PendingUpload fromJson(Map<String, dynamic> j) => PendingUpload(
         memberId: '${j['member_id']}',
-        memberName: _s(j['member_name']) ?? 'User',
+        memberName: _s(j['member_name']) ?? appText.kApproverInboxRepositoryUser,
         memberPhone: _s(j['member_phone']),
         source: _s(j['source']) ?? 'partner',
         docKey: '${j['doc_key']}',
-        name: _s(j['name']) ?? 'Document',
+        name: _s(j['name']) ?? appText.kApproverInboxRepositoryDocument,
         vehicleId: _s(j['vehicle_id']),
         plate: _s(j['plate']),
         sentCount: (j['sent_count'] as num?)?.toInt() ?? 0,

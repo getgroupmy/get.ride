@@ -4,6 +4,7 @@
 import 'package:latlong2/latlong.dart';
 
 import '../data/models.dart';
+import '../l10n/l10n.dart' show appText;
 import 'ride_cancel.dart';
 
 /// A fix worse than this is too loose to add to the distance driven.
@@ -48,7 +49,7 @@ String formatTripElapsed(Duration d) {
 /// Expo app cancels outright before the trip starts, with one).
 String? passengerCancelNotice(RideStatus? before, RideRequest after, {required bool approvedHere}) {
   if (approvedHere || before == null || !before.isOngoing || after.status != RideStatus.cancelled) return null;
-  if (after.cancelRequestedBy == 'partner') return 'The passenger agreed to cancel this ride.';
+  if (after.cancelRequestedBy == 'partner') return appText.kTripProgressPassengerAgreedCancel;
   final why = cancelReasonLabel(after.cancelReason);
-  return why == null ? 'This ride was cancelled.' : 'The passenger cancelled this ride: $why';
+  return why == null ? appText.kTripProgressRideCancelled : appText.kTripProgressPassengerCancelledWhy(why);
 }

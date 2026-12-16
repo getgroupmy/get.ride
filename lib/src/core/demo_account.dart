@@ -3,6 +3,8 @@
 // and is reset every half hour, at :00 and :30. Anyone still in it is signed out at their
 // next step.
 
+import '../l10n/l10n.dart' show appText;
+
 /// The code the demo number signs in with.
 const demoAccountCode = '123456';
 
@@ -11,17 +13,17 @@ String demoCodeErrorText(int status, Object? body) {
   final m = body is Map ? body : const {};
   switch (m['error']) {
     case 'wrong_code':
-      return "That isn't the demo code.";
+      return appText.kDemoAccountWrongCode;
     case 'demo_off':
-      return 'The demo account is switched off right now. Go back and sign in with your own number.';
+      return appText.kDemoAccountOff;
     case 'rate_limited':
       final s = m['retry_after'];
       final mins = s is num ? (s / 60).ceil() : 10;
-      return 'Too many tries. Try again in ${mins <= 1 ? 'a minute' : '$mins minutes'}.';
+      return mins <= 1 ? appText.kDemoAccountTooManyTriesMinute : appText.kDemoAccountTooManyTriesMinutes('$mins');
     case 'bad_request':
-      return 'Enter the 6-digit demo code.';
+      return appText.kDemoAccountEnterCode;
   }
-  return "Couldn't reach sign-in. Check your connection and try again.";
+  return appText.kDemoAccountUnreachable;
 }
 
 /// The server's refusal of an account that is gone: deleted, or the demo
@@ -47,8 +49,7 @@ bool handleAccountGone(Object? error) {
 }
 
 /// What a device signed out because its account is gone is told.
-const accountGoneMessage = "This account was reset or removed, so you've been signed out. "
-    'Sign in again to carry on.';
+String get accountGoneMessage => appText.kDemoAccountGone;
 
 /// The admin card's line for the last reset.
 String demoLastResetLine(DateTime? at, int accounts, {required String Function(DateTime) when}) {

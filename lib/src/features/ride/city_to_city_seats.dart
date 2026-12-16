@@ -27,7 +27,7 @@ import '../../core/booking_modules.dart' show familyModuleSeatTrip;
 import '../../core/city_to_city.dart';
 import '../../core/city_to_city_seats.dart';
 import '../../core/commission.dart' show Geo;
-import '../../core/family.dart' show FamilyPick, possessive;
+import '../../core/family.dart' show FamilyPick, familyHostSentence;
 import '../../data/city_to_city_repository.dart';
 import '../../data/family_repository.dart' show familyPayOptionProvider;
 import '../../data/geo_service.dart' show Place;
@@ -522,7 +522,11 @@ class _C2cSeatBookScreenState extends ConsumerState<C2cSeatBookScreen> {
     final ways = _payment == C2cPayment.family ? const [C2cPayWay.wallet] : info?.ways ?? const <C2cPayWay>[];
     if (_held && (_way == null || !ways.contains(_way))) _way = ways.firstOrNull;
     final payFrom = _payment == C2cPayment.family
-        ? context.t.cityOwnerGetWallet(possessive(familyPay?.hostName ?? context.t.cityFamilyHost))
+        ? familyHostSentence(
+            familyPay?.hostName ?? context.t.cityFamilyHost,
+            context.t.kFamilyOwnerGetWallet,
+            context.t.kFamilyOwnerGetWalletS,
+          )
         : _way == C2cPayWay.coin
         ? context.t.cityYourCoins
         : context.t.cityYourGetWallet;
