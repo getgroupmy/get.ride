@@ -4,6 +4,7 @@
 library;
 
 import 'package:get_ekyc/get_ekyc.dart' show EkycOutcome;
+import '../l10n/l10n.dart' show appText;
 
 /// Where GET.eKYC may run: the rider ID check before booking (0342) and the
 /// ID step of the dispatch sign-in checks (0281). Purposes as the server
@@ -151,22 +152,22 @@ class EkycConfig {
 /// Why ekyc-start refused, in the user's words.
 String ekycStartError(Object error) {
   final s = '$error';
-  if (s.contains('ekyc_off')) return 'Identity checks are not available right now. Please try again later.';
-  if (s.contains('not_signed_in')) return 'Please sign in again.';
-  return "We couldn't start the identity check. Check your connection and try again.";
+  if (s.contains('ekyc_off')) return appText.kEkycStartOff;
+  if (s.contains('not_signed_in')) return appText.kEkycSignInAgain;
+  return appText.kEkycStartFailed;
 }
 
 /// What the person is told when the check's page closes. null: say nothing
 /// (they cancelled). [verified]: the server already verified them.
 String? ekycEndMessage(EkycOutcome outcome, {required bool verified}) {
-  if (verified) return 'Identity verified.';
+  if (verified) return appText.kEkycVerified;
   return switch (outcome) {
     EkycOutcome.approved ||
     EkycOutcome.review ||
     EkycOutcome.rejected ||
-    EkycOutcome.submitted => 'Thanks. Your ID is being reviewed; we will let you know shortly.',
-    EkycOutcome.expired => 'The identity check timed out. Please start again.',
-    EkycOutcome.invalid || EkycOutcome.error => "The identity check didn't finish. Please try again.",
+    EkycOutcome.submitted => appText.kEkycBeingReviewed,
+    EkycOutcome.expired => appText.kEkycTimedOut,
+    EkycOutcome.invalid || EkycOutcome.error => appText.kEkycNotFinished,
     EkycOutcome.cancelled => null,
   };
 }

@@ -87,7 +87,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get gigDelPerKmRm => 'Per km (RM)';
 
   @override
-  String get gigDelMinRm => 'Minimum (RM)';
+  String get gigDelMinRm => 'Minimal (RM)';
 
   @override
   String gigDelExtraRm(String size) {
@@ -158,7 +158,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get gigDelReturns => 'Pengembalian';
 
   @override
-  String get gigDelReturnPct => 'Biaya pengembalian (% dari ongkos kembali)';
+  String get gigDelReturnPct => 'Biaya pengembalian (% dari tarif kembali)';
 
   @override
   String gigDelReturnNote(String max) {
@@ -459,12 +459,12 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String gigDelCodNote(String sender, String pct) {
-    return 'Untuk barangnya, di luar ongkos kirim. Masuk ke GET.wallet $sender setelah terkirim, dikurangi biaya COD $pct%.';
+    return 'Untuk barangnya, di luar tarif pengiriman. Masuk ke GET.wallet $sender setelah terkirim, dikurangi biaya COD $pct%.';
   }
 
   @override
   String gigDelCodNoteFee(String sender, String pct, String fee) {
-    return 'Untuk barangnya, di luar ongkos kirim. Masuk ke GET.wallet $sender setelah terkirim, dikurangi biaya COD $pct% ($fee).';
+    return 'Untuk barangnya, di luar tarif pengiriman. Masuk ke GET.wallet $sender setelah terkirim, dikurangi biaya COD $pct% ($fee).';
   }
 
   @override
@@ -478,12 +478,12 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String gigDelFailTermsShort(String pct) {
-    return 'Pengirim membayar $pct% dari ongkos kembali.';
+    return 'Pengirim membayar $pct% dari tarif kembali.';
   }
 
   @override
   String gigDelFailTerms(String pct, String max, String more) {
-    return 'Pengirim membayar $pct% dari ongkos kembali, hingga $max. $more';
+    return 'Pengirim membayar $pct% dari tarif kembali, hingga $max. $more';
   }
 
   @override
@@ -495,11 +495,11 @@ class AppLocalizationsId extends AppLocalizations {
   String get gigDelRecipientAsks => 'Penerima minta dikembalikan';
 
   @override
-  String get gigDelFullReturn => 'Ongkos kembali penuh dibayar oleh:';
+  String get gigDelFullReturn => 'Tarif kembali penuh dibayar oleh:';
 
   @override
   String gigDelFullReturnUpTo(String max) {
-    return 'Ongkos kembali penuh (hingga $max) dibayar oleh:';
+    return 'Tarif kembali penuh (hingga $max) dibayar oleh:';
   }
 
   @override
@@ -529,7 +529,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get gigDelRequestEnded =>
-      'Permintaan ini sudah berakhir. Minta pengemudi mengirimnya lagi.';
+      'Permintaan ini sudah berakhir. Minta driver mengirimnya lagi.';
 
   @override
   String get gigDelReadChoose => 'Baca lalu pilih.';
@@ -540,10 +540,10 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get gigDelYourDriverLower => 'pengemudi Anda';
+  String get gigDelYourDriverLower => 'driver Anda';
 
   @override
-  String get gigDelYourDriver => 'Pengemudi Anda';
+  String get gigDelYourDriver => 'Driver Anda';
 
   @override
   String gigDelToRecipient(String name) {
@@ -587,7 +587,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String gigDelCoveredBody(String value) {
-    return 'Jika barang hilang atau rusak saat dibawa pengemudi. Nilai yang dinyatakan $value.';
+    return 'Jika barang hilang atau rusak saat dibawa driver. Nilai yang dinyatakan $value.';
   }
 
   @override
@@ -615,7 +615,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get gigDelShownOnDriverPhone =>
-      'Ditunjukkan ke pengirim di ponsel pengemudi';
+      'Ditunjukkan ke pengirim di ponsel driver';
 
   @override
   String get gigDelDeclined => 'Ditolak';
@@ -634,7 +634,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get gigDelDeliveryDone => 'Pengiriman selesai';
 
   @override
-  String get gigDelDriverDidntTake => 'Pengemudi tidak mengambil barangnya';
+  String get gigDelDriverDidntTake => 'Driver tidak mengambil barangnya';
 
   @override
   String get gigDelCancelled => 'Pengiriman dibatalkan';
@@ -682,7 +682,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get gigDelYourCode =>
-      'Kode pengiriman Anda. Berikan ke pengemudi hanya saat paket sudah Anda terima.';
+      'Kode pengiriman Anda. Berikan ke driver hanya saat paket sudah Anda terima.';
 
   @override
   String gigDelPayOnDelivery(String amount) {
@@ -706,7 +706,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String gigDelPayDoorBody(String parts) {
-    return '$parts. Tunai ke pengemudi, atau bayar di sini saat pengemudi di depan pintu Anda.';
+    return '$parts. Tunai ke driver, atau bayar di sini saat driver di depan pintu Anda.';
   }
 
   @override
@@ -718,7 +718,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get gigDelPhotoSavedTail => '. Foto disimpan bersama pengiriman.';
 
   @override
-  String get gigDelAtDoor => 'Pengemudi ada di depan pintu';
+  String get gigDelAtDoor => 'Driver ada di depan pintu';
 
   @override
   String get gigDelComingBack => 'Kembali ke pengirim';
@@ -755,7 +755,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String gigDelPayReturnFirst(String amount) {
-    return 'Bayar dulu ongkos kembali, $amount.';
+    return 'Bayar dulu tarif kembali, $amount.';
   }
 
   @override
@@ -764,14 +764,14 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get gigDelDriverConfirmedToo => 'Pengemudi juga sudah mengonfirmasi.';
+  String get gigDelDriverConfirmedToo => 'Driver juga sudah mengonfirmasi.';
 
   @override
-  String get gigDelWaitingDriverConfirm => 'Menunggu pengemudi mengonfirmasi.';
+  String get gigDelWaitingDriverConfirm => 'Menunggu driver mengonfirmasi.';
 
   @override
   String gigDelIPaidCash(String amount) {
-    return 'Saya membayar $amount tunai ke pengemudi';
+    return 'Saya membayar $amount tunai ke driver';
   }
 
   @override
@@ -812,7 +812,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get gigDelYourReturnCode =>
-      'Kode pengembalian Anda. Berikan ke pengemudi hanya saat paket sudah kembali ke Anda.';
+      'Kode pengembalian Anda. Berikan ke driver hanya saat paket sudah kembali ke Anda.';
 
   @override
   String gigDelIllBeAt(String place) {
@@ -821,7 +821,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get gigDelIllBeAtSub =>
-      'Pengemudi langsung membawanya kembali. Saya akan mencocokkannya dengan foto penjemputan.';
+      'Driver langsung membawanya kembali. Saya akan mencocokkannya dengan foto penjemputan.';
 
   @override
   String gigDelAckPay(String amount) {
@@ -839,7 +839,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get gigDelAcknowledged => 'Disetujui';
 
   @override
-  String get gigDelDriverBringsBack => 'Pengemudi membawanya kembali ke Anda.';
+  String get gigDelDriverBringsBack => 'Driver membawanya kembali ke Anda.';
 
   @override
   String get gigDelCouldntLoad => 'Gagal memuat pengiriman';
@@ -1046,7 +1046,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get gigDelFare => 'Ongkos kirim';
+  String get gigDelFare => 'Tarif pengiriman';
 
   @override
   String get gigDelWaiting => 'Biaya tunggu';
@@ -1215,11 +1215,11 @@ class AppLocalizationsId extends AppLocalizations {
   String get gigDelPayNowLink => 'Bayar sekarang lewat tautan';
 
   @override
-  String get gigDelCashToDriver => 'Tunai ke pengemudi';
+  String get gigDelCashToDriver => 'Tunai ke driver';
 
   @override
   String get gigDelCashNote =>
-      'Serahkan uang tunai ke pengemudi. Pengemudi mengonfirmasi di aplikasi dan Anda mengonfirmasi di tautan Anda, jadi ada catatan di kedua pihak.';
+      'Serahkan uang tunai ke driver. Driver mengonfirmasi di aplikasi dan Anda mengonfirmasi di tautan Anda, jadi ada catatan di kedua pihak.';
 
   @override
   String gigDelImSendingBack(String sender) {
@@ -1617,7 +1617,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get gigSetAddAStop => 'Tambah titik singgah';
 
   @override
-  String get gigSetAsDirected => 'Tanpa tujuan · sesuai arahan';
+  String get gigSetAsDirected => 'Tanpa titik turun · sesuai arahan';
 
   @override
   String get gigSetDemoPassenger => 'Penumpang myGiG';
@@ -1655,7 +1655,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String gigSetNoDropsAt(String place) {
-    return 'Tidak ada pengantaran myGiG di $place';
+    return 'Tidak ada titik antar myGiG di $place';
   }
 
   @override
@@ -1677,10 +1677,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get gigSetDirectedSub => 'Penumpang memberi tahu tujuan Anda';
 
   @override
-  String get gigSetDropOff => 'Tujuan';
+  String get gigSetDropOff => 'Titik turun';
 
   @override
-  String get gigSetChangeDrop => 'Ubah tujuan';
+  String get gigSetChangeDrop => 'Ubah titik turun';
 
   @override
   String get gigSetAddStop => 'Tambah singgah';
@@ -2005,7 +2005,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String gigSetTermsStart(String amount) {
-    return '$amount ditagih saat pengemudi Anda mulai.';
+    return '$amount ditagih saat driver Anda mulai.';
   }
 
   @override
@@ -2236,7 +2236,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get gigSetNotNow => 'Jangan sekarang';
 
   @override
-  String get gigTripYourDriver => 'Pengemudi Anda';
+  String get gigTripYourDriver => 'Driver Anda';
 
   @override
   String gigTripFrom(String place) {
@@ -2293,7 +2293,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String gigTripKeptForDriver(String amount) {
-    return '$amount yang Anda bayar diberikan ke pengemudi; sisanya dikembalikan.';
+    return '$amount yang Anda bayar diberikan ke driver; sisanya dikembalikan.';
   }
 
   @override
@@ -2302,27 +2302,27 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get gigTripRequestEndedAskAgain =>
-      'Permintaan ini sudah berakhir. Minta pengemudi mengirimnya lagi.';
+      'Permintaan ini sudah berakhir. Minta driver mengirimnya lagi.';
 
   @override
   String get gigTripYourTrip => 'Perjalanan Anda';
 
   @override
-  String get gigTripDriverChanged => 'Pengemudi diganti';
+  String get gigTripDriverChanged => 'Driver diganti';
 
   @override
-  String get gigTripDriverKept => 'Pengemudi tetap';
+  String get gigTripDriverKept => 'Driver tetap';
 
   @override
   String get gigTripRideCancelled => 'Perjalanan dibatalkan';
 
   @override
   String get gigTripNewDriverOnWay =>
-      'Pengemudi baru Anda dalam perjalanan. Periksa pelat nomornya sebelum naik.';
+      'Driver baru Anda dalam perjalanan. Periksa pelat nomornya sebelum naik.';
 
   @override
   String get gigTripFirstDriverKeeps =>
-      'Pengemudi pertama Anda tetap membawa perjalanan Anda. Tidak ada yang berubah.';
+      'Driver pertama Anda tetap membawa perjalanan Anda. Tidak ada yang berubah.';
 
   @override
   String get gigTripCancelledNoCharge =>
@@ -2395,7 +2395,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get gigTripDriverCarriesOn =>
-      'Pengemudi Anda melanjutkan rute yang Anda terima.';
+      'Driver Anda melanjutkan rute yang Anda terima.';
 
   @override
   String get gigTripRideNotBooked =>
@@ -2419,7 +2419,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get gigTripPriceHigherDecline =>
-      'Harga pengemudi ini lebih tinggi. Anda bisa menolak dan memesan di aplikasi.';
+      'Harga driver ini lebih tinggi. Anda bisa menolak dan memesan di aplikasi.';
 
   @override
   String gigTripModuleFamily(String module) {
@@ -2462,7 +2462,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String gigTripCancelFeeCharged(String min, String amount, String pay) {
-    return 'Anda menerima lebih dari $min mnt lalu dan pengemudi sudah dalam perjalanan, jadi biaya pembatalan $amount ditagihkan ke $pay.';
+    return 'Anda menerima lebih dari $min mnt lalu dan driver sudah dalam perjalanan, jadi biaya pembatalan $amount ditagihkan ke $pay.';
   }
 
   @override
@@ -2499,7 +2499,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String gigTripUsualPriceLink(String amount) {
-    return 'Harga biasa di aplikasi sekitar $amount. Harga pengemudi ini lebih tinggi. Anda bisa menolak dan memesan di aplikasi get.ride.';
+    return 'Harga biasa di aplikasi sekitar $amount. Harga driver ini lebih tinggi. Anda bisa menolak dan memesan di aplikasi get.ride.';
   }
 
   @override
@@ -2518,7 +2518,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get gigTripDriverCancelledRequest =>
-      'Pengemudi membatalkan permintaan ini.';
+      'Driver membatalkan permintaan ini.';
 
   @override
   String get gigTripSeeTrip => 'Lihat perjalanan';
@@ -2528,7 +2528,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String gigTripDriverSendsLinkBefore(String amount) {
-    return 'Pengemudi akan mengirim tautan untuk membayar $amount sebelum perjalanan. Atau bayar tunai.';
+    return 'Driver akan mengirim tautan untuk membayar $amount sebelum perjalanan. Atau bayar tunai.';
   }
 
   @override
@@ -2562,7 +2562,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String gigTripDriverSendsLink(String amount) {
-    return 'Pengemudi akan mengirim tautan untuk membayar $amount.';
+    return 'Driver akan mengirim tautan untuk membayar $amount.';
   }
 
   @override
@@ -2577,17 +2577,17 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get gigTripReassignIntro =>
-      'Harga, perjalanan, dan pembayaran tetap sama. Pengemudi baru menerima dulu, lalu penumpang harus mengonfirmasi pengemudi baru sebelum ada yang berubah.';
+      'Harga, perjalanan, dan pembayaran tetap sama. Driver baru menerima dulu, lalu penumpang harus mengonfirmasi driver baru sebelum ada yang berubah.';
 
   @override
   String get gigTripWhy => 'Alasan';
 
   @override
-  String get gigTripNearbyDrivers => 'Pengemudi myGiG terdekat';
+  String get gigTripNearbyDrivers => 'Driver myGiG terdekat';
 
   @override
   String gigTripNoDriversNear(String km) {
-    return 'Tidak ada pengemudi myGiG dalam $km km saat ini. Masukkan kode pengemudi di bawah.';
+    return 'Tidak ada driver myGiG dalam $km km saat ini. Masukkan kode driver di bawah.';
   }
 
   @override
@@ -2596,14 +2596,14 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get gigTripEnterDriverCode => 'Atau masukkan kode pengemudi';
+  String get gigTripEnterDriverCode => 'Atau masukkan kode driver';
 
   @override
   String get gigTripCodeHint => 'Kode My Ride atau QR GET.me';
 
   @override
   String get gigTripNoPhoneConfirmHere =>
-      'Penumpang ini tidak memberi nomor ponsel, jadi mereka mengonfirmasi pengemudi baru di ponsel Anda.';
+      'Penumpang ini tidak memberi nomor ponsel, jadi mereka mengonfirmasi driver baru di ponsel Anda.';
 
   @override
   String gigTripAnswerWithin(String min, String outcome) {
@@ -2623,7 +2623,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get gigTripSendToNewDriver => 'Kirim ke pengemudi baru';
+  String get gigTripSendToNewDriver => 'Kirim ke driver baru';
 
   @override
   String get gigTripPassengerTextedLink =>
@@ -2746,7 +2746,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get gigTripAcceptRide => 'Terima perjalanan';
 
   @override
-  String get gigTripDriverChanging => 'Pengemudi Anda diganti';
+  String get gigTripDriverChanging => 'Driver Anda diganti';
 
   @override
   String gigTripCantTake(String from, String reason, String to) {
@@ -2771,7 +2771,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String gigTripUnderstandDriver(String name) {
-    return 'Saya paham pengemudi saya sekarang $name';
+    return 'Saya paham driver saya sekarang $name';
   }
 
   @override
@@ -2794,7 +2794,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String gigTripConfirmAsDriver(String name) {
-    return 'Konfirmasi $name sebagai pengemudi saya';
+    return 'Konfirmasi $name sebagai driver saya';
   }
 
   @override
@@ -2811,7 +2811,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String gigTripDriverIsNow(String name) {
-    return 'Pengemudi Anda sekarang $name.';
+    return 'Driver Anda sekarang $name.';
   }
 
   @override
@@ -2820,16 +2820,16 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get gigTripDriverKeepsRide =>
-      'Pengemudi Anda tetap membawa perjalanan Anda. Tidak ada yang berubah.';
+      'Driver Anda tetap membawa perjalanan Anda. Tidak ada yang berubah.';
 
   @override
   String gigTripDriverChangingTo(String name) {
-    return 'Pengemudi Anda diganti menjadi $name';
+    return 'Driver Anda diganti menjadi $name';
   }
 
   @override
   String gigTripConfirmKeepOrCancel(String name) {
-    return 'Konfirmasi pengemudi baru, tetap dengan $name, atau batalkan gratis.';
+    return 'Konfirmasi driver baru, tetap dengan $name, atau batalkan gratis.';
   }
 
   @override
@@ -2864,7 +2864,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String gigTripInFavourites(String name) {
-    return '$name ada di pengemudi favorit Anda. Pesan lagi dari My Ride.';
+    return '$name ada di driver favorit Anda. Pesan lagi dari My Ride.';
   }
 
   @override
@@ -3154,7 +3154,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String gigTripPastFreeCancel(String amount) {
-    return 'Sudah lewat waktu batal gratis, jadi biaya pembatalan $amount ditagihkan ke GET.wallet Anda untuk pengemudi.';
+    return 'Sudah lewat waktu batal gratis, jadi biaya pembatalan $amount ditagihkan ke GET.wallet Anda untuk driver.';
   }
 
   @override
@@ -3424,7 +3424,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get gigTripPickup => 'Titik jemput';
 
   @override
-  String get gigTripDropOff => 'Tujuan';
+  String get gigTripDropOff => 'Titik turun';
 
   @override
   String get gigTripNotAcceptedInTime =>
@@ -3457,7 +3457,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String gigTripUsualPriceHere(String amount) {
-    return 'Harga biasa di aplikasi sekitar $amount. Harga pengemudi ini lebih tinggi. Anda bisa menolak dan memesan di aplikasi.';
+    return 'Harga biasa di aplikasi sekitar $amount. Harga driver ini lebih tinggi. Anda bisa menolak dan memesan di aplikasi.';
   }
 
   @override
@@ -3699,7 +3699,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get apprTabToReview => 'Perlu ditinjau';
 
   @override
-  String get apprTabLiveness => 'Liveness';
+  String get apprTabLiveness => 'Cek keaktifan';
 
   @override
   String get apprTabPendingUpload => 'Menunggu Unggahan';
@@ -3784,7 +3784,7 @@ class AppLocalizationsId extends AppLocalizations {
       'Tidak ada mitra yang punya dokumen menunggu unggahan.';
 
   @override
-  String get apprPuPartnersHeader => 'Penyedia · Mitra · Pengemudi';
+  String get apprPuPartnersHeader => 'Penyedia · Mitra · Driver';
 
   @override
   String get apprPuUsersHeader => 'Pengguna';
@@ -4412,7 +4412,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get apprEnableCourier => 'Aktifkan Kurir';
 
   @override
-  String get apprDriverNo => 'No. pengemudi';
+  String get apprDriverNo => 'No. driver';
 
   @override
   String get apprMobile => 'Ponsel';
@@ -4522,7 +4522,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get apprAllTime => 'Sepanjang waktu';
 
   @override
-  String get apprDriverStatistics => 'Statistik pengemudi';
+  String get apprDriverStatistics => 'Statistik driver';
 
   @override
   String apprCouldNotLoadStats(String error) {
@@ -4555,7 +4555,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get apprStatTotalKm => 'Total KM pekerjaan';
 
   @override
-  String get apprStatCancelledByDriver => 'Dibatalkan oleh pengemudi';
+  String get apprStatCancelledByDriver => 'Dibatalkan oleh driver';
 
   @override
   String get apprStatCancelledByUser => 'Dibatalkan oleh pengguna';
@@ -4632,7 +4632,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get apprDocsTabFootnote =>
-      'Setujui / Tolak meninjau dokumen; Pindai ulang membaca lagi gambar tersimpan dan menampilkan hasil bacanya, tanpa mengubah dokumen; Unggah menambah gambar baru atas nama pengemudi sebagai pengganti tertunda, dan gambar lama yang sudah disetujui tetap berlaku sampai yang baru disetujui. Setiap tindakan memeriksa ulang cakupan dan izin akses Anda di server sebelum ada perubahan.';
+      'Setujui / Tolak meninjau dokumen; Pindai ulang membaca lagi gambar tersimpan dan menampilkan hasil bacanya, tanpa mengubah dokumen; Unggah menambah gambar baru atas nama driver sebagai pengganti tertunda, dan gambar lama yang sudah disetujui tetap berlaku sampai yang baru disetujui. Setiap tindakan memeriksa ulang cakupan dan izin akses Anda di server sebelum ada perubahan.';
 
   @override
   String get apprCantAddDocs =>
@@ -4671,7 +4671,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String apprTopUpBody(String name) {
-    return 'Isi ulang GET.wallet $name dari GET.wallet Anda sendiri.';
+    return 'Isi saldo GET.wallet $name dari GET.wallet Anda sendiri.';
   }
 
   @override
@@ -5045,7 +5045,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get apprNoDriversAssigned => 'Tidak ada pengemudi yang ditugaskan.';
+  String get apprNoDriversAssigned => 'Tidak ada driver yang ditugaskan.';
 
   @override
   String get apprNoDocumentsOnFile => 'Tidak ada dokumen tercatat.';
@@ -5054,7 +5054,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get apprEditVehicle => 'Ubah kendaraan';
 
   @override
-  String get apprAssignDriver => 'Tugaskan pengemudi';
+  String get apprAssignDriver => 'Tugaskan driver';
 
   @override
   String apprRevokeNameAccess(String name) {
@@ -5106,25 +5106,25 @@ class AppLocalizationsId extends AppLocalizations {
       'Belum ada orang di tim Anda untuk ditugaskan.';
 
   @override
-  String get apprAssignADriver => 'Tugaskan pengemudi';
+  String get apprAssignADriver => 'Tugaskan driver';
 
   @override
   String get apprDriverRequestSent =>
       'Permintaan terkirim — pemilik kendaraan sudah diberi tahu dan harus menyetujuinya.';
 
   @override
-  String get apprDriverAssigned => 'Pengemudi ditugaskan.';
+  String get apprDriverAssigned => 'Driver ditugaskan.';
 
   @override
   String get apprCantManageDrivers =>
-      'Anda tidak bisa mengelola pengemudi kendaraan ini.';
+      'Anda tidak bisa mengelola driver kendaraan ini.';
 
   @override
   String get apprPersonNotInTeam => 'Orang itu tidak ada di tim Anda.';
 
   @override
   String get apprCouldNotAssignDriver =>
-      'Tidak bisa menugaskan pengemudi. Coba lagi.';
+      'Tidak bisa menugaskan driver. Coba lagi.';
 
   @override
   String get apprVehicleUpdated => 'Kendaraan diperbarui.';
@@ -5183,14 +5183,14 @@ class AppLocalizationsId extends AppLocalizations {
   String get apprSpecStatus => 'STATUS';
 
   @override
-  String get apprSpecVin => 'VIN';
+  String get apprSpecVin => 'NO. RANGKA (VIN)';
 
   @override
   String get apprSpecEngineNo => 'NO. MESIN';
 
   @override
   String apprExpShort(String date) {
-    return 'Exp $date';
+    return 'Berlaku s/d $date';
   }
 
   @override
@@ -5274,7 +5274,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get apprPermitOnFile => 'Tercatat';
 
   @override
-  String get apprPermitBypass => 'Bypass';
+  String get apprPermitBypass => 'Dilewati';
 
   @override
   String get apprPermitMissing => 'Tidak ada';
@@ -5440,7 +5440,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get apprSeatsHelper => 'Dari sertifikat kepemilikan kendaraan';
 
   @override
-  String get apprVin => 'VIN';
+  String get apprVin => 'Nomor rangka (VIN)';
 
   @override
   String get apprEngineNo => 'No. mesin';
@@ -5775,7 +5775,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get meterTurnOnBody =>
-      'Dengan argo menyala, aplikasi terbuka di konsol argo untuk sesi masuk ini. Nanti saja membawa Anda ke aplikasi seperti biasa, dan Anda bisa menyalakan argo nanti dari menu pengemudi.';
+      'Dengan argo menyala, aplikasi terbuka di konsol argo untuk sesi masuk ini. Nanti saja membawa Anda ke aplikasi seperti biasa, dan Anda bisa menyalakan argo nanti dari menu driver.';
 
   @override
   String get meterNotNow => 'Nanti saja';
@@ -6168,7 +6168,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String meterReceiptDriver(String name) {
-    return 'Pengemudi $name';
+    return 'Driver $name';
   }
 
   @override
@@ -6233,7 +6233,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String meterSerial(String serial) {
-    return 'Serial $serial';
+    return 'No. seri $serial';
   }
 
   @override
@@ -6354,7 +6354,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get meterBlePrinterHint =>
-      'Printer mini di samping pengemudi; ditemukan dengan pemindaian';
+      'Printer mini di samping driver; ditemukan dengan pemindaian';
 
   @override
   String get meterClassicPrinter => 'Bluetooth (classic / dipasangkan)';
@@ -6531,7 +6531,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get meterKmOdometer => 'km odometer';
+  String get meterKmOdometer => 'km di odometer';
 
   @override
   String get meterPercentInTank => '% di tangki';
@@ -6711,22 +6711,22 @@ class AppLocalizationsId extends AppLocalizations {
   String get teleCustom => 'Kustom';
 
   @override
-  String get teleGroupDriver => 'Pengemudi';
+  String get teleGroupDriver => 'Driver';
 
   @override
   String get teleGroupVehicle => 'Kendaraan';
 
   @override
-  String get teleGroupPair => 'Pengemudi + kendaraan';
+  String get teleGroupPair => 'Driver + kendaraan';
 
   @override
-  String get teleGroupDrivers => 'pengemudi';
+  String get teleGroupDrivers => 'driver';
 
   @override
   String get teleGroupVehicles => 'kendaraan';
 
   @override
-  String get teleGroupPairs => 'pasangan pengemudi + kendaraan';
+  String get teleGroupPairs => 'pasangan driver + kendaraan';
 
   @override
   String get teleFrom => 'Dari';
@@ -6860,7 +6860,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get teleStandNote =>
-      'Hanya pesanan pangkalan Anda: perjalanan pengemudi di antara pesanan tidak ditampilkan.';
+      'Hanya pesanan pangkalan Anda: perjalanan driver di antara pesanan tidak ditampilkan.';
 
   @override
   String teleListEmpty(String group) {
@@ -6923,13 +6923,13 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get telePickDriver => 'Pilih pengemudi';
+  String get telePickDriver => 'Pilih driver';
 
   @override
   String get telePickVehicle => 'Pilih kendaraan';
 
   @override
-  String get telePickPair => 'Pilih pengemudi + kendaraan';
+  String get telePickPair => 'Pilih driver + kendaraan';
 
   @override
   String teleDownloaded(String file) {
@@ -7003,7 +7003,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get dispTime => 'Waktu';
 
   @override
-  String get dispSendToDrivers => 'Kirim ke pengemudi';
+  String get dispSendToDrivers => 'Kirim ke driver';
 
   @override
   String dispMinBefore(String minutes) {
@@ -7012,7 +7012,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get dispScheduledHelp =>
-      'Seperti perjalanan terjadwal di aplikasi: pengemudi yang ditugaskan diminta konfirmasi sekarang dan diingatkan sebelum penjemputan; siaran dikirim pada waktu yang dipilih di atas.';
+      'Seperti perjalanan terjadwal di aplikasi: driver yang ditugaskan diminta konfirmasi sekarang dan diingatkan sebelum penjemputan; siaran dikirim pada waktu yang dipilih di atas.';
 
   @override
   String get dispWhereTo => 'Mau ke mana?';
@@ -7047,7 +7047,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get dispNoAccount =>
-      'Tidak ada akun GET.ride untuk nomor ini. Perjalanan dipesan sebagai tamu; mereka akan menerima detail pengemudi dan tautan pelacakan lewat SMS.';
+      'Tidak ada akun GET.ride untuk nomor ini. Perjalanan dipesan sebagai tamu; mereka akan menerima detail driver dan tautan pelacakan lewat SMS.';
 
   @override
   String get dispService => 'Layanan';
@@ -7081,7 +7081,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String dispCreditOrdersStillGo(String topUp) {
-    return '$topUp. Pesanan tunai ke pengemudi tetap dikirim.';
+    return '$topUp. Pesanan tunai ke driver tetap dikirim.';
   }
 
   @override
@@ -7093,16 +7093,16 @@ class AppLocalizationsId extends AppLocalizations {
       'Belum ada gateway pembayaran: kartu / dompet digital dibayar di loket.';
 
   @override
-  String get dispNoteForDriver => 'Catatan untuk pengemudi';
+  String get dispNoteForDriver => 'Catatan untuk driver';
 
   @override
   String get dispBroadcast => 'Siarkan';
 
   @override
-  String get dispAssignDriver => 'Tugaskan pengemudi';
+  String get dispAssignDriver => 'Tugaskan driver';
 
   @override
-  String get dispAccessAssignOnly => 'Akses Anda: hanya menugaskan pengemudi';
+  String get dispAccessAssignOnly => 'Akses Anda: hanya menugaskan driver';
 
   @override
   String get dispAccessBroadcastOnly => 'Akses Anda: hanya siaran';
@@ -7131,40 +7131,40 @@ class AppLocalizationsId extends AppLocalizations {
   String get dispSearchGroups => 'Cari grup';
 
   @override
-  String get dispNearbyDriversNormal => 'Pengemudi terdekat · pemesanan biasa';
+  String get dispNearbyDriversNormal => 'Driver terdekat · pemesanan biasa';
 
   @override
   String get dispNearbyHelp =>
-      'Dikirim ke pengemudi terdekat persis seperti pemesanan di aplikasi (tarif sama, aturan pengiriman sama).';
+      'Dikirim ke driver terdekat persis seperti pemesanan di aplikasi (tarif sama, aturan pengiriman sama).';
 
   @override
   String dispGroupOneDriver(String howItWorks) {
-    return '$howItWorks 1 pengemudi di dalamnya.';
+    return '$howItWorks 1 driver di dalamnya.';
   }
 
   @override
   String dispGroupDrivers(String howItWorks, String count) {
-    return '$howItWorks $count pengemudi di dalamnya.';
+    return '$howItWorks $count driver di dalamnya.';
   }
 
   @override
-  String get dispDriverNearestFirst => 'Pengemudi (terdekat dulu)';
+  String get dispDriverNearestFirst => 'Driver (terdekat dulu)';
 
   @override
   String get dispRefresh => 'Muat ulang';
 
   @override
-  String get dispCouldNotLoadDrivers => 'Tidak dapat memuat pengemudi.';
+  String get dispCouldNotLoadDrivers => 'Tidak dapat memuat driver.';
 
   @override
-  String get dispNoDriverNearby => 'Tidak ada pengemudi online di sekitar.';
+  String get dispNoDriverNearby => 'Tidak ada driver online di sekitar.';
 
   @override
-  String get dispSearchDrivers => 'Cari pengemudi';
+  String get dispSearchDrivers => 'Cari driver';
 
   @override
   String dispAssignHelp(String seconds) {
-    return 'Pengemudi langsung menerima pesanan dan harus menerimanya. Jika menolak atau tidak menjawab dalam $seconds dtk, pesanan kembali ke Anda.';
+    return 'Driver langsung menerima pesanan dan harus menerimanya. Jika menolak atau tidak menjawab dalam $seconds dtk, pesanan kembali ke Anda.';
   }
 
   @override
@@ -7185,7 +7185,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get dispBoardHelp =>
-      'Pesanan yang menunggu menunjukkan dikirim ke siapa dan sudah berapa lama. Kirim ulang memperluas siaran atau memilih pengemudi lain. Setiap tindakan dicatat dengan nama orangnya.';
+      'Pesanan yang menunggu menunjukkan dikirim ke siapa dan sudah berapa lama. Kirim ulang memperluas siaran atau memilih driver lain. Setiap tindakan dicatat dengan nama orangnya.';
 
   @override
   String dispReportToday(
@@ -7217,11 +7217,10 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get dispTheDriver => 'Pengemudi';
+  String get dispTheDriver => 'Driver';
 
   @override
-  String get dispDriversStopSeeing =>
-      'Para pengemudi tidak akan melihatnya lagi.';
+  String get dispDriversStopSeeing => 'Para driver tidak akan melihatnya lagi.';
 
   @override
   String get dispKeepIt => 'Biarkan';
@@ -7290,14 +7289,14 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get dispAnyNearbyDriver => 'Pengemudi terdekat mana saja';
+  String get dispAnyNearbyDriver => 'Driver terdekat mana saja';
 
   @override
   String get dispWidenBeyondGroup =>
       'Perluas di luar grup, seperti pemesanan biasa';
 
   @override
-  String get dispPickADriver => 'Pilih pengemudi';
+  String get dispPickADriver => 'Pilih driver';
 
   @override
   String get dispNearestFirst => 'Terdekat dulu';
@@ -7339,11 +7338,11 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String dispFleetDrivers(String fleet) {
-    return '$fleet · pengemudi';
+    return '$fleet · driver';
   }
 
   @override
-  String get dispNoDriversYet => 'Belum ada pengemudi.';
+  String get dispNoDriversYet => 'Belum ada driver.';
 
   @override
   String get dispRemoved => 'Dihapus';
@@ -7353,13 +7352,13 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get dispAddDriverByPhonePlate =>
-      'Tambah pengemudi lewat nomor telepon atau pelat';
+      'Tambah driver lewat nomor telepon atau pelat';
 
   @override
   String get dispPlateExample => 'mis. WRR 1180';
 
   @override
-  String get dispDriverAdded => 'Pengemudi ditambahkan';
+  String get dispDriverAdded => 'Driver ditambahkan';
 
   @override
   String get dispAdd => 'Tambah';
@@ -7375,7 +7374,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get dispFleetVehicleHelp =>
-      'Tambahkan pelat, merek, dan model, lalu unggah dokumen kendaraan — langkah yang sama seperti pengemudi menambahkan kendaraan. Kendaraan baru dan setiap penugasan pengemudi–kendaraan melalui persetujuan admin seperti biasa. Sebelum disetujui, kendaraan tidak dapat dikendarai.';
+      'Tambahkan pelat, merek, dan model, lalu unggah dokumen kendaraan — langkah yang sama seperti driver menambahkan kendaraan. Kendaraan baru dan setiap penugasan driver–kendaraan melalui persetujuan admin seperti biasa. Sebelum disetujui, kendaraan tidak dapat dikendarai.';
 
   @override
   String get dispAskingToJoin => 'Meminta bergabung';
@@ -7384,10 +7383,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get dispNobodyWaiting => 'Tidak ada yang menunggu.';
 
   @override
-  String get dispDriver => 'Pengemudi';
+  String get dispDriver => 'Driver';
 
   @override
-  String get dispAskedFromDriverApp => 'Diminta dari aplikasi pengemudi';
+  String get dispAskedFromDriverApp => 'Diminta dari aplikasi driver';
 
   @override
   String get dispApprove => 'Setujui';
@@ -7461,7 +7460,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String dispTripCodeLine(String code) {
-    return 'Kode perjalanan: $code (berikan kepada pengemudi)';
+    return 'Kode perjalanan: $code (berikan kepada driver)';
   }
 
   @override
@@ -7469,7 +7468,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get dispFindingDriver =>
-      'Mencari pengemudi Anda… Silakan tunggu di pangkalan.';
+      'Mencari driver Anda… Silakan tunggu di pangkalan.';
 
   @override
   String dispTrack(String url) {
@@ -7702,7 +7701,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get dispCustomerAddedToFare => 'Pelanggan (ditambahkan ke tarif)';
 
   @override
-  String get dispDriverFromEarnings => 'Pengemudi (dipotong dari pendapatan)';
+  String get dispDriverFromEarnings => 'Driver (dipotong dari pendapatan)';
 
   @override
   String get dispPlatformFeeFromStand => 'Biaya platform dari pangkalan';
@@ -7728,7 +7727,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String dispCustomerPays(String customer, String driver) {
-    return 'Pelanggan membayar $customer · pengemudi mendapat $driver';
+    return 'Pelanggan membayar $customer · driver mendapat $driver';
   }
 
   @override
@@ -7738,14 +7737,14 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get dispEarningsHelp =>
-      'Pendapatan pangkalan dan biaya platform tampil di laporan pangkalan; komisi pengemudi tetap berlaku seperti biasa.';
+      'Pendapatan pangkalan dan biaya platform tampil di laporan pangkalan; komisi driver tetap berlaku seperti biasa.';
 
   @override
   String get dispCreditLimit => 'Batas kredit';
 
   @override
   String get dispCreditLimitHelp =>
-      'Seberapa jauh di bawah nol GET.credit pangkalan boleh turun untuk pesanan yang dibayar di loket. Jika melewatinya, konsol hanya mengirim pesanan Tunai ke pengemudi sampai pangkalan mengisi saldo.';
+      'Seberapa jauh di bawah nol GET.credit pangkalan boleh turun untuk pesanan yang dibayar di loket. Jika melewatinya, konsol hanya mengirim pesanan Tunai ke driver sampai pangkalan mengisi saldo.';
 
   @override
   String get dispLimit => 'Batas';
@@ -8504,7 +8503,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get bizIntro =>
-      'Perusahaan Anda membayar perjalanan yang dipesan karyawannya: perjalanan dalam kota, perjalanan terjadwal, Freight, dan Courier. Pesan seperti biasa dan pilih \"Business: (perusahaan Anda)\" sebagai pembayaran.';
+      'Perusahaan Anda membayar perjalanan yang dipesan karyawannya: perjalanan dalam kota, perjalanan terjadwal, Kargo, dan Kurir. Pesan seperti biasa dan pilih \"Business: (perusahaan Anda)\" sebagai pembayaran.';
 
   @override
   String bizInvitedAs(String role) {
@@ -8678,7 +8677,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get bizCap => 'Batas';
 
   @override
-  String get bizRuleFreight => 'Pemesan boleh memesan Freight dan Courier';
+  String get bizRuleFreight => 'Pemesan boleh memesan Kargo dan Kurir';
 
   @override
   String get bizSaveRules => 'Simpan aturan';
@@ -8701,7 +8700,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get myQrThisDriver => 'pengemudi ini';
+  String get myQrThisDriver => 'driver ini';
 
   @override
   String myQrBookingDirectly(String driver) {
@@ -8710,10 +8709,10 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get myQrOnlyThisDriver =>
-      'Hanya pengemudi ini yang menerima permintaan Anda';
+      'Hanya driver ini yang menerima permintaan Anda';
 
   @override
-  String get myQrBookAnyDriver => 'Pesan pengemudi mana saja';
+  String get myQrBookAnyDriver => 'Pesan driver mana saja';
 
   @override
   String get myQrUnavailable => 'My QR belum tersedia. Silakan cek lagi nanti.';
@@ -8966,7 +8965,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get myQrThisDriverCap => 'Pengemudi ini';
+  String get myQrThisDriverCap => 'Driver ini';
 
   @override
   String myQrOwnKind(String kind) {
@@ -8989,16 +8988,16 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get myQrBookDirectly => 'Pesan pengemudi ini secara langsung';
+  String get myQrBookDirectly => 'Pesan driver ini secara langsung';
 
   @override
-  String get myQrAddToMyRideDriver => 'Tambahkan pengemudi ini ke My Ride';
+  String get myQrAddToMyRideDriver => 'Tambahkan driver ini ke My Ride';
 
   @override
-  String get myQrGetrideDriver => 'Pengemudi GET.ride';
+  String get myQrGetrideDriver => 'Driver GET.ride';
 
   @override
-  String get myQrBookThisDriver => 'Pesan pengemudi ini';
+  String get myQrBookThisDriver => 'Pesan driver ini';
 
   @override
   String myQrAddedToMyRide(String name) {
@@ -9297,7 +9296,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get reviewCall => 'Telepon';
 
   @override
-  String get reviewRoleDriver => 'Pengemudi';
+  String get reviewRoleDriver => 'Driver';
 
   @override
   String get reviewRolePassenger => 'Penumpang';
@@ -9383,7 +9382,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get reviewAlertContactsSub =>
-      'SMS berisi lokasi, pengemudi, dan mobil Anda';
+      'SMS berisi lokasi, driver, dan mobil Anda';
 
   @override
   String get reviewRealCalls999 =>
@@ -9446,7 +9445,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get reviewAsPassenger => 'Sebagai penumpang';
 
   @override
-  String get reviewAsDriver => 'Sebagai pengemudi';
+  String get reviewAsDriver => 'Sebagai driver';
 
   @override
   String get reviewTopUp => 'Isi saldo GET.wallet';
@@ -9496,7 +9495,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String reviewDriverRated(String driver, String stars) {
-    return 'Pengemudi: $driver · dinilai $stars dari 5';
+    return 'Driver: $driver · dinilai $stars dari 5';
   }
 
   @override
@@ -9512,20 +9511,20 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get reviewDemoIntro =>
-      'Ini akun demo untuk peninjauan toko aplikasi. Semua berfungsi seperti untuk pengguna sungguhan, dengan penumpang, pengemudi, perjalanan, dan uang yang disimulasikan: tidak ada yang sampai ke orang atau pembayaran sungguhan. Anda bisa beralih kapan saja dari menu, di Cara kerjanya.';
+      'Ini akun demo untuk peninjauan toko aplikasi. Semua berfungsi seperti untuk pengguna sungguhan, dengan penumpang, driver, perjalanan, dan uang yang disimulasikan: tidak ada yang sampai ke orang atau pembayaran sungguhan. Anda bisa beralih kapan saja dari menu, di Cara kerjanya.';
 
   @override
   String get reviewUsePassenger => 'Pakai sebagai penumpang';
 
   @override
-  String get reviewUseDriver => 'Pakai sebagai pengemudi';
+  String get reviewUseDriver => 'Pakai sebagai driver';
 
   @override
   String get reviewShowAroundQ => 'Mau ditunjukkan cara pakainya?';
 
   @override
   String get reviewTourDriverHelp =>
-      'Beberapa kartu langkah singkat menunjukkan cara kerja sisi pengemudi saat Anda memakainya. Lewati kapan saja; mulai ulang dari menu, di Cara kerjanya.';
+      'Beberapa kartu langkah singkat menunjukkan cara kerja sisi driver saat Anda memakainya. Lewati kapan saja; mulai ulang dari menu, di Cara kerjanya.';
 
   @override
   String get reviewTourPassengerHelp =>
@@ -9552,10 +9551,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get reviewPassengerTour => 'Tur penumpang';
 
   @override
-  String get reviewDriverTour => 'Tur pengemudi';
+  String get reviewDriverTour => 'Tur driver';
 
   @override
-  String get reviewSwitchMode => 'Beralih penumpang / pengemudi';
+  String get reviewSwitchMode => 'Beralih penumpang / driver';
 
   @override
   String get reviewPermissions => 'Apa yang diminta aplikasi dari ponsel Anda';
@@ -9599,7 +9598,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String dispCashStillWorks(String topUp) {
-    return '$topUp. Tunai ke pengemudi tetap berfungsi.';
+    return '$topUp. Tunai ke driver tetap berfungsi.';
   }
 
   @override
@@ -9818,7 +9817,7 @@ class AppLocalizationsId extends AppLocalizations {
       'Kewarganegaraan Anda akan dicocokkan dengan ID Anda di langkah berikutnya.';
 
   @override
-  String get drvRegDriverPermit => 'Izin pengemudi';
+  String get drvRegDriverPermit => 'Izin driver';
 
   @override
   String get drvRegVehicleService => 'Layanan kendaraan';
@@ -10144,18 +10143,18 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get drvRegUploadPermit => 'Unggah izin pengemudi Anda';
+  String get drvRegUploadPermit => 'Unggah izin driver Anda';
 
   @override
   String get drvRegUploadPermitSub =>
-      'Kami membaca izin itu dan menambahkan detailnya ke profil pengemudi Anda.';
+      'Kami membaca izin itu dan menambahkan detailnya ke profil driver Anda.';
 
   @override
   String get drvRegYourService => 'Layanan Anda';
 
   @override
   String drvRegNeedsPermit(String service, String permit, String issuer) {
-    return '$service memerlukan izin pengemudi di wilayah Anda: $permit$issuer.';
+    return '$service memerlukan izin driver di wilayah Anda: $permit$issuer.';
   }
 
   @override
@@ -10180,7 +10179,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String drvRegReadFromPermit(String permit) {
-    return 'Dibaca dari $permit Anda. Ini masuk ke profil pengemudi Anda.';
+    return 'Dibaca dari $permit Anda. Ini masuk ke profil driver Anda.';
   }
 
   @override
@@ -10208,7 +10207,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get drvRegIssuedByLabel => 'Diterbitkan oleh';
 
   @override
-  String get drvRegSectionDriver => 'Pengemudi';
+  String get drvRegSectionDriver => 'Driver';
 
   @override
   String get drvRegName => 'Nama';
@@ -10232,7 +10231,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get drvRegVehicleRegNumber => 'Nomor polisi kendaraan';
 
   @override
-  String get drvRegDriverForVehicle => 'Pengemudi untuk kendaraan ini';
+  String get drvRegDriverForVehicle => 'Driver untuk kendaraan ini';
 
   @override
   String get drvRegSectionChecks => 'Pemeriksaan';
@@ -10973,7 +10972,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get drvHomeAnotherDriverGotRide =>
-      'Pengemudi lain mendapatkan perjalanan ini.';
+      'Driver lain mendapatkan perjalanan ini.';
 
   @override
   String get drvHomeRiderRaisedFare =>
@@ -11208,7 +11207,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get drvHomeNoDropOffSet => 'Tujuan belum diatur';
+  String get drvHomeNoDropOffSet => 'Titik turun belum diatur';
 
   @override
   String drvHomeDropOffDoor(String door) {
@@ -11401,7 +11400,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get drvHomeAnotherDriverTookRequest =>
-      'Pengemudi lain sudah mengambil permintaan ini.';
+      'Driver lain sudah mengambil permintaan ini.';
 
   @override
   String get drvHomeRequestNoLongerOpen =>
@@ -11507,7 +11506,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get drvHomeNeedsActiveVehicle => 'Perlu kendaraan aktif';
 
   @override
-  String get drvHomeDriverPermit => 'Izin pengemudi';
+  String get drvHomeDriverPermit => 'Izin driver';
 
   @override
   String get drvHomeMygigHotspots => 'Hotspot myGiG';
@@ -11559,7 +11558,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String drvHomeDriverHasOffered(String fare) {
-    return 'Seorang pengemudi menawarkan $fare';
+    return 'Seorang driver menawarkan $fare';
   }
 
   @override
@@ -11631,11 +11630,11 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get drvTripMyRideExplainer =>
-      'Penumpang memindai ini atau mengetik kode di My Ride untuk menambahkan Anda sebagai pengemudi mereka.';
+      'Penumpang memindai ini atau mengetik kode di My Ride untuk menambahkan Anda sebagai driver mereka.';
 
   @override
   String drvTripMyRideShare(String code) {
-    return 'Tambahkan saya sebagai pengemudi Anda di GET.ride: buka My Ride dan masukkan kode saya $code.';
+    return 'Tambahkan saya sebagai driver Anda di GET.ride: buka My Ride dan masukkan kode saya $code.';
   }
 
   @override
@@ -11989,7 +11988,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get drvTripWithdraw => 'Tarik';
 
   @override
-  String get drvTripTheDriver => 'pengemudi';
+  String get drvTripTheDriver => 'driver';
 
   @override
   String drvTripMeetAt(String driver, String passenger) {
@@ -12112,7 +12111,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get drvTripPickupCaps => 'JEMPUT';
 
   @override
-  String get drvTripDropoffCaps => 'TURUN';
+  String get drvTripDropoffCaps => 'TITIK TURUN';
 
   @override
   String get drvTripDriveSafely =>
@@ -12132,7 +12131,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String drvTripUpcomingNow(String now) {
-    return 'Semua pesanan yang belum ada pengemudinya, mulai sekarang ($now).';
+    return 'Semua pemesanan yang belum ada drivernya, mulai sekarang ($now).';
   }
 
   @override
@@ -12142,17 +12141,17 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String drvTripUpcomingInterest(String notice) {
-    return 'Tandai yang Anda inginkan. $notice sebelum penjemputan Anda akan diberi tahu bahwa Anda bisa menerimanya: pengemudi pertama yang menerima yang mendapatkannya.';
+    return 'Tandai yang Anda inginkan. $notice sebelum penjemputan Anda akan diberi tahu bahwa Anda bisa menerimanya: driver pertama yang menerima yang mendapatkannya.';
   }
 
   @override
   String drvTripUpcomingRelease(String minutes) {
-    return 'Setiap pesanan dikirim ke pengemudi di sekitar sebagai permintaan $minutes menit sebelum penjemputan.';
+    return 'Setiap pesanan dikirim ke driver di sekitar sebagai permintaan $minutes menit sebelum penjemputan.';
   }
 
   @override
   String get drvTripNoBookingsWaiting =>
-      'Tidak ada pesanan yang menunggu pengemudi';
+      'Tidak ada pemesanan yang menunggu driver';
 
   @override
   String get drvTripOneHour => '1 jam';
@@ -12210,7 +12209,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get drvTripNoScheduledInterest =>
-      'Tandai pesanan di Mendatang yang Anda inginkan, dan terima salah satunya saat diberi tahu. Pengemudi lain dan penumpang juga bisa mengirimi Anda perjalanan di sini.';
+      'Tandai pemesanan di Mendatang yang Anda inginkan, dan terima salah satunya saat diberi tahu. Driver lain dan penumpang juga bisa mengirimi Anda perjalanan di sini.';
 
   @override
   String get drvTripYourScheduled => 'Perjalanan terjadwal Anda';
@@ -12228,7 +12227,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get drvTripHandOverRideBody =>
-      'Masukkan kode My Ride pengemudi lain atau pindai QR GET.me-nya. Perjalanan tetap milik Anda sampai mereka menerimanya; penumpang diberi tahu saat itu.';
+      'Masukkan kode My Ride driver lain atau pindai QR GET.me-nya. Perjalanan tetap milik Anda sampai mereka menerimanya; penumpang diberi tahu saat itu.';
 
   @override
   String get drvTripSend => 'Kirim';
@@ -12242,7 +12241,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get drvTripCantMakeItBody =>
-      'Perjalanan kembali ke pengemudi lain dan penumpang diberi tahu bahwa kami sedang mencarikan pengemudi lain.';
+      'Perjalanan kembali ke driver lain dan penumpang diberi tahu bahwa kami sedang mencarikan driver lain.';
 
   @override
   String get drvTripKeepRide => 'Tetap ambil';
@@ -12280,7 +12279,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get drvTripPickupLower => 'titik jemput';
 
   @override
-  String get drvTripNoDropoffSet => 'tujuan belum diatur';
+  String get drvTripNoDropoffSet => 'titik turun belum diatur';
 
   @override
   String get drvTripDestinationLower => 'tujuan';
@@ -12631,16 +12630,16 @@ class AppLocalizationsId extends AppLocalizations {
       'Tambahkan kendaraan yang akan Anda kemudikan. Admin meninjaunya sebelum Anda bisa menggunakannya.';
 
   @override
-  String get drvVehDriverRequestOne => '1 permintaan pengemudi';
+  String get drvVehDriverRequestOne => '1 permintaan driver';
 
   @override
   String drvVehDriverRequests(String count) {
-    return '$count permintaan pengemudi';
+    return '$count permintaan driver';
   }
 
   @override
   String get drvVehDriverRequestsBody =>
-      'Setujui atau tolak pengemudi yang ditambahkan ke kendaraan Anda.';
+      'Setujui atau tolak driver yang ditambahkan ke kendaraan Anda.';
 
   @override
   String drvVehStatus(String status) {
@@ -12913,7 +12912,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get drvVehHandBackBody =>
-      'Anda berhenti mengemudikan kendaraan ini, agar pengemudi lain yang ditugaskan bisa mengambilnya.';
+      'Anda berhenti mengemudikan kendaraan ini, agar driver lain yang ditugaskan bisa mengambilnya.';
 
   @override
   String get drvVehHandBack => 'Serahkan kembali';
@@ -12954,7 +12953,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get drvVehOneDriverAtATime =>
-      'Satu kendaraan hanya bisa digunakan oleh satu pengemudi dalam satu waktu.';
+      'Satu kendaraan hanya bisa digunakan oleh satu driver dalam satu waktu.';
 
   @override
   String get drvVehSearchPlateModel => 'Cari nomor polisi atau model';
@@ -12999,14 +12998,14 @@ class AppLocalizationsId extends AppLocalizations {
       'Anda tidak perlu mengunggah ini; kami akan memberi tahu saat masing-masing siap.';
 
   @override
-  String get drvVehDriverRequestsTitle => 'Permintaan pengemudi';
+  String get drvVehDriverRequestsTitle => 'Permintaan driver';
 
   @override
-  String get drvVehNoDriverRequests => 'Tidak ada permintaan pengemudi';
+  String get drvVehNoDriverRequests => 'Tidak ada permintaan driver';
 
   @override
   String get drvVehNoDriverRequestsBody =>
-      'Saat seseorang ditambahkan sebagai pengemudi kendaraan Anda, permintaannya muncul di sini untuk Anda setujui atau tolak.';
+      'Saat seseorang ditambahkan sebagai driver kendaraan Anda, permintaannya muncul di sini untuk Anda setujui atau tolak.';
 
   @override
   String drvVehCanNowDriveYours(String name) {
@@ -13045,13 +13044,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get drvVehApprove => 'Setujui';
 
   @override
-  String get drvVehDriverPermit => 'Izin pengemudi';
+  String get drvVehDriverPermit => 'Izin driver';
 
   @override
   String get drvVehPermitWaiting => 'Izin Anda sedang menunggu persetujuan';
 
   @override
-  String get drvVehNoPermit => 'Belum ada izin pengemudi taksi yang diunggah';
+  String get drvVehNoPermit => 'Belum ada izin driver taksi yang diunggah';
 
   @override
   String get drvVehPermitShowsOnceApproved =>
@@ -13295,7 +13294,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get drvVehStandGroupsIntro =>
-      'Pangkalan taksi, hotel, mal, dan terminal mengirim pelanggan mereka ke pengemudi dalam satu grup. Minta bergabung dengan grup tempat Anda bekerja; Anda mendapat pesanan mereka setelah disetujui.';
+      'Pangkalan taksi, hotel, mal, dan terminal mengirim pelanggan mereka ke driver dalam satu grup. Minta bergabung dengan grup tempat Anda bekerja; Anda mendapat pesanan mereka setelah disetujui.';
 
   @override
   String get drvVehNoGroups => 'Belum ada grup untuk diikuti';
@@ -13564,12 +13563,12 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String drvCityCancelBookingsOne(String count) {
-    return '$count pesanan dibatalkan dan penumpang diberi tahu. Biaya pembatalan dari wilayah masing-masing penumpang mungkin dikenakan kepada Anda, sekali untuk setiap penumpang.';
+    return '$count pemesanan dibatalkan dan penumpang diberi tahu. Biaya pembatalan dari wilayah masing-masing penumpang mungkin dikenakan kepada Anda, sekali untuk setiap penumpang.';
   }
 
   @override
   String drvCityCancelBookingsMany(String count) {
-    return '$count pesanan dibatalkan dan penumpang diberi tahu. Biaya pembatalan dari wilayah masing-masing penumpang mungkin dikenakan kepada Anda, sekali untuk setiap penumpang.';
+    return '$count pemesanan dibatalkan dan penumpang diberi tahu. Biaya pembatalan dari wilayah masing-masing penumpang mungkin dikenakan kepada Anda, sekali untuk setiap penumpang.';
   }
 
   @override
@@ -13664,7 +13663,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get drvCityGoneBody =>
-      'Pengemudi lain dipilih, atau penumpang membatalkannya.';
+      'Driver lain dipilih, atau penumpang membatalkannya.';
 
   @override
   String drvCityNote(String note) {
@@ -13809,7 +13808,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get drvCityGivenUp =>
-      'Perjalanan dilepaskan. Penumpang bisa memilih pengemudi lain.';
+      'Perjalanan dilepaskan. Penumpang bisa memilih driver lain.';
 
   @override
   String get drvCityOnWay => 'Dalam perjalanan ke titik jemput';
@@ -13822,7 +13821,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String drvCityBannerLine(String ref, String keep) {
-    return 'Pesanan $ref · satu mobil · $keep';
+    return 'Pemesanan $ref · satu mobil · $keep';
   }
 
   @override
@@ -13842,7 +13841,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get drvCityGiveUpHint =>
-      'Lepaskan perjalanan sebelum waktu berangkat. Perjalanan kembali ke pengemudi di area tersebut.';
+      'Lepaskan perjalanan sebelum waktu berangkat. Perjalanan kembali ke driver di area tersebut.';
 
   @override
   String get drvCityGiveUpTrip => 'Lepaskan perjalanan';
@@ -13852,7 +13851,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String drvCityGiveUpBody(String fee) {
-    return 'Permintaan kembali ke pengemudi di area tersebut agar penumpang bisa memilih yang lain, dan penumpang diberi tahu. $fee';
+    return 'Permintaan kembali ke driver di area tersebut agar penumpang bisa memilih yang lain, dan penumpang diberi tahu. $fee';
   }
 
   @override
@@ -13863,12 +13862,12 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String drvCityDoneCash(String ref, String amount) {
-    return 'Pesanan $ref · $amount tunai';
+    return 'Pemesanan $ref · $amount tunai';
   }
 
   @override
   String drvCityDoneApp(String ref, String amount) {
-    return 'Pesanan $ref · $amount di aplikasi';
+    return 'Pemesanan $ref · $amount di aplikasi';
   }
 
   @override
@@ -13878,7 +13877,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String drvCityBookingRef(String ref) {
-    return 'Pesanan $ref';
+    return 'Pemesanan $ref';
   }
 
   @override
@@ -13909,7 +13908,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String drvCityDropArea(String place) {
-    return 'Turun: $place';
+    return 'Titik turun: $place';
   }
 
   @override
@@ -14197,7 +14196,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get drvMoneyStatementsNotApproved =>
-      'Laporan dimulai dari minggu pertama Anda sebagai pengemudi yang disetujui.';
+      'Laporan dimulai dari minggu pertama Anda sebagai driver yang disetujui.';
 
   @override
   String get drvMoneyStatementsLoadError => 'Tidak dapat memuat laporan Anda';
@@ -14207,7 +14206,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get drvMoneyStatementsEmpty =>
-      'Laporan dimulai dari minggu Anda bergabung sebagai pengemudi.';
+      'Laporan dimulai dari minggu Anda bergabung sebagai driver.';
 
   @override
   String get drvMoneyShowEarlier => 'Tampilkan sebelumnya';
@@ -14239,7 +14238,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get drvMoneyBank => 'Bank';
 
   @override
-  String get drvMoneyEwallet => 'e-Wallet';
+  String get drvMoneyEwallet => 'Dompet digital';
 
   @override
   String get drvMoneyAccountNumber => 'Nomor rekening';
@@ -14268,7 +14267,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get drvMoneyVerifyNotOursMessage =>
-      'Kode ini tidak cocok dengan laporan apa pun yang diterbitkan GET.ride. Periksa tautannya atau minta yang asli kepada pengemudi.';
+      'Kode ini tidak cocok dengan laporan apa pun yang diterbitkan GET.ride. Periksa tautannya atau minta yang asli kepada driver.';
 
   @override
   String get drvMoneyVerifyIssuedBy => 'Diterbitkan oleh GET.ride';
@@ -14277,7 +14276,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get drvMoneyStatementNo => 'No. laporan';
 
   @override
-  String get drvMoneyDriver => 'Pengemudi';
+  String get drvMoneyDriver => 'Driver';
 
   @override
   String get drvMoneyPeriod => 'Periode';
@@ -14768,7 +14767,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String homeAutoAcceptOffer(String amount) {
-    return 'Terima otomatis tawaran $amount';
+    return 'Terima otomatis penawaran $amount';
   }
 
   @override
@@ -14834,7 +14833,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get confirmPickup => 'Jemput';
 
   @override
-  String get confirmDropOff => 'Turun';
+  String get confirmDropOff => 'Titik turun';
 
   @override
   String confirmFromPlace(String place) {
@@ -15294,7 +15293,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get confirmFamilyHost => 'Kepala keluarga';
+  String get confirmFamilyHost => 'Host Family';
 
   @override
   String confirmFamilyLeftThisMonth(String amount) {
@@ -15302,7 +15301,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get confirmWithinFamilyLimit => 'Dalam batas keluarga Anda';
+  String get confirmWithinFamilyLimit => 'Dalam batas Family Anda';
 
   @override
   String get confirmProcessingPayment => 'Memproses pembayaran…';
@@ -15539,7 +15538,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get trackOfferChanged =>
-      'Tawaran itu berubah sebelum Anda menerimanya.';
+      'Penawaran itu berubah sebelum Anda menerimanya.';
 
   @override
   String get trackRequestCancelled => 'Permintaan dibatalkan';
@@ -15554,7 +15553,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String trackAutoAccept(String amount) {
-    return 'Terima otomatis tawaran $amount';
+    return 'Terima otomatis penawaran $amount';
   }
 
   @override
@@ -15723,18 +15722,18 @@ class AppLocalizationsId extends AppLocalizations {
   String get trackAllDriversVerified => 'Semua driver terverifikasi';
 
   @override
-  String get trackOneOffer => '1 tawaran — pilih driver';
+  String get trackOneOffer => '1 penawaran — pilih driver';
 
   @override
   String trackNOffers(String n) {
-    return '$n tawaran — pilih driver';
+    return '$n penawaran — pilih driver';
   }
 
   @override
   String get trackAcceptOneThatSuits => 'Terima yang paling cocok untuk Anda';
 
   @override
-  String get trackNoOffersYet => 'Belum ada tawaran';
+  String get trackNoOffersYet => 'Belum ada penawaran';
 
   @override
   String get trackRaiseAndSearch => 'Naikkan tarif dan cari lagi';
@@ -15857,10 +15856,10 @@ class AppLocalizationsId extends AppLocalizations {
       'Hanya penumpang dan driver perjalanan ini yang dapat chat di sini.';
 
   @override
-  String get tripChatYourDriverC2c => 'Driver Anda · Antarkota';
+  String get tripChatYourDriverC2c => 'Driver Anda · City to City';
 
   @override
-  String get tripChatYourPassengerC2c => 'Penumpang Anda · Antarkota';
+  String get tripChatYourPassengerC2c => 'Penumpang Anda · City to City';
 
   @override
   String tripCallPeer(String name) {
@@ -16699,7 +16698,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String walletC2cYouOwe(String amount) {
-    return 'Antarkota: Anda berutang $amount';
+    return 'City to City: Anda berutang $amount';
   }
 
   @override
@@ -18800,7 +18799,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get courierAddonMoreFloors => 'Tambah lantai';
 
   @override
-  String get courierAddonStairsDrop => 'Tangga di lokasi tujuan';
+  String get courierAddonStairsDrop => 'Tangga di titik antar';
 
   @override
   String get courierAddonFloorsNoLift => 'Lantai tanpa lift';
@@ -18894,7 +18893,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get courierRecipientCallNote =>
-      'Kurir menelepon nomor ini saat pengantaran.';
+      'Kurir menelepon nomor ini di titik antar.';
 
   @override
   String get courierRecipientSendNote =>
@@ -18946,7 +18945,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get courierPickup => 'Penjemputan';
 
   @override
-  String get courierDropOff => 'Tujuan';
+  String get courierDropOff => 'Titik antar';
 
   @override
   String get courierRecipient => 'Penerima';
@@ -19026,7 +19025,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get freightAtPickup => 'Saat penjemputan';
 
   @override
-  String get freightAtDropOff => 'Saat tiba di tujuan';
+  String get freightAtDropOff => 'Di titik antar';
 
   @override
   String get freightSignature => 'Tanda tangan';
@@ -19209,13 +19208,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get freightPickupAddress => 'Alamat penjemputan';
 
   @override
-  String get freightDropAddress => 'Alamat tujuan';
+  String get freightDropAddress => 'Alamat titik antar';
 
   @override
   String get freightLoadingPoint => 'Titik muat barang';
 
   @override
-  String get freightDropPoint => 'Titik bongkar barang';
+  String get freightDropPoint => 'Titik antar muatan';
 
   @override
   String get freightAddress => 'Alamat';
@@ -19336,7 +19335,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get freightOfferGone => 'Penawaran itu sudah tidak ada.';
 
   @override
-  String get cityToCity => 'Antarkota';
+  String get cityToCity => 'City to City';
 
   @override
   String get cityHeroTitle =>
@@ -19358,7 +19357,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get cityNoTrips =>
-      'Belum ada perjalanan Antarkota. Rencanakan satu di atas.';
+      'Belum ada perjalanan City to City. Rencanakan satu di atas.';
 
   @override
   String get cityOffersFromDrivers => 'Penawaran dari driver';
@@ -19454,7 +19453,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get cityDriverPhoneNotYet => 'Nomor telepon driver belum tersedia.';
 
   @override
-  String get cityCancelBookingQ => 'Batalkan pesanan ini?';
+  String get cityCancelBookingQ => 'Batalkan pemesanan ini?';
 
   @override
   String cityCancelFeeHeld(String hours, String fee) {
@@ -19475,7 +19474,7 @@ class AppLocalizationsId extends AppLocalizations {
       'Pembatalan gratis sekarang. Driver akan diberi tahu.';
 
   @override
-  String get cityKeepBooking => 'Pertahankan pesanan';
+  String get cityKeepBooking => 'Pertahankan pemesanan';
 
   @override
   String cityCancelAndPay(String amount) {
@@ -19483,29 +19482,29 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get cityCancelBooking => 'Batalkan pesanan';
+  String get cityCancelBooking => 'Batalkan pemesanan';
 
   @override
   String cityCancelledHeldLessFee(String fee) {
-    return 'Pesanan dibatalkan. Tarif yang ditahan sudah dikembalikan, dipotong biaya pembatalan $fee.';
+    return 'Pemesanan dibatalkan. Tarif yang ditahan sudah dikembalikan, dipotong biaya pembatalan $fee.';
   }
 
   @override
   String cityCancelledWalletFee(String fee) {
-    return 'Pesanan dibatalkan. $fee diambil dari GET wallet Anda.';
+    return 'Pemesanan dibatalkan. $fee diambil dari GET wallet Anda.';
   }
 
   @override
   String get cityCancelledHeldBack =>
-      'Pesanan dibatalkan. Tarif yang ditahan sudah kembali ke wallet Anda.';
+      'Pemesanan dibatalkan. Tarif yang ditahan sudah kembali ke dompet Anda.';
 
   @override
   String cityCancelledFeeOwed(String fee) {
-    return 'Pesanan dibatalkan. Saldo GET wallet Anda kurang, jadi biaya $fee menjadi utang.';
+    return 'Pemesanan dibatalkan. Saldo GET wallet Anda kurang, jadi biaya $fee menjadi utang.';
   }
 
   @override
-  String get cityBookingCancelled => 'Pesanan dibatalkan.';
+  String get cityBookingCancelled => 'Pemesanan dibatalkan.';
 
   @override
   String get cityChat => 'Chat';
@@ -19524,7 +19523,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String cityBookingLine(String ref, String kind, String price) {
-    return 'Pesanan $ref · $kind · $price';
+    return 'Pemesanan $ref · $kind · $price';
   }
 
   @override
@@ -19567,17 +19566,17 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String cityDoneInCash(String ref, String price) {
-    return 'Pesanan $ref · $price tunai';
+    return 'Pemesanan $ref · $price tunai';
   }
 
   @override
   String cityDoneToPayInApp(String ref, String price) {
-    return 'Pesanan $ref · $price dibayar di aplikasi';
+    return 'Pemesanan $ref · $price dibayar di aplikasi';
   }
 
   @override
   String cityDoneInApp(String ref, String price) {
-    return 'Pesanan $ref · $price di aplikasi';
+    return 'Pemesanan $ref · $price di aplikasi';
   }
 
   @override
@@ -19638,7 +19637,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String cityEndedFeeOwed(String fee) {
-    return 'Ada biaya pembatalan $fee yang terutang. Bayar di Wallet.';
+    return 'Ada biaya pembatalan $fee yang terutang. Bayar di Dompet.';
   }
 
   @override
@@ -19751,7 +19750,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get cityFamilyHost => 'Kepala keluarga';
+  String get cityFamilyHost => 'Host Family';
 
   @override
   String cityOwnerGetWallet(String owner) {
@@ -19920,7 +19919,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get cityPickupAddress => 'Alamat penjemputan';
 
   @override
-  String get cityDropAddress => 'Alamat tujuan';
+  String get cityDropAddress => 'Alamat titik turun';
 
   @override
   String get cityTimeToLeave => 'Waktu berangkat';
@@ -20019,7 +20018,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String citySuggested(String suggested, String card, String addOn) {
-    return 'Saran $suggested: tarif dasar $card + Antarkota $addOn';
+    return 'Saran $suggested: tarif dasar $card + City to City $addOn';
   }
 
   @override
@@ -20030,7 +20029,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String cityNotAvailableFrom(String place) {
-    return 'Antarkota belum tersedia dari $place.';
+    return 'City to City belum tersedia dari $place.';
   }
 
   @override
@@ -20068,7 +20067,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String citySwitchedToCashOwed(String who, String amount, String owed) {
-    return 'Beralih ke tunai: bayar $who $amount di mobil. Utang $owed tetap di wallet Anda.';
+    return 'Beralih ke tunai: bayar $who $amount di mobil. Utang $owed tetap di dompet Anda.';
   }
 
   @override
@@ -20086,12 +20085,12 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String cityHeldSubName(String name) {
-    return 'Tarif ditahan dari wallet Anda sekarang. $name menerimanya saat perjalanan selesai; jika dibatalkan, tarif kembali kepada Anda (aturan pembatalan berlaku).';
+    return 'Tarif ditahan dari dompet Anda sekarang. $name menerimanya saat perjalanan selesai; jika dibatalkan, tarif kembali kepada Anda (aturan pembatalan berlaku).';
   }
 
   @override
   String get cityHeldSubDriver =>
-      'Tarif ditahan dari wallet Anda sekarang. Driver menerimanya saat perjalanan selesai; jika dibatalkan, tarif kembali kepada Anda (aturan pembatalan berlaku).';
+      'Tarif ditahan dari dompet Anda sekarang. Driver menerimanya saat perjalanan selesai; jika dibatalkan, tarif kembali kepada Anda (aturan pembatalan berlaku).';
 
   @override
   String get cityCouldntLoadBalances => 'Tidak dapat memuat saldo Anda.';
@@ -20111,7 +20110,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get cityWalletNotEnough =>
-      'Saldo wallet Anda tidak cukup untuk perjalanan ini.';
+      'Saldo dompet Anda tidak cukup untuk perjalanan ini.';
 
   @override
   String get cityFewerBags => 'Kurangi tas';
@@ -20217,7 +20216,7 @@ class AppLocalizationsId extends AppLocalizations {
       'Driver tetap bersama Anda; tambahkan pemberhentian kapan saja';
 
   @override
-  String get hireNoDropOff => 'Tanpa tujuan';
+  String get hireNoDropOff => 'Tanpa titik turun';
 
   @override
   String get hireSetPickupForPrices =>
@@ -20819,7 +20818,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get myRidePointUniversal =>
-      'Arahkan kamera ke kode QR GET.ride: kode GET.me, GET.now atau referral, kode My Ride, atau kode wallet.';
+      'Arahkan kamera ke kode QR GET.ride: kode GET.me, GET.now atau referral, kode My Ride, atau kode dompet.';
 
   @override
   String get myRidePointDriver => 'Arahkan kamera ke QR My Ride driver Anda.';
@@ -20844,7 +20843,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get myRideDefaultOnHelp =>
-      'Pesanan dimulai dengan driver Anda yang tersedia sudah dipilih.';
+      'Pemesanan dimulai dengan driver Anda yang tersedia sudah dipilih.';
 
   @override
   String get myRideMaxDistance => 'Jarak maksimum';
@@ -21059,10 +21058,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get familyRemove => 'Hapus';
 
   @override
-  String get familyTitle => 'Keluarga';
+  String get familyTitle => 'Family';
 
   @override
-  String get familyNotAvailable => 'Keluarga belum tersedia di wilayah Anda';
+  String get familyNotAvailable => 'Family belum tersedia di wilayah Anda';
 
   @override
   String get familyRideAsFamily => 'Bepergian sebagai keluarga';
@@ -21271,17 +21270,17 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String familyWhoNever(String name) {
-    return '$name (kepala keluarga): bukan lokasi Anda. $name melihat perjalanan yang dibayar keluarga.';
+    return '$name (host Family): bukan lokasi Anda. $name melihat perjalanan yang dibayar keluarga.';
   }
 
   @override
   String familyWhoRide(String name) {
-    return '$name (kepala keluarga): lokasi Anda selama Anda dalam perjalanan yang ditanggung keluarga.';
+    return '$name (host Family): lokasi Anda selama Anda dalam perjalanan yang ditanggung keluarga.';
   }
 
   @override
   String familyWhoAlways(String name) {
-    return '$name (kepala keluarga): lokasi Anda, selama Bagikan dengan keluarga aktif.';
+    return '$name (host Family): lokasi Anda, selama Bagikan dengan keluarga aktif.';
   }
 
   @override
@@ -21393,7 +21392,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get familyCodeChecked =>
-      'Kode sudah diperiksa. Anda akan mendapat pesan saat penjemputan dan tiba di tujuan.';
+      'Kode sudah diperiksa. Anda akan mendapat pesan saat penjemputan dan di titik turun.';
 
   @override
   String get familyCodeLocked =>
@@ -21401,7 +21400,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get familyCodeNeeded =>
-      'Perjalanan tidak bisa dimulai tanpa kode. Anda akan mendapat pesan saat penjemputan dan tiba di tujuan.';
+      'Perjalanan tidak bisa dimulai tanpa kode. Anda akan mendapat pesan saat penjemputan dan di titik turun.';
 
   @override
   String get familyNewCode => 'Kode baru';
@@ -21436,4 +21435,15347 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get familyCheckCode => 'Periksa kode';
+
+  @override
+  String get kHelpKb1Title => 'Bagaimana cara mendaftar?';
+
+  @override
+  String get kHelpKb1Answer =>
+      'Masukkan nomor ponsel Anda di layar pertama lalu ketuk Daftar & kirim kode. Kami mengirim kode 6 digit lewat SMS; ketik kodenya, lalu pilih PIN masuk 6 digit. Anda bisa menambahkan kode referral teman di langkah yang sama.\n\nJika operator menghentikan sementara pendaftaran baru, nomor yang belum punya akun akan diberi tahu dan belum bisa mendaftar; akun yang sudah ada tetap bisa masuk.';
+
+  @override
+  String get kHelpKb2Title => 'Bagaimana cara masuk?';
+
+  @override
+  String get kHelpKb2Answer =>
+      'Masukkan nomor ponsel Anda. Jika sudah punya akun, ketik PIN 6 digit Anda; tidak perlu SMS, dan PIN yang sama berlaku di perangkat mana pun. Setelah 5 kali salah PIN, masuk dikunci selama 15 menit.';
+
+  @override
+  String get kHelpKb3Title => 'Saya lupa PIN';
+
+  @override
+  String get kHelpKb3Answer =>
+      'Di layar PIN, ketuk Lupa PIN? Verifikasi lewat SMS. Kami mengirim kode ke nomor Anda; masukkan kodenya lalu pilih PIN baru.\n\nSudah masuk? Buka Setelan > Ubah PIN masuk dan pilih Lupa PIN? di sana: kodenya dikirim ke nomor akun Anda sendiri.';
+
+  @override
+  String get kHelpKb3Action => 'Ubah PIN masuk';
+
+  @override
+  String get kHelpKb4Title => 'Bagaimana cara mengubah PIN?';
+
+  @override
+  String get kHelpKb4Answer =>
+      'Buka Setelan > Ubah PIN masuk. Masukkan PIN Anda saat ini, pilih PIN baru 6 digit lalu ketik sekali lagi. PIN baru langsung berlaku di kedua aplikasi GET.ride.';
+
+  @override
+  String get kHelpKb4Action => 'Ubah PIN masuk';
+
+  @override
+  String get kHelpKb5Title => 'Saya tidak menerima kode SMS';
+
+  @override
+  String get kHelpKb5Answer =>
+      'Pastikan nomor dan kode negara sudah benar, tunggu sebentar, lalu ketuk Kirim ulang kode. Pastikan ponsel Anda ada sinyal dan tidak memblokir pesan dari pengirim tak dikenal. Jika masih belum masuk, tombol Diagnostik koneksi di layar nomor telepon memeriksa koneksi dan bisa mengirim kode uji.';
+
+  @override
+  String get kHelpKb6Title => 'Bagaimana cara mengubah nomor telepon?';
+
+  @override
+  String get kHelpKb6Answer =>
+      'Buka Setelan > Ubah nomor telepon lalu masukkan nomor baru. Kami mengirim kode ke nomor itu; perubahan berlaku setelah Anda memasukkan kodenya. PIN masuk Anda tetap sama. Nomor yang sudah dipakai akun lain tidak bisa digunakan.';
+
+  @override
+  String get kHelpKb6Action => 'Ubah nomor telepon';
+
+  @override
+  String get kHelpKb7Title => 'Bagaimana cara mengubah nama atau foto profil?';
+
+  @override
+  String get kHelpKb7Answer =>
+      'Buka Akun > Ubah profil (atau ketuk nama Anda di atas menu). Anda bisa mengubah nama dan email, serta mengambil atau memilih foto profil. Driver melihat foto Anda saat menjemput Anda.';
+
+  @override
+  String get kHelpKb7Action => 'Ubah profil';
+
+  @override
+  String get kHelpKb8Title => 'Bagaimana cara beralih ke mode gelap?';
+
+  @override
+  String get kHelpKb8Answer =>
+      'Buka Setelan > Tampilan lalu pilih Terang, Gelap atau Sistem. Sistem mengikuti setelan ponsel Anda.';
+
+  @override
+  String get kHelpKb8Action => 'Buka Setelan';
+
+  @override
+  String get kHelpKb9Title => 'Apa fungsi tiap tab?';
+
+  @override
+  String get kHelpKb9Answer =>
+      'Perjalanan untuk memesan perjalanan, Riwayat berisi riwayat Anda, Dompet menyimpan saldo Anda, Mengemudi untuk mitra, dan Akun berisi profil, keselamatan, dan setelan Anda. Tombol menu membuka menu samping dengan halaman yang sama. Akun > Panduan pengguna menjelaskan setiap bagian aplikasi.';
+
+  @override
+  String get kHelpKb9Action => 'Buka panduan pengguna';
+
+  @override
+  String get kHelpKb10Title => 'Bagaimana cara memesan perjalanan?';
+
+  @override
+  String get kHelpKb10Answer =>
+      'Di tab Perjalanan, titik jemput adalah lokasi Anda saat ini. Ketuk Ke mana?, cari tujuan Anda, pilih tempat terakhir atau tersimpan, atau pilih di peta. Pilih layanan, bayar dengan tunai atau GET.wallet, tambahkan catatan untuk driver jika perlu, lalu ketuk Cari driver. Driver terdekat langsung dihubungi; permintaan yang tidak diterima siapa pun kedaluwarsa setelah 7 menit.';
+
+  @override
+  String get kHelpKb10Action => 'Pesan perjalanan';
+
+  @override
+  String get kHelpKb11Title => 'Bagaimana tarif dihitung?';
+
+  @override
+  String get kHelpKb11Answer =>
+      'Tarif diperkirakan dari jarak dan waktu rute, memakai lalu lintas langsung jika tersedia, dan dihitung sesuai layanan yang Anda pilih. Perkiraan tol ditampilkan terpisah dan tidak termasuk dalam tarif. Jika penawaran diizinkan, Anda bisa menentukan tarif sendiri sebelum memesan (dari 70% hingga 400% tarif yang disarankan).';
+
+  @override
+  String get kHelpKb12Title => 'Bisakah saya menawarkan tarif sendiri?';
+
+  @override
+  String get kHelpKb12Answer =>
+      'Jika penawaran diizinkan di area Anda, lembar pemesanan menampilkan tarif yang disarankan dengan tombol − dan +, dan Anda bisa mengetik jumlah sendiri dari 70% hingga 400% tarif itu. Driver juga bisa mengirim penawaran balik saat Anda menunggu; terima, tolak, atau naikkan tarif Anda. Hanya satu penawaran driver yang berlaku pada satu waktu.';
+
+  @override
+  String get kHelpKb12Action => 'Pesan perjalanan';
+
+  @override
+  String get kHelpKb13Title => 'Bagaimana cara menaikkan tarif saat menunggu?';
+
+  @override
+  String get kHelpKb13Answer =>
+      'Selama permintaan Anda masih mencari driver, pakai tombol naikkan (+RM1, +RM5 atau +RM10) di layar perjalanan. Kenaikan bisa membawa tarif hingga 4 kali harga awal; kenaikan menghapus penawaran driver yang sedang berlaku dan memberi tahu driver lagi. Jika belum ada yang menerima setelah beberapa saat, aplikasi menawarkan untuk menaikkan tarif untuk Anda.';
+
+  @override
+  String get kHelpKb14Title => 'Driver menawarkan harga lain';
+
+  @override
+  String get kHelpKb14Answer =>
+      'Penawaran balik driver muncul sebagai kartu di layar perjalanan dengan mobil dan rating mereka. Terima untuk memesan driver itu dengan harganya, atau Tolak untuk tetap menunggu dengan tarif Anda. Penawaran berlaku 45 detik; jika diganti penawaran yang lebih baru, hanya yang ditampilkan yang bisa diterima.';
+
+  @override
+  String get kHelpKb15Title => 'Bisakah saya menambah perhentian di jalan?';
+
+  @override
+  String get kHelpKb15Answer =>
+      'Bisa. Di lembar pemesanan ketuk Tambah perhentian lain. Anda bisa menambah hingga 4 perhentian antara titik jemput dan tujuan; perhentian dikunjungi berurutan, dan rute serta tarif melewatinya. Driver melihat setiap perhentian.';
+
+  @override
+  String get kHelpKb15Action => 'Pesan perjalanan';
+
+  @override
+  String get kHelpKb16Title =>
+      'Bagaimana cara memesan perjalanan untuk orang lain?';
+
+  @override
+  String get kHelpKb16Answer =>
+      'Di lembar pemesanan pilih Pesan untuk orang lain lalu masukkan nama dan nomor telepon penumpang, atau Pilih dari kontak. Anda bisa memesan berapa pun perjalanan untuk orang lain, satu per penumpang, selain perjalanan Anda sendiri. Bagikan tautan perjalanan kepada mereka agar mereka bisa mengikuti mobil dan melihat kode perjalanan.';
+
+  @override
+  String get kHelpKb16Action => 'Pesan perjalanan';
+
+  @override
+  String get kHelpKb17Title => 'Bagaimana cara menyimpan Rumah dan Kantor?';
+
+  @override
+  String get kHelpKb17Answer =>
+      'Di Mau ke mana?, buka tab Tersimpan. Atur Rumah dan Kantor, lalu tambahkan tempat lain yang sering Anda kunjungi, masing-masing dengan pintu masuk tempat menunggu. Tempat tersimpan disimpan di akun Anda dan hanya Anda yang bisa melihatnya. Anda harus masuk terlebih dahulu.';
+
+  @override
+  String get kHelpKb17Action => 'Pesan perjalanan';
+
+  @override
+  String get kHelpKb18Title => 'Bisakah saya bayar tunai atau dengan dompet?';
+
+  @override
+  String get kHelpKb18Answer =>
+      'Pilih tunai atau GET.wallet di lembar pemesanan sebelum memesan. Jika Anda punya GET.coin, Anda juga bisa mengaktifkan GET.coin untuk memotong sebagian tarif saat turun; sisanya Anda bayar seperti biasa.';
+
+  @override
+  String get kHelpKb19Title => 'Apakah kode promo berlaku?';
+
+  @override
+  String get kHelpKb19Answer =>
+      'Lembar pemesanan punya kotak kode promo, tetapi saat ini tidak ada promosi yang berjalan, jadi kode tidak diterima. Hadiah perjalanan dalam GET.coin dan bonus referal adalah cara berhemat saat ini.';
+
+  @override
+  String get kHelpKb20Title => 'GET.ride tidak tersedia di sini';
+
+  @override
+  String get kHelpKb20Answer =>
+      'GET.ride hanya beroperasi di wilayah yang diatur operator, dan suatu wilayah bisa dihentikan sementara. Jika titik jemput, perhentian, atau tujuan Anda berada di luar wilayah itu, aplikasi memberi tahu dan menawarkan untuk mengubah titik tersebut. Coba jalan utama terdekat atau hapus perhentiannya. Jika Anda melihat Layanan Tidak Tersedia saat masuk, jaringan Anda telah diblokir; coba koneksi lain atau hubungi dukungan.';
+
+  @override
+  String get kHelpKb21Title =>
+      'Bisakah saya meminta kursi anak atau membawa hewan peliharaan?';
+
+  @override
+  String get kHelpKb21Answer =>
+      'Buka Opsi di lembar pemesanan untuk meminta kursi keselamatan anak, memberi tahu bahwa Anda bepergian dengan hewan peliharaan, atau bahwa jumlah penumpang melebihi kursi mobil standar. Tambahkan hal lain di catatan untuk driver.';
+
+  @override
+  String get kHelpKb22Title => 'Bagaimana cara melacak driver saya?';
+
+  @override
+  String get kHelpKb22Answer =>
+      'Setelah driver menerima, layar perjalanan menampilkan nama, foto, mobil, pelat, dan rating mereka, serta menggerakkan mobil mereka di peta saat menuju Anda. Semuanya diperbarui langsung; jika Anda menutup aplikasi, membukanya lagi akan membawa Anda kembali ke perjalanan.';
+
+  @override
+  String get kHelpKb23Title => 'Apa itu kode perjalanan?';
+
+  @override
+  String get kHelpKb23Answer =>
+      'Kode perjalanan ditampilkan di layar perjalanan Anda sampai perjalanan dimulai. Sebutkan kode itu kepada driver saat mereka tiba: mereka memasukkannya untuk memastikan penumpangnya benar sebelum memulai perjalanan. Jangan pernah membagikannya sebelum mobil tiba.';
+
+  @override
+  String get kHelpKb24Title => 'Bagaimana cara menghubungi driver saya?';
+
+  @override
+  String get kHelpKb24Answer =>
+      'Pakai Telepon atau Pesan di layar perjalanan setelah driver menerima. Telepon memanggil driver Anda di aplikasi lewat data seluler atau Wi-Fi, tanpa menampilkan nomor telepon siapa pun; tekan lama Telepon untuk panggilan telepon biasa jika nomor mereka tersedia. Pesan membuka chat dalam aplikasi untuk perjalanan ini.';
+
+  @override
+  String get kHelpKb25Title => 'Bagaimana cara membatalkan perjalanan?';
+
+  @override
+  String get kHelpKb25Answer =>
+      'Sebelum perjalanan dimulai, ketuk Batalkan perjalanan di layar perjalanan lalu pilih alasan; perjalanan langsung dibatalkan. Setelah Anda dalam perjalanan, tombolnya menjadi Minta pembatalan: driver diminta mengonfirmasi, dan layar menampilkan Pembatalan diminta sampai mereka mengonfirmasi.';
+
+  @override
+  String get kHelpKb26Title => 'Driver saya membatalkan';
+
+  @override
+  String get kHelpKb26Answer =>
+      'Driver hanya bisa membatalkan sebelum Anda naik, dan harus memberi alasan, yang ditampilkan di layar perjalanan. Anda tidak dikenai biaya untuk perjalanan yang dibatalkan. Anda bisa langsung memesan perjalanan lain dari peta.';
+
+  @override
+  String get kHelpKb26Action => 'Pesan perjalanan';
+
+  @override
+  String get kHelpKb27Title =>
+      'Bagaimana cara membagikan perjalanan ke keluarga?';
+
+  @override
+  String get kHelpKb27Answer =>
+      'Ketuk tombol bagikan di layar perjalanan. Tombol ini mengirim tautan getride.my yang bisa dibuka siapa saja, dengan atau tanpa akun, untuk mengikuti mobil di peta. Tautan menampilkan driver, mobil, dan rute, tetapi tidak pernah menampilkan nomor telepon.';
+
+  @override
+  String get kHelpKb28Title => 'Apa fungsi SOS?';
+
+  @override
+  String get kHelpKb28Answer =>
+      'Selama perjalanan, ketuk SOS · Darurat. Anda bisa menelepon 999 (polisi, ambulans, dan pemadam kebakaran) atau memberi tahu kontak darurat lewat SMS dengan lokasi Anda, driver, dan mobilnya. Di luar perjalanan, Akun > Keselamatan > SOS Darurat mengirim pesan ke kontak Anda dengan tautan peta ke lokasi Anda.';
+
+  @override
+  String get kHelpKb28Action => 'Buka Keselamatan';
+
+  @override
+  String get kHelpKb29Title => 'Bagaimana cara menambah kontak darurat?';
+
+  @override
+  String get kHelpKb29Answer =>
+      'Buka Akun > Kontak darurat lalu tambahkan hingga 5 orang, diketik atau dipilih dari kontak Anda. Merekalah yang dikirimi pesan oleh SOS Darurat. Tambahkan setidaknya satu sebelum Anda membutuhkan SOS.';
+
+  @override
+  String get kHelpKb29Action => 'Kontak darurat';
+
+  @override
+  String get kHelpKb30Title => 'Apa itu VoiceProtection?';
+
+  @override
+  String get kHelpKb30Answer =>
+      'VoiceProtection adalah sakelar di Setelan dan Keselamatan. Jika aktif, ponsel driver merekam audio perjalanan dari Mulai perjalanan hingga akhir perjalanan. Rekaman tetap di ponsel itu, tidak pernah diputar di aplikasi, dan dihapus setelah 24 jam. Rekaman hanya sampai ke tim kami jika suatu perjalanan dilaporkan dan agen dukungan memintanya. Selama merekam, penumpang melihat \"Driver Anda merekam audio demi keselamatan\" di layar perjalanan mereka. Hanya di ponsel.';
+
+  @override
+  String get kHelpKb30Action => 'Buka Keselamatan';
+
+  @override
+  String get kHelpKb31Title => 'Di mana perjalanan dan struk saya sebelumnya?';
+
+  @override
+  String get kHelpKb31Answer =>
+      'Buka Riwayat untuk perjalanan yang Anda pesan; sebagai driver, buka Riwayat perjalanan di menu driver untuk perjalanan yang Anda kemudikan. Ketuk perjalanan yang selesai untuk melihat struknya, dengan nomor pemesanan, rute, waktu, driver dan mobil, cara pembayaran, tarif, serta tol atau biaya lain. Cetak, atau ketuk PDF untuk membagikan atau mengunduhnya. Ketuk ID pemesanan di bagian atas untuk menyalinnya.';
+
+  @override
+  String get kHelpKb31Action => 'Buka Riwayat';
+
+  @override
+  String get kHelpKb32Title => 'Mengapa saya dikenai biaya tol?';
+
+  @override
+  String get kHelpKb32Answer =>
+      'Tol dan biaya lain dilaporkan oleh driver saat perjalanan berakhir dan dicantumkan di baris tersendiri pada struk Anda, terpisah dari tarif perjalanan. Jika ada yang tampak salah, buka perjalanan itu dan hubungi dukungan dengan nomor pemesanan.';
+
+  @override
+  String get kHelpKb32Action => 'Buka Riwayat';
+
+  @override
+  String get kHelpKb33Title =>
+      'Bagaimana cara mendapatkan GET.coin dari perjalanan?';
+
+  @override
+  String get kHelpKb33Answer =>
+      'Perjalanan yang selesai bisa menghasilkan GET.coin, dihitung dari tarif perjalanan. Hadiah diklaim di layar perjalanan saat perjalanan selesai, atau dari struk jika perjalanan selesai saat aplikasi tertutup. Setiap perjalanan memberi hadiahnya sekali.';
+
+  @override
+  String get kHelpKb33Action => 'Buka Riwayat';
+
+  @override
+  String get kHelpKb34Title => 'Apa itu GET.wallet, GET.credit, dan GET.coin?';
+
+  @override
+  String get kHelpKb34Answer =>
+      'GET.wallet adalah saldo utama Anda, dipakai sebagai penumpang maupun driver. GET.credit untuk mitra: dipakai membayar komisi perjalanan dan layanan dalam aplikasi, dan diisi ulang dari GET.wallet; saldonya bisa di bawah nol saat ada komisi terutang. GET.coin adalah koin hadiah yang bisa Anda pakai untuk tarif dan pembayaran QR, ditukar dengan GET.wallet, atau dikirim ke orang lain.';
+
+  @override
+  String get kHelpKb34Action => 'Buka Dompet';
+
+  @override
+  String get kHelpKb35Title => 'Bagaimana cara isi saldo dompet?';
+
+  @override
+  String get kHelpKb35Answer =>
+      'Isi saldo di aplikasi belum tersedia: belum ada payment gateway yang terhubung, jadi GET.wallet tidak bisa diisi saldo dari aplikasi. Hubungi dukungan jika Anda perlu menambah dana. Sementara itu, GET.coin bisa didapat dari perjalanan dan referal.';
+
+  @override
+  String get kHelpKb35Action => 'Chat dengan dukungan';
+
+  @override
+  String get kHelpKb36Title =>
+      'Bagaimana cara mengirim GET.coin ke orang lain?';
+
+  @override
+  String get kHelpKb36Answer =>
+      'Buka Dompet > GET.coin: beli, jual, kirim, pilih Kirim lalu masukkan nomor telepon atau ID dompet orang tersebut dan jumlahnya. Mereka menerima permintaan untuk diterima; tidak ada yang berpindah sampai mereka menerimanya, dan permintaan kedaluwarsa setelah 15 menit. Anda bisa menariknya kembali selama menunggu. Demi privasi, Anda hanya melihat nama mereka dalam bentuk singkat.';
+
+  @override
+  String get kHelpKb36Action => 'Kirim GET.coin';
+
+  @override
+  String get kHelpKb37Title => 'Seseorang mengirimi saya GET.coin';
+
+  @override
+  String get kHelpKb37Answer =>
+      'Kartu persetujuan muncul di atas layar apa pun yang sedang Anda buka, berisi nama pengirim dan jumlahnya. Terima untuk menerima koin, atau tolak. Permintaan yang dibiarkan kedaluwarsa setelah 15 menit.';
+
+  @override
+  String get kHelpKb37Action => 'Buka Dompet';
+
+  @override
+  String get kHelpKb38Title => 'Bagaimana cara membeli atau menjual GET.coin?';
+
+  @override
+  String get kHelpKb38Answer =>
+      'Buka Dompet > GET.coin: beli, jual, kirim. Membeli mengambil RM dari GET.wallet dan menjual mengembalikannya. Harga beli dan jual ditampilkan sebelum Anda mengonfirmasi dan ditentukan oleh operator; transaksi diselesaikan dengan harga server.';
+
+  @override
+  String get kHelpKb38Action => 'Tukar GET.coin';
+
+  @override
+  String get kHelpKb39Title => 'Bagaimana cara membayar dengan kode QR?';
+
+  @override
+  String get kHelpKb39Answer =>
+      'Buka Dompet > Pindai & Bayar lalu arahkan kamera ke kode (atau tempelkan kodenya). Kode merchant dibayar dari GET.wallet, bisa sebagian dibayar dengan GET.coin. Kode akun GET.ride membuka Kirim, ditujukan ke akun itu.';
+
+  @override
+  String get kHelpKb39Action => 'Pindai & Bayar';
+
+  @override
+  String get kHelpKb40Title => 'Bagaimana cara menerima uang dengan QR saya?';
+
+  @override
+  String get kHelpKb40Answer =>
+      'Buka Dompet > Terima untuk menampilkan kode Anda, bisa dengan jumlah tetap (berlaku 60 detik). QR GET.coin menampilkan kode yang sama dengan ID dompet Anda.';
+
+  @override
+  String get kHelpKb40Action => 'Tampilkan QR saya';
+
+  @override
+  String get kHelpKb41Title => 'Di mana riwayat dompet saya?';
+
+  @override
+  String get kHelpKb41Answer =>
+      'Buka Dompet > Lihat semua. Riwayat menampilkan transaksi Anda per bulan, dengan tab per dompet (GET.credit untuk mitra), chip kategori seperti Perjalanan, Hadiah, Referal, dan Transfer, serta detail tiap baris.';
+
+  @override
+  String get kHelpKb41Action => 'Riwayat dompet';
+
+  @override
+  String get kHelpKb42Title => 'Bagaimana cara kerja referral?';
+
+  @override
+  String get kHelpKb42Answer =>
+      'Buka Akun > Undang teman untuk kode dan tautan undangan Anda. Teman yang mendaftar sebagai akun baru dan memasukkan kode Anda di langkah atur PIN mendapatkan bonus GET.coin untuk kalian berdua. Kode hanya diterima oleh akun yang dibuat dalam 7 hari terakhir.';
+
+  @override
+  String get kHelpKb42Action => 'Undang teman';
+
+  @override
+  String get kHelpKb43Title => 'Bagaimana cara menjadi driver?';
+
+  @override
+  String get kHelpKb43Answer =>
+      'Buka tab Mengemudi lalu ketuk Mulai. Pendaftaran berjalan berurutan: swafoto langsung jika Anda belum punya foto profil, area layanan Anda, jenis Partner Service yang akan Anda tawarkan, identitas nasional Anda (MyKad, MyPR, atau paspor) dan data yang terbaca darinya, lalu, jika layanan Anda membutuhkannya, perusahaan Anda, izin driver, dan kendaraan Anda beserta dokumennya, dan terakhir dokumen layanan. Pendaftaran dilanjutkan dari tempat terakhir Anda. Setelah dikirim, admin akan meninjaunya; Anda bisa mengambil pekerjaan setelah akun Anda disetujui.';
+
+  @override
+  String get kHelpKb43Action => 'Mulai pendaftaran Anda';
+
+  @override
+  String get kHelpKb44Title => 'Pendaftaran mitra saya ditolak';
+
+  @override
+  String get kHelpKb44Answer =>
+      'Tab Mengemudi menampilkan Pengajuan tidak disetujui dengan alasan dari admin. Perbaiki yang mereka tunjukkan (biasanya dokumen), lalu ketuk Kirim untuk ditinjau lagi. Anda juga bisa menghubungi dukungan dari layar itu.';
+
+  @override
+  String get kHelpKb44Action => 'Buka Mengemudi';
+
+  @override
+  String get kHelpKb45Title => 'Berapa lama proses persetujuan?';
+
+  @override
+  String get kHelpKb45Answer =>
+      'Pendaftaran Anda sedang ditinjau admin; tab Mengemudi menampilkan Menunggu persetujuan sampai mereka memutuskan, dan Anda akan diberi tahu saat itu. Jika tertulis Dokumen diperlukan, admin ingin beberapa dokumen diperbarui: unggah dokumen yang ditolak atau kedaluwarsa.';
+
+  @override
+  String get kHelpKb45Action => 'Buka Mengemudi';
+
+  @override
+  String get kHelpKb46Title =>
+      'Bagaimana cara mengunggah atau memperbarui dokumen?';
+
+  @override
+  String get kHelpKb46Answer =>
+      'Buka Mengemudi (atau menu driver > Dokumen). Setiap dokumen wajib menampilkan statusnya; unggah foto baru untuk dokumen yang ditolak atau kedaluwarsa. Foto diperiksa otomatis jika memungkinkan, lalu ditinjau oleh admin.';
+
+  @override
+  String get kHelpKb46Action => 'Perbarui dokumen';
+
+  @override
+  String get kHelpKb47Title => 'Bagaimana cara mendaftarkan kendaraan?';
+
+  @override
+  String get kHelpKb47Answer =>
+      'Buka Mengemudi > Kendaraan saya > Tambah kendaraan. Masukkan pelat, merek dan model, tahun dan warna, tambahkan empat foto dan pemiliknya (atau pilih kendaraan saya sendiri), lalu unggah dokumen kendaraan. Kendaraan ditinjau oleh admin. Pelat yang sudah terdaftar di akun lain tidak bisa ditambahkan.';
+
+  @override
+  String get kHelpKb47Action => 'Tambah kendaraan';
+
+  @override
+  String get kHelpKb48Title => 'Bagaimana cara online dan menerima permintaan?';
+
+  @override
+  String get kHelpKb48Answer =>
+      'Di tab Mengemudi, aktifkan status online Anda. Permintaan terbuka ditampilkan dari yang terdekat; terima salah satu untuk mengambilnya. Terima otomatis mengambil permintaan baru untuk Anda, dan Izinkan permintaan OfferMe memungkinkan Anda mengirim harga sendiri jika penumpang mengizinkan. Dokumen Anda diperiksa sebelum Anda online.';
+
+  @override
+  String get kHelpKb48Action => 'Buka Mengemudi';
+
+  @override
+  String get kHelpKb49Title =>
+      'Bagaimana cara menawarkan harga kepada penumpang?';
+
+  @override
+  String get kHelpKb49Answer =>
+      'Pada permintaan yang terbuka untuk penawaran, ketuk Tawarkan harga lalu pilih pilihan siap pakai (+20%, +30% atau +50%). Penumpang punya waktu hingga 45 detik untuk menjawab; Anda melihat apakah Anda menang, kalah penawaran, ditolak, atau penumpang menaikkan tarif. Matikan Izinkan permintaan OfferMe untuk hanya mengambil harga dari penumpang.';
+
+  @override
+  String get kHelpKb50Title => 'Bagaimana cara menyelesaikan perjalanan?';
+
+  @override
+  String get kHelpKb50Answer =>
+      'Di layar perjalanan: Navigasi membuka aplikasi navigasi Anda, lalu tandai Tiba, masukkan kode perjalanan penumpang, Mulai perjalanan, dan Selesaikan di titik turun, dengan melaporkan tol atau biaya lain. Komisi diambil dari GET.credit saat perjalanan selesai.';
+
+  @override
+  String get kHelpKb51Title => 'Mengapa komisi diambil dari GET.credit?';
+
+  @override
+  String get kHelpKb51Answer =>
+      'Komisi platform dibebankan ke GET.credit sekali per perjalanan yang selesai, sesuai tarif yang diatur operator untuk area Anda. GET.credit bisa di bawah nol saat ada komisi terutang. Isi ulang dari GET.wallet di layar Dompet.';
+
+  @override
+  String get kHelpKb51Action => 'Buka Dompet';
+
+  @override
+  String get kHelpKb52Title => 'Apa itu mode tujuan?';
+
+  @override
+  String get kHelpKb52Answer =>
+      'Saat online di tab Mengemudi, atur ke mana Anda menuju lalu aktifkan mode tujuan. Permintaan yang membawa Anda setidaknya 2 km lebih dekat ditampilkan lebih dulu dan ditandai Searah tujuan Anda; terima otomatis hanya mengambil permintaan itu.';
+
+  @override
+  String get kHelpKb52Action => 'Buka Mengemudi';
+
+  @override
+  String get kHelpKb53Title => 'Bagaimana cara kerja kendaraan bersama?';
+
+  @override
+  String get kHelpKb53Answer =>
+      'Mobil bisa dikemudikan oleh pemiliknya dan oleh driver yang ditambahkan admin. Pilih mobilnya di kartu Kendaraan pada tab Mengemudi; hanya satu driver yang bisa memakainya pada satu waktu. Ketuk Serahkan kembali setelah selesai agar driver berikutnya bisa memakainya.';
+
+  @override
+  String get kHelpKb53Action => 'Buka Mengemudi';
+
+  @override
+  String get kHelpKb54Title => 'Aplikasi navigasi mana yang terbuka?';
+
+  @override
+  String get kHelpKb54Answer =>
+      'Setelan > Aplikasi navigasi memungkinkan Anda memilih Google Maps, Waze, atau (di perangkat Apple) Apple Maps. Tombol Navigasi pada perjalanan membuka aplikasi yang Anda pilih.';
+
+  @override
+  String get kHelpKb54Action => 'Buka Setelan';
+
+  @override
+  String get kHelpKb55Title => 'Apa itu mode TEKSI?';
+
+  @override
+  String get kHelpKb55Answer =>
+      'TEKSI adalah layanan taksi berargo; e-hailing menerima permintaan perjalanan dari aplikasi. Mitra yang punya kedua jenis memilih salah satunya dari Mode Mitra di menu. TEKSI membuka izin driver taksi Anda, tempat tombol Meter Digital menyalakan argo; dokumen, kendaraan, dan izin Anda diperiksa terlebih dahulu.';
+
+  @override
+  String get kHelpKb55Action => 'Izin driver';
+
+  @override
+  String get kHelpKb56Title => 'Bagaimana cara kerja Meter Digital?';
+
+  @override
+  String get kHelpKb56Answer =>
+      'Meter Digital menagih sewa jalanan sesuai kartu tarif operator. Meter mengukur perjalanan dengan pembaca OBD-II mobil jika terhubung, dan beralih ke GPS jika kartu tarif mengizinkan. Tekan MULAI saat penumpang sudah naik, JEDA / LANJUT sesuai kebutuhan, dan SELESAI di tujuan. Tombol SIANG / MALAM dan TAMBAHAN menerapkan tarif malam dan biaya tambahan. Sewa yang sedang berjalan tidak bisa ditinggalkan sampai diakhiri.';
+
+  @override
+  String get kHelpKb56Action => 'Buka argo';
+
+  @override
+  String get kHelpKb57Title => 'Apa yang terjadi saat saya mengakhiri sewa?';
+
+  @override
+  String get kHelpKb57Answer =>
+      'SELESAI langsung menghentikan tarif. Lalu laporkan penumpang, bagasi, tol, dan biaya lain, serta apakah melibatkan bandara (yang menambahkan biaya tambahannya). LANJUTKAN SEWA mengembalikan penumpang dan memulai lagi dari sekarang. Sewa disimpan ke log perjalanan dengan struk yang bisa Anda cetak atau salin.';
+
+  @override
+  String get kHelpKb57Action => 'Buka argo';
+
+  @override
+  String get kHelpKb58Title => 'Mengapa saya tidak bisa membuka argo?';
+
+  @override
+  String get kHelpKb58Answer =>
+      'Sebelum argo terbuka, aplikasi memeriksa bahwa dokumen TEKSI Anda lengkap, bahwa Anda punya kendaraan, dan bahwa izin driver taksi Anda cocok dengan IC Anda, belum kedaluwarsa, dan terdaftar untuk kendaraan yang Anda kemudikan. Pesan akan menyebutkan pemeriksaan mana yang gagal; perbarui dokumennya atau pilih kendaraan yang benar.';
+
+  @override
+  String get kHelpKb58Action => 'Izin driver';
+
+  @override
+  String get kHelpKb59Title => 'Bagaimana cara menghubungkan pembaca OBD-II?';
+
+  @override
+  String get kHelpKb59Answer =>
+      'Dari tombol pembaca di argo, buka layar pembaca OBD-II. Tambahkan pembaca Wi-Fi lewat alamatnya atau pindai pembaca Bluetooth LE (pembaca ini tidak muncul di daftar Bluetooth ponsel Anda), pilih lalu hubungkan. Koneksi tersambung ulang dengan sendirinya. Browser tidak bisa terhubung ke pembaca.';
+
+  @override
+  String get kHelpKb59Action => 'Pembaca OBD-II';
+
+  @override
+  String get kHelpKb60Title => 'Apa yang ditampilkan Informasi kendaraan?';
+
+  @override
+  String get kHelpKb60Answer =>
+      'Jika pembaca OBD-II terhubung, Informasi kendaraan menampilkan odometer, level bahan bakar dan perkiraan jarak tempuh, VIN dan identitas ECU, kode kerusakan tersimpan dan tertunda, monitor kesiapan, serta setiap parameter yang dilaporkan mobil.';
+
+  @override
+  String get kHelpKb60Action => 'Informasi kendaraan';
+
+  @override
+  String get kHelpKb61Title => 'Bagaimana cara memasang printer struk?';
+
+  @override
+  String get kHelpKb61Answer =>
+      'Dari tombol printer di argo, tambahkan printer Bluetooth LE yang ditemukan lewat pemindaian di aplikasi, atau printer Wi-Fi lewat alamat IP (port 9100), pilih lebar kertas (58 atau 80 mm), pilih printernya lalu jalankan cetak uji. Setelah itu struk langsung tercetak di printer tersebut.';
+
+  @override
+  String get kHelpKb61Action => 'Printer struk';
+
+  @override
+  String get kHelpKb62Title => 'Di mana izin driver taksi saya?';
+
+  @override
+  String get kHelpKb62Answer =>
+      'Mitra TEKSI melihat izinnya dari Mengemudi > lencana izin: izin driver taksi yang diunggah, status tinjauan, dan masa berlakunya (dengan peringatan dalam 30 hari). Unggah yang baru dari dokumen Anda saat izin diperpanjang.';
+
+  @override
+  String get kHelpKb62Action => 'Izin driver';
+
+  @override
+  String get kHelpKb63Title => 'Bagaimana cara menghubungi dukungan?';
+
+  @override
+  String get kHelpKb63Answer =>
+      'Buka Bantuan & dukungan lalu ketuk Chat dengan kami. Tim kami membalas di chat, dan Anda bisa mengirim foto atau video. Pakai Telepon dukungan di chat untuk panggilan suara di aplikasi.';
+
+  @override
+  String get kHelpKb63Action => 'Chat dengan dukungan';
+
+  @override
+  String get kHelpKb64Title => 'Bagaimana cara melaporkan masalah perjalanan?';
+
+  @override
+  String get kHelpKb64Answer =>
+      'Buka perjalanan dari Riwayat untuk menemukan nomor pemesanannya, lalu mulai chat di Bantuan & dukungan dan ceritakan yang terjadi. Untuk barang hilang, sebutkan barangnya dan di mana Anda duduk. Dalam keadaan darurat, gunakan SOS terlebih dahulu.';
+
+  @override
+  String get kHelpKb64Action => 'Chat dengan dukungan';
+
+  @override
+  String get kHelpKb65Title => 'Apakah saya akan menerima notifikasi?';
+
+  @override
+  String get kHelpKb65Answer =>
+      'Di Android dan iPhone, aplikasi mengirim notifikasi push untuk permintaan perjalanan (mitra), transfer GET.coin, dan kabar dari operator. Izinkan notifikasi untuk GET.ride di setelan ponsel Anda. Mengetuk notifikasi membuka layar yang sesuai.';
+
+  @override
+  String get kHelpKb66Title => 'Bisakah saya memesan TEKSI EV?';
+
+  @override
+  String get kHelpKb66Answer =>
+      'Akun > Pesan TEKSI EV memandu Anda memilih model dan spesifikasi, biaya pemesanan, pemilik, pelat, pembiayaan, penasihat pengiriman, dan tanggal pengiriman. Tidak ada biaya yang ditagih di aplikasi; pembayaran dicatat oleh kantor belakang. Anda bisa keluar dan melanjutkan pesanan nanti.';
+
+  @override
+  String get kHelpKb66Action => 'Pesan TEKSI EV';
+
+  @override
+  String get kHelpKb67Title => 'Bagaimana cara menambah artikel bantuan?';
+
+  @override
+  String get kHelpKb67Answer =>
+      'Admin > Setelan > Artikel bantuan menampilkan semua artikel. Buat, ubah, nonaktifkan, atau hapus artikel, serta atur audiens dan aksi opsional di aplikasi. Tab Pertanyaan tak terjawab menampilkan pertanyaan yang tidak cocok dengan artikel mana pun, atau yang ditandai tidak membantu; Buat artikel dari ini memulai artikel baru dari pertanyaan tersebut.';
+
+  @override
+  String get kHelpKb67Action => 'Artikel bantuan';
+
+  @override
+  String get kHelpKb68Title => 'Bagaimana cara meninjau dokumen mitra?';
+
+  @override
+  String get kHelpKb68Answer =>
+      'Admin > Dokumen adalah antrean tinjauan: buka berkas dokumen dan pemeriksaan otomatisnya, lalu setujui atau tolak dengan catatan. Admin > Mitra mengatur status mitra; penolakan atau pemblokiran disertai alasan yang dilihat mitra.';
+
+  @override
+  String get kHelpKb68Action => 'Dokumen';
+
+  @override
+  String get kHelpKb69Title =>
+      'Bagaimana cara mengirim notifikasi push ke semua orang?';
+
+  @override
+  String get kHelpKb69Answer =>
+      'Admin > Notifikasi push mengirim pesan ke semua orang, penumpang, atau mitra, dan menyimpan riwayat pesan yang dikirim.';
+
+  @override
+  String get kHelpKb69Action => 'Notifikasi push';
+
+  @override
+  String get kHelpKb70Title => 'Bagaimana cara menghapus akun saya?';
+
+  @override
+  String get kHelpKb70Answer =>
+      'Setelan > Hapus akun. Konfirmasi dengan PIN atau kode SMS. Anda tidak bisa menghapus akun selama perjalanan; perjalanan terjadwal mendatang dibatalkan tanpa biaya. Perjalanan, struk, dan saldo Anda tetap tercatat dan dibekukan, dan nomor Anda bebas dipakai mendaftar lagi sebagai akun baru. Jika Anda kembali, minta dukungan untuk menautkan riwayat lama ke akun baru.';
+
+  @override
+  String get kHelpKb70Action => 'Hapus akun';
+
+  @override
+  String get kBookForDuplicateForOthers =>
+      'Anda sudah punya perjalanan yang berlangsung untuk penumpang ini.';
+
+  @override
+  String get kBookForDuplicateOwn =>
+      'Anda sudah punya permintaan perjalanan yang berlangsung. Hanya satu yang bisa dikirim dalam satu waktu.';
+
+  @override
+  String get kBookForEnterName => 'Masukkan nama penumpang.';
+
+  @override
+  String get kBookForNameTooLong => 'Namanya terlalu panjang.';
+
+  @override
+  String get kBookForEnterPhone => 'Masukkan nomor telepon penumpang.';
+
+  @override
+  String get kFareTeksiDescription => 'Taksi berargo';
+
+  @override
+  String get kFareRideDescription => 'Perjalanan sehari-hari';
+
+  @override
+  String get kFareComfortDescription => 'Mobil lebih baru dan lega';
+
+  @override
+  String get kFareSixSeaterDescription => 'Hingga 6 kursi';
+
+  @override
+  String get kFarePremiumDescription => 'Mobil eksekutif';
+
+  @override
+  String get kRideReadAloudYourPassenger => 'Penumpang Anda';
+
+  @override
+  String kRideReadAloudSharedLocation(String who) {
+    return '$who membagikan lokasi.';
+  }
+
+  @override
+  String kRideReadAloudSentPhoto(String who) {
+    return '$who mengirim foto.';
+  }
+
+  @override
+  String kRideReadAloudSentVoiceNote(String who) {
+    return '$who mengirim pesan suara.';
+  }
+
+  @override
+  String kRideReadAloudSentMessage(String who) {
+    return '$who mengirim pesan.';
+  }
+
+  @override
+  String kRideReadAloudSays(String who, String body) {
+    return '$who berkata: $body';
+  }
+
+  @override
+  String get kSideMenuComingSoonTitle => 'Segera Hadir';
+
+  @override
+  String get kSideMenuComingSoonBody => 'Fitur ini belum tersedia.';
+
+  @override
+  String kSignInSecurityPasskeyWrongAddress(String host) {
+    return 'Passkey berfungsi di $host dan di aplikasi ponsel GET.ride, bukan di halaman ini. Buka $host untuk menyimpan passkey atau masuk dengannya.';
+  }
+
+  @override
+  String get kSignInSecuritySignedOutElsewhere =>
+      'Anda masuk di perangkat lain, jadi Anda telah dikeluarkan di sini. Jika itu bukan Anda, masuk lagi dan ubah PIN Anda.';
+
+  @override
+  String kSignInSecuritySignedOutAllowedDevices(String allowed) {
+    return 'Akun ini sudah masuk di jumlah perangkat yang diizinkan ($allowed), jadi perangkat ini, yang paling lama masuk, dikeluarkan. Jika itu bukan Anda, masuk lagi dan ubah PIN Anda.';
+  }
+
+  @override
+  String get kSupportMediaSendPhotoOrVideo => 'Kirim foto atau video.';
+
+  @override
+  String get kSupportMediaFileUnreadable => 'Berkas itu tidak bisa dibaca.';
+
+  @override
+  String get kSupportMediaFileTooBig => 'Pilih berkas di bawah 50 MB.';
+
+  @override
+  String get kCallRingerHandle => 'Panggilan perjalanan';
+
+  @override
+  String get kCallRingerMissedSubtitle =>
+      'Panggilan tak terjawab tentang perjalanan Anda';
+
+  @override
+  String get kCallRingerChannel => 'Panggilan perjalanan';
+
+  @override
+  String get kCallRingerMissedChannel => 'Panggilan perjalanan tak terjawab';
+
+  @override
+  String get kCallRingerAccept => 'Terima';
+
+  @override
+  String get kCallRingerDecline => 'Tolak';
+
+  @override
+  String get kRideRepositorySignInToBook => 'Masuk untuk memesan perjalanan.';
+
+  @override
+  String get kRideRepositoryChooseDestination => 'Pilih tujuan Anda.';
+
+  @override
+  String get kRideRepositoryBookForUnavailable =>
+      'Pemesanan untuk orang lain belum tersedia. Silakan coba lagi nanti.';
+
+  @override
+  String get kRideRepositoryCannotShare =>
+      'Perjalanan ini tidak bisa dibagikan.';
+
+  @override
+  String get kAccountDeletionBookingOne =>
+      'Perjalanan terjadwal Anda yang akan datang dibatalkan, tanpa biaya.';
+
+  @override
+  String kAccountDeletionBookingMany(String count) {
+    return '$count perjalanan terjadwal Anda yang akan datang dibatalkan, tanpa biaya.';
+  }
+
+  @override
+  String get kAccountDeletionSignedOut =>
+      'Anda dikeluarkan dari semua perangkat dan tidak bisa masuk ke akun ini lagi.';
+
+  @override
+  String get kAccountDeletionBalancesFrozen =>
+      'Saldo GET.wallet, GET.credit, dan GET.coin Anda dibekukan. Gunakan atau selesaikan terlebih dahulu.';
+
+  @override
+  String get kAccountDeletionRecordsKept =>
+      'Perjalanan dan struk Anda tetap tercatat, sesuai ketentuan hukum.';
+
+  @override
+  String get kAccountDeletionPhoneFree =>
+      'Nomor telepon Anda bebas: mendaftar lagi dengannya membuat akun baru. Dukungan bisa memindahkan riwayat lama Anda ke akun itu jika Anda minta.';
+
+  @override
+  String kAccountDeletionWiped(String days) {
+    return 'Setelah $days hari, data pribadi Anda dihapus dari akun. Salinan di catatan dukungan dan cadangan disimpan dengan aman dan tidak dipakai untuk hal lain.';
+  }
+
+  @override
+  String get kAccountDeletionWrongPin => 'PIN salah. Silakan coba lagi.';
+
+  @override
+  String get kAccountDeletionConfirmNeeded =>
+      'Konfirmasi dulu bahwa ini Anda dengan PIN atau kode SMS.';
+
+  @override
+  String get kAccountDeletionActiveRide =>
+      'Selesaikan perjalanan Anda dulu. Anda bisa menghapus akun setelah perjalanan berakhir.';
+
+  @override
+  String get kAccountDeletionAlreadyDeleted => 'Akun ini sudah dihapus.';
+
+  @override
+  String get kAccountDeletionFailed =>
+      'Tidak bisa menghapus akun Anda. Silakan coba lagi.';
+
+  @override
+  String get kAppDisplayServiceComingSoon =>
+      'Layanan ini belum tersedia. Silakan cek lagi nanti.';
+
+  @override
+  String get kAppDisplayRegistrationClosedTitle => 'Pendaftaran baru ditutup';
+
+  @override
+  String get kAppDisplayRegistrationClosedMessage =>
+      'Nomor ini tidak punya akun. Untuk pendaftaran baru, silakan hubungi Administrator.';
+
+  @override
+  String get kAppDisplayRegistrationClosedNoNumber =>
+      'Akun baru tidak bisa dibuat saat ini. Jika Anda sudah punya akun, masuk dengan nomornya. Untuk akun baru, silakan hubungi Administrator.';
+
+  @override
+  String get kAppDisplayNoAccountTitle => 'Akun tidak ditemukan';
+
+  @override
+  String get kAppDisplayNoAccountMessage =>
+      'Tidak ada akun untuk nomor ini, dan pendaftaran baru sedang ditutup.';
+
+  @override
+  String get kAppDisplayPassengerSignUpPaused =>
+      'Akun penumpang baru dihentikan sementara. Anda bisa mendaftar sebagai driver.';
+
+  @override
+  String get kAppDisplayDriverSignUpPaused =>
+      'Akun driver baru dihentikan sementara. Anda bisa mendaftar sebagai penumpang.';
+
+  @override
+  String get kAppDisplayPartnerRegistrationPausedTitle =>
+      'Pendaftaran mitra baru dihentikan sementara';
+
+  @override
+  String get kAppDisplayPartnerRegistrationPausedMessage =>
+      'Kami sedang tidak menerima pendaftaran mitra baru. Silakan cek lagi nanti.';
+
+  @override
+  String get kAppDisplayPinDriverPaused =>
+      'Akun driver baru sedang dihentikan sementara. Silakan coba lagi nanti.';
+
+  @override
+  String get kAppDisplayPinPassengerPaused =>
+      'Akun penumpang baru sedang dihentikan sementara. Silakan coba lagi nanti.';
+
+  @override
+  String get kAppDisplayPinPaused =>
+      'Akun baru sedang dihentikan sementara. Silakan coba lagi nanti.';
+
+  @override
+  String get kBleHandshakeBluetoothOff =>
+      'Bluetooth mati — gunakan kode perjalanan';
+
+  @override
+  String get kBleHandshakeSearchingDriver => 'Mencari ponsel penumpang…';
+
+  @override
+  String get kBleHandshakeSearchingRider => 'Mencari ponsel driver Anda…';
+
+  @override
+  String get kBleHandshakeNearbyDriver => 'Ponsel penumpang ada di dekat sini…';
+
+  @override
+  String get kBleHandshakeNearbyRider =>
+      'Ponsel driver Anda ada di dekat sini…';
+
+  @override
+  String get kBleHandshakeDetectedDriver =>
+      'Penumpang terdeteksi di sekitar Anda';
+
+  @override
+  String get kBleHandshakeDetectedRider =>
+      'Penyedia layanan terdeteksi di sekitar Anda';
+
+  @override
+  String get kBleHandshakeCountdown =>
+      'Penumpang ditemukan — memulai perjalanan';
+
+  @override
+  String get kBleHandshakeMatchedDriver => '✓ Penumpang benar';
+
+  @override
+  String get kBleHandshakeMatchedRider => '✓ Mobil benar';
+
+  @override
+  String get kBleHandshakeStarted => 'Perjalanan dimulai lewat Bluetooth';
+
+  @override
+  String get kBleHandshakeUseCode => 'Gunakan kode perjalanan';
+
+  @override
+  String get kBleHandshakeNextToYou => 'tepat di sebelah Anda';
+
+  @override
+  String kBleHandshakeAboutMetres(String metres) {
+    return '~$metres m';
+  }
+
+  @override
+  String get kBleHandshakeOver30m => '30+ m jauhnya';
+
+  @override
+  String get kBookingChipsNow => 'Sekarang';
+
+  @override
+  String get kBookingChipsLater => 'Nanti';
+
+  @override
+  String kCityCancelFreeFor(String time) {
+    return 'Gratis batal selama $time';
+  }
+
+  @override
+  String get kCityCancelFree => 'Gratis batal';
+
+  @override
+  String kCityCancelDriverHereCosts(String amount) {
+    return 'Driver Anda sudah tiba: membatalkan sekarang dikenai $amount';
+  }
+
+  @override
+  String kCityCancelCourierHereCosts(String amount) {
+    return 'Kurir Anda sudah tiba: membatalkan sekarang dikenai $amount';
+  }
+
+  @override
+  String kCityCancelCostsNow(String amount) {
+    return 'Membatalkan sekarang dikenai $amount. Alasan keselamatan selalu gratis.';
+  }
+
+  @override
+  String kCityCancelOwed(String amount) {
+    return '+ $amount terutang dari perjalanan sebelumnya';
+  }
+
+  @override
+  String get kCityCancelButton => 'Batalkan perjalanan';
+
+  @override
+  String kCityCancelButtonFee(String amount) {
+    return 'Batalkan perjalanan ($amount)';
+  }
+
+  @override
+  String kCityCancelRateThisWeek(
+    String percent,
+    String cancels,
+    String rides,
+    String limit,
+    String minutes,
+  ) {
+    return 'Tingkat pembatalan Anda minggu ini: $percent% ($cancels dari $rides). Di atas $limit% Anda tidak bisa mengirim penawaran selama $minutes menit.';
+  }
+
+  @override
+  String kCityCancelRateDays(
+    String days,
+    String percent,
+    String cancels,
+    String rides,
+    String limit,
+    String minutes,
+  ) {
+    return 'Tingkat pembatalan Anda dalam $days hari terakhir: $percent% ($cancels dari $rides). Di atas $limit% Anda tidak bisa mengirim penawaran selama $minutes menit.';
+  }
+
+  @override
+  String get kCourierPayerMe => 'Saya';
+
+  @override
+  String get kCourierPayerRecipient => 'Penerima';
+
+  @override
+  String kCourierParcelSizeUpTo(String size, String kg) {
+    return '$size · hingga $kg kg';
+  }
+
+  @override
+  String get kCourierAddPickup => 'Tambahkan lokasi penjemputan.';
+
+  @override
+  String get kCourierAddDrop => 'Tambahkan lokasi pengantaran.';
+
+  @override
+  String get kCourierAddRecipientPhone => 'Tambahkan nomor telepon penerima.';
+
+  @override
+  String get kCourierPhoneExample =>
+      'Masukkan nomor telepon, misalnya +60 12 345 6789.';
+
+  @override
+  String get kCourierChooseSize => 'Pilih ukuran paket.';
+
+  @override
+  String get kCourierChooseVehicle => 'Pilih kendaraan.';
+
+  @override
+  String kCourierTooHeavy(String vehicle) {
+    return 'Paket ini terlalu berat untuk $vehicle.';
+  }
+
+  @override
+  String get kCourierEnterValue => 'Masukkan nilai barang Anda.';
+
+  @override
+  String get kCourierValueOverLimit =>
+      'Nilai barang Anda melebihi batas di sini.';
+
+  @override
+  String get kCourierConfirmProhibited =>
+      'Konfirmasi bahwa paket Anda tidak berisi barang terlarang.';
+
+  @override
+  String get kCourierOfferPrice => 'Tawarkan harga Anda.';
+
+  @override
+  String get kCourierStatusOpen => 'Mencari kurir';
+
+  @override
+  String get kCourierStatusAccepted => 'Kurir dalam perjalanan';
+
+  @override
+  String get kCourierStatusArrived => 'Kurir di titik jemput';
+
+  @override
+  String get kCourierStatusOnTrip => 'Dalam perjalanan ke penerima';
+
+  @override
+  String get kCourierStatusCompleted => 'Terkirim';
+
+  @override
+  String get kCourierStatusCancelled => 'Dibatalkan';
+
+  @override
+  String get kCourierStatusExpired => 'Kurir tidak ditemukan';
+
+  @override
+  String get kCourierCodeWrong => 'Kode itu salah. Tanyakan lagi ke penerima.';
+
+  @override
+  String kCourierCodeTooManyTries(String minutes) {
+    return 'Terlalu banyak percobaan. Coba lagi dalam $minutes menit.';
+  }
+
+  @override
+  String get kCourierCodeCheckFailed => 'Tidak bisa memeriksa kode. Coba lagi.';
+
+  @override
+  String get kCourierCodeGive =>
+      'Berikan kode ini kepada penerima. Kurir memasukkannya untuk menyelesaikan pengantaran.';
+
+  @override
+  String kCourierCodeAlsoSent(String channels) {
+    return 'Kami juga mengirimkannya ke penerima lewat $channels. Kurir memasukkannya untuk menyelesaikan pengantaran.';
+  }
+
+  @override
+  String kCourierCodeSent(String channels) {
+    return 'Kami mengirimkannya ke penerima lewat $channels. Kurir memasukkannya untuk menyelesaikan pengantaran.';
+  }
+
+  @override
+  String get kCourierSmsAndWhatsApp => 'SMS dan WhatsApp';
+
+  @override
+  String kCourierRecipientPays(String amount) {
+    return 'Penerima membayar $amount tunai saat pengantaran.';
+  }
+
+  @override
+  String kCourierCollectFromRecipient(String amount) {
+    return 'Tagih $amount tunai dari penerima.';
+  }
+
+  @override
+  String get kDocKindsColourDiffers =>
+      'Bukan warna yang dimasukkan (surat tercetak dalam bahasa Melayu).';
+
+  @override
+  String get kDocKindsOwnerNotOnFile =>
+      'Bukan orang yang tercatat: diperlukan surat kuasa dari pemilik.';
+
+  @override
+  String get kDocKindsExpired => 'Kedaluwarsa.';
+
+  @override
+  String kDocKindsEndsInDays(String days) {
+    return 'Berakhir dalam $days hari.';
+  }
+
+  @override
+  String get kDocKindsWithinYear => 'Harus dalam 12 bulan terakhir.';
+
+  @override
+  String get kDocKindsOverAge =>
+      'Lebih dari 15 tahun: melewati batas e-hailing.';
+
+  @override
+  String get kDocKindsYearNotOnFile => 'Bukan tahun yang tercatat.';
+
+  @override
+  String get kIdCheckReadPassportNumber => 'Nomor paspor';
+
+  @override
+  String get kIdCheckReadIcNumber => 'Nomor IC';
+
+  @override
+  String get kIdCheckReadIdNumber => 'Nomor identitas';
+
+  @override
+  String get kIdCheckReadTryOnceMore => 'Anda bisa mencoba sekali lagi.';
+
+  @override
+  String kIdCheckReadTryMoreTimes(String count) {
+    return 'Anda bisa mencoba $count kali lagi.';
+  }
+
+  @override
+  String get kIdCheckReadLimit =>
+      'Anda sudah mencoba 3 kali. Tim kami akan memeriksa identitas Anda dan menambahkan nama dan alamat Anda.';
+
+  @override
+  String get kIdCheckReadClosed =>
+      'Pemeriksaan identitas ini sudah tidak menunggu, jadi tidak ada yang perlu dibaca ulang.';
+
+  @override
+  String get kIdCheckReadBusy =>
+      'Pembaca kartu kami sedang sibuk. Silakan coba lagi sebentar lagi.';
+
+  @override
+  String get kIdCheckReadBadPhoto =>
+      'Kami tidak bisa memakai foto itu. Silakan ambil lagi.';
+
+  @override
+  String get kIdCheckReadFailed =>
+      'Kami tidak bisa membaca kartu Anda saat ini. Silakan coba lagi.';
+
+  @override
+  String get kIdCheckReadOtherCard =>
+      'Itu kartu yang berbeda. Silakan gunakan MyKad yang sama dengan yang Anda pakai untuk pemeriksaan.';
+
+  @override
+  String get kIdCheckReadThanks =>
+      'Terima kasih, kami sudah membaca nama dan alamat Anda. Tim kami memeriksa identitas Anda dan akan mengabari Anda.';
+
+  @override
+  String get kIdCheckReadStillAddress =>
+      'Kami masih tidak bisa membaca alamat Anda. Ambil foto baru bagian depan MyKad Anda: rata di atas meja, dengan cahaya cukup, tanpa silau.';
+
+  @override
+  String get kIdCheckReadStillName =>
+      'Kami masih tidak bisa membaca nama Anda. Ambil foto baru bagian depan MyKad Anda: rata di atas meja, dengan cahaya cukup, tanpa silau.';
+
+  @override
+  String get kIdCheckReadStillBoth =>
+      'Kami masih tidak bisa membaca nama dan alamat Anda. Ambil foto baru bagian depan MyKad Anda: rata di atas meja, dengan cahaya cukup, tanpa silau.';
+
+  @override
+  String get kIdCheckReadMale => 'Laki-laki';
+
+  @override
+  String get kIdCheckReadFemale => 'Perempuan';
+
+  @override
+  String get kIdCheckReadOther => 'Lainnya';
+
+  @override
+  String get kIdCheckReadMalaysian => 'Malaysia';
+
+  @override
+  String get kIdCheckReadSingaporean => 'Singapura';
+
+  @override
+  String get kIdCheckReadIndonesian => 'Indonesia';
+
+  @override
+  String get kIdCheckReadThai => 'Thailand';
+
+  @override
+  String get kIdCheckReadFilipino => 'Filipina';
+
+  @override
+  String get kIdCheckReadBruneian => 'Brunei';
+
+  @override
+  String get kIdCheckReadIndian => 'India';
+
+  @override
+  String get kIdCheckReadChinese => 'Tiongkok';
+
+  @override
+  String get kIdCheckReadBangladeshi => 'Bangladesh';
+
+  @override
+  String get kIdCheckReadNepali => 'Nepal';
+
+  @override
+  String get kIdCheckReadPakistani => 'Pakistan';
+
+  @override
+  String get kIdCheckReadMyanmar => 'Myanmar';
+
+  @override
+  String get kIdCheckReadVietnamese => 'Vietnam';
+
+  @override
+  String get kIdCheckReadBritish => 'Inggris';
+
+  @override
+  String get kIdCheckReadAmerican => 'Amerika';
+
+  @override
+  String get kInboxJustNow => 'Baru saja';
+
+  @override
+  String kInboxMinutesAgo(String minutes) {
+    return '$minutes menit lalu';
+  }
+
+  @override
+  String kInboxHoursAgo(String hours) {
+    return '$hours jam lalu';
+  }
+
+  @override
+  String get kInboxYesterday => 'Kemarin';
+
+  @override
+  String kInboxDaysAgo(String days) {
+    return '$days hari lalu';
+  }
+
+  @override
+  String get kInboxMonthJan => 'Jan';
+
+  @override
+  String get kInboxMonthFeb => 'Feb';
+
+  @override
+  String get kInboxMonthMar => 'Mar';
+
+  @override
+  String get kInboxMonthApr => 'Apr';
+
+  @override
+  String get kInboxMonthMay => 'Mei';
+
+  @override
+  String get kInboxMonthJun => 'Jun';
+
+  @override
+  String get kInboxMonthJul => 'Jul';
+
+  @override
+  String get kInboxMonthAug => 'Agu';
+
+  @override
+  String get kInboxMonthSep => 'Sep';
+
+  @override
+  String get kInboxMonthOct => 'Okt';
+
+  @override
+  String get kInboxMonthNov => 'Nov';
+
+  @override
+  String get kInboxMonthDec => 'Des';
+
+  @override
+  String get kObdAdaptersRetryBluetooth =>
+      'Mencoba lagi setiap beberapa detik. Pastikan kunci kontak menyala, pembaca terpasang dan berada di dekat Anda, serta tidak ada aplikasi atau ponsel lain yang terhubung ke pembaca.';
+
+  @override
+  String get kObdAdaptersRetryMfi =>
+      'Mencoba lagi setiap beberapa detik. Pastikan kunci kontak menyala dan pembaca sudah dipasangkan di Settings > Bluetooth serta tidak dipakai aplikasi lain.';
+
+  @override
+  String get kObdAdaptersRetryUsb =>
+      'Mencoba lagi setiap beberapa detik. Pastikan kunci kontak menyala dan kabel terpasang.';
+
+  @override
+  String get kObdAdaptersRetryWifi =>
+      'Mencoba lagi setiap beberapa detik. Pastikan kunci kontak menyala dan ponsel terhubung ke Wi-Fi pembaca.';
+
+  @override
+  String get kObdAdaptersNameTooLong => 'Nama maksimal 60 karakter.';
+
+  @override
+  String get kObdAdaptersInvalidHost =>
+      'Masukkan alamat IP atau nama host yang valid.';
+
+  @override
+  String get kObdAdaptersInvalidPort =>
+      'Port harus bilangan bulat antara 1 dan 65535.';
+
+  @override
+  String get kObdAdaptersPickFromScan => 'Pilih pembaca dari hasil pemindaian.';
+
+  @override
+  String get kObdAdaptersPickFromPaired =>
+      'Pilih pembaca dari aksesori yang dipasangkan.';
+
+  @override
+  String kPremiumPlusCarsYearOne(String years) {
+    return 'Mobil $years tahun atau lebih baru';
+  }
+
+  @override
+  String kPremiumPlusCarsYearsMany(String years) {
+    return 'Mobil $years tahun atau lebih baru';
+  }
+
+  @override
+  String get kPremiumPlusListedModels => 'model terdaftar';
+
+  @override
+  String get kPremiumPlusListedCarModels => 'Model mobil terdaftar';
+
+  @override
+  String kPremiumPlusRatedAtLeast(String rating) {
+    return 'rating $rating+';
+  }
+
+  @override
+  String kPremiumPlusWithTrips(String trips) {
+    return 'dengan $trips+ perjalanan';
+  }
+
+  @override
+  String kPremiumPlusDriversFirst(String rule) {
+    return 'Pengemudi $rule';
+  }
+
+  @override
+  String kPremiumPlusDriversAfter(String rule) {
+    return 'driver $rule';
+  }
+
+  @override
+  String kPremiumPlusOff(String percent) {
+    return 'Diskon $percent%';
+  }
+
+  @override
+  String kPremiumPlusOffUpTo(String percent, String amount) {
+    return 'Diskon $percent% (hingga $amount)';
+  }
+
+  @override
+  String get kPremiumPlusPriorityMatching => 'pencocokan prioritas';
+
+  @override
+  String get kPremiumPlusNoFreeCancelsLeft =>
+      'tidak ada sisa pembatalan gratis bulan ini';
+
+  @override
+  String kPremiumPlusFreeCancelLeftOne(String count) {
+    return 'sisa $count pembatalan gratis bulan ini';
+  }
+
+  @override
+  String kPremiumPlusFreeCancelsLeftMany(String count) {
+    return 'sisa $count pembatalan gratis bulan ini';
+  }
+
+  @override
+  String get kPremiumPlusMember => 'Anggota GET.Plus';
+
+  @override
+  String get kPremiumPlusCoveredByYourFamily =>
+      'Ditanggung paket keluarga Anda';
+
+  @override
+  String kPremiumPlusCoveredByHost(String host) {
+    return 'Ditanggung paket keluarga milik $host';
+  }
+
+  @override
+  String kPremiumPlusCoveredByHostS(String host) {
+    return 'Ditanggung paket keluarga milik $host';
+  }
+
+  @override
+  String get kPremiumPlusStatusActive => 'Aktif';
+
+  @override
+  String get kPremiumPlusStatusPaymentDue => 'Jatuh tempo';
+
+  @override
+  String get kPremiumPlusStatusEnded => 'Berakhir';
+
+  @override
+  String get kPremiumPlusStatusExpired => 'Kedaluwarsa';
+
+  @override
+  String get kPremiumPlusCantTakePremium =>
+      'Anda belum bisa mengambil permintaan Premium. Lihat Layanan untuk syarat Premium.';
+
+  @override
+  String get kPremiumPlusTopUpToJoin =>
+      'Isi saldo GET.wallet untuk bergabung dengan GET.Plus.';
+
+  @override
+  String kPremiumPlusTopUpPrice(String price) {
+    return 'Isi saldo GET.wallet: GET.Plus seharga $price per bulan.';
+  }
+
+  @override
+  String get kPremiumPlusPriceChanged =>
+      'Harga GET.Plus baru saja berubah. Periksa lalu coba lagi.';
+
+  @override
+  String get kPremiumPlusNotOffered => 'GET.Plus belum tersedia di sini.';
+
+  @override
+  String get kPremiumPlusNotMember => 'Anda bukan anggota GET.Plus.';
+
+  @override
+  String get kPremiumPlusFailed =>
+      'Tidak bisa melakukannya. Periksa koneksi Anda lalu coba lagi.';
+
+  @override
+  String kRideExtrasHiddenOne(String count) {
+    return '$count permintaan tidak ditampilkan: berisi tambahan yang Anda matikan.';
+  }
+
+  @override
+  String kRideExtrasHiddenMany(String count) {
+    return '$count permintaan tidak ditampilkan: berisi tambahan yang Anda matikan.';
+  }
+
+  @override
+  String get kTeksiTariffNewLine => 'RM4 + RM1 / KM + RM0.30 / menit';
+
+  @override
+  String get kTeksiTariffOldLineA => 'a) RM4.00 per KM atau bagiannya';
+
+  @override
+  String get kTeksiTariffOldLineB => 'b) RM0.35 per 200 meter atau';
+
+  @override
+  String get kTeksiTariffOldLineC => 'c) RM0.35 per 36 detik';
+
+  @override
+  String get kTeksiTariffBaseFare => 'Tarif dasar RM4.00';
+
+  @override
+  String get kTeksiTariffPerKm => '+ RM1.00 per KM';
+
+  @override
+  String get kTeksiTariffPerMinute => '+ RM0.30 per menit';
+
+  @override
+  String get kTeksiTariffNewBlurb =>
+      'Harga tetap per km dan per menit. Lebih sederhana dan mudah diperkirakan.';
+
+  @override
+  String get kTeksiTariffOldBlurb =>
+      'Argo standar yang diatur — bertambah menurut jarak atau waktu.';
+
+  @override
+  String get kTeksiTariffNewRates => 'TARIF BARU';
+
+  @override
+  String get kTeksiTariffOldRates => 'TARIF LAMA';
+
+  @override
+  String kTeksiTariffRateCard(String name) {
+    return 'Kartu tarif: $name';
+  }
+
+  @override
+  String get kWalletQrDamaged =>
+      'Kode GET ini tidak bisa dibaca. Minta kode baru.';
+
+  @override
+  String get kWalletQrNotGetCode =>
+      'Ini bukan kode pembayaran GET. Pindai QR GET.wallet untuk membayar.';
+
+  @override
+  String get kWalletQrAmountOverZero => 'Masukkan jumlah lebih dari 0.';
+
+  @override
+  String get kWalletQrMaxPayment => 'Satu pembayaran maksimal RM100,000.';
+
+  @override
+  String get kWalletQrNotEnoughBalance => 'Saldo GET.wallet tidak cukup.';
+
+  @override
+  String get kWalletQrAmountRange =>
+      'Masukkan jumlah antara RM0.01 dan RM100,000.';
+
+  @override
+  String get kWalletQrSessionNoAccess =>
+      'Sesi Anda tidak bisa mengakses dompet bersama. Silakan masuk lagi.';
+
+  @override
+  String get kWalletQrPaymentFailed => 'Pembayaran gagal. Silakan coba lagi.';
+
+  @override
+  String kWalletQrAccountNo(String number) {
+    return 'No. akun $number';
+  }
+
+  @override
+  String get kWalletQrShareCoin =>
+      'Pindai kode ini di GET.ride untuk mengirim GET.coin.';
+
+  @override
+  String kWalletQrShareCoinTo(String name) {
+    return 'Pindai kode ini di GET.ride untuk mengirim GET.coin ke $name.';
+  }
+
+  @override
+  String get kWalletQrSharePayMe =>
+      'Pindai kode ini di GET.ride untuk membayar saya.';
+
+  @override
+  String kWalletQrSharePayTo(String name) {
+    return 'Pindai kode ini di GET.ride untuk membayar $name.';
+  }
+
+  @override
+  String kWalletQrShareAmount(String amount, String seconds) {
+    return 'Jumlah: $amount (kode kedaluwarsa setelah $seconds detik).';
+  }
+
+  @override
+  String get kWalletQrHowToPoint =>
+      'Arahkan kamera ke kode QR GET.ride milik orang lain, dengan seluruh kode berada di dalam bingkai.';
+
+  @override
+  String get kWalletQrHowToDark =>
+      'Terlalu gelap untuk dibaca? Nyalakan senter dengan tombol senter.';
+
+  @override
+  String get kWalletQrHowToPaste =>
+      'Tidak ada kamera, atau kode tidak terbaca? Tempelkan teks kode ke kotak di bawah kamera.';
+
+  @override
+  String get kWalletQrHowToOpens =>
+      'Kode mereka membuka Kirim GET.coin ke orang tersebut. Kode dari luar GET.ride tidak dibayar.';
+
+  @override
+  String get kWalletQrHowToConfirm =>
+      'Masukkan jumlahnya dan periksa konfirmasi sebelum mengirim.';
+
+  @override
+  String get kTeamRepositoryNewTeam => 'tim baru';
+
+  @override
+  String get kTeamRepositoryUser => 'Pengguna';
+
+  @override
+  String get kTeamRepositoryCodeTooShort =>
+      'Kode referral itu terlalu pendek. Periksa lalu coba lagi.';
+
+  @override
+  String get kTeamRepositoryCodeNotFound =>
+      'Kami tidak menemukan siapa pun dengan kode referral itu.';
+
+  @override
+  String get kTeamRepositoryOwnCode =>
+      'Itu kode Anda sendiri — masukkan kode rekan tim.';
+
+  @override
+  String get kTeamRepositoryAlreadyOnTeam =>
+      'Anda sudah ada di sebuah tim. Gunakan \"Ganti tim\" untuk pindah.';
+
+  @override
+  String get kTeamRepositoryJoinFirst =>
+      'Gabung tim dulu sebelum meminta pindah.';
+
+  @override
+  String get kTeamRepositorySameTeam => 'Anda sudah ada di tim itu.';
+
+  @override
+  String get kTeamRepositoryRequestPending =>
+      'Anda sudah punya permintaan pindah yang menunggu ditinjau.';
+
+  @override
+  String get kTeamRepositoryReasonRequired => 'Silakan berikan alasan pindah.';
+
+  @override
+  String get kTeamRepositorySignIn => 'Silakan masuk untuk mengelola tim Anda.';
+
+  @override
+  String get kCreditRechargeEnterAmount => 'Masukkan jumlah lebih dari 0.';
+
+  @override
+  String get kCreditRechargeNotEnough => 'Saldo GET.wallet tidak cukup.';
+
+  @override
+  String get kCreditRechargeNoAccess =>
+      'Sesi Anda tidak bisa mengakses dompet bersama. Silakan masuk lagi.';
+
+  @override
+  String get kCreditRechargeFailed => 'Isi ulang gagal. Silakan coba lagi.';
+
+  @override
+  String get kIcInfoMale => 'Laki-laki';
+
+  @override
+  String get kIcInfoFemale => 'Perempuan';
+
+  @override
+  String get kVehicleExpiryDocument => 'Dokumen';
+
+  @override
+  String get kVehicleExpiryVehicle => 'Kendaraan';
+
+  @override
+  String kVehicleExpiryLine(String vehicle, String document) {
+    return '$vehicle: $document';
+  }
+
+  @override
+  String kVehicleExpiryLineExpired(
+    String vehicle,
+    String document,
+    String date,
+  ) {
+    return '$vehicle: $document (kedaluwarsa $date)';
+  }
+
+  @override
+  String get kSavedPlacesChooseAddress => 'Pilih alamat dulu';
+
+  @override
+  String get kSavedPlacesGiveName => 'Beri nama tempat ini';
+
+  @override
+  String get kSavedPlacesNameTooLong => 'Namanya terlalu panjang';
+
+  @override
+  String get kSavedDraftsJustNow => 'baru saja';
+
+  @override
+  String kSavedDraftsMinAgo(String mins) {
+    return '$mins menit lalu';
+  }
+
+  @override
+  String kSavedDraftsFreightLine(String ago) {
+    return 'Anda sedang memesan pindahan Kargo $ago.';
+  }
+
+  @override
+  String kSavedDraftsFromTo(String pickup, String drop) {
+    return '$pickup ke $drop';
+  }
+
+  @override
+  String get kSavedDraftsContinueBooking => 'Lanjutkan pemesanan';
+
+  @override
+  String get kSavedDraftsStartOver => 'Mulai dari awal';
+
+  @override
+  String kSavedDraftsSize(String size) {
+    return 'Ukuran $size';
+  }
+
+  @override
+  String kSavedDraftsTo(String place) {
+    return 'ke $place';
+  }
+
+  @override
+  String kSavedDraftsCourierLine(String ago) {
+    return 'Anda sedang mengirim paket $ago.';
+  }
+
+  @override
+  String get kSavedDraftsContinueSending => 'Lanjutkan pengiriman';
+
+  @override
+  String kSavedDraftsNext(String step) {
+    return 'Berikutnya: $step';
+  }
+
+  @override
+  String kSavedDraftsVehicleLine(String ago) {
+    return 'Anda sedang menambahkan kendaraan $ago.';
+  }
+
+  @override
+  String get kSavedDraftsContinueAdding => 'Lanjutkan menambahkan';
+
+  @override
+  String get kSavedDraftsNotNow => 'Nanti saja';
+
+  @override
+  String get kRideDraftJustNow => 'baru saja';
+
+  @override
+  String kRideDraftMinAgo(String mins) {
+    return '$mins menit lalu';
+  }
+
+  @override
+  String kRideDraftLine(String when) {
+    return 'Anda sedang memesan perjalanan $when.';
+  }
+
+  @override
+  String kRideDraftLineFor(String name, String when) {
+    return 'Anda sedang memesan perjalanan untuk $name $when.';
+  }
+
+  @override
+  String get kRoadInfoMotorway => 'Jalan tol';
+
+  @override
+  String get kRoadInfoTrunk => 'Jalan arteri';
+
+  @override
+  String get kRoadInfoPrimary => 'Jalan utama';
+
+  @override
+  String get kRoadInfoSecondary => 'Jalan sekunder';
+
+  @override
+  String get kRoadInfoTertiary => 'Jalan tersier';
+
+  @override
+  String get kRoadInfoMinor => 'Jalan kecil';
+
+  @override
+  String get kRoadInfoResidential => 'Jalan perumahan';
+
+  @override
+  String get kRoadInfoService => 'Jalan servis';
+
+  @override
+  String get kRoadInfoLivingStreet => 'Jalan lingkungan';
+
+  @override
+  String get kCoinTransferEnterRecipient =>
+      'Masukkan nomor telepon atau ID dompet.';
+
+  @override
+  String get kCoinTransferNotSelf =>
+      'Anda tidak bisa mengirim koin ke diri sendiri.';
+
+  @override
+  String get kCoinTransferEnterAmount => 'Masukkan jumlah lebih dari 0.';
+
+  @override
+  String get kCoinTransferNotEnough => 'GET.coin tidak cukup untuk dikirim.';
+
+  @override
+  String get kCoinTransferRecipientNotFound =>
+      'Penerima tidak ditemukan. Periksa nomornya lalu coba lagi.';
+
+  @override
+  String get kCoinTransferSignInToSend => 'Masuk lagi untuk mengirim GET.coin.';
+
+  @override
+  String get kCoinTransferNotSetUp =>
+      'Pengiriman GET.coin belum diatur di server ini.';
+
+  @override
+  String get kCoinTransferRequestFailed =>
+      'Permintaan transfer gagal. Silakan coba lagi.';
+
+  @override
+  String get kCoinTransferAlreadyHandled =>
+      'Permintaan transfer ini sudah ditangani.';
+
+  @override
+  String get kCoinTransferNotFound => 'Permintaan transfer tidak ditemukan.';
+
+  @override
+  String get kCoinTransferNotYours =>
+      'Permintaan transfer ini tidak ditujukan kepada Anda.';
+
+  @override
+  String get kCoinTransferSignInToRespond => 'Masuk lagi untuk merespons.';
+
+  @override
+  String get kCoinTransferSomethingWrong =>
+      'Terjadi kesalahan. Silakan coba lagi.';
+
+  @override
+  String get kCoinTransferTheRecipient => 'Penerima';
+
+  @override
+  String kCoinTransferAccepted(String who, String coins) {
+    return '$who menerima. $coins terkirim.';
+  }
+
+  @override
+  String kCoinTransferDeclined(String who) {
+    return '$who menolak. Tidak ada koin yang terkirim.';
+  }
+
+  @override
+  String get kCoinTransferCancelled =>
+      'Permintaan dibatalkan. Tidak ada koin yang terkirim.';
+
+  @override
+  String kCoinTransferNoAnswer(String who) {
+    return '$who tidak menjawab tepat waktu. Tidak ada koin yang terkirim.';
+  }
+
+  @override
+  String get kCoinTransferFailedLow =>
+      'Transfer gagal: GET.coin tidak cukup saat diterima.';
+
+  @override
+  String get kCoinTransferTheSender => 'pengirim';
+
+  @override
+  String kCoinTransferReceived(String coins, String name) {
+    return 'Anda menerima $coins dari $name.';
+  }
+
+  @override
+  String get kCoinTransferExpired =>
+      'Permintaan transfer ini sudah kedaluwarsa.';
+
+  @override
+  String get kCoinTransferSenderShort =>
+      'Pengirim tidak lagi punya cukup GET.coin untuk transfer ini.';
+
+  @override
+  String get kRideBiddingUnavailableHere =>
+      'GET.ride saat ini tidak tersedia di sini.';
+
+  @override
+  String kRideBiddingOfferMore(String fare) {
+    return 'Tawarkan lebih dari tarif penumpang $fare.';
+  }
+
+  @override
+  String kRideBiddingTooHigh(String times) {
+    return 'Itu lebih dari $times× tarif.';
+  }
+
+  @override
+  String get kRideBiddingNewDriver => 'Driver baru';
+
+  @override
+  String kRideBiddingTrip(String count) {
+    return '$count perjalanan';
+  }
+
+  @override
+  String kRideBiddingTrips(String count) {
+    return '$count perjalanan';
+  }
+
+  @override
+  String get kRideOffersCheapest => 'Termurah';
+
+  @override
+  String get kRideOffersNearest => 'Terdekat';
+
+  @override
+  String get kRideOffersTopRated => 'Rating tertinggi';
+
+  @override
+  String kRideOffersMoreWaiting(String count) {
+    return '+$count lagi menunggu';
+  }
+
+  @override
+  String get kRideOffersNeedVehicle =>
+      'Pekerjaan ini membutuhkan kendaraan. Pilih kendaraan yang Anda kemudikan di Mitra, lalu Anda bisa menawar.';
+
+  @override
+  String get kRideOffersPaused =>
+      'Anda terlalu sering membatalkan perjalanan minggu ini, jadi penawaran dihentikan sementara.';
+
+  @override
+  String kRideOffersPausedUntil(String time) {
+    return 'Anda terlalu sering membatalkan perjalanan minggu ini. Anda bisa mengirim penawaran lagi pukul $time.';
+  }
+
+  @override
+  String get kRideOffersDeclined => 'Penumpang menolak penawaran Anda.';
+
+  @override
+  String get kRideOffersAmount =>
+      'Tawarkan tarif penumpang atau lebih, hingga 4 kalinya.';
+
+  @override
+  String get kRideOffersClosed => 'Permintaan ini sudah tidak terbuka.';
+
+  @override
+  String get kRideOffersGone => 'Penawaran itu sudah tidak tersedia.';
+
+  @override
+  String get kRideOffersTooMany =>
+      'Terlalu banyak penawaran untuk permintaan ini.';
+
+  @override
+  String get kRideOffersCouldNotSend =>
+      'Tidak bisa mengirim. Periksa koneksi Anda lalu coba lagi.';
+
+  @override
+  String get kRideChatSent => 'Terkirim';
+
+  @override
+  String get kRideChatDelivered => 'Tersampaikan';
+
+  @override
+  String get kRideChatRead => 'Dibaca';
+
+  @override
+  String get kRideChatSharedLocation => 'Membagikan lokasi';
+
+  @override
+  String get kRideChatSentVoiceNote => 'Mengirim pesan suara';
+
+  @override
+  String get kRideChatSentPhoto => 'Mengirim foto';
+
+  @override
+  String kRideChatPhotoCaption(String caption) {
+    return 'Foto: $caption';
+  }
+
+  @override
+  String get kRideChatPhotoUnreadable => 'Foto itu tidak bisa dibaca.';
+
+  @override
+  String get kRideChatPhotoTooBig => 'Pilih foto di bawah 15 MB.';
+
+  @override
+  String get kRideChatRiderAtPickup => 'Saya sudah di titik jemput';
+
+  @override
+  String get kRideChatRiderLate => 'Terlambat 2 menit';
+
+  @override
+  String get kRideChatRiderCallMe => 'Tolong telepon saya';
+
+  @override
+  String get kRideChatOk => 'OK';
+
+  @override
+  String get kRideChatDriverArrived => 'Saya sudah tiba';
+
+  @override
+  String get kRideChatDriverOnWay => 'Saya dalam perjalanan';
+
+  @override
+  String get kRideChatDriverTraffic => 'Terjebak macet, 5 menit';
+
+  @override
+  String get kRideChatToday => 'Hari ini';
+
+  @override
+  String get kRideChatYesterday => 'Kemarin';
+
+  @override
+  String kScheduledRidesDay(String count) {
+    return '$count hari';
+  }
+
+  @override
+  String kScheduledRidesDays(String count) {
+    return '$count hari';
+  }
+
+  @override
+  String kScheduledRidesHours(String count) {
+    return '$count jam';
+  }
+
+  @override
+  String kScheduledRidesMinutes(String count) {
+    return '$count menit';
+  }
+
+  @override
+  String kScheduledRidesTooSoon(String lead) {
+    return 'Pilih waktu paling cepat $lead dari sekarang.';
+  }
+
+  @override
+  String kScheduledRidesTooFarDay(String count) {
+    return 'Perjalanan bisa dipesan hingga $count hari ke depan.';
+  }
+
+  @override
+  String kScheduledRidesTooFarDays(String count) {
+    return 'Perjalanan bisa dipesan hingga $count hari ke depan.';
+  }
+
+  @override
+  String get kScheduledRidesHire => 'Sewa';
+
+  @override
+  String kScheduledRidesHireDay(String title, String day) {
+    return '$title · hari $day';
+  }
+
+  @override
+  String kScheduledRidesHireDayOf(String title, String day, String days) {
+    return '$title · hari $day dari $days';
+  }
+
+  @override
+  String get kScheduledRidesStatusScheduled =>
+      'Dipesan · mencari driver menjelang waktunya';
+
+  @override
+  String get kScheduledRidesStatusAssigned => 'Pengemudi dikonfirmasi';
+
+  @override
+  String get kScheduledRidesStatusDriverComing =>
+      'Driver Anda dalam perjalanan';
+
+  @override
+  String get kScheduledRidesStatusFinding => 'Mencari driver Anda sekarang';
+
+  @override
+  String get kScheduledRidesStatusCompleted => 'Selesai';
+
+  @override
+  String get kScheduledRidesStatusLateCharged =>
+      'Dibatalkan · biaya keterlambatan ditagih';
+
+  @override
+  String get kScheduledRidesStatusLateDue =>
+      'Dibatalkan · biaya keterlambatan ditambahkan ke perjalanan berikutnya';
+
+  @override
+  String get kScheduledRidesStatusLatePaid =>
+      'Dibatalkan · biaya keterlambatan dibayar';
+
+  @override
+  String get kScheduledRidesStatusCancelled => 'Dibatalkan';
+
+  @override
+  String get kScheduledRidesStatusExpired =>
+      'Tidak ada driver ditemukan · tidak dikenai biaya';
+
+  @override
+  String get kScheduledRidesErrOff => 'Perjalanan terjadwal tidak tersedia.';
+
+  @override
+  String get kScheduledRidesErrTime => 'Pilih waktu jemput lain.';
+
+  @override
+  String get kScheduledRidesErrLimit =>
+      'Anda sudah punya 5 perjalanan mendatang.';
+
+  @override
+  String get kScheduledRidesErrTaken =>
+      'Driver lain sudah mengambil perjalanan ini.';
+
+  @override
+  String get kScheduledRidesErrClash =>
+      'Anda sudah punya perjalanan dalam satu jam dari perjalanan ini.';
+
+  @override
+  String get kScheduledRidesErrOnTrip => 'Perjalanan sudah dimulai.';
+
+  @override
+  String get kScheduledRidesErrClosed =>
+      'Pemesanan ini tidak bisa dibatalkan lagi.';
+
+  @override
+  String get kScheduledRidesErrNotAdvance =>
+      'Tandai berminat: Anda akan diberi tahu saat bisa menerimanya.';
+
+  @override
+  String get kScheduledRidesErrTooLate =>
+      'Sudah terlalu dekat dengan waktu jemput untuk itu.';
+
+  @override
+  String get kScheduledRidesErrOfferGone =>
+      'Permintaan ini sudah tidak terbuka.';
+
+  @override
+  String get kScheduledRidesErrCodeSelf => 'Itu kode Anda sendiri.';
+
+  @override
+  String get kScheduledRidesErrCodeWait =>
+      'Terlalu banyak kode yang tidak cocok. Coba lagi nanti.';
+
+  @override
+  String get kScheduledRidesErrCode =>
+      'Periksa kode My Ride driver, atau pindai QR GET.me mereka.';
+
+  @override
+  String get kScheduledRidesErrFare =>
+      'Tarif tidak bisa dihitung. Silakan coba lagi.';
+
+  @override
+  String kScheduledRidesHandTo(String name) {
+    return '$name ingin menyerahkan perjalanan ini kepada Anda';
+  }
+
+  @override
+  String get kScheduledRidesHandToSomeone =>
+      'Seorang driver ingin menyerahkan perjalanan ini kepada Anda';
+
+  @override
+  String get kScheduledRidesChosen =>
+      'Seorang penumpang memilih Anda untuk perjalanan ini';
+
+  @override
+  String kScheduledRidesWaitingFor(String name) {
+    return 'Menunggu $name menerima';
+  }
+
+  @override
+  String get kScheduledRidesWaitingForDriver => 'Menunggu driver menerima';
+
+  @override
+  String get kScheduledRidesToday => 'Hari ini';
+
+  @override
+  String get kScheduledRidesTomorrow => 'Besok';
+
+  @override
+  String get kVehicleAssignmentOwner => 'Pemilik';
+
+  @override
+  String get kVehicleAssignmentDriver => 'Pengemudi';
+
+  @override
+  String get kVehicleAssignmentCoDriver => 'Driver pendamping';
+
+  @override
+  String get kVehicleAssignmentDrivingNow => 'Sedang dikemudikan';
+
+  @override
+  String get kVehicleAssignmentAvailable => 'Tersedia';
+
+  @override
+  String get kVehicleAssignmentPendingReview => 'Menunggu tinjauan';
+
+  @override
+  String get kVehicleAssignmentSetupNotFinished => 'Pengaturan belum selesai';
+
+  @override
+  String get kVehicleAssignmentContactAdmin => 'Hubungi admin';
+
+  @override
+  String get kVehicleAssignmentVehicle => 'Kendaraan';
+
+  @override
+  String get kVehicleAssignmentLocked =>
+      'Kendaraan ini dikunci. Hubungi admin.';
+
+  @override
+  String get kVehicleAssignmentReviewing =>
+      'Admin masih meninjau kendaraan ini.';
+
+  @override
+  String get kVehicleAssignmentFinishSetup => 'Selesaikan pengaturannya dulu.';
+
+  @override
+  String get kVehicleAssignmentOwnerUnfinished =>
+      'Pemilik belum selesai mengaturnya.';
+
+  @override
+  String get kVehicleAssignmentSignInToUse =>
+      'Masuk lagi untuk memakai kendaraan.';
+
+  @override
+  String get kVehicleAssignmentInUse =>
+      'Driver lain sedang memakai kendaraan ini. Minta mereka menyerahkannya kembali dulu.';
+
+  @override
+  String get kVehicleAssignmentBusy =>
+      'Anda sedang mengemudikan kendaraan lain. Serahkan kembali kendaraan itu dulu.';
+
+  @override
+  String get kVehicleAssignmentNotAssigned =>
+      'Anda tidak lagi ditugaskan ke kendaraan ini.';
+
+  @override
+  String get kVehicleAssignmentNotApproved =>
+      'Kendaraan ini belum disetujui untuk dikemudikan.';
+
+  @override
+  String get kVehicleAssignmentTooOld =>
+      'Kendaraan ini terlalu tua untuk jenis Partner Service Anda di sini.';
+
+  @override
+  String get kVehicleAssignmentCouldNotSelect =>
+      'Tidak bisa memilih kendaraan ini. Silakan coba lagi.';
+
+  @override
+  String get kVehicleAssignmentSignInToRelease =>
+      'Masuk lagi untuk menyerahkan kembali kendaraan.';
+
+  @override
+  String get kVehicleAssignmentCouldNotRelease =>
+      'Tidak bisa menyerahkan kembali kendaraan. Coba lagi.';
+
+  @override
+  String kAirportQueueGuideStep(String count) {
+    return 'Cara ke sana · $count langkah ›';
+  }
+
+  @override
+  String kAirportQueueGuideSteps(String count) {
+    return 'Cara ke sana · $count langkah ›';
+  }
+
+  @override
+  String get kAirportQueueNoDriver =>
+      'Tidak ada driver bandara yang tersedia saat ini. Silakan coba lagi dalam beberapa menit.';
+
+  @override
+  String get kAirportQueueTheAirport => 'bandara';
+
+  @override
+  String get kAirportQueueThePlace => 'tempat ini';
+
+  @override
+  String get kAirportQueueAirportQueue => 'antrean bandara';
+
+  @override
+  String get kAirportQueuePlaceQueue => 'antrean tempat';
+
+  @override
+  String kAirportQueueServiceQueue(String service) {
+    return 'antrean $service';
+  }
+
+  @override
+  String get kAirportQueueOutsideAirport => 'Di luar bandara';
+
+  @override
+  String get kAirportQueueOutsidePlace => 'Di luar tempat';
+
+  @override
+  String kAirportQueueAt(String where) {
+    return 'Di $where';
+  }
+
+  @override
+  String kAirportQueueDroppedAt(String where) {
+    return 'Mengantar di $where';
+  }
+
+  @override
+  String kAirportQueueInQueue(String queue) {
+    return 'Dalam $queue';
+  }
+
+  @override
+  String get kAirportQueueQueueOrder => 'Pesanan antrean';
+
+  @override
+  String get kAirportQueueAirportOrder => 'Pesanan bandara';
+
+  @override
+  String get kAirportQueueCantJoin => 'Tidak bisa masuk antrean';
+
+  @override
+  String get kAirportQueueNormalOrders => 'Pesanan biasa.';
+
+  @override
+  String get kAirportQueueGoToZoneAirport =>
+      'Pergi ke zona tunggu untuk menerima pesanan bandara.';
+
+  @override
+  String get kAirportQueueGoToZonePlace =>
+      'Pergi ke zona tunggu untuk menerima pesanan tempat.';
+
+  @override
+  String kAirportQueueGoWithin(String min, String queue) {
+    return 'Pergi ke zona tunggu dalam $min menit untuk masuk $queue.';
+  }
+
+  @override
+  String kAirportQueueLeftZone(String min) {
+    return 'Anda keluar dari zona tunggu. Kembali dalam $min menit agar tetap mendapat giliran.';
+  }
+
+  @override
+  String kAirportQueueOfWaiting(String total) {
+    return 'dari $total yang menunggu · tetap di zona agar tetap mendapat giliran';
+  }
+
+  @override
+  String get kAirportQueuePickupAtAirport => 'Penjemputan di bandara';
+
+  @override
+  String get kAirportQueuePickupAtPlace => 'Penjemputan di tempat';
+
+  @override
+  String get kAirportQueueNoServiceAirport =>
+      'Kendaraan Anda belum punya jenis layanan yang disetujui, jadi belum bisa masuk antrean bandara. Pilih satu di kendaraan Anda, atau minta dukungan untuk menyetujuinya.';
+
+  @override
+  String get kAirportQueueNoServicePlace =>
+      'Kendaraan Anda belum punya jenis layanan yang disetujui, jadi belum bisa masuk antrean tempat. Pilih satu di kendaraan Anda, atau minta dukungan untuk menyetujuinya.';
+
+  @override
+  String kAirportQueueDropFirstAirport(String where) {
+    return 'Hanya driver yang mengantar di $where yang bisa menunggu pesanan bandara.';
+  }
+
+  @override
+  String kAirportQueueDropFirstPlace(String where) {
+    return 'Hanya driver yang mengantar di $where yang bisa menunggu pesanan tempat.';
+  }
+
+  @override
+  String get kMygigNoCharge => 'Tanpa biaya';
+
+  @override
+  String kMygigPctOfFare(String pct) {
+    return '$pct% dari setiap tarif';
+  }
+
+  @override
+  String kMygigPerTrip(String amount) {
+    return '$amount per perjalanan';
+  }
+
+  @override
+  String kMygigPerDay(String amount) {
+    return '$amount per hari';
+  }
+
+  @override
+  String kMygigPerWeek(String amount) {
+    return '$amount per minggu';
+  }
+
+  @override
+  String kMygigPerMonth(String amount) {
+    return '$amount per bulan';
+  }
+
+  @override
+  String kMygigPerHalf(String amount) {
+    return '$amount setiap 6 bulan';
+  }
+
+  @override
+  String kMygigPerYear(String amount) {
+    return '$amount per tahun';
+  }
+
+  @override
+  String get kMygigADay => 'per hari';
+
+  @override
+  String get kMygigAWeek => 'per minggu';
+
+  @override
+  String get kMygigAMonth => 'per bulan';
+
+  @override
+  String get kMygigEveryHalf => 'setiap 6 bulan';
+
+  @override
+  String get kMygigAYear => 'per tahun';
+
+  @override
+  String get kMygigLenToday => 'hari ini';
+
+  @override
+  String get kMygigLenWeek => '1 minggu';
+
+  @override
+  String get kMygigLenMonth => '1 bulan';
+
+  @override
+  String get kMygigLenHalf => '6 bulan';
+
+  @override
+  String get kMygigLenYear => '1 tahun';
+
+  @override
+  String get kMygigPlanNone => 'Tidak ada biaya myGiG untuk Anda.';
+
+  @override
+  String kMygigPlanTrip(String fee) {
+    return 'Biaya myGiG: $fee, dari GET.credit Anda setiap perjalanan selesai.';
+  }
+
+  @override
+  String kMygigPlanPassUntil(String date) {
+    return 'Pass myGiG aktif hingga $date.';
+  }
+
+  @override
+  String kMygigPlanPassNeeded(String fee) {
+    return 'Perlu pass myGiG: $fee.';
+  }
+
+  @override
+  String kMygigToday(String today) {
+    return 'myGiG hari ini: $today';
+  }
+
+  @override
+  String kMygigTodayOf(String today, String limit) {
+    return 'myGiG hari ini: $today dari $limit';
+  }
+
+  @override
+  String kMygigNoteLatest(String version) {
+    return 'Terdaftar · get.ride $version (terbaru). Tidak perlu nama. Anda bisa mengirim tarif ke aplikasinya.';
+  }
+
+  @override
+  String kMygigNoteOld(String version) {
+    return 'Terdaftar · get.ride $version, bukan yang terbaru. Tidak perlu nama. Kirim tautan perjalanan lewat WhatsApp atau SMS.';
+  }
+
+  @override
+  String kMygigNoteOldLatest(String version, String latest) {
+    return 'Terdaftar · get.ride $version, bukan yang terbaru ($latest). Tidak perlu nama. Kirim tautan perjalanan lewat WhatsApp atau SMS.';
+  }
+
+  @override
+  String get kMygigOlderVersion => 'versi lama';
+
+  @override
+  String get kMygigNoteNone =>
+      'Masukkan namanya. Kirim tautan perjalanan lewat WhatsApp atau SMS.';
+
+  @override
+  String get kMygigNoteBlocked =>
+      'Buka blokirnya di setelan myGiG untuk menerima perjalanan darinya lagi.';
+
+  @override
+  String get kMygigNoteShort => 'Memeriksa setelah nomornya lengkap…';
+
+  @override
+  String get kMygigWayApp => 'Kirim ke aplikasinya';
+
+  @override
+  String get kMygigWayWhatsapp => 'Kirim tautan WhatsApp';
+
+  @override
+  String get kMygigWaySms => 'Kirim tautan SMS';
+
+  @override
+  String get kMygigWayHere => 'Tampilkan di ponsel ini';
+
+  @override
+  String get kMygigWayAppSub =>
+      'Mereka menerima di get.ride dan mengikuti perjalanan di sana';
+
+  @override
+  String get kMygigWayLinkSub =>
+      'Tautan perjalanan untuk menerima tarif dan mengikuti perjalanan';
+
+  @override
+  String get kMygigWayHereSub => 'Hadapkan ponsel Anda ke penumpang';
+
+  @override
+  String get kMygigPayCash => 'Tunai';
+
+  @override
+  String get kMygigPayLink => 'Bayar lewat tautan';
+
+  @override
+  String get kMygigHost => 'host';
+
+  @override
+  String kMygigPayFamily(String host) {
+    return 'Family · GET.wallet $host';
+  }
+
+  @override
+  String get kMygigAccount => 'akun';
+
+  @override
+  String kMygigPayBusiness(String name) {
+    return 'Bisnis · $name';
+  }
+
+  @override
+  String get kMygigFeeNoteNotRegistered =>
+      'Tidak terdaftar: tunai atau bayar lewat tautan. Tidak ada biaya pembatalan atau tidak hadir untuk perjalanan ini: tidak ada akun yang bisa ditagih setelahnya.';
+
+  @override
+  String kMygigFeeNoteCash(String more) {
+    return 'Bayar tunai: tidak ada biaya pembatalan atau tidak hadir. Pilih GET.wallet$more untuk menanggungnya.';
+  }
+
+  @override
+  String kMygigFeeNoteLink(String more) {
+    return 'Bayar lewat tautan: tidak ada biaya pembatalan atau tidak hadir. Pilih GET.wallet$more untuk menanggungnya.';
+  }
+
+  @override
+  String get kMygigFeeNoteFamily => ', Family';
+
+  @override
+  String get kMygigFeeNoteBusiness => ', bisnis';
+
+  @override
+  String kMygigCancelFee(String amount) {
+    return 'biaya pembatalan $amount';
+  }
+
+  @override
+  String get kMygigNoCancelFee => 'tanpa biaya pembatalan';
+
+  @override
+  String kMygigNoShowFee(String amount) {
+    return 'biaya tidak hadir $amount';
+  }
+
+  @override
+  String get kMygigNoNoShowFee => 'tanpa biaya tidak hadir';
+
+  @override
+  String kMygigFeeNoteTerms(String min, String cancel, String noShow) {
+    return 'Jika mereka membatalkan setelah menerima (setelah $min menit) atau tidak datang: $cancel, $noShow.';
+  }
+
+  @override
+  String kMygigLineFare(String what, String km) {
+    return 'Tarif · $what · $km km';
+  }
+
+  @override
+  String kMygigLineBusy(String label) {
+    return 'Jam sibuk · $label';
+  }
+
+  @override
+  String kMygigLineLuggage(String bags) {
+    return 'Bagasi · $bags';
+  }
+
+  @override
+  String kMygigLineApproach(String km) {
+    return 'Menuju titik jemput · $km km';
+  }
+
+  @override
+  String kMygigLineApproachWaived(String km) {
+    return 'Menuju titik jemput · $km km (dibebaskan)';
+  }
+
+  @override
+  String get kMygigPlaceFee => 'Biaya tempat';
+
+  @override
+  String kMygigLinePickupFee(String name) {
+    return '$name · penjemputan';
+  }
+
+  @override
+  String kMygigLineDropFee(String name) {
+    return '$name · titik turun';
+  }
+
+  @override
+  String get kMygigServiceTax => 'Pajak layanan';
+
+  @override
+  String get kMygigRoundedUp => 'Dibulatkan ke atas';
+
+  @override
+  String get kMygigTaxIncluded => 'Harga sudah termasuk pajak layanan';
+
+  @override
+  String kMygigBagsSmall(String count) {
+    return '$count kecil';
+  }
+
+  @override
+  String kMygigBagsMedium(String count) {
+    return '$count sedang';
+  }
+
+  @override
+  String kMygigBagsLarge(String count) {
+    return '$count besar';
+  }
+
+  @override
+  String kMygigBagsOne(String list) {
+    return '$list tas';
+  }
+
+  @override
+  String kMygigBagsMany(String list) {
+    return '$list tas';
+  }
+
+  @override
+  String get kMygigNoLuggage => 'Tanpa bagasi';
+
+  @override
+  String get kMygigSizeSmall => 'Kecil';
+
+  @override
+  String get kMygigSizeSmallHint => 'Ransel, tas tangan';
+
+  @override
+  String get kMygigSizeMedium => 'Sedang';
+
+  @override
+  String get kMygigSizeMediumHint => 'Tas kabin hingga 56 cm';
+
+  @override
+  String get kMygigSizeLarge => 'Besar';
+
+  @override
+  String get kMygigSizeLargeHint => 'Koper bagasi, kardus';
+
+  @override
+  String get kMygigFollowingApp => 'Mengikuti di aplikasinya';
+
+  @override
+  String get kMygigNotShared => 'Tidak dibagikan';
+
+  @override
+  String get kMygigTripLinkSent => 'Tautan perjalanan terkirim';
+
+  @override
+  String get kMygigFollowingLink => 'Mengikuti lewat tautan perjalanan';
+
+  @override
+  String get kMygigRefNobody =>
+      'get.ride menonaktifkan myGiG untuk sementara. Anda tetap bisa menerima permintaan perjalanan seperti biasa.';
+
+  @override
+  String get kMygigRefNotSelected =>
+      'myGiG hanya terbuka untuk driver terpilih. Hubungi dukungan get.ride untuk memintanya.';
+
+  @override
+  String get kMygigRefBlocked =>
+      'get.ride menonaktifkan myGiG untuk akun Anda. Hubungi dukungan untuk mengetahui alasannya.';
+
+  @override
+  String get kMygigRefLimit => 'Anda sudah mencapai batas myGiG hari ini.';
+
+  @override
+  String get kMygigRefPassNeeded =>
+      'Dapatkan pass myGiG untuk mengambil perjalanan myGiG.';
+
+  @override
+  String get kMygigRefOffline =>
+      'Aktifkan status online untuk mengambil perjalanan myGiG.';
+
+  @override
+  String get kMygigRefNoVehicle =>
+      'myGiG membutuhkan kendaraan aktif. Pilih dulu kendaraan yang Anda kemudikan.';
+
+  @override
+  String get kMygigRefEnded => 'Permintaan ini sudah berakhir. Kirim lagi.';
+
+  @override
+  String get kMygigRefUnavailable => 'myGiG sedang tidak tersedia.';
+
+  @override
+  String get kMygigOffForYou => 'myGiG nonaktif untuk Anda';
+
+  @override
+  String get kMygigLimitReached => 'Batas harian myGiG tercapai';
+
+  @override
+  String get kMygigOnARide => 'Anda sedang dalam perjalanan';
+
+  @override
+  String get kMygigFinishRideFirst =>
+      'Selesaikan dulu perjalanan yang sedang berlangsung.';
+
+  @override
+  String get kAppIconsStandard => 'Standar';
+
+  @override
+  String get kAppIconsChineseNewYear => 'Imlek';
+
+  @override
+  String get kAppIconsThaipusam => 'Thaipusam';
+
+  @override
+  String get kAppIconsRamadan => 'Ramadan';
+
+  @override
+  String get kAppIconsHariRaya => 'Hari Raya Idulfitri';
+
+  @override
+  String get kAppIconsHarvest => 'Gawai & Kaamatan';
+
+  @override
+  String get kAppIconsMerdeka => 'Merdeka & Hari Malaysia';
+
+  @override
+  String get kAppIconsMidAutumn => 'Pertengahan Musim Gugur';
+
+  @override
+  String get kAppIconsDeepavali => 'Deepavali';
+
+  @override
+  String get kAppIconsChristmas => 'Natal';
+
+  @override
+  String get kAppIconsNewYear => 'Tahun Baru';
+
+  @override
+  String get kAppIconsMonsoon => 'Musim Hujan';
+
+  @override
+  String get kAppIconsPayday => 'Hari Gajian';
+
+  @override
+  String get kActiveLocationOnline => 'Anda sedang online';
+
+  @override
+  String get kActiveLocationOnlineText =>
+      'Membagikan lokasi Anda agar penumpang di sekitar bisa menemukan Anda.';
+
+  @override
+  String get kActiveLocationTrip => 'Perjalanan berlangsung';
+
+  @override
+  String get kActiveLocationTripText =>
+      'Membagikan lokasi Anda dengan penumpang.';
+
+  @override
+  String get kActiveLocationRider => 'Driver Anda dalam perjalanan';
+
+  @override
+  String get kActiveLocationRiderText =>
+      'Membagikan lokasi Anda dengan driver.';
+
+  @override
+  String get kActiveLocationMeter => 'Meter Digital sedang berjalan';
+
+  @override
+  String get kActiveLocationMeterText => 'Mengukur perjalanan untuk tarif.';
+
+  @override
+  String get kActiveLocationChannel => 'Lokasi langsung';
+
+  @override
+  String get kAuthRepositoryLookupFailed =>
+      'Tidak bisa memverifikasi nomor. Silakan coba lagi.';
+
+  @override
+  String get kAuthRepositoryNoSession =>
+      'Verifikasi gagal — tidak ada sesi yang dikembalikan.';
+
+  @override
+  String get kAuthRepositoryPinUnavailable =>
+      'Tidak bisa terhubung ke layanan masuk. Periksa koneksi Anda, atau masuk dengan kode SMS.';
+
+  @override
+  String get kAuthRepositorySignInToChangePin =>
+      'Masuk lagi untuk mengubah PIN Anda.';
+
+  @override
+  String get kAuthRepositoryIncorrectPin => 'PIN salah. Silakan coba lagi.';
+
+  @override
+  String get kAuthRepositoryCouldNotCheckPin =>
+      'Tidak bisa memeriksa PIN Anda. Silakan coba lagi.';
+
+  @override
+  String get kAuthRepositoryProofRequired =>
+      'Konfirmasi dulu bahwa ini Anda: masukkan PIN Anda saat ini, atau gunakan \"Lupa PIN?\".';
+
+  @override
+  String get kAuthRepositoryIncorrectCurrentPin =>
+      'PIN saat ini salah. Silakan coba lagi.';
+
+  @override
+  String get kAvatarUnreadable => 'Foto itu tidak bisa dibaca.';
+
+  @override
+  String get kAvatarTooBig => 'Pilih foto di bawah 5 MB.';
+
+  @override
+  String get kPhoneRulesNotAvailable => 'Tidak tersedia';
+
+  @override
+  String get kPhoneRulesNewAccountsClosed => 'Akun baru ditutup';
+
+  @override
+  String get kPhoneRulesTooManySignUps => 'Terlalu banyak pendaftaran saat ini';
+
+  @override
+  String get kPhoneRulesCheckNumber => 'Periksa nomor Anda';
+
+  @override
+  String get kPhoneRulesCantSignIn =>
+      'Nomor ini tidak bisa dipakai untuk masuk.';
+
+  @override
+  String get kPinChangeVerifyTitle => 'Masukkan PIN Anda saat ini';
+
+  @override
+  String get kPinChangeVerifySubtitle =>
+      'Verifikasi identitas Anda untuk mengubah PIN';
+
+  @override
+  String get kPinChangeCodeTitle => 'Masukkan kode';
+
+  @override
+  String kPinChangeCodeSubtitle(String phone) {
+    return 'Kami mengirim kode 6 digit ke $phone';
+  }
+
+  @override
+  String get kPinChangeYourPhone => 'ponsel Anda';
+
+  @override
+  String get kPinChangeCreateNewTitle => 'Buat PIN baru Anda';
+
+  @override
+  String get kPinChangeCreateTitle => 'Buat PIN Anda';
+
+  @override
+  String get kPinChangeCreateSubtitle => 'Pilih PIN 6 digit untuk masuk';
+
+  @override
+  String get kPinChangeConfirmTitle => 'Konfirmasi PIN baru Anda';
+
+  @override
+  String get kPinChangeConfirmSubtitle =>
+      'Hampir selesai! Masukkan sekali lagi';
+
+  @override
+  String get kPinChangeMustBe6 => 'PIN harus 6 digit.';
+
+  @override
+  String get kPinChangeMismatch => 'PIN tidak cocok. Silakan coba lagi.';
+
+  @override
+  String get kPinChangeSameAsCurrent =>
+      'PIN baru harus berbeda dari PIN saat ini.';
+
+  @override
+  String get kAuthUtilsEnterName => 'Silakan masukkan nama Anda.';
+
+  @override
+  String kAuthUtilsNameTooLong(String max) {
+    return 'Nama Anda maksimal $max karakter.';
+  }
+
+  @override
+  String get kAuthUtilsStoreReviewOff =>
+      'Masuk untuk tinjauan toko aplikasi dinonaktifkan. Masuk dengan nomor Anda sendiri.';
+
+  @override
+  String get kAuthUtilsCantReachSignIn =>
+      'Tidak bisa terhubung ke layanan masuk. Periksa koneksi Anda lalu coba lagi.';
+
+  @override
+  String get kAuthUtilsIncorrectPin => 'PIN salah. Silakan coba lagi.';
+
+  @override
+  String get kAuthUtilsPinLockedUseSms =>
+      'Terlalu banyak PIN salah. PIN Anda dikunci untuk sementara, jadi masuk dengan kode SMS.';
+
+  @override
+  String kAuthUtilsWrongPinTriesOne(String count) {
+    return 'PIN salah. Sisa $count percobaan.';
+  }
+
+  @override
+  String kAuthUtilsWrongPinTriesMany(String count) {
+    return 'PIN salah. Sisa $count percobaan.';
+  }
+
+  @override
+  String kAuthUtilsSignInLockOne(String minutes) {
+    return 'PIN dikunci selama $minutes menit, atau masuk dengan kode SMS.';
+  }
+
+  @override
+  String kAuthUtilsSignInLockMany(String minutes) {
+    return 'PIN dikunci selama $minutes menit, atau masuk dengan kode SMS.';
+  }
+
+  @override
+  String kAuthUtilsPinLockOne(String minutes) {
+    return 'Terlalu banyak percobaan salah. Coba lagi dalam $minutes menit.';
+  }
+
+  @override
+  String kAuthUtilsPinLockMany(String minutes) {
+    return 'Terlalu banyak percobaan salah. Coba lagi dalam $minutes menit.';
+  }
+
+  @override
+  String kAuthUtilsRateLimitOne(String minutes) {
+    return 'Terlalu banyak percobaan dari jaringan ini. Coba lagi dalam $minutes menit.';
+  }
+
+  @override
+  String kAuthUtilsRateLimitMany(String minutes) {
+    return 'Terlalu banyak percobaan dari jaringan ini. Coba lagi dalam $minutes menit.';
+  }
+
+  @override
+  String get kAuthUtilsDeviceEmulator =>
+      'Perangkat ini tidak didukung untuk membuat akun. Silakan daftar di ponsel fisik, atau hubungi dukungan jika menurut Anda ini keliru.';
+
+  @override
+  String get kAuthUtilsDeviceLimit =>
+      'Perangkat ini sudah tertaut ke beberapa akun, jadi akun baru tidak bisa dibuat di sini. Silakan masuk ke akun Anda yang sudah ada, atau hubungi dukungan jika menurut Anda ini keliru.';
+
+  @override
+  String get kAuthUtilsInvalidPhone => 'Masukkan nomor telepon yang valid.';
+
+  @override
+  String get kAuthUtilsSameNumber => 'Itu sudah nomor Anda.';
+
+  @override
+  String get kAuthUtilsNumberTaken => 'Nomor ini sudah tertaut ke akun lain.';
+
+  @override
+  String get kDocAutoCheckNotRead =>
+      'Kami tidak bisa membacanya. Ambil foto yang tajam dengan cahaya cukup, dengan keempat sudutnya terlihat.';
+
+  @override
+  String get kDocAutoCheckNotAPhoto =>
+      'Kami tidak bisa membaca berkas ini. Unggah foto dokumennya.';
+
+  @override
+  String get kDocAutoCheckTooBig =>
+      'Berkas terlalu besar. Unggah foto yang lebih kecil.';
+
+  @override
+  String get kDocAutoCheckNoFile =>
+      'Kami tidak bisa membuka berkas. Unggah lagi.';
+
+  @override
+  String get kDocAutoCheckNotADocument => 'Ini tidak terlihat seperti dokumen.';
+
+  @override
+  String get kDocAutoCheckWrongDocument =>
+      'Ini tampaknya dokumen lain, bukan yang diminta.';
+
+  @override
+  String get kDocAutoCheckExpired =>
+      'Dokumen ini sudah kedaluwarsa. Unggah yang sudah diperpanjang.';
+
+  @override
+  String get kDocAutoCheckNoExpiryRead =>
+      'Kami tidak bisa membaca tanggal kedaluwarsa.';
+
+  @override
+  String get kDocAutoCheckExpiryDiffers =>
+      'Kami tidak bisa membaca tanggal kedaluwarsa dengan jelas.';
+
+  @override
+  String get kDocAutoCheckNoPlateRead => 'Kami tidak bisa membaca nomor pelat.';
+
+  @override
+  String get kDocAutoCheckPlateDiffers =>
+      'Nomor pelat di dokumen ini bukan milik kendaraan ini.';
+
+  @override
+  String get kDocAutoCheckNoOwnerRead =>
+      'Kami tidak bisa membaca nama atau nomor identitas pemilik.';
+
+  @override
+  String get kDocAutoCheckIdDiffers =>
+      'Nomor identitas di dokumen ini bukan milik Anda.';
+
+  @override
+  String get kDocAutoCheckNoIdRead =>
+      'Kami tidak bisa membaca nomor identitas di dokumen ini.';
+
+  @override
+  String get kDocAutoCheckNameDiffers => 'Nama di dokumen ini bukan nama Anda.';
+
+  @override
+  String get kDocAutoCheckNoNameRead =>
+      'Kami tidak bisa membaca nama di dokumen ini.';
+
+  @override
+  String get kDocAutoCheckFaceSelfie =>
+      'Foto di dokumen ini tidak cocok dengan swafoto Anda.';
+
+  @override
+  String get kDocAutoCheckFaceId =>
+      'Foto di dokumen ini tidak cocok dengan foto identitas Anda.';
+
+  @override
+  String get kDocAutoCheckNoPlatePhoto =>
+      'Tidak ada foto kendaraan Anda yang menampilkan pelat dengan jelas.';
+
+  @override
+  String get kDocAutoCheckPlateNotYours =>
+      'Nomor kendaraan di dokumen ini bukan salah satu kendaraan Anda. Tambahkan taksinya dulu, atau minta pemiliknya memberi Anda akses.';
+
+  @override
+  String get kDocAutoCheckOwnerDiffers =>
+      'Pemilik di dokumen ini tidak cocok dengan grant kendaraan.';
+
+  @override
+  String get kDocAutoCheckFieldDocumentNumber => 'Nomor dokumen';
+
+  @override
+  String get kDocAutoCheckFieldStartDate => 'Tanggal mulai';
+
+  @override
+  String get kDocAutoCheckFieldExpiryDate => 'Tanggal kedaluwarsa';
+
+  @override
+  String get kDocAutoCheckFieldInsurer => 'Perusahaan asuransi';
+
+  @override
+  String get kDocAutoCheckFieldVehiclePlate => 'Pelat kendaraan';
+
+  @override
+  String get kDocAutoCheckFieldName => 'Nama';
+
+  @override
+  String get kDocAutoCheckFieldIdNumber => 'Nomor identitas';
+
+  @override
+  String get kDriverServicesCar => 'Mobil';
+
+  @override
+  String kDriverServicesPausedAge(String service, String years) {
+    return '$service dijeda: kendaraan melewati batas $years tahun';
+  }
+
+  @override
+  String kDriverServicesWaitingFor(String service, String document) {
+    return '$service menunggu $document';
+  }
+
+  @override
+  String get kDriverServicesADocument => 'sebuah dokumen';
+
+  @override
+  String kDriverServicesWaitingPermit(String service) {
+    return '$service menunggu izin kendaraan';
+  }
+
+  @override
+  String get kDriverServicesTabTransport => 'Transportasi';
+
+  @override
+  String get kDriverServicesTabDeliveries => 'Pengantaran';
+
+  @override
+  String get kDriverServicesNotInType =>
+      'Tidak termasuk jenis Partner Service Anda';
+
+  @override
+  String get kDriverServicesCarNotApproved =>
+      'Layanan mobil Anda belum disetujui';
+
+  @override
+  String kDriverServicesCarSeats(String seats) {
+    return 'Mobil ini punya $seats kursi';
+  }
+
+  @override
+  String kDriverServicesNeedsCar(String service) {
+    return 'Perlu mobil $service';
+  }
+
+  @override
+  String get kDriverServicesPermitMissing => 'Izin belum ada';
+
+  @override
+  String get kDriverServicesNotInArea => 'Tidak tersedia di area Anda';
+
+  @override
+  String get kDriverServicesMainServices => 'Layanan utama';
+
+  @override
+  String get kDriverServicesStreetHail => 'Penumpang jalanan';
+
+  @override
+  String get kDriverServicesStreetHailHint =>
+      'Penumpang yang menghentikan Anda di jalan';
+
+  @override
+  String get kDriverServicesMeterHail => 'Argo (penumpang jalanan)';
+
+  @override
+  String get kDriverServicesMeterHailHint =>
+      'Nyalakan argo untuk penumpang yang datang langsung';
+
+  @override
+  String get kDriverServicesHailDestination =>
+      'Penumpang jalanan dengan tujuan';
+
+  @override
+  String get kDriverServicesHailDestinationHint =>
+      'Atur tujuan mereka dan sebutkan tarifnya dulu';
+
+  @override
+  String get kDriverServicesAddOns => 'Tambahan';
+
+  @override
+  String get kDriverServicesAddOnsHint => 'Permintaan yang meminta ini';
+
+  @override
+  String kDriverServicesToggleOn(String service) {
+    return '$service aktif. Anda akan menerima permintaan ini.';
+  }
+
+  @override
+  String kDriverServicesToggleOff(String service) {
+    return '$service nonaktif. Anda tidak akan menerima permintaan ini.';
+  }
+
+  @override
+  String get kDriverServicesKeptOn => 'Selalu aktif oleh get.ride';
+
+  @override
+  String get kDriverServicesKeptOff => 'Selalu nonaktif oleh get.ride';
+
+  @override
+  String get kDriverServicesLocked =>
+      'Diatur oleh get.ride. Hubungi dukungan untuk mengubahnya.';
+
+  @override
+  String get kDriverServicesFooter =>
+      'Anda hanya menerima permintaan untuk layanan yang aktif. Layanan berwarna abu-abu tidak sesuai dengan mobil ini, jenis Partner Service Anda, atau izin Anda. Perubahan langsung berlaku.';
+
+  @override
+  String get kDriverServicesWhatStartMeter =>
+      'menyalakan argo untuk penumpang yang datang langsung';
+
+  @override
+  String get kDriverServicesWhatSetDestination =>
+      'mengatur tujuan untuk penumpang jalanan';
+
+  @override
+  String kDriverServicesIsOff(String service) {
+    return '$service nonaktif';
+  }
+
+  @override
+  String kDriverServicesKeptOffBody(String service, String action) {
+    return 'get.ride menonaktifkan $service untuk Anda, jadi Anda tidak bisa $action. Hubungi dukungan untuk mengubahnya.';
+  }
+
+  @override
+  String kDriverServicesTurnedOffBody(String service, String action) {
+    return 'Anda menonaktifkan $service di Layanan, jadi Anda tidak bisa $action. Aktifkan dulu di Layanan.';
+  }
+
+  @override
+  String kFuelRangeTankCapacity(String min, String max) {
+    return 'Kapasitas tangki harus antara $min dan $max liter.';
+  }
+
+  @override
+  String kFuelRangeConsumption(String min, String max) {
+    return 'Konsumsi rata-rata harus antara $min dan $max L/100 km.';
+  }
+
+  @override
+  String get kFuelRangeSourceMeasured =>
+      'diukur dari pemakaian bahan bakar kendaraan ini sendiri';
+
+  @override
+  String get kFuelRangeSourceFuelRate =>
+      'dari laju bahan bakar mesin secara langsung';
+
+  @override
+  String get kFuelRangeSourceMaf =>
+      'diperkirakan dari aliran udara secara langsung';
+
+  @override
+  String get kFuelRangeSourceConfigured =>
+      'rata-rata yang Anda masukkan — belum ada pengukuran langsung';
+
+  @override
+  String kGodViewLiveSharedWithSupport(String left) {
+    return 'Dibagikan langsung ke dukungan · sisa $left';
+  }
+
+  @override
+  String kHomeSectionsComingSoon(String service) {
+    return '$service belum tersedia. Silakan cek lagi nanti.';
+  }
+
+  @override
+  String get kServiceBoxesSoon => 'SEGERA';
+
+  @override
+  String get kServiceBoxesNew => 'BARU';
+
+  @override
+  String get kMygigHireKindTrip => 'Perjalanan myGiG';
+
+  @override
+  String get kMygigHireKindHourly => 'Sewa per jam';
+
+  @override
+  String get kMygigHireKindDaily => 'Sewa harian';
+
+  @override
+  String get kMygigHireKindWeekly => 'Sewa mingguan';
+
+  @override
+  String get kMygigHireKindMonthly => 'Sewa bulanan';
+
+  @override
+  String get kMygigHireChipTrip => 'Perjalanan';
+
+  @override
+  String get kMygigHireChipHourly => 'Per jam';
+
+  @override
+  String get kMygigHireChipDaily => 'Harian';
+
+  @override
+  String get kMygigHireChipWeekly => 'Mingguan';
+
+  @override
+  String get kMygigHireChipMonthly => 'Bulanan';
+
+  @override
+  String kMygigHireRatesText(
+    String hour,
+    String day,
+    String week,
+    String month,
+  ) {
+    return '$hour per jam, $day per hari, $week per minggu, $month per bulan';
+  }
+
+  @override
+  String kMygigHireLeadMin(String minutes) {
+    return '$minutes menit';
+  }
+
+  @override
+  String get kMygigHireLeadOneHour => '1 jam';
+
+  @override
+  String kMygigHireLeadHours(String hours) {
+    return '$hours jam';
+  }
+
+  @override
+  String get kMygigHireLeadOneDay => '1 hari';
+
+  @override
+  String kMygigHireLeadDays(String days) {
+    return '$days hari';
+  }
+
+  @override
+  String get kMygigHireDayMon => 'Sen';
+
+  @override
+  String get kMygigHireDayTue => 'Sel';
+
+  @override
+  String get kMygigHireDayWed => 'Rab';
+
+  @override
+  String get kMygigHireDayThu => 'Kam';
+
+  @override
+  String get kMygigHireDayFri => 'Jum';
+
+  @override
+  String get kMygigHireDaySat => 'Sab';
+
+  @override
+  String get kMygigHireDaySun => 'Min';
+
+  @override
+  String get kMygigHireMonthJan => 'Jan';
+
+  @override
+  String get kMygigHireMonthFeb => 'Feb';
+
+  @override
+  String get kMygigHireMonthMar => 'Mar';
+
+  @override
+  String get kMygigHireMonthApr => 'Apr';
+
+  @override
+  String get kMygigHireMonthMay => 'Mei';
+
+  @override
+  String get kMygigHireMonthJun => 'Jun';
+
+  @override
+  String get kMygigHireMonthJul => 'Jul';
+
+  @override
+  String get kMygigHireMonthAug => 'Agu';
+
+  @override
+  String get kMygigHireMonthSep => 'Sep';
+
+  @override
+  String get kMygigHireMonthOct => 'Okt';
+
+  @override
+  String get kMygigHireMonthNov => 'Nov';
+
+  @override
+  String get kMygigHireMonthDec => 'Des';
+
+  @override
+  String kMygigHireDayRange(String from, String to) {
+    return '$from sampai $to';
+  }
+
+  @override
+  String kMygigHireClockAm(String time) {
+    return '$time pagi';
+  }
+
+  @override
+  String kMygigHireClockPm(String time) {
+    return '$time sore';
+  }
+
+  @override
+  String get kMygigHireToday => 'Hari ini';
+
+  @override
+  String get kMygigHireTomorrow => 'Besok';
+
+  @override
+  String kMygigHireDayDate(String weekday, String day, String month) {
+    return '$weekday $day $month';
+  }
+
+  @override
+  String kMygigHireWhen(String day, String time) {
+    return '$day, $time';
+  }
+
+  @override
+  String kMygigHireWhatHourly(String hours) {
+    return 'Sewa per jam · $hours jam';
+  }
+
+  @override
+  String kMygigHireWhatHourlyDirected(String hours) {
+    return 'Sewa per jam · $hours jam, sesuai arahan';
+  }
+
+  @override
+  String kMygigHireWhatDailyOne(String days, String hours) {
+    return 'Sewa harian · $days hari, $hours jam per hari';
+  }
+
+  @override
+  String kMygigHireWhatDailyMany(String days, String hours) {
+    return 'Sewa harian · $days hari, $hours jam per hari';
+  }
+
+  @override
+  String kMygigHireWhatWeeklyOne(String weeks, String weekdays, String hours) {
+    return 'Sewa mingguan · $weeks minggu, $weekdays, $hours jam per hari';
+  }
+
+  @override
+  String kMygigHireWhatWeeklyMany(String weeks, String weekdays, String hours) {
+    return 'Sewa mingguan · $weeks minggu, $weekdays, $hours jam per hari';
+  }
+
+  @override
+  String kMygigHireWhatMonthlyOne(
+    String months,
+    String weekdays,
+    String hours,
+  ) {
+    return 'Sewa bulanan · $months bulan, $weekdays, $hours jam per hari';
+  }
+
+  @override
+  String kMygigHireWhatMonthlyMany(
+    String months,
+    String weekdays,
+    String hours,
+  ) {
+    return 'Sewa bulanan · $months bulan, $weekdays, $hours jam per hari';
+  }
+
+  @override
+  String get kMygigHireLaterOff =>
+      'Pemesanan untuk nanti tidak tersedia di sini.';
+
+  @override
+  String get kMygigHireChooseStart => 'Pilih tanggal dan waktu mulai.';
+
+  @override
+  String get kMygigHireTimePassed =>
+      'Waktu itu sudah lewat. Pilih waktu yang lebih lambat.';
+
+  @override
+  String get kMygigHireALaterRide => 'Perjalanan untuk nanti';
+
+  @override
+  String kMygigHireMustStartLead(String booking, String lead) {
+    return '$booking harus dimulai paling cepat $lead dari sekarang.';
+  }
+
+  @override
+  String kMygigHireAheadDays(String days) {
+    return 'Pemesanan bisa hingga $days hari ke depan.';
+  }
+
+  @override
+  String get kMygigHireLaterRides => 'Perjalanan untuk nanti';
+
+  @override
+  String kMygigHireLeadNote(String booking, String lead) {
+    return '$booking harus dipesan paling lambat $lead sebelumnya (diatur oleh get.ride). Disimpan di myGiG Terjadwal Anda. Anda berdua mendapat pengingat sebelumnya.';
+  }
+
+  @override
+  String kMygigHireNeedsRegistered(String hire) {
+    return '$hire memerlukan penumpang terdaftar yang membayar di aplikasi (diatur oleh get.ride).';
+  }
+
+  @override
+  String get kMygigHireCashOrLink => 'tunai atau lewat tautan';
+
+  @override
+  String kMygigHireCancelDeposit(String hours) {
+    return 'Gratis batal hingga $hours jam sebelum mulai; setelah itu deposit tidak dikembalikan.';
+  }
+
+  @override
+  String kMygigHireCancelPayment(String hours) {
+    return 'Gratis batal hingga $hours jam sebelum mulai; setelah itu pembayaran tidak dikembalikan.';
+  }
+
+  @override
+  String get kMygigHirePaidAsRideTitle => 'Dibayar sebagai perjalanan myGiG';
+
+  @override
+  String get kMygigHirePlanNowBody =>
+      'Lembur dan km tambahan ditambahkan di akhir, beserta tol dan parkir. Tidak ada yang bisa ditagih belakangan kepada penumpang tanpa pembayaran di aplikasi, jadi mereka membayar sebelum perjalanan selesai.';
+
+  @override
+  String kMygigHirePlanBusinessTitle(String business) {
+    return 'Di faktur bulanan $business';
+  }
+
+  @override
+  String get kMygigHireTheBusinessAccount => 'akun bisnis';
+
+  @override
+  String kMygigHirePlanBusinessBody(String cancel) {
+    return 'Tidak ada yang perlu dibayar sekarang. $cancel';
+  }
+
+  @override
+  String get kMygigHirePlanStartTitle => 'Ditagih saat Anda mulai';
+
+  @override
+  String kMygigHirePlanStartBodyRide(String payment, String cancel) {
+    return 'Dari $payment, saat Anda memulai perjalanan. $cancel';
+  }
+
+  @override
+  String kMygigHirePlanStartBodyHire(String payment, String cancel) {
+    return 'Dari $payment, saat Anda memulai sewa. $cancel';
+  }
+
+  @override
+  String kMygigHirePlanLinkTitle(String amount) {
+    return '$amount lewat tautan untuk konfirmasi';
+  }
+
+  @override
+  String kMygigHirePlanLinkBody(String cancel) {
+    return 'Tidak ada yang bisa ditagih belakangan tanpa pembayaran di aplikasi, jadi pemesanan dikonfirmasi setelah ini dibayar (kartu, FPX, atau DuitNow). $cancel';
+  }
+
+  @override
+  String kMygigHirePlanDepositLinkTitle(String amount) {
+    return 'Deposit $amount lewat tautan untuk konfirmasi';
+  }
+
+  @override
+  String kMygigHirePlanDepositLinkBody(
+    String balance,
+    String how,
+    String cancel,
+  ) {
+    return 'Tidak ada yang bisa ditagih belakangan, jadi pemesanan dikonfirmasi setelah deposit dibayar (kartu, FPX, atau DuitNow). Sisa $balance dibayar sebelum hari ke-1 dimulai, $how. $cancel';
+  }
+
+  @override
+  String kMygigHirePlanDepositAppTitle(String amount, String percent) {
+    return 'Deposit $amount ($percent%) saat mereka menerima';
+  }
+
+  @override
+  String kMygigHirePlanDepositAppBody(
+    String payment,
+    String balance,
+    String cancel,
+  ) {
+    return 'Dari $payment. Sisa $balance ditagih sebelum hari ke-1 dimulai. $cancel';
+  }
+
+  @override
+  String kMygigHirePlanFullLinkTitle(String amount) {
+    return '$amount penuh lewat tautan untuk konfirmasi';
+  }
+
+  @override
+  String kMygigHirePlanFullLinkBody(String cancel) {
+    return 'Tidak ada yang bisa ditagih belakangan, jadi pemesanan dikonfirmasi setelah ini dibayar (kartu, FPX, atau DuitNow). $cancel';
+  }
+
+  @override
+  String kMygigHirePlanFullAppTitle(String amount) {
+    return '$amount penuh saat mereka menerima';
+  }
+
+  @override
+  String kMygigHirePlanFromBody(String payment, String cancel) {
+    return 'Dari $payment. $cancel';
+  }
+
+  @override
+  String get kMygigHireThePickup => 'titik jemput';
+
+  @override
+  String get kMygigHireTheDropOff => 'titik turun';
+
+  @override
+  String get kMygigHirePassenger => 'Penumpang myGiG';
+
+  @override
+  String kMygigHireTo(String place) {
+    return 'Ke $place';
+  }
+
+  @override
+  String kMygigHireWhatPeriodic(String hire, String weekdays, String hours) {
+    return '$hire · $weekdays, $hours jam per hari';
+  }
+
+  @override
+  String get kMygigHirePayInvoice => 'Faktur bulanan';
+
+  @override
+  String kMygigHirePayWaitingLink(String amount) {
+    return 'Menunggu $amount lewat tautan';
+  }
+
+  @override
+  String kMygigHirePayPaid(String amount) {
+    return '$amount dibayar';
+  }
+
+  @override
+  String kMygigHirePayPaidDue(String paid, String due) {
+    return '$paid dibayar, $due sebelum hari ke-1';
+  }
+
+  @override
+  String get kMygigHirePayAtStart => 'Ditagih saat perjalanan dimulai';
+
+  @override
+  String kMygigHirePayBeforeStart(String amount) {
+    return 'Membayar $amount sebelum dimulai';
+  }
+
+  @override
+  String kMygigHireFreeCancelUntil(String when) {
+    return 'Gratis batal hingga $when';
+  }
+
+  @override
+  String kMygigHireCancelKeeps(String amount) {
+    return 'Membatalkan sekarang, $amount tetap untuk driver';
+  }
+
+  @override
+  String kMygigHireCancelFee(String amount) {
+    return 'Membatalkan sekarang dikenai biaya pembatalan $amount';
+  }
+
+  @override
+  String get kMygigHireCancelFree => 'Membatalkan sekarang gratis';
+
+  @override
+  String get kMygigHireStatusAwaitingPayment => 'Menunggu pembayaran';
+
+  @override
+  String get kMygigHireStatusBooked => 'Dipesan';
+
+  @override
+  String get kMygigHireStatusInProgress => 'Berlangsung';
+
+  @override
+  String get kMygigHireStatusCompleted => 'Selesai';
+
+  @override
+  String get kMygigHireStatusCancelled => 'Dibatalkan';
+
+  @override
+  String get kMygigHireStatusExpired => 'Berakhir';
+
+  @override
+  String kMygigHireUsedHours(String hours) {
+    return '$hours jam';
+  }
+
+  @override
+  String kMygigHireUsedHoursMin(String hours, String minutes) {
+    return '$hours jam $minutes menit';
+  }
+
+  @override
+  String kMygigHireBookedPaidLink(String amount) {
+    return 'Pemesanan dikonfirmasi setelah mereka membayar $amount lewat tautan (dikirim ke ponsel mereka).';
+  }
+
+  @override
+  String kMygigHireBookedPaidDeposit(String amount) {
+    return '$amount dibayar sekarang sebagai deposit.';
+  }
+
+  @override
+  String kMygigHireBookedPaidFull(String amount) {
+    return '$amount dibayar sekarang.';
+  }
+
+  @override
+  String get kMygigHireBookedPaidBusiness => 'Di faktur bulanan akun bisnis.';
+
+  @override
+  String get kMygigHireBookedPaidStart =>
+      'Ditagih di aplikasi saat Anda mulai.';
+
+  @override
+  String get kMygigHireBookedPaidRide => 'Dibayar sebagai perjalanan myGiG.';
+
+  @override
+  String kMygigHireBookedText(
+    String name,
+    String booking,
+    String total,
+    String paid,
+  ) {
+    return '$name · $booking, $total. $paid Pemesanan ada di myGiG Terjadwal Anda, dan Anda berdua mendapat pengingat sebelumnya.';
+  }
+
+  @override
+  String kMygigHireBookedTextFrom(
+    String name,
+    String booking,
+    String when,
+    String total,
+    String paid,
+  ) {
+    return '$name · $booking mulai $when, $total. $paid Pemesanan ada di myGiG Terjadwal Anda, dan Anda berdua mendapat pengingat sebelumnya.';
+  }
+
+  @override
+  String get kPartnerRegistrationVehicleService => 'Layanan kendaraan';
+
+  @override
+  String kPartnerRegistrationVehicleAge(String years) {
+    return 'Kendaraan maksimal berusia $years tahun';
+  }
+
+  @override
+  String get kPartnerRegistrationNoDocs =>
+      'Belum ada dokumen layanan yang diatur';
+
+  @override
+  String kPartnerRegistrationNeeds(String documents) {
+    return 'Perlu: $documents';
+  }
+
+  @override
+  String get kPartnerRegistrationLeadPassport =>
+      'Anda mendaftar dengan paspor.';
+
+  @override
+  String get kPartnerRegistrationLeadPr =>
+      'Anda mendaftar sebagai penduduk tetap.';
+
+  @override
+  String get kPartnerRegistrationLeadNotCitizen =>
+      'Identitas Anda menunjukkan bahwa Anda bukan warga negara.';
+
+  @override
+  String get kPartnerRegistrationEnterIdNumber =>
+      'Masukkan nomor identitas Anda.';
+
+  @override
+  String get kPartnerRegistrationEnterName =>
+      'Masukkan nama lengkap Anda sesuai identitas.';
+
+  @override
+  String get kPartnerRegistrationEnterDob => 'Masukkan tanggal lahir Anda.';
+
+  @override
+  String get kPartnerRegistrationEnterAddress =>
+      'Masukkan alamat Anda sesuai identitas.';
+
+  @override
+  String kPartnerRegistrationDobMismatch(String idType) {
+    return 'Untuk $idType, tanggal lahir harus sesuai dengan enam digit pertama nomornya.';
+  }
+
+  @override
+  String get kPartnerRegistrationYouOrCompany => 'Anda atau perusahaan Anda';
+
+  @override
+  String get kPartnerRegistrationYourId => 'identitas Anda';
+
+  @override
+  String kPartnerRegistrationOwnerNameIdDiffer(String you) {
+    return 'Nama dan nomor identitas pemilik di grant tidak cocok dengan $you';
+  }
+
+  @override
+  String kPartnerRegistrationOwnerIdDiffers(String you) {
+    return 'Nomor identitas pemilik di grant tidak cocok dengan $you';
+  }
+
+  @override
+  String kPartnerRegistrationOwnerDiffers(String you) {
+    return 'Pemilik di grant tidak cocok dengan $you';
+  }
+
+  @override
+  String kPartnerRegistrationOwnerConsent(String problem) {
+    return '$problem. Setelah menyimpan, tambahkan surat persetujuan (kuasa) pemilik untuk mengemudikan kendaraan ini.';
+  }
+
+  @override
+  String get kPartnerRegistrationNameIdMatch =>
+      'Nama dan nomor identitas cocok dengan identitas Anda';
+
+  @override
+  String get kPartnerRegistrationNameIdDiffer =>
+      'Nama dan nomor identitas di izin tidak cocok dengan identitas Anda';
+
+  @override
+  String get kPartnerRegistrationNameDiffers =>
+      'Nama di izin tidak cocok dengan identitas Anda';
+
+  @override
+  String get kPartnerRegistrationIdDiffers =>
+      'Nomor identitas di izin tidak cocok dengan identitas Anda';
+
+  @override
+  String get kPartnerRegistrationOperatorMatches =>
+      'Operator cocok dengan perusahaan Anda';
+
+  @override
+  String kPartnerRegistrationOperatorMatchesSsm(String ssm) {
+    return 'Operator cocok dengan perusahaan Anda (SSM $ssm)';
+  }
+
+  @override
+  String get kPartnerRegistrationOperatorNotYours =>
+      'Operator di izin bukan perusahaan Anda';
+
+  @override
+  String kPartnerRegistrationOperatorNotYoursSsm(String ssm) {
+    return 'Operator di izin bukan perusahaan Anda (SSM $ssm)';
+  }
+
+  @override
+  String kPartnerRegistrationPlateLater(String plate) {
+    return 'Pelat $plate dicocokkan dengan kendaraan yang Anda daftarkan berikutnya';
+  }
+
+  @override
+  String get kPartnerRegistrationPlateMatches =>
+      'Pelat cocok dengan kendaraan Anda';
+
+  @override
+  String kPartnerRegistrationPlateDiffers(String plate, String vehicle) {
+    return 'Pelat di izin ($plate) bukan pelat kendaraan Anda ($vehicle)';
+  }
+
+  @override
+  String kPartnerRegistrationFirstDriver(String plate) {
+    return 'Anda driver ke-1 untuk $plate.';
+  }
+
+  @override
+  String kPartnerRegistrationNthDriver(String position, String plate) {
+    return 'Anda $position untuk $plate. Taksi ini dipakai bersama, bukan diserahkan.';
+  }
+
+  @override
+  String get kPartnerRegistrationEnterValidUntil =>
+      'Masukkan tanggal berlakunya izin.';
+
+  @override
+  String get kPartnerRegistrationPermitExpired =>
+      'Izin ini sudah kedaluwarsa. Perpanjang, lalu unggah yang baru: izin yang kedaluwarsa tidak bisa dikirim.';
+
+  @override
+  String kPartnerRegistrationValidDaysSoonOne(String days) {
+    return 'Berlaku $days hari lagi. Segera perpanjang: kami mengingatkan Anda sebelum berakhir.';
+  }
+
+  @override
+  String kPartnerRegistrationValidDaysSoonMany(String days) {
+    return 'Berlaku $days hari lagi. Segera perpanjang: kami mengingatkan Anda sebelum berakhir.';
+  }
+
+  @override
+  String kPartnerRegistrationValidMonthsOne(String months, String remind) {
+    return 'Berlaku $months bulan lagi. Kami mengingatkan Anda $remind hari sebelum berakhir.';
+  }
+
+  @override
+  String kPartnerRegistrationValidMonthsMany(String months, String remind) {
+    return 'Berlaku $months bulan lagi. Kami mengingatkan Anda $remind hari sebelum berakhir.';
+  }
+
+  @override
+  String kPartnerRegistrationValidDays(String days, String remind) {
+    return 'Berlaku $days hari lagi. Kami mengingatkan Anda $remind hari sebelum berakhir.';
+  }
+
+  @override
+  String kPartnerRegistrationNoAgeLimit(String service) {
+    return '$service: tanpa batas usia.';
+  }
+
+  @override
+  String kPartnerRegistrationLimitYears(String years) {
+    return 'batas $years tahun';
+  }
+
+  @override
+  String kPartnerRegistrationLimitCovered(String type, String years) {
+    return 'kendaraan ini terdaftar untuk $type, jadi batas $years tahunnya berlaku';
+  }
+
+  @override
+  String kPartnerRegistrationAgePaused(String service, String limit) {
+    return '$service: $limit. Tidak aktif sampai Anda menambahkan kendaraan yang lebih baru.';
+  }
+
+  @override
+  String kPartnerRegistrationAge(String service, String limit) {
+    return '$service: $limit.';
+  }
+
+  @override
+  String kPartnerRegistrationAgeUntil(
+    String service,
+    String limit,
+    String month,
+  ) {
+    return '$service: $limit. Aktif hingga $month.';
+  }
+
+  @override
+  String kPartnerRegistrationNoPermit(String service) {
+    return '$service: tidak perlu izin kendaraan di sini.';
+  }
+
+  @override
+  String get kPartnerRegistrationAVehiclePermit => 'izin kendaraan';
+
+  @override
+  String kPartnerRegistrationNeedsPermit(String service, String permit) {
+    return '$service: perlu $permit. GET.ride mengajukan dan mengunggahnya untuk kendaraan ini setelah disetujui. $service aktif setelah diunggah.';
+  }
+
+  @override
+  String kPartnerRegistrationNeedsPermitBy(
+    String service,
+    String permit,
+    String issuer,
+  ) {
+    return '$service: perlu $permit ($issuer). GET.ride mengajukan dan mengunggahnya untuk kendaraan ini setelah disetujui. $service aktif setelah diunggah.';
+  }
+
+  @override
+  String get kPartnerStatementMonthJan => 'Jan';
+
+  @override
+  String get kPartnerStatementMonthFeb => 'Feb';
+
+  @override
+  String get kPartnerStatementMonthMar => 'Mar';
+
+  @override
+  String get kPartnerStatementMonthApr => 'Apr';
+
+  @override
+  String get kPartnerStatementMonthMay => 'Mei';
+
+  @override
+  String get kPartnerStatementMonthJun => 'Jun';
+
+  @override
+  String get kPartnerStatementMonthJul => 'Jul';
+
+  @override
+  String get kPartnerStatementMonthAug => 'Agu';
+
+  @override
+  String get kPartnerStatementMonthSep => 'Sep';
+
+  @override
+  String get kPartnerStatementMonthOct => 'Okt';
+
+  @override
+  String get kPartnerStatementMonthNov => 'Nov';
+
+  @override
+  String get kPartnerStatementMonthDec => 'Des';
+
+  @override
+  String kPartnerStatementMonthYear(String month, String year) {
+    return '$month $year';
+  }
+
+  @override
+  String kPartnerStatementWeekSameMonth(
+    String startDay,
+    String endDay,
+    String month,
+    String year,
+  ) {
+    return '$startDay – $endDay $month $year';
+  }
+
+  @override
+  String kPartnerStatementWeekTwoMonths(
+    String startDay,
+    String startMonth,
+    String endDay,
+    String endMonth,
+    String year,
+  ) {
+    return '$startDay $startMonth – $endDay $endMonth $year';
+  }
+
+  @override
+  String get kPartnerStatementTooMany =>
+      'Anda sudah mengunduh banyak laporan dalam jam ini. Coba lagi nanti.';
+
+  @override
+  String get kPartnerStatementApprovedOnly =>
+      'Laporan hanya untuk driver yang disetujui.';
+
+  @override
+  String get kPartnerStatementCantGet =>
+      'Tidak bisa mengambil laporan. Periksa koneksi Anda lalu coba lagi.';
+
+  @override
+  String get kPartnerStatementAccountNumber =>
+      'Masukkan nomor rekening 6 hingga 20 digit.';
+
+  @override
+  String kRideConfirmDurationMin(String minutes) {
+    return '~$minutes menit';
+  }
+
+  @override
+  String kRideConfirmDurationHour(String hours) {
+    return '~$hours jam';
+  }
+
+  @override
+  String kRideConfirmDurationHours(String hours) {
+    return '~$hours jam';
+  }
+
+  @override
+  String kRideConfirmDurationHourMin(String hours, String minutes) {
+    return '~$hours jam, $minutes menit';
+  }
+
+  @override
+  String kRideConfirmDurationHoursMin(String hours, String minutes) {
+    return '~$hours jam, $minutes menit';
+  }
+
+  @override
+  String get kRidePetsPickOne =>
+      'Pilih setidaknya satu jenis hewan peliharaan.';
+
+  @override
+  String kRidePetsSizeOne(String count) {
+    return '$count ukuran';
+  }
+
+  @override
+  String kRidePetsSizeMany(String count) {
+    return '$count ukuran';
+  }
+
+  @override
+  String kRidePetsPhotoOne(String count) {
+    return '$count foto';
+  }
+
+  @override
+  String kRidePetsPhotoMany(String count) {
+    return '$count foto';
+  }
+
+  @override
+  String kRidePetsAnd(String first, String second) {
+    return '$first dan $second';
+  }
+
+  @override
+  String kRidePetsStillNeeded(String items) {
+    return 'Masih diperlukan: $items.';
+  }
+
+  @override
+  String get kRiderLiveMapBusyTitle => 'Area ramai';
+
+  @override
+  String get kRiderLiveMapBusyHint => 'Tempat pemesanan sedang tinggi';
+
+  @override
+  String get kRiderLiveMapPeopleTitle => 'Orang saya';
+
+  @override
+  String get kRiderLiveMapPeopleHint =>
+      'Anggota Family yang sedang dalam perjalanan';
+
+  @override
+  String get kRiderLiveMapTeamTitle => 'Tim';
+
+  @override
+  String get kRiderLiveMapTeamHint => 'Staf dalam perjalanan perusahaan';
+
+  @override
+  String get kRiderLiveMapLevelALittle => 'Agak ramai';
+
+  @override
+  String get kRiderLiveMapLevelBusy => 'Ramai';
+
+  @override
+  String get kRiderLiveMapLevelQuite => 'Cukup ramai';
+
+  @override
+  String get kRiderLiveMapLevelVery => 'Sangat ramai';
+
+  @override
+  String get kRiderLiveMapLevelExtremely => 'Sangat padat';
+
+  @override
+  String kRiderLiveMapQuieter(String distance, String direction) {
+    return 'Lebih sepi $distance ke $direction';
+  }
+
+  @override
+  String kRiderLiveMapQuieterFare(
+    String distance,
+    String direction,
+    String factor,
+  ) {
+    return 'Lebih sepi $distance ke $direction: sekitar $factor';
+  }
+
+  @override
+  String get kRiderLiveMapThisArea => 'Area ini';
+
+  @override
+  String kRiderLiveMapAreaName(String area) {
+    return 'Area $area';
+  }
+
+  @override
+  String get kRiderLiveMapUsualFares => 'Tarif biasa';
+
+  @override
+  String kRiderLiveMapFareTimes(String factor) {
+    return 'sekitar $factor dari biasa';
+  }
+
+  @override
+  String kRiderLiveMapAboutMin(String minutes) {
+    return 'sekitar $minutes menit';
+  }
+
+  @override
+  String get kRiderLiveMapGettingBusier => 'Makin ramai';
+
+  @override
+  String get kRiderLiveMapGettingQuieter => 'Makin sepi';
+
+  @override
+  String get kRiderLiveMapAboutSame => 'Kurang lebih sama';
+
+  @override
+  String get kRiderLiveMapUpdatedNow => 'diperbarui baru saja';
+
+  @override
+  String kRiderLiveMapUpdatedSeconds(String seconds) {
+    return 'diperbarui $seconds dtk lalu';
+  }
+
+  @override
+  String kRiderLiveMapUpdatedMinutes(String minutes) {
+    return 'diperbarui $minutes menit lalu';
+  }
+
+  @override
+  String kRiderLiveMapOnARide(String name) {
+    return '$name · dalam perjalanan';
+  }
+
+  @override
+  String kRiderLiveMapOnATrip(String name) {
+    return '$name · dalam perjalanan';
+  }
+
+  @override
+  String kRiderLiveMapToPlace(String name, String place) {
+    return '$name · ke $place';
+  }
+
+  @override
+  String kRiderLiveMapDriverComing(String name) {
+    return '$name · driver menuju';
+  }
+
+  @override
+  String kRiderLiveMapWaiting(String name) {
+    return '$name · menunggu';
+  }
+
+  @override
+  String kRiderLiveMapArrived(String name) {
+    return '$name · tiba';
+  }
+
+  @override
+  String get kRiderLiveMapTripOnARide => 'Dalam perjalanan';
+
+  @override
+  String kRiderLiveMapTripRideTo(String place) {
+    return 'Perjalanan ke $place';
+  }
+
+  @override
+  String get kRiderLiveMapTripDriverOnWay => 'Pengemudi dalam perjalanan';
+
+  @override
+  String get kRiderLiveMapTripLooking => 'Mencari driver';
+
+  @override
+  String get kRiderLiveMapTripArrived => 'Tiba';
+
+  @override
+  String kRiderLiveMapTripArrivedAt(String place) {
+    return 'Tiba di $place';
+  }
+
+  @override
+  String get kRiderLiveMapTripLastSeen => 'Terakhir terlihat di sini';
+
+  @override
+  String get kRiderLiveMapTripOnMap => 'Di peta';
+
+  @override
+  String kRiderLiveMapPickupIn(String minutes) {
+    return 'Dijemput dalam $minutes menit';
+  }
+
+  @override
+  String kRiderLiveMapEta(String minutes) {
+    return 'Tiba dalam $minutes menit';
+  }
+
+  @override
+  String get kRiderLiveMapYourCompany => 'perusahaan Anda';
+
+  @override
+  String kRiderLiveMapPaidByHidden(String company) {
+    return 'Dibayar oleh $company. Tidak ada orang di $company yang melihatnya di peta.';
+  }
+
+  @override
+  String kRiderLiveMapEveryoneSees(String company) {
+    return 'Semua orang di $company bisa melihat perjalanan ini di peta mereka sampai turun.';
+  }
+
+  @override
+  String kRiderLiveMapAdminsSee(String company) {
+    return 'Admin perjalanan di $company bisa melihat perjalanan ini di peta mereka sampai turun.';
+  }
+
+  @override
+  String get kStoreReviewRefusal =>
+      'Ini akun demo untuk tinjauan toko aplikasi. Akun ini hanya berjalan dengan penumpang, driver, dan perjalanan simulasi, jadi tindakan nyata ini dinonaktifkan.';
+
+  @override
+  String get kStoreReviewNewsOffers => 'Kirimi saya berita dan penawaran';
+
+  @override
+  String get kStoreReviewPermLocationTitle => 'Lokasi saat aplikasi digunakan';
+
+  @override
+  String get kStoreReviewPermLocationWhy =>
+      'GET.ride menggunakan lokasi Anda saat aplikasi terbuka di layar Anda.\n\nDigunakan untuk:\n• Mengatur titik jemput untuk Anda, agar Anda tidak perlu mengetiknya.\n• Menampilkan mobil di dekat Anda dan berapa lama mereka sampai ke Anda.\n• Menampilkan harga dan layanan di tempat Anda berada (beberapa tempat, seperti bandara, punya biaya dan titik jemput sendiri).\n• Menunjukkan kepada driver di mana menjemput Anda, dan di mana Anda selama perjalanan.\n• Membagikan perjalanan Anda kepada keluarga atau teman saat Anda memilihnya.\n• Keselamatan: SOS memberi tahu tim keselamatan kami posisi tepat Anda, dan Anda bisa memilih mengirimkannya lewat SMS ke kontak darurat Anda.\n• Saat aplikasi terbuka, laporan posisi setiap beberapa menit, agar tim dukungan kami bisa melihat Anda di peta langsungnya dan pengumuman untuk area Anda sampai ke Anda jika Anda mengaktifkan Berita dan penawaran.\n\nSiapa yang bisa melihatnya: driver atau penumpang Anda, hanya selama perjalanan; orang yang Anda bagikan perjalanan; anggota Family yang Anda bagikan; serta tim dukungan dan keselamatan GET.ride. Lokasi Anda tidak pernah dijual.\n\nKapan berhenti: saat GET.ride tidak lagi di layar Anda, kecuali ada perjalanan yang berlangsung, Anda online sebagai driver, atau Meter Digital sedang berjalan (lihat Lokasi sepanjang waktu).\n\nPilihan Anda: jika Anda menolak, Anda tetap bisa memesan dengan mengetik alamat penjemputan.';
+
+  @override
+  String get kStoreReviewPermLocationBackgroundTitle =>
+      'Lokasi sepanjang waktu';
+
+  @override
+  String get kStoreReviewPermCameraTitle => 'Kamera';
+
+  @override
+  String get kStoreReviewPermCameraWhy =>
+      'Kamera hanya terbuka saat Anda mengetuk tombol kamera atau pindai.\n\nDigunakan untuk:\n• Foto dokumen Anda, seperti identitas, SIM, grant kendaraan, dan izin (driver).\n• Pemeriksaan swafoto langsung yang memastikan itu benar-benar Anda.\n• Foto paket saat penjemputan dan pengantaran, hewan peliharaan, atau barang yang tertinggal di mobil.\n• Foto yang Anda kirim di chat.\n• Memindai kode QR, seperti pembayaran dompet, kode driver, dan kode referal.\n\nSiapa yang bisa melihat fotonya: dokumen dan swafoto: hanya tim peninjau GET.ride, di penyimpanan pribadi. Foto chat: orang yang Anda ajak chat, dan tim dukungan kami jika Anda melaporkan masalah. Foto paket: orang yang terlibat dalam pengantaran itu dan tim dukungan kami.\n\nPilihan Anda: jika Anda menolak, Anda bisa memilih foto yang sudah ada, dan memakai bagian lain aplikasi.';
+
+  @override
+  String get kStoreReviewPermMicrophoneTitle => 'Mikrofon';
+
+  @override
+  String get kStoreReviewPermMicrophoneWhy =>
+      'Mikrofon hanya digunakan untuk fitur di bawah ini, dan hanya saat Anda memulai atau mengaktifkannya.\n\nPanggilan di aplikasi: bicara dengan driver atau penumpang tentang penjemputan, atau dengan tim dukungan kami, tanpa membagikan nomor telepon Anda. Mikrofon hanya aktif selama panggilan. Panggilan tidak direkam.\n\nPesan suara di chat: tahan tombol mikrofon untuk merekam pesan singkat, lalu kirim. Hanya orang yang Anda kirimi, dan tim dukungan kami jika Anda melaporkan masalah, yang bisa memutarnya.\n\nPerlindungan audio (opsional, nonaktif sampai Anda mengaktifkannya): demi keselamatan Anda, penumpang (Perlindungan audio) atau driver (VoiceProtection) bisa memilih merekam suara di dalam mobil selama perjalanan, dari Mulai perjalanan hingga selesai. Rekaman tetap terenkripsi di ponsel itu; tidak bisa diputar di ponsel dan tidak diunggah. Rekaman dihapus otomatis setelah 24 jam (untuk penumpang, sesuai waktu yang diatur untuk area Anda, hingga 7 hari, seperti yang ditampilkan aplikasi). Jika ada masalah yang dilaporkan untuk perjalanan itu, tim dukungan kami bisa meminta ponsel mengirimkannya, dan hanya staf dukungan berwenang yang bisa mendengarkannya. Saat penumpang merekam, driver diberi tahu. Saat ponsel driver merekam, layar perjalanan driver menampilkannya dan penumpang melihat \"Driver Anda merekam audio demi keselamatan\" di layar perjalanan mereka, dengan tautan ke Kebijakan Privasi kami.\n\nKapan berhenti: saat panggilan berakhir, saat Anda mengirim atau membatalkan pesan suara, atau saat perjalanan berakhir.\n\nPilihan Anda: jika Anda menolak, Anda tetap bisa chat dengan teks dan memakai aplikasi, tetapi tidak bisa melakukan panggilan di aplikasi, mengirim pesan suara, atau memakai perlindungan audio.';
+
+  @override
+  String get kStoreReviewPermNotificationsTitle => 'Notifikasi';
+
+  @override
+  String get kStoreReviewPermNotificationsWhy =>
+      'Notifikasi memberi tahu Anda apa yang terjadi saat GET.ride tidak terbuka di layar Anda. Anda menerima notifikasi untuk mode yang Anda gunakan: penumpang atau driver.\n\nPerjalanan Anda (penumpang): penawaran driver, dan driver yang menerima; driver tiba, memulai perjalanan, dan menyelesaikannya; pengingat untuk perjalanan yang Anda pesan untuk nanti, pemesanan sewa, dan perjalanan City to City; kabar tentang perjalanan yang dipesan atau dibayar Family Anda.\n\nPekerjaan Anda (driver): permintaan perjalanan, pengantaran, dan sewa baru di dekat Anda, dengan suara agar tidak terlewat; penumpang yang membatalkan; pengingat untuk pemesanan yang Anda terima untuk nanti; akun Anda: persetujuan, dokumen yang akan kedaluwarsa, GET.credit, dan laporan.\n\nPesan dan panggilan: pesan chat dan panggilan di aplikasi dari driver, penumpang, atau tim dukungan kami. Panggilan dari driver atau penumpang bisa berdering di layar kunci seperti panggilan biasa.\n\nUang: pembayaran, tip, transfer dompet, struk, dan laporan.\n\nKeselamatan: pemeriksaan keselamatan perjalanan dan kabar dari tim keselamatan kami.\n\nBerita dan penawaran dari GET.ride: pengumuman dan promosi sesekali, terkadang hanya untuk area Anda, sebagai notifikasi dan SMS ke nomor Anda. Nonaktif kecuali Anda memilih \"Kirimi saya berita dan penawaran\" di bawah; aktifkan atau nonaktifkan kapan saja di Setelan > Notifikasi > Berita dan penawaran, atau balas STOP ke SMS promosi. Pesan perjalanan, keselamatan, pembayaran, dan akun selalu dikirim.\n\nPilihan Anda: Anda bisa menonaktifkan notifikasi di setelan ponsel kapan saja. Jika Anda melakukannya, Anda mungkin melewatkan penawaran driver, kedatangan driver, dan permintaan baru sebagai driver.';
+
+  @override
+  String get kStoreReviewPermBluetoothTitle =>
+      'Perangkat di sekitar (Bluetooth)';
+
+  @override
+  String get kStoreReviewPermBluetoothWhy =>
+      'Bluetooth menghubungkan ponsel Anda ke perangkat di dekatnya. Bluetooth tidak pernah dipakai untuk mencari lokasi Anda.\n\nPemeriksaan penjemputan dan perjalanan (penumpang dan driver, jika GET.ride mengaktifkannya): ponsel Anda dan ponsel driver memeriksa bahwa keduanya berdekatan, untuk memastikan Anda naik ke mobil yang benar, bahwa Anda masih bersama selama perjalanan, dan di beberapa tempat untuk memulai perjalanan tanpa mengetik kode. Setiap ponsel mengirim kode singkat yang berganti setiap perjalanan dan tidak pernah berisi nama atau nomor telepon Anda. Jika jaringan terputus, pesan chat dengan driver atau penumpang bisa dikirim langsung antarponsel.\n\nPeralatan driver (driver): pembaca OBD-II untuk kecepatan dan jarak mobil (Meter Digital), dan printer struk.\n\nKapan berjalan: hanya di sekitar perjalanan Anda, atau saat perangkat terhubung.\n\nPilihan Anda: jika Anda menolak, Anda mengetik kode perjalanan, dan driver bisa memakai aplikasi tanpa pembaca atau printer.';
+
+  @override
+  String get kStoreReviewPermCallsTitle =>
+      'Panggilan yang berjalan di latar belakang';
+
+  @override
+  String get kStoreReviewPermCallsWhy =>
+      'GET.ride punya panggilan di aplikasi sendiri, jadi nomor telepon Anda tetap pribadi. Anda bisa menelepon driver atau penumpang tentang penjemputan, dan tim dukungan kami.\n\nDigunakan untuk:\n• Menjaga panggilan tetap tersambung saat Anda beralih ke aplikasi lain, seperti peta atau pesan, atau saat layar mati.\n• Memberi dering untuk panggilan dari driver atau penumpang, seperti panggilan telepon biasa, bahkan saat GET.ride di latar belakang.\n• Menjaga mikrofon dan speaker tetap berfungsi hanya untuk panggilan itu.\n\nYang akan Anda lihat: ponsel Anda menampilkan bahwa panggilan GET.ride sedang berlangsung selama panggilan itu.\n\nKapan berhenti: segera setelah panggilan berakhir. Tidak ada yang berjalan untuk panggilan saat tidak ada panggilan.\n\nSiapa yang bisa mendengarnya: hanya Anda dan orang yang Anda telepon. Panggilan tidak direkam (Perlindungan audio, jika Anda atau driver mengaktifkannya, merekam suara di dalam mobil selama perjalanan: lihat Mikrofon).';
+
+  @override
+  String get kStoreReviewPermPhotosTitle => 'Foto dan berkas';
+
+  @override
+  String get kStoreReviewPermPhotosWhy =>
+      'GET.ride membuka foto atau berkas Anda hanya saat Anda mengetuk tombol untuk melampirkan, mengunggah, atau menyimpan sesuatu. Anda bisa memberi akses ke foto tertentu saja. Aplikasi hanya melihat yang Anda pilih, tidak pernah sisa galeri atau folder Anda.\n\nMemilih foto atau berkas yang sudah ada:\n• Foto profil Anda.\n• Foto dokumen dan kendaraan untuk akun driver Anda.\n• Foto atau berkas di chat dengan driver, penumpang, atau tim dukungan kami.\n• Foto paket, hewan peliharaan, atau barang hilang.\n• Kode QR driver yang disimpan sebagai gambar.\n• Akun bisnis: faktur dan dokumen perusahaan.\n\nMenyimpan ke ponsel Anda: struk, struk argo, faktur, dan laporan driver yang Anda pilih untuk diunduh, sebagai PDF.\n\nSiapa yang bisa melihatnya: dokumen: hanya tim peninjau GET.ride, di penyimpanan pribadi. Foto dan berkas chat: orang yang Anda kirimi, dan tim dukungan kami jika Anda melaporkan masalah. Foto profil Anda: driver atau penumpang Anda selama perjalanan.\n\nPilihan Anda: jika Anda menolak, Anda tetap bisa mengambil foto baru dengan kamera, dan memakai bagian lain aplikasi.';
+
+  @override
+  String get kStoreReviewPermLocalNetworkTitle => 'Jaringan lokal';
+
+  @override
+  String get kStoreReviewPermLocalNetworkWhy =>
+      'Hanya iPhone, untuk driver: untuk menjangkau pembaca OBD-II Wi-Fi atau printer struk Wi-Fi di kendaraan, untuk Meter Digital.\n\nKapan berjalan: hanya saat Anda menghubungkan atau memakai perangkat tersebut. Tidak ada hal lain di jaringan Anda yang dibaca.\n\nPilihan Anda: jika Anda menolak, gunakan pembaca atau printer Bluetooth, atau tidak sama sekali.';
+
+  @override
+  String get kStoreReviewTourRiderHomeTitle => 'Beranda';
+
+  @override
+  String get kStoreReviewTourRiderHomeBody =>
+      'Ini beranda penumpang: peta di sekitar Anda, dan panel pemesanan. Semua di akun ini adalah simulasi: tidak ada driver, penumpang, atau pembayaran nyata yang terlibat.';
+
+  @override
+  String get kStoreReviewTourRiderPickADestinationTitle => 'Pilih tujuan';
+
+  @override
+  String get kStoreReviewTourRiderPickADestinationBody =>
+      'Ketuk \"Ke mana?\" lalu pilih tempat. Titik jemput adalah lokasi Anda; Anda bisa memindahkannya.';
+
+  @override
+  String get kStoreReviewTourRiderFareAndVehiclesTitle => 'Tarif dan kendaraan';
+
+  @override
+  String get kStoreReviewTourRiderFareAndVehiclesBody =>
+      'Setiap jenis kendaraan menampilkan tarif perjalanannya. Pilih satu, dan cara pembayarannya.';
+
+  @override
+  String get kStoreReviewTourRiderRequestARideTitle => 'Pesan perjalanan';
+
+  @override
+  String get kStoreReviewTourRiderRequestARideBody =>
+      'Ketuk \"Cari driver\". Dalam demo ini permintaan tetap di ponsel ini; tidak ada driver nyata yang menerimanya.';
+
+  @override
+  String get kStoreReviewTourRiderDriverOffersTitle => 'Penawaran driver';
+
+  @override
+  String get kStoreReviewTourRiderDriverOffersBody =>
+      'Driver simulasi menjawab: setiap penawaran masuk dengan driver, mobil, waktu sampai ke Anda, dan harganya. Terima salah satu. Penawaran yang dibiarkan akan bergeser pergi.';
+
+  @override
+  String get kStoreReviewTourRiderDriverOnTheWayTitle =>
+      'Pengemudi dalam perjalanan';
+
+  @override
+  String get kStoreReviewTourRiderDriverOnTheWayBody =>
+      'Layar perjalanan menampilkan mobil menuju titik jemput Anda dan kapan akan tiba.';
+
+  @override
+  String get kStoreReviewTourRiderTripInProgressAndArrivalTitle =>
+      'Perjalanan berlangsung dan tiba';
+
+  @override
+  String get kStoreReviewTourRiderTripInProgressAndArrivalBody =>
+      'Setelah dijemput, mobil mengikuti rute ke tujuan Anda, dan Anda diberi tahu saat tiba.';
+
+  @override
+  String get kStoreReviewTourRiderPayRateAndReceiptTitle =>
+      'Bayar, beri rating, dan struk';
+
+  @override
+  String get kStoreReviewTourRiderPayRateAndReceiptBody =>
+      'Di akhir Anda membayar (simulasi di sini), memberi rating driver, dan struk disimpan di Riwayat.';
+
+  @override
+  String get kStoreReviewTourRiderScheduledRidesTitle => 'Perjalanan terjadwal';
+
+  @override
+  String get kStoreReviewTourRiderScheduledRidesBody =>
+      'Pesan perjalanan untuk nanti: pilih tanggal dan waktu di panel pemesanan. Pemesanan Anda tercantum di sini.';
+
+  @override
+  String get kStoreReviewTourRiderHireByTimeAndCityToCityTitle =>
+      'Sewa per waktu dan City to City';
+
+  @override
+  String get kStoreReviewTourRiderHireByTimeAndCityToCityBody =>
+      'Di panel pemesanan, \"Sewa per waktu\" memesan driver dan mobil per jam, hari, minggu, atau bulan, dan City to City memesan perjalanan jauh antarkota. Driver demo menjawab keduanya.';
+
+  @override
+  String get kStoreReviewTourRiderCourierAndFreightTitle => 'Kurir dan Kargo';
+
+  @override
+  String get kStoreReviewTourRiderCourierAndFreightBody =>
+      'Di beranda, Kurir mengirim paket dan Kargo memindahkan barang dengan van atau truk. Kurir dan driver demo mengirim penawaran dan mengantar.';
+
+  @override
+  String get kStoreReviewTourRiderChatAndCallTitle => 'Chat dan telepon';
+
+  @override
+  String get kStoreReviewTourRiderChatAndCallBody =>
+      'Pada perjalanan demo, Chat dan Telepon menghubungi driver demo: chat menjawab dan panggilan tersambung, tanpa pesan atau panggilan nyata.';
+
+  @override
+  String get kStoreReviewTourRiderFamilyTitle => 'Family';
+
+  @override
+  String get kStoreReviewTourRiderFamilyBody =>
+      'Family memungkinkan host memesan dan membayar perjalanan untuk anggota keluarga, dengan batas, kode jemput untuk anak, dan berbagi perjalanan yang bisa dilihat setiap anggota. Di sini Anda menjadi host keluarga demo dengan dua anggota.';
+
+  @override
+  String get kStoreReviewTourRiderWalletTitle => 'Dompet';
+
+  @override
+  String get kStoreReviewTourRiderWalletBody =>
+      'GET.wallet membayar perjalanan dan tip. Isi saldo dan bayar dari saldo demo, dan bayar toko dengan QR dari Cara kerja > Coba semua fitur. Tidak ada uang nyata yang berpindah.';
+
+  @override
+  String get kStoreReviewTourRiderSafetyAndSOSTitle => 'Keselamatan dan SOS';
+
+  @override
+  String get kStoreReviewTourRiderSafetyAndSOSBody =>
+      'Kontak darurat, berbagi perjalanan, dan tombol SOS ada di sini. Dalam perjalanan nyata, SOS memberi tahu tim keselamatan kami. Ketuk SOS Darurat untuk melihat setiap langkah: dalam demo ini tidak ada yang dikirim ke siapa pun.';
+
+  @override
+  String get kStoreReviewTourRiderHelpAndSupportTitle => 'Bantuan dan dukungan';
+
+  @override
+  String get kStoreReviewTourRiderHelpAndSupportBody =>
+      'Chat dengan kami membuka chat dukungan demo yang menjawab. Tidak ada yang dikirim ke tim kami.';
+
+  @override
+  String get kStoreReviewTourRiderTryEveryFeatureTitle => 'Coba semua fitur';
+
+  @override
+  String get kStoreReviewTourRiderTryEveryFeatureBody =>
+      'Menu > Cara kerja > Coba semua fitur menampilkan setiap fitur beserta cara mencobanya dan tombol untuk membukanya.';
+
+  @override
+  String get kStoreReviewTourDriverGoOnlineTitle => 'Online';
+
+  @override
+  String get kStoreReviewTourDriverGoOnlineBody =>
+      'Ini mode driver. Aktifkan sakelar untuk online. Aplikasi lebih dulu menjelaskan mengapa perlu lokasi Anda sepanjang waktu, lalu meminta izin. Driver demo ini tidak pernah menjangkau penumpang nyata.';
+
+  @override
+  String get kStoreReviewTourDriverARequestArrivesTitle => 'Permintaan masuk';
+
+  @override
+  String get kStoreReviewTourDriverARequestArrivesBody =>
+      'Saat online, permintaan perjalanan simulasi masuk dengan titik jemput, titik turun, jarak, dan tarif. Terima salah satu.';
+
+  @override
+  String get kStoreReviewTourDriverOfferYourOwnFareTitle =>
+      'Tawarkan tarif sendiri';
+
+  @override
+  String get kStoreReviewTourDriverOfferYourOwnFareBody =>
+      'Pada sebuah permintaan, Tawarkan tarif mengirim harga Anda sendiri. Penumpang demo menerimanya (hingga 30% lebih tinggi) atau menolak.';
+
+  @override
+  String get kStoreReviewTourDriverNavigateToThePickupTitle =>
+      'Navigasi ke titik jemput';
+
+  @override
+  String get kStoreReviewTourDriverNavigateToThePickupBody =>
+      'Layar perjalanan mengarahkan Anda ke penumpang (simulasi) dan membuka aplikasi navigasi Anda jika mau.';
+
+  @override
+  String get kStoreReviewTourDriverStartTheTripTitle => 'Mulai perjalanan';
+
+  @override
+  String get kStoreReviewTourDriverStartTheTripBody =>
+      'Di titik jemput, ketuk Mulai perjalanan setelah penumpang naik.';
+
+  @override
+  String get kStoreReviewTourDriverCompleteTheTripTitle =>
+      'Selesaikan perjalanan';
+
+  @override
+  String get kStoreReviewTourDriverCompleteTheTripBody =>
+      'Di titik turun, selesaikan perjalanan dan tagih tarifnya.';
+
+  @override
+  String get kStoreReviewTourDriverEarningsTitle => 'Pendapatan';
+
+  @override
+  String get kStoreReviewTourDriverEarningsBody =>
+      'Pendapatan menampilkan hasil Anda per hari dan minggu (kosong untuk akun demo ini: tarif demo masuk ke GET.credit demo di Dompet).';
+
+  @override
+  String get kStoreReviewTourDriverStatementsTitle => 'Laporan';
+
+  @override
+  String get kStoreReviewTourDriverStatementsBody =>
+      'Laporan bulanan mencantumkan setiap perjalanan, biaya, dan pembayaran.';
+
+  @override
+  String get kStoreReviewTourDriverGETCreditTitle => 'GET.credit';
+
+  @override
+  String get kStoreReviewTourDriverGETCreditBody =>
+      'GET.credit adalah saldo driver tempat komisi dan biaya diambil. Pindahkan uang GET.wallet demo ke sana dengan Isi ulang; tarif demo juga masuk ke sini.';
+
+  @override
+  String get kStoreReviewTourDriverDocumentsAndPermitsTitle =>
+      'Dokumen dan izin';
+
+  @override
+  String get kStoreReviewTourDriverDocumentsAndPermitsBody =>
+      'SIM, dokumen kendaraan, dan izin driver, beserta tanggal kedaluwarsanya, disimpan di sini.';
+
+  @override
+  String get kStoreReviewTourDriverMyGiGTitle => 'myGiG';
+
+  @override
+  String get kStoreReviewTourDriverMyGiGBody =>
+      'myGiG memungkinkan driver mengambil penumpang yang menghentikannya di jalan, dengan harga dari aplikasi. Masukkan tujuan mereka lalu kirim: penumpang demo menerima dan perjalanan dimulai.';
+
+  @override
+  String get kStoreReviewTourDriverScheduledJobsTitle => 'Pekerjaan terjadwal';
+
+  @override
+  String get kStoreReviewTourDriverScheduledJobsBody =>
+      'Pemesanan untuk nanti yang bisa diambil driver: terima pemesanan demo, atau kembalikan.';
+
+  @override
+  String get kStoreReviewTourDriverPreferencesTitle => 'Preferensi';
+
+  @override
+  String get kStoreReviewTourDriverPreferencesBody =>
+      'Pilih layanan yang Anda ambil, dan preferensi permintaan Anda.';
+
+  @override
+  String kStoreReviewStep(String step, String count) {
+    return 'Langkah $step dari $count';
+  }
+
+  @override
+  String get kVehicleOnboardingStepPlate => 'Grant kendaraan';
+
+  @override
+  String get kVehicleOnboardingStepMakeModel => 'Merek & model';
+
+  @override
+  String get kVehicleOnboardingStepYearColor => 'Tahun & warna';
+
+  @override
+  String get kVehicleOnboardingStepPhotos => 'Foto';
+
+  @override
+  String get kVehicleOnboardingStepOwner => 'Pemilik';
+
+  @override
+  String get kVehicleOnboardingStepDocuments => 'Dokumen';
+
+  @override
+  String get kVehicleOnboardingStepDone => 'Terkirim';
+
+  @override
+  String get kVehicleOnboardingYearColor => 'Silakan masukkan tahun dan warna.';
+
+  @override
+  String kVehicleOnboardingYearDigits(String min, String max) {
+    return 'Masukkan tahun dalam 4 digit, dari $min hingga $max.';
+  }
+
+  @override
+  String get kVehicleOnboardingOwnVehicle =>
+      'Silakan beri tahu kami apakah ini kendaraan Anda sendiri.';
+
+  @override
+  String get kVehicleOnboardingOwnerFields =>
+      'Silakan masukkan nama, telepon, dan nomor identitas pemilik.';
+
+  @override
+  String get kVehicleOnboardingBlocked => 'Diblokir';
+
+  @override
+  String get kVehicleOnboardingBlockedBody =>
+      'Kendaraan ini telah diblokir. Silakan hubungi dukungan.';
+
+  @override
+  String get kVehicleOnboardingRejected => 'Ditolak';
+
+  @override
+  String get kVehicleOnboardingRejectedBody =>
+      'Kendaraan ini ditolak. Periksa dokumen di bawah dan unggah lagi dokumen yang ditolak.';
+
+  @override
+  String get kVehicleOnboardingApproved => 'Disetujui';
+
+  @override
+  String get kVehicleOnboardingApprovedBody =>
+      'Kendaraan ini sudah disetujui dan siap digunakan.';
+
+  @override
+  String get kVehicleOnboardingPending => 'Menunggu tinjauan';
+
+  @override
+  String get kVehicleOnboardingPendingBody =>
+      'Admin sedang meninjau data dan dokumen kendaraan.';
+
+  @override
+  String get kVehicleOnboardingServiceMissing => 'Pilih layanan kendaraan.';
+
+  @override
+  String kVehicleOnboardingNeededFor(String services) {
+    return 'Diperlukan untuk $services: Anda bisa menambahkannya nanti';
+  }
+
+  @override
+  String kVehicleOnboardingAnd(String first, String second) {
+    return '$first dan $second';
+  }
+
+  @override
+  String get kAppPermissionsNotificationsTitle => 'Notifikasi';
+
+  @override
+  String get kAppPermissionsNotificationsWhy =>
+      'Permintaan perjalanan, panggilan, dan kabar perjalanan saat GET.ride tertutup.';
+
+  @override
+  String get kAppPermissionsLocationTitle => 'Lokasi';
+
+  @override
+  String get kAppPermissionsLocationWhy =>
+      'Menemukan titik jemput, dan membagikan lokasi Anda saat online atau dalam perjalanan.';
+
+  @override
+  String get kAppPermissionsMicrophoneTitle => 'Mikrofon';
+
+  @override
+  String get kAppPermissionsMicrophoneWhy =>
+      'Panggilan dengan driver, penumpang, atau dukungan, pesan suara, dan rekaman audio perjalanan jika Anda mengaktifkannya.';
+
+  @override
+  String get kAppPermissionsCameraTitle => 'Kamera';
+
+  @override
+  String get kAppPermissionsCameraWhy =>
+      'Memindai kode QR dan memotret dokumen Anda.';
+
+  @override
+  String get kAppPermissionsBluetoothTitle => 'Bluetooth';
+
+  @override
+  String get kAppPermissionsBluetoothWhy =>
+      'Pembaca OBD-II dan printer struk untuk Meter Digital.';
+
+  @override
+  String get kAppPermissionsFullScreenCallsTitle => 'Panggilan layar penuh';
+
+  @override
+  String get kAppPermissionsFullScreenCallsWhy =>
+      'Panggilan berdering di atas layar kunci.';
+
+  @override
+  String get kAppPermissionsStateAlways => 'Selalu';
+
+  @override
+  String get kAppPermissionsStateAllowed => 'Diizinkan';
+
+  @override
+  String get kAppPermissionsStateWhileUsing => 'Saat aplikasi digunakan';
+
+  @override
+  String get kAppPermissionsStateOff => 'Mati';
+
+  @override
+  String get kAppPermissionsStateNotAsked => 'Belum diminta';
+
+  @override
+  String get kAppPermissionsStateUnknown => 'Tidak diketahui';
+
+  @override
+  String get kAppPermissionsBackgroundDisclosure =>
+      'GET.ride mengumpulkan data lokasi untuk pelacakan perjalanan, keselamatan, dan permintaan perjalanan, bahkan saat aplikasi ditutup atau tidak digunakan.\n\nKapan data dikumpulkan di latar belakang:\n• Selama perjalanan, untuk penumpang dan driver: agar driver atau penumpang Anda, serta tim keselamatan kami, dapat melihat posisi mobil, dan SOS dapat membagikan posisi tepat Anda.\n• Saat Anda online sebagai driver: untuk mengirimkan permintaan perjalanan di dekat Anda, mencocokkan Anda dengan penumpang terdekat, dan mencatat rute serta jarak perjalanan untuk tarif, struk, dan laporan Anda.\n• Saat Meter Digital berjalan (driver taksi): untuk mengukur perjalanan bagi tarif argo.\n• Driver yang memilih \"Izinkan sepanjang waktu\" (Selalu di iPhone): perkiraan lokasi sekitar setiap 15 menit, atau saat Anda berpindah sekitar 200 m, bahkan saat aplikasi ditutup, agar tim keselamatan dan dukungan kami dapat melihat posisi terakhir Anda jika Anda butuh bantuan.\n• Penumpang: hanya selama perjalanan Anda sendiri, dari penjemputan hingga titik turun. Jika GET.ride menawarkannya, Anda juga dapat mengaktifkan \"Bagikan lokasi terakhir saya ke tim keselamatan GET.ride saat aplikasi ditutup\" di Setelan: maka pengecekan yang sama juga berjalan untuk Anda, sampai Anda mematikannya. Mati kecuali Anda mengaktifkannya.\n\nSiapa yang dapat melihatnya: driver atau penumpang Anda, hanya selama perjalanan Anda, serta tim keselamatan dan dukungan GET.ride (di peta langsungnya). Data ini tidak pernah dijual.\n\nPilihan Anda: Anda dapat mengubahnya kapan saja di pengaturan ponsel. Dengan \"Saat aplikasi digunakan\", pengecekan 15 menit tidak pernah berjalan, dan lokasi hanya dikumpulkan saat GET.ride terbuka atau menunjukkan bahwa Anda online, sedang dalam perjalanan, atau menjalankan argo. Driver mungkin memerlukan \"Selalu\" untuk online di beberapa ponsel.';
+
+  @override
+  String get kAppPermissionsBlockServiceOffTitle => 'Aktifkan Lokasi';
+
+  @override
+  String get kAppPermissionsBlockServiceOffMessage =>
+      'Lokasi dimatikan di ponsel ini.';
+
+  @override
+  String get kAppPermissionsBlockLocationNotAskedTitle => 'Izinkan lokasi';
+
+  @override
+  String get kAppPermissionsBlockLocationNotAskedMessage =>
+      'GET.ride memerlukan lokasi Anda untuk menemukan titik jemput dan driver di dekat Anda.';
+
+  @override
+  String get kAppPermissionsBlockLocationOffTitle =>
+      'Izinkan lokasi di Pengaturan';
+
+  @override
+  String get kAppPermissionsBlockLocationOffMessage =>
+      'Lokasi untuk GET.ride mati. Aktifkan di Pengaturan.';
+
+  @override
+  String get kAppPermissionsBlockAllTheTimeTitle => 'Lokasi sepanjang waktu';
+
+  @override
+  String get kAppPermissionsBlockNotPreciseTitle => 'Lokasi akurat';
+
+  @override
+  String get kAppPermissionsBlockNotPreciseMessage =>
+      'GET.ride hanya diizinkan mengakses perkiraan lokasi Anda, yang bisa berjarak beberapa kilometer dari posisi Anda. Itu terlalu kasar untuk menemukan titik jemput, menampilkan mobil di dekat Anda, atau mengikuti perjalanan. Izinkan lokasi akurat Anda.';
+
+  @override
+  String get kAppPermissionsBlockNotificationsNotAskedTitle =>
+      'Izinkan notifikasi';
+
+  @override
+  String get kAppPermissionsBlockNotificationsNotAskedMessage =>
+      'Agar Anda mendengar permintaan perjalanan, panggilan, dan info perjalanan saat GET.ride tidak sedang dibuka.';
+
+  @override
+  String get kAppPermissionsBlockNotificationsOffTitle => 'Aktifkan notifikasi';
+
+  @override
+  String get kAppPermissionsBlockNotificationsOffMessage =>
+      'Notifikasi untuk GET.ride mati, jadi Anda tidak akan mendengar permintaan perjalanan, panggilan, atau info perjalanan. Aktifkan di Pengaturan.';
+
+  @override
+  String get kAppPermissionsPathIosAlways =>
+      'Pengaturan > GET.ride > Lokasi > Selalu';
+
+  @override
+  String get kAppPermissionsPathAndroidAllTheTime =>
+      'Setelan > Aplikasi > GET.ride > Izin > Lokasi > Izinkan sepanjang waktu';
+
+  @override
+  String get kAppPermissionsPathIosPrecise =>
+      'Pengaturan > GET.ride > Lokasi > Lokasi Akurat';
+
+  @override
+  String get kAppPermissionsPathAndroidPrecise =>
+      'Setelan > Aplikasi > GET.ride > Izin > Lokasi > Gunakan lokasi akurat';
+
+  @override
+  String get kAppPermissionsPathIosNotifications =>
+      'Pengaturan > GET.ride > Notifikasi > Izinkan Notifikasi';
+
+  @override
+  String get kCoinTradeEnterAmount => 'Masukkan jumlah lebih dari 0.';
+
+  @override
+  String get kCoinTradeRateUnavailable =>
+      'Kurs koin tidak tersedia. Coba lagi.';
+
+  @override
+  String get kCoinTradeTooSmall => 'Jumlah terlalu kecil untuk diperdagangkan.';
+
+  @override
+  String get kCoinTradeSupplyCapReached =>
+      'Batas pasokan tercapai — tidak ada lagi GC yang dapat dicetak.';
+
+  @override
+  String kCoinTradeOnlyLeft(String coins) {
+    return 'Hanya tersisa $coins sebelum batas pasokan.';
+  }
+
+  @override
+  String get kCoinTradeNotEnoughWallet => 'Saldo GET.wallet tidak cukup.';
+
+  @override
+  String get kCoinTradeNotEnoughCoin => 'GET.coin tidak cukup untuk dijual.';
+
+  @override
+  String get kCoinTradeSignInAgain =>
+      'Masuk lagi untuk memperdagangkan GET.coin.';
+
+  @override
+  String get kCoinTradeNotSetUp =>
+      'Perdagangan koin belum disiapkan di server ini.';
+
+  @override
+  String get kCoinTradeFailed => 'Perdagangan gagal. Silakan coba lagi.';
+
+  @override
+  String get kEkycStartOff =>
+      'Pemeriksaan identitas tidak tersedia saat ini. Silakan coba lagi nanti.';
+
+  @override
+  String get kEkycSignInAgain => 'Silakan masuk lagi.';
+
+  @override
+  String get kEkycStartFailed =>
+      'Kami tidak dapat memulai pemeriksaan identitas. Periksa koneksi Anda dan coba lagi.';
+
+  @override
+  String get kEkycVerified => 'Identitas terverifikasi.';
+
+  @override
+  String get kEkycBeingReviewed =>
+      'Terima kasih. ID Anda sedang ditinjau; kami akan segera memberi tahu Anda.';
+
+  @override
+  String get kEkycTimedOut =>
+      'Waktu pemeriksaan identitas habis. Silakan mulai lagi.';
+
+  @override
+  String get kEkycNotFinished =>
+      'Pemeriksaan identitas belum selesai. Silakan coba lagi.';
+
+  @override
+  String get kRideCancelDriverTooLong => 'Pengemudi terlalu lama';
+
+  @override
+  String get kRideCancelDriverNotMoving => 'Pengemudi tidak bergerak';
+
+  @override
+  String get kRideCancelWrongCar => 'Mobil tidak sesuai';
+
+  @override
+  String get kRideCancelChangedPlans => 'Rencana saya berubah';
+
+  @override
+  String get kRideCancelBookedByMistake => 'Salah pesan';
+
+  @override
+  String get kRideCancelDriverAskedCancel => 'Driver meminta saya membatalkan';
+
+  @override
+  String get kRideCancelOther => 'Lainnya';
+
+  @override
+  String get kRideCancelDriversTooFar => 'Pengemudi terlalu jauh';
+
+  @override
+  String get kRideCancelHighFares => 'Tarif terlalu mahal';
+
+  @override
+  String get kRideCancelAccidentalRequest => 'Permintaan tidak sengaja';
+
+  @override
+  String get kRideCancelWrongPoints => 'Titik jemput atau tujuan salah';
+
+  @override
+  String get kRideCancelNoOffers => 'Tidak ada penawaran dari driver';
+
+  @override
+  String get kRideCancelBetterAlternative =>
+      'Menemukan alternatif yang lebih baik';
+
+  @override
+  String get kRideCancelPassengerNoShow => 'Penumpang tidak datang';
+
+  @override
+  String get kRideCancelWrongAddress => 'Alamat penjemputan salah';
+
+  @override
+  String get kRideCancelPassengerCancelled => 'Penumpang meminta pembatalan';
+
+  @override
+  String get kRideCancelTrafficTooFar => 'Terlalu jauh / macet parah';
+
+  @override
+  String get kRideCancelVehicleIssue => 'Masalah kendaraan';
+
+  @override
+  String get kRideCancelDriverCancelled =>
+      'Driver Anda membatalkan perjalanan ini.';
+
+  @override
+  String kRideCancelDriverCancelledWhy(String reason) {
+    return 'Driver Anda membatalkan perjalanan ini: $reason';
+  }
+
+  @override
+  String get kRideCancelByYou => 'Dibatalkan oleh Anda';
+
+  @override
+  String get kRideCancelByPassenger => 'Dibatalkan oleh penumpang';
+
+  @override
+  String get kRideCancelByDriver => 'Dibatalkan oleh driver';
+
+  @override
+  String get kRideCancelCancelled => 'Dibatalkan';
+
+  @override
+  String get kRegionServiceSwitchesThisService => 'Layanan ini';
+
+  @override
+  String kRegionServiceSwitchesNotOfferedTitle(String service) {
+    return '$service tidak tersedia di sini';
+  }
+
+  @override
+  String kRegionServiceSwitchesNotOfferedMessage(String service) {
+    return '$service tidak tersedia untuk penjemputan di sini. Pilih layanan lain untuk perjalanan ini.';
+  }
+
+  @override
+  String get kSupportCallSupport => 'Dukungan';
+
+  @override
+  String get kSupportCallCalling => 'Memanggil…';
+
+  @override
+  String get kSupportCallIncoming => 'Panggilan masuk';
+
+  @override
+  String get kSupportCallConnecting => 'Menghubungkan…';
+
+  @override
+  String get kSupportCallDeclined => 'Panggilan ditolak';
+
+  @override
+  String get kSupportCallEnded => 'Panggilan berakhir';
+
+  @override
+  String get kSupportCallNoAnswer => 'Tidak dijawab';
+
+  @override
+  String get kSupportCallMissed => 'Panggilan tak terjawab';
+
+  @override
+  String get kSupportCallCancelled => 'Panggilan dibatalkan';
+
+  @override
+  String get kWalletHistoryCatRide => 'Perjalanan';
+
+  @override
+  String get kWalletHistoryCatReward => 'Hadiah';
+
+  @override
+  String get kWalletHistoryCatReferral => 'Referal';
+
+  @override
+  String get kWalletHistoryCatTransfer => 'Transfer';
+
+  @override
+  String get kWalletHistoryCatReload => 'Isi ulang';
+
+  @override
+  String get kWalletHistoryCatRefund => 'Pengembalian dana';
+
+  @override
+  String get kWalletHistoryCatOther => 'Lainnya';
+
+  @override
+  String get kWalletHistoryTopup => 'Isi Ulang Dompet';
+
+  @override
+  String get kWalletHistoryRechargeIn => 'Isi ulang diterima';
+
+  @override
+  String get kWalletHistoryRechargeOut => 'Isi ulang ke GET.credit';
+
+  @override
+  String get kWalletHistoryPayment => 'Pembayaran';
+
+  @override
+  String get kWalletHistoryCommission => 'Komisi';
+
+  @override
+  String get kWalletHistoryRefund => 'Pengembalian dana';
+
+  @override
+  String get kWalletHistoryReward => 'Hadiah Perjalanan';
+
+  @override
+  String get kWalletHistoryRedeem => 'Dibayar dengan GET.coin';
+
+  @override
+  String get kWalletHistoryTransferOut => 'Transfer Terkirim';
+
+  @override
+  String get kWalletHistoryTransferIn => 'Transfer Diterima';
+
+  @override
+  String get kWalletHistoryReferral => 'Bonus Referral';
+
+  @override
+  String get kWalletHistoryAdjustment => 'Penyesuaian';
+
+  @override
+  String get kWalletHistoryMethodWallet => 'Saldo Dompet';
+
+  @override
+  String get kWalletHistoryMethodQr => 'Pembayaran QR';
+
+  @override
+  String get kWalletHistoryMethodCoinTrade => 'Perdagangan GET.coin';
+
+  @override
+  String get kWalletHistoryMethodRideFare => 'Tarif perjalanan';
+
+  @override
+  String get kWalletHistoryThisMonth => 'Bulan Ini';
+
+  @override
+  String get kWalletHistoryLastMonth => 'Bulan Lalu';
+
+  @override
+  String get kDeliveryAddonsCoverNotOffered =>
+      'Perlindungan paket tidak tersedia di sini.';
+
+  @override
+  String get kDeliveryAddonsCoverEnterValue =>
+      'Masukkan nilai barang Anda untuk melindunginya.';
+
+  @override
+  String kDeliveryAddonsCoverMax(String amount) {
+    return 'Perlindungan paket maksimal $amount di sini.';
+  }
+
+  @override
+  String get kDeliveryAddonsRoundTripNotOffered =>
+      'Pulang-pergi tidak tersedia di sini.';
+
+  @override
+  String get kDeliveryAddonsStairsFreightOnly => 'Tangga hanya untuk Kargo.';
+
+  @override
+  String get kDeliveryAddonsStairsNotOffered =>
+      'Tangga tidak tersedia di sini.';
+
+  @override
+  String kDeliveryAddonsStairsMaxFloors(String floors) {
+    return 'Maksimal $floors lantai tanpa lift di setiap ujung di sini.';
+  }
+
+  @override
+  String kDeliveryAddonsStairsNeedHelper(String floors) {
+    return 'Mulai $floors lantai tanpa lift, tambahkan helper.';
+  }
+
+  @override
+  String get kDeliveryAddonsColdFreightOnly =>
+      'Truk berpendingin hanya untuk Kargo.';
+
+  @override
+  String get kDeliveryAddonsColdNotOffered =>
+      'Truk berpendingin tidak tersedia di sini.';
+
+  @override
+  String get kDeliveryAddonsColdLevelNotOffered =>
+      'Suhu tersebut tidak tersedia di sini.';
+
+  @override
+  String get kDeliveryAddonsColdNeedsVehicle =>
+      'Pilih kendaraan berpendingin untuk truk berpendingin.';
+
+  @override
+  String get kDeliveryAddonsCodCourierOnly =>
+      'Bayar di tempat untuk barang hanya untuk Kurir.';
+
+  @override
+  String get kDeliveryAddonsCodNotOffered =>
+      'Bayar di tempat tidak tersedia di sini.';
+
+  @override
+  String get kDeliveryAddonsCodEnterCash =>
+      'Masukkan uang tunai yang ditagih kurir untuk barang tersebut.';
+
+  @override
+  String kDeliveryAddonsCodMax(String amount) {
+    return 'Bayar di tempat maksimal $amount per paket di sini.';
+  }
+
+  @override
+  String kDeliveryAddonsCoverNote(String pct, String min, String max) {
+    return '$pct% dari nilai yang dinyatakan, min. $min, maks. $max';
+  }
+
+  @override
+  String kDeliveryAddonsCodNote(String pct, String min) {
+    return 'Penerima membayar driver; dana masuk ke GET.wallet Anda dikurangi $pct% (min. $min)';
+  }
+
+  @override
+  String kDeliveryAddonsRoundTripOff(String pct) {
+    return 'Diskon $pct% dari perjalanan pergi';
+  }
+
+  @override
+  String get kDeliveryAddonsRoundTripFullFare =>
+      'dengan tarif perjalanan pergi';
+
+  @override
+  String kDeliveryAddonsRoundTripNote(String price) {
+    return 'Kembali ke titik jemput setelah titik antar, $price. Misalnya, mengembalikan peti kosong atau dokumen yang sudah ditandatangani';
+  }
+
+  @override
+  String kDeliveryAddonsReturnWait(String minutes) {
+    return 'Menunggu di titik antar, $minutes menit pertama gratis';
+  }
+
+  @override
+  String kDeliveryAddonsReturnWaitRule(String amount, String minutes) {
+    return 'lalu $amount per menit, maks. $minutes menit';
+  }
+
+  @override
+  String get kDeliveryAddonsReturnWaitFree => 'setelahnya gratis';
+
+  @override
+  String kDeliveryAddonsReturnLegOff(String pct) {
+    return 'Perjalanan pulang (diskon $pct%)';
+  }
+
+  @override
+  String get kDeliveryAddonsReturnLeg => 'Perjalanan pulang';
+
+  @override
+  String kDeliveryAddonsCodPays(String amount) {
+    return 'COD: penerima membayar $amount';
+  }
+
+  @override
+  String kDeliveryAddonsCodToYou(String amount) {
+    return 'ke Anda, dikurangi $amount';
+  }
+
+  @override
+  String get kDeliveryAddonsClaimEnterAmount => 'Masukkan jumlah yang diklaim.';
+
+  @override
+  String kDeliveryAddonsClaimUpTo(String amount) {
+    return 'Klaim hingga nilai yang dinyatakan, $amount.';
+  }
+
+  @override
+  String get kDeliveryAddonsClaimSayWhat => 'Jelaskan apa yang terjadi.';
+
+  @override
+  String get kDeliveryAddonsClaimApproved => 'Disetujui';
+
+  @override
+  String get kDeliveryAddonsClaimRejected => 'Tidak disetujui';
+
+  @override
+  String get kDeliveryAddonsClaimWaiting => 'Menunggu keputusan';
+
+  @override
+  String get kTripCardActionCall => 'Telepon';
+
+  @override
+  String get kTripCardActionChat => 'Chat';
+
+  @override
+  String get kTripCardActionShare => 'Bagikan perjalanan';
+
+  @override
+  String get kTripCardActionSos => 'SOS';
+
+  @override
+  String get kTripCardActionCancel => 'Batal';
+
+  @override
+  String get kTripCardActionRate => 'Beri nilai';
+
+  @override
+  String get kTripCardParcel => 'Paket';
+
+  @override
+  String get kTripCardParcelSmall => 'Paket kecil';
+
+  @override
+  String get kTripCardParcelMedium => 'Paket sedang';
+
+  @override
+  String get kTripCardParcelLarge => 'Paket besar';
+
+  @override
+  String kTripCardMinutes(String minutes) {
+    return '$minutes mnt';
+  }
+
+  @override
+  String kTripCardKmLeft(String distance) {
+    return 'Sisa $distance';
+  }
+
+  @override
+  String get kTripCardYourDriver => 'Driver Anda';
+
+  @override
+  String get kTripCardPassenger => 'Penumpang';
+
+  @override
+  String kTripCardRoute(String pickup, String drop) {
+    return '$pickup ke $drop';
+  }
+
+  @override
+  String get kTripCardOnTheWay => 'Dalam perjalanan';
+
+  @override
+  String kTripCardDrvPickUp(String rider) {
+    return 'Jemput $rider';
+  }
+
+  @override
+  String kTripCardDrvPickUpIn(String rider, String minutes) {
+    return 'Jemput $rider dalam $minutes mnt';
+  }
+
+  @override
+  String get kTripCardDrvCollectParcel => 'Ambil paket';
+
+  @override
+  String kTripCardDrvCollectParcelIn(String minutes) {
+    return 'Ambil paket dalam $minutes mnt';
+  }
+
+  @override
+  String get kTripCardDrvGoToLoading => 'Menuju titik muat';
+
+  @override
+  String kTripCardDrvLoadingIn(String minutes) {
+    return 'Titik muat dalam $minutes mnt';
+  }
+
+  @override
+  String get kTripCardWaiting => 'Menunggu';
+
+  @override
+  String kTripCardDrvWaitingFor(String rider) {
+    return 'Menunggu $rider';
+  }
+
+  @override
+  String kTripCardDrvCollectFrom(String rider) {
+    return 'Ambil paket dari $rider';
+  }
+
+  @override
+  String get kTripCardDrvLoadingCargo => 'Memuat kargo';
+
+  @override
+  String kTripCardDrvAt(String place) {
+    return 'Di $place';
+  }
+
+  @override
+  String get kTripCardOnTrip => 'Dalam perjalanan';
+
+  @override
+  String get kTripCardDrvToDropOff => 'Menuju titik antar';
+
+  @override
+  String get kTripCardDrvToDeliver => 'Menuju lokasi pengantaran';
+
+  @override
+  String kTripCardDrvDropOffAt(String time) {
+    return 'Tiba di titik antar pukul $time';
+  }
+
+  @override
+  String kTripCardDrvDeliveryAt(String time) {
+    return 'Diantar pukul $time';
+  }
+
+  @override
+  String get kTripCardDone => 'Selesai';
+
+  @override
+  String get kTripCardDrvTripComplete => 'Perjalanan selesai';
+
+  @override
+  String get kTripCardParcelDelivered => 'Paket terkirim';
+
+  @override
+  String get kTripCardCargoDelivered => 'Kargo terkirim';
+
+  @override
+  String get kTripCardFinding => 'Mencari';
+
+  @override
+  String get kTripCardLookingDriver => 'Mencari driver';
+
+  @override
+  String get kTripCardLookingCourier => 'Mencari kurir';
+
+  @override
+  String get kTripCardLookingVan => 'Mencari van atau truk';
+
+  @override
+  String get kTripCardFreight => 'Kargo';
+
+  @override
+  String get kTripCardRide => 'Perjalanan';
+
+  @override
+  String get kTripCardOffersHere => 'Penawaran akan muncul di sini';
+
+  @override
+  String kTripCardDriverOnTheWay(String driver) {
+    return '$driver sedang dalam perjalanan';
+  }
+
+  @override
+  String kTripCardDriverMinAway(String driver, String minutes) {
+    return '$driver $minutes mnt lagi';
+  }
+
+  @override
+  String kTripCardDriverComingParcel(String driver) {
+    return '$driver datang mengambil paket';
+  }
+
+  @override
+  String kTripCardDriverPicksUpIn(String driver, String minutes) {
+    return '$driver menjemput dalam $minutes mnt';
+  }
+
+  @override
+  String kTripCardDriverComingLoad(String driver) {
+    return '$driver datang untuk memuat';
+  }
+
+  @override
+  String kTripCardDriverLoadsIn(String driver, String minutes) {
+    return '$driver memuat dalam $minutes mnt';
+  }
+
+  @override
+  String get kTripCardArrived => 'Tiba';
+
+  @override
+  String get kTripCardHere => 'Tiba';
+
+  @override
+  String kTripCardDriverArrived(String driver) {
+    return '$driver sudah tiba';
+  }
+
+  @override
+  String get kTripCardArrivedEmphasis => 'sudah tiba';
+
+  @override
+  String kTripCardMeetAt(String place) {
+    return 'Bertemu di $place';
+  }
+
+  @override
+  String kTripCardDriverAtPickup(String driver) {
+    return '$driver ada di titik jemput';
+  }
+
+  @override
+  String get kTripCardAtPickupEmphasis => 'di titik jemput';
+
+  @override
+  String get kTripCardHandOver => 'Serahkan paket';
+
+  @override
+  String get kTripCardLoading => 'Memuat';
+
+  @override
+  String get kTripCardLoad => 'Muat';
+
+  @override
+  String get kTripCardLoadingYourCargo => 'Memuat kargo Anda';
+
+  @override
+  String kTripCardDriverAtLoading(String driver) {
+    return '$driver ada di titik muat';
+  }
+
+  @override
+  String get kTripCardYouOnYourWay => 'Anda dalam perjalanan';
+
+  @override
+  String kTripCardYouArriveAt(String time) {
+    return 'Anda akan tiba pukul $time';
+  }
+
+  @override
+  String get kTripCardShareTrip => 'Bagikan perjalanan Anda';
+
+  @override
+  String get kTripCardFamilyFollow =>
+      'Family dapat mengikuti Anda secara langsung';
+
+  @override
+  String get kTripCardOnWay => 'Jalan';
+
+  @override
+  String get kTripCardParcelOnTheWay => 'Paket dalam perjalanan';
+
+  @override
+  String kTripCardDeliversAt(String time) {
+    return 'Diantar pukul $time';
+  }
+
+  @override
+  String get kTripCardParcelPickedUp => 'Paket sudah diambil';
+
+  @override
+  String kTripCardParcelPickedUpAt(String time) {
+    return 'Paket diambil pukul $time';
+  }
+
+  @override
+  String get kTripCardCargoOnTheWay => 'Kargo dalam perjalanan';
+
+  @override
+  String kTripCardArrivesAt(String time) {
+    return 'Tiba pukul $time';
+  }
+
+  @override
+  String get kTripCardYouArrived => 'Anda sudah tiba';
+
+  @override
+  String get kTripCardHowWasRide => 'Bagaimana perjalanan Anda?';
+
+  @override
+  String kTripCardTapToRate(String driver) {
+    return 'Ketuk untuk menilai $driver';
+  }
+
+  @override
+  String get kTripCardDelivered => 'Terkirim';
+
+  @override
+  String kTripCardReceivedBy(String name) {
+    return 'Diterima oleh $name';
+  }
+
+  @override
+  String get kTripCardHowWasDelivery => 'Bagaimana pengantarannya?';
+
+  @override
+  String get kTripCardHowWasMove => 'Bagaimana pindahannya?';
+
+  @override
+  String kLiveEtaArrivingNarrow(String minutes, String distance) {
+    return 'Tiba dalam $minutes mnt · $distance';
+  }
+
+  @override
+  String kLiveEtaTripNarrow(String minutes, String distance) {
+    return '$minutes mnt · $distance';
+  }
+
+  @override
+  String kLiveEtaArriving(String minutes, String time, String distance) {
+    return 'Tiba dalam $minutes mnt · $time · $distance';
+  }
+
+  @override
+  String kLiveEtaTrip(String time, String minutes, String distance) {
+    return 'Tiba pukul $time · $minutes mnt · $distance';
+  }
+
+  @override
+  String get kSigninChecksRoleStandAdmin => 'admin pangkalan';
+
+  @override
+  String get kSigninChecksRoleFleetOwner => 'pemilik armada';
+
+  @override
+  String get kSigninChecksRoleStandStaff => 'staf pangkalan';
+
+  @override
+  String get kSigninChecksRoleDispatch => 'petugas dispatch';
+
+  @override
+  String get kSigninChecksLineId => 'ID';
+
+  @override
+  String get kSigninChecksLinePhoto => 'Foto';
+
+  @override
+  String get kSigninChecksStateApproved => 'Disetujui';
+
+  @override
+  String get kSigninChecksStateWaiting => 'Menunggu peninjauan';
+
+  @override
+  String get kSigninChecksStateNotSent => 'Belum dikirim';
+
+  @override
+  String get kSigninChecksStateReceived => 'Diterima';
+
+  @override
+  String get kSigninChecksStateNotAccepted => 'Tidak diterima';
+
+  @override
+  String get kSigninChecksRejectBlurry => 'Foto buram';
+
+  @override
+  String get kSigninChecksRejectFaceUnclear => 'Wajah tidak jelas';
+
+  @override
+  String get kSigninChecksRejectNameMismatch => 'Nama tidak sesuai';
+
+  @override
+  String get kSigninChecksRejectExpired => 'Kedaluwarsa';
+
+  @override
+  String get kSigninChecksRejectWrongDocument => 'Dokumen salah';
+
+  @override
+  String get kSigninChecksRejectOther => 'Lainnya';
+
+  @override
+  String get kSigninChecksRejectDuplicateId => 'ID ada di akun lain';
+
+  @override
+  String get kSigninChecksRejectDuplicateFace => 'Wajah ada di akun lain';
+
+  @override
+  String get kObdPidRpm => 'RPM mesin';
+
+  @override
+  String get kObdPidSpeed => 'Kecepatan kendaraan';
+
+  @override
+  String get kObdPidCoolantTemp => 'Suhu pendingin';
+
+  @override
+  String get kObdPidEngineLoad => 'Beban mesin';
+
+  @override
+  String get kObdPidThrottle => 'Katup gas';
+
+  @override
+  String get kObdPidFuelLevel => 'Level bahan bakar';
+
+  @override
+  String get kObdPidModuleVoltage => 'Tegangan aki / ECU';
+
+  @override
+  String get kObdPidIntakeTemp => 'Suhu udara masuk';
+
+  @override
+  String get kObdPidOdometer => 'Odometer';
+
+  @override
+  String get kObdVehicleSilent =>
+      'Pembaca sudah terhubung, tetapi kendaraan tidak merespons OBD-II standar. Sebagian besar mobil listrik tidak merespons: mereka menyimpan data baterai, jarak tempuh, dan odometer dalam data khusus pabrikannya sendiri. Pada mobil bermesin, nyalakan kontak (atau setel mobil ke Ready) dan kendaraan akan mulai merespons.';
+
+  @override
+  String get kEvProfileSignalSoc => 'Baterai';
+
+  @override
+  String get kEvProfileSignalRange => 'Jarak tempuh';
+
+  @override
+  String get kEvProfileSignalOdometer => 'Odometer';
+
+  @override
+  String get kEvProfileSignalSoh => 'Kesehatan baterai';
+
+  @override
+  String get kEvProfileSignalAuxVoltage => 'Aki 12 V';
+
+  @override
+  String get kEvProfileSignalCharging => 'Mengisi daya';
+
+  @override
+  String get kEvProfileSignalSpeed => 'Kecepatan';
+
+  @override
+  String get kEvProfileSignalBatteryTemp => 'Suhu baterai';
+
+  @override
+  String get kEvProfileSignalHvVoltage => 'Baterai tegangan tinggi';
+
+  @override
+  String get kEvProfileSignalHvCurrent => 'Arus baterai';
+
+  @override
+  String get kEvProfileYes => 'Ya';
+
+  @override
+  String get kEvProfileNo => 'Tidak';
+
+  @override
+  String get kVehicleInfoIdVin => 'Nomor rangka (VIN)';
+
+  @override
+  String get kVehicleInfoIdCalibrationId => 'ID kalibrasi';
+
+  @override
+  String get kVehicleInfoIdCvn => 'Nomor verifikasi kalibrasi';
+
+  @override
+  String get kVehicleInfoIdEcuName => 'Nama ECU';
+
+  @override
+  String get kVehicleInfoCountryChina => 'Tiongkok';
+
+  @override
+  String get kVehicleInfoCountryFrance => 'Prancis';
+
+  @override
+  String get kVehicleInfoCountryGermany => 'Jerman';
+
+  @override
+  String get kVehicleInfoCountryIndonesia => 'Indonesia';
+
+  @override
+  String get kVehicleInfoCountryItaly => 'Italia';
+
+  @override
+  String get kVehicleInfoCountryJapan => 'Jepang';
+
+  @override
+  String get kVehicleInfoCountryMalaysia => 'Malaysia';
+
+  @override
+  String get kVehicleInfoCountrySouthKorea => 'Korea Selatan';
+
+  @override
+  String get kVehicleInfoCountryThailand => 'Thailand';
+
+  @override
+  String get kVehicleInfoCountryUnitedKingdom => 'Inggris';
+
+  @override
+  String get kVehicleInfoCountryUnitedStates => 'Amerika Serikat';
+
+  @override
+  String get kVehicleInfoDtcStored => 'Kode tersimpan';
+
+  @override
+  String get kVehicleInfoDtcStoredHint =>
+      'Kerusakan yang terkonfirmasi — inilah yang menyalakan lampu check engine.';
+
+  @override
+  String get kVehicleInfoDtcPending => 'Kode tertunda';
+
+  @override
+  String get kVehicleInfoDtcPendingHint =>
+      'Terdeteksi sekali dan belum terkonfirmasi. Kode akan hilang sendiri jika kerusakan tidak terulang.';
+
+  @override
+  String get kVehicleInfoDtcPermanent => 'Kode permanen';
+
+  @override
+  String get kVehicleInfoDtcPermanentHint =>
+      'Tidak dapat dihapus oleh alat pemindai — kendaraan menghapusnya sendiri setelah perbaikan terverifikasi.';
+
+  @override
+  String get kVehicleInfoSystemPowertrain => 'Sistem penggerak';
+
+  @override
+  String get kVehicleInfoSystemChassis => 'Sasis';
+
+  @override
+  String get kVehicleInfoSystemBody => 'Bodi';
+
+  @override
+  String get kVehicleInfoSystemNetwork => 'Jaringan';
+
+  @override
+  String get kVehicleInfoSystemUnknown => 'Sistem tidak dikenal';
+
+  @override
+  String get kVehicleInfoAreaFuelAirAux =>
+      'Pengukuran bahan bakar dan udara, kontrol emisi tambahan';
+
+  @override
+  String get kVehicleInfoAreaFuelAir => 'Pengukuran bahan bakar dan udara';
+
+  @override
+  String get kVehicleInfoAreaFuelAirInjector =>
+      'Pengukuran bahan bakar dan udara — sirkuit injektor';
+
+  @override
+  String get kVehicleInfoAreaIgnition => 'Sistem pengapian atau misfire';
+
+  @override
+  String get kVehicleInfoAreaAuxEmission => 'Kontrol emisi tambahan';
+
+  @override
+  String get kVehicleInfoAreaSpeedIdle =>
+      'Kecepatan kendaraan, kontrol idle, input tambahan';
+
+  @override
+  String get kVehicleInfoAreaComputerOutput => 'Sirkuit output komputer';
+
+  @override
+  String get kVehicleInfoAreaTransmission => 'Transmisi';
+
+  @override
+  String get kVehicleInfoAreaTransmissionModule => 'Transmisi / modul kontrol';
+
+  @override
+  String get kVehicleInfoScopeGeneric => 'generik (SAE)';
+
+  @override
+  String get kVehicleInfoScopeMaker => 'khusus pabrikan';
+
+  @override
+  String get kVehicleInfoMonitorMisfire => 'Salah pengapian';
+
+  @override
+  String get kVehicleInfoMonitorFuelSystem => 'Sistem bahan bakar';
+
+  @override
+  String get kVehicleInfoMonitorComponents => 'Komponen';
+
+  @override
+  String get kVehicleInfoMonitorCatalyst => 'Katalis';
+
+  @override
+  String get kVehicleInfoMonitorHeatedCatalyst => 'Katalis berpemanas';
+
+  @override
+  String get kVehicleInfoMonitorEvap => 'Sistem evaporasi';
+
+  @override
+  String get kVehicleInfoMonitorSecondaryAir => 'Sistem udara sekunder';
+
+  @override
+  String get kVehicleInfoMonitorAcRefrigerant => 'Refrigeran AC';
+
+  @override
+  String get kVehicleInfoMonitorOxygenSensor => 'Sensor oksigen';
+
+  @override
+  String get kVehicleInfoMonitorOxygenSensorHeater => 'Pemanas sensor oksigen';
+
+  @override
+  String get kVehicleInfoMonitorEgr => 'Sistem EGR';
+
+  @override
+  String get kVehicleInfoMonitorNmhcCatalyst => 'Katalis NMHC';
+
+  @override
+  String get kVehicleInfoMonitorNoxAftertreatment =>
+      'Pengolahan akhir NOx / SCR';
+
+  @override
+  String get kVehicleInfoMonitorBoostPressure => 'Tekanan boost';
+
+  @override
+  String get kVehicleInfoMonitorExhaustGasSensor => 'Sensor gas buang';
+
+  @override
+  String get kVehicleInfoMonitorPmFilter => 'Filter partikulat';
+
+  @override
+  String get kVehicleInfoMonitorEgrVvt => 'EGR dan VVT';
+
+  @override
+  String get kVehicleInfoProbeFirmware => 'Firmware adaptor';
+
+  @override
+  String get kVehicleInfoProbeDeviceDescription => 'Deskripsi perangkat';
+
+  @override
+  String get kVehicleInfoProbeBatteryVoltage => 'Tegangan aki (adaptor)';
+
+  @override
+  String get kVehicleInfoProbeProtocol => 'Protokol';
+
+  @override
+  String get kVehicleInfoWriteClearDtcLabel => 'Hapus kode kerusakan';
+
+  @override
+  String get kVehicleInfoWriteClearDtcDescription =>
+      'Mode 04 — menghapus kode kerusakan tersimpan dan tertunda, mematikan lampu check engine, dan mereset monitor kesiapan.';
+
+  @override
+  String get kVehicleInfoWriteClearDtcWarningTitle =>
+      'Hapus kode kerusakan diagnostik?';
+
+  @override
+  String get kVehicleInfoWriteClearDtcWarningBody =>
+      'Ini menulis ke ECU kendaraan Anda. Kode kerusakan tersimpan dan tertunda akan dihapus, lampu check engine dimatikan, dan setiap monitor kesiapan direset ke \"belum siap\".\n\nKerusakan yang mendasarinya tidak diperbaiki — jika masih ada, kodenya akan muncul lagi. Penghapusan juga menghapus data kesiapan emisi, sehingga kendaraan bisa gagal dalam inspeksi sampai menyelesaikan satu siklus berkendara penuh.\n\nLakukan ini hanya saat mesin mati dan kendaraan diam.';
+
+  @override
+  String get kVehicleInfoWriteClearDtcConfirmLabel => 'Hapus kode';
+
+  @override
+  String get kVehicleInfoWriteSetProtocolLabel => 'Atur protokol CAN';
+
+  @override
+  String get kVehicleInfoWriteSetProtocolDescription =>
+      'Mengunci adaptor ke protokol OBD-II tertentu alih-alih mendeteksinya otomatis. Berguna saat kendaraan memilih protokol yang salah.';
+
+  @override
+  String get kVehicleInfoWriteSetProtocolWarningTitle =>
+      'Ubah protokol adaptor?';
+
+  @override
+  String get kVehicleInfoWriteSetProtocolWarningBody =>
+      'Ini mengatur ulang pembaca, bukan kendaraan. Koneksi langsung terputus selama negosiasi ulang, dan memilih protokol yang tidak didukung kendaraan Anda berarti tidak ada data sama sekali sampai Anda mengembalikannya ke otomatis.';
+
+  @override
+  String get kVehicleInfoWriteSetProtocolConfirmLabel => 'Atur protokol';
+
+  @override
+  String get kVehicleInfoWriteResetAdapterLabel => 'Reset pembaca';
+
+  @override
+  String get kVehicleInfoWriteResetAdapterDescription =>
+      'Mengirim ATZ — reset penuh adaptor, seolah-olah dicabut lalu dipasang kembali. Tidak memengaruhi kendaraan.';
+
+  @override
+  String get kVehicleInfoWriteResetAdapterWarningTitle => 'Reset pembaca?';
+
+  @override
+  String get kVehicleInfoWriteResetAdapterWarningBody =>
+      'Adaptor akan memulai ulang dan koneksi terputus. Tidak ada yang ditulis ke kendaraan. Aplikasi akan terhubung kembali setelahnya, yang memakan waktu beberapa detik.';
+
+  @override
+  String get kVehicleInfoWriteResetAdapterConfirmLabel => 'Reset pembaca';
+
+  @override
+  String get kVehicleInfoWriteRawCommandLabel => 'Kirim perintah mentah';
+
+  @override
+  String get kVehicleInfoWriteRawCommandDescription =>
+      'Mengirim perintah melalui pembaca: perintah AT ditujukan ke pembaca itu sendiri, perintah layanan OBD-II diteruskan ke ECU mobil. Untuk mendiagnosis pembaca yang bermasalah, atau untuk perintah khusus kendaraan yang sudah Anda ketahui.';
+
+  @override
+  String get kVehicleInfoWriteRawCommandWarningTitle =>
+      'Kirim perintah mentah?';
+
+  @override
+  String get kVehicleInfoWriteRawCommandWarningBody =>
+      'Perintah mentah diteruskan ke adaptor, dan perintah layanan OBD-II diteruskan ke ECU kendaraan Anda, tanpa diperiksa.\n\nPerintah yang salah ketik biasanya tidak berbahaya — adaptor menjawab \"?\" — tetapi layanan penulisan (04, 08, 2F, 31, 3E, dan rentang khusus pabrikan) dapat mengubah cara kendaraan berjalan, menghapus data yang tidak dapat dipulihkan, atau membuat modul tetap dalam mode diagnostik sampai dayanya dimatikan dan dinyalakan kembali.\n\nKirim hanya perintah yang Anda pahami, saat kendaraan diam.';
+
+  @override
+  String get kVehicleInfoWriteRawCommandConfirmLabel => 'Kirim perintah';
+
+  @override
+  String get kVehicleInfoWriteNeedReader =>
+      'Hubungkan pembaca OBD-II terlebih dahulu.';
+
+  @override
+  String get kVehicleInfoWriteDemo =>
+      'Mode Demo adalah data virtual — tidak ada yang dapat ditulis ke kendaraan.';
+
+  @override
+  String get kVehicleInfoWriteStopFirst =>
+      'Hentikan kendaraan sebelum menulis ke kendaraan.';
+
+  @override
+  String get kVehicleInfoWriteNoMode04 =>
+      'Kendaraan ini tidak melaporkan dukungan mode 04 (hapus kode).';
+
+  @override
+  String get kVehicleInfoRawEnter => 'Masukkan perintah.';
+
+  @override
+  String get kVehicleInfoRawTooLong => 'Perintah maksimal 24 karakter.';
+
+  @override
+  String get kVehicleInfoRawChars =>
+      'Hanya huruf, angka, dan @ yang valid dalam perintah ELM327.';
+
+  @override
+  String get kVehicleInfoRawWholeBytes =>
+      'Permintaan OBD-II berupa byte utuh — gunakan jumlah digit heksadesimal yang genap.';
+
+  @override
+  String get kVehicleInfoRawHex =>
+      'Permintaan OBD-II berupa heksadesimal. Perintah adaptor diawali dengan AT.';
+
+  @override
+  String get kAiPortraitFaceMessage =>
+      'Wajah Anda tetap seperti di foto terverifikasi Anda. Mintalah perubahan pakaian, latar belakang, atau framing saja.';
+
+  @override
+  String kAiPortraitCommentTooLong(String max) {
+    return 'Komentar Anda harus kurang dari $max karakter.';
+  }
+
+  @override
+  String get kAiPortraitBeingMadeHere =>
+      'Foto baru Anda sedang dibuat. Foto akan muncul di sini setelah siap.';
+
+  @override
+  String get kAiPortraitFaceChanged =>
+      'Foto baru tidak mempertahankan wajah Anda apa adanya, jadi foto Anda tetap sama.';
+
+  @override
+  String get kAiPortraitFailed =>
+      'Foto baru tidak dapat dibuat. Coba lagi nanti.';
+
+  @override
+  String kAiPortraitAskAgainWhen(String when) {
+    return 'Anda dapat meminta foto baru lagi $when.';
+  }
+
+  @override
+  String kAiPortraitInHour(String count) {
+    return 'dalam $count jam';
+  }
+
+  @override
+  String kAiPortraitInHours(String count) {
+    return 'dalam $count jam';
+  }
+
+  @override
+  String get kAiPortraitInAMinute => 'dalam semenit';
+
+  @override
+  String kAiPortraitInMinutes(String count) {
+    return 'dalam $count menit';
+  }
+
+  @override
+  String get kAiPortraitOncePerDay =>
+      'Anda dapat meminta foto baru sekali setiap 24 jam.';
+
+  @override
+  String kAiPortraitWaitTryAgain(String when) {
+    return 'Anda dapat meminta foto baru sekali setiap 24 jam. Coba lagi $when.';
+  }
+
+  @override
+  String get kAiPortraitBusy =>
+      'Foto baru Anda sedang dibuat. Foto akan muncul di profil Anda setelah siap.';
+
+  @override
+  String get kAiPortraitNotReady =>
+      'Foto Anda dibuat setelah pemeriksaan identitas Anda disetujui.';
+
+  @override
+  String get kAiPortraitOff => 'Foto baru tidak tersedia saat ini.';
+
+  @override
+  String get kCityToCitySeatsParcelSmall => 'Kecil';
+
+  @override
+  String get kCityToCitySeatsParcelMedium => 'Sedang';
+
+  @override
+  String get kCityToCitySeatsParcelLarge => 'Besar';
+
+  @override
+  String get kCityToCitySeatsParcelSmallHint =>
+      'Muat di pangkuan: amplop atau kotak sepatu';
+
+  @override
+  String get kCityToCitySeatsParcelMediumHint => 'Tas kabin';
+
+  @override
+  String get kCityToCitySeatsParcelLargeHint => 'Koper';
+
+  @override
+  String kCityToCitySeatsMinutes(String minutes) {
+    return '$minutes mnt';
+  }
+
+  @override
+  String kCityToCitySeatsHours(String hours) {
+    return '$hours j';
+  }
+
+  @override
+  String kCityToCitySeatsHoursMinutes(String hours, String minutes) {
+    return '$hours j $minutes mnt';
+  }
+
+  @override
+  String get kCityToCitySeatsFixedPrice =>
+      'Rute ini memiliki harga kursi tetap.';
+
+  @override
+  String kCityToCitySeatsAtLeast(String amount) {
+    return 'Harga kursi minimal $amount.';
+  }
+
+  @override
+  String kCityToCitySeatsAtMost(String amount) {
+    return 'Harga kursi maksimal $amount.';
+  }
+
+  @override
+  String get kCityToCitySeatsHintFixed =>
+      'Ditetapkan oleh GET.ride untuk rute ini';
+
+  @override
+  String get kCityToCitySeatsHintFree =>
+      'Harga bebas; penumpang melihatnya sebelum memesan';
+
+  @override
+  String kCityToCitySeatsHintRange(String low, String high) {
+    return 'Diizinkan $low hingga $high per kursi (rentang admin)';
+  }
+
+  @override
+  String kCityToCitySeatsDoorLine(String km, String perKm) {
+    return 'Jemput di depan pintu dalam radius $km km (+ $perKm per km)';
+  }
+
+  @override
+  String get kCityToCitySeatsOnce => 'Sekali';
+
+  @override
+  String get kCityToCitySeatsEveryDay => 'Setiap hari';
+
+  @override
+  String get kCityToCitySeatsWeekdays => 'Hari kerja';
+
+  @override
+  String get kCityToCitySeatsEveryWeek => 'Setiap minggu';
+
+  @override
+  String get kCityToCitySeatsRepeatEveryDay => 'Ulangi setiap hari';
+
+  @override
+  String get kCityToCitySeatsRepeatWeekdays => 'Ulangi pada hari kerja';
+
+  @override
+  String kCityToCitySeatsRepeatEveryWeekday(String weekday) {
+    return 'Ulangi setiap $weekday';
+  }
+
+  @override
+  String kCityToCitySeatsEveryWeekday(String weekday) {
+    return 'Setiap $weekday';
+  }
+
+  @override
+  String get kCityToCitySeatsOnlyApproved =>
+      'Hanya driver yang disetujui yang dapat memposting perjalanan.';
+
+  @override
+  String get kCityToCitySeatsNotOffered =>
+      'Perjalanan per kursi belum tersedia dari sini.';
+
+  @override
+  String get kCityToCitySeatsCantTakeRoute =>
+      'Anda belum dapat mengambil rute ini.';
+
+  @override
+  String kCityToCitySeatsEarnLine(String seats, String price, String total) {
+    return '$seats x $price = $total';
+  }
+
+  @override
+  String get kCityToCitySeatsCommissionOff =>
+      'Komisi City to City dipotong dari pembayaran penumpang.';
+
+  @override
+  String kCityToCitySeatsYouKeep(String amount, String pct) {
+    return 'Anda menerima $amount setelah komisi City to City $pct%.';
+  }
+
+  @override
+  String kCityToCitySeatsPostOne(String seats) {
+    return 'Posting perjalanan dengan $seats kursi';
+  }
+
+  @override
+  String kCityToCitySeatsPostMany(String seats) {
+    return 'Posting perjalanan dengan $seats kursi';
+  }
+
+  @override
+  String kCityToCitySeatsPostTrips(String button, String trips) {
+    return '$button ($trips perjalanan)';
+  }
+
+  @override
+  String get kCityToCitySeatsStatusPosted => 'Diposting';
+
+  @override
+  String get kCityToCitySeatsStatusOnTrip => 'Dalam perjalanan';
+
+  @override
+  String get kCityToCitySeatsStatusDone => 'Selesai';
+
+  @override
+  String get kCityToCitySeatsStatusCancelled => 'Dibatalkan';
+
+  @override
+  String kCityToCitySeatsRoute(String from, String to) {
+    return '$from ke $to';
+  }
+
+  @override
+  String kCityToCitySeatsSizeParcel(String size) {
+    return 'paket $size';
+  }
+
+  @override
+  String kCityToCitySeatsSeatsOne(String count) {
+    return '$count kursi';
+  }
+
+  @override
+  String kCityToCitySeatsSeatsMany(String count) {
+    return '$count kursi';
+  }
+
+  @override
+  String kCityToCitySeatsDoorPickup(String clock, String place) {
+    return '${clock}Pintu: $place';
+  }
+
+  @override
+  String kCityToCitySeatsDoorPickupKm(String clock, String place, String km) {
+    return '${clock}Pintu: $place, $km km dari rute';
+  }
+
+  @override
+  String kCityToCitySeatsPayCash(String amount) {
+    return '$amount, tunai';
+  }
+
+  @override
+  String kCityToCitySeatsPayPaidInApp(String amount) {
+    return '$amount, dibayar di aplikasi';
+  }
+
+  @override
+  String kCityToCitySeatsPayRefunded(String amount) {
+    return '$amount, dikembalikan';
+  }
+
+  @override
+  String kCityToCitySeatsPayAfterTrip(String amount) {
+    return '$amount, di aplikasi setelah perjalanan';
+  }
+
+  @override
+  String get kCityToCitySeatsNameEach =>
+      'Beri nama setiap penumpang, satu per kursi.';
+
+  @override
+  String get kCityToCitySeatsTagWomenOnly => 'Khusus wanita';
+
+  @override
+  String get kCityToCitySeatsTagInstant => 'Instan';
+
+  @override
+  String get kCityToCitySeatsTagDriverApproves => 'Pengemudi menyetujui';
+
+  @override
+  String get kCityToCitySeatsTagDoorPickup => 'Jemput di depan pintu';
+
+  @override
+  String get kCityToCitySeatsTagTakesParcels => 'Menerima paket';
+
+  @override
+  String get kCityToCitySeatsFull => 'penuh';
+
+  @override
+  String kCityToCitySeatsLeftOne(String count) {
+    return 'Sisa $count kursi';
+  }
+
+  @override
+  String kCityToCitySeatsLeftMany(String count) {
+    return 'Sisa $count kursi';
+  }
+
+  @override
+  String get kCityToCitySeatsJoinInstant =>
+      'Instan: langsung dipesan saat Anda mengetuk';
+
+  @override
+  String kCityToCitySeatsJoinApproveOne(String hours) {
+    return 'Driver menyetujui: Anda mendapat jawaban dalam $hours jam';
+  }
+
+  @override
+  String kCityToCitySeatsJoinApproveMany(String hours) {
+    return 'Driver menyetujui: Anda mendapat jawaban dalam $hours jam';
+  }
+
+  @override
+  String kCityToCitySeatsSendParcel(String total) {
+    return 'Kirim paket · $total';
+  }
+
+  @override
+  String kCityToCitySeatsRequestParcel(String total) {
+    return 'Minta ruang paket · $total';
+  }
+
+  @override
+  String kCityToCitySeatsBookOne(String seats, String total) {
+    return 'Pesan $seats kursi · $total';
+  }
+
+  @override
+  String kCityToCitySeatsBookMany(String seats, String total) {
+    return 'Pesan $seats kursi · $total';
+  }
+
+  @override
+  String kCityToCitySeatsRequestOne(String seats, String total) {
+    return 'Minta $seats kursi · $total';
+  }
+
+  @override
+  String kCityToCitySeatsRequestMany(String seats, String total) {
+    return 'Minta $seats kursi · $total';
+  }
+
+  @override
+  String get kCityToCitySeatsWholeCar => 'seluruh mobil';
+
+  @override
+  String get kCityToCitySeatsParcel => 'paket';
+
+  @override
+  String get kCityToCitySeatsFareBack =>
+      'Tarif yang ditahan sudah dikembalikan kepada Anda.';
+
+  @override
+  String get kCityToCitySeatsDeclined => 'Driver menolak permintaan ini.';
+
+  @override
+  String get kCityToCitySeatsExpired => 'Driver tidak menjawab tepat waktu.';
+
+  @override
+  String get kCityToCitySeatsDriverCancelled =>
+      'Driver membatalkan perjalanan ini.';
+
+  @override
+  String kCityToCitySeatsDoorNote(String km, String extra) {
+    return 'Jemput di depan pintu · $km km dari rute · + $extra';
+  }
+
+  @override
+  String get kDocAuthenticityIdDocument => 'Dokumen identitas';
+
+  @override
+  String get kDocAuthenticityDriverPermit => 'Izin driver';
+
+  @override
+  String get kDocAuthenticityCompanyRegistration =>
+      'Pendaftaran perusahaan (SSM)';
+
+  @override
+  String get kDocAuthenticityVehicleGrant => 'Grant kendaraan (VOC)';
+
+  @override
+  String get kDocAuthenticityAuthorisationLetter => 'Surat kuasa';
+
+  @override
+  String get kDocAuthenticityHireAgreement => 'Perjanjian sewa';
+
+  @override
+  String get kDocAuthenticityVehiclePhoto => 'Foto kendaraan';
+
+  @override
+  String get kDocAuthenticityDocument => 'Dokumen';
+
+  @override
+  String get kDocDetectPointCamera => 'Arahkan kamera ke seluruh halaman';
+
+  @override
+  String get kDocDetectMoveCloser => 'Dekatkan';
+
+  @override
+  String get kDocDetectMoveBack =>
+      'Mundur agar seluruh halaman masuk dalam bingkai';
+
+  @override
+  String get kDocDetectKeepMiddle => 'Jaga halaman tetap di tengah bingkai';
+
+  @override
+  String get kDocDetectHoldSteady => 'Tahan tetap stabil';
+
+  @override
+  String get kDocDetectPageFound => 'Halaman ditemukan. Ambil foto';
+
+  @override
+  String get kDocumentTextPassport => 'Paspor';
+
+  @override
+  String get kDocumentTextLicence => 'SIM';
+
+  @override
+  String get kDocumentTextMykadHint => 'Warga negara Malaysia.';
+
+  @override
+  String get kDocumentTextMyprHint => 'Penduduk tetap (kartu merah).';
+
+  @override
+  String get kDocumentTextPassportHint => 'Semua orang lainnya.';
+
+  @override
+  String get kDocumentTextLicenceHint => 'SIM dengan foto Anda.';
+
+  @override
+  String get kDocumentTextPhotoPage => 'Halaman foto';
+
+  @override
+  String get kDocumentTextVisaPass => 'Visa / izin kerja';
+
+  @override
+  String get kDocumentTextFront => 'Depan';
+
+  @override
+  String get kDocumentTextBack => 'Belakang';
+
+  @override
+  String kDocumentTextDriverSt(String n) {
+    return 'Driver ke-$n';
+  }
+
+  @override
+  String kDocumentTextDriverNd(String n) {
+    return 'Driver ke-$n';
+  }
+
+  @override
+  String kDocumentTextDriverRd(String n) {
+    return 'Driver ke-$n';
+  }
+
+  @override
+  String kDocumentTextDriverTh(String n) {
+    return 'Driver ke-$n';
+  }
+
+  @override
+  String get kImageShareSavedDownloads => 'Gambar disimpan ke unduhan Anda';
+
+  @override
+  String get kImageShareSaved => 'Gambar disimpan';
+
+  @override
+  String kImageShareSavedTo(String path) {
+    return 'Gambar disimpan ke $path';
+  }
+
+  @override
+  String get kImageShareFailed =>
+      'Tidak dapat menyimpan gambar. Coba Bagikan saja.';
+
+  @override
+  String get kMyRideOnline => 'Online';
+
+  @override
+  String get kMyRideSeenLastHour => 'Terlihat dalam satu jam terakhir';
+
+  @override
+  String get kMyRideSeenToday => 'Terlihat hari ini';
+
+  @override
+  String get kMyRideAway => 'Tidak aktif';
+
+  @override
+  String get kMyRideInvalidCode =>
+      'Itu bukan kode My Ride. Kode terdiri dari 8 huruf dan angka.';
+
+  @override
+  String get kMyRideNotFound =>
+      'Tidak ada driver dengan kode itu. Periksa dengan driver Anda.';
+
+  @override
+  String get kMyRideOwnCode => 'Itu kode Anda sendiri.';
+
+  @override
+  String get kMyRideUnavailable =>
+      'Driver ini tidak dapat ditambahkan saat ini.';
+
+  @override
+  String get kMyRideRateLimited =>
+      'Terlalu banyak kode dicoba. Harap tunggu sebentar lalu coba lagi.';
+
+  @override
+  String get kMyRideNoProfile =>
+      'Selesaikan penyiapan akun Anda terlebih dahulu.';
+
+  @override
+  String get kMyRideExpiredCode =>
+      'Kode GET.me ini sudah kedaluwarsa. Minta kode terbaru kepada driver.';
+
+  @override
+  String get kMyRideWrongCode => 'Itu bukan kode GET.me driver.';
+
+  @override
+  String get kMyRideAddFailed =>
+      'Tidak dapat menambahkan driver. Silakan coba lagi.';
+
+  @override
+  String kMyRideLimitReached(String max) {
+    return 'Anda sudah memiliki $max driver favorit. Hapus satu untuk menambahkan yang lain.';
+  }
+
+  @override
+  String get kMygigDeliverySmall => 'Kecil';
+
+  @override
+  String get kMygigDeliveryMedium => 'Sedang';
+
+  @override
+  String get kMygigDeliveryLarge => 'Besar';
+
+  @override
+  String get kMygigDeliveryBulky => 'Sangat besar';
+
+  @override
+  String get kMygigDeliverySmallHint => 'Amplop atau kotak kecil, hingga 5 kg';
+
+  @override
+  String get kMygigDeliveryMediumHint => 'Kotak sepatu, hingga 10 kg';
+
+  @override
+  String get kMygigDeliveryLargeHint => 'Kardus, hingga 30 kg';
+
+  @override
+  String get kMygigDeliveryBulkyHint =>
+      'Furnitur, peralatan rumah tangga, hingga 300 kg';
+
+  @override
+  String get kMygigDeliveryMotorbike => 'Motor';
+
+  @override
+  String get kMygigDeliveryCar => 'Mobil';
+
+  @override
+  String get kMygigDeliveryVan => 'Mobil van';
+
+  @override
+  String get kMygigDeliveryNotOffered => 'tidak tersedia';
+
+  @override
+  String kMygigDeliveryNeedsA(String vehicle) {
+    return 'perlu $vehicle';
+  }
+
+  @override
+  String kMygigDeliveryNeedsAOr(String vehicles, String last) {
+    return 'perlu $vehicles atau $last';
+  }
+
+  @override
+  String get kMygigDeliveryOr => ' atau ';
+
+  @override
+  String kMygigDeliveryLineDelivery(String vehicle, String km) {
+    return 'Pengantaran · $vehicle · $km km';
+  }
+
+  @override
+  String kMygigDeliveryLineDeliveryDrops(
+    String vehicle,
+    String km,
+    String drops,
+  ) {
+    return 'Pengantaran · $vehicle · $km km · $drops titik antar';
+  }
+
+  @override
+  String kMygigDeliveryLineSize(String size) {
+    return 'Ukuran · $size';
+  }
+
+  @override
+  String kMygigDeliveryLineWeight(String freeKg, String kg) {
+    return 'Berat di atas $freeKg kg · $kg kg';
+  }
+
+  @override
+  String get kMygigDeliveryLineFragile => 'Penanganan barang mudah pecah';
+
+  @override
+  String kMygigDeliveryLineExtraDrops(String count) {
+    return 'Titik antar tambahan · $count';
+  }
+
+  @override
+  String get kMygigDeliveryLineCover => 'Perlindungan';
+
+  @override
+  String kMygigDeliveryLineCoverAbove(String pct, String amount) {
+    return 'Perlindungan · $pct% di atas $amount';
+  }
+
+  @override
+  String get kMygigDeliveryLineRounded => 'Dibulatkan ke atas';
+
+  @override
+  String get kMygigDeliveryChooseWhat => 'Pilih barang yang dikirim.';
+
+  @override
+  String get kMygigDeliveryTakePhoto => 'Ambil foto barang.';
+
+  @override
+  String get kMygigDeliveryNoProhibited =>
+      'Pengirim harus mengonfirmasi tidak ada barang terlarang.';
+
+  @override
+  String get kMygigDeliverySenderPhone => 'Masukkan nomor telepon pengirim.';
+
+  @override
+  String get kMygigDeliveryFinishSenderPhone =>
+      'Lengkapi nomor telepon pengirim, atau kosongkan.';
+
+  @override
+  String get kMygigDeliveryBlockedNumber => 'Anda telah memblokir nomor ini.';
+
+  @override
+  String get kMygigDeliveryNoRecipientPays =>
+      'Anda tidak menerima bayar oleh penerima (Pengaturan pengantaran).';
+
+  @override
+  String get kMygigDeliveryRecipientPaysOff =>
+      'get.ride telah menonaktifkan bayar oleh penerima.';
+
+  @override
+  String get kMygigDeliveryBusinessPays =>
+      'Akun bisnis membayar sendiri pengantarannya.';
+
+  @override
+  String get kMygigDeliveryNoCod =>
+      'Anda tidak menerima bayar di tempat (Pengaturan pengantaran).';
+
+  @override
+  String get kMygigDeliveryCodOff =>
+      'get.ride telah menonaktifkan bayar di tempat di sini.';
+
+  @override
+  String get kMygigDeliveryWorkingOut => 'Menghitung harga…';
+
+  @override
+  String get kMygigDeliveryCodAmount =>
+      'Masukkan jumlah yang ditagih, atau nonaktifkan bayar di tempat.';
+
+  @override
+  String get kMygigDeliveryDepositPhone =>
+      'Pengirim tanpa pembayaran di aplikasi membayar deposit yang dapat dikembalikan melalui tautan: masukkan nomor teleponnya.';
+
+  @override
+  String get kMygigDeliveryChooseWay => 'Pilih cara pengirim menerima.';
+
+  @override
+  String get kMygigDeliveryCheckSeal =>
+      'Periksa kesesuaian barang dan tulis kode segel di atasnya terlebih dahulu.';
+
+  @override
+  String get kMygigDeliveryCollectFirst => 'Tagih pembayaran terlebih dahulu.';
+
+  @override
+  String get kMygigDeliveryHandoverPhoto => 'Ambil foto serah terima.';
+
+  @override
+  String get kMygigDeliveryCodeOrPhoto =>
+      'Masukkan kode pengantaran, atau serahkan kepada orang lain dengan foto.';
+
+  @override
+  String get kMygigDeliveryEnterCode => 'Masukkan kode pengantaran.';
+
+  @override
+  String kMygigDeliveryNoType(String type) {
+    return 'Anda tidak menerima $type (Pengaturan pengantaran).';
+  }
+
+  @override
+  String kMygigDeliveryCantCarry(String vehicle) {
+    return '$vehicle Anda tidak dapat membawa ukuran ini.';
+  }
+
+  @override
+  String kMygigDeliveryTooHeavy(String vehicle, String kg) {
+    return 'Terlalu berat untuk $vehicle Anda (maks. $kg kg).';
+  }
+
+  @override
+  String kMygigDeliveryValueOver(String amount) {
+    return 'Nilai yang dinyatakan melebihi batas $amount.';
+  }
+
+  @override
+  String get kMygigDeliverySenderNameNotRegistered =>
+      'Masukkan nama pengirim: nomor ini belum terdaftar.';
+
+  @override
+  String get kMygigDeliverySenderName => 'Masukkan nama pengirim.';
+
+  @override
+  String kMygigDeliveryChooseDrop(String n) {
+    return 'Pilih titik antar$n.';
+  }
+
+  @override
+  String kMygigDeliveryRecipientPhone(String n) {
+    return 'Masukkan nomor telepon penerima untuk titik antar$n.';
+  }
+
+  @override
+  String kMygigDeliveryBlockedDrop(String n) {
+    return 'Anda telah memblokir nomor untuk titik antar$n.';
+  }
+
+  @override
+  String kMygigDeliveryRecipientName(String n) {
+    return 'Masukkan nama penerima untuk titik antar$n.';
+  }
+
+  @override
+  String get kMygigDeliveryCodRegistered =>
+      'Bayar di tempat memerlukan pengirim yang terdaftar: uangnya masuk ke GET.wallet mereka. Tidak ada yang dapat dibayarkan kepada orang tanpa aplikasi.';
+
+  @override
+  String kMygigDeliveryCodMax(String amount) {
+    return 'Bayar di tempat maksimal $amount.';
+  }
+
+  @override
+  String kMygigDeliveryDeposit(
+    String total,
+    String ret,
+    String waitMin,
+    String wait,
+    String fee,
+  ) {
+    return 'Tidak ada akun aplikasi untuk ditagih nanti, jadi deposit yang dapat dikembalikan sebesar $total dibayar melalui tautan saat pengirim menerima: pengembalian maks. $ret, menunggu hingga $waitMin mnt $wait, dan biaya jaminan $fee yang tidak dikembalikan. Sisanya dikembalikan setelah tidak diperlukan.';
+  }
+
+  @override
+  String kMygigDeliveryDepositFare(
+    String total,
+    String ret,
+    String waitMin,
+    String wait,
+    String fare,
+    String fee,
+  ) {
+    return 'Tidak ada akun aplikasi untuk ditagih nanti, jadi deposit yang dapat dikembalikan sebesar $total dibayar melalui tautan saat pengirim menerima: pengembalian maks. $ret, menunggu hingga $waitMin mnt $wait, tarif pengantaran $fare jika penerima tidak membayar, dan biaya jaminan $fee yang tidak dikembalikan. Sisanya dikembalikan setelah tidak diperlukan.';
+  }
+
+  @override
+  String kMygigDeliveryFailed(String most) {
+    return 'Tidak ada orang atau ditolak: Anda membayar maks. $most.';
+  }
+
+  @override
+  String kMygigDeliveryFailedDeposit(String most, String deposit) {
+    return 'Tidak ada orang atau ditolak: Anda membayar maks. $most, dari deposit $deposit yang dibayar sekarang dan dikembalikan saat terkirim.';
+  }
+
+  @override
+  String kMygigDeliveryFailedInApp(String most, String payName) {
+    return 'Tidak ada orang atau ditolak: Anda membayar maks. $most, dari $payName hanya jika itu terjadi.';
+  }
+
+  @override
+  String get kMygigDeliveryAskedRecipientThey =>
+      'Jika penerima meminta untuk mengembalikannya: mereka membayar tarif pengembalian terlebih dahulu. Anda akan diminta menyetujui setiap pengembalian.';
+
+  @override
+  String get kMygigDeliveryAskedRecipientYou =>
+      'Jika penerima meminta untuk mengembalikannya: Anda membayar tarif pengembalian terlebih dahulu. Anda akan diminta menyetujui setiap pengembalian.';
+
+  @override
+  String get kMygigDeliveryAskedARecipientThey =>
+      'Jika ada penerima yang meminta untuk mengembalikannya: mereka membayar tarif pengembalian terlebih dahulu. Anda akan diminta menyetujui setiap pengembalian.';
+
+  @override
+  String get kMygigDeliveryAskedARecipientYou =>
+      'Jika ada penerima yang meminta untuk mengembalikannya: Anda membayar tarif pengembalian terlebih dahulu. Anda akan diminta menyetujui setiap pengembalian.';
+
+  @override
+  String kMygigDeliveryAcceptPay(String amount) {
+    return 'Terima dan bayar $amount';
+  }
+
+  @override
+  String kMygigDeliveryAccept(String amount) {
+    return 'Terima · $amount';
+  }
+
+  @override
+  String get kMygigDeliveryCodeGiven => 'Kode pengantaran diberikan';
+
+  @override
+  String get kMygigDeliveryHandedRecipient =>
+      'Diserahkan kepada penerima, dengan foto';
+
+  @override
+  String kMygigDeliveryHandedTo(String name) {
+    return 'Diserahkan kepada $name, dengan foto';
+  }
+
+  @override
+  String kMygigDeliveryReturnFee(String amount) {
+    return 'Biaya pengembalian $amount';
+  }
+
+  @override
+  String kMygigDeliveryChargedTo(String payName) {
+    return 'Ditagihkan ke $payName saat sudah kembali';
+  }
+
+  @override
+  String get kMygigDeliveryFromReturnDeposit =>
+      'Dari deposit pengembalian pengirim';
+
+  @override
+  String kMygigDeliveryPays(String name, String amount) {
+    return '$name membayar $amount';
+  }
+
+  @override
+  String get kMygigDeliveryPaidAcknowledged => 'Dibayar dan disetujui';
+
+  @override
+  String get kMygigDeliveryWaitingAcceptPay =>
+      'Menunggu mereka menerima dan membayar';
+
+  @override
+  String kMygigDeliveryPaysByLink(String name, String amount) {
+    return '$name membayar $amount melalui tautan';
+  }
+
+  @override
+  String get kMygigDeliveryPaidOnLink => 'Dibayar melalui tautan';
+
+  @override
+  String get kMygigDeliveryWaitingPayment => 'Menunggu pembayaran';
+
+  @override
+  String kMygigDeliveryPaysInCash(String name, String amount) {
+    return '$name membayar $amount tunai';
+  }
+
+  @override
+  String get kMygigDeliveryYouConfirmed => 'Anda sudah mengonfirmasinya';
+
+  @override
+  String get kMygigDeliveryConfirmWhenHave =>
+      'Konfirmasi setelah Anda menerimanya';
+
+  @override
+  String kMygigDeliveryConfirmedOnLink(String name) {
+    return '$name sudah mengonfirmasi melalui tautan';
+  }
+
+  @override
+  String kMygigDeliveryWaitingConfirmLink(String name) {
+    return 'menunggu $name mengonfirmasi melalui tautan';
+  }
+
+  @override
+  String get kMygigDeliveryPhotoNow => 'Foto barang sekarang';
+
+  @override
+  String get kMygigDeliverySavedWithReturn => 'Disimpan bersama pengembalian';
+
+  @override
+  String get kMygigDeliveryShowsCondition =>
+      'Menunjukkan kondisinya sebelum dikembalikan';
+
+  @override
+  String kMygigDeliveryAcknowledges(String name) {
+    return '$name menyetujui';
+  }
+
+  @override
+  String get kMygigDeliveryKnowsComing =>
+      'Mereka tahu barang akan datang dan memiliki kode pengembalian';
+
+  @override
+  String get kMygigDeliveryAskedInApp => 'Ditanyakan di aplikasi mereka';
+
+  @override
+  String get kMygigDeliveryAskedOnLink =>
+      'Ditanyakan melalui tautan WhatsApp / SMS';
+
+  @override
+  String get kMygigDeliveryTakePhotoFirst =>
+      'Ambil foto barang terlebih dahulu.';
+
+  @override
+  String kMygigDeliveryTakePhotosFirst(String count) {
+    return 'Ambil $count foto barang terlebih dahulu.';
+  }
+
+  @override
+  String kMygigDeliverySenderPaysLinkFirst(String amount) {
+    return 'Pengirim membayar $amount melalui tautan terlebih dahulu.';
+  }
+
+  @override
+  String kMygigDeliveryCollectCashFirst(String amount) {
+    return 'Tagih $amount tunai dari pengirim terlebih dahulu.';
+  }
+
+  @override
+  String kMygigDeliveryWaitRecipient(String min, String name) {
+    return 'Menunggu setelah $min mnt: ditambahkan ke jumlah yang dibayar $name.';
+  }
+
+  @override
+  String kMygigDeliveryWaitInApp(String min, String payName) {
+    return 'Menunggu setelah $min mnt: ditagihkan ke $payName.';
+  }
+
+  @override
+  String kMygigDeliveryWaitDeposit(String min) {
+    return 'Menunggu setelah $min mnt: dibayar dari deposit pengirim. Jika sudah habis, mulai pengembalian: Anda tidak akan pernah menunggu tanpa dibayar.';
+  }
+
+  @override
+  String kMygigDeliveryWaitDepositLeft(String min, String left) {
+    return 'Menunggu setelah $min mnt: dibayar dari deposit pengirim (sisa $left). Jika sudah habis, mulai pengembalian: Anda tidak akan pernah menunggu tanpa dibayar.';
+  }
+
+  @override
+  String get kPartnerRemoteActionGoOnline =>
+      'Dukungan meminta Anda untuk online';
+
+  @override
+  String get kPartnerRemoteActionGoOffline =>
+      'Dukungan meminta Anda untuk offline';
+
+  @override
+  String get kPartnerRemoteActionUseVehicle =>
+      'Dukungan meminta Anda untuk menggunakan kendaraan';
+
+  @override
+  String get kPartnerRemoteActionHandBack =>
+      'Dukungan meminta Anda untuk mengembalikan kendaraan';
+
+  @override
+  String get kPartnerStatusActive => 'Aktif';
+
+  @override
+  String get kPartnerStatusBlockedTitle => 'Akun diblokir';
+
+  @override
+  String get kPartnerStatusBlockedMessage =>
+      'Akun mitra Anda telah diblokir, jadi Anda tidak dapat menerima pekerjaan. Hubungi dukungan jika menurut Anda ini kesalahan.';
+
+  @override
+  String get kPartnerStatusRejectedTitle => 'Pengajuan tidak disetujui';
+
+  @override
+  String get kPartnerStatusRejectedMessage =>
+      'Admin tidak dapat menyetujui pengajuan Anda. Perbaiki yang mereka tunjukkan, lalu kirim kembali untuk ditinjau.';
+
+  @override
+  String get kPartnerStatusChangesTitle => 'Perlu perubahan';
+
+  @override
+  String get kPartnerStatusChangesMessage =>
+      'Admin sudah memeriksa pengajuan Anda. Ketuk baris yang ditandai di bawah untuk melihat alasannya dan memperbaikinya.';
+
+  @override
+  String get kPartnerStatusIncompleteTitle => 'Selesaikan pengajuan mitra Anda';
+
+  @override
+  String get kPartnerStatusIncompleteMessage =>
+      'Masih ada beberapa langkah yang belum selesai sebelum admin dapat meninjau akun Anda.';
+
+  @override
+  String get kPartnerStatusDocsTitle => 'Dokumen diperlukan';
+
+  @override
+  String get kPartnerStatusDocsMessage =>
+      'Admin perlu beberapa dokumen Anda diperbarui sebelum menyetujui akun Anda. Periksa dokumen Anda dan unggah yang ditolak atau kedaluwarsa.';
+
+  @override
+  String get kPartnerStatusWaitingTitle => 'Menunggu persetujuan';
+
+  @override
+  String get kPartnerStatusWaitingMessage =>
+      'Pengajuan Anda sedang ditinjau admin. Anda dapat menerima pekerjaan di sini setelah akun Anda disetujui.';
+
+  @override
+  String get kPartnerStatusResubmittedMessage =>
+      'Anda telah mengirim kembali pengajuan untuk ditinjau. Anda dapat menerima pekerjaan di sini setelah admin menyetujuinya.';
+
+  @override
+  String get kPermissionAskLocationOffPhone => 'Lokasi mati di ponsel ini';
+
+  @override
+  String get kPermissionAskLocationOffTitle =>
+      'Lokasi dimatikan untuk GET.ride';
+
+  @override
+  String get kPermissionAskNotificationsOffTitle =>
+      'Notifikasi dimatikan untuk GET.ride';
+
+  @override
+  String get kPermissionAskServiceOff =>
+      'Lokasi ponsel Anda mati, jadi GET.ride tidak dapat menemukan titik jemput Anda. Buka pengaturan Lokasi dan aktifkan.';
+
+  @override
+  String get kPermissionAskWebLocation =>
+      'Browser Anda memblokir lokasi untuk situs ini. Ketuk ikon gembok di samping alamat, atur Lokasi ke Izinkan, lalu muat ulang halaman.';
+
+  @override
+  String get kPermissionAskWebNotifications =>
+      'Browser Anda memblokir notifikasi untuk situs ini. Ketuk ikon gembok di samping alamat, atur Notifikasi ke Izinkan, lalu muat ulang halaman.';
+
+  @override
+  String get kPermissionAskLocationIos =>
+      'Lokasi dimatikan untuk GET.ride. Buka Pengaturan > Lokasi dan pilih Saat Menggunakan App.';
+
+  @override
+  String get kPermissionAskLocationAndroid =>
+      'Lokasi dimatikan untuk GET.ride. Buka Setelan > Izin > Lokasi dan pilih Izinkan hanya saat aplikasi digunakan.';
+
+  @override
+  String get kPermissionAskNotificationsIos =>
+      'Notifikasi dimatikan untuk GET.ride. Buka Pengaturan > Notifikasi dan aktifkan Izinkan Notifikasi.';
+
+  @override
+  String get kPermissionAskNotificationsAndroid =>
+      'Notifikasi dimatikan untuk GET.ride. Buka Setelan > Notifikasi dan aktifkan Semua notifikasi GET.ride.';
+
+  @override
+  String get kPermissionAskHintWeb =>
+      'Diblokir oleh browser Anda: gunakan ikon gembok di samping alamat.';
+
+  @override
+  String get kPermissionAskHintLocation =>
+      'Sebelumnya ditolak, jadi ponsel Anda tidak akan bertanya lagi. Izinkan di Pengaturan.';
+
+  @override
+  String get kPermissionAskHintNotifications =>
+      'Sebelumnya ditolak, jadi ponsel Anda tidak akan bertanya lagi. Aktifkan di Pengaturan.';
+
+  @override
+  String get kPickupSlotsToday => 'Hari ini';
+
+  @override
+  String get kPrintersNameTooLong => 'Nama maksimal 60 karakter.';
+
+  @override
+  String get kPrintersEnterIp => 'Masukkan alamat IP printer.';
+
+  @override
+  String get kPrintersValidHost =>
+      'Masukkan alamat IP atau nama host yang valid.';
+
+  @override
+  String get kPrintersPort =>
+      'Port harus berupa bilangan bulat antara 1 dan 65535.';
+
+  @override
+  String get kPrintersPickScan => 'Pilih printer dari hasil pemindaian.';
+
+  @override
+  String get kPrintersPickPaired =>
+      'Pilih printer dari perangkat yang dipasangkan.';
+
+  @override
+  String get kPrintersIsReader =>
+      'Perangkat itu adalah pembaca OBD-II Anda, bukan printer. Pilih printernya.';
+
+  @override
+  String get kPrintersBrowser =>
+      'Browser tidak dapat mencetak ke printer struk. Gunakan aplikasi ponsel.';
+
+  @override
+  String get kPrintersIphoneClassic =>
+      'iPhone hanya dapat terhubung ke printer Bluetooth klasik yang bersertifikat Apple MFi. Gunakan printer Bluetooth LE atau Wi-Fi.';
+
+  @override
+  String get kPrintersClassicAndroidOnly =>
+      'Printer Bluetooth klasik berfungsi dari aplikasi ponsel Android. Gunakan printer Bluetooth LE atau Wi-Fi di sini.';
+
+  @override
+  String kPrintersNotSupported(String label) {
+    return 'Printer $label tidak didukung.';
+  }
+
+  @override
+  String get kPrintersNotBonded =>
+      'Pasangkan printer di pengaturan Bluetooth Android terlebih dahulu, lalu pilih lagi di sini.';
+
+  @override
+  String get kPrintersBluetoothOff =>
+      'Bluetooth mati. Aktifkan untuk mencetak.';
+
+  @override
+  String get kPrintersPermission =>
+      'GET.ride tidak diizinkan menggunakan Bluetooth. Izinkan \"Perangkat di sekitar\" di pengaturan ponsel untuk aplikasi ini.';
+
+  @override
+  String get kPrintersNoBluetooth => 'Ponsel ini tidak memiliki Bluetooth.';
+
+  @override
+  String kPrintersOutOfRange(String name) {
+    return '$name mati atau di luar jangkauan. Nyalakan, dekatkan ke ponsel ini, dan pastikan tidak ada ponsel lain yang terhubung dengannya.';
+  }
+
+  @override
+  String kPrintersDropped(String name) {
+    return 'Koneksi ke $name terputus saat mencetak. Periksa printer dan coba lagi.';
+  }
+
+  @override
+  String kPrintersCouldNotPrint(String name) {
+    return 'Tidak dapat mencetak ke $name.';
+  }
+
+  @override
+  String kPrintersCouldNotPrintWhy(String name, String message) {
+    return 'Tidak dapat mencetak ke $name: $message.';
+  }
+
+  @override
+  String get kServerTimeoutMessage =>
+      'Server terlalu lama merespons. Silakan coba lagi.';
+
+  @override
+  String get kServerTimeoutUnconfirmed =>
+      'Server tidak mengonfirmasi ini tepat waktu. Mungkin sudah berhasil, jadi periksa riwayat dompet Anda sebelum mencoba lagi.';
+
+  @override
+  String get kRideShareLooking => 'Mencari driver';
+
+  @override
+  String get kRideShareDriverOnWay => 'Driver sedang menuju titik jemput';
+
+  @override
+  String kRideShareNamedDriverOnWay(String driver) {
+    return '$driver sedang menuju titik jemput';
+  }
+
+  @override
+  String get kRideShareDriverArrived => 'Driver sudah tiba di titik jemput';
+
+  @override
+  String kRideShareNamedDriverArrived(String driver) {
+    return '$driver sudah tiba di titik jemput';
+  }
+
+  @override
+  String kRideShareOnTrip(String passenger, String drop) {
+    return '$passenger sedang menuju $drop';
+  }
+
+  @override
+  String kRideShareArrived(String passenger, String drop) {
+    return '$passenger sudah tiba di $drop';
+  }
+
+  @override
+  String get kRideShareCancelled => 'Perjalanan ini dibatalkan';
+
+  @override
+  String get kRideShareExpired =>
+      'Tidak ada driver yang ditemukan untuk perjalanan ini';
+
+  @override
+  String get kAccountRepositoryNotSignedIn => 'Belum masuk';
+
+  @override
+  String get kAccountRepositorySendPhotoVideo => 'Kirim foto atau video.';
+
+  @override
+  String get kAccountRepositoryNothingRecorded => 'Tidak ada yang terekam.';
+
+  @override
+  String kVehicleScanSupported(String base) {
+    return 'Parameter yang didukung $base';
+  }
+
+  @override
+  String get kVehicleScanReading => 'Membaca parameter';
+
+  @override
+  String get kVehicleScanMonitors => 'Monitor kesiapan';
+
+  @override
+  String get kVehicleScanIdentity => 'Identitas kendaraan';
+
+  @override
+  String kAppBuildsBuild(String build) {
+    return 'Build $build';
+  }
+
+  @override
+  String get kAppBuildsLatestBuild => 'Build terbaru';
+
+  @override
+  String kAppBuildsShareText(String build, String platform, String url) {
+    return 'Instal GET.ride $build untuk $platform: $url';
+  }
+
+  @override
+  String kAppBuildsNoBuild(String platform) {
+    return 'Belum ada build yang dirilis untuk $platform.';
+  }
+
+  @override
+  String get kAppBuildsIosStoreSigned =>
+      'Build iPhone ini ditandatangani untuk App Store: dapat diunduh (untuk Transporter), tetapi tidak dapat diinstal langsung. Gunakan TestFlight, atau tambahkan profil Ad Hoc ke alur kerja rilis.';
+
+  @override
+  String get kAppBuildsIosHint =>
+      'Buka halaman ini di Safari pada iPhone dan ketuk Instal. Hanya dapat diinstal di iPhone yang terdaftar dalam profil Ad Hoc.';
+
+  @override
+  String get kAppBuildsAndroidHint =>
+      'Buka halaman ini di ponsel Android dan ketuk Instal, lalu izinkan instalasi dari browser Anda saat diminta. Jika GET.ride dari Google Play sudah terinstal, hapus terlebih dahulu: build ini ditandatangani secara berbeda.';
+
+  @override
+  String get kBusinessAccountsRoleAdmin => 'Admin';
+
+  @override
+  String get kBusinessAccountsRoleBooker => 'Pemesan';
+
+  @override
+  String get kBusinessAccountsRoleRider => 'Penumpang';
+
+  @override
+  String get kBusinessAccountsRoleAdminHelp =>
+      'Mengelola anggota, aturan, dan faktur; dapat memesan apa pun yang diizinkan';
+
+  @override
+  String get kBusinessAccountsRoleBookerHelp =>
+      'Memesan untuk diri sendiri dan orang lain';
+
+  @override
+  String get kBusinessAccountsRoleRiderHelp =>
+      'Memesan perjalanan untuk diri sendiri';
+
+  @override
+  String get kBusinessAccountsPickDifferentHours =>
+      'Pilih jam yang berbeda untuk dari dan sampai.';
+
+  @override
+  String get kBusinessAccountsNoLimit => 'Tanpa batas';
+
+  @override
+  String kBusinessAccountsPerMonth(String amount) {
+    return '$amount / bulan';
+  }
+
+  @override
+  String kBusinessAccountsDefaultLimit(String limit) {
+    return 'Bawaan ($limit)';
+  }
+
+  @override
+  String kBusinessAccountsAmountSoFar(String amount) {
+    return '$amount (sejauh ini)';
+  }
+
+  @override
+  String kBusinessAccountsTripsOne(String count) {
+    return '$count perjalanan';
+  }
+
+  @override
+  String kBusinessAccountsTripsMany(String count) {
+    return '$count perjalanan';
+  }
+
+  @override
+  String kBusinessAccountsDeliveriesOne(String count) {
+    return '$count pengantaran';
+  }
+
+  @override
+  String kBusinessAccountsDeliveriesMany(String count) {
+    return '$count pengantaran';
+  }
+
+  @override
+  String kBusinessAccountsPrepaidWallet(String balance) {
+    return 'Dompet prabayar $balance';
+  }
+
+  @override
+  String kBusinessAccountsDueInDays(String days) {
+    return 'Jatuh tempo dalam $days hari';
+  }
+
+  @override
+  String get kCityRideExtrasYourDriver => 'driver Anda';
+
+  @override
+  String get kCityRideExtrasAllToYourDriver => 'Semuanya untuk driver Anda.';
+
+  @override
+  String kCityRideExtrasAllToName(String name) {
+    return 'Semuanya untuk $name.';
+  }
+
+  @override
+  String kCityRideExtrasYourDriverGetsPct(String percent) {
+    return 'Driver Anda menerima $percent% darinya.';
+  }
+
+  @override
+  String kCityRideExtrasNameGetsPct(String name, String percent) {
+    return '$name menerima $percent% darinya.';
+  }
+
+  @override
+  String kCityRideExtrasTipLaterOne(String days) {
+    return 'Anda juga dapat memberi tip dari struk selama $days hari.';
+  }
+
+  @override
+  String kCityRideExtrasTipLaterMany(String days) {
+    return 'Anda juga dapat memberi tip dari struk selama $days hari.';
+  }
+
+  @override
+  String get kCityRideExtrasTipNoBalance =>
+      'Saldo tidak cukup untuk tip ini. Isi saldo, atau pilih saldo lainnya.';
+
+  @override
+  String get kCityRideExtrasTipExpired =>
+      'Waktu untuk memberi tip perjalanan ini sudah lewat.';
+
+  @override
+  String get kCityRideExtrasTipAmount =>
+      'Jumlah itu tidak dapat diberikan sebagai tip di sini.';
+
+  @override
+  String get kCityRideExtrasTipOff => 'Tip tidak diterima di sini.';
+
+  @override
+  String get kCityRideExtrasTipOwnTrip =>
+      'Anda tidak dapat memberi tip untuk perjalanan Anda sendiri.';
+
+  @override
+  String get kCityRideExtrasCoinUnavailable =>
+      'GET.coin tidak dapat digunakan saat ini.';
+
+  @override
+  String get kCityRideExtrasTipFailed =>
+      'Tip tidak berhasil. Silakan coba lagi.';
+
+  @override
+  String kCityRideExtrasWaitingRuleOne(
+    String free,
+    String perMinute,
+    String cap,
+  ) {
+    return 'Menunggu: $free menit pertama setelah driver Anda tiba gratis, lalu $perMinute per menit (maks. $cap). Perjalanan terjadwal dihitung dari waktu yang dipesan.';
+  }
+
+  @override
+  String kCityRideExtrasWaitingRuleMany(
+    String free,
+    String perMinute,
+    String cap,
+  ) {
+    return 'Menunggu: $free menit pertama setelah driver Anda tiba gratis, lalu $perMinute per menit (maks. $cap). Perjalanan terjadwal dihitung dari waktu yang dipesan.';
+  }
+
+  @override
+  String get kCityRideExtrasWaitingStartsAtBooked =>
+      'Waktu tunggu dimulai pada waktu yang dipesan';
+
+  @override
+  String get kCityRideExtrasWaitingCapped => 'Biaya tunggu (maksimal)';
+
+  @override
+  String get kCityRideExtrasWaitingRunning => 'Biaya tunggu berjalan';
+
+  @override
+  String get kCityRideExtrasFreeWaiting => 'Tunggu gratis';
+
+  @override
+  String kCityRideExtrasFreeLeft(String time) {
+    return 'Sisa $time gratis';
+  }
+
+  @override
+  String kCityRideExtrasWaitedNote(
+    String minutes,
+    String free,
+    String perMinute,
+    String cap,
+  ) {
+    return 'Menunggu $minutes mnt. Gratis $free mnt, lalu $perMinute per menit, maks. $cap.';
+  }
+
+  @override
+  String get kCityRideExtrasTooFarToArrive =>
+      'Anda terlalu jauh dari titik jemput untuk mengetuk Tiba. Mendekatlah terlebih dahulu.';
+
+  @override
+  String get kCityRideExtrasLuggageFree => 'Gratis';
+
+  @override
+  String kCityRideExtrasLuggageFreeThen(String free, String price) {
+    return '$free gratis, lalu $price per tas';
+  }
+
+  @override
+  String kCityRideExtrasLuggagePerBag(String price) {
+    return '$price per tas';
+  }
+
+  @override
+  String kCityRideExtrasBagsOne(String count) {
+    return '$count tas';
+  }
+
+  @override
+  String kCityRideExtrasBagsMany(String count) {
+    return '$count tas';
+  }
+
+  @override
+  String get kDateOrderBoxDay => 'HH';
+
+  @override
+  String get kDateOrderBoxMonth => 'BB';
+
+  @override
+  String get kDateOrderBoxYear => 'TTTT';
+
+  @override
+  String get kDateOrderPartDay => 'hari';
+
+  @override
+  String get kDateOrderPartMonth => 'bulan';
+
+  @override
+  String get kDateOrderPartYear => 'tahun';
+
+  @override
+  String get kDateOrderJan => 'Jan';
+
+  @override
+  String get kDateOrderFeb => 'Feb';
+
+  @override
+  String get kDateOrderMar => 'Mar';
+
+  @override
+  String get kDateOrderApr => 'Apr';
+
+  @override
+  String get kDateOrderMayShort => 'Mei';
+
+  @override
+  String get kDateOrderJun => 'Jun';
+
+  @override
+  String get kDateOrderJul => 'Jul';
+
+  @override
+  String get kDateOrderAug => 'Agu';
+
+  @override
+  String get kDateOrderSep => 'Sep';
+
+  @override
+  String get kDateOrderOct => 'Okt';
+
+  @override
+  String get kDateOrderNov => 'Nov';
+
+  @override
+  String get kDateOrderDec => 'Des';
+
+  @override
+  String get kDateOrderJanuary => 'Januari';
+
+  @override
+  String get kDateOrderFebruary => 'Februari';
+
+  @override
+  String get kDateOrderMarch => 'Maret';
+
+  @override
+  String get kDateOrderApril => 'April';
+
+  @override
+  String get kDateOrderMay => 'Mei';
+
+  @override
+  String get kDateOrderJune => 'Juni';
+
+  @override
+  String get kDateOrderJuly => 'Juli';
+
+  @override
+  String get kDateOrderAugust => 'Agustus';
+
+  @override
+  String get kDateOrderSeptember => 'September';
+
+  @override
+  String get kDateOrderOctober => 'Oktober';
+
+  @override
+  String get kDateOrderNovember => 'November';
+
+  @override
+  String get kDateOrderDecember => 'Desember';
+
+  @override
+  String get kDateOrderMon => 'Sen';
+
+  @override
+  String get kDateOrderTue => 'Sel';
+
+  @override
+  String get kDateOrderWed => 'Rab';
+
+  @override
+  String get kDateOrderThu => 'Kam';
+
+  @override
+  String get kDateOrderFri => 'Jum';
+
+  @override
+  String get kDateOrderSat => 'Sab';
+
+  @override
+  String get kDateOrderSun => 'Min';
+
+  @override
+  String get kDateOrderEnterDate => 'Masukkan tanggal';
+
+  @override
+  String get kDateOrderEnterDayMonthYear => 'Masukkan hari, bulan, dan tahun';
+
+  @override
+  String get kDateOrderEnterDayMonth => 'Masukkan hari dan bulan';
+
+  @override
+  String get kDateOrderEnterDayYear => 'Masukkan hari dan tahun';
+
+  @override
+  String get kDateOrderEnterMonthYear => 'Masukkan bulan dan tahun';
+
+  @override
+  String get kDateOrderEnterDay => 'Masukkan hari';
+
+  @override
+  String get kDateOrderEnterMonth => 'Masukkan bulan';
+
+  @override
+  String get kDateOrderEnterYear => 'Masukkan tahun';
+
+  @override
+  String get kDateOrderYearFourDigits =>
+      'Masukkan tahun dalam 4 digit, mis. 2027';
+
+  @override
+  String get kDateOrderMonthRange => 'Bulan harus 01 sampai 12';
+
+  @override
+  String get kDateOrderDayRange => 'Hari harus 01 sampai 31';
+
+  @override
+  String kDateOrderNotRealDate(String day, String month, String year) {
+    return '$day $month $year bukan tanggal yang valid';
+  }
+
+  @override
+  String kDateOrderNotRealDateLeap(String day, String month, String year) {
+    return '$day $month $year bukan tanggal yang valid ($year bukan tahun kabisat)';
+  }
+
+  @override
+  String get kDateOrderNotInPast => 'Tanggal tidak boleh di masa lalu';
+
+  @override
+  String kDateOrderNotBefore(String date) {
+    return 'Tanggal tidak boleh sebelum $date';
+  }
+
+  @override
+  String get kDateOrderNotInFuture => 'Tanggal tidak boleh di masa depan';
+
+  @override
+  String kDateOrderNotAfter(String date) {
+    return 'Tanggal tidak boleh setelah $date';
+  }
+
+  @override
+  String kFareInfoPerKm(String amount) {
+    return 'Tarif per km: $amount';
+  }
+
+  @override
+  String kFareInfoPerMinute(String amount) {
+    return 'Tarif per menit: $amount';
+  }
+
+  @override
+  String kFareInfoMinimumFare(String amount) {
+    return 'Tarif minimum: $amount';
+  }
+
+  @override
+  String kFareInfoBaseFare(String amount) {
+    return 'Tarif dasar: $amount';
+  }
+
+  @override
+  String kFareInfoBookingFee(String amount) {
+    return 'Biaya pemesanan: $amount';
+  }
+
+  @override
+  String kFareInfoFlagFall(String amount) {
+    return 'Tarif buka pintu (km pertama): $amount';
+  }
+
+  @override
+  String kFareInfoTaxiThen(String amount) {
+    return 'Lalu: $amount per 200 m atau 36 dtk';
+  }
+
+  @override
+  String get kFareInfoMeteredNote =>
+      'Tarif di aplikasi adalah perkiraan. Tarif akhir berdasarkan argometer. Tarif di argometer bisa lebih tinggi karena lalu lintas dan faktor lainnya.';
+
+  @override
+  String get kFareInfoNotesTitle => 'Tarif di aplikasi:';
+
+  @override
+  String get kFareInfoNoteTraffic => 'memperhitungkan lalu lintas';
+
+  @override
+  String get kFareInfoNoteBeforeRide =>
+      'dihitung sebelum perjalanan Anda dimulai';
+
+  @override
+  String get kFareInfoNoteNoTolls => 'tidak termasuk tol atau biaya tunggu';
+
+  @override
+  String get kFareInfoHighDemand => 'Permintaan tinggi — tarif lebih tinggi';
+
+  @override
+  String get kFareInfoLowDemand => 'Permintaan rendah — tarif lebih rendah';
+
+  @override
+  String get kFareInfoHighDemandDetail =>
+      'Permintaan tinggi — tarif sementara lebih tinggi';
+
+  @override
+  String get kFareInfoLowDemandDetail =>
+      'Permintaan rendah — tarif sementara lebih rendah';
+
+  @override
+  String kFareInfoIncludesHighDemand(String amount) {
+    return 'Termasuk permintaan tinggi +$amount';
+  }
+
+  @override
+  String kFareInfoHigherByPct(String percent) {
+    return 'Tarif saat ini $percent% lebih tinggi karena permintaan dan lalu lintas di rute ini. Tarif akan turun kembali saat kondisi mereda.';
+  }
+
+  @override
+  String get kFareInfoHigher =>
+      'Tarif saat ini lebih tinggi karena permintaan dan lalu lintas di rute ini. Tarif akan turun kembali saat kondisi mereda.';
+
+  @override
+  String get kFareOfferEnterFare => 'Masukkan tarif Anda';
+
+  @override
+  String kFareOfferMinimum(String amount) {
+    return 'Tarif minimum $amount';
+  }
+
+  @override
+  String kFareOfferMaximum(String amount) {
+    return 'Tarif maksimum $amount';
+  }
+
+  @override
+  String get kLivenessTurnLeft => 'Tolehkan kepala ke kiri';
+
+  @override
+  String get kLivenessTurnRight => 'Tolehkan kepala ke kanan';
+
+  @override
+  String get kLivenessLookUp => 'Lihat ke atas';
+
+  @override
+  String get kLivenessLookDown => 'Lihat ke bawah';
+
+  @override
+  String get kLivenessBlink => 'Berkedip perlahan';
+
+  @override
+  String get kLivenessFaceInFrame => 'Posisikan wajah Anda di dalam bingkai';
+
+  @override
+  String get kLivenessOnlyYou => 'Hanya Anda di dalam foto';
+
+  @override
+  String get kLivenessCloser => 'Mendekat sedikit';
+
+  @override
+  String get kLivenessLookStraight => 'Lihat lurus ke kamera';
+
+  @override
+  String get kLivenessBackToMiddle => 'Kembalikan kepala ke tengah';
+
+  @override
+  String get kLivenessChinUp => 'Angkat dagu sedikit';
+
+  @override
+  String get kLivenessChinDown => 'Turunkan dagu sedikit';
+
+  @override
+  String get kLivenessOpenEyes => 'Buka mata Anda';
+
+  @override
+  String get kLivenessHoldStill => 'Tahan diam';
+
+  @override
+  String get kMeterConsoleUnknownDriver => 'PENGEMUDI';
+
+  @override
+  String get kMeterConsoleGpsReady => 'GPS siap';
+
+  @override
+  String get kMeterConsoleGpsReadyMessage =>
+      'Argo mengukur sewa berdasarkan posisi ponsel itu sendiri.';
+
+  @override
+  String get kMeterConsoleLocationOff => 'Lokasi mati';
+
+  @override
+  String kMeterConsoleLocationOffMessage(String problem) {
+    return '$problem Izinkan akses lokasi untuk aplikasi ini, lalu mulai sewa.';
+  }
+
+  @override
+  String get kMeterConsoleAcquiringGps => 'Mencari sinyal GPS…';
+
+  @override
+  String get kMeterConsoleAcquiringGpsMessage =>
+      'Belum ada posisi yang diterima. Sewa dimulai sendiri begitu ponsel mendapatkan posisi.';
+
+  @override
+  String get kMeterConsoleVehicleLinked => 'Kendaraan terhubung';
+
+  @override
+  String get kMeterConsoleVehicleLinkedMessage =>
+      'Pembaca OBD-II merespons. Argo mengukur sewa berdasarkan kecepatan kendaraan itu sendiri.';
+
+  @override
+  String get kMeterConsoleConnecting => 'Menghubungkan ke kendaraan…';
+
+  @override
+  String get kMeterConsoleConnectingMessage =>
+      'Menghubungkan pembaca OBD-II. Sewa dimulai sendiri begitu kendaraan merespons.';
+
+  @override
+  String get kMeterConsoleNoReaderSaved =>
+      'Tidak ada pembaca OBD-II yang tersimpan di ponsel ini';
+
+  @override
+  String kMeterConsoleReaderUnreachable(String error) {
+    return 'Pembaca tidak dapat dijangkau: $error';
+  }
+
+  @override
+  String get kMeterConsoleNoReaderConnected =>
+      'Tidak ada pembaca OBD-II yang terhubung';
+
+  @override
+  String get kMeterConsoleNoVehicleLink => 'Tidak ada koneksi kendaraan';
+
+  @override
+  String kMeterConsoleNoLinkUseGps(String reason) {
+    return '$reason. Coba lagi pembacanya, atau mulai sewa ini dengan GPS.';
+  }
+
+  @override
+  String kMeterConsoleNoLinkObdRetry(String reason) {
+    return '$reason. Kartu tarif ini hanya menagih berdasarkan pembaca OBD-II kendaraan: coba lagi pembacanya, atau periksa di pengaturan pembaca.';
+  }
+
+  @override
+  String kMeterConsoleNoLinkObdAdd(String reason) {
+    return '$reason. Kartu tarif ini hanya menagih berdasarkan pembaca OBD-II kendaraan: tambahkan satu di pengaturan pembaca.';
+  }
+
+  @override
+  String get kMyQrReferralDescription =>
+      'Teman yang memindainya mendaftar dengan kode referral Anda.';
+
+  @override
+  String get kMyQrMeDescription =>
+      'Penumpang yang memindainya menambahkan Anda ke driver My Ride mereka.';
+
+  @override
+  String get kMyQrNowDescription =>
+      'Penumpang yang memindainya memesan Anda secara langsung. Permintaannya hanya datang kepada Anda.';
+
+  @override
+  String get kMyQrActive => 'Aktif';
+
+  @override
+  String get kMyQrExpired => 'Kedaluwarsa';
+
+  @override
+  String get kMyQrTurnedOff => 'Dinonaktifkan';
+
+  @override
+  String get kMyQrTtlHour => '1 jam';
+
+  @override
+  String get kMyQrTtlDay => '24 jam';
+
+  @override
+  String get kMyQrTtlWeek => '7 hari';
+
+  @override
+  String get kMyQrTtlNever => 'Tidak pernah';
+
+  @override
+  String get kMyQrNeverExpires => 'Tidak pernah kedaluwarsa';
+
+  @override
+  String kMyQrExpiresInMin(String minutes) {
+    return 'Kedaluwarsa dalam $minutes mnt';
+  }
+
+  @override
+  String kMyQrExpiresInHours(String hours) {
+    return 'Kedaluwarsa dalam $hours j';
+  }
+
+  @override
+  String kMyQrExpiresInDays(String days) {
+    return 'Kedaluwarsa dalam $days hari';
+  }
+
+  @override
+  String get kMyQrSignInToBook => 'Masuk untuk memesan driver ini.';
+
+  @override
+  String get kMyQrSignInToAdd =>
+      'Masuk untuk menambahkan driver ini ke My Ride.';
+
+  @override
+  String get kMyQrCodeExpired => 'Kode ini sudah kedaluwarsa. Minta kode baru.';
+
+  @override
+  String get kMyQrNotGetRideCode => 'Kode ini bukan kode GET.ride.';
+
+  @override
+  String get kMyQrTooManyTried =>
+      'Terlalu banyak kode dicoba. Harap tunggu sebentar lalu coba lagi.';
+
+  @override
+  String get kMyQrCantReadYet =>
+      'Kode ini belum dapat dibaca. Silakan coba lagi nanti.';
+
+  @override
+  String get kMyQrCouldntUpdate =>
+      'Tidak dapat memperbarui kode. Silakan coba lagi.';
+
+  @override
+  String get kMyQrPickExpiry => 'Pilih kapan kode akan kedaluwarsa.';
+
+  @override
+  String get kMyQrForDrivers => 'Kode GET.me dan GET.now untuk driver.';
+
+  @override
+  String get kMyQrDriverCantUse =>
+      'Akun driver Anda tidak dapat menggunakan kode ini saat ini.';
+
+  @override
+  String get kMyQrFinishSetup =>
+      'Selesaikan penyiapan akun Anda terlebih dahulu.';
+
+  @override
+  String get kMyQrNotFound => 'Kode itu tidak ditemukan.';
+
+  @override
+  String get kMyQrOnlyLast10 =>
+      'Hanya 10 kode terakhir Anda yang dapat digunakan lagi. Buat kode baru saja.';
+
+  @override
+  String get kMyQrTooManyChanges =>
+      'Terlalu banyak perubahan. Harap tunggu sebentar lalu coba lagi.';
+
+  @override
+  String get kMyQrNowExpired =>
+      'Kode GET.now ini sudah kedaluwarsa. Minta kode terbaru kepada driver.';
+
+  @override
+  String get kMyQrSelfBooking =>
+      'Anda tidak dapat memesan diri sendiri dengan kode GET.now Anda.';
+
+  @override
+  String get kMyQrDriverUnavailable =>
+      'Driver ini tidak dapat menerima perjalanan saat ini.';
+
+  @override
+  String get kMyQrBookingNotAvailable =>
+      'Memesan driver melalui QR belum tersedia. Silakan coba lagi nanti.';
+
+  @override
+  String get kMyQrServiceTooLow =>
+      'Kendaraan driver ini tidak dapat melayani layanan ini. Pilih layanan lain, atau pesan tanpa kode.';
+
+  @override
+  String get kMyQrReferralCode => 'Kode referral';
+
+  @override
+  String get kMyQrMyRideCode => 'Kode My Ride';
+
+  @override
+  String kMyQrKindCode(String kind) {
+    return 'Kode $kind';
+  }
+
+  @override
+  String get kOnlineSelfieNewPhone =>
+      'Anda menggunakan ponsel baru. Ambil selfie singkat agar kami tahu ini Anda.';
+
+  @override
+  String get kOnlineSelfieRandomCheck =>
+      'Pemeriksaan keamanan acak. Ambil selfie singkat sebelum Anda online.';
+
+  @override
+  String get kOnlineSelfieMatch =>
+      'Terima kasih, ini memang Anda. Anda sekarang online.';
+
+  @override
+  String get kOnlineSelfieLow =>
+      'Disimpan untuk diperiksa admin. Anda sekarang online.';
+
+  @override
+  String get kOnlineSelfieNotChecked =>
+      'Disimpan untuk dibandingkan admin. Anda sekarang online.';
+
+  @override
+  String get kPermitsStatusWith => 'Dengan izin';
+
+  @override
+  String get kPermitsStatusWithout => 'Tanpa izin';
+
+  @override
+  String get kPermitsStatusBypass => 'Pengecualian';
+
+  @override
+  String get kPermitsStatusExpired => 'Kedaluwarsa';
+
+  @override
+  String get kPermitsStatusNone => 'Tidak diperlukan';
+
+  @override
+  String get kPermitsPermits => 'Izin';
+
+  @override
+  String get kPermitsExpiresToday => 'Kedaluwarsa hari ini';
+
+  @override
+  String kPermitsExpiresInDayOne(String days) {
+    return 'Kedaluwarsa dalam $days hari';
+  }
+
+  @override
+  String kPermitsExpiresInDaysMany(String days) {
+    return 'Kedaluwarsa dalam $days hari';
+  }
+
+  @override
+  String get kPermitsPermitValid => 'Izin berlaku';
+
+  @override
+  String kPermitsBypassUntil(String date) {
+    return 'Pengecualian hingga $date';
+  }
+
+  @override
+  String get kPermitsPermitExpired => 'Izin kedaluwarsa';
+
+  @override
+  String get kPermitsWaitingForReview => 'Menunggu peninjauan';
+
+  @override
+  String get kPermitsNoPermitYet => 'Belum ada izin';
+
+  @override
+  String kPermitsYourPermitExpiresOn(String permit, String date) {
+    return '$permit Anda kedaluwarsa pada $date.';
+  }
+
+  @override
+  String get kPermitsNewWillAppear => 'Izin baru akan muncul di sini.';
+
+  @override
+  String get kPermitsUploadRenewed =>
+      'Unggah izin yang sudah diperpanjang di Dokumen.';
+
+  @override
+  String kPermitsExpiredCantGoOnline(String permit) {
+    return '$permit kedaluwarsa: Anda tidak dapat online untuk perjalanan.';
+  }
+
+  @override
+  String kPermitsExpiredCantGoOnlineWith(String permit, String plate) {
+    return '$permit kedaluwarsa: Anda tidak dapat online untuk perjalanan dengan $plate.';
+  }
+
+  @override
+  String kPermitsMissingCantGoOnline(String permit) {
+    return 'Tidak ada $permit: Anda tidak dapat online untuk perjalanan.';
+  }
+
+  @override
+  String kPermitsMissingCantGoOnlineWith(String permit, String plate) {
+    return 'Tidak ada $permit: Anda tidak dapat online untuk perjalanan dengan $plate.';
+  }
+
+  @override
+  String get kPermitsNotifiedWhenUploaded =>
+      'Anda akan diberi tahu saat sudah diunggah.';
+
+  @override
+  String get kPermitsUploadInDocuments => 'Unggah di Dokumen.';
+
+  @override
+  String get kRaiseNudgeFewDrivers => 'Sedikit driver di sekitar';
+
+  @override
+  String kRaiseNudgeNearestDriver(String minutes) {
+    return 'Driver terdekat sekitar $minutes mnt lagi';
+  }
+
+  @override
+  String get kRouteEstimateToll => 'Tol';
+
+  @override
+  String get kRouteEstimateTollRoad => 'Jalan tol';
+
+  @override
+  String get kRouteEstimateAi => 'AI';
+
+  @override
+  String get kRouteEstimateRoad => 'Jalan';
+
+  @override
+  String get kRouteEstimateWazeExplainer =>
+      'Jarak, waktu tempuh, dan tol dari lalu lintas langsung Waze';
+
+  @override
+  String get kRouteEstimateGmapExplainer =>
+      'Jarak dan waktu tempuh dari lalu lintas langsung Google Maps';
+
+  @override
+  String get kRouteEstimateAppleExplainer =>
+      'Jarak dan waktu tempuh dari Apple Maps';
+
+  @override
+  String get kRouteEstimateAiExplainer =>
+      'Tarif dan waktu tempuh dihitung oleh AI dari lalu lintas dan permintaan saat ini';
+
+  @override
+  String get kRouteEstimateRoadExplainer =>
+      'Jarak jalan dan waktu tempuh biasa. Lalu lintas langsung tidak tersedia untuk perjalanan ini';
+
+  @override
+  String get kRouteEstimateWazeSpoken => 'Perkiraan lalu lintas langsung Waze';
+
+  @override
+  String get kRouteEstimateGmapSpoken =>
+      'Perkiraan lalu lintas langsung Google Maps';
+
+  @override
+  String get kRouteEstimateAppleSpoken => 'Perkiraan Apple Maps';
+
+  @override
+  String get kRouteEstimateAiSpoken => 'Perkiraan AI';
+
+  @override
+  String get kRouteEstimateRoadSpoken =>
+      'Perkiraan jalan tanpa lalu lintas langsung';
+
+  @override
+  String kRouteEstimateHeavyTraffic(String minutes) {
+    return 'Lalu lintas padat saat ini: perjalanan memakan waktu sekitar $minutes mnt lebih lama dibanding jalan lancar.';
+  }
+
+  @override
+  String kRouteEstimateLightTraffic(String minutes) {
+    return 'Lalu lintas lancar saat ini: perjalanan memakan waktu sekitar $minutes mnt lebih cepat dari biasanya.';
+  }
+
+  @override
+  String get kRouteEstimateHeavierThanUsual =>
+      'Lalu lintas di rute ini lebih padat dari biasanya saat ini.';
+
+  @override
+  String get kRouteEstimateLighterThanUsual =>
+      'Lalu lintas di rute ini lebih lancar dari biasanya saat ini.';
+
+  @override
+  String get kRouteEstimateTrafficUnavailableTitle =>
+      'Tidak dapat mengambil kondisi lalu lintas saat ini';
+
+  @override
+  String get kRouteEstimateTrafficUnavailableMessage =>
+      'Waktu tempuh dan jarak sebenarnya dapat berbeda';
+
+  @override
+  String get kTaxiMeterNoSignal => 'Tidak ada sinyal';
+
+  @override
+  String get kTaxiMeterObdOnly =>
+      'Kartu tarif ini hanya menagih berdasarkan pembaca OBD-II kendaraan. Hubungkan pembaca (pembaca OBD-II, kanan atas) sebelum memulai.';
+
+  @override
+  String get kTaxiMeterNoSignalCaps => 'TIDAK ADA SINYAL';
+
+  @override
+  String get kBleOffTurnOn =>
+      'Bluetooth mati. Aktifkan untuk menggunakan perangkat Bluetooth.';
+
+  @override
+  String get kBleNotAllowed =>
+      'GET.ride tidak diizinkan menggunakan Bluetooth. Izinkan di pengaturan ponsel untuk aplikasi ini.';
+
+  @override
+  String get kBleNoLe => 'Perangkat ini tidak memiliki Bluetooth LE.';
+
+  @override
+  String get kBleNotReadyYet =>
+      'Bluetooth belum siap. Coba lagi sebentar lagi.';
+
+  @override
+  String get kBleBrowser =>
+      'Browser tidak dapat terhubung ke perangkat Bluetooth. Gunakan aplikasi ponsel.';
+
+  @override
+  String get kBleOff => 'Bluetooth mati';
+
+  @override
+  String get kBleCantBeFound =>
+      'Ponsel ini tidak dapat ditemukan melalui Bluetooth';
+
+  @override
+  String get kBleNotReady => 'Bluetooth belum siap';
+
+  @override
+  String get kPaymentsRepositoryInvalidAmount =>
+      'Jumlah itu tidak dapat dibayar. Periksa jumlah minimum dan maksimum.';
+
+  @override
+  String get kPaymentsRepositoryTooMany =>
+      'Terlalu banyak pembayaran dalam satu jam terakhir. Coba lagi nanti.';
+
+  @override
+  String get kPaymentsRepositoryTopUpUnavailable =>
+      'Isi saldo tidak tersedia saat ini.';
+
+  @override
+  String get kPaymentsRepositorySignIn => 'Masuk lagi untuk membayar.';
+
+  @override
+  String get kPaymentsRepositoryProviderFailed =>
+      'Penyedia pembayaran tidak dapat memulai pembayaran. Coba lagi nanti.';
+
+  @override
+  String get kPaymentsRepositoryNotStarted =>
+      'Pembayaran tidak dapat dimulai. Periksa koneksi Anda dan coba lagi.';
+
+  @override
+  String kRidePaymentBalance(String amount) {
+    return 'Saldo $amount';
+  }
+
+  @override
+  String get kRidePaymentNotEnoughBalance => 'Saldo tidak cukup';
+
+  @override
+  String get kRidePaymentNotAvailableNow => 'Tidak tersedia saat ini';
+
+  @override
+  String kRidePaymentCoinsNeeded(String needed, String balance) {
+    return 'Diperlukan $needed · saldo $balance';
+  }
+
+  @override
+  String get kRidePaymentNotEnoughCoin => 'GET.coin tidak cukup';
+
+  @override
+  String get kRidePaymentNotAvailableYet => 'Belum tersedia';
+
+  @override
+  String get kRidePaymentTimeout =>
+      'Pembayaran tidak dikonfirmasi tepat waktu. Mencoba lagi tidak akan menagih Anda dua kali.';
+
+  @override
+  String get kRidePaymentInsufficient =>
+      'Saldo tidak cukup untuk membayar perjalanan ini.';
+
+  @override
+  String get kRidePaymentAmountChanged =>
+      'Jumlah yang harus dibayar telah berubah. Periksa lalu bayar lagi.';
+
+  @override
+  String get kRidePaymentCoinUnavailable =>
+      'GET.coin tidak dapat digunakan saat ini.';
+
+  @override
+  String get kRidePaymentNotComplete => 'Perjalanan belum selesai.';
+
+  @override
+  String get kRidePaymentSignIn => 'Masuk lagi untuk membayar perjalanan ini.';
+
+  @override
+  String get kRidePaymentNoDriver =>
+      'Perjalanan ini tidak memiliki driver untuk dibayar.';
+
+  @override
+  String get kRidePaymentFailed =>
+      'Pembayaran tidak berhasil. Silakan coba lagi.';
+
+  @override
+  String kRidePaymentPaidCash(String amount) {
+    return '$amount dibayar tunai';
+  }
+
+  @override
+  String kRidePaymentPaidWallet(String amount) {
+    return '$amount dibayar dengan GET.wallet';
+  }
+
+  @override
+  String kRidePaymentPaidCoin(String amount) {
+    return '$amount dibayar dengan GET.coin';
+  }
+
+  @override
+  String kRidePaymentChargedBusiness(String amount) {
+    return '$amount ditagihkan ke akun bisnis';
+  }
+
+  @override
+  String kRidePaymentPaid(String amount) {
+    return '$amount dibayar';
+  }
+
+  @override
+  String get kDemoAccountWrongCode => 'Itu bukan kode demo.';
+
+  @override
+  String get kDemoAccountOff =>
+      'Akun demo sedang dinonaktifkan. Kembali dan masuk dengan nomor Anda sendiri.';
+
+  @override
+  String get kDemoAccountTooManyTriesMinute =>
+      'Terlalu banyak percobaan. Coba lagi dalam satu menit.';
+
+  @override
+  String kDemoAccountTooManyTriesMinutes(String minutes) {
+    return 'Terlalu banyak percobaan. Coba lagi dalam $minutes menit.';
+  }
+
+  @override
+  String get kDemoAccountEnterCode => 'Masukkan kode demo 6 digit.';
+
+  @override
+  String get kDemoAccountUnreachable =>
+      'Tidak dapat terhubung ke layanan masuk. Periksa koneksi Anda dan coba lagi.';
+
+  @override
+  String get kDemoAccountGone =>
+      'Akun ini telah direset atau dihapus, jadi Anda telah keluar. Masuk lagi untuk melanjutkan.';
+
+  @override
+  String kRideStopsStopN(String number) {
+    return 'Perhentian $number';
+  }
+
+  @override
+  String get kStreetHailNoRoute => 'Rute tidak ditemukan';
+
+  @override
+  String kStreetHailRoute(String km, String minutes) {
+    return '$km km · ~$minutes mnt';
+  }
+
+  @override
+  String get kTripChargesTollsNotAmount =>
+      'Masukkan tol sebagai jumlah, mis. 5.50.';
+
+  @override
+  String get kTripChargesOtherNotAmount =>
+      'Masukkan biaya lain sebagai jumlah, mis. 3.00.';
+
+  @override
+  String kTripChargesTooBig(String max) {
+    return 'Biaya maksimal $max.';
+  }
+
+  @override
+  String get kTripChargesSayWhatFor => 'Jelaskan untuk apa biaya lainnya.';
+
+  @override
+  String kTripChargesNoteTooLong(String max) {
+    return 'Catatan harus kurang dari $max karakter.';
+  }
+
+  @override
+  String get kTripProgressPassengerAgreedCancel =>
+      'Penumpang setuju membatalkan perjalanan ini.';
+
+  @override
+  String get kTripProgressRideCancelled => 'Perjalanan ini dibatalkan.';
+
+  @override
+  String kTripProgressPassengerCancelledWhy(String reason) {
+    return 'Penumpang membatalkan perjalanan ini: $reason';
+  }
+
+  @override
+  String get kPaymentTypesCash => 'Tunai';
+
+  @override
+  String get kProvidedPermitsWaiting => 'Menunggu GET.ride mengunggahnya';
+
+  @override
+  String get kProvidedPermitsUploaded => 'Diunggah oleh GET.ride';
+
+  @override
+  String get kProvidedPermitsVehiclePermit => 'Izin kendaraan';
+
+  @override
+  String kDriverPermitIcMismatch(String permitIc, String profileIc) {
+    return 'Nomor IC pada izin driver taksi Anda ($permitIc) tidak sesuai dengan profil Anda ($profileIc). Perbarui dokumen Anda agar sesuai.';
+  }
+
+  @override
+  String get kDriverPermitExpired =>
+      'Izin driver taksi Anda sudah kedaluwarsa. Perpanjang dan unggah izin yang baru.';
+
+  @override
+  String kDriverPermitPlateMismatch(String plate, String permitPlate) {
+    return 'Kendaraan yang Anda kemudikan ($plate) bukan kendaraan yang tercantum di izin Anda ($permitPlate). Pilih kendaraan yang sesuai.';
+  }
+
+  @override
+  String get kDocumentAiDocumentNumberMultiple =>
+      'Nomor dokumen (ditemukan beberapa)';
+
+  @override
+  String get kDocumentAiDocumentNumber => 'Nomor dokumen';
+
+  @override
+  String get kDocumentAiStartDate => 'Tanggal mulai';
+
+  @override
+  String get kDocumentAiExpiryDate => 'Tanggal kedaluwarsa';
+
+  @override
+  String get kDocumentAiInsuranceProvider => 'Penyedia asuransi';
+
+  @override
+  String get kDocumentAiPwdFlag => 'Tanda OKU';
+
+  @override
+  String get kDocumentAiNotSetUp =>
+      'Pemeriksaan AI belum disiapkan. Admin akan meninjaunya.';
+
+  @override
+  String get kDocumentAiOff => 'Admin akan meninjaunya.';
+
+  @override
+  String get kDocumentAiTooLarge =>
+      'Foto terlalu besar untuk diperiksa otomatis. Admin akan meninjaunya.';
+
+  @override
+  String get kDocumentAiNotDeployed =>
+      'Pemeriksaan AI belum tersedia. Admin akan meninjaunya.';
+
+  @override
+  String get kDocumentAiSignedOut =>
+      'Masuk lagi untuk memeriksa dokumen secara otomatis. Admin akan meninjaunya.';
+
+  @override
+  String get kDocumentAiFailed =>
+      'Tidak dapat memeriksanya secara otomatis. Admin akan meninjaunya.';
+
+  @override
+  String get kHomeLayoutSearchDefault => 'Ke mana & berapa harganya?';
+
+  @override
+  String get kRideSafetySosReminder =>
+      'Laporan keselamatan dikirim ke tim keselamatan terlebih dahulu, kapan saja. Dalam bahaya sekarang? Gunakan SOS.';
+
+  @override
+  String kRideSafetyCoverLine(String insurer, String policy, String amount) {
+    return 'Asuransi kecelakaan diri penumpang dari $insurer, polis $policy, hingga $amount.';
+  }
+
+  @override
+  String get kRideSafetyClaim =>
+      'Untuk klaim: laporkan perjalanan di bawah. Rincian perlindungan ditetapkan oleh admin per wilayah.';
+
+  @override
+  String kRideSafetyClaimCall(String hotline) {
+    return 'Untuk klaim: laporkan perjalanan di bawah atau hubungi $hotline. Rincian perlindungan ditetapkan oleh admin per wilayah.';
+  }
+
+  @override
+  String kRideSafetyClaimWithinOne(String days) {
+    return 'Untuk klaim: laporkan perjalanan di bawah dalam $days hari. Rincian perlindungan ditetapkan oleh admin per wilayah.';
+  }
+
+  @override
+  String kRideSafetyClaimWithinMany(String days) {
+    return 'Untuk klaim: laporkan perjalanan di bawah dalam $days hari. Rincian perlindungan ditetapkan oleh admin per wilayah.';
+  }
+
+  @override
+  String kRideSafetyClaimCallWithinOne(String hotline, String days) {
+    return 'Untuk klaim: laporkan perjalanan di bawah atau hubungi $hotline dalam $days hari. Rincian perlindungan ditetapkan oleh admin per wilayah.';
+  }
+
+  @override
+  String kRideSafetyClaimCallWithinMany(String hotline, String days) {
+    return 'Untuk klaim: laporkan perjalanan di bawah atau hubungi $hotline dalam $days hari. Rincian perlindungan ditetapkan oleh admin per wilayah.';
+  }
+
+  @override
+  String get kRideSafetyPermit => 'Izin';
+
+  @override
+  String kRideSafetyPermitLine(String permit) {
+    return 'Driver berlisensi: $permit.';
+  }
+
+  @override
+  String kRideSafetyPermitLineBy(String issuer, String permit) {
+    return 'Driver berlisensi dari $issuer: $permit.';
+  }
+
+  @override
+  String kRideSafetyPermitLineUntil(String permit, String date) {
+    return 'Driver berlisensi: $permit berlaku hingga $date.';
+  }
+
+  @override
+  String kRideSafetyPermitLineByUntil(
+    String issuer,
+    String permit,
+    String date,
+  ) {
+    return 'Driver berlisensi dari $issuer: $permit berlaku hingga $date.';
+  }
+
+  @override
+  String get kRideSafetyThisDriver => 'driver ini';
+
+  @override
+  String get kRideSafetyCoveredTitle => 'Anda terlindungi dalam perjalanan ini';
+
+  @override
+  String get kRideSafetyPermitTitle => 'Izin driver Anda';
+
+  @override
+  String get kRideSafetyReportSent =>
+      'Laporan terkirim: tiket. Dukungan membalas di Bantuan › Tiket saya.';
+
+  @override
+  String kRideSafetyReportSentNumber(String number) {
+    return 'Laporan terkirim: tiket #$number. Dukungan membalas di Bantuan › Tiket saya.';
+  }
+
+  @override
+  String kRideSafetyReportSentCategory(String category) {
+    return 'Laporan terkirim: tiket ($category). Dukungan membalas di Bantuan › Tiket saya.';
+  }
+
+  @override
+  String kRideSafetyReportSentNumberCategory(String number, String category) {
+    return 'Laporan terkirim: tiket #$number ($category). Dukungan membalas di Bantuan › Tiket saya.';
+  }
+
+  @override
+  String kRideSafetyDriverBlocked(String driver) {
+    return '$driver diblokir.';
+  }
+
+  @override
+  String kRideSafetyCouldNotBlock(String driver, String error) {
+    return 'Kami tidak dapat memblokir $driver: $error';
+  }
+
+  @override
+  String kRideSafetyBlockSheet(String driver) {
+    return 'Anda tidak akan dipasangkan dengan $driver lagi: mereka tidak akan melihat permintaan Anda dan Anda tidak akan menerima penawaran mereka. Mereka tidak diberi tahu. Anda dapat membuka blokir di Setelan › Driver yang diblokir.';
+  }
+
+  @override
+  String get kRideSafetyDriver => 'Pengemudi';
+
+  @override
+  String kRideSafetyBlockedOn(String date) {
+    return 'diblokir $date';
+  }
+
+  @override
+  String get kRideSafetySortNewest => 'Terbaru';
+
+  @override
+  String get kRideSafetySortPrice => 'Harga';
+
+  @override
+  String get kRideSafetySortDistance => 'Jarak';
+
+  @override
+  String get kRideSafetyAllRequests =>
+      'Semua permintaan di dekat Anda, terdekat lebih dulu';
+
+  @override
+  String kRideSafetyFromFare(String fare) {
+    return 'Mulai $fare';
+  }
+
+  @override
+  String kRideSafetyWithinKm(String km) {
+    return 'dalam $km km';
+  }
+
+  @override
+  String get kRideSafetyNewestFirst => 'terbaru lebih dulu';
+
+  @override
+  String get kRideSafetyHighestFareFirst => 'tarif tertinggi lebih dulu';
+
+  @override
+  String get kRideSafetyNearestFirst => 'terdekat lebih dulu';
+
+  @override
+  String kRideSafetyHiddenOne(String count) {
+    return '$count permintaan disembunyikan oleh filter Anda';
+  }
+
+  @override
+  String kRideSafetyHiddenMany(String count) {
+    return '$count permintaan disembunyikan oleh filter Anda';
+  }
+
+  @override
+  String get kTelematicsMon => 'Sen';
+
+  @override
+  String get kTelematicsTue => 'Sel';
+
+  @override
+  String get kTelematicsWed => 'Rab';
+
+  @override
+  String get kTelematicsThu => 'Kam';
+
+  @override
+  String get kTelematicsFri => 'Jum';
+
+  @override
+  String get kTelematicsSat => 'Sab';
+
+  @override
+  String get kTelematicsSun => 'Min';
+
+  @override
+  String get kTelematicsJan => 'Jan';
+
+  @override
+  String get kTelematicsFeb => 'Feb';
+
+  @override
+  String get kTelematicsMar => 'Mar';
+
+  @override
+  String get kTelematicsApr => 'Apr';
+
+  @override
+  String get kTelematicsMay => 'Mei';
+
+  @override
+  String get kTelematicsJun => 'Jun';
+
+  @override
+  String get kTelematicsJul => 'Jul';
+
+  @override
+  String get kTelematicsAug => 'Agu';
+
+  @override
+  String get kTelematicsSep => 'Sep';
+
+  @override
+  String get kTelematicsOct => 'Okt';
+
+  @override
+  String get kTelematicsNov => 'Nov';
+
+  @override
+  String get kTelematicsDec => 'Des';
+
+  @override
+  String kTelematicsWeekOf(String date) {
+    return 'Minggu $date';
+  }
+
+  @override
+  String get kTelematicsRide => 'Perjalanan';
+
+  @override
+  String get kTelematicsTaxiMeter => 'Taksi (argo)';
+
+  @override
+  String get kTelematicsStandOrder => 'Pesanan pangkalan';
+
+  @override
+  String get kTelematicsAirportQueue => 'Antrean bandara';
+
+  @override
+  String get kTelematicsScheduled => 'Terjadwal';
+
+  @override
+  String get kTelematicsCallCentre => 'Call center';
+
+  @override
+  String get kTelematicsDriver => 'Pengemudi';
+
+  @override
+  String get kTelematicsDriverNotRecorded => 'Pengemudi tidak tercatat';
+
+  @override
+  String get kTelematicsVehicleNotRecorded => 'Kendaraan tidak tercatat';
+
+  @override
+  String get kTelematicsNoPlate => 'Tanpa pelat';
+
+  @override
+  String get kMygigExtrasHandOver => 'Serahkan ke driver lain';
+
+  @override
+  String get kMygigExtrasReassign => 'Alihkan ke driver lain';
+
+  @override
+  String get kMygigExtrasFirstDriverKeeps =>
+      'driver pertama tetap mendapatkan perjalanan';
+
+  @override
+  String get kMygigExtrasCancelledNoCharge =>
+      'perjalanan dibatalkan tanpa biaya';
+
+  @override
+  String get kMygigExtrasDriver => 'Pengemudi';
+
+  @override
+  String get kMygigExtrasNewRating => 'Baru';
+
+  @override
+  String get kMygigExtrasOther => 'Lainnya';
+
+  @override
+  String get kMygigExtrasRide => 'Perjalanan myGiG';
+
+  @override
+  String get kMygigExtrasThePickup => 'titik jemput';
+
+  @override
+  String get kMygigExtrasAsDirected => 'Sesuai arahan';
+
+  @override
+  String get kMygigExtrasTheDropOff => 'titik turun';
+
+  @override
+  String get kMygigExtrasStop => 'Perhentian';
+
+  @override
+  String get kMygigExtrasNow => 'Sekarang';
+
+  @override
+  String kMygigExtrasNowMeet(String driver) {
+    return 'Sekarang: temui $driver di jalan untuk bertukar mobil';
+  }
+
+  @override
+  String kMygigExtrasPassengerOne(String count) {
+    return '$count penumpang';
+  }
+
+  @override
+  String kMygigExtrasPassengerMany(String count) {
+    return '$count penumpang';
+  }
+
+  @override
+  String get kMygigExtrasNoLuggage => 'tanpa bagasi';
+
+  @override
+  String kMygigExtrasBagOne(String count) {
+    return '$count tas';
+  }
+
+  @override
+  String kMygigExtrasBagMany(String count) {
+    return '$count tas';
+  }
+
+  @override
+  String get kMygigExtrasBusinessAccount => 'Akun bisnis';
+
+  @override
+  String get kMygigExtrasPayByLink => 'Bayar melalui tautan';
+
+  @override
+  String get kMygigExtrasCash => 'Tunai';
+
+  @override
+  String kMygigExtrasMoneyLineMoves(String pay, String amount) {
+    return 'Pembayaran: $pay; $amount yang sudah dibayar dialihkan ke Anda.';
+  }
+
+  @override
+  String kMygigExtrasMoneyLine(String pay) {
+    return 'Pembayaran: $pay.';
+  }
+
+  @override
+  String kMygigExtrasPassengerMoneyMoves(
+    String pay,
+    String amount,
+    String driver,
+  ) {
+    return '$pay. $amount yang Anda bayar dialihkan ke $driver. Tidak ada yang lain berubah.';
+  }
+
+  @override
+  String kMygigExtrasPassengerMoney(String pay) {
+    return '$pay. Tidak ada yang lain berubah.';
+  }
+
+  @override
+  String kMygigExtrasStatusDriver(String driver, String amount) {
+    return 'Dikirim ke $driver. Mereka melihat perjalanan dan harga yang sama, $amount, dan harus mencentang bahwa mereka menerimanya dengan harga yang disepakati.';
+  }
+
+  @override
+  String kMygigExtrasStatusPassenger(String driver, String where) {
+    return '$driver menerima. Menunggu penumpang: $where. Mereka mengonfirmasi $driver, tetap memilih Anda, atau membatalkan gratis.';
+  }
+
+  @override
+  String kMygigExtrasStatusDone(String driver) {
+    return 'Diserahkan ke $driver.';
+  }
+
+  @override
+  String kMygigExtrasStatusDoneKept(String driver, String amount) {
+    return 'Diserahkan ke $driver. Anda menerima $amount untuk datang ke titik jemput.';
+  }
+
+  @override
+  String kMygigExtrasStatusDeclined(String driver) {
+    return '$driver tidak dapat mengambilnya. Perjalanan tetap milik Anda.';
+  }
+
+  @override
+  String get kMygigExtrasStatusKept =>
+      'Penumpang tetap memilih Anda. Tidak ada yang berubah.';
+
+  @override
+  String get kMygigExtrasStatusCancelled =>
+      'Dibatalkan tanpa biaya untuk penumpang.';
+
+  @override
+  String get kMygigExtrasStatusExpired =>
+      'Tidak ada jawaban tepat waktu. Perjalanan tetap milik Anda.';
+
+  @override
+  String get kMygigExtrasStatusStopped =>
+      'Anda berhenti mengalihkan. Perjalanan tetap milik Anda.';
+
+  @override
+  String get kMygigExtrasReachApp => 'di aplikasi get.ride mereka';
+
+  @override
+  String get kMygigExtrasReachSms => 'melalui tautan yang dikirim lewat SMS';
+
+  @override
+  String get kMygigExtrasReachWhatsapp =>
+      'melalui tautan WhatsApp yang Anda kirim';
+
+  @override
+  String get kMygigExtrasReachHere =>
+      'di ponsel Anda (tunjukkan kepada mereka)';
+
+  @override
+  String get kMygigExtrasAreaNearYou => 'Area di dekat Anda';
+
+  @override
+  String kMygigExtrasHourAm(String hour) {
+    return '$hour pagi';
+  }
+
+  @override
+  String kMygigExtrasHourPm(String hour) {
+    return '$hour sore';
+  }
+
+  @override
+  String get kMygigExtrasNotEnoughRides =>
+      'Belum cukup perjalanan myGiG di sini pada hari ini.';
+
+  @override
+  String kMygigExtrasBusiestAt(String hours) {
+    return 'Paling ramai pukul $hours.';
+  }
+
+  @override
+  String kMygigExtrasListAnd(String items, String last) {
+    return '$items dan $last';
+  }
+
+  @override
+  String get kMygigExtrasYourDriver => 'driver Anda';
+
+  @override
+  String get kMygigExtrasAppTitle => 'Dapatkan aplikasi get.ride';
+
+  @override
+  String kMygigExtrasAppBody(String driver) {
+    return 'Pesan $driver atau driver mana pun, pantau perjalanan Anda, dan simpan struk Anda.';
+  }
+
+  @override
+  String kMygigExtrasAppBodyCode(String driver, String code) {
+    return 'Daftar dengan kode $code milik $driver. Pesan $driver atau driver mana pun, pantau perjalanan Anda, dan simpan struk Anda.';
+  }
+
+  @override
+  String kMygigExtrasAppBodyCoins(String driver, String code, String coins) {
+    return 'Daftar dengan kode $code milik $driver dan dapatkan $coins GET.coin. Pesan $driver atau driver mana pun, pantau perjalanan Anda, dan simpan struk Anda.';
+  }
+
+  @override
+  String get kMygigExtrasEnterTip => 'Masukkan tip.';
+
+  @override
+  String kMygigExtrasTipMax(String amount) {
+    return 'Tip maksimal $amount.';
+  }
+
+  @override
+  String get kMygigExtrasIdPassport => 'Paspor';
+
+  @override
+  String get kMygigExtrasIdBrn => 'Pendaftaran usaha';
+
+  @override
+  String get kMygigExtrasIdArmy => 'ID tentara atau polisi';
+
+  @override
+  String get kMygigExtrasEinvoiceName => 'Masukkan nama pada faktur.';
+
+  @override
+  String get kMygigExtrasEinvoiceEmail =>
+      'Masukkan alamat email untuk e-Invoice.';
+
+  @override
+  String get kMygigExtrasEinvoiceTinOrId =>
+      'Masukkan TIN Anda, atau nomor ID atau paspor Anda.';
+
+  @override
+  String get kMygigExtrasEinvoiceTinShape =>
+      'TIN terdiri dari 6 hingga 20 huruf dan angka.';
+
+  @override
+  String get kMygigExtrasEinvoiceWholeId => 'Masukkan nomor ID lengkap.';
+
+  @override
+  String get kMygigExtrasEinvoiceSaved =>
+      'Disimpan. get.ride mengirimkannya ke LHDN MyInvois dan mengirimkan e-Invoice melalui email setelah divalidasi.';
+
+  @override
+  String kMygigExtrasUsuallyGoesTo(String place) {
+    return 'Biasanya pergi ke $place';
+  }
+
+  @override
+  String kMygigExtrasRidesWithYouOne(String count) {
+    return '$count perjalanan myGiG bersama Anda';
+  }
+
+  @override
+  String kMygigExtrasRidesWithYouMany(String count) {
+    return '$count perjalanan myGiG bersama Anda';
+  }
+
+  @override
+  String kFreightUpToKg(String kg) {
+    return 'hingga $kg kg';
+  }
+
+  @override
+  String kFreightSizeCm(String length, String width, String height) {
+    return '$length x $width x $height cm';
+  }
+
+  @override
+  String kFreightSizeM(String length, String width, String height) {
+    return 'p/l/t $length/$width/$height m';
+  }
+
+  @override
+  String get kFreightHelperOne =>
+      'Driver memuat dan mengangkut, hingga 30 kg per barang';
+
+  @override
+  String get kFreightHelperTwo =>
+      'Driver ditambah satu asisten, untuk barang lebih berat';
+
+  @override
+  String get kFreightClosedBody =>
+      'Hanya van dan truk tertutup, untuk hujan dan debu';
+
+  @override
+  String get kFreightRideAlong => 'Satu kursi untuk Anda ikut bersama kargo';
+
+  @override
+  String get kFreightFree => 'Gratis';
+
+  @override
+  String get kFreightPickupSoon => '10-20 mnt';
+
+  @override
+  String get kFreightPickupWithinHour => 'Hingga 1 jam';
+
+  @override
+  String get kFreightPickupSchedule => 'Jadwalkan';
+
+  @override
+  String kFreightSuggested(String low, String high) {
+    return 'Disarankan $low hingga $high untuk perjalanan dan kendaraan ini.';
+  }
+
+  @override
+  String get kFreightEnterFare => 'Masukkan tarif Anda';
+
+  @override
+  String get kFreightAddPickup => 'Tambahkan lokasi penjemputan.';
+
+  @override
+  String get kFreightAddDestination => 'Tambahkan tujuan.';
+
+  @override
+  String get kFreightDescribeCargo => 'Jelaskan kargo Anda.';
+
+  @override
+  String get kFreightChooseSize => 'Pilih ukuran kendaraan.';
+
+  @override
+  String get kFreightEnterValue => 'Masukkan nilai barang Anda.';
+
+  @override
+  String get kFreightValueOverLimit =>
+      'Nilai barang Anda melebihi batas di sini.';
+
+  @override
+  String get kFreightConfirmProhibited =>
+      'Konfirmasi bahwa kargo Anda tidak berisi barang terlarang.';
+
+  @override
+  String get kFreightOfferFare => 'Tawarkan tarif Anda.';
+
+  @override
+  String get kFreightWaitPhoto => 'Tunggu hingga foto selesai diunggah.';
+
+  @override
+  String get kFreightStatusOpen => 'Mencari driver';
+
+  @override
+  String get kFreightStatusAccepted => 'Pengemudi dalam perjalanan';
+
+  @override
+  String get kFreightStatusArrived => 'Pengemudi sudah tiba';
+
+  @override
+  String get kFreightStatusOnTrip => 'Menuju tujuan';
+
+  @override
+  String get kFreightStatusCompleted => 'Terkirim';
+
+  @override
+  String get kFreightStatusCancelled => 'Dibatalkan';
+
+  @override
+  String get kFreightStatusExpired => 'Driver tidak ditemukan';
+
+  @override
+  String kFreightMinFree(String minutes) {
+    return '$minutes mnt gratis';
+  }
+
+  @override
+  String kFreightMinFreeThen(String minutes, String amount) {
+    return '$minutes mnt gratis, lalu $amount per menit';
+  }
+
+  @override
+  String kFreightValueAtMost(String amount) {
+    return 'Nilai barang Anda maksimal $amount di sini.';
+  }
+
+  @override
+  String get kPartnerReviewGroupDetails => 'Data Anda';
+
+  @override
+  String get kPartnerReviewGroupNationalId => 'KTP / ID nasional';
+
+  @override
+  String get kPartnerReviewGroupCompany => 'Perusahaan Anda';
+
+  @override
+  String get kPartnerReviewGroupDriverPermit => 'Izin driver';
+
+  @override
+  String get kPartnerReviewGroupServices => 'Jenis Partner Service';
+
+  @override
+  String get kPartnerReviewGroupVehicle => 'Kendaraan';
+
+  @override
+  String get kPartnerReviewGroupVehicleDocs => 'Dokumen kendaraan';
+
+  @override
+  String get kPartnerReviewGroupServiceDocs => 'Dokumen layanan';
+
+  @override
+  String get kPartnerReviewGroupVehiclePermits => 'Izin kendaraan';
+
+  @override
+  String kPartnerReviewFilesAdded(String added, String total) {
+    return '$added dari $total ditambahkan';
+  }
+
+  @override
+  String kPartnerReviewValidUntil(String date) {
+    return 'berlaku hingga $date';
+  }
+
+  @override
+  String get kPartnerReviewNotUploaded => 'Belum diunggah';
+
+  @override
+  String get kPartnerReviewUploaded => 'Diunggah';
+
+  @override
+  String get kPartnerReviewFixed =>
+      'Diperbaiki · akan dikirim bersama pengajuan Anda';
+
+  @override
+  String get kPartnerReviewApproved => 'Disetujui';
+
+  @override
+  String kPartnerReviewRejected(String note) {
+    return 'Ditolak: $note';
+  }
+
+  @override
+  String kPartnerReviewChangedByAdmin(String note) {
+    return 'Diubah oleh admin: $note';
+  }
+
+  @override
+  String get kPartnerReviewRetakePhoto => 'Ambil ulang foto';
+
+  @override
+  String get kPartnerReviewEdit => 'Ubah';
+
+  @override
+  String get kPartnerReviewUploadAgain => 'Unggah lagi';
+
+  @override
+  String get kPartnerReviewChangeServices => 'Ubah layanan';
+
+  @override
+  String get kPartnerReviewView => 'Lihat';
+
+  @override
+  String kPartnerReviewFixAgain(String action) {
+    return '$action lagi';
+  }
+
+  @override
+  String get kFamilyRuleNever => 'Tidak pernah';
+
+  @override
+  String get kFamilyRuleRide => 'Saat dalam perjalanan';
+
+  @override
+  String get kFamilyRuleAlways => 'Selalu, jika anggota mengizinkan';
+
+  @override
+  String get kFamilyMemberLineNever =>
+      'Tidak ada anggota keluarga yang melihat lokasi Anda.';
+
+  @override
+  String get kFamilyMemberLineRide =>
+      'Host Anda melihat lokasi Anda saat Anda dalam perjalanan. Chip \"Dibagikan dengan keluarga\" muncul setiap kali ini aktif.';
+
+  @override
+  String get kFamilyMemberLineAlways =>
+      'Host Anda dapat melihat lokasi Anda kapan saja, tetapi hanya setelah Anda mengaktifkan Bagikan dengan keluarga. Chip \"Dibagikan dengan keluarga\" muncul setiap kali ini aktif.';
+
+  @override
+  String kFamilyListAnd(String items, String last) {
+    return '$items dan $last';
+  }
+
+  @override
+  String get kFamilyMember => 'Anggota';
+
+  @override
+  String get kFamilySomeone => 'Seseorang';
+
+  @override
+  String get kFamilyNoServicesYet => 'belum ada layanan';
+
+  @override
+  String kFamilyPayWith(String host, String services) {
+    return 'Anda dapat membayar dengan GET.wallet $host, untuk $services.';
+  }
+
+  @override
+  String kFamilyPayWithS(String host, String services) {
+    return 'Anda dapat membayar dengan GET.wallet $host, untuk $services.';
+  }
+
+  @override
+  String kFamilyPayWithMonth(String host, String month, String services) {
+    return 'Anda dapat membayar dengan GET.wallet $host, hingga $month per bulan, untuk $services.';
+  }
+
+  @override
+  String kFamilyPayWithMonthS(String host, String month, String services) {
+    return 'Anda dapat membayar dengan GET.wallet $host, hingga $month per bulan, untuk $services.';
+  }
+
+  @override
+  String kFamilyPayWithTrip(String host, String trip, String services) {
+    return 'Anda dapat membayar dengan GET.wallet $host dan $trip per perjalanan, untuk $services.';
+  }
+
+  @override
+  String kFamilyPayWithTripS(String host, String trip, String services) {
+    return 'Anda dapat membayar dengan GET.wallet $host dan $trip per perjalanan, untuk $services.';
+  }
+
+  @override
+  String kFamilyPayWithMonthTrip(
+    String host,
+    String month,
+    String trip,
+    String services,
+  ) {
+    return 'Anda dapat membayar dengan GET.wallet $host, hingga $month per bulan dan $trip per perjalanan, untuk $services.';
+  }
+
+  @override
+  String kFamilyPayWithMonthTripS(
+    String host,
+    String month,
+    String trip,
+    String services,
+  ) {
+    return 'Anda dapat membayar dengan GET.wallet $host, hingga $month per bulan dan $trip per perjalanan, untuk $services.';
+  }
+
+  @override
+  String kFamilyTermsNever(String host) {
+    return '$host tidak melihat lokasi Anda. $host melihat perjalanan yang dibayar keluarga.';
+  }
+
+  @override
+  String kFamilyTermsRide(String host) {
+    return '$host melihat lokasi Anda saat Anda dalam perjalanan yang ditanggung keluarga, serta perjalanan tersebut. Chip \"Dibagikan dengan keluarga\" muncul setiap kali ini aktif.';
+  }
+
+  @override
+  String kFamilyTermsAlways(String host) {
+    return '$host melihat lokasi Anda saat Anda dalam perjalanan, dan di waktu lain hanya jika Anda mengaktifkan Bagikan dengan keluarga. Chip \"Dibagikan dengan keluarga\" muncul setiap kali ini aktif.';
+  }
+
+  @override
+  String kFamilyTermsPlus(String host) {
+    return 'GET.Plus milik $host juga melindungi Anda selama $host menjadi anggota: harga anggota, prioritas pencocokan, dan pembatalan gratis keluarga setiap bulan.';
+  }
+
+  @override
+  String kFamilyTermsPlusS(String host) {
+    return 'GET.Plus milik $host juga melindungi Anda selama $host menjadi anggota: harga anggota, prioritas pencocokan, dan pembatalan gratis keluarga setiap bulan.';
+  }
+
+  @override
+  String get kFamilyTermsVisibility =>
+      'Anda selalu dapat melihat siapa yang dapat melihat Anda. Tidak ada yang dapat memantau Anda tanpa sepengetahuan Anda.';
+
+  @override
+  String get kFamilyTermsLeave =>
+      'Anda dapat keluar kapan saja; berbagi langsung berhenti.';
+
+  @override
+  String kFamilyPayLabel(String host) {
+    return 'Family · GET.wallet $host';
+  }
+
+  @override
+  String kFamilyPayLabelS(String host) {
+    return 'Family · GET.wallet $host';
+  }
+
+  @override
+  String get kFamilyHost => 'Host Family';
+
+  @override
+  String kFamilyLeftThisMonth(String amount) {
+    return 'Sisa $amount bulan ini untuk Anda';
+  }
+
+  @override
+  String get kFamilyNotAllowedService => 'Tidak diizinkan untuk layanan ini';
+
+  @override
+  String kFamilyChildChip(String name) {
+    return '$name (anak)';
+  }
+
+  @override
+  String kFamilyViewerHost(String name, String what) {
+    return '$name (host Family): $what.';
+  }
+
+  @override
+  String kFamilyViewer(String name, String what) {
+    return '$name: $what.';
+  }
+
+  @override
+  String get kFamilyLiveLocation => 'lokasi langsung';
+
+  @override
+  String get kFamilySafetyTeamSees =>
+      'Tim keselamatan GET.ride: hanya saat mereka membukanya untuk laporan atau SOS; setiap akses dicatat dan Anda dapat meminta untuk melihat catatannya.';
+
+  @override
+  String get kFamilyOnARide => 'Dalam perjalanan';
+
+  @override
+  String kFamilyOnARideRoute(String route) {
+    return 'Dalam perjalanan · $route';
+  }
+
+  @override
+  String kFamilyFromTo(String from, String to) {
+    return '$from ke $to';
+  }
+
+  @override
+  String get kFamilySharingLocation => 'Membagikan lokasi';
+
+  @override
+  String kFamilyNear(String area) {
+    return 'Dekat $area';
+  }
+
+  @override
+  String get kFamilyParent => 'Orang tua';
+
+  @override
+  String get kFamilyChild => 'Anak';
+
+  @override
+  String kFamilyChildIntro(String name, String bookedBy) {
+    return '$name, dipesan oleh $bookedBy. Periksa foto dan minta kode 4 digit sebelum mereka naik.';
+  }
+
+  @override
+  String kFamilyChildIntroAge(String name, String age, String bookedBy) {
+    return '$name, $age, dipesan oleh $bookedBy. Periksa foto dan minta kode 4 digit sebelum mereka naik.';
+  }
+
+  @override
+  String kFamilyChildIntroAdult(String name, String bookedBy) {
+    return '$name, dipesan oleh $bookedBy. Periksa foto dan minta kode 4 digit sebelum mereka naik (ada orang dewasa yang ikut).';
+  }
+
+  @override
+  String kFamilyChildIntroAgeAdult(String name, String age, String bookedBy) {
+    return '$name, $age, dipesan oleh $bookedBy. Periksa foto dan minta kode 4 digit sebelum mereka naik (ada orang dewasa yang ikut).';
+  }
+
+  @override
+  String get kFamilySignInAgain => 'Masuk lagi untuk melakukan ini.';
+
+  @override
+  String get kFamilyDidntWork => 'Tidak berhasil. Silakan coba lagi.';
+
+  @override
+  String get kFamilyErrNotMember =>
+      'Anda tidak berada dalam keluarga yang membayar untuk Anda.';
+
+  @override
+  String get kFamilyErrOff => 'Family tidak tersedia di wilayah Anda.';
+
+  @override
+  String get kFamilyErrModuleOff =>
+      'Pembayaran Family tidak tersedia untuk layanan ini.';
+
+  @override
+  String get kFamilyErrServiceNotAllowed =>
+      'Family Anda tidak mencakup layanan ini.';
+
+  @override
+  String get kFamilyErrRideLimit =>
+      'Ini melebihi batas Family untuk satu perjalanan.';
+
+  @override
+  String get kFamilyErrLimitReached =>
+      'Batas Family bulan ini tidak mencukupi untuk ini.';
+
+  @override
+  String get kFamilyErrNotHost =>
+      'Hanya host Family yang memesan untuk anggota Family.';
+
+  @override
+  String get kFamilyErrBookForOff =>
+      'Pemesanan untuk anggota Family tidak tersedia untuk layanan ini.';
+
+  @override
+  String get kFamilyErrChildNotAllowed =>
+      'Anak tidak dapat dipesankan di layanan ini.';
+
+  @override
+  String get kFamilyErrChildTooYoung =>
+      'Anak ini harus bepergian bersama orang dewasa.';
+
+  @override
+  String get kFamilyErrChildrenOff =>
+      'Perjalanan untuk anak tidak tersedia di area Anda.';
+
+  @override
+  String get kFamilyErrOnlyForMember =>
+      'Pembayaran Family hanya untuk perjalanan anggota itu sendiri.';
+
+  @override
+  String get kFamilyErrWomenDriversOnly =>
+      'Ini perjalanan anak: hanya driver perempuan yang dapat menerimanya.';
+
+  @override
+  String get kFamilyErrPickupCodeNeeded =>
+      'Masukkan kode jemput anak untuk memulai perjalanan.';
+
+  @override
+  String get kFamilyErrFull =>
+      'Family Anda sudah penuh. Minta tambahan anggota.';
+
+  @override
+  String get kFamilyErrAlreadyInvited => 'Nomor ini sudah ada di Family Anda.';
+
+  @override
+  String get kFamilyErrAlreadyMember =>
+      'Anda sudah berada di sebuah Family. Keluar dulu dari sana.';
+
+  @override
+  String get kFamilyErrCantInvite => 'Nomor ini tidak dapat diundang.';
+
+  @override
+  String get kFamilyErrInviteGone => 'Undangan ini sudah berakhir.';
+
+  @override
+  String get kFamilyErrMonthCap =>
+      'Batas bulanan itu lebih tinggi dari yang diizinkan di area Anda.';
+
+  @override
+  String get kFamilyErrPerRideChoice =>
+      'Pilih salah satu batas per perjalanan yang tersedia.';
+
+  @override
+  String get kFamilyErrLocationNotAllowed =>
+      'Area Anda tidak mengizinkan berbagi lokasi sebanyak itu.';
+
+  @override
+  String get kFamilyErrBadPhone => 'Masukkan nomor teleponnya.';
+
+  @override
+  String get kFamilyErrNameNeeded => 'Masukkan nama.';
+
+  @override
+  String get kFamilyErrChildAge =>
+      'Anak berusia di bawah 18 tahun. Undang orang dewasa lewat telepon.';
+
+  @override
+  String get kFamilyErrCapWanted =>
+      'Minta anggota lebih banyak dari jumlah Anda saat ini.';
+
+  @override
+  String get kFamilyErrReasonNeeded => 'Berikan alasan, minimal 10 karakter.';
+
+  @override
+  String get kFamilyErrCodeUsed => 'Anak sudah dijemput.';
+
+  @override
+  String get kFamilyErrNotFamilyTrip => 'Family tidak membayar perjalanan ini.';
+
+  @override
+  String get kFamilyErrGone => 'Family ini sudah tidak ada.';
+
+  @override
+  String get kFamilyErrRequestGone => 'Permintaan ini sudah diputuskan.';
+
+  @override
+  String get kFamilyErrUnknownService => 'Pilih layanan dari daftar.';
+
+  @override
+  String get kFamilyErrFixed =>
+      'Untuk siapa perjalanan ini tidak dapat diubah.';
+
+  @override
+  String get kFamilyErrBusiness =>
+      'Perjalanan bisnis dibayar oleh perusahaan, bukan Family.';
+
+  @override
+  String get kFamilyInvited => 'Diundang';
+
+  @override
+  String get kFamilyInviteExpired => 'Undangan kedaluwarsa';
+
+  @override
+  String get kFamilyInvitedToday => 'Diundang · berakhir hari ini';
+
+  @override
+  String kFamilyInvitedDaysOne(String days) {
+    return 'Diundang · berakhir dalam $days hari';
+  }
+
+  @override
+  String kFamilyInvitedDaysMany(String days) {
+    return 'Diundang · berakhir dalam $days hari';
+  }
+
+  @override
+  String get kFamilyOnARideNow => 'Sedang dalam perjalanan';
+
+  @override
+  String get kFamilyChildProfile =>
+      'Profil anak · Anda memesankan perjalanannya';
+
+  @override
+  String get kFamilyOnARideShared => 'Dalam perjalanan · dibagikan dengan Anda';
+
+  @override
+  String kFamilySpentOfLimit(String spent, String limit) {
+    return '$spent dari $limit bulan ini';
+  }
+
+  @override
+  String get kFamilyReasonReport => 'Sebuah laporan';
+
+  @override
+  String get kFamilyReasonSos => 'Sebuah SOS';
+
+  @override
+  String get kFamilyReasonLegal => 'Permintaan hukum';
+
+  @override
+  String get kFamilyReasonSupport => 'Dukungan';
+
+  @override
+  String kFamilyYoureIn(String host) {
+    return 'Anda ada di Family $host';
+  }
+
+  @override
+  String kFamilyYoureInS(String host) {
+    return 'Anda ada di Family $host';
+  }
+
+  @override
+  String kFamilyJoined(String host) {
+    return 'Anda bergabung dengan Family $host. Anda bisa keluar kapan saja.';
+  }
+
+  @override
+  String kFamilyJoinedS(String host) {
+    return 'Anda bergabung dengan Family $host. Anda bisa keluar kapan saja.';
+  }
+
+  @override
+  String kFamilyOwnerGetWallet(String owner) {
+    return 'GET wallet $owner';
+  }
+
+  @override
+  String kFamilyOwnerGetWalletS(String owner) {
+    return 'GET wallet $owner';
+  }
+
+  @override
+  String get kModelsStatusOpen => 'Mencari driver';
+
+  @override
+  String get kModelsStatusAccepted => 'Pengemudi dalam perjalanan';
+
+  @override
+  String get kModelsStatusArrived => 'Pengemudi sudah tiba';
+
+  @override
+  String get kModelsStatusOnTrip => 'Dalam perjalanan';
+
+  @override
+  String get kModelsStatusCompleted => 'Selesai';
+
+  @override
+  String get kModelsStatusCancelled => 'Dibatalkan';
+
+  @override
+  String get kModelsStatusExpired => 'Driver tidak ditemukan';
+
+  @override
+  String get kModelsPassenger => 'Penumpang';
+
+  @override
+  String get kModelsNewDropOff => 'titik turun baru';
+
+  @override
+  String get kModelsSupport => 'Dukungan';
+
+  @override
+  String get kDispatchRepositoryCantGiveRole =>
+      'Anda tidak dapat memberikan peran itu.';
+
+  @override
+  String get kDispatchRepositoryAlreadyAdmin =>
+      'Mereka sudah menjadi admin pangkalan di sana.';
+
+  @override
+  String get kDispatchRepositorySelf =>
+      'Anda tidak dapat menambahkan diri sendiri sebagai staf.';
+
+  @override
+  String get kDispatchRepositoryCheckNamePhone =>
+      'Periksa nama dan nomor telepon.';
+
+  @override
+  String kDispatchRepositoryCouldntCreateId(String code) {
+    return 'Tidak dapat membuat ID ($code). Coba lagi.';
+  }
+
+  @override
+  String get kDispatchRepositoryNoGateway =>
+      'Belum ada payment gateway untuk dispatch: terima pembayaran di loket.';
+
+  @override
+  String get kDispatchRepositoryFareUnknown =>
+      'Tautan dibuat setelah tarif diketahui.';
+
+  @override
+  String get kDispatchRepositoryAlreadyPaid => 'Pesanan ini sudah dibayar.';
+
+  @override
+  String get kDispatchRepositoryOrderClosed => 'Pesanan ini sudah ditutup.';
+
+  @override
+  String get kDispatchRepositoryGatewayNeedsForm =>
+      'Payment gateway ini tidak dapat mengirim tautan. Pilih yang lain untuk tautan pembayaran dispatch.';
+
+  @override
+  String get kDispatchRepositoryNotAuthorized =>
+      'Hanya orang dari pangkalan ini yang dapat mengirim tautan pembayarannya.';
+
+  @override
+  String get kDispatchRepositoryLinkFailed =>
+      'Tautan pembayaran tidak dapat dibuat. Coba lagi.';
+
+  @override
+  String get kApproverInboxRepositoryRegistrationDate => 'Tanggal registrasi';
+
+  @override
+  String get kApproverInboxRepositoryStartDate => 'Tanggal mulai';
+
+  @override
+  String get kApproverInboxRepositoryUser => 'Pengguna';
+
+  @override
+  String get kApproverInboxRepositoryDocument => 'Dokumen';
+
+  @override
+  String get kApproverInboxRepositoryFront => 'Depan';
+
+  @override
+  String get kApproverInboxRepositoryBack => 'Belakang';
+
+  @override
+  String get kApproverInboxRepositoryLeft => 'Kiri';
+
+  @override
+  String get kApproverInboxRepositoryRight => 'Kanan';
+
+  @override
+  String get kConnectionCheckTooSlow =>
+      'GET.ride terlalu lama menjawab. Coba lagi sebentar lagi.';
+
+  @override
+  String get kConnectionCheckServerError =>
+      'GET.ride menjawab dengan error. Coba lagi sebentar lagi.';
+
+  @override
+  String get kConnectionCheckUnreachable =>
+      'Tidak dapat terhubung ke GET.ride. Periksa koneksi Anda lalu coba lagi.';
+
+  @override
+  String get kDocCapturedAtUpload => 'Saat diunggah';
+
+  @override
+  String get kDocCapturedTypedByPartner => 'Diketik oleh mitra';
+
+  @override
+  String get kDocCapturedServerReading => 'Bacaan server';
+
+  @override
+  String get kDocCapturedYourScan => 'Pindaian Anda';
+
+  @override
+  String kDocCapturedSummary(String captured, String required) {
+    return '$captured dari $required kolom wajib terisi';
+  }
+
+  @override
+  String kDocCapturedMismatches(String count) {
+    return '$count tidak cocok';
+  }
+
+  @override
+  String kDocCapturedToCheck(String count) {
+    return '$count perlu diperiksa';
+  }
+
+  @override
+  String get kDocCapturedNotReadYet => 'Belum dibaca di server.';
+
+  @override
+  String kDocCapturedLastReadBy(String engine) {
+    return 'Terakhir dibaca di server oleh $engine';
+  }
+
+  @override
+  String get kDocCapturedTheServer => 'server';
+
+  @override
+  String get kProfileIdentityInvalidEmail => 'Masukkan alamat email yang valid';
+
+  @override
+  String get kProfileIdentityIdLetters =>
+      'Gunakan huruf dan angka seperti yang tercetak di kartu identitas Anda';
+
+  @override
+  String get kProfileIdentityIdTooShort =>
+      'Terlalu pendek untuk nomor paspor atau identitas';
+
+  @override
+  String get kProfileIdentityIdTooLong =>
+      'Terlalu panjang untuk nomor paspor atau identitas';
+
+  @override
+  String get kOptionChargeNoCharge => 'Gratis';
+
+  @override
+  String kOptionChargePercentOfFare(String percent) {
+    return '$percent% dari tarif';
+  }
+
+  @override
+  String get kTripHistoryAll => 'Semua';
+
+  @override
+  String get kTripHistoryOngoing => 'Berlangsung';
+
+  @override
+  String get kTripHistoryCompleted => 'Selesai';
+
+  @override
+  String get kTripHistoryCancelled => 'Dibatalkan';
+
+  @override
+  String get kIdAutoCheckSelfieMatches =>
+      'Selfie Anda cocok dengan foto identitas Anda';
+
+  @override
+  String get kIdAutoCheckComparing =>
+      'Membandingkan selfie Anda dengan foto identitas Anda';
+
+  @override
+  String get kIdAutoCheckWeakMatch =>
+      'Selfie Anda kurang cocok dengan foto identitas Anda';
+
+  @override
+  String get kIdAutoCheckNoMatch =>
+      'Selfie Anda tidak dapat dicocokkan dengan foto identitas Anda';
+
+  @override
+  String get kIdAutoCheckIdMatches => 'Nomor identitas cocok dengan kartu Anda';
+
+  @override
+  String get kIdAutoCheckIdUnreadable =>
+      'Identitas Anda tidak dapat dibaca dengan jelas';
+
+  @override
+  String get kIdAutoCheckIdMismatch =>
+      'Nomor identitas yang Anda ketik tidak cocok dengan kartu Anda';
+
+  @override
+  String get kIdAutoCheckLivePassed => 'Selfie langsung (kedip) lolos';
+
+  @override
+  String get kIdAutoCheckTakeLiveSelfie =>
+      'Ambil selfie langsung (kedip) di profil Anda';
+
+  @override
+  String get kIdAutoCheckVerified => 'Anda sudah terverifikasi';
+
+  @override
+  String get kIdAutoCheckTeamWillCheck =>
+      'Terima kasih. Tim kami akan segera memeriksa identitas Anda.';
+
+  @override
+  String get kHelpAnswerUnknown =>
+      'Maaf, saya belum tahu jawabannya. Tim dukungan kami bisa membantu Anda lewat chat.';
+
+  @override
+  String get kHelpAnswerNoted =>
+      'Pertanyaan Anda sudah saya teruskan agar kami bisa menambahkan jawabannya.';
+
+  @override
+  String get kHelpAnswerSuggestions =>
+      'Saya menemukan beberapa hal yang mungkin membantu:';
+
+  @override
+  String get kHelpAnswerTentative => 'Ini mungkin membantu:';
+
+  @override
+  String get kRideRatingPoor => 'Buruk';
+
+  @override
+  String get kRideRatingFair => 'Cukup';
+
+  @override
+  String get kRideRatingGood => 'Baik';
+
+  @override
+  String get kRideRatingVeryGood => 'Sangat baik';
+
+  @override
+  String get kRideRatingExcellent => 'Luar biasa';
+
+  @override
+  String get kRideRatingTapStar => 'Ketuk bintang untuk menilai';
+
+  @override
+  String get kRideRatingWhatWentWrong => 'Apa yang kurang?';
+
+  @override
+  String get kRideRatingWhatWentWell => 'Apa yang bagus?';
+
+  @override
+  String get kRideRatingNotRated => 'Belum dinilai.';
+
+  @override
+  String get kRideRatingRatedOne => 'Anda memberi 1 bintang.';
+
+  @override
+  String kRideRatingRatedMany(String stars) {
+    return 'Anda memberi $stars bintang.';
+  }
+
+  @override
+  String get kRideRatingTooLate =>
+      'Sudah terlambat untuk menilai perjalanan ini.';
+
+  @override
+  String get kRideRatingNotFinished =>
+      'Anda dapat menilai perjalanan setelah selesai.';
+
+  @override
+  String get kRideRatingChooseStars => 'Pilih 1 sampai 5 bintang.';
+
+  @override
+  String get kRideRatingOnlyPassenger =>
+      'Hanya penumpang yang dapat menilai perjalanan ini.';
+
+  @override
+  String get kRideRatingSaveFailed =>
+      'Tidak dapat menyimpan penilaian Anda. Periksa koneksi Anda lalu coba lagi.';
+
+  @override
+  String get kSmsCodeExpired =>
+      'Kode itu sudah kedaluwarsa. Kirim SMS kata kunci lagi untuk kode baru.';
+
+  @override
+  String get kSmsCodeAlreadyUsed =>
+      'Kode itu sudah dipakai. Kirim SMS kata kunci lagi untuk kode baru.';
+
+  @override
+  String get kSmsCodeTooManyWrong =>
+      'Terlalu banyak kode salah. Kirim SMS kata kunci lagi untuk kode baru.';
+
+  @override
+  String get kSmsCodeNotFound =>
+      'Tidak ada kode yang dikirim ke nomor ini. Kirim SMS kata kunci dari ponsel ini dulu.';
+
+  @override
+  String get kSmsCodeWrongOneLeft => 'Kode itu salah. Sisa 1 percobaan.';
+
+  @override
+  String kSmsCodeWrongTriesLeft(String count) {
+    return 'Kode itu salah. Sisa $count percobaan.';
+  }
+
+  @override
+  String get kSmsCodeWrong => 'Kode itu salah.';
+
+  @override
+  String get kSmsCodeLockedMinute =>
+      'Terlalu banyak percobaan. Coba lagi dalam satu menit, atau gunakan “Lupa PIN? Verifikasi lewat SMS”.';
+
+  @override
+  String kSmsCodeLockedMinutes(String minutes) {
+    return 'Terlalu banyak percobaan. Coba lagi dalam $minutes menit, atau gunakan “Lupa PIN? Verifikasi lewat SMS”.';
+  }
+
+  @override
+  String get kSmsCodeOff =>
+      'Meminta kode lewat SMS sedang dimatikan. Gunakan kode SMS sebagai gantinya.';
+
+  @override
+  String get kSmsCodeNeedsOtp =>
+      'Akun ini memerlukan kode yang kami kirim lewat SMS. Gunakan “Lupa PIN? Verifikasi lewat SMS”.';
+
+  @override
+  String get kSmsCodeEnterCode => 'Masukkan kode dari SMS.';
+
+  @override
+  String get kSmsCodeCheckFailed =>
+      'Tidak dapat memeriksa kode sekarang. Coba lagi, atau gunakan kode SMS yang kami kirim.';
+
+  @override
+  String kMeterTripStillToDeclare(String items) {
+    return 'Masih perlu dilaporkan: $items';
+  }
+
+  @override
+  String get kMeterTripPassengers => 'penumpang';
+
+  @override
+  String get kMeterTripLuggage => 'bagasi';
+
+  @override
+  String get kMeterTripAirport => 'bandara';
+
+  @override
+  String get kPlaceFeesPickup => 'jemput';
+
+  @override
+  String get kPlaceFeesDropOff => 'turun';
+
+  @override
+  String get kPlaceFeesStop => 'perhentian';
+
+  @override
+  String get kEvWizardChooseModel => 'Pilih model';
+
+  @override
+  String get kEvWizardSpecification => 'Spesifikasi';
+
+  @override
+  String get kEvWizardOrderFee => 'Biaya pesanan';
+
+  @override
+  String get kEvWizardOwnership => 'Kepemilikan';
+
+  @override
+  String get kEvWizardLicencePlate => 'Pelat nomor';
+
+  @override
+  String get kEvWizardFinancing => 'Pembiayaan';
+
+  @override
+  String get kEvWizardDeliveryAdvisor => 'Penasihat serah terima';
+
+  @override
+  String get kEvWizardScheduleDelivery => 'Jadwalkan serah terima';
+
+  @override
+  String get kEvWizardDeliveryChecklist => 'Daftar periksa serah terima';
+
+  @override
+  String get kEvWizardCash => 'Tunai';
+
+  @override
+  String get kEvWizardHirePurchase => 'Kredit (Hire Purchase)';
+
+  @override
+  String get kEvWizardLeasing => 'Sewa guna usaha';
+
+  @override
+  String get kEvWizardRental => 'Sewa';
+
+  @override
+  String get kEvWizardFullBalance => 'Lunas';
+
+  @override
+  String kEvWizardFillIn(String fields) {
+    return 'Harap isi $fields.';
+  }
+
+  @override
+  String get kEvWizardFullName => 'nama lengkap';
+
+  @override
+  String get kEvWizardIdNumber => 'nomor identitas';
+
+  @override
+  String get kEvWizardAddress => 'alamat';
+
+  @override
+  String get kEvWizardRelationship => 'hubungan';
+
+  @override
+  String get kEvWizardCompanyName => 'nama perusahaan';
+
+  @override
+  String get kEvWizardRegistrationNumber => 'nomor registrasi';
+
+  @override
+  String get kEvWizardCompanyAddress => 'alamat perusahaan';
+
+  @override
+  String get kEvWizardCashBalance => 'Sisa tunai';
+
+  @override
+  String get kEvWizardLeasingAddon => 'Tambahan leasing';
+
+  @override
+  String get kPartnerOnboardingVerifyIdentity => 'Verifikasi identitas Anda';
+
+  @override
+  String get kPartnerOnboardingProfilePhoto => 'Foto profil';
+
+  @override
+  String get kPartnerOnboardingServiceArea => 'Area layanan';
+
+  @override
+  String get kPartnerOnboardingPartnerType => 'Jenis Partner Service';
+
+  @override
+  String get kPartnerOnboardingNationalId => 'Kartu identitas nasional';
+
+  @override
+  String get kPartnerOnboardingCheckDetails => 'Periksa data Anda';
+
+  @override
+  String get kPartnerOnboardingYourCompany => 'Perusahaan Anda';
+
+  @override
+  String get kPartnerOnboardingDriverPermit => 'Izin driver';
+
+  @override
+  String get kPartnerOnboardingRegisterVehicle => 'Daftarkan kendaraan';
+
+  @override
+  String get kPartnerOnboardingVehicleDocuments => 'Dokumen kendaraan';
+
+  @override
+  String get kPartnerOnboardingServiceDocuments => 'Dokumen layanan';
+
+  @override
+  String get kPartnerOnboardingPendingApproval => 'Menunggu persetujuan admin';
+
+  @override
+  String get kPartnerOnboardingTypesLocked =>
+      'Akun Anda sudah disetujui, jadi jenis Partner Service Anda tidak dapat diubah di sini. Hubungi dukungan untuk menambah atau mengubahnya: admin akan meninjaunya dulu.';
+
+  @override
+  String kPartnerOnboardingRequiredFor(String type) {
+    return 'Wajib untuk $type';
+  }
+
+  @override
+  String kPartnerOnboardingRequiredForIn(String type, String region) {
+    return 'Wajib untuk $type di $region';
+  }
+
+  @override
+  String kRideAssistanceMore(String names, String count) {
+    return '$names +$count lainnya';
+  }
+
+  @override
+  String get kRideAssistancePickOne => 'Pilih setidaknya satu.';
+
+  @override
+  String kRideAssistanceChooseOption(String names) {
+    return 'Pilih opsi untuk $names.';
+  }
+
+  @override
+  String get kRegistrationRulesThisService => 'Layanan ini';
+
+  @override
+  String get kRegistrationRulesYourArea => 'area Anda';
+
+  @override
+  String get kRegistrationRulesMalaysianCitizens => 'warga negara Malaysia';
+
+  @override
+  String kRegistrationRulesCitizensOf(String country) {
+    return 'warga negara $country';
+  }
+
+  @override
+  String kRegistrationRulesIdPassport(String number) {
+    return 'Identitas Anda adalah paspor$number.';
+  }
+
+  @override
+  String kRegistrationRulesIdMypr(String number) {
+    return 'Identitas Anda adalah MyPR$number: penduduk tetap bukan warga negara.';
+  }
+
+  @override
+  String kRegistrationRulesIdLicence(String number) {
+    return 'Identitas Anda adalah SIM$number: SIM tidak menunjukkan kewarganegaraan.';
+  }
+
+  @override
+  String get kRegistrationRulesIdNotCitizen =>
+      'Identitas Anda menunjukkan bahwa Anda bukan warga negara.';
+
+  @override
+  String get kRegistrationRulesAddIdFirst =>
+      'Tambahkan kartu identitas nasional Anda dulu.';
+
+  @override
+  String kRegistrationRulesForCitizensTitle(String type, String citizens) {
+    return '$type untuk $citizens';
+  }
+
+  @override
+  String kRegistrationRulesMyKadOnlyBody(
+    String type,
+    String place,
+    String idSays,
+  ) {
+    return '$type di $place hanya menerima mitra dengan MyKad. $idSays Pilih jenis Partner Service lain, atau daftar dengan MyKad.';
+  }
+
+  @override
+  String kRegistrationRulesCitizensOnlyBody(
+    String type,
+    String place,
+    String idSays,
+  ) {
+    return '$type di $place hanya menerima warga negara. $idSays Pilih jenis Partner Service lain, atau daftar dengan identitas warga negara.';
+  }
+
+  @override
+  String get kRegistrationRulesServerNote =>
+      'Dikembalikan oleh server, jadi berlaku untuk semua versi aplikasi. Jawaban Anda tetap tersimpan.';
+
+  @override
+  String get kRegistrationRulesChangeType => 'Ubah jenis';
+
+  @override
+  String get kRegistrationRulesRetakeSelfieTitle => 'Ambil ulang selfie Anda';
+
+  @override
+  String kRegistrationRulesLiveSelfieBody(String type, String place) {
+    return '$type di $place memerlukan selfie yang diambil dengan pemeriksaan langsung (dua gerakan, lalu foto lurus). Ambil ulang foto profil Anda, lalu kirim lagi.';
+  }
+
+  @override
+  String get kRegistrationRulesRetakeSelfie => 'Ambil ulang selfie';
+
+  @override
+  String get kRegistrationRulesCompanyNumber => 'nomor perusahaan';
+
+  @override
+  String get kRegistrationRulesRegistrationDocument => 'dokumen registrasi';
+
+  @override
+  String get kRegistrationRulesAddCompanyTitle =>
+      'Tambahkan registrasi perusahaan Anda';
+
+  @override
+  String kRegistrationRulesCompanyBodySsm(String type, String place) {
+    return '$type di $place memerlukan nomor perusahaan dan dokumen registrasi (SSM). Tambahkan keduanya, lalu kirim lagi.';
+  }
+
+  @override
+  String kRegistrationRulesCompanyBody(String type, String place) {
+    return '$type di $place memerlukan nomor perusahaan dan dokumen registrasi. Tambahkan keduanya, lalu kirim lagi.';
+  }
+
+  @override
+  String kRegistrationRulesMissing(String items) {
+    return 'Kurang: $items.';
+  }
+
+  @override
+  String get kRegistrationRulesAddCompany => 'Tambah perusahaan';
+
+  @override
+  String get kRegistrationRulesDriverPermitLower => 'izin driver';
+
+  @override
+  String get kRegistrationRulesUploadPermitTitle => 'Unggah izin driver Anda';
+
+  @override
+  String kRegistrationRulesUploadPermitTitleNamed(String permit) {
+    return 'Unggah izin driver Anda ($permit)';
+  }
+
+  @override
+  String kRegistrationRulesPermitExpiredOn(String permit, String date) {
+    return '$permit Anda kedaluwarsa pada $date: izin yang kedaluwarsa dianggap tidak ada. Unggah yang baru dengan tanggal kedaluwarsa terlihat, lalu kirim lagi.';
+  }
+
+  @override
+  String kRegistrationRulesPermitExpired(String permit) {
+    return '$permit Anda sudah kedaluwarsa: izin yang kedaluwarsa dianggap tidak ada. Unggah yang baru dengan tanggal kedaluwarsa terlihat, lalu kirim lagi.';
+  }
+
+  @override
+  String kRegistrationRulesPermitNoExpiry(String permit) {
+    return 'Ketik tanggal kedaluwarsa $permit Anda seperti tertera di kartu, lalu kirim lagi.';
+  }
+
+  @override
+  String kRegistrationRulesPermitNeeded(
+    String type,
+    String place,
+    String permit,
+  ) {
+    return '$type di $place memerlukan $permit. Unggah foto bagian depannya dengan tanggal kedaluwarsa terlihat, lalu kirim lagi.';
+  }
+
+  @override
+  String get kRegistrationRulesSignUpSaved =>
+      'Data pendaftaran Anda yang lain sudah tersimpan.';
+
+  @override
+  String get kRegistrationRulesUpload => 'Unggah';
+
+  @override
+  String get kRegistrationRulesStateDone => 'Selesai';
+
+  @override
+  String get kRegistrationRulesStateNeeded => 'Diperlukan';
+
+  @override
+  String get kRegistrationRulesStateLater => 'Nanti';
+
+  @override
+  String get kRegistrationRulesStateNotNeeded => 'Tidak diperlukan';
+
+  @override
+  String get kRegistrationRulesCitizensOnly => 'Khusus warga negara';
+
+  @override
+  String get kRegistrationRulesNotNeededForTypes =>
+      'Tidak diperlukan untuk jenis ini';
+
+  @override
+  String get kRegistrationRulesYourId => 'identitas Anda';
+
+  @override
+  String kRegistrationRulesNotCitizenId(String types, String id) {
+    return '$types: $id bukan identitas warga negara';
+  }
+
+  @override
+  String get kRegistrationRulesId => 'ID';
+
+  @override
+  String get kRegistrationRulesLiveSelfie => 'Selfie langsung';
+
+  @override
+  String kRegistrationRulesSelfieTaken(String types) {
+    return '$types: diambil dengan pemeriksaan langsung';
+  }
+
+  @override
+  String kRegistrationRulesSelfieRetake(String types) {
+    return '$types: ambil ulang selfie dengan pemeriksaan langsung';
+  }
+
+  @override
+  String get kRegistrationRulesCompanyRegistration => 'Registrasi perusahaan';
+
+  @override
+  String kRegistrationRulesAddThe(String types, String items) {
+    return '$types: tambahkan $items';
+  }
+
+  @override
+  String kRegistrationRulesAnd(String first, String second) {
+    return '$first dan $second';
+  }
+
+  @override
+  String get kRegistrationRulesDriverPermit => 'Izin driver';
+
+  @override
+  String kRegistrationRulesDriverPermitNamed(String permit) {
+    return 'Izin driver ($permit)';
+  }
+
+  @override
+  String kRegistrationRulesUploadNamed(String type, String permit) {
+    return '$type: unggah $permit';
+  }
+
+  @override
+  String get kRegistrationRulesPermitExpiry => 'Masa berlaku izin driver';
+
+  @override
+  String get kRegistrationRulesTypeExpiry => 'Ketik tanggal kedaluwarsa';
+
+  @override
+  String kRegistrationRulesExpiredUploadNew(String date) {
+    return 'Kedaluwarsa $date: unggah yang baru';
+  }
+
+  @override
+  String kRegistrationRulesValidUntil(String date) {
+    return 'Berlaku hingga $date';
+  }
+
+  @override
+  String get kRegistrationRulesVehiclePermit => 'Izin kendaraan';
+
+  @override
+  String kRegistrationRulesVehiclePermitNamed(String permit) {
+    return 'Izin kendaraan ($permit)';
+  }
+
+  @override
+  String kRegistrationRulesAlso(String type, String others) {
+    return '$type, juga $others';
+  }
+
+  @override
+  String kRegistrationRulesPausedUntilUploaded(String types) {
+    return '$types: dijeda sampai diunggah';
+  }
+
+  @override
+  String get kRegistrationRulesVehicleAge => 'Usia kendaraan';
+
+  @override
+  String get kRegistrationRulesNoAgeLimit =>
+      'Tidak ada batas usia untuk jenis ini';
+
+  @override
+  String get kRegistrationRulesRegisterVehicleFirst =>
+      'Daftarkan kendaraan Anda dulu';
+
+  @override
+  String kRegistrationRulesYearsFor(String years, String service) {
+    return '$years tahun untuk $service';
+  }
+
+  @override
+  String kRegistrationRulesOverPaused(String vehicle, String limits) {
+    return '$vehicle: melebihi $limits: dijeda';
+  }
+
+  @override
+  String kRegistrationRulesCovers(String by, String service) {
+    return ' ($by mencakup $service)';
+  }
+
+  @override
+  String kRegistrationRulesWithin(String vehicle, String years, String covers) {
+    return '$vehicle: dalam $years tahun$covers';
+  }
+
+  @override
+  String kRegistrationRulesLead(String names) {
+    return 'Anda memilih $names. Inilah aturan yang diperiksa server saat Anda mengirim.';
+  }
+
+  @override
+  String kRegistrationRulesIn(String names, String countries) {
+    return '$names di $countries';
+  }
+
+  @override
+  String get kUserGuideSectionGettingStarted => 'Memulai';
+
+  @override
+  String get kUserGuideSigningInTitle => 'Masuk';
+
+  @override
+  String get kUserGuideSigningInBody =>
+      'Masukkan nomor ponsel Anda. Jika sudah punya akun, masuk dengan PIN 6 digit Anda; jika belum, kami mengirim kode sekali pakai lewat SMS dan Anda memilih PIN. Setelah 5 kali PIN salah, masuk dikunci selama 15 menit.';
+
+  @override
+  String get kUserGuideForgotYourPINTitle => 'Lupa PIN';
+
+  @override
+  String get kUserGuideForgotYourPINBody =>
+      'Di layar PIN, pilih verifikasi lewat SMS, lalu atur PIN baru.';
+
+  @override
+  String get kUserGuideTheTabsTitle => 'Tab';
+
+  @override
+  String get kUserGuideTheTabsBody =>
+      'Perjalanan untuk memesan perjalanan, Riwayat menampilkan riwayat Anda, Dompet menyimpan saldo Anda, Mengemudi untuk mitra, dan Akun berisi profil, keselamatan, dan setelan Anda.';
+
+  @override
+  String get kUserGuideSectionRiding => 'Bepergian';
+
+  @override
+  String get kUserGuideBookingARideTitle => 'Memesan perjalanan';
+
+  @override
+  String get kUserGuideBookingARideBody =>
+      'Di tab Perjalanan, atur titik jemput (lokasi Anda saat ini secara default) dan tujuan Anda. Cari tempat, pilih salah satu tujuan terakhir Anda, atau pilih di peta. Pilih layanan, tunai atau dompet, tambahkan catatan untuk driver jika mau, lalu pesan.';
+
+  @override
+  String get kUserGuideFaresTitle => 'Tarif';
+
+  @override
+  String get kUserGuideFaresBody =>
+      'Tarif diperkirakan dari rute dan, jika tersedia, lalu lintas langsung. Perkiraan tol ditampilkan terpisah dan tidak termasuk dalam tarif.';
+
+  @override
+  String get kUserGuideOffersFromDriversTitle => 'Penawaran dari driver';
+
+  @override
+  String get kUserGuideOffersFromDriversBody =>
+      'Jika penawaran diizinkan, pengemudi dapat mengusulkan harga lain. Terima, tolak, atau naikkan tarif Anda sendiri agar lebih cepat mendapat pengemudi.';
+
+  @override
+  String get kUserGuideDuringTheTripTitle => 'Selama perjalanan';
+
+  @override
+  String get kUserGuideDuringTheTripBody =>
+      'Layar perjalanan menampilkan driver Anda, mobilnya, dan posisinya di peta. Sebutkan kode perjalanan Anda kepada driver saat ia tiba. Gunakan SOS · Darurat untuk menelepon 999 atau memberi tahu kontak darurat Anda beserta lokasi Anda.';
+
+  @override
+  String get kUserGuideCancellingTitle => 'Membatalkan';
+
+  @override
+  String get kUserGuideCancellingBody =>
+      'Sebelum driver menerima, Anda dapat langsung membatalkan. Setelah itu, pembatalan memerlukan persetujuan driver.';
+
+  @override
+  String get kUserGuideRewardsTitle => 'Hadiah';
+
+  @override
+  String get kUserGuideRewardsBody =>
+      'Perjalanan yang selesai bisa mendapatkan GET.coin. Klaim dari layar perjalanan atau struk.';
+
+  @override
+  String get kUserGuideSectionTrips => 'Riwayat';
+
+  @override
+  String get kUserGuideHistoryAndReceiptsTitle => 'Riwayat dan struk';
+
+  @override
+  String get kUserGuideHistoryAndReceiptsBody =>
+      'Riwayat menampilkan setiap perjalanan yang Anda pesan atau kemudikan. Buka salah satunya untuk melihat struk, yang bisa Anda bagikan atau cetak.';
+
+  @override
+  String get kUserGuideSectionWallet => 'Dompet';
+
+  @override
+  String get kUserGuideYourBalancesTitle => 'Saldo Anda';
+
+  @override
+  String get kUserGuideYourBalancesBody =>
+      'GET.wallet adalah saldo utama Anda. GET.credit membayar komisi mitra dan layanan dalam aplikasi, dan diisi ulang dari GET.wallet. GET.coin adalah koin hadiah yang bisa Anda tukarkan, perdagangkan, atau kirim.';
+
+  @override
+  String get kUserGuidePayingAndReceivingTitle => 'Membayar dan menerima';
+
+  @override
+  String get kUserGuidePayingAndReceivingBody =>
+      'Pindai QR merchant atau teman untuk membayar dari GET.wallet. Tunjukkan QR Anda sendiri untuk menerima uang atau koin.';
+
+  @override
+  String get kUserGuideSendingGETCoinTitle => 'Mengirim GET.coin';
+
+  @override
+  String get kUserGuideSendingGETCoinBody =>
+      'Kirim koin dengan ID akun atau nomor telepon. Penerima punya waktu 15 menit untuk menerima; tidak ada yang berpindah sampai ia menerima.';
+
+  @override
+  String get kUserGuideAddingFundsTitle => 'Menambah dana';
+
+  @override
+  String get kUserGuideAddingFundsBody =>
+      'Isi saldo dalam aplikasi belum tersedia. Hubungi dukungan untuk menambah dana ke GET.wallet.';
+
+  @override
+  String get kUserGuideSectionDriving => 'Mengemudi';
+
+  @override
+  String get kUserGuideBecomingAPartnerTitle => 'Menjadi mitra';
+
+  @override
+  String get kUserGuideBecomingAPartnerBody =>
+      'Di Mengemudi, ketuk Mulai lalu tambahkan data, dokumen, dan kendaraan Anda. Anda bisa menerima pekerjaan setelah admin menyetujui akun Anda.';
+
+  @override
+  String get kUserGuideTakingRequestsTitle => 'Menerima permintaan';
+
+  @override
+  String get kUserGuideTakingRequestsBody =>
+      'Aktifkan status online untuk melihat permintaan yang terbuka, yang terdekat lebih dulu. Terima salah satunya, atau tawarkan harga Anda sendiri jika penumpang mengizinkan. Terima otomatis menerima permintaan baru untuk Anda.';
+
+  @override
+  String get kUserGuideDestinationModeTitle => 'Mode tujuan';
+
+  @override
+  String get kUserGuideDestinationModeBody =>
+      'Atur ke mana Anda menuju lalu aktifkan: perjalanan yang membawa Anda setidaknya 2 km lebih dekat ditampilkan lebih dulu, dan terima otomatis hanya menerima perjalanan itu.';
+
+  @override
+  String get kUserGuideOnATripTitle => 'Saat perjalanan';
+
+  @override
+  String get kUserGuideOnATripBody =>
+      'Navigasi membuka aplikasi navigasi pilihan Anda (Setelan > Aplikasi navigasi). Tandai sudah tiba, periksa kode perjalanan penumpang, mulai lalu selesaikan perjalanan. Komisi ditagihkan ke GET.credit saat perjalanan selesai.';
+
+  @override
+  String get kUserGuideSharedVehiclesTitle => 'Kendaraan bersama';
+
+  @override
+  String get kUserGuideSharedVehiclesBody =>
+      'Jika Anda mengemudikan mobil yang dipakai bersama driver lain, pilih mobil itu di Mengemudi dan kembalikan setelah selesai agar driver berikutnya bisa memakainya.';
+
+  @override
+  String get kUserGuideSectionTEKSIMeter => 'Argo TEKSI';
+
+  @override
+  String get kUserGuideMeterDigitalTitle => 'Meter Digital';
+
+  @override
+  String get kUserGuideMeterDigitalBody =>
+      'Driver TEKSI menagih penumpang jalanan dengan argo dalam aplikasi. Argo memakai pembaca OBD-II mobil jika tersambung dan beralih ke GPS jika kartu tarif mengizinkan.';
+
+  @override
+  String get kUserGuideEndingAHireTitle => 'Mengakhiri sewa';
+
+  @override
+  String get kUserGuideEndingAHireBody =>
+      'SELESAI menghentikan argo. Lalu catat penumpang, bagasi, tol, dan apakah melibatkan bandara, lalu cetak atau bagikan struk.';
+
+  @override
+  String get kUserGuideReadersAndPrintersTitle => 'Pembaca dan printer';
+
+  @override
+  String get kUserGuideReadersAndPrintersBody =>
+      'Tambahkan pembaca OBD-II Wi-Fi atau Bluetooth dan printer struk termal dari tombol argo. Informasi kendaraan menunjukkan apa yang dapat dibaca pembaca tentang mobil.';
+
+  @override
+  String get kUserGuideSectionSafety => 'Keselamatan';
+
+  @override
+  String get kUserGuideEmergencyContactsAndSOSTitle => 'Kontak darurat dan SOS';
+
+  @override
+  String get kUserGuideEmergencyContactsAndSOSBody =>
+      'Tambahkan hingga 5 kontak tepercaya. SOS Darurat membuka pesan ke mereka semua dengan tautan peta ke lokasi Anda.';
+
+  @override
+  String get kUserGuideVoiceProtectionTitle => 'VoiceProtection';
+
+  @override
+  String get kUserGuideVoiceProtectionBody =>
+      'Jika diaktifkan, audio perjalanan direkam di ponsel Anda begitu perjalanan dimulai dan disimpan di sana selama 24 jam. Audio hanya dikirim ke tim kami jika perjalanan dilaporkan dan agen memintanya. Selama merekam, penumpang Anda melihat pemberitahuan di layar perjalanannya.';
+
+  @override
+  String get kUserGuideSectionAccountAndSettings => 'Akun dan setelan';
+
+  @override
+  String get kUserGuideProfileTitle => 'Profil';
+
+  @override
+  String get kUserGuideProfileBody =>
+      'Ubah nama, foto, dan data Anda dari Akun. Ganti nomor telepon atau PIN dari Setelan.';
+
+  @override
+  String get kUserGuideInviteFriendsTitle => 'Undang teman';
+
+  @override
+  String get kUserGuideInviteFriendsBody =>
+      'Bagikan kode referal Anda. Teman yang mendaftar dengan kode itu sebagai akun baru mendapatkan GET.coin untuk kalian berdua.';
+
+  @override
+  String get kUserGuideAppearanceTitle => 'Tampilan';
+
+  @override
+  String get kUserGuideAppearanceBody =>
+      'Pilih tema terang, gelap, atau tema sistem di Setelan.';
+
+  @override
+  String get kUserGuideHelpTitle => 'Bantuan';
+
+  @override
+  String get kUserGuideHelpBody =>
+      'Asisten bantuan langsung menjawab pertanyaan umum. Bantuan & dukungan membuka chat dengan tim kami. Ketentuan, privasi, dan lisensi ada di Setelan > Aturan & ketentuan.';
+
+  @override
+  String get kDispatchNoFee => 'Tanpa biaya';
+
+  @override
+  String kDispatchPerOrder(String amount) {
+    return 'RM $amount per pesanan';
+  }
+
+  @override
+  String kDispatchPercentOfFare(String percent) {
+    return '$percent% dari tarif';
+  }
+
+  @override
+  String kDispatchPaidByCustomer(String amount) {
+    return '$amount, dibayar pelanggan';
+  }
+
+  @override
+  String kDispatchPaidByDriver(String amount) {
+    return '$amount, dibayar driver';
+  }
+
+  @override
+  String get kDispatchNoPlatformFee => 'Tanpa biaya platform';
+
+  @override
+  String kDispatchPercentOfStandFee(String percent) {
+    return '$percent% dari biaya pangkalan';
+  }
+
+  @override
+  String get kDispatchEnterLimit => 'Masukkan batasnya.';
+
+  @override
+  String kDispatchLimitRange(String max) {
+    return 'Batasnya RM 0 sampai RM $max.';
+  }
+
+  @override
+  String get kDispatchCreditTopUp =>
+      'Isi saldo untuk mengirim pesanan bayar di loket';
+
+  @override
+  String kDispatchCredit(String balance) {
+    return 'GET.credit: RM $balance';
+  }
+
+  @override
+  String kDispatchCreditOfLimit(String balance, String limit) {
+    return 'GET.credit: RM $balance dari batas $limit';
+  }
+
+  @override
+  String get kDispatchPhoneCall => 'Panggilan telepon';
+
+  @override
+  String get kDispatchPhoneCallLower => 'panggilan telepon';
+
+  @override
+  String get kDispatchClosedGroup => 'Grup tertutup';
+
+  @override
+  String get kDispatchClosedGroupHow =>
+      'Hanya anggotanya yang mendapat pesanan.';
+
+  @override
+  String get kDispatchOpenGroup => 'Grup terbuka';
+
+  @override
+  String get kDispatchOpenGroupHow =>
+      'Anggotanya mendapatkannya lebih dulu selama beberapa detik, lalu driver terdekat mana pun bisa mengambilnya.';
+
+  @override
+  String get kDispatchFleet => 'Armada';
+
+  @override
+  String get kDispatchFleetHow =>
+      'Semua driver armada mendapatkannya, di mana pun mereka berada.';
+
+  @override
+  String kDispatchMembersFirst(String description, String seconds) {
+    return '$description Anggota lebih dulu selama $seconds dtk.';
+  }
+
+  @override
+  String get kDispatchMall => 'Mal';
+
+  @override
+  String get kDispatchHotel => 'Hotel';
+
+  @override
+  String get kDispatchBusTerminal => 'Terminal bus';
+
+  @override
+  String get kDispatchTrainStation => 'Stasiun kereta';
+
+  @override
+  String get kDispatchAirport => 'Bandara';
+
+  @override
+  String get kDispatchHospital => 'Rumah sakit';
+
+  @override
+  String get kDispatchEventVenue => 'Tempat acara';
+
+  @override
+  String get kDispatchOther => 'Lainnya';
+
+  @override
+  String get kDispatchCallCentre => 'Pusat panggilan';
+
+  @override
+  String get kDispatchAssign => 'Tugaskan';
+
+  @override
+  String get kDispatchBroadcast => 'Siarkan';
+
+  @override
+  String get kDispatchFixedFare => 'Tarif tetap';
+
+  @override
+  String get kDispatchCancel => 'Batal';
+
+  @override
+  String get kDispatchReassign => 'Tugaskan ulang';
+
+  @override
+  String get kDispatchSeeReports => 'Lihat laporan';
+
+  @override
+  String get kDispatchGiveName => 'Beri nama pangkalan.';
+
+  @override
+  String get kDispatchCodeRule =>
+      'Kode singkat terdiri dari 2 sampai 6 huruf atau angka.';
+
+  @override
+  String get kDispatchPickOnMap => 'Pilih pangkalan di peta.';
+
+  @override
+  String get kDispatchPercentRange => 'Biaya persentase antara 0 sampai 100.';
+
+  @override
+  String get kDispatchMeter => 'Argo';
+
+  @override
+  String get kDispatchAppFare => 'Tarif aplikasi';
+
+  @override
+  String get kDispatchFixed => 'Tetap';
+
+  @override
+  String kDispatchMeterFare(String fare) {
+    return 'Argo RM $fare';
+  }
+
+  @override
+  String kDispatchAppFareAmount(String fare) {
+    return 'Tarif aplikasi RM $fare';
+  }
+
+  @override
+  String kDispatchFixedFareAmount(String fare) {
+    return 'Tetap RM $fare';
+  }
+
+  @override
+  String get kDispatchPaidAtCounter => 'Dibayar di loket';
+
+  @override
+  String get kDispatchCashToDriver => 'Tunai ke driver';
+
+  @override
+  String get kDispatchCardEwallet => 'Kartu / e-wallet';
+
+  @override
+  String get kDispatchScheduled => 'Terjadwal';
+
+  @override
+  String get kDispatchWaitingForDriver => 'Menunggu driver';
+
+  @override
+  String get kDispatchDriverComing => 'Pengemudi datang';
+
+  @override
+  String get kDispatchOnTheWay => 'Dalam perjalanan';
+
+  @override
+  String get kDispatchDone => 'Selesai';
+
+  @override
+  String get kDispatchSystem => 'Sistem';
+
+  @override
+  String kDispatchDriverLine(String name) {
+    return 'Pengemudi: $name';
+  }
+
+  @override
+  String get kDispatchDriverOnTheWay => 'dalam perjalanan';
+
+  @override
+  String kDispatchCarLine(String car) {
+    return 'Mobil: $car';
+  }
+
+  @override
+  String kDispatchPlateLine(String plate) {
+    return 'Pelat: $plate';
+  }
+
+  @override
+  String kDispatchRoute(String pickup, String drop) {
+    return '$pickup ke $drop';
+  }
+
+  @override
+  String get kDispatchDriverConfirmed => 'Pengemudi sudah konfirmasi';
+
+  @override
+  String kDispatchWaitingToConfirm(String driver) {
+    return 'Menunggu konfirmasi $driver';
+  }
+
+  @override
+  String get kDispatchTheDriver => 'driver';
+
+  @override
+  String kDispatchGoesOut(String minutes) {
+    return 'Dikirim $minutes mnt sebelumnya';
+  }
+
+  @override
+  String get kDispatchADriver => 'seorang driver';
+
+  @override
+  String get kDispatchNearbyDrivers => 'driver terdekat';
+
+  @override
+  String get kDispatchAnyNearbyDriver => 'driver terdekat mana pun';
+
+  @override
+  String get kDispatchTheGroup => 'grup';
+
+  @override
+  String kDispatchThenAnyone(String group) {
+    return '$group, lalu siapa pun di dekatnya';
+  }
+
+  @override
+  String get kDispatchNoGateway =>
+      'Belum ada payment gateway · terima di loket';
+
+  @override
+  String get kDispatchPayLinkPaid => 'Tautan bayar · Dibayar';
+
+  @override
+  String get kDispatchPayLinkTest =>
+      'Tautan bayar · Pembayaran uji (tidak dicairkan)';
+
+  @override
+  String get kDispatchPayLinkPending => 'Tautan bayar · Tertunda';
+
+  @override
+  String get kDispatchPayLinkAfterMeter => 'Tautan bayar · setelah tarif argo';
+
+  @override
+  String get kDispatchPayLinkNotSent => 'Tautan bayar · belum dikirim';
+
+  @override
+  String get kDispatchNoAnswer => 'Tidak dijawab · kembali ke Anda';
+
+  @override
+  String kDispatchSentAgo(String seconds) {
+    return 'Dikirim $seconds dtk lalu';
+  }
+
+  @override
+  String get kDispatchComing => 'Datang';
+
+  @override
+  String get kDispatchAtStand => 'Di pangkalan';
+
+  @override
+  String get kDispatchNobodyTookIt => 'Tidak ada yang mengambil';
+
+  @override
+  String get kDispatchCancelled => 'Dibatalkan';
+
+  @override
+  String get kDispatchFree => 'Kosong';
+
+  @override
+  String get kDispatchOnATrip => 'Dalam perjalanan';
+
+  @override
+  String get kDispatchOffline => 'Offline';
+
+  @override
+  String get kDispatchSayHowBooked => 'Sebutkan cara pelanggan memesan.';
+
+  @override
+  String get kDispatchFindPickup => 'Cari alamat jemput.';
+
+  @override
+  String get kDispatchPhoneNeedsName =>
+      'Pemesanan lewat telepon memerlukan nama dan telepon pelanggan.';
+
+  @override
+  String kDispatchPickTime(String minutes) {
+    return 'Pilih waktu setidaknya $minutes menit dari sekarang.';
+  }
+
+  @override
+  String get kDispatchSayWhere => 'Sebutkan tujuan pelanggan.';
+
+  @override
+  String get kDispatchPassengersRange => 'Penumpang 1 sampai 20.';
+
+  @override
+  String get kDispatchPhoneWrong => 'Nomor telepon tampaknya tidak benar.';
+
+  @override
+  String get kDispatchNoFixedFare =>
+      'Anda tidak dapat menetapkan tarif tetap di sini.';
+
+  @override
+  String get kDispatchEnterFare => 'Masukkan tarif.';
+
+  @override
+  String get kDispatchNoAssign => 'Anda tidak dapat menugaskan driver di sini.';
+
+  @override
+  String get kDispatchPickDriver => 'Pilih driver.';
+
+  @override
+  String get kDispatchPickGroup => 'Pilih grup.';
+
+  @override
+  String get kDispatchNoBroadcast => 'Anda tidak dapat menyiarkan di sini.';
+
+  @override
+  String get kDispatchAssignedToYou => 'Ditugaskan kepada Anda';
+
+  @override
+  String kDispatchStandOrder(String group) {
+    return 'Pesanan pangkalan · $group';
+  }
+
+  @override
+  String kDispatchTicket(String number) {
+    return 'Tiket $number';
+  }
+
+  @override
+  String get kDispatchAskToJoin => 'Minta bergabung';
+
+  @override
+  String get kDispatchWaitingApproval => 'Menunggu persetujuan';
+
+  @override
+  String get kDispatchMember => 'Anggota';
+
+  @override
+  String get kDispatchNotApproved => 'Tidak disetujui';
+
+  @override
+  String get kDispatchFleetOwner => 'pemilik armada';
+
+  @override
+  String get kDispatchAnAdmin => 'seorang admin';
+
+  @override
+  String get wCommonCancel => 'Batal';
+
+  @override
+  String get wCommonTryAgain => 'Coba lagi';
+
+  @override
+  String get wCommonOk => 'OK';
+
+  @override
+  String get wCommonShowDetails => 'Tampilkan detail';
+
+  @override
+  String get wCommonHideDetails => 'Sembunyikan detail';
+
+  @override
+  String get wCommonSend => 'Kirim';
+
+  @override
+  String wCommonCouldNotOpen(String url) {
+    return 'Tidak dapat membuka $url';
+  }
+
+  @override
+  String get wRouteTitleSignIn => 'Masuk';
+
+  @override
+  String get wRouteTitleProfilePhoto => 'Foto profil';
+
+  @override
+  String get wRouteTitleTrips => 'Riwayat';
+
+  @override
+  String get wRouteTitleTrip => 'Perjalanan';
+
+  @override
+  String get wRouteTitleScheduledRides => 'Perjalanan terjadwal';
+
+  @override
+  String get wRouteTitleYourRide => 'Perjalanan Anda';
+
+  @override
+  String get wRouteTitleWallet => 'Dompet';
+
+  @override
+  String get wRouteTitleTransactionHistory => 'Riwayat transaksi';
+
+  @override
+  String get wRouteTitleReceive => 'Terima';
+
+  @override
+  String get wRouteTitleScanToPay => 'Pindai untuk bayar';
+
+  @override
+  String get wRouteTitleAccount => 'Akun';
+
+  @override
+  String get wRouteTitleProfile => 'Profil';
+
+  @override
+  String get wRouteTitleEditProfile => 'Ubah profil';
+
+  @override
+  String get wRouteTitleSettings => 'Setelan';
+
+  @override
+  String get wRouteTitleNotifications => 'Notifikasi';
+
+  @override
+  String get wRouteTitleSafety => 'Keselamatan';
+
+  @override
+  String get wRouteTitleEmergencyContacts => 'Kontak darurat';
+
+  @override
+  String get wRouteTitleSupport => 'Dukungan';
+
+  @override
+  String get wRouteTitleHelpAssistant => 'Asisten bantuan';
+
+  @override
+  String get wRouteTitleUserGuide => 'Panduan pengguna';
+
+  @override
+  String get wRouteTitleInviteFriends => 'Undang teman';
+
+  @override
+  String get wRouteTitleMyQR => 'My QR';
+
+  @override
+  String get wRouteTitleDrive => 'Mengemudi';
+
+  @override
+  String get wRouteTitleEarnings => 'Penghasilan';
+
+  @override
+  String get wRouteTitleTripHistory => 'Riwayat perjalanan';
+
+  @override
+  String get wRouteTitleMyPermit => 'Izin saya';
+
+  @override
+  String get wRouteTitleServices => 'Layanan';
+
+  @override
+  String get wRouteTitleMyRideCode => 'Kode My Ride';
+
+  @override
+  String get wRouteTitleMyGiGSettings => 'Pengaturan myGiG';
+
+  @override
+  String get wRouteTitleMyGiGPass => 'Pass myGiG';
+
+  @override
+  String get wRouteTitleScheduledMyGiG => 'myGiG Terjadwal';
+
+  @override
+  String get wRouteTitleReassignTheRide => 'Alihkan perjalanan';
+
+  @override
+  String get wRouteTitleTakeOverThisRide => 'Ambil alih perjalanan ini?';
+
+  @override
+  String get wRouteTitleMyGiGHotspots => 'Hotspot myGiG';
+
+  @override
+  String get wRouteTitleMyGiGDelivery => 'Pengiriman myGiG';
+
+  @override
+  String get wRouteTitleDeliverySettings => 'Pengaturan pengiriman';
+
+  @override
+  String get wRouteTitleYourDelivery => 'Pengiriman Anda';
+
+  @override
+  String get wRouteTitleYourDriverIsChanging => 'Driver Anda berganti';
+
+  @override
+  String get wRouteTitleAcceptYourRide => 'Terima perjalanan Anda';
+
+  @override
+  String get wRouteTitleBecomeAPartner => 'Jadi mitra';
+
+  @override
+  String get wRouteTitleTaxiPermit => 'Izin taksi';
+
+  @override
+  String get wRouteTitleStatements => 'Laporan rekening';
+
+  @override
+  String get wRouteTitleMyRatings => 'Penilaian saya';
+
+  @override
+  String get wRouteTitleCurrentTrip => 'Perjalanan saat ini';
+
+  @override
+  String get wRouteTitleMyVehicles => 'Kendaraan saya';
+
+  @override
+  String get wRouteTitleAddVehicle => 'Tambah kendaraan';
+
+  @override
+  String get wRouteTitleMeter => 'Argo';
+
+  @override
+  String get wRouteTitlePrinter => 'Printer';
+
+  @override
+  String get wRouteTitleOBDReader => 'Pembaca OBD';
+
+  @override
+  String get wRouteTitleVehicleInfo => 'Info kendaraan';
+
+  @override
+  String get wRouteTitleDestination => 'Tujuan';
+
+  @override
+  String get wRouteTitleSharedRide => 'Perjalanan bersama';
+
+  @override
+  String get wRouteTitleYourTrip => 'Perjalanan Anda';
+
+  @override
+  String get wRouteTitleVerifyStatement => 'Verifikasi laporan';
+
+  @override
+  String get wRouteTitleDiagnostics => 'Diagnostik';
+
+  @override
+  String get wRouteTitleDeleteYourAccount => 'Hapus akun Anda';
+
+  @override
+  String wCommonDigitCode(String count) {
+    return 'Kode $count digit';
+  }
+
+  @override
+  String get wCommonNoConnection =>
+      'Tidak dapat terhubung ke GET.ride. Periksa koneksi Anda lalu coba lagi.';
+
+  @override
+  String get wCommonTimedOut =>
+      'GET.ride terlalu lama menjawab. Coba lagi sebentar lagi.';
+
+  @override
+  String get wCommonGenericError => 'Terjadi kesalahan. Coba lagi.';
+
+  @override
+  String get wCommonServerError =>
+      'GET.ride menjawab dengan error. Coba lagi sebentar lagi.';
+
+  @override
+  String get wCommonIdNumberTakenTitle => 'Nomor identitas ini sudah terdaftar';
+
+  @override
+  String get wCommonIdNumberTakenMessage =>
+      'Akun GET.ride lain memakai nomor identitas ini. Masuk ke akun itu, atau hubungi dukungan jika itu bukan milik Anda.\n\nNomor identitas hanya dibandingkan dari huruf dan angkanya: 900101-14-5678 dan 900101145678 dianggap sama.';
+
+  @override
+  String get wCommonContactSupport => 'Hubungi dukungan';
+
+  @override
+  String get wCommonYoureOnline => 'Anda sedang online';
+
+  @override
+  String get wCommonGoOfflineToBook =>
+      'Beralih ke offline untuk memesan perjalanan.';
+
+  @override
+  String get wCommonSomethingWentWrong => 'Terjadi kesalahan';
+
+  @override
+  String get wCommonRetry => 'Coba lagi';
+
+  @override
+  String get wSideMenuStyleNew => 'Baru';
+
+  @override
+  String wSideMenuStyleOn(String name) {
+    return 'GET.ride di $name';
+  }
+
+  @override
+  String wSearchSelectSearchIn(String title) {
+    return 'Cari $title';
+  }
+
+  @override
+  String get wSearchSelectSearch => 'Cari';
+
+  @override
+  String get wSearchSelectClear => 'Hapus';
+
+  @override
+  String wSearchSelectChoices(String count) {
+    return '$count pilihan';
+  }
+
+  @override
+  String wSearchSelectOf(String shown, String total) {
+    return '$shown dari $total';
+  }
+
+  @override
+  String wSearchSelectNothingMatches(String query) {
+    return 'Tidak ada yang cocok dengan \"$query\".';
+  }
+
+  @override
+  String get wImageShareCopiedForSharing => 'Disalin — tempel di mana saja';
+
+  @override
+  String get wImageShareNotReady =>
+      'Tidak dapat membuat gambar. Silakan coba lagi.';
+
+  @override
+  String get wImageShareCopiedForPasting =>
+      'Disalin. Tempel di WhatsApp atau aplikasi mana pun.';
+
+  @override
+  String get wImageShareCouldNotCopy =>
+      'Tidak dapat menyalin. Silakan coba lagi.';
+
+  @override
+  String get wImageShareSaved => 'Gambar disimpan';
+
+  @override
+  String wImageShareSavedAnd(String copied) {
+    return 'Gambar disimpan. $copied';
+  }
+
+  @override
+  String get wImageShareCouldNotShare =>
+      'Tidak dapat membagikan gambar. Silakan coba lagi.';
+
+  @override
+  String get wImageShareShare => 'Bagikan';
+
+  @override
+  String get wImageShareDownload => 'Unduh';
+
+  @override
+  String get wImageShareSaveImage => 'Simpan gambar';
+
+  @override
+  String get wInAppPageNotStored =>
+      'File ini tidak disimpan oleh GET.ride, jadi tidak dibuka.';
+
+  @override
+  String get wInAppPagePayment => 'Pembayaran';
+
+  @override
+  String get wInAppPagePhoneApp =>
+      'Metode pembayaran ini dibuka di aplikasi ponsel GET.ride.';
+
+  @override
+  String get wInAppPageOpeningPayment => 'Membuka halaman pembayaran…';
+
+  @override
+  String get wInAppPagePictureFailed => 'Gambar ini tidak dapat dimuat.';
+
+  @override
+  String get wInAppPageDocumentFailed => 'Dokumen ini tidak dapat dimuat.';
+
+  @override
+  String get wVoiceNoteCouldNotPlay => 'Tidak dapat memutar pesan suara itu.';
+
+  @override
+  String get wVoiceNotePause => 'Jeda';
+
+  @override
+  String get wVoiceNotePlay => 'Putar pesan suara';
+
+  @override
+  String get wVoiceNoteVoiceNote => 'Pesan suara';
+
+  @override
+  String get wVoiceNoteDelete => 'Hapus rekaman';
+
+  @override
+  String wVoiceNoteRecordingUpTo(String duration) {
+    return 'Merekam… hingga $duration';
+  }
+
+  @override
+  String get wVoiceNoteSend => 'Kirim pesan suara';
+
+  @override
+  String get wDocCameraOpening => 'Membuka kamera';
+
+  @override
+  String get wDocCameraHoldStill => 'Tahan diam';
+
+  @override
+  String get wDocCameraFitPage =>
+      'Masukkan seluruh halaman ke dalam bingkai, lalu ambil foto';
+
+  @override
+  String get wDocCameraNoCamera =>
+      'Perangkat ini tidak punya kamera yang bisa kami gunakan. Pilih foto dari galeri.';
+
+  @override
+  String get wDocCameraTakeFailed => 'Tidak dapat mengambil foto. Coba lagi.';
+
+  @override
+  String get wDocCameraTip =>
+      'Letakkan halaman rata di tempat terang tanpa silau, dan pegang ponsel lurus di atasnya.';
+
+  @override
+  String get wDocCameraTakePhoto => 'Ambil foto';
+
+  @override
+  String get wDocCameraNoBrowserCheck =>
+      'Pemeriksaan halaman tidak tersedia di browser.';
+
+  @override
+  String get wConnectionStatusDialogConnected => 'Terhubung';
+
+  @override
+  String get wConnectionStatusDialogNotConnected => 'Tidak terhubung ke server';
+
+  @override
+  String get wConnectionStatusDialogConnectedBody =>
+      'Berhasil terhubung ke server.';
+
+  @override
+  String get wConnectionStatusDialogNotConnectedBody =>
+      'Beberapa fitur mungkin tidak berfungsi sampai koneksi pulih.';
+
+  @override
+  String get wConnectionStatusDialogRebuild =>
+      'Perlu build ulang: alamat atau kunci server tidak ada di build ini.';
+
+  @override
+  String get wConnectionStatusDialogWhatHappened => 'Apa yang terjadi';
+
+  @override
+  String get wConnectionStatusDialogDiagnose => 'Diagnosis';
+
+  @override
+  String get wConnectionStatusDialogContinue => 'Lanjutkan';
+
+  @override
+  String get wVehicleColourFieldBodyColour => 'Warna bodi kendaraan';
+
+  @override
+  String get wVehicleColourFieldMoreThanOne =>
+      'Apakah bodi kendaraan lebih dari satu warna?';
+
+  @override
+  String get wVehicleColourFieldTwo => 'Ya, dua warna';
+
+  @override
+  String get wVehicleColourFieldOne => 'Tidak, satu warna';
+
+  @override
+  String get wVehicleColourFieldPickMain => 'Pilih warna utama';
+
+  @override
+  String get wVehicleColourFieldPickColour => 'Pilih warna';
+
+  @override
+  String get wVehicleColourFieldPickSecond => 'Pilih warna kedua';
+
+  @override
+  String get wVehicleColourFieldColour => 'Warna';
+
+  @override
+  String wVehicleColourFieldWas(String colour) {
+    return 'Sebelumnya: $colour. Pilih dari daftar.';
+  }
+
+  @override
+  String wVehicleColourFieldNotOnList(String colour) {
+    return '\"$colour\" tidak ada di daftar. Pilih lagi.';
+  }
+
+  @override
+  String get wVehicleColourFieldPickA => 'Pilih warna';
+
+  @override
+  String get wDropChangePromptChangeQ => 'Ubah titik turun?';
+
+  @override
+  String get wDropChangePromptWantsTo =>
+      'Penumpang ingin mengubah titik turun ke:';
+
+  @override
+  String get wDropChangePromptReject => 'Tolak';
+
+  @override
+  String get wDropChangePromptAccept => 'Terima';
+
+  @override
+  String get wDropChangePromptChange => 'Ubah titik turun';
+
+  @override
+  String wDropChangePromptWas(String place) {
+    return 'sebelumnya $place';
+  }
+
+  @override
+  String get wDropChangePromptSameFareNow =>
+      'Tarif tetap sama. Ini langsung berlaku.';
+
+  @override
+  String get wDropChangePromptSameFareWait =>
+      'Tarif tetap sama. Driver Anda harus menerima titik turun baru dulu.';
+
+  @override
+  String get wDropChangePromptNow => 'Ini langsung berlaku.';
+
+  @override
+  String get wDropChangePromptWait =>
+      'Driver Anda harus menerima titik turun dan tarif baru dulu.';
+
+  @override
+  String get wDropChangePromptKeep => 'Tetap yang awal';
+
+  @override
+  String get wDropChangePromptRequest => 'Minta perubahan';
+
+  @override
+  String get wLiveSelfieCheckFailedTitle =>
+      'Pemeriksaan wajah tidak dapat dimulai';
+
+  @override
+  String get wLiveSelfieCheckFailedBody =>
+      'Selfie diambil setelah Anda mengikuti gerakan di layar, dan diperiksa di ponsel ini. Tutup aplikasi lain yang memakai kamera, izinkan akses kamera untuk GET.ride, lalu coba lagi.';
+
+  @override
+  String get wLiveSelfieLookAtCamera => 'Lihat ke kamera, lalu ambil foto';
+
+  @override
+  String get wLiveSelfieNoCamera =>
+      'Perangkat ini tidak punya kamera yang bisa kami gunakan. Pilih foto wajah Anda yang jelas.';
+
+  @override
+  String get wLiveSelfieCheckFailedHint =>
+      'Pemeriksaan wajah tidak dapat dimulai.';
+
+  @override
+  String get wLiveSelfieTitle => 'Ambil selfie';
+
+  @override
+  String wLiveSelfieStepLine(String step) {
+    return '$step · Diperiksa di ponsel ini, untuk menunjukkan bahwa ini benar-benar Anda.';
+  }
+
+  @override
+  String get wLiveSelfieTakePhoto => 'Ambil foto';
+
+  @override
+  String get wLiveSelfieTip =>
+      'Hadap ke cahaya, pegang ponsel sejajar mata, dan pastikan seluruh wajah Anda ada di bingkai.';
+
+  @override
+  String get wLiveSelfieChoosePhoto => 'Pilih foto';
+
+  @override
+  String get wLiveSelfieNoBrowserCheck =>
+      'Pemeriksaan langsung tidak tersedia di browser. Foto ditandai belum diperiksa.';
+
+  @override
+  String get wLiveSelfiePhoto => 'Foto';
+
+  @override
+  String wLiveSelfieMoveOf(String n, String total) {
+    return 'Gerakan $n dari $total';
+  }
+
+  @override
+  String get wRideRatingCardUnavailable => 'Penilaian belum tersedia.';
+
+  @override
+  String get wRideRatingCardRateDriver => 'Nilai driver Anda';
+
+  @override
+  String wRideRatingCardRateName(String name) {
+    return 'Nilai $name';
+  }
+
+  @override
+  String get wRideRatingCardYourRating => 'Penilaian Anda ';
+
+  @override
+  String get wRideRatingCardEdit => 'Ubah';
+
+  @override
+  String get wRideRatingCardHowWas => 'Bagaimana perjalanan Anda?';
+
+  @override
+  String get wRideRatingCardOneStar => '1 bintang';
+
+  @override
+  String wRideRatingCardStars(String count) {
+    return '$count bintang';
+  }
+
+  @override
+  String get wRideRatingCardTapStar => 'Ketuk bintang. Langsung tersimpan.';
+
+  @override
+  String get wRideRatingCardSkip => 'Lewati';
+
+  @override
+  String get wRideRatingCardTagsNote =>
+      'Tag tersimpan sesaat setelah Anda mengetuknya. Driver Anda hanya melihat jumlahnya, tidak pernah siapa yang memberi.';
+
+  @override
+  String get wRideRatingCardComment => 'Komentar (opsional)';
+
+  @override
+  String get wRideRatingCardCommentHint =>
+      'Ada yang perlu diketahui driver Anda?';
+
+  @override
+  String get wRideRatingCardSavedAsYouWrite => 'Tersimpan saat Anda menulis.';
+
+  @override
+  String get wRideRatingCardSaving => 'Menyimpan…';
+
+  @override
+  String get wRideRatingCardSaved => 'Penilaian disimpan';
+
+  @override
+  String get wTripSafetyGetHelp => 'Minta bantuan';
+
+  @override
+  String get wTripSafetyDriverTold =>
+      'Driver Anda sudah diberi tahu. Anda akan mendapat kabar di sini.';
+
+  @override
+  String get wTripSafetyLeftSomething => 'Ada barang yang tertinggal?';
+
+  @override
+  String get wTripSafetyTellDriver =>
+      'Beri tahu driver apa yang tertinggal di mobil.';
+
+  @override
+  String get wTripSafetyReport => 'Laporkan';
+
+  @override
+  String wTripSafetyDriverNote(String note) {
+    return 'Pengemudi: $note';
+  }
+
+  @override
+  String get wTripSafetyWhatLeft => 'Apa yang tertinggal?';
+
+  @override
+  String get wTripSafetyLostHint => 'mis. payung hitam, kursi belakang';
+
+  @override
+  String get wTripSafetyOnePassengerLeft =>
+      'Seorang penumpang meninggalkan barang';
+
+  @override
+  String wTripSafetyPassengersLeft(String count) {
+    return '$count penumpang meninggalkan barang';
+  }
+
+  @override
+  String get wTripSafetyCheckCar => 'Periksa mobil Anda lalu jawab.';
+
+  @override
+  String get wTripSafetyNotFound => 'Tidak ditemukan';
+
+  @override
+  String get wTripSafetyFoundIt => 'Ketemu';
+
+  @override
+  String get wTripSafetyReturned => 'Dikembalikan';
+
+  @override
+  String get wTripSafetyHowGetBack =>
+      'Bagaimana penumpang bisa mendapatkannya kembali? (opsional)';
+
+  @override
+  String get wTripSafetyHowReturned =>
+      'Bagaimana barang itu dikembalikan? (opsional)';
+
+  @override
+  String get wAppBuildWidgetsTagline => 'Perjalanan Anda, cara Anda.';
+
+  @override
+  String get wAppBuildWidgetsForIphone => 'Untuk iPhone';
+
+  @override
+  String get wAppBuildWidgetsForAndroid => 'Untuk Android';
+
+  @override
+  String wAppBuildWidgetsInstall(String version) {
+    return 'Pasang $version';
+  }
+
+  @override
+  String get wAppBuildWidgetsOlderPhone =>
+      'Ponsel lama, atau tidak bisa dipasang? Unduh versi 32-bit';
+
+  @override
+  String get wAppBuildWidgetsNewerPhone => 'Ponsel baru? Unduh versi 64-bit';
+
+  @override
+  String wAppBuildWidgetsDownload(String file) {
+    return 'Unduh $file';
+  }
+
+  @override
+  String get wPermitBoardViewCouldNotLoad => 'Tidak dapat memuat izin';
+
+  @override
+  String get wPermitBoardViewPending => 'Tertunda';
+
+  @override
+  String get wPermitBoardViewTemporary => 'Sementara';
+
+  @override
+  String get wPermitBoardViewApproved => 'Disetujui';
+
+  @override
+  String get wPermitBoardViewSearchHint => 'Cari pelat, driver, atau izin';
+
+  @override
+  String get wPermitBoardViewNothingMatches => 'Tidak ada yang cocok.';
+
+  @override
+  String get wPermitBoardViewNoRequests => 'Tidak ada permintaan izin';
+
+  @override
+  String get wPermitBoardViewNoRequestsBody =>
+      'Driver meminta izin kendaraan yang kurang dari Izin saya. Kendaraan yang pengecualian sementaranya berakhir tanpa izin juga muncul di sini.';
+
+  @override
+  String get wPermitBoardViewNoTemporary => 'Tidak ada pengecualian sementara';
+
+  @override
+  String get wPermitBoardViewNoTemporaryBody =>
+      'Kendaraan yang diizinkan online tanpa izin untuk sementara waktu muncul di sini.';
+
+  @override
+  String get wPermitBoardViewNoApproved => 'Tidak ada izin yang disetujui';
+
+  @override
+  String get wPermitBoardViewNoApprovedBody =>
+      'Izin kendaraan yang tercatat muncul di sini.';
+
+  @override
+  String get wPermitBoardViewTheVehicle => 'kendaraan itu';
+
+  @override
+  String wPermitBoardViewSaved(String permit) {
+    return '$permit disimpan. Driver sudah diberi tahu.';
+  }
+
+  @override
+  String get wPermitBoardViewPermit => 'Izin';
+
+  @override
+  String wPermitBoardViewExemptGiven(String vehicle) {
+    return 'Pengecualian sementara diberikan kepada $vehicle. Driver sudah diberi tahu.';
+  }
+
+  @override
+  String wPermitBoardViewExemptGivenUntil(String vehicle, String date) {
+    return 'Pengecualian sementara diberikan kepada $vehicle hingga $date. Driver sudah diberi tahu.';
+  }
+
+  @override
+  String get wPermitBoardViewEndQ => 'Akhiri pengecualian?';
+
+  @override
+  String wPermitBoardViewEndBody(String vehicle) {
+    return '$vehicle akan memerlukan izinnya untuk online lagi. Driver akan diberi tahu.';
+  }
+
+  @override
+  String get wPermitBoardViewTheVehicleCap => 'Kendaraan itu';
+
+  @override
+  String get wPermitBoardViewEndExemption => 'Akhiri pengecualian';
+
+  @override
+  String get wPermitBoardViewEnded =>
+      'Pengecualian berakhir. Driver sudah diberi tahu.';
+
+  @override
+  String get wPermitBoardViewPermitLower => 'izin';
+
+  @override
+  String wPermitBoardViewRevokeQ(String permit) {
+    return 'Cabut $permit?';
+  }
+
+  @override
+  String wPermitBoardViewRevokeBody(String vehicle) {
+    return 'Izin dihapus dari $vehicle. Jika izin diwajibkan, driver tidak dapat online sampai izin baru diunggah atau pengecualian diberikan. Driver akan diberi tahu.';
+  }
+
+  @override
+  String get wPermitBoardViewRevoke => 'Cabut';
+
+  @override
+  String wPermitBoardViewRevokedExempt(String date) {
+    return 'Izin dicabut. Pengecualian sementara hingga $date. Driver sudah diberi tahu.';
+  }
+
+  @override
+  String get wPermitBoardViewRevoked =>
+      'Izin dicabut. Driver sudah diberi tahu.';
+
+  @override
+  String get wPermitBoardViewErrSettled => 'Permintaan ini sudah diselesaikan.';
+
+  @override
+  String get wPermitBoardViewErrNotExempt =>
+      'Kendaraan ini tidak lagi dalam pengecualian.';
+
+  @override
+  String get wPermitBoardViewErrNotFound => 'Izin itu sudah tidak tercatat.';
+
+  @override
+  String get wPermitBoardViewErrBadDays => 'Pilih antara 1 dan 365 hari.';
+
+  @override
+  String get wPermitBoardViewErrScope =>
+      'Kendaraan ini tidak termasuk cakupan Anda.';
+
+  @override
+  String get wPermitBoardViewErrNotAllowed =>
+      'Anda tidak dapat melakukan ini untuk kendaraan ini.';
+
+  @override
+  String get wPermitBoardViewErrOther => 'Tidak dapat melakukannya. Coba lagi.';
+
+  @override
+  String get wPermitBoardViewAsked => 'diminta';
+
+  @override
+  String wPermitBoardViewAskedBy(String name) {
+    return 'diminta oleh $name';
+  }
+
+  @override
+  String wPermitBoardViewAskedOn(String date) {
+    return 'diminta pada $date';
+  }
+
+  @override
+  String wPermitBoardViewAskedByOn(String name, String date) {
+    return 'diminta oleh $name pada $date';
+  }
+
+  @override
+  String wPermitBoardViewExemptionEnded(String name, String date) {
+    return '$name · pengecualian berakhir $date';
+  }
+
+  @override
+  String get wPermitBoardViewDriver => 'Pengemudi';
+
+  @override
+  String wPermitBoardViewExemptUntil(String name, String date) {
+    return '$name · dikecualikan hingga $date';
+  }
+
+  @override
+  String wPermitBoardViewBy(String name) {
+    return 'oleh $name';
+  }
+
+  @override
+  String wPermitBoardViewNo(String number) {
+    return 'No. $number';
+  }
+
+  @override
+  String wPermitBoardViewExpired(String date) {
+    return 'kedaluwarsa $date';
+  }
+
+  @override
+  String wPermitBoardViewValidUntil(String date) {
+    return 'berlaku hingga $date';
+  }
+
+  @override
+  String get wPermitBoardViewTemporaryExemption => 'Pengecualian sementara';
+
+  @override
+  String get wPermitBoardViewVehiclePermit => 'Izin kendaraan';
+
+  @override
+  String get wPermitBoardViewUpload => 'Unggah izin (gambar atau PDF)';
+
+  @override
+  String get wPermitBoardViewChangeDays => 'Ubah hari pengecualian';
+
+  @override
+  String get wPermitBoardViewGiveTemporary => 'Beri pengecualian sementara';
+
+  @override
+  String get wPermitBoardViewCantExempt =>
+      'Anda tidak dapat memberi pengecualian untuk kendaraan ini.';
+
+  @override
+  String get wPermitBoardViewViewPermit => 'Lihat izin';
+
+  @override
+  String get wPermitBoardViewRevokeAndExempt => 'Cabut dan beri pengecualian';
+
+  @override
+  String get wPermitBoardViewCantRevoke =>
+      'Anda tidak dapat mencabut izin kendaraan ini.';
+
+  @override
+  String wPermitBoardViewRevokeDaysBody(String permit, String vehicle) {
+    return '$permit dihapus dan $vehicle bisa online tanpanya selama:';
+  }
+
+  @override
+  String wPermitBoardViewExemptDaysBody(String vehicle) {
+    return '$vehicle bisa online tanpa izinnya selama:';
+  }
+
+  @override
+  String get wPermitBoardViewCountryDays => 'Jumlah hari dari negara';
+
+  @override
+  String wPermitBoardViewCountryDay(String count) {
+    return '$count hari dari negara';
+  }
+
+  @override
+  String wPermitBoardViewCountryDaysN(String count) {
+    return '$count hari dari negara';
+  }
+
+  @override
+  String get wPermitBoardViewCustom => 'Kustom';
+
+  @override
+  String get wPermitBoardViewDays => 'Hari';
+
+  @override
+  String get wPermitBoardViewOneTo365 => '1 sampai 365';
+
+  @override
+  String get wPermitBoardViewBetween => 'Antara 1 dan 365';
+
+  @override
+  String get wPermitBoardViewRevokeAndExemptShort => 'Cabut dan kecualikan';
+
+  @override
+  String get wPermitBoardViewGiveExemption => 'Beri pengecualian';
+
+  @override
+  String get authPasskeyFailureDomainNotAssociated =>
+      'Aplikasi ini belum disiapkan untuk passkey di sistem ini. Ini adalah pengaturan di situs, bukan karena sesuatu yang Anda lakukan. Harap beri tahu dukungan GET.ride, dan untuk sementara masuk dengan PIN Anda.';
+
+  @override
+  String get authPasskeyFailureSiteMismatch =>
+      'Browser Anda menolak passkey: pengaturan passkey situs ini tidak cocok dengan alamatnya. Ini adalah pengaturan di situs, bukan karena sesuatu yang Anda lakukan. Harap beri tahu dukungan GET.ride, dan untuk sementara masuk dengan PIN Anda.';
+
+  @override
+  String get authPasskeyFailureAlreadySaved =>
+      'Passkey untuk akun ini sudah tersimpan di perangkat ini.';
+
+  @override
+  String get authPasskeyFailureBrowserCantSave =>
+      'Browser ini tidak dapat menyimpan passkey. Coba browser lain, atau masuk dengan PIN Anda.';
+
+  @override
+  String get authPasskeyFailureBrowserCantUse =>
+      'Browser ini tidak dapat memakai passkey. Coba browser lain, atau masuk dengan PIN Anda.';
+
+  @override
+  String get authPasskeyFailureNoScreenLockSave =>
+      'Perangkat ini tidak dapat menyimpan passkey tanpa kunci layar. Aktifkan kunci layar atau sidik jari, lalu coba lagi.';
+
+  @override
+  String get authPasskeyFailureNoScreenLockUse =>
+      'Perangkat ini tidak dapat memakai passkey tanpa kunci layar. Aktifkan kunci layar atau sidik jari, lalu coba lagi.';
+
+  @override
+  String authPasskeyFailureBrowserRefusedCreating(String name) {
+    return 'Browser Anda menolak passkey ($name). Coba lagi, atau masuk dengan PIN Anda.';
+  }
+
+  @override
+  String authPasskeyFailureBrowserRefusedSignIn(String name) {
+    return 'Browser Anda menolak passkey ($name). Masuk dengan PIN Anda saja.';
+  }
+
+  @override
+  String get authPasskeyNotSwitchedOn =>
+      'Passkey belum diaktifkan untuk sistem ini.';
+
+  @override
+  String get authPasskeyNativeNoneSaved =>
+      'Tidak ada passkey yang tersimpan di perangkat ini untuk akun ini. Masuk dengan PIN Anda, lalu simpan passkey dari Setelan. Setelah itu tombol ini akan berfungsi di sini.';
+
+  @override
+  String get authPasskeyNativeNoGoogleAccount =>
+      'Android menyimpan passkey ke akun Google Anda, dan tidak ada akun yang masuk di perangkat ini. Tambahkan akun di Setelan, atau masuk dengan PIN Anda.';
+
+  @override
+  String get authPasskeyNativeSyncUnavailable =>
+      'Android tidak dapat menjangkau akun tempat passkey disimpan. Pastikan Google Password Manager aktif di perangkat ini, atau masuk dengan PIN Anda.';
+
+  @override
+  String get authPasskeyNativeUnsupported =>
+      'Perangkat ini tidak dapat memakai passkey. Masuk dengan PIN Anda.';
+
+  @override
+  String get authPasskeyNativeTimedOut =>
+      'Permintaan passkey kehabisan waktu. Coba lagi, atau masuk dengan PIN Anda.';
+
+  @override
+  String get authPasskeyNativeAlreadyHasOne =>
+      'Perangkat ini sudah punya passkey untuk akun ini. Gunakan untuk masuk, atau simpan di tempat lain, misalnya ponsel lain atau kunci keamanan.';
+
+  @override
+  String get authPasskeyNativeDetailChallenge =>
+      'tantangan masuk tidak dalam format yang diharapkan';
+
+  @override
+  String get authPasskeyNativeDetailCredentialId =>
+      'passkey tersimpan diberi nama dalam format yang tidak bisa dibaca aplikasi ini';
+
+  @override
+  String get authPasskeyNativeDetailUserId =>
+      'pengenal akun tidak dalam format yang diharapkan';
+
+  @override
+  String get authPasskeyNativeDetailOptions => 'opsi masuk tidak dapat dibaca';
+
+  @override
+  String get authPasskeyNativeCouldNotUse =>
+      'Passkey tidak dapat dipakai di perangkat ini. Masuk dengan PIN Anda saja.';
+
+  @override
+  String authPasskeyNativeUnreadable(String detail) {
+    return 'Pemeriksaan keamanan tidak dapat disiapkan, karena sistem ini mengirim sesuatu yang tidak bisa dibaca aplikasi ini ($detail). Ini adalah kesalahan di situs, bukan karena sesuatu yang Anda lakukan: harap beri tahu dukungan GET.ride, dan untuk sementara masuk dengan PIN Anda.';
+  }
+
+  @override
+  String get setMapSettingsCardTitle => 'Peta';
+
+  @override
+  String get setMapSettingsCardShowCars =>
+      'Tampilkan mobil di dekat saya di peta';
+
+  @override
+  String get setMapSettingsCardShowCarsHint =>
+      'Wilayah Anda menampilkan mobil kosong di sekitar Anda. Matikan untuk menyembunyikannya.';
+
+  @override
+  String get setMapSettingsCardRememberOverlays =>
+      'Lapisan peta mengingat pilihan terakhir saya';
+
+  @override
+  String get setMapSettingsCardRememberOverlaysHint =>
+      'Area ramai, Orang saya, dan Tim tetap seperti terakhir Anda tinggalkan.';
+
+  @override
+  String get setRulesTermsCardTitle => 'Aturan & ketentuan';
+
+  @override
+  String get setRulesTermsCardTerms => 'Syarat dan ketentuan';
+
+  @override
+  String get setRulesTermsCardPrivacy => 'Kebijakan Privasi';
+
+  @override
+  String get setRulesTermsCardLicenses => 'Lisensi';
+
+  @override
+  String get setNewsOffersCardTurnedOn => 'Berita dan penawaran diaktifkan.';
+
+  @override
+  String get setNewsOffersCardTurnedOff => 'Berita dan penawaran dimatikan.';
+
+  @override
+  String get setNewsOffersCardNotifications => 'Notifikasi';
+
+  @override
+  String get setNewsOffersCardTitle => 'Berita dan penawaran';
+
+  @override
+  String get setNewsOffersCardText =>
+      'Pengumuman dan promosi dari GET.ride, lewat notifikasi dan SMS. Mati kecuali Anda mengaktifkannya. Balas STOP ke SMS promosi untuk mematikannya. Pesan perjalanan, keselamatan, pembayaran, dan akun selalu dikirim.';
+
+  @override
+  String get setNavigationAppCardTitle => 'Aplikasi navigasi';
+
+  @override
+  String get setNavigationAppCardSubtitle =>
+      'Dibuka oleh Navigasi saat perjalanan.';
+
+  @override
+  String get setNavigationAppCardWazeNotInstalled => 'Belum terpasang';
+
+  @override
+  String get setNavigationAppCardWazeHint =>
+      'Membuka Waze jika terpasang, jika tidak membuka situs web Waze.';
+
+  @override
+  String get setShowLocationScreenWhen =>
+      'sejak driver menerima hingga penjemputan, selama GET.ride terbuka';
+
+  @override
+  String setShowLocationScreenExplanation(String when) {
+    return 'Driver Anda dapat melihat tempat Anda menunggu $when. Ini membantunya menemukan dan menjemput Anda lebih cepat.';
+  }
+
+  @override
+  String get setShowLocationScreenWhoTitle => 'Siapa yang melihatnya';
+
+  @override
+  String get setShowLocationScreenWhoBody =>
+      'Hanya driver yang menerima perjalanan Anda, di petanya dalam perjalanan ke Anda. Driver dan penumpang lain tidak pernah melihatnya.';
+
+  @override
+  String get setShowLocationScreenWhenTitle => 'Kapan dimulai dan berhenti';
+
+  @override
+  String get setShowLocationScreenWhenBody =>
+      'Dimulai saat driver menerima dan berhenti saat penjemputan. Lokasi hanya dikirim selama GET.ride terbuka; posisi yang lebih dari satu menit tidak ditampilkan.';
+
+  @override
+  String get setShowLocationScreenTripTitle => 'Selama perjalanan';
+
+  @override
+  String get setShowLocationScreenTripBody =>
+      'Lokasi Anda tetap dipakai untuk pemeriksaan keselamatan (mendeteksi jika Anda dan mobil terpisah), tetapi driver tidak melihatnya.';
+
+  @override
+  String get setShowLocationScreenKeptTitle => 'Apa yang disimpan';
+
+  @override
+  String get setShowLocationScreenKeptBody =>
+      'Posisi terakhir yang dikirim tetap tersimpan bersama perjalanan, seperti titik jemput dan titik turunnya. Mematikan ini sebelum penjemputan langsung menghapusnya dari perjalanan.';
+
+  @override
+  String get setShowLocationScreenHowItsShared => 'Cara dibagikan';
+
+  @override
+  String get setShowLocationScreenGotIt => 'Mengerti';
+
+  @override
+  String get setShowLocationScreenTileTitle =>
+      'Tampilkan lokasi ke driver Anda';
+
+  @override
+  String get setShowLocationScreenOn => 'Aktif';
+
+  @override
+  String get setShowLocationScreenOff => 'Mati';
+
+  @override
+  String get setShowLocationScreenTitle => 'Tampilkan lokasi';
+
+  @override
+  String setShowLocationScreenShared(String when) {
+    return 'Dibagikan $when.';
+  }
+
+  @override
+  String get setShowLocationScreenOffNote =>
+      'Driver Anda hanya menuju titik jemput. Selama perjalanan, lokasi Anda tetap dipakai untuk pemeriksaan keselamatan, tidak ditampilkan ke driver.';
+
+  @override
+  String get setBlockedDriversScreenTitle => 'Driver yang diblokir';
+
+  @override
+  String get setBlockedDriversScreenTileSubtitle =>
+      'Mereka tidak melihat permintaan Anda';
+
+  @override
+  String setBlockedDriversScreenUnblocked(String name) {
+    return 'Blokir $name dibuka.';
+  }
+
+  @override
+  String setBlockedDriversScreenIntro(String count) {
+    return 'Driver yang Anda blokir tidak akan melihat permintaan Anda dan tidak dapat mengirim penawaran. Mereka tidak diberi tahu. Anda dapat memblokir hingga $count driver, dari struk perjalanan.';
+  }
+
+  @override
+  String get setBlockedDriversScreenEmptyTitle =>
+      'Tidak ada driver yang diblokir';
+
+  @override
+  String get setBlockedDriversScreenEmptyMessage =>
+      'Blokir driver dari struk perjalanan bersamanya.';
+
+  @override
+  String get setBlockedDriversScreenSearch => 'Cari driver yang diblokir';
+
+  @override
+  String get setBlockedDriversScreenUnblock => 'Buka blokir';
+
+  @override
+  String setBlockedDriversScreenBlockedOn(String date) {
+    return 'diblokir $date';
+  }
+
+  @override
+  String get setLocationCheckinsCardDisclosureTitle => 'Lokasi setiap saat';
+
+  @override
+  String get setLocationCheckinsCardNotNow => 'Jangan sekarang';
+
+  @override
+  String get setLocationCheckinsCardContinue => 'Lanjutkan';
+
+  @override
+  String get setLocationCheckinsCardTurnedOn =>
+      'Lokasi terakhir Anda akan dibagikan ke tim keselamatan GET.ride.';
+
+  @override
+  String get setLocationCheckinsCardTurnedOff =>
+      'Dihentikan. Tidak ada yang dibagikan saat aplikasi ditutup.';
+
+  @override
+  String get setLocationCheckinsCardTitle =>
+      'Bagikan lokasi terakhir saya ke tim keselamatan GET.ride saat aplikasi ditutup';
+
+  @override
+  String get setLocationCheckinsCardSubtitle =>
+      'Mati kecuali Anda mengaktifkannya. Lokasi perkiraan Anda kira-kira setiap 15 menit, agar tim keselamatan kami dapat melihat posisi terakhir Anda jika Anda butuh bantuan. Matikan kapan saja.';
+
+  @override
+  String get setPermissionsCardTitle => 'Izin';
+
+  @override
+  String get setPermissionsCardIntro =>
+      'Yang dibutuhkan GET.ride agar berfungsi penuh. Ketuk salah satu untuk mengubahnya.';
+
+  @override
+  String get setPermissionsCardWhy => 'Kegunaan masing-masing, selengkapnya';
+
+  @override
+  String get setPermissionsCardReadFailed => 'Tidak dapat membaca izin';
+
+  @override
+  String get setPermissionsCardTryAgain => 'Coba lagi';
+
+  @override
+  String get setPermissionsCardOpenSettings => 'Buka Setelan';
+
+  @override
+  String get permPermissionActionsOpenLocationSettings => 'Buka setelan Lokasi';
+
+  @override
+  String get permPermissionActionsAllowLocation => 'Izinkan lokasi';
+
+  @override
+  String get permPermissionActionsContinue => 'Lanjutkan';
+
+  @override
+  String get permPermissionActionsOpenSettings => 'Buka setelan';
+
+  @override
+  String get permPermissionActionsAllowPrecise => 'Izinkan lokasi akurat';
+
+  @override
+  String get permPermissionActionsAllowNotifications => 'Izinkan notifikasi';
+
+  @override
+  String get permPermissionActionsHowToAllow => 'Cara mengizinkan';
+
+  @override
+  String get permPermissionActionsOk => 'OK';
+
+  @override
+  String get permPermissionActionsNotNow => 'Jangan sekarang';
+
+  @override
+  String get setAppIconScreenTitle => 'Ikon aplikasi';
+
+  @override
+  String get setAppIconScreenAutomatic => 'Otomatis';
+
+  @override
+  String get setAppIconScreenLocked =>
+      'Untuk saat ini GET.ride yang memilih ikon aplikasi.';
+
+  @override
+  String setAppIconScreenAutomaticNow(String icon) {
+    return 'Berubah mengikuti festival, musim, dan obral. Sekarang: $icon';
+  }
+
+  @override
+  String setAppIconScreenChosenByUs(String icon) {
+    return 'Ikon pilihan GET.ride: $icon';
+  }
+
+  @override
+  String get setAppIconScreenFestivals => 'Festival dan musim';
+
+  @override
+  String get setAppIconScreenSales => 'Obral dan hari gajian';
+
+  @override
+  String get setAppIconScreenIosNote =>
+      'iPhone Anda memberi tahu saat ikon berubah. Dalam mode gelap, ikon juga menjadi gelap.';
+
+  @override
+  String get setAppIconScreenAndroidNote =>
+      'Ikon baru muncul di layar utama setelah Anda keluar dari aplikasi. Dalam mode gelap, ikon juga menjadi gelap.';
+
+  @override
+  String get setConfirmNumberScreenTheNewNumber => 'nomor baru';
+
+  @override
+  String get setConfirmNumberScreenWaitingTitle => 'Konfirmasi nomor baru Anda';
+
+  @override
+  String setConfirmNumberScreenWaitingBody(String phone) {
+    return 'Dukungan sedang memindahkan akun get.ride Anda ke $phone. Setelah Anda konfirmasi, Anda masuk dengan nomor itu, dan nomor lama tidak berlaku lagi. PIN Anda tetap sama.';
+  }
+
+  @override
+  String get setConfirmNumberScreenConfirmedTitle => 'Nomor dikonfirmasi';
+
+  @override
+  String setConfirmNumberScreenConfirmedBody(String phone) {
+    return 'Akun get.ride Anda sekarang masuk dengan $phone.';
+  }
+
+  @override
+  String get setConfirmNumberScreenExpiredTitle =>
+      'Tautan ini sudah kedaluwarsa';
+
+  @override
+  String get setConfirmNumberScreenExpiredBody =>
+      'Minta dukungan untuk mengirim tautan baru.';
+
+  @override
+  String get setConfirmNumberScreenInvalidTitle => 'Tautan ini tidak valid';
+
+  @override
+  String get setConfirmNumberScreenInvalidBody =>
+      'Periksa SMS yang Anda terima, atau minta dukungan untuk mengirim tautan baru.';
+
+  @override
+  String get setConfirmNumberScreenTitle => 'Nomor telepon baru';
+
+  @override
+  String get setConfirmNumberScreenConfirm => 'Konfirmasi nomor baru';
+
+  @override
+  String get setConfirmNumberScreenOpenApp => 'Buka get.ride';
+
+  @override
+  String setChangePhoneScreenChanged(String phone) {
+    return 'Nomor telepon Anda sekarang $phone.';
+  }
+
+  @override
+  String get setChangePhoneScreenTitle => 'Ganti nomor telepon';
+
+  @override
+  String setChangePhoneScreenCurrent(String phone) {
+    return 'Nomor saat ini: $phone';
+  }
+
+  @override
+  String get setChangePhoneScreenEnterNew =>
+      'Masukkan nomor baru Anda. Kami akan mengirim kode lewat SMS untuk konfirmasi.';
+
+  @override
+  String get setChangePhoneScreenNewNumber => 'Nomor telepon baru';
+
+  @override
+  String setChangePhoneScreenEnterCode(String phone) {
+    return 'Masukkan kode 6 digit yang dikirim ke $phone.';
+  }
+
+  @override
+  String get setChangePhoneScreenCode => 'Kode';
+
+  @override
+  String get setChangePhoneScreenDifferentNumber => 'Gunakan nomor lain';
+
+  @override
+  String get setChangePhoneScreenSendCode => 'Kirim kode';
+
+  @override
+  String get setChangePhoneScreenConfirm => 'Konfirmasi nomor baru';
+
+  @override
+  String get setChangePhoneScreenPinSame => 'PIN masuk Anda tetap sama.';
+
+  @override
+  String get setChangePinScreenSignInAgain =>
+      'Masuk lagi untuk mengatur ulang PIN Anda.';
+
+  @override
+  String get setChangePinScreenCodeSent => 'Kode terkirim';
+
+  @override
+  String get setChangePinScreenUpdated => 'PIN Baru Sudah Diperbarui';
+
+  @override
+  String get setChangePinScreenSet => 'PIN Anda Sudah Diatur';
+
+  @override
+  String get setChangePinScreenUseNextTime =>
+      'Gunakan saat Anda masuk berikutnya.';
+
+  @override
+  String get setChangePinScreenUseNextTimeMayText =>
+      'Gunakan saat Anda masuk berikutnya. Kami mungkin mengirim kode sekali lewat SMS untuk memastikan itu Anda.';
+
+  @override
+  String get setChangePinScreenClose => 'Tutup';
+
+  @override
+  String get setChangePinScreenChangeTitle => 'Ganti PIN';
+
+  @override
+  String get setChangePinScreenSetTitle => 'Atur PIN';
+
+  @override
+  String get setChangePinScreenForgot => 'Lupa PIN? Verifikasi lewat SMS';
+
+  @override
+  String get setChangePinScreenResend => 'Kirim ulang kode';
+
+  @override
+  String get setPasskeysScreenTitle => 'Passkey';
+
+  @override
+  String get setPasskeysScreenTileSubtitle =>
+      'Masuk dengan wajah atau sidik jari Anda';
+
+  @override
+  String get setPasskeysScreenSaved =>
+      'Passkey disimpan. Lain kali, masuk dengan passkey ini.';
+
+  @override
+  String get setPasskeysScreenCouldNotSave =>
+      'Passkey tidak dapat disimpan di perangkat ini.';
+
+  @override
+  String get setPasskeysScreenRemoveTitle => 'Hapus passkey ini?';
+
+  @override
+  String get setPasskeysScreenRemoveBodyThis =>
+      'Passkey ini tidak akan bisa lagi dipakai untuk masuk ke akun Anda. Anda tetap bisa masuk dengan nomor dan PIN Anda.';
+
+  @override
+  String setPasskeysScreenRemoveBody(String name) {
+    return '$name tidak akan bisa lagi dipakai untuk masuk ke akun Anda. Anda tetap bisa masuk dengan nomor dan PIN Anda.';
+  }
+
+  @override
+  String get setPasskeysScreenCancel => 'Batal';
+
+  @override
+  String get setPasskeysScreenRemove => 'Hapus';
+
+  @override
+  String get setPasskeysScreenIntro =>
+      'Passkey memungkinkan Anda masuk dengan wajah, sidik jari, atau kunci layar, bukan dengan nomor dan PIN. Passkey tetap ada di perangkat Anda (atau akun Apple atau Google Anda) dan hanya berfungsi untuk GET.ride.';
+
+  @override
+  String setPasskeysScreenOpenHost(String host) {
+    return 'Buka $host';
+  }
+
+  @override
+  String get setPasskeysScreenSaveOnDevice => 'Simpan passkey di perangkat ini';
+
+  @override
+  String get setPasskeysScreenSavedList => 'Passkey tersimpan';
+
+  @override
+  String get setPasskeysScreenNoneYet => 'Belum ada.';
+
+  @override
+  String get setPasskeysScreenPasskey => 'Passkey';
+
+  @override
+  String setPasskeysScreenSavedOn(String date) {
+    return 'Disimpan $date';
+  }
+
+  @override
+  String setPasskeysScreenSavedOnLastUsed(String saved, String used) {
+    return 'Disimpan $saved · terakhir dipakai $used';
+  }
+
+  @override
+  String get setPasskeysScreenOfferTitle => 'Masuk lebih cepat lain kali?';
+
+  @override
+  String get setPasskeysScreenOfferBody =>
+      'Simpan passkey dan masuk dengan wajah atau sidik jari Anda, tanpa nomor, PIN, atau SMS.';
+
+  @override
+  String get setPasskeysScreenOfferSave => 'Simpan passkey';
+
+  @override
+  String get setPasskeysScreenNotNow => 'Jangan sekarang';
+
+  @override
+  String get setDeleteAccountScreenSignInAgain =>
+      'Masuk lagi untuk menghapus akun Anda.';
+
+  @override
+  String get setDeleteAccountScreenDeletedTitle => 'Akun Anda sudah dihapus';
+
+  @override
+  String get setDeleteAccountScreenDeletedBody =>
+      'Terima kasih telah bepergian dengan GET.ride. Anda bisa mendaftar lagi dengan nomor Anda kapan saja.';
+
+  @override
+  String get setDeleteAccountScreenClose => 'Tutup';
+
+  @override
+  String get setDeleteAccountScreenTitle => 'Hapus akun';
+
+  @override
+  String get setDeleteAccountScreenTryAgain => 'Coba lagi';
+
+  @override
+  String get setDeleteAccountScreenQuestion => 'Hapus akun GET.ride Anda?';
+
+  @override
+  String get setDeleteAccountScreenReason => 'Mengapa Anda pergi? (opsional)';
+
+  @override
+  String get setDeleteAccountScreenActiveRide =>
+      'Anda sedang dalam perjalanan. Anda dapat menghapus akun setelah perjalanan selesai.';
+
+  @override
+  String get setDeleteAccountScreenDeleteMine => 'Hapus akun saya';
+
+  @override
+  String get setDeleteAccountScreenKeepMine => 'Pertahankan akun saya';
+
+  @override
+  String get setDeleteAccountScreenEnterPin => 'Masukkan PIN Anda';
+
+  @override
+  String get setDeleteAccountScreenEnterCode => 'Masukkan kode yang kami kirim';
+
+  @override
+  String get setDeleteAccountScreenPinBody =>
+      'Konfirmasi bahwa ini Anda untuk menghapus akun. Ini tidak dapat dibatalkan.';
+
+  @override
+  String get setDeleteAccountScreenCodeBodyYourNumber =>
+      'Kami mengirim kode 6 digit lewat SMS ke nomor Anda. Masukkan untuk menghapus akun Anda.';
+
+  @override
+  String setDeleteAccountScreenCodeBody(String phone) {
+    return 'Kami mengirim kode 6 digit lewat SMS ke $phone. Masukkan untuk menghapus akun Anda.';
+  }
+
+  @override
+  String get setDeleteAccountScreenUseSms => 'Gunakan kode SMS saja';
+
+  @override
+  String get setDeleteAccountScreenResend => 'Kirim ulang kode';
+
+  @override
+  String get setAuthDiagnosticsScreenFullNumber =>
+      'Masukkan nomor lengkap dengan kode negaranya, mis. +60123456789.';
+
+  @override
+  String get setAuthDiagnosticsScreenSendTitle => 'Kirim SMS sungguhan?';
+
+  @override
+  String setAuthDiagnosticsScreenSendBody(String phone) {
+    return 'Kode masuk akan dikirim lewat SMS ke $phone.';
+  }
+
+  @override
+  String get setAuthDiagnosticsScreenCancel => 'Batal';
+
+  @override
+  String get setAuthDiagnosticsScreenSend => 'Kirim';
+
+  @override
+  String get setAuthDiagnosticsScreenCopied => 'Laporan disalin';
+
+  @override
+  String get setAuthDiagnosticsScreenTitle => 'Diagnostik koneksi';
+
+  @override
+  String get setAuthDiagnosticsScreenCopy => 'Salin laporan';
+
+  @override
+  String get setAuthDiagnosticsScreenIntro =>
+      'Memeriksa setiap langkah antara perangkat ini dan server GET.ride. Salin laporannya dan kirim ke dukungan jika ada yang gagal.';
+
+  @override
+  String get setAuthDiagnosticsScreenRunAgain => 'Jalankan lagi';
+
+  @override
+  String get setAuthDiagnosticsScreenCodeNotArriving =>
+      'Kode masuk tidak datang?';
+
+  @override
+  String get setAuthDiagnosticsScreenSendsOne =>
+      'Mengirim satu SMS sungguhan ke nomor yang Anda masukkan.';
+
+  @override
+  String get setAuthDiagnosticsScreenPhoneLabel =>
+      'Nomor telepon dengan kode negara';
+
+  @override
+  String get setAuthDiagnosticsScreenSendTest => 'Kirim kode uji';
+
+  @override
+  String get setDeleteAccountWebScreenEnterNumber =>
+      'Masukkan nomor ponsel Anda.';
+
+  @override
+  String get setDeleteAccountWebScreenKept =>
+      'Akun Anda tetap ada. Anda sudah keluar dari halaman ini.';
+
+  @override
+  String get setDeleteAccountWebScreenTitle => 'Hapus akun Anda';
+
+  @override
+  String get setDeleteAccountWebScreenHeading => 'Hapus akun GET.ride Anda';
+
+  @override
+  String setDeleteAccountWebScreenDeveloper(String developer) {
+    return 'GET.ride adalah aplikasi ride-hailing buatan $developer. Di halaman ini Anda dapat meminta kami menghapus akun GET.ride Anda beserta datanya, tanpa aplikasi.';
+  }
+
+  @override
+  String get setDeleteAccountWebScreenChooseHow => 'Pilih caranya';
+
+  @override
+  String get setDeleteAccountWebScreenInApp =>
+      'Sudah masuk ke GET.ride di sini? Hapus di setelan akun Anda';
+
+  @override
+  String get setDeleteAccountWebScreenQuestions => 'Pertanyaan';
+
+  @override
+  String setDeleteAccountWebScreenWriteTo(String contact) {
+    return 'Tulis ke $contact. Jika nomor Anda tidak bisa menerima SMS lagi, tulis ke kami dari email di akun Anda, atau beri tahu kami nomornya dan kapan terakhir Anda memakai GET.ride.';
+  }
+
+  @override
+  String get setDeleteAccountWebScreenRetentionTitle =>
+      'Berapa lama kami menyimpan data Anda, dan mengapa';
+
+  @override
+  String get setDeleteAccountWebScreenSignInWay => 'Masuk dan hapus';
+
+  @override
+  String get setDeleteAccountWebScreenSignInWayText =>
+      'Masuk dengan nomor Anda dan kode lewat SMS. Akun Anda langsung dihapus.';
+
+  @override
+  String get setDeleteAccountWebScreenPhoneWay => 'Minta lewat telepon';
+
+  @override
+  String get setDeleteAccountWebScreenPhoneWayText =>
+      'Tidak bisa masuk? Konfirmasi nomor Anda dengan kode lewat SMS dan kami akan menghapus akun untuk Anda.';
+
+  @override
+  String get setDeleteAccountWebScreenSteps => 'Langkah-langkah';
+
+  @override
+  String get setDeleteAccountWebScreenMobileNumber => 'Nomor ponsel';
+
+  @override
+  String get setDeleteAccountWebScreenTextMeCode => 'Kirim kode lewat SMS';
+
+  @override
+  String get setDeleteAccountWebScreenReason =>
+      'Mengapa Anda pergi? (opsional)';
+
+  @override
+  String get setDeleteAccountWebScreenNewCode => 'Kirim kode baru';
+
+  @override
+  String get setDeleteAccountWebScreenChangeNumber => 'Ganti nomor';
+
+  @override
+  String setDeleteAccountWebScreenSignedInAs(String phone) {
+    return 'Anda masuk sebagai $phone.';
+  }
+
+  @override
+  String get setDeleteAccountWebScreenActiveRide =>
+      'Anda sedang dalam perjalanan. Anda dapat menghapus akun setelah perjalanan selesai.';
+
+  @override
+  String get setDeleteAccountWebScreenDeleteMine => 'Hapus akun saya';
+
+  @override
+  String get setDeleteAccountWebScreenKeepMine => 'Pertahankan akun saya';
+
+  @override
+  String get setDeleteAccountWebScreenReceived => 'Permintaan diterima';
+
+  @override
+  String get setDeleteAccountWebScreenDeleted => 'Akun Anda sudah dihapus';
+
+  @override
+  String setDeleteAccountWebScreenDeletedOn(String date) {
+    return 'Akun GET.ride Anda akan dihapus pada $date. Kami sudah mengeluarkannya dari semua perangkat. Berubah pikiran? Masuk lagi ke GET.ride sebelum tanggal itu dan permintaannya dibatalkan.';
+  }
+
+  @override
+  String setDeleteAccountWebScreenThankYou(String days) {
+    return 'Terima kasih telah bepergian dengan GET.ride. Data pribadi Anda dihapus setelah $days, seperti dijelaskan di bawah.';
+  }
+
+  @override
+  String get mTripsScreenTitle => 'Riwayat';
+
+  @override
+  String get mTripsScreenScheduledTab => 'Terjadwal';
+
+  @override
+  String get mCancelledCountdownClosing => 'Menutup';
+
+  @override
+  String mCancelledCountdownIn(String label, String seconds) {
+    return '$label dalam $seconds dtk';
+  }
+
+  @override
+  String mPickupGuideCardTitle(String door) {
+    return 'Cara menemukan driver Anda di $door';
+  }
+
+  @override
+  String mPickupGuideCardStep(String n) {
+    return '$n langkah dengan foto';
+  }
+
+  @override
+  String mPickupGuideCardSteps(String n) {
+    return '$n langkah dengan foto';
+  }
+
+  @override
+  String get mPickupGuideCardClose => 'Tutup';
+
+  @override
+  String get mPickupGuideCardDone => 'Selesai';
+
+  @override
+  String get mDriverCodeSheetLabel => 'Kode pengemudi';
+
+  @override
+  String get mDriverCodeSheetHelper =>
+      'Kode My Ride miliknya (8 karakter), atau tautan GET.me miliknya';
+
+  @override
+  String get mDriverCodeSheetScan => 'Pindai QR-nya';
+
+  @override
+  String mCityCancelPartsFeeNoteCourier(String fee) {
+    return 'Kurir Anda sudah di titik jemput: membatalkan sekarang dikenai $fee, ditambahkan ke permintaan Anda berikutnya.';
+  }
+
+  @override
+  String mCityCancelPartsFeeNoteDriver(String fee) {
+    return 'Driver Anda sudah di titik jemput: membatalkan sekarang dikenai $fee, ditambahkan ke permintaan Anda berikutnya.';
+  }
+
+  @override
+  String mCityCancelPartsFeeNote(String fee) {
+    return 'Membatalkan sekarang dikenai $fee, dibayarkan ke driver Anda dari GET.wallet (atau ditambahkan ke perjalanan Anda berikutnya). \"Driver tidak bergerak\" dan \"Mobil tidak sesuai\" selalu gratis.';
+  }
+
+  @override
+  String get mCityCancelPartsNoShowTitle => 'Penumpang tidak datang?';
+
+  @override
+  String get mCityCancelPartsNoShowBody =>
+      'Perjalanan berakhir sebagai tidak hadir.';
+
+  @override
+  String mCityCancelPartsNoShowBodyFee(String fee) {
+    return 'Perjalanan berakhir sebagai tidak hadir. Penumpang membayar biaya tidak hadir sebesar $fee, dibayarkan kepada Anda setelah dipotong komisi.';
+  }
+
+  @override
+  String get mCityCancelPartsKeepWaiting => 'Tetap menunggu';
+
+  @override
+  String get mCityCancelPartsEndNoShow => 'Akhiri sebagai tidak hadir';
+
+  @override
+  String mCityCancelPartsWaitingFor(String name) {
+    return 'Menunggu $name';
+  }
+
+  @override
+  String mCityCancelPartsUnlocksIn(String time) {
+    return '\"Penumpang tidak datang\" terbuka dalam $time';
+  }
+
+  @override
+  String get mCityCancelPartsCanEnd =>
+      'Anda dapat mengakhirinya sebagai tidak hadir';
+
+  @override
+  String get mCityCancelPartsRiderDidntCome => 'Penumpang tidak datang';
+
+  @override
+  String mCityCancelPartsPausedUntil(String rate, String time) {
+    return '$rate Penawaran dijeda hingga $time.';
+  }
+
+  @override
+  String mWelcomeBackSheetFor(String name) {
+    return 'untuk $name';
+  }
+
+  @override
+  String get mWelcomeBackSheetContinue => 'Lanjutkan pemesanan';
+
+  @override
+  String get mWelcomeBackSheetStartOver => 'Mulai dari awal';
+
+  @override
+  String get mWelcomeBackSheetFareNote =>
+      'Tarif diperiksa lagi saat Anda melanjutkan.';
+
+  @override
+  String get mWelcomeBackSheetVehicleNote =>
+      'Tetap ada di Kendaraan saya bagaimanapun juga.';
+
+  @override
+  String get mWelcomeBackSheetPricesNote =>
+      'Harga diperiksa lagi saat Anda melanjutkan.';
+
+  @override
+  String get mWelcomeBackSheetTitle => 'Selamat datang kembali';
+
+  @override
+  String get mWelcomeBackSheetPickup => 'Penjemputan';
+
+  @override
+  String get mWelcomeBackSheetOneStop => '1 singgah di jalan';
+
+  @override
+  String mWelcomeBackSheetStops(String n) {
+    return '$n singgah di jalan';
+  }
+
+  @override
+  String get mWelcomeBackSheetDestination => 'Tujuan';
+
+  @override
+  String mUnavailableSheetPickUpWhereIn(String region) {
+    return 'GET.ride saat ini tidak menjemput di $region.';
+  }
+
+  @override
+  String get mUnavailableSheetPickUpThere =>
+      'GET.ride saat ini tidak menjemput di sana.';
+
+  @override
+  String mUnavailableSheetDropOffIn(String region) {
+    return 'GET.ride saat ini tidak mengantar ke $region.';
+  }
+
+  @override
+  String get mUnavailableSheetDropOffThere =>
+      'GET.ride saat ini tidak mengantar ke sana.';
+
+  @override
+  String mUnavailableSheetPausedIn(String region) {
+    return 'GET.ride sedang dijeda di $region.';
+  }
+
+  @override
+  String get mUnavailableSheetPausedThere => 'GET.ride sedang dijeda di sana.';
+
+  @override
+  String mUnavailableSheetOutsideIn(String region) {
+    return 'GET.ride belum beroperasi di bagian $region itu.';
+  }
+
+  @override
+  String get mUnavailableSheetNoPickupYet => 'Kami belum menjemput di sana.';
+
+  @override
+  String get mUnavailableSheetNoGoYet => 'Kami belum melayani ke sana.';
+
+  @override
+  String get mUnavailableSheetTryStop => 'Coba hapus atau ubah titik singgah.';
+
+  @override
+  String get mUnavailableSheetTryPickup => 'Coba ubah titik jemput Anda.';
+
+  @override
+  String get mUnavailableSheetTryDestination => 'Coba ubah tujuan Anda.';
+
+  @override
+  String mUnavailableSheetMessage(String why, String next) {
+    return '$why $next';
+  }
+
+  @override
+  String get mUnavailableSheetChangePickup => 'Ubah titik jemput';
+
+  @override
+  String get mUnavailableSheetRemoveStop => 'Hapus singgah';
+
+  @override
+  String get mUnavailableSheetChangeDestination => 'Ubah tujuan';
+
+  @override
+  String get mUnavailableSheetClose => 'Tutup';
+
+  @override
+  String get mUnavailableSheetTitle => 'Maaf, GET.ride saat ini tidak tersedia';
+
+  @override
+  String get mTripHistoryViewRateRider => 'Nilai penumpang';
+
+  @override
+  String get mTripHistoryViewLoadError => 'Tidak dapat memuat perjalanan Anda';
+
+  @override
+  String get mTripHistoryViewTryAgain => 'Coba lagi';
+
+  @override
+  String get mTripHistoryViewNoTrips => 'Belum ada perjalanan';
+
+  @override
+  String mTripHistoryViewNoFilteredTrips(String filter) {
+    return 'Tidak ada perjalanan $filter';
+  }
+
+  @override
+  String get mTripHistoryViewDriverEmpty =>
+      'Perjalanan yang Anda kemudikan akan muncul di sini.';
+
+  @override
+  String get mTripHistoryViewRiderEmpty =>
+      'Perjalanan yang Anda pesan akan muncul di sini.';
+
+  @override
+  String get mTripHistoryViewLoadMore => 'Muat lebih banyak';
+
+  @override
+  String mTripHistoryViewTo(String place) {
+    return 'ke $place';
+  }
+
+  @override
+  String get mTripHistoryViewNotCharged => 'Tidak ditagih';
+
+  @override
+  String mTripHistoryViewPromo(String code, String amount) {
+    return 'Promo $code −$amount';
+  }
+
+  @override
+  String get mBookForSheetTitle => 'Siapa yang naik?';
+
+  @override
+  String get mBookForSheetIntro =>
+      'Driver akan menemui dan meneleponnya. Anda dapat mengikuti perjalanannya di sini.';
+
+  @override
+  String get mBookForSheetFamily => 'Family Anda';
+
+  @override
+  String get mBookForSheetAdult => 'Ada orang dewasa yang menemaninya';
+
+  @override
+  String mBookForSheetTooYoung(String name) {
+    return '$name terlalu muda untuk bepergian sendiri.';
+  }
+
+  @override
+  String get mBookForSheetPickupCode =>
+      'Driver memeriksa kode jemput 4 digit yang Anda dapatkan di aplikasi.';
+
+  @override
+  String get mBookForSheetContacts => 'Pilih dari kontak';
+
+  @override
+  String get mBookForSheetNoPhone => 'Kontak itu tidak punya nomor telepon.';
+
+  @override
+  String get mBookForSheetContactsError =>
+      'Tidak dapat membuka kontak Anda. Silakan coba lagi.';
+
+  @override
+  String get mBookForSheetName => 'Nama penumpang';
+
+  @override
+  String get mBookForSheetPhone => 'Telepon penumpang';
+
+  @override
+  String get mBookForSheetDone => 'Selesai';
+
+  @override
+  String get mRiderLivenessFlowPending =>
+      'Selfie langsung Anda sedang ditinjau. Anda dapat melanjutkan setelah disetujui.';
+
+  @override
+  String get mRiderLivenessFlowTitle => 'Ambil selfie langsung';
+
+  @override
+  String get mRiderLivenessFlowBody =>
+      'Profil Anda memerlukan selfie langsung yang baru sebelum Anda dapat melanjutkan. Hanya butuh beberapa detik dan dikirim ke pemeriksa untuk diverifikasi.';
+
+  @override
+  String get mRiderLivenessFlowNotNow => 'Jangan sekarang';
+
+  @override
+  String get mRiderLivenessFlowTake => 'Ambil selfie';
+
+  @override
+  String get mRiderLivenessFlowSendError =>
+      'Kami tidak dapat mengirim selfie Anda. Silakan coba lagi.';
+
+  @override
+  String get mRiderLivenessFlowThanks =>
+      'Terima kasih — selfie Anda sedang ditinjau. Anda dapat melanjutkan setelah disetujui.';
+
+  @override
+  String mDriverCardPlate(String plate) {
+    return 'Pelat nomor $plate';
+  }
+
+  @override
+  String get mDriverCardYourDriver => 'Driver Anda';
+
+  @override
+  String mDriverCardRated(String rating) {
+    return 'Dinilai $rating dari 5';
+  }
+
+  @override
+  String get mRouteCheckAlerted =>
+      'Kami sudah memberi tahu kontak darurat Anda dan dukungan GET.ride.';
+
+  @override
+  String get mRouteCheckOk => 'Saya baik-baik saja';
+
+  @override
+  String get mRouteCheckSos => 'SOS';
+
+  @override
+  String mRouteCheckNoAnswer(String seconds) {
+    return 'Tidak ada jawaban dalam $seconds dtk: kami memberi tahu kontak darurat Anda dan dukungan.';
+  }
+
+  @override
+  String get mVoiceProtectionControllerMicOff =>
+      'Akses mikrofon mati, jadi perjalanan ini tidak direkam.';
+
+  @override
+  String get mVoiceProtectionControllerStartFailed =>
+      'Perekaman perjalanan tidak dapat dimulai.';
+
+  @override
+  String get mWebBuildGateUpdated => 'GET.ride sudah diperbarui';
+
+  @override
+  String get mWebBuildGateReloadHint =>
+      'Muat ulang halaman ini untuk mendapatkan versi terbaru.';
+
+  @override
+  String get mWebBuildGateLater => 'Nanti';
+
+  @override
+  String get mWebBuildGateReload => 'Muat ulang';
+
+  @override
+  String get mMapPlacePickerFinding => 'Mencari alamat…';
+
+  @override
+  String get mMapPlacePickerNoFix =>
+      'Lokasi Anda tidak ditemukan. Aktifkan lokasi lalu coba lagi.';
+
+  @override
+  String get mMapPlacePickerBack => 'Kembali';
+
+  @override
+  String get mMapPlacePickerThisPlace => 'Tempat ini';
+
+  @override
+  String get mMapPlacePickerChooseEntrance => 'Pilih pintu masuk';
+
+  @override
+  String get mMapPlacePickerDone => 'Selesai';
+
+  @override
+  String get mMapPlacePickerUseMyLocation => 'Gunakan lokasi saya';
+
+  @override
+  String get mLiveRideMapRecenter => 'Pusatkan ulang';
+
+  @override
+  String get mLiveRideMapFollowCar => 'Ikuti mobil';
+
+  @override
+  String get mLiveRideMapPassengerHere => 'Penumpang ada di sini';
+
+  @override
+  String get mLiveRideMapPassenger => 'Penumpang';
+
+  @override
+  String get mHirePartsAskMoreTime => 'Minta tambahan waktu kepada penumpang';
+
+  @override
+  String mHirePartsLonger(String time) {
+    return 'Sewa diperpanjang $time.';
+  }
+
+  @override
+  String get mHirePartsAsked =>
+      'Sudah diminta. Penumpang diberi tahu dan menjawab di aplikasi.';
+
+  @override
+  String mHirePartsTimeUsed(String time) {
+    return 'Waktu terpakai: $time';
+  }
+
+  @override
+  String mHirePartsEndsAt(String time) {
+    return 'Berakhir pukul $time';
+  }
+
+  @override
+  String get mHirePartsTimeUp => 'Waktu yang dipesan sudah habis.';
+
+  @override
+  String get mHirePartsNearlyUp => 'Waktu sewa hampir habis.';
+
+  @override
+  String get mHirePartsClockStarts =>
+      'Waktu mulai dihitung saat Anda memulai perjalanan.';
+
+  @override
+  String mHirePartsKmIncluded(String km, String rate) {
+    return 'Termasuk $km km, lalu $rate / km';
+  }
+
+  @override
+  String mHirePartsWaitingRider(String time) {
+    return 'Menunggu jawaban penumpang untuk tambahan $time.';
+  }
+
+  @override
+  String mHirePartsRiderAsked(String time) {
+    return 'Penumpang meminta tambahan $time.';
+  }
+
+  @override
+  String get mHirePartsAskExtend => 'Minta perpanjangan';
+
+  @override
+  String get mHirePartsEndHire => 'Akhiri sewa';
+
+  @override
+  String get mHirePartsEndTitle => 'Akhiri sewa';
+
+  @override
+  String mHirePartsKmAreIncluded(String km) {
+    return 'Termasuk $km km. Kelebihan km ditambahkan ke harga.';
+  }
+
+  @override
+  String get mHirePartsKmDriven => 'Km yang ditempuh dalam sewa ini';
+
+  @override
+  String get mHirePartsMeasured => 'Diukur oleh aplikasi';
+
+  @override
+  String get mHirePartsKm => 'km';
+
+  @override
+  String get mHirePartsCancel => 'Batal';
+
+  @override
+  String get mHirePartsTakeHire => 'Terima sewa per jam';
+
+  @override
+  String get mHirePartsTakeHireHint =>
+      'Penumpang menyewa Anda dan mobil Anda per jam, dengan harga tetap. Anda tetap bersama mereka sampai waktunya habis.';
+
+  @override
+  String get mMultiHirePartsOneDay => '1 hari';
+
+  @override
+  String mMultiHirePartsDays(String n) {
+    return '$n hari';
+  }
+
+  @override
+  String mMultiHirePartsOneWeekDays(String days) {
+    return '1 minggu, $days hari';
+  }
+
+  @override
+  String mMultiHirePartsWeeksDays(String n, String days) {
+    return '$n minggu, $days hari';
+  }
+
+  @override
+  String mMultiHirePartsOneMonthDays(String days) {
+    return '1 bulan, $days hari';
+  }
+
+  @override
+  String mMultiHirePartsMonthsDays(String n, String days) {
+    return '$n bulan, $days hari';
+  }
+
+  @override
+  String mMultiHirePartsHoursADay(String hours) {
+    return '$hours sehari';
+  }
+
+  @override
+  String mMultiHirePartsKmADay(String km) {
+    return '$km km sehari';
+  }
+
+  @override
+  String get mMultiHirePartsOvernight => 'menginap';
+
+  @override
+  String mMultiHirePartsKmAWeek(String km) {
+    return '$km km seminggu';
+  }
+
+  @override
+  String mMultiHirePartsKmAMonth(String km) {
+    return '$km km sebulan';
+  }
+
+  @override
+  String mMultiHirePartsMoreDays(String n, String date) {
+    return 'dan $n hari lagi, sampai $date';
+  }
+
+  @override
+  String mMultiHirePartsFrom(String place) {
+    return 'Dari $place';
+  }
+
+  @override
+  String get mMultiHirePartsFromPickup => 'Dari titik jemput';
+
+  @override
+  String mMultiHirePartsTo(String place) {
+    return 'Ke $place';
+  }
+
+  @override
+  String mMultiHirePartsTaken(String date) {
+    return 'Setiap hari menjadi milik Anda, mulai $date. Penumpang sudah diberi tahu.';
+  }
+
+  @override
+  String get mMultiHirePartsTakeEveryDay => 'Ambil setiap hari';
+
+  @override
+  String mCourierPartsParcel(String size) {
+    return 'Paket $size';
+  }
+
+  @override
+  String get mCourierPartsEnterCode => 'Masukkan kode konfirmasi';
+
+  @override
+  String get mCourierPartsAskRecipient =>
+      'Minta kode 4 digit kepada penerima. Serahkan paket setelah kodenya benar.';
+
+  @override
+  String get mCourierPartsCancel => 'Batal';
+
+  @override
+  String get mCourierPartsConfirm => 'Konfirmasi';
+
+  @override
+  String get mFreightPartsClosedBody => 'bak tertutup';
+
+  @override
+  String mFreightPartsDeclaredValue(String amount) {
+    return 'Nilai yang dinyatakan $amount';
+  }
+
+  @override
+  String get mFreightPartsPhotoLocked => 'Foto muncul setelah Anda menerima.';
+
+  @override
+  String get mFreightPartsPhotoTap =>
+      'Ketuk foto untuk melihatnya lebih besar.';
+
+  @override
+  String mFreightPartsWaiting(String time) {
+    return 'Menunggu $time';
+  }
+
+  @override
+  String mFreightPartsSoFar(String rule, String fee) {
+    return '$rule · $fee sejauh ini';
+  }
+
+  @override
+  String get mFreightPartsCameraError =>
+      'Tidak dapat membuka kamera. Pastikan GET.ride diizinkan memakainya di Setelan.';
+
+  @override
+  String get mFreightPartsPhotoAdded => 'Foto ditambahkan.';
+
+  @override
+  String get mFreightPartsAskCancelTitle => 'Minta pengirim membatalkan?';
+
+  @override
+  String mFreightPartsAskCancelParcel(String minutes) {
+    return 'Paket sudah dimuat, jadi pengirim yang memutuskan. Jika pengirim tidak menjawab dalam $minutes mnt, permintaan dibatalkan.';
+  }
+
+  @override
+  String mFreightPartsAskCancelGoods(String minutes) {
+    return 'Barang sudah dimuat, jadi pengirim yang memutuskan. Jika pengirim tidak menjawab dalam $minutes mnt, permintaan dibatalkan.';
+  }
+
+  @override
+  String get mFreightPartsKeepTrip => 'Lanjutkan perjalanan';
+
+  @override
+  String get mFreightPartsAskToCancel => 'Minta pembatalan';
+
+  @override
+  String get mFreightPartsSenderAsked => 'Pengirim sudah ditanya.';
+
+  @override
+  String mFreightPartsAgain(String label) {
+    return '$label (lagi)';
+  }
+
+  @override
+  String mFreightPartsWaitingFee(String minutes, String fee) {
+    return 'Menunggu $minutes mnt: + $fee pada tarif';
+  }
+
+  @override
+  String get mFreightPartsPickupPhoto => 'Ambil foto penjemputan';
+
+  @override
+  String get mFreightPartsDropoffPhoto => 'Ambil foto di titik antar';
+
+  @override
+  String get mFreightPartsCancelAsked =>
+      'Menunggu pengirim menjawab permintaan pembatalan Anda.';
+
+  @override
+  String get mFreightPartsAskSenderCancel => 'Minta pengirim membatalkan';
+
+  @override
+  String mCityExtrasPartsTippedAll(String name, String amount) {
+    return '$name memberi tip $amount (semuanya untuk Anda).';
+  }
+
+  @override
+  String mCityExtrasPartsTippedNet(String name, String amount, String net) {
+    return '$name memberi tip $amount ($net setelah komisi).';
+  }
+
+  @override
+  String mCityExtrasPartsRiderTippedAll(String amount) {
+    return 'Penumpang Anda memberi tip $amount (semuanya untuk Anda).';
+  }
+
+  @override
+  String mCityExtrasPartsRiderTippedNet(String amount, String net) {
+    return 'Penumpang Anda memberi tip $amount ($net setelah komisi).';
+  }
+
+  @override
+  String get mCityExtrasPartsCashTip =>
+      'Dapat tip tunai (hanya untuk catatan penghasilan Anda)';
+
+  @override
+  String get mCityExtrasPartsHowMuch => 'Berapa (opsional)';
+
+  @override
+  String get mCityExtrasPartsOnlyYou => 'Hanya Anda yang melihat ini';
+
+  @override
+  String get mCityExtrasPartsSave => 'Simpan';
+
+  @override
+  String get wPdfActionsShare => 'Bagikan';
+
+  @override
+  String get wPdfActionsShareSubtitle =>
+      'Kirim lewat WhatsApp, email, atau aplikasi lain';
+
+  @override
+  String get wPdfActionsDownload => 'Unduh';
+
+  @override
+  String get wPdfActionsDownloadSubtitle => 'Simpan di perangkat ini';
+
+  @override
+  String wPdfActionsSaved(String filename) {
+    return '$filename disimpan';
+  }
+
+  @override
+  String get wChatPhotoTakePhoto => 'Ambil foto';
+
+  @override
+  String get wChatPhotoChooseFromGallery => 'Pilih dari galeri';
+
+  @override
+  String get wChatPhotoAddCaption => 'Tambahkan keterangan';
+
+  @override
+  String get wChatPhotoSendPhoto => 'Kirim foto';
+
+  @override
+  String get wChatPhotoTitle => 'Foto';
+
+  @override
+  String get wTollBoothsTitle => 'Gerbang Tol di Rute';
+
+  @override
+  String get wTollBoothsBadge => 'TOL';
+
+  @override
+  String wTollBoothsPlaza(String number) {
+    return 'Gerbang Tol $number';
+  }
+
+  @override
+  String wTollBoothsEst(String amount) {
+    return 'Perk. $amount';
+  }
+
+  @override
+  String get wTollBoothsTotal => 'Total Perkiraan Tol';
+
+  @override
+  String get wPermissionsNoticeTitle =>
+      'Yang diminta GET.ride dari ponsel Anda';
+
+  @override
+  String get wPermissionsNoticeIntro =>
+      'Ponsel Anda menanyakan masing-masing izin ini saat aplikasi pertama kali membutuhkannya. Anda dapat mengubahnya kapan saja di Setelan ponsel. Ketuk salah satu untuk membaca kegunaannya, siapa yang melihatnya, dan kapan dijalankan.';
+
+  @override
+  String get wPermissionsNoticeDriverMode => 'Mode pengemudi';
+
+  @override
+  String get wPermissionsNoticeNewsOffers => 'Kirimi saya berita dan penawaran';
+
+  @override
+  String get wPermissionsNoticeNewsOffersSubtitle =>
+      'Pengumuman dan promosi sesekali, lewat notifikasi dan SMS. Ubah kapan saja di Setelan > Notifikasi > Berita dan penawaran, atau balas STOP ke SMS promosi.';
+
+  @override
+  String get wPermissionsNoticeOk => 'OK';
+
+  @override
+  String get wLiveSelfieGateTitle => 'Ambil selfie langsung dulu';
+
+  @override
+  String get wLiveSelfieGateBody =>
+      'Dokumen ini memuat foto Anda, jadi kami mencocokkannya dengan selfie langsung. Pegang ponsel sejajar mata; foto diambil setelah dua gerakan, saat Anda menatap lurus ke kamera.';
+
+  @override
+  String get wLiveSelfieGateCancel => 'Batal';
+
+  @override
+  String get wLiveSelfieGateTake => 'Ambil selfie';
+
+  @override
+  String get wMapRecenterMyLocation => 'Lokasi saya';
+
+  @override
+  String get wMapRecenterPointNorth => 'Arahkan ke utara';
+
+  @override
+  String get wMapRecenterShowWholeRoute => 'Tampilkan seluruh rute';
+
+  @override
+  String get wMapTrafficHide => 'Sembunyikan lalu lintas';
+
+  @override
+  String get wMapTrafficShow => 'Tampilkan lalu lintas';
+
+  @override
+  String get wMapCreditOpen => 'Kredit peta';
+
+  @override
+  String get wMapCreditClose => 'Tutup kredit peta';
+
+  @override
+  String get wIdAutoCheckPanelChecking => 'Memeriksa identitas Anda';
+
+  @override
+  String get wIdAutoCheckPanelFilledFromId =>
+      'Nama, tanggal lahir, jenis kelamin, dan alamat Anda diisi dari identitas Anda.';
+
+  @override
+  String get wIdAutoCheckPanelPassed => 'Lolos';
+
+  @override
+  String get wIdAutoCheckPanelNotPassed => 'Tidak lolos';
+
+  @override
+  String wDialCountryPickerSemantics(String dialCode, String country) {
+    return 'Kode negara $dialCode, $country';
+  }
+
+  @override
+  String get wDialCountryPickerSearch => 'Cari negara atau kode';
+
+  @override
+  String get wDialCountryPickerNoneFound => 'Negara tidak ditemukan';
+
+  @override
+  String get wCancelRequestPromptTitle => 'Batalkan perjalanan ini?';
+
+  @override
+  String get wCancelRequestPromptDecline => 'Tolak';
+
+  @override
+  String get wCancelRequestPromptApprove => 'Setujui';
+
+  @override
+  String get wAppNoticeClose => 'Tutup';
+
+  @override
+  String get wAppNoticeOk => 'OK';
+
+  @override
+  String get wAppNoticeClosesByItself => 'Menutup dengan sendirinya';
+
+  @override
+  String get wAppIconChangedTitle => 'Ikon aplikasi diperbarui';
+
+  @override
+  String get wAppIconChangedBody =>
+      'Ikon aplikasi telah diperbarui oleh tim. Nikmati tampilan barunya!';
+
+  @override
+  String get wAppIconChangedContinue => 'Lanjutkan';
+
+  @override
+  String get wPermitViewsViewPermit => 'Lihat izin';
+
+  @override
+  String get wPermitViewsClose => 'Tutup';
+
+  @override
+  String wPlateChipSemantics(String plate) {
+    return 'Pelat nomor $plate';
+  }
+
+  @override
+  String wPlateChipRatedStars(String rating) {
+    return 'Dinilai $rating bintang';
+  }
+
+  @override
+  String get wNotificationsOffBannerTitle => 'Notifikasi mati';
+
+  @override
+  String get wNotificationsOffBannerText =>
+      'Notifikasi mati. Anda tidak akan mendengar panggilan atau perjalanan baru saat GET.ride ditutup.';
+
+  @override
+  String get wNotificationsOffBannerOpenSettings => 'Buka Setelan';
+
+  @override
+  String get wSideMenuHostCloseMenu => 'Tutup menu';
+
+  @override
+  String get wSideMenuHostMenu => 'Menu';
+
+  @override
+  String get wSideMenuTilesComingSoonTitle => 'Segera Hadir';
+
+  @override
+  String get wSideMenuTilesComingSoonBody => 'Fitur ini belum tersedia.';
+
+  @override
+  String get wSideMenuTilesOk => 'OK';
+
+  @override
+  String get wSideMenuTilesNeedsVehicle => 'Memerlukan kendaraan aktif';
+
+  @override
+  String get wSideMenuTilesSoon => 'Segera';
+
+  @override
+  String get wSideMenuTilesNew => 'BARU';
+
+  @override
+  String get wSideMenuTeksiEv => 'Pesan TEKSI EV';
+
+  @override
+  String get wSideMenuCity => 'Kota';
+
+  @override
+  String get wSideMenuRequestHistory => 'Riwayat permintaan';
+
+  @override
+  String get wSideMenuScheduledRides => 'Pesan Nanti';
+
+  @override
+  String get wSideMenuMyRide => 'My Ride';
+
+  @override
+  String get wSideMenuMyQr => 'My QR';
+
+  @override
+  String get wSideMenuFamily => 'Family';
+
+  @override
+  String get wSideMenuFreight => 'Kargo';
+
+  @override
+  String get wSideMenuCourier => 'Kurir';
+
+  @override
+  String get wSideMenuBuySell => 'Jual Beli';
+
+  @override
+  String get wSideMenuGrocery => 'Belanja Harian';
+
+  @override
+  String get wSideMenuCityToCity => 'City to City';
+
+  @override
+  String get wSideMenuFood => 'Makanan';
+
+  @override
+  String get wSideMenuPharmacy => 'Apotek';
+
+  @override
+  String get wSideMenuShopping => 'Belanja';
+
+  @override
+  String get wSideMenuMall => 'Mal';
+
+  @override
+  String get wSideMenuFinance => 'Keuangan';
+
+  @override
+  String get wSideMenuBillsPrepaid => 'Tagihan & Prabayar';
+
+  @override
+  String get wSideMenuDineOut => 'Makan di Luar';
+
+  @override
+  String get wSideMenuMart => 'Mart';
+
+  @override
+  String get wSideMenuExpress => 'Ekspres';
+
+  @override
+  String get wSideMenuHotel => 'Hotel';
+
+  @override
+  String get wSideMenuGift => 'Hadiah';
+
+  @override
+  String get wSideMenuLoan => 'Pinjaman';
+
+  @override
+  String get wSideMenuPayLater => 'Bayar Nanti';
+
+  @override
+  String get wSideMenuInsurance => 'Asuransi';
+
+  @override
+  String get wSideMenuWallet => 'Dompet';
+
+  @override
+  String get wSideMenuApprover => 'Persetujuan';
+
+  @override
+  String get wSideMenuMyTeam => 'Tim Saya';
+
+  @override
+  String get wSideMenuTeamLocation => 'Lokasi Tim';
+
+  @override
+  String get wSideMenuNotifications => 'Notifikasi';
+
+  @override
+  String get wSideMenuSafety => 'Keselamatan';
+
+  @override
+  String get wSideMenuSettings => 'Setelan';
+
+  @override
+  String get wSideMenuUserGuide => 'Panduan pengguna';
+
+  @override
+  String get wSideMenuHelpAssistant => 'Asisten bantuan';
+
+  @override
+  String get wSideMenuSupport => 'Dukungan';
+
+  @override
+  String get wSideMenuEmergencyContacts => 'Kontak darurat';
+
+  @override
+  String get wSideMenuInviteFriends => 'Undang teman';
+
+  @override
+  String get wSideMenuLogout => 'Keluar';
+
+  @override
+  String get wSideMenuDashboard => 'Dasbor';
+
+  @override
+  String get wSideMenuMygig => 'myGiG';
+
+  @override
+  String get wSideMenuMygigScheduled => 'myGiG Terjadwal';
+
+  @override
+  String get wSideMenuMygigHotspots => 'Hotspot myGiG';
+
+  @override
+  String get wSideMenuMyRideCode => 'Kode My Ride';
+
+  @override
+  String get wSideMenuEarnings => 'Penghasilan';
+
+  @override
+  String get wSideMenuTelematics => 'Telematika';
+
+  @override
+  String get wSideMenuTripHistory => 'Riwayat perjalanan';
+
+  @override
+  String get wSideMenuScheduledRidesPartner => 'Perjalanan terjadwal';
+
+  @override
+  String get wSideMenuVehicle => 'Kendaraan';
+
+  @override
+  String get wSideMenuServices => 'Layanan';
+
+  @override
+  String get wSideMenuMyPermit => 'Izin saya';
+
+  @override
+  String get wSideMenuStandGroups => 'Grup pangkalan';
+
+  @override
+  String get wSideMenuVehicleInformation => 'Informasi kendaraan';
+
+  @override
+  String get wSideMenuDocuments => 'Dokumen';
+
+  @override
+  String get wSideMenuSignOut => 'Keluar';
+
+  @override
+  String get wSideMenuRide => 'Perjalanan';
+
+  @override
+  String get wSideMenuTrips => 'Riwayat';
+
+  @override
+  String get wSideMenuDrive => 'Mengemudi';
+
+  @override
+  String get wSideMenuAccount => 'Akun';
+
+  @override
+  String get wSideMenuPartnerModeButton => 'Mode Mitra';
+
+  @override
+  String get wSideMenuPassengerModeButton => 'Mode Penumpang';
+
+  @override
+  String get kGateSnapOther => 'Lainnya';
+
+  @override
+  String get kRideCallYourDriver => 'Driver Anda';
+
+  @override
+  String get kRideCallYourPassenger => 'Penumpang Anda';
+
+  @override
+  String kRideCallRideTo(String place) {
+    return 'Perjalanan ke $place';
+  }
+
+  @override
+  String get kRideCallAlreadyOnCall =>
+      'Sudah ada panggilan untuk perjalanan ini.';
+
+  @override
+  String get kRideCallOnlyDuringRide =>
+      'Panggilan hanya tersedia selama perjalanan.';
+
+  @override
+  String get kRideCallCouldNotPlace =>
+      'Panggilan tidak dapat dilakukan. Periksa koneksi Anda dan coba lagi.';
+
+  @override
+  String get kRiderRatingTripOne => '1 perjalanan';
+
+  @override
+  String kRiderRatingTripsMany(String count) {
+    return '$count perjalanan';
+  }
+
+  @override
+  String get kRiderRatingNoRatings => 'Belum ada penilaian';
+
+  @override
+  String kRiderRatingFromOne(String rating) {
+    return '$rating dari 1 penilaian';
+  }
+
+  @override
+  String kRiderRatingFromMany(String rating, String count) {
+    return '$rating dari $count penilaian';
+  }
+
+  @override
+  String get kRiderRatingTooLate =>
+      'Sudah terlambat untuk menilai perjalanan ini.';
+
+  @override
+  String get kRiderRatingNotFinished =>
+      'Anda dapat menilai penumpang setelah perjalanan selesai.';
+
+  @override
+  String get kRiderRatingSendFailed =>
+      'Penilaian tidak dapat dikirim. Periksa koneksi Anda dan coba lagi.';
+
+  @override
+  String get kSearchStageSearchingTitle => 'Mencari driver';
+
+  @override
+  String get kSearchStageSearchingSubtitle => 'Semua driver terverifikasi';
+
+  @override
+  String get kSearchStageOfferingTitle => 'Menawarkan tarif Anda';
+
+  @override
+  String get kSearchStageOfferingSubtitle =>
+      'Pengemudi terdekat dapat melihat harga Anda';
+
+  @override
+  String get kSearchStageWaitingTitle => 'Menunggu tanggapan';
+
+  @override
+  String get kSearchStageWaitingSubtitle => 'Anda yang memilih driver';
+
+  @override
+  String get kSearchStageFurtherTitle => 'Mencari lebih jauh';
+
+  @override
+  String get kSearchStageFurtherSubtitle => 'Memperluas area pencarian';
+
+  @override
+  String get kSearchStageSendingTitle => 'Mengirim permintaan Anda';
+
+  @override
+  String get kSearchStageSendingSubtitle =>
+      'Driver terdekat dapat melihat perjalanan Anda';
+
+  @override
+  String get kTripStartWrongCode =>
+      'Kode tidak benar. Minta penumpang memeriksanya di aplikasi mereka.';
+
+  @override
+  String kTripStartTooManyTries(String minutes) {
+    return 'Terlalu banyak kode yang salah. Coba lagi dalam $minutes mnt, atau minta penumpang menghubungi dukungan.';
+  }
+
+  @override
+  String get kPartnerDocCheckNotUploaded => 'belum diunggah';
+
+  @override
+  String get kPartnerDocCheckRejected => 'ditolak';
+
+  @override
+  String get kPartnerDocCheckExpired => 'kedaluwarsa';
+
+  @override
+  String kPartnerDocCheckMore(String count) {
+    return '• +$count lainnya';
+  }
+
+  @override
+  String kReferralMessage(String code, String link) {
+    return 'Ayo gabung di GET.ride!\n\nDaftar dengan kode referal saya $code dan kita berdua mendapat bonus GET.coin untuk perjalanan.\n\n$link';
+  }
+
+  @override
+  String get kReferralInvitedToRide => 'Anda diundang untuk bepergian';
+
+  @override
+  String kReferralNameInviting(String name) {
+    return '$name mengundang Anda untuk bepergian';
+  }
+
+  @override
+  String kReferralAppliedBonus(String coins) {
+    return 'Referal diterapkan. Bonus selamat datang: $coins ditambahkan ke GET.coin Anda.';
+  }
+
+  @override
+  String get kReferralApplied => 'Referal diterapkan.';
+
+  @override
+  String get kReferralNotFound => 'Kode referal tidak ditemukan.';
+
+  @override
+  String get kReferralOwnCode =>
+      'Anda tidak dapat memakai kode referal Anda sendiri.';
+
+  @override
+  String get kReferralAlreadyApplied =>
+      'Kode referal sudah diterapkan pada akun ini.';
+
+  @override
+  String get kReferralOff => 'Hadiah referal sedang dinonaktifkan.';
+
+  @override
+  String get kReferralNewOnly =>
+      'Kode referal hanya dapat dipakai saat akun masih baru.';
+
+  @override
+  String get kReferralSignInAgain =>
+      'Masuk lagi untuk menerapkan kode referal.';
+
+  @override
+  String get kReferralCouldNotApply => 'Kode referal tidak dapat diterapkan.';
+
+  @override
+  String kReferralBonusBoth(String friendCoins, String yourCoins) {
+    return 'Undang teman: mereka mendapat $friendCoins dan Anda mendapat $yourCoins saat mereka mendaftar dengan kode Anda.';
+  }
+
+  @override
+  String kReferralBonusFriend(String coins) {
+    return 'Undang teman: mereka mendapat $coins saat mendaftar dengan kode Anda.';
+  }
+
+  @override
+  String kReferralBonusYou(String coins) {
+    return 'Undang teman: Anda mendapat $coins saat mereka mendaftar dengan kode Anda.';
+  }
+
+  @override
+  String kReferralSignupHint(String coins) {
+    return 'Diundang teman? Anda mendapat $coins.';
+  }
+
+  @override
+  String kHourlyHireHours(String hours) {
+    return '$hours jam';
+  }
+
+  @override
+  String kHourlyHireMinutes(String minutes) {
+    return '$minutes mnt';
+  }
+
+  @override
+  String kHourlyHireHoursMinutes(String hours, String minutes) {
+    return '$hours jam $minutes mnt';
+  }
+
+  @override
+  String kHourlyHireTitle(String hours) {
+    return 'Sewa per jam · $hours';
+  }
+
+  @override
+  String kHourlyHireRateLine(String rate, String km) {
+    return '$rate / jam · termasuk $km km';
+  }
+
+  @override
+  String kHourlyHireTermsLine(String overtime, String extraKm) {
+    return 'Lembur $overtime / jam, km tambahan $extraKm / km, termasuk BBM';
+  }
+
+  @override
+  String get kHourlyHireHire => 'Sewa';
+
+  @override
+  String kHourlyHireDayHeading(String title, String day, String days) {
+    return '$title · hari $day dari $days';
+  }
+
+  @override
+  String kHourlyHireUsedOf(String used, String total) {
+    return '$used dari $total';
+  }
+
+  @override
+  String kHourlyHireLine(String hours) {
+    return 'Sewa per jam $hours';
+  }
+
+  @override
+  String kHourlyHireSpan(String title, String start, String end) {
+    return '$title, $start sampai $end';
+  }
+
+  @override
+  String get kHourlyHireErrOff => 'Sewa driver per jam tidak tersedia.';
+
+  @override
+  String get kHourlyHireErrServiceOff =>
+      'Kendaraan ini tidak dapat disewa per jam di sini. Pilih yang lain.';
+
+  @override
+  String get kHourlyHireErrNoRate =>
+      'Kendaraan ini belum punya harga per jam di sini. Pilih yang lain.';
+
+  @override
+  String get kHourlyHireErrHours =>
+      'Pilih jumlah jam dalam rentang yang ditampilkan.';
+
+  @override
+  String get kHourlyHireErrCash =>
+      'Sewa per jam dibayar di aplikasi. Pilih GET.wallet.';
+
+  @override
+  String get kHourlyHireErrNowOff =>
+      'Sewa per jam hanya dapat dipesan untuk nanti.';
+
+  @override
+  String get kHourlyHireErrLaterOff =>
+      'Sewa per jam tidak dapat dipesan untuk nanti.';
+
+  @override
+  String get kHourlyHireErrBusiness =>
+      'Sewa ini tidak dapat ditagihkan ke akun bisnis.';
+
+  @override
+  String get kHourlyHireErrBalance =>
+      'Isi saldo GET.wallet Anda: harga sewa ditahan sampai sewa berakhir.';
+
+  @override
+  String get kHourlyHireErrExtendPending =>
+      'Sudah ada perpanjangan yang menunggu jawaban.';
+
+  @override
+  String get kHourlyHireErrExtendGone => 'Perpanjangan ini sudah dijawab.';
+
+  @override
+  String get kHourlyHireErrExtendChoice =>
+      'Pilih salah satu waktu yang ditawarkan.';
+
+  @override
+  String get kHourlyHireErrNotOn => 'Sewa ini tidak sedang berjalan.';
+
+  @override
+  String get kHourlyHireErrKm => 'Masukkan km yang ditempuh (0 sampai 5000).';
+
+  @override
+  String get kHourlyHireErrDriverOff =>
+      'Aktifkan \"Terima sewa per jam\" di preferensi Anda untuk menerima sewa per jam.';
+
+  @override
+  String get kHourlyHireErrFixedFare => 'Sewa per jam memakai harga tetap.';
+
+  @override
+  String get kHourlyHireErrEndUse =>
+      'Gunakan Akhiri sewa untuk menyelesaikan sewa per jam.';
+
+  @override
+  String get kHourlyHireEarlyEndBooked =>
+      'Mengakhiri lebih awal tetap membayar jam yang dipesan.';
+
+  @override
+  String kHourlyHireEarlyEndMinimum(String hours) {
+    return 'Mengakhiri lebih awal membayar jam yang dipakai, minimal $hours.';
+  }
+
+  @override
+  String get kHourlyHireEarlyEndUsed =>
+      'Mengakhiri lebih awal membayar jam yang dipakai.';
+
+  @override
+  String get kMultiDayHireMon => 'Sen';
+
+  @override
+  String get kMultiDayHireTue => 'Sel';
+
+  @override
+  String get kMultiDayHireWed => 'Rab';
+
+  @override
+  String get kMultiDayHireThu => 'Kam';
+
+  @override
+  String get kMultiDayHireFri => 'Jum';
+
+  @override
+  String get kMultiDayHireSat => 'Sab';
+
+  @override
+  String get kMultiDayHireSun => 'Min';
+
+  @override
+  String get kMultiDayHireDayOne => '1 hari';
+
+  @override
+  String kMultiDayHireDaysMany(String count) {
+    return '$count hari';
+  }
+
+  @override
+  String get kMultiDayHireWeekOne => '1 minggu';
+
+  @override
+  String kMultiDayHireWeeksMany(String count) {
+    return '$count minggu';
+  }
+
+  @override
+  String get kMultiDayHireMonthOne => '1 bulan';
+
+  @override
+  String kMultiDayHireMonthsMany(String count) {
+    return '$count bulan';
+  }
+
+  @override
+  String kMultiDayHireLeadHours(String hours) {
+    return 'Pesan minimal $hours jam sebelumnya.';
+  }
+
+  @override
+  String kMultiDayHireAheadDays(String days) {
+    return 'Pesan paling lama $days hari sebelumnya.';
+  }
+
+  @override
+  String get kMultiDayHireMealAllowance => 'Uang makan';
+
+  @override
+  String get kMultiDayHireOvernightAllowance => 'Uang menginap';
+
+  @override
+  String get kMultiDayHireStatusEachDay => 'Mencari driver untuk tiap hari';
+
+  @override
+  String get kMultiDayHireStatusEndingEarly =>
+      'Berakhir lebih awal, dengan pemberitahuan';
+
+  @override
+  String get kMultiDayHireStatusEveryDay => 'Mencari driver untuk setiap hari';
+
+  @override
+  String get kMultiDayHireStatusConfirmed => 'Pengemudi dikonfirmasi';
+
+  @override
+  String get kMultiDayHireStatusOnTheGo => 'Sedang berjalan';
+
+  @override
+  String get kMultiDayHireStatusCompleted => 'Selesai';
+
+  @override
+  String get kMultiDayHireStatusCancelled => 'Dibatalkan';
+
+  @override
+  String get kMultiDayHireStatusNoDriver => 'Driver tidak ditemukan';
+
+  @override
+  String get kMultiDayHirePayBusiness => 'Ditagihkan ke akun bisnis, per hari';
+
+  @override
+  String kMultiDayHirePaid(String amount) {
+    return 'Dibayar $amount';
+  }
+
+  @override
+  String kMultiDayHireDepositPaidBalance(String deposit, String balance) {
+    return 'Deposit $deposit dibayar, $balance pada hari 1';
+  }
+
+  @override
+  String kMultiDayHireDepositPaidDaily(String deposit) {
+    return 'Deposit $deposit dibayar; sisanya dibayar setiap hari berakhir';
+  }
+
+  @override
+  String kMultiDayHireDayOf(String day, String days) {
+    return 'Hari $day dari $days';
+  }
+
+  @override
+  String kMultiDayHireSpan(
+    String length,
+    String date,
+    String time,
+    String hours,
+  ) {
+    return '$length mulai $date, $time · $hours per hari';
+  }
+
+  @override
+  String kMultiDayHirePeriodSpan(
+    String length,
+    String date,
+    String time,
+    String weekdays,
+    String hours,
+  ) {
+    return '$length mulai $date, $time · $weekdays · $hours per hari';
+  }
+
+  @override
+  String get kMultiDayHireNoDay => 'Tidak ada hari';
+
+  @override
+  String get kMultiDayHireEveryDay => 'Setiap hari';
+
+  @override
+  String kMultiDayHireDayRange(String first, String last) {
+    return '$first sampai $last';
+  }
+
+  @override
+  String get kMultiDayHireLateDeposit =>
+      'Setelah itu deposit tidak dikembalikan.';
+
+  @override
+  String kMultiDayHireLatePercent(String percent) {
+    return 'Setelah itu $percent% dari harga tidak dikembalikan.';
+  }
+
+  @override
+  String get kMultiDayHireLateFirstDay => 'Setelah itu hari pertama ditagih.';
+
+  @override
+  String get kMultiDayHireErrDays =>
+      'Pilih jumlah hari dalam rentang yang ditampilkan.';
+
+  @override
+  String get kMultiDayHireErrPeriods =>
+      'Pilih jumlah minggu atau bulan dalam rentang yang ditampilkan.';
+
+  @override
+  String get kMultiDayHireErrWeekdays =>
+      'Pilih hari dalam seminggu dengan minimal satu hari kerja.';
+
+  @override
+  String get kMultiDayHireErrDepositOff =>
+      'Sewa ini dibayar penuh saat Anda memesannya.';
+
+  @override
+  String get kMultiDayHireErrLead => 'Pilih hari pertama yang lebih lambat.';
+
+  @override
+  String get kMultiDayHireErrAhead => 'Pilih hari pertama yang lebih cepat.';
+
+  @override
+  String get kMultiDayHireErrPay =>
+      'Sewa ini dibayar dari GET.wallet, atau ditagihkan ke akun bisnis.';
+
+  @override
+  String get kMultiDayHireErrPrepayOff =>
+      'Membayar seluruh sewa sekarang tidak tersedia. Bayar depositnya.';
+
+  @override
+  String get kMultiDayHireErrBookingLimit =>
+      'Anda sudah memesan sewa sebanyak yang diizinkan.';
+
+  @override
+  String get kMultiDayHireErrWholeBooking =>
+      'Sewa ini diambil untuk semua harinya: terima dari kartu sewa.';
+
+  @override
+  String get kMultiDayHireErrBookingCancel =>
+      'Batalkan sewa dari pemesanannya: semua harinya dibatalkan bersama.';
+
+  @override
+  String kPartnerTypeRulesEnterYear(String type, String years) {
+    return 'Masukkan tahun kendaraan: kendaraan untuk $type maksimal berusia $years tahun.';
+  }
+
+  @override
+  String kPartnerTypeRulesEnterYearIn(String type, String place, String years) {
+    return 'Masukkan tahun kendaraan: kendaraan untuk $type di $place maksimal berusia $years tahun.';
+  }
+
+  @override
+  String kPartnerTypeRulesTooOld(String type, String years, String age) {
+    return 'Kendaraan untuk $type maksimal berusia $years tahun (kendaraan ini $age).';
+  }
+
+  @override
+  String kPartnerTypeRulesTooOldIn(
+    String type,
+    String place,
+    String years,
+    String age,
+  ) {
+    return 'Kendaraan untuk $type di $place maksimal berusia $years tahun (kendaraan ini $age).';
+  }
+
+  @override
+  String get kPartnerTypeRulesHailNotOffered =>
+      'Penumpang dari jalan tidak tersedia untuk jenis Partner Service Anda di sini. Gunakan aplikasi untuk order e-hailing.';
+
+  @override
+  String kPromoCodesPercentOff(String percent) {
+    return 'Diskon $percent%';
+  }
+
+  @override
+  String kPromoCodesPercentOffUpTo(String percent, String max) {
+    return 'Diskon $percent% (maks. $max)';
+  }
+
+  @override
+  String kPromoCodesAmountOff(String amount) {
+    return 'Diskon $amount';
+  }
+
+  @override
+  String get kPromoCodesNotValid => 'Kode ini tidak valid.';
+
+  @override
+  String get kPromoCodesNotActiveYet => 'Kode ini belum aktif.';
+
+  @override
+  String get kPromoCodesExpired => 'Kode ini sudah kedaluwarsa.';
+
+  @override
+  String get kPromoCodesRideType =>
+      'Kode ini tidak dapat dipakai untuk jenis perjalanan ini.';
+
+  @override
+  String get kPromoCodesNotForYou => 'Kode ini tidak tersedia untuk akun Anda.';
+
+  @override
+  String get kPromoCodesFirstRideOnly =>
+      'Kode ini hanya untuk perjalanan pertama Anda.';
+
+  @override
+  String get kPromoCodesNotNow => 'Kode ini tidak dapat dipakai saat ini.';
+
+  @override
+  String get kPromoCodesOutsideArea =>
+      'Kode ini tidak berlaku untuk titik jemput atau tujuan ini.';
+
+  @override
+  String get kPromoCodesService => 'Kode ini tidak berlaku untuk layanan ini.';
+
+  @override
+  String get kPromoCodesMinFare => 'Tarif di bawah minimum kode ini.';
+
+  @override
+  String get kPromoCodesUsedUp => 'Kode ini sudah habis dipakai.';
+
+  @override
+  String get kPromoCodesUsedByYou => 'Anda sudah memakai kode ini.';
+
+  @override
+  String get kPromoCodesRateLimited =>
+      'Terlalu banyak percobaan. Tunggu beberapa menit dan coba lagi.';
+
+  @override
+  String get kPromoCodesEndedEarly =>
+      'Perjalanan berakhir lebih awal, jadi promo tidak diterapkan.';
+
+  @override
+  String get kPromoCodesCantUse =>
+      'Kode ini tidak dapat dipakai untuk perjalanan ini.';
+
+  @override
+  String kPromoCodesPayAbout(String amount) {
+    return 'Anda membayar sekitar $amount setelah promo';
+  }
+
+  @override
+  String get kRiderAudioDriverLine => 'Perlindungan audio aktif (penumpang)';
+
+  @override
+  String kRiderAudioDays(String days) {
+    return '$days hari';
+  }
+
+  @override
+  String kRiderAudioHours(String hours) {
+    return '$hours jam';
+  }
+
+  @override
+  String kRiderAudioSummary(String keep) {
+    return 'Merekam di ponsel Anda selama perjalanan; disimpan $keep, tidak pernah diputar di aplikasi; tim dukungan dapat memintanya jika Anda melaporkan perjalanan';
+  }
+
+  @override
+  String get kRiderAudioNotOffered => 'Tidak tersedia di sini';
+
+  @override
+  String kRiderAudioConsent(String keep) {
+    return 'Saat aktif, perjalanan Anda direkam dengan mikrofon ponsel sejak driver memulai perjalanan hingga perjalanan selesai. Rekaman dienkripsi dan tetap di ponsel Anda selama $keep, lalu dihapus. Anda tidak dapat memutarnya di aplikasi. Rekaman hanya dikirim ke tim kami jika perjalanan dilaporkan ke dukungan dan petugas memintanya. Driver Anda melihat bahwa perlindungan audio aktif.';
+  }
+
+  @override
+  String get kRiderAudioPrivacyLine =>
+      'Dengan mengaktifkan ini, Anda menyetujui pemrosesan data pribadi untuk perlindungan audio, dan Anda memberi tahu driver bahwa perjalanan direkam, sesuai dengan Pemberitahuan Privasi.';
+
+  @override
+  String get kTripHandoverAnotherDriverNearby => 'driver lain di dekat Anda';
+
+  @override
+  String get kTripHandoverAnotherDriver => 'driver lain';
+
+  @override
+  String get kTripHandoverWaitingPassenger => 'Menunggu persetujuan penumpang';
+
+  @override
+  String get kTripHandoverAskingNearby =>
+      'Menghubungi mitra terdekat: yang pertama menerima akan mengambilnya';
+
+  @override
+  String get kTripHandoverWaitingPartner => 'Menunggu mitra menerima';
+
+  @override
+  String kTripHandoverWaitingFor(String name) {
+    return 'Menunggu $name menerima';
+  }
+
+  @override
+  String get kTripHandoverAnotherTakingOver =>
+      'Mitra lain mengambil alih perjalanan';
+
+  @override
+  String kTripHandoverNameTakingOver(String name) {
+    return '$name mengambil alih perjalanan';
+  }
+
+  @override
+  String get kTripHandoverDeclinedRider =>
+      'Penumpang lebih memilih Anda yang menyelesaikan perjalanan';
+
+  @override
+  String get kTripHandoverDeclinedDriver =>
+      'Tidak ada mitra yang mengambilnya. Silakan lanjutkan.';
+
+  @override
+  String get kTripHandoverWithdrew => 'Anda menariknya kembali';
+
+  @override
+  String get kTripHandoverExpired =>
+      'Tidak ada jawaban tepat waktu. Silakan lanjutkan.';
+
+  @override
+  String kTripHandoverShareAdded(String amount) {
+    return '$amount ditambahkan ke GET credit Anda';
+  }
+
+  @override
+  String get kTripHandoverShareSome =>
+      'Anda akan mendapat bagian dari pendapatan bersih perjalanan';
+
+  @override
+  String kTripHandoverSharePercent(String percent) {
+    return 'Anda akan mendapat $percent% dari pendapatan bersih perjalanan';
+  }
+
+  @override
+  String get kTripHandoverOfferTitle =>
+      'Seorang driver meminta Anda mengambil alih perjalanan';
+
+  @override
+  String kTripHandoverOfferTitleName(String name) {
+    return '$name meminta Anda mengambil alih perjalanan';
+  }
+
+  @override
+  String kTripHandoverTerms(String fare, String percent) {
+    return 'Tarif $fare · Anda menagihnya dan menyerahkan $percent% dari pendapatan bersih kepada mereka';
+  }
+
+  @override
+  String kTripHandoverTermsName(String fare, String percent, String name) {
+    return 'Tarif $fare · Anda menagihnya dan menyerahkan $percent% dari pendapatan bersih kepada $name';
+  }
+
+  @override
+  String get kTripSafetyInCarTitle => 'Apakah Anda di dalam mobil?';
+
+  @override
+  String get kTripSafetyInCarBody =>
+      'Perjalanan Anda sudah dimulai, tetapi ponsel Anda tampaknya tidak bersama driver.';
+
+  @override
+  String get kTripSafetyInCarOk => 'Ya, saya di dalam mobil';
+
+  @override
+  String get kTripSafetyApartTitle => 'Apakah Anda masih dalam perjalanan?';
+
+  @override
+  String get kTripSafetyApartBody =>
+      'Ponsel Anda dan ponsel driver tampaknya berjauhan.';
+
+  @override
+  String get kTripSafetyApartOk => 'Saya baik-baik saja';
+
+  @override
+  String get kTripSafetyLostWaiting => 'Menunggu driver Anda';
+
+  @override
+  String get kTripSafetyLostFound => 'Ditemukan';
+
+  @override
+  String get kTripSafetyLostNotFound => 'Tidak ditemukan';
+
+  @override
+  String get kTripSafetyLostReturned => 'Dikembalikan';
+
+  @override
+  String get kTripSafetyLostTooLate =>
+      'Sudah terlambat untuk melaporkan perjalanan ini — hubungi dukungan.';
+
+  @override
+  String get kTripSafetyLostTooMany =>
+      'Anda sudah melaporkan perjalanan ini beberapa kali hari ini. Hubungi dukungan untuk bantuan lebih lanjut.';
+
+  @override
+  String get kTripSafetyLostOff =>
+      'Laporan barang hilang sedang tidak tersedia.';
+
+  @override
+  String get kTripSafetyLostDescribe => 'Sebutkan barang yang tertinggal.';
+
+  @override
+  String get kTripSafetyLostSendFailed =>
+      'Laporan tidak dapat dikirim. Periksa koneksi Anda dan coba lagi.';
+
+  @override
+  String get kTripSafetyOffRouteTitle =>
+      'Mobil Anda keluar dari rute yang direncanakan';
+
+  @override
+  String kTripSafetyOffRouteBodyOne(String metres) {
+    return 'Mobil berada $metres m di luar rute selama 1 menit. Apakah semuanya baik-baik saja?';
+  }
+
+  @override
+  String kTripSafetyOffRouteBodyMany(String metres, String minutes) {
+    return 'Mobil berada $metres m di luar rute selama $minutes menit. Apakah semuanya baik-baik saja?';
+  }
+
+  @override
+  String get kTripSafetyStoppedTitle => 'Mobil Anda berhenti';
+
+  @override
+  String get kTripSafetyStoppedBodyOne =>
+      'Mobil tidak bergerak selama 1 menit. Apakah semuanya baik-baik saja?';
+
+  @override
+  String kTripSafetyStoppedBodyMany(String minutes) {
+    return 'Mobil tidak bergerak selama $minutes menit. Apakah semuanya baik-baik saja?';
+  }
+
+  @override
+  String get kTripSafetyShareAlways => 'Setiap perjalanan';
+
+  @override
+  String get kTripSafetyShareNight => 'Hanya malam hari (22.00 sampai 06.00)';
+
+  @override
+  String get kTripSafetyShareNever => 'Tidak pernah';
+
+  @override
+  String get kTripReceiptCommission => 'Komisi';
+
+  @override
+  String kTripReceiptCommissionRate(String rate) {
+    return 'Komisi ($rate%)';
+  }
+
+  @override
+  String get kTripReceiptBalancePaid => 'Sisa yang dibayar';
+
+  @override
+  String get kTripReceiptTotal => 'Total';
+
+  @override
+  String get kTripReceiptEndedEarly => 'Berakhir lebih awal';
+
+  @override
+  String get kTripReceiptCompleted => 'Selesai';
+
+  @override
+  String get kTripReceiptCancelled => 'Dibatalkan';
+
+  @override
+  String get kTripReceiptExpired => 'Kedaluwarsa';
+
+  @override
+  String get kTripReceiptTolls => 'Tol';
+
+  @override
+  String get kTripReceiptOtherCharges => 'Biaya lain';
+
+  @override
+  String kTripReceiptOtherChargesNote(String note) {
+    return 'Biaya lain ($note)';
+  }
+
+  @override
+  String get kTripReceiptPaidWithCoin => 'Dibayar dengan GET.coin';
+
+  @override
+  String get kTripReceiptPromo => 'Promo';
+
+  @override
+  String kTripReceiptPromoCode(String code) {
+    return 'Promo $code';
+  }
+
+  @override
+  String get kTripReceiptPromoToWallet => 'Promo (ke GET.wallet Anda)';
+
+  @override
+  String kTripReceiptPromoCodeToWallet(String code) {
+    return 'Promo $code (ke GET.wallet Anda)';
+  }
+
+  @override
+  String get kTripReceiptPlusDiscount => 'Diskon anggota GET.Plus';
+
+  @override
+  String get kTripReceiptPlusDiscountToWallet =>
+      'Diskon anggota GET.Plus (ke GET.wallet Anda)';
+
+  @override
+  String get kTripReceiptPassenger => 'Penumpang';
+
+  @override
+  String get kTripReceiptDriver => 'Pengemudi';
+
+  @override
+  String get kTripReceiptBookingNo => 'No. pemesanan';
+
+  @override
+  String get kTripReceiptStatus => 'Status';
+
+  @override
+  String get kTripReceiptDate => 'Tanggal';
+
+  @override
+  String get kTripReceiptService => 'Layanan';
+
+  @override
+  String get kTripReceiptPickedUp => 'Dijemput';
+
+  @override
+  String get kTripReceiptDroppedOff => 'Diantar';
+
+  @override
+  String get kTripReceiptTripTime => 'Waktu perjalanan';
+
+  @override
+  String get kTripReceiptDistance => 'Jarak';
+
+  @override
+  String get kTripReceiptPlannedDistance => 'Jarak yang direncanakan';
+
+  @override
+  String get kTripReceiptVehicle => 'Kendaraan';
+
+  @override
+  String get kTripReceiptPayment => 'Pembayaran';
+
+  @override
+  String get kTripReceiptReason => 'Alasan';
+
+  @override
+  String get kTripReceiptTripFare => 'Tarif perjalanan';
+
+  @override
+  String get kTripReceiptWaitingCharge => 'Biaya tunggu';
+
+  @override
+  String kTripReceiptWaitingLine(String minutes, String free, String rate) {
+    return 'Menunggu $minutes mnt ($free gratis), $rate per mnt';
+  }
+
+  @override
+  String get kCityToCityStatusOpen => 'Menunggu penawaran';
+
+  @override
+  String get kCityToCityStatusOffered => 'Ada penawaran';
+
+  @override
+  String get kCityToCityStatusRequested => 'Menunggu driver';
+
+  @override
+  String get kCityToCityStatusBooked => 'Dipesan';
+
+  @override
+  String get kCityToCityStatusDriverArriving => 'Pengemudi dalam perjalanan';
+
+  @override
+  String get kCityToCityStatusOnTrip => 'Dalam perjalanan';
+
+  @override
+  String get kCityToCityStatusCompleted => 'Selesai';
+
+  @override
+  String get kCityToCityStatusCancelled => 'Dibatalkan';
+
+  @override
+  String get kCityToCityStatusExpired => 'Kedaluwarsa';
+
+  @override
+  String get kCityToCityStatusDeclined => 'Ditolak';
+
+  @override
+  String get kCityToCityLuggageNone => 'Tanpa tas';
+
+  @override
+  String get kCityToCityLuggageSmall => 'Tas kecil';
+
+  @override
+  String get kCityToCityLuggageSuitcases => '1 sampai 2 koper';
+
+  @override
+  String get kCityToCityLuggageMany => '3+ koper';
+
+  @override
+  String get kCityToCityPayInApp => 'Di aplikasi';
+
+  @override
+  String get kCityToCityPayCash => 'Tunai';
+
+  @override
+  String get kCityToCityPayWayMix => 'Koin dulu, lalu GET.wallet';
+
+  @override
+  String kCityToCityCancelFreeOneHour(String fee) {
+    return 'Gratis batal hingga 1 jam sebelumnya, lalu $fee.';
+  }
+
+  @override
+  String kCityToCityCancelFreeHours(String hours, String fee) {
+    return 'Gratis batal hingga $hours jam sebelumnya, lalu $fee.';
+  }
+
+  @override
+  String get kCityToCityCancelFreeAnyTime => 'Gratis batal kapan saja.';
+
+  @override
+  String kCityToCityRoute(String from, String to) {
+    return '$from ke $to';
+  }
+
+  @override
+  String get kCityToCityDriver => 'Pengemudi';
+
+  @override
+  String get kCityToCityNewDriver => 'Driver baru';
+
+  @override
+  String get kCityToCityTripOne => '1 perjalanan';
+
+  @override
+  String kCityToCityTripsMany(String count) {
+    return '$count perjalanan';
+  }
+
+  @override
+  String kCityToCityRatingTripOne(String rating) {
+    return '$rating (1 perjalanan)';
+  }
+
+  @override
+  String kCityToCityRatingTripsMany(String rating, String count) {
+    return '$rating ($count perjalanan)';
+  }
+
+  @override
+  String get kCityToCityYourFare => 'Tarif Anda';
+
+  @override
+  String kCityToCityCancelUntilOneHour(String time, String fee) {
+    return 'Gratis batal hingga 1 jam sebelumnya ($time), lalu $fee. Biaya diberikan kepada driver.';
+  }
+
+  @override
+  String kCityToCityCancelUntilHours(String hours, String time, String fee) {
+    return 'Gratis batal hingga $hours jam sebelumnya ($time), lalu $fee. Biaya diberikan kepada driver.';
+  }
+
+  @override
+  String kCityToCityFixedFareOf(String fare) {
+    return 'Rute ini memiliki tarif tetap $fare.';
+  }
+
+  @override
+  String kCityToCityFareBetween(String low, String high) {
+    return 'Tarif Anda harus antara $low dan $high.';
+  }
+
+  @override
+  String get kCityToCityLeaveOneHour =>
+      'Berangkat minimal 1 jam dari sekarang.';
+
+  @override
+  String get kCityToCityBookAheadOneDay =>
+      'Pesan paling lama 1 hari sebelumnya di rute ini.';
+
+  @override
+  String kCityToCityBookAheadDays(String days) {
+    return 'Pesan paling lama $days hari sebelumnya di rute ini.';
+  }
+
+  @override
+  String kCityToCityQuoteFixed(String fare) {
+    return 'Tarif tetap $fare di rute ini';
+  }
+
+  @override
+  String kCityToCityQuoteCard(String fare) {
+    return 'Kartu tarif menyarankan $fare';
+  }
+
+  @override
+  String kCityToCityQuoteCardAddOn(String fare, String addOn, String total) {
+    return 'Kartu tarif $fare + City to City $addOn = $total disarankan';
+  }
+
+  @override
+  String kCityToCityDriversTake(String fare, String route) {
+    return 'Driver menerima $fare untuk $route.';
+  }
+
+  @override
+  String kCityToCityMostDriversAccept(String low, String high, String route) {
+    return 'Sebagian besar driver menerima $low sampai $high untuk $route.';
+  }
+
+  @override
+  String kCityToCityLeaveAt(String date, String time) {
+    return 'Berangkat $date pukul $time';
+  }
+
+  @override
+  String kCityToCityFlexible(String from, String to) {
+    return 'Fleksibel, $from sampai $to';
+  }
+
+  @override
+  String get kCityToCityExactTime => 'Waktu tepat';
+
+  @override
+  String get kCityToCityCarLineOne => 'Satu mobil penuh, 1 penumpang';
+
+  @override
+  String kCityToCityCarLineMany(String count) {
+    return 'Satu mobil penuh, $count penumpang';
+  }
+
+  @override
+  String get kCityToCityPassengerHintMpv =>
+      'Siapa yang bepergian. 5 atau 6: dicocokkan dengan MPV';
+
+  @override
+  String get kCityToCityPassengerHint => 'Siapa yang bepergian, termasuk Anda';
+
+  @override
+  String kCityToCityTripLineOne(String luggage) {
+    return 'Satu mobil penuh · 1 penumpang · $luggage';
+  }
+
+  @override
+  String kCityToCityTripLineMany(String count, String luggage) {
+    return 'Satu mobil penuh · $count penumpang · $luggage';
+  }
+
+  @override
+  String get kCityToCityLessThanMinute => 'kurang dari satu menit';
+
+  @override
+  String kCityToCityMinutes(String minutes) {
+    return '$minutes mnt';
+  }
+
+  @override
+  String kCityToCityHoursMinutes(String hours, String minutes) {
+    return '$hours j $minutes mnt';
+  }
+
+  @override
+  String kCityToCityDaysHours(String days, String hours) {
+    return '$days h $hours j';
+  }
+
+  @override
+  String get kCityToCityNoOffers =>
+      'Belum ada penawaran. Driver yang dapat mengambil perjalanan ini sudah melihatnya.';
+
+  @override
+  String kCityToCityNoOffersOpen(String left) {
+    return 'Belum ada penawaran. Driver yang dapat mengambil perjalanan ini sudah melihatnya. Permintaan terbuka $left lagi.';
+  }
+
+  @override
+  String get kCityToCityOfferOne => '1 penawaran.';
+
+  @override
+  String kCityToCityOfferOneOpen(String left) {
+    return '1 penawaran. Permintaan terbuka $left lagi.';
+  }
+
+  @override
+  String kCityToCityOffersMany(String count) {
+    return '$count penawaran.';
+  }
+
+  @override
+  String kCityToCityOffersManyOpen(String count, String left) {
+    return '$count penawaran. Permintaan terbuka $left lagi.';
+  }
+
+  @override
+  String kCityToCityArriveAbout(String time) {
+    return 'Tiba sekitar $time';
+  }
+
+  @override
+  String kCityToCityHours(String hours) {
+    return '$hours j';
+  }
+
+  @override
+  String kCityToCityTripSize(String km, String time) {
+    return '$km km, sekitar $time.';
+  }
+
+  @override
+  String get kCityToCityErrNotAvailable =>
+      'City to City belum tersedia dari titik jemput ini.';
+
+  @override
+  String get kCityToCityErrBadTrip =>
+      'Jarak tidak sesuai dengan alamat. Pilih alamat lagi.';
+
+  @override
+  String get kCityToCityErrTooSoon => 'Berangkat minimal 1 jam dari sekarang.';
+
+  @override
+  String get kCityToCityErrTooFarAhead =>
+      'Itu terlalu jauh ke depan untuk rute ini.';
+
+  @override
+  String get kCityToCityErrFareOutOfRange =>
+      'Tarif Anda di luar rentang untuk rute ini.';
+
+  @override
+  String get kCityToCityErrPaymentNotAllowed =>
+      'Metode pembayaran itu tidak tersedia untuk City to City.';
+
+  @override
+  String get kCityToCityErrTooMany =>
+      'Anda punya 3 perjalanan City to City yang sedang berjalan. Selesaikan atau batalkan salah satunya dulu.';
+
+  @override
+  String get kCityToCityErrOfferGone => 'Penawaran ini tidak tersedia lagi.';
+
+  @override
+  String get kCityToCityErrNotOpen =>
+      'Perjalanan ini sudah punya driver, atau sudah dibatalkan.';
+
+  @override
+  String get kCityToCityErrExpired =>
+      'Permintaan ini sudah kedaluwarsa. Rencanakan perjalanan lagi.';
+
+  @override
+  String get kCityToCityErrDriverBusy =>
+      'Driver ini baru saja dipesan untuk perjalanan lain pada waktu itu.';
+
+  @override
+  String get kCityToCityErrOnTrip =>
+      'Perjalanan sudah dimulai. Bicaralah dengan driver Anda, atau hubungi dukungan.';
+
+  @override
+  String get kCityToCityErrRated => 'Anda sudah menilai perjalanan ini.';
+
+  @override
+  String get kCityToCityErrOwnTrip =>
+      'Anda tidak dapat menawar perjalanan Anda sendiri.';
+
+  @override
+  String get kCityToCityErrNotForYou =>
+      'Perjalanan ini dimulai di luar area layanan Anda.';
+
+  @override
+  String get kCityToCityErrDriverNotEligible =>
+      'Anda belum dapat mengambil rute ini.';
+
+  @override
+  String get kCityToCityErrLeaveOutOfWindow =>
+      'Waktu itu di luar rentang waktu penumpang.';
+
+  @override
+  String get kCityToCityErrBadStep =>
+      'Perjalanan ini tidak dapat pindah ke langkah itu sekarang.';
+
+  @override
+  String get kCityToCityErrTooLate =>
+      'Sudah lewat waktu berangkat. Hubungi dukungan untuk membatalkan perjalanan ini.';
+
+  @override
+  String get kCityToCityErrDrivingSinceSet =>
+      'Tanggal mulai mengemudi Anda sudah tercatat. Minta dukungan untuk mengubahnya.';
+
+  @override
+  String get kCityToCityErrBadDate =>
+      'Masukkan tanggal SIM Anda pertama kali diterbitkan.';
+
+  @override
+  String get kCityToCityErrWalletShort =>
+      'Saldo GET wallet Anda tidak cukup. Isi saldo, atau ubah perjalanan ini ke tunai.';
+
+  @override
+  String get kCityToCityErrAmountChanged =>
+      'Jumlahnya berubah. Periksa dan coba lagi.';
+
+  @override
+  String get kCityToCityErrPayWay =>
+      'Cara bayar itu tidak tersedia di sini. Pilih yang lain.';
+
+  @override
+  String get kCityToCityErrFeesOwed =>
+      'Bayar dulu biaya pembatalan yang terutang. Buka Dompet untuk membayarnya.';
+
+  @override
+  String get kCityToCityErrNothingToPay =>
+      'Tidak ada yang perlu dibayar di aplikasi untuk perjalanan ini.';
+
+  @override
+  String get kCityToCityErrNotDone => 'Bayar setelah perjalanan selesai.';
+
+  @override
+  String get kCityToCityErrDefaultRule => 'Aturan bawaan tidak dapat dihapus.';
+
+  @override
+  String get kCityToCityErrSeatsOff =>
+      'Perjalanan per kursi belum tersedia di sini.';
+
+  @override
+  String get kCityToCityErrNotADriver =>
+      'Hanya driver yang disetujui yang dapat memasang perjalanan.';
+
+  @override
+  String get kCityToCityErrBookingClosed =>
+      'Pemesanan untuk perjalanan ini sudah ditutup.';
+
+  @override
+  String get kCityToCityErrNoSeats =>
+      'Kursi yang tersisa di perjalanan ini tidak cukup.';
+
+  @override
+  String get kCityToCityErrTooManySeats =>
+      'Itu lebih banyak kursi daripada yang bisa diambil satu pemesanan.';
+
+  @override
+  String get kCityToCityErrWomenOnly => 'Perjalanan ini khusus wanita.';
+
+  @override
+  String get kCityToCityErrDoorOff =>
+      'Perjalanan ini tidak menjemput di depan pintu. Pilih titik temu.';
+
+  @override
+  String get kCityToCityErrDoorTooFar =>
+      'Alamat Anda terlalu jauh dari rute. Pilih titik temu.';
+
+  @override
+  String get kCityToCityErrNoParcels =>
+      'Perjalanan ini tidak dapat membawa paket itu.';
+
+  @override
+  String get kCityToCityErrNoRepeat =>
+      'Pengulangan itu tidak tersedia di sini.';
+
+  @override
+  String get kCityToCityErrNames =>
+      'Sebutkan nama setiap penumpang, satu per kursi.';
+
+  @override
+  String get kCityToCityErrAlreadyBooked =>
+      'Anda sudah punya kursi di perjalanan ini.';
+
+  @override
+  String get kCityToCityErrSeatTrip =>
+      'Batalkan perjalanan yang dipasang, atau tolak permintaannya.';
+
+  @override
+  String get kCityToCityErrDriverBlocked =>
+      'Anda memblokir driver ini. Buka blokirnya di Setelan › Driver yang diblokir untuk memesannya.';
+
+  @override
+  String get kCityToCityYearDrivingOne => '1 tahun mengemudi';
+
+  @override
+  String kCityToCityYearsDriving(String years) {
+    return '$years tahun mengemudi';
+  }
+
+  @override
+  String get kCityToCityCantTakeYet => 'Anda belum dapat mengambil rute ini';
+
+  @override
+  String kCityToCityNeeds(String needs) {
+    return 'Perlu: $needs';
+  }
+
+  @override
+  String get kCityToCityAddLicenceDate =>
+      'Tambahkan kapan SIM Anda pertama kali diterbitkan.';
+
+  @override
+  String get kCityToCityYouHaveOneYear =>
+      'Anda punya 1 tahun pengalaman mengemudi.';
+
+  @override
+  String kCityToCityYouHaveYears(String years) {
+    return 'Anda punya $years tahun pengalaman mengemudi.';
+  }
+
+  @override
+  String get kCityToCityRider => 'Penumpang';
+
+  @override
+  String get kCityToCityOpensWhenApproved =>
+      'City to City terbuka setelah akun mitra Anda disetujui.';
+
+  @override
+  String get kCityToCityNoServiceArea =>
+      'Area layanan Anda belum diatur. Minta dukungan untuk menambahkan negara bagian tempat Anda mengemudi.';
+
+  @override
+  String get kCityToCityPersonOne => '1 orang';
+
+  @override
+  String kCityToCityPeopleMany(String count) {
+    return '$count orang';
+  }
+
+  @override
+  String kCityToCityNewRider(String name) {
+    return '$name, penumpang baru';
+  }
+
+  @override
+  String kCityToCityRequestWhenFlexible(String time, String people) {
+    return '$time (± 30 mnt), $people';
+  }
+
+  @override
+  String kCityToCityBookedWhen(String time, String people) {
+    return '$time, satu mobil penuh, $people';
+  }
+
+  @override
+  String kCityToCityCommission(String percent) {
+    return 'Komisi $percent%';
+  }
+
+  @override
+  String kCityToCityCommissionRange(String low, String high) {
+    return 'Komisi $low% sampai $high%';
+  }
+
+  @override
+  String kCityToCityKeepLine(String price, String keep, String percent) {
+    return '$price, Anda terima $keep setelah $percent%';
+  }
+
+  @override
+  String kCityToCityOfferBetween(String low, String high) {
+    return 'Tawarkan antara $low dan $high.';
+  }
+
+  @override
+  String kCityToCityOfferSent(String price) {
+    return 'Penawaran $price terkirim. Menunggu penumpang.';
+  }
+
+  @override
+  String get kCityToCityOnMyWay => 'Saya dalam perjalanan';
+
+  @override
+  String get kCityToCityRiderPickedUp => 'Penumpang dijemput';
+
+  @override
+  String get kCityToCityCompleteTrip => 'Selesaikan perjalanan';
+
+  @override
+  String get kCityToCityTagOffered => 'Ditawar';
+
+  @override
+  String get kCityToCityTagRequest => 'Permintaan';
+
+  @override
+  String get kCityToCityTagOnTheWay => 'Dalam perjalanan';
+
+  @override
+  String get kCityToCityTagDone => 'Selesai';
+
+  @override
+  String get kCityToCityMyTrips => 'Perjalanan saya';
+
+  @override
+  String kCityToCityMyTripsCount(String count) {
+    return 'Perjalanan saya ($count)';
+  }
+
+  @override
+  String get kCityToCityDriverDropped =>
+      'Permintaan Anda terbuka lagi untuk driver, dan tidak ada biaya.';
+
+  @override
+  String get kCityToCityGiveUpFree => 'Melepas perjalanan ini gratis.';
+
+  @override
+  String kCityToCityGiveUpCosts(String fee) {
+    return 'Melepas perjalanan ini dikenai biaya $fee.';
+  }
+
+  @override
+  String kCityToCityGiveUpFreeOneHour(String fee) {
+    return 'Gratis hingga 1 jam sebelum berangkat, lalu $fee.';
+  }
+
+  @override
+  String kCityToCityGiveUpFreeHours(String hours, String fee) {
+    return 'Gratis hingga $hours jam sebelum berangkat, lalu $fee.';
+  }
+
+  @override
+  String kCityToCityWayMix(String coins, String value, String wallet) {
+    return '$coins koin ($value) + $wallet dari dompet';
+  }
+
+  @override
+  String kCityToCityWayNoCoins(String wallet) {
+    return 'Tanpa koin: $wallet dari dompet';
+  }
+
+  @override
+  String kCityToCityWayBalance(String balance) {
+    return 'Saldo $balance';
+  }
+
+  @override
+  String kCityToCityWayCoinsShort(String coins, String value) {
+    return '$coins koin = $value: tidak cukup';
+  }
+
+  @override
+  String kCityToCityWayCoins(String coins) {
+    return '$coins koin';
+  }
+
+  @override
+  String get kCityToCityPayTripFare => 'Tarif perjalanan';
+
+  @override
+  String get kCityToCityPayCancelFeeOwed => 'Biaya pembatalan terutang';
+
+  @override
+  String get kCityToCityPayFromCoins => 'Dari koin';
+
+  @override
+  String get kCityToCityPayShortBy => 'Kurang';
+
+  @override
+  String get kCityToCityPayPaidInCoins => 'Dibayar dengan koin';
+
+  @override
+  String get kCityToCityPayHeldInCoins => 'Ditahan dalam koin';
+
+  @override
+  String get kCityToCityPayYouPayNow => 'Anda bayar sekarang';
+
+  @override
+  String get kCityToCityPayHeldFromWallet => 'Ditahan dari GET.wallet';
+
+  @override
+  String kCityToCityTopUp(String amount) {
+    return 'Isi saldo $amount';
+  }
+
+  @override
+  String kCityToCityPayAmount(String amount) {
+    return 'Bayar $amount';
+  }
+
+  @override
+  String kCityToCityAcceptAndHold(String amount) {
+    return 'Terima dan tahan $amount';
+  }
+
+  @override
+  String kCityToCityDuesOne(String amount, String trips) {
+    return 'Termasuk biaya pembatalan $amount yang Anda utang dari $trips.';
+  }
+
+  @override
+  String kCityToCityDuesMany(String amount, String trips) {
+    return 'Termasuk biaya pembatalan $amount yang Anda utang dari $trips.';
+  }
+
+  @override
+  String kCityToCityCollectInCash(String amount) {
+    return 'tagih $amount secara tunai';
+  }
+
+  @override
+  String get kCityToCityDriverPaidHeld => 'Dibayar di aplikasi, ditahan';
+
+  @override
+  String get kCityToCityDriverPaid => 'Dibayar di aplikasi';
+
+  @override
+  String get kCityToCityDriverPaidRefunded =>
+      'Dibayar di aplikasi, dikembalikan';
+
+  @override
+  String get kCityToCityDriverPaidAfter =>
+      'Di aplikasi, dibayar setelah perjalanan';
+
+  @override
+  String get kCityToCityDriverRiderPaysInApp =>
+      'penumpang membayar di aplikasi';
+
+  @override
+  String get kCityToCityRiderInAppHeld => 'Di aplikasi, ditahan';
+
+  @override
+  String get kCityToCityRiderInAppPaid => 'Di aplikasi, dibayar';
+
+  @override
+  String get kCityToCityRiderInAppAfter => 'Di aplikasi, setelah perjalanan';
+
+  @override
+  String kCityToCityAlsoCollect(String amount) {
+    return 'Tagih juga $amount yang diutang penumpang untuk perjalanan yang dibatalkan.';
+  }
+
+  @override
+  String get kCityToCityOwedFromTopup =>
+      'dipotong dari isi saldo Anda berikutnya';
+
+  @override
+  String get kCityToCityOwedNextInApp =>
+      'ditambahkan ke pembayaran di aplikasi Anda berikutnya';
+
+  @override
+  String get kCityToCityOwedNextCash =>
+      'ditagih oleh driver perjalanan tunai Anda berikutnya';
+
+  @override
+  String kCityToCityOwedOtherwise(String ways) {
+    return 'Jika tidak, biaya itu $ways.';
+  }
+
+  @override
+  String kCityToCityOwedOr(String first, String second) {
+    return '$first, atau $second';
+  }
+
+  @override
+  String get kCityToCityOwedBlock =>
+      'Perjalanan City to City baru dapat dipesan setelah biaya itu dibayar.';
+
+  @override
+  String get kDelPageRetention1 =>
+      'Saat akun Anda dihapus, akun langsung ditutup dan disembunyikan: Anda dikeluarkan dari semua perangkat, tidak ada yang bisa masuk ke akun itu atau menemukannya lewat nomor telepon Anda, permintaan perjalanan yang masih terbuka dan pemesanan mendatang dibatalkan, dan nomor Anda bisa dipakai untuk akun baru.';
+
+  @override
+  String kDelPageRetention2(String days) {
+    return 'Setelah itu kami menyimpan akun yang ditutup selama $days. Selama waktu itu kami menyimpan perjalanan, struk dan pembayaran Anda, catatan GET.wallet, GET.credit dan GET.coin Anda, laporan keselamatan dan percakapan bantuan, beserta data pribadi yang terkait.';
+  }
+
+  @override
+  String get kDelPageRetention3 =>
+      'Kami menyimpannya karena hukum mewajibkan kami menyimpan catatan pajak dan keuangan, karena kami harus bisa menyelidiki laporan keselamatan dan penipuan, dan agar kami bisa menyelesaikan sengketa tentang perjalanan dan pembayaran.';
+
+  @override
+  String kDelPageRetention4(String days) {
+    return 'Setelah $days, data pribadi Anda dihapus dari akun Anda. Catatan perjalanan dan pembayaran kemudian hanya disimpan tanpa nama dan nomor telepon Anda. Salinan di catatan bantuan dan cadangan disimpan dengan aman dan tidak dipakai untuk hal lain.';
+  }
+
+  @override
+  String get kDelPageOneDay => '1 hari';
+
+  @override
+  String kDelPageDays(int count) {
+    return '$count hari';
+  }
+
+  @override
+  String get kDelPageSignInStep1 =>
+      'Masukkan nomor HP Anda lalu ketuk Kirim kode lewat SMS.';
+
+  @override
+  String get kDelPageSignInStep2 =>
+      'Masukkan kode 6 digit yang kami kirim lewat SMS. Dengan ini Anda masuk.';
+
+  @override
+  String get kDelPageSignInStep3 =>
+      'Baca apa yang akan terjadi, lalu ketuk Hapus akun saya. Akun langsung dihapus.';
+
+  @override
+  String get kDelPagePhoneStep1 =>
+      'Masukkan nomor HP akun Anda lalu ketuk Kirim kode lewat SMS.';
+
+  @override
+  String kDelPagePhoneStep2(int minutes) {
+    return 'Masukkan kode 6 digit yang kami kirim lewat SMS (berlaku selama $minutes menit).';
+  }
+
+  @override
+  String get kDelPagePhoneStepNow => 'Akun Anda langsung dihapus.';
+
+  @override
+  String kDelPagePhoneStepLater(String days) {
+    return 'Kami mengeluarkan Anda dari semua perangkat dan menghapus akun Anda setelah $days. Jika berubah pikiran, cukup masuk lagi ke GET.ride sebelum itu.';
+  }
+
+  @override
+  String get kDelPageDeleted1 =>
+      'Anda dikeluarkan dari semua perangkat dan tidak bisa masuk ke akun ini lagi.';
+
+  @override
+  String get kDelPageDeleted2 =>
+      'Nomor telepon Anda dilepaskan. Mendaftar lagi dengan nomor itu akan membuat akun baru.';
+
+  @override
+  String get kDelPageDeleted3 =>
+      'Permintaan perjalanan yang masih mencari driver, dan perjalanan terjadwal Anda yang akan datang, dibatalkan tanpa biaya.';
+
+  @override
+  String get kDelPageDeleted4 =>
+      'Driver: Anda dihapus dari peta, profil mitra Anda ditutup, dan pemesanan yang Anda ambil dialihkan ke driver lain.';
+
+  @override
+  String get kDelPageDeleted5 => 'Token notifikasi perangkat Anda dihapus.';
+
+  @override
+  String get kDelPageWiped1 =>
+      'Nama, email, nomor identitas, alamat, tanggal lahir, jenis kelamin dan kewarganegaraan Anda.';
+
+  @override
+  String get kDelPageWiped2 => 'Foto profil, foto identitas dan PIN Anda.';
+
+  @override
+  String get kDelPageWiped3 =>
+      'Dokumen mitra (SIM, izin, asuransi, surat kendaraan) beserta filenya.';
+
+  @override
+  String get kDelPageWiped4 =>
+      'Kontak darurat, tempat tersimpan, driver favorit, kode QR pribadi dan notifikasi.';
+
+  @override
+  String get kDelPageWiped5 =>
+      'Riwayat lokasi dan rekaman VoiceProtection Anda.';
+
+  @override
+  String get kDelPageWiped6 =>
+      'Nama dan nomor Anda di perjalanan sebelumnya dan laporan keselamatan. Setelah itu tertulis \"Pengguna dihapus\".';
+
+  @override
+  String get kDelPageKept1 =>
+      'Perjalanan dan struk (waktu, tempat, tarif) serta pembayaran: diwajibkan oleh hukum penyimpanan catatan pajak dan keuangan. Nama dan nomor Anda dihapus.';
+
+  @override
+  String get kDelPageKept2 =>
+      'Buku besar GET.wallet, GET.credit dan GET.coin, serta jumlah yang masih terutang oleh mitra: dengan alasan yang sama. Saldo dibekukan saat Anda menghapus akun, jadi gunakan atau lunasi dulu.';
+
+  @override
+  String get kDelPageKept3 =>
+      'Penilaian dan percakapan bantuan, tanpa nama Anda: untuk menyelesaikan sengketa dan menjaga keselamatan penumpang dan driver.';
+
+  @override
+  String get kDelPageKept4 =>
+      'Catatan bahwa akun telah dihapus, dan kapan: untuk menunjukkan bahwa kami melakukan apa yang Anda minta.';
+
+  @override
+  String get kDelPageDeletedTitle => 'Yang langsung dihapus';
+
+  @override
+  String get kDelPageDeletedIntro => 'Saat akun Anda dihapus:';
+
+  @override
+  String kDelPageWipedTitle(String days) {
+    return 'Yang dihapus bersih setelah $days';
+  }
+
+  @override
+  String kDelPageWipedIntro(String days) {
+    return 'Sampai saat itu akun yang dihapus tetap disimpan dalam keadaan dibekukan, agar kami bisa menanggapi sengketa dan, jika Anda minta, memindahkan riwayat Anda ke akun baru. Setelah $days tim kami menghapus bersih:';
+  }
+
+  @override
+  String get kDelPageKeptTitle => 'Yang kami simpan dan alasannya';
+
+  @override
+  String get kDelPageHowLongTitle => 'Berapa lama';
+
+  @override
+  String kDelPageHowLongPhone(String wait) {
+    return 'Permintaan lewat telepon: $wait.';
+  }
+
+  @override
+  String get kDelPageNoWaiting => 'tanpa menunggu';
+
+  @override
+  String kDelPageToChangeMind(String days) {
+    return '$days untuk berubah pikiran';
+  }
+
+  @override
+  String kDelPageHowLongFrozen(String days) {
+    return 'Akun yang dihapus, dibekukan: $days, lalu data pribadi dihapus bersih.';
+  }
+
+  @override
+  String get kDelPageHowLongLocation =>
+      'Riwayat lokasi: paling lama 90 hari, dihapus atau tidak.';
+
+  @override
+  String get kDelPageHowLongNotifications => 'Notifikasi: paling lama 90 hari.';
+
+  @override
+  String kDelPageHowLongFinancial(String period) {
+    return 'Perjalanan, pembayaran dan buku besar dompet yang dianonimkan: $period.';
+  }
+
+  @override
+  String kDelPageHowLongSupport(String period) {
+    return 'Percakapan bantuan dan catatan panggilan: $period.';
+  }
+
+  @override
+  String kDelPageHowLongBackups(String period) {
+    return 'Salinan cadangan: $period. Tidak dipakai untuk memulihkan akun.';
+  }
+
+  @override
+  String get kDelPageFinancialPeriod =>
+      'disimpan tanpa batas waktu, tanpa nama dan nomor telepon Anda';
+
+  @override
+  String get kDelPageNoEndDate => 'disimpan tanpa batas waktu';
+
+  @override
+  String get kDelPageWrongCode =>
+      'Kode itu salah atau sudah kedaluwarsa. Periksa lagi, atau minta kode baru.';
+
+  @override
+  String get kDelPageSendFailed =>
+      'Permintaan Anda tidak dapat dikirim. Silakan coba lagi.';
+
+  @override
+  String kDelPageCodeSent(String phone) {
+    return 'Jika $phone memiliki akun GET.ride, kami telah mengirim kode 6 digit lewat SMS ke nomor itu. Belum ada SMS setelah satu menit? Periksa nomornya, atau minta kode baru.';
+  }
+
+  @override
+  String kRemoteActionTapToConfirm(String prompt) {
+    return '$prompt. Ketuk untuk konfirmasi';
+  }
+
+  @override
+  String get kRemoteActionConfirm => 'Konfirmasi';
+
+  @override
+  String get kSavedPlaceHome => 'Rumah';
+
+  @override
+  String get kSavedPlaceWork => 'Kantor';
 }

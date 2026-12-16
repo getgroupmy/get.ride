@@ -6,6 +6,7 @@
 import 'dart:math' as math;
 
 import 'package:latlong2/latlong.dart';
+import '../l10n/l10n.dart' show appText;
 
 /// Traffic signals are drawn only from this zoom in: further out a city has
 /// thousands and the map would be nothing but lights.
@@ -21,18 +22,30 @@ const roadAtRadiusMetres = 30;
 /// The road class from its `highway` tag, with the speed a car is assumed to
 /// make on it where nothing better is known.
 enum RoadClass {
-  motorway('Motorway', 90),
-  trunk('Trunk road', 70),
-  primary('Primary road', 60),
-  secondary('Secondary road', 50),
-  tertiary('Tertiary road', 40),
-  unclassified('Minor road', 30),
-  residential('Residential road', 30),
-  service('Service road', 15),
-  livingStreet('Living street', 10);
+  motorway(90),
+  trunk(70),
+  primary(60),
+  secondary(50),
+  tertiary(40),
+  unclassified(30),
+  residential(30),
+  service(15),
+  livingStreet(10);
 
-  const RoadClass(this.label, this.baselineKmh);
-  final String label;
+  const RoadClass(this.baselineKmh);
+
+  /// The class in words, in the app's language ("Primary road").
+  String get label => switch (this) {
+    motorway => appText.kRoadInfoMotorway,
+    trunk => appText.kRoadInfoTrunk,
+    primary => appText.kRoadInfoPrimary,
+    secondary => appText.kRoadInfoSecondary,
+    tertiary => appText.kRoadInfoTertiary,
+    unclassified => appText.kRoadInfoMinor,
+    residential => appText.kRoadInfoResidential,
+    service => appText.kRoadInfoService,
+    livingStreet => appText.kRoadInfoLivingStreet,
+  };
 
   /// A baseline, not a limit: what routing assumes on this class of road.
   final int baselineKmh;

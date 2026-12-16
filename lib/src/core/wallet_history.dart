@@ -7,6 +7,7 @@ library;
 import 'package:intl/intl.dart';
 
 import '../data/models.dart';
+import '../l10n/l10n.dart' show appText;
 
 /// Display name of a wallet type.
 String walletTypeLabel(String walletType) => switch (walletType) {
@@ -29,41 +30,48 @@ String walletAmountText(String walletType, double amount, {bool signed = true}) 
 
 /// The row title for a ledger [kind] (anything unknown shows its note).
 String walletTxLabel(String kind, String? note) => switch (kind) {
-  'topup' => 'Wallet Reload',
-  'recharge_in' => 'Recharge received',
-  'recharge_out' => 'Recharge to GET.credit',
-  'payment' => 'Payment',
-  'commission' => 'Commission',
-  'refund' => 'Refund',
-  'reward' => 'Ride Reward',
-  'redeem' => 'Paid with GET.coin',
-  'transfer_out' => 'Transfer Sent',
-  'transfer_in' => 'Transfer Received',
-  'referral' => 'Referral Bonus',
-  _ => (note != null && note.trim().isNotEmpty) ? note.trim() : 'Adjustment',
+  'topup' => appText.kWalletHistoryTopup,
+  'recharge_in' => appText.kWalletHistoryRechargeIn,
+  'recharge_out' => appText.kWalletHistoryRechargeOut,
+  'payment' => appText.kWalletHistoryPayment,
+  'commission' => appText.kWalletHistoryCommission,
+  'refund' => appText.kWalletHistoryRefund,
+  'reward' => appText.kWalletHistoryReward,
+  'redeem' => appText.kWalletHistoryRedeem,
+  'transfer_out' => appText.kWalletHistoryTransferOut,
+  'transfer_in' => appText.kWalletHistoryTransferIn,
+  'referral' => appText.kWalletHistoryReferral,
+  _ => (note != null && note.trim().isNotEmpty) ? note.trim() : appText.kWalletHistoryAdjustment,
 };
 
 /// How the money moved, for the details sheet (`method` column).
 String walletTxMethodLabel(String? method) => switch (method) {
-  null || '' => 'Wallet Balance',
-  'qr_scan' => 'QR payment',
-  'trade_buy' || 'trade_sell' || 'coin_trade' => 'GET.coin trade',
-  'ride_fare' => 'Ride fare',
+  null || '' => appText.kWalletHistoryMethodWallet,
+  'qr_scan' => appText.kWalletHistoryMethodQr,
+  'trade_buy' || 'trade_sell' || 'coin_trade' => appText.kWalletHistoryMethodCoinTrade,
+  'ride_fare' => appText.kWalletHistoryMethodRideFare,
   _ => method,
 };
 
 /// The history screen's category chips.
 enum WalletTxCategory {
-  ride('Ride'),
-  reward('Reward'),
-  referral('Referral'),
-  transfer('Transfer'),
-  reload('Reload'),
-  refund('Refund'),
-  other('Other');
+  ride,
+  reward,
+  referral,
+  transfer,
+  reload,
+  refund,
+  other;
 
-  const WalletTxCategory(this.label);
-  final String label;
+  String get label => switch (this) {
+    ride => appText.kWalletHistoryCatRide,
+    reward => appText.kWalletHistoryCatReward,
+    referral => appText.kWalletHistoryCatReferral,
+    transfer => appText.kWalletHistoryCatTransfer,
+    reload => appText.kWalletHistoryCatReload,
+    refund => appText.kWalletHistoryCatRefund,
+    other => appText.kWalletHistoryCatOther,
+  };
 }
 
 WalletTxCategory walletTxCategory(String kind) => switch (kind) {
@@ -116,8 +124,8 @@ List<HistoryMonth> historyMonths(DateTime now, {int count = 6}) => [
     () {
       final d = DateTime(now.year, now.month - i);
       final label = switch (i) {
-        0 => 'This Month',
-        1 => 'Last Month',
+        0 => appText.kWalletHistoryThisMonth,
+        1 => appText.kWalletHistoryLastMonth,
         _ => DateFormat('MMMM yyyy').format(d),
       };
       return HistoryMonth(d.year, d.month, label);

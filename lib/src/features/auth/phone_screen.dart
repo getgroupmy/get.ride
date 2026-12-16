@@ -163,11 +163,11 @@ class _PhoneScreenState extends ConsumerState<PhoneScreen> {
       builder: (c) => AlertDialog(
         key: const ValueKey('no-account'),
         icon: const Icon(Icons.person_off_outlined),
-        title: const Text(noAccountTitle),
+        title: Text(noAccountTitle),
         content: Column(mainAxisSize: MainAxisSize.min, children: [
           Text(phone, key: const ValueKey('no-account-phone'), style: Theme.of(c).textTheme.titleMedium),
           const SizedBox(height: 8),
-          const Text(noAccountMessage, textAlign: TextAlign.center),
+          Text(noAccountMessage, textAlign: TextAlign.center),
         ]),
         actions: [
           FilledButton(

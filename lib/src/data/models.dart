@@ -3,6 +3,7 @@
 library;
 
 import '../core/format.dart';
+import '../l10n/l10n.dart' show appText;
 import '../core/my_ride.dart';
 import '../core/permits.dart' show PlateColours, plateColoursFromJson;
 import '../core/promo_codes.dart';
@@ -47,13 +48,13 @@ enum RideStatus {
   bool get isFinished => !isOngoing;
 
   String get label => switch (this) {
-        open => 'Finding a driver',
-        accepted => 'Driver on the way',
-        arrived => 'Driver has arrived',
-        onTrip => 'On trip',
-        completed => 'Completed',
-        cancelled => 'Cancelled',
-        expired => 'No driver found',
+        open => appText.kModelsStatusOpen,
+        accepted => appText.kModelsStatusAccepted,
+        arrived => appText.kModelsStatusArrived,
+        onTrip => appText.kModelsStatusOnTrip,
+        completed => appText.kModelsStatusCompleted,
+        cancelled => appText.kModelsStatusCancelled,
+        expired => appText.kModelsStatusExpired,
       };
 }
 
@@ -86,13 +87,13 @@ class RideRequest {
   bool get isForOthers => bookedForPhone != null || raw['booked_for_other'] == true;
 
   /// The person who will be in the car, and their number.
-  String get passengerName => bookedForName ?? riderName ?? 'Passenger';
+  String get passengerName => bookedForName ?? riderName ?? appText.kModelsPassenger;
   String? get passengerPhone => bookedForPhone ?? riderPhone;
 
   /// What a driver deciding on an open request sees: the rider's first name.
   String get firstNameForDrivers {
     final first = (riderName ?? '').trim().split(RegExp(r'\s+')).first;
-    return first.isEmpty ? 'Passenger' : first;
+    return first.isEmpty ? appText.kModelsPassenger : first;
   }
 
   /// A driver has the ride: the rider accepted them (or their offer) and the
@@ -318,7 +319,7 @@ class RideRequest {
   double? get dropChangeFare => _d(raw['drop_change_fare']);
 
   /// A one-line label for the proposed new drop.
-  String get dropChangeLabel => dropChangeName ?? dropChangeAddress ?? 'new drop-off';
+  String get dropChangeLabel => dropChangeName ?? dropChangeAddress ?? appText.kModelsNewDropOff;
 
   /// How the last drop-change ended without a pending one now (0341):
   /// 'accepted', 'declined' or 'expired'; and who ('rider', 'partner', 'auto').
@@ -625,7 +626,7 @@ class SupportTicket {
 
   String get id => raw['id'] as String;
   int? get number => _i(raw['ticket_number']);
-  String get subject => (raw['subject'] as String?) ?? 'Support';
+  String get subject => (raw['subject'] as String?) ?? appText.kModelsSupport;
   String get status => (raw['status'] as String?) ?? 'open';
   String? get lastMessage => raw['last_message'] as String?;
   DateTime? get lastMessageAt => _t(raw['last_message_at']) ?? _t(raw['created_at']);

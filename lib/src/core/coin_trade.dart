@@ -6,6 +6,7 @@ import 'dart:math' as math;
 
 import '../admin/screens/commerce/get_coin.dart';
 import 'server_timeout.dart';
+import '../l10n/l10n.dart' show appText;
 
 enum CoinTradeDirection { buy, sell }
 
@@ -112,16 +113,16 @@ String? coinTradeProblem({
   required GetCoinSettings settings,
   required CoinMarketStats stats,
 }) {
-  if (!(coins > 0)) return 'Enter an amount greater than 0.';
-  if (!(ratePerGC > 0)) return 'Coin rate unavailable. Try again.';
-  if (!(coinTradeAmount(coins, ratePerGC, direction) > 0)) return 'Amount is too small to trade.';
+  if (!(coins > 0)) return appText.kCoinTradeEnterAmount;
+  if (!(ratePerGC > 0)) return appText.kCoinTradeRateUnavailable;
+  if (!(coinTradeAmount(coins, ratePerGC, direction) > 0)) return appText.kCoinTradeTooSmall;
   if (direction == CoinTradeDirection.buy) {
     final left = remainingSupply(settings, stats);
-    if (left != null && left <= 0) return 'Supply cap reached — no more GC can be minted.';
-    if (left != null && coins > left + 0.0001) return 'Only ${formatCoins(left)} left before the supply cap.';
+    if (left != null && left <= 0) return appText.kCoinTradeSupplyCapReached;
+    if (left != null && coins > left + 0.0001) return appText.kCoinTradeOnlyLeft(formatCoins(left));
   }
   if (coins > maxCoins + 0.0001) {
-    return direction == CoinTradeDirection.buy ? 'Not enough balance in GET.wallet.' : 'Not enough GET.coin to sell.';
+    return direction == CoinTradeDirection.buy ? appText.kCoinTradeNotEnoughWallet : appText.kCoinTradeNotEnoughCoin;
   }
   return null;
 }
@@ -131,18 +132,18 @@ String coinTradeErrorMessage(Object error) {
   final slow = serverTimeoutText(error);
   if (slow != null) return slow;
   final msg = '$error'.toLowerCase();
-  if (msg.contains('insufficient_balance')) return 'Not enough balance in GET.wallet.';
-  if (msg.contains('insufficient_coins')) return 'Not enough GET.coin to sell.';
-  if (msg.contains('supply_cap_reached')) return 'Supply cap reached — no more GC can be minted.';
-  if (msg.contains('rate_unavailable')) return 'Coin rate unavailable. Try again.';
-  if (msg.contains('invalid_amount')) return 'Enter an amount greater than 0.';
+  if (msg.contains('insufficient_balance')) return appText.kCoinTradeNotEnoughWallet;
+  if (msg.contains('insufficient_coins')) return appText.kCoinTradeNotEnoughCoin;
+  if (msg.contains('supply_cap_reached')) return appText.kCoinTradeSupplyCapReached;
+  if (msg.contains('rate_unavailable')) return appText.kCoinTradeRateUnavailable;
+  if (msg.contains('invalid_amount')) return appText.kCoinTradeEnterAmount;
   if (msg.contains('not_authorized') || msg.contains('42501') || msg.contains('permission denied')) {
-    return 'Sign in again to trade GET.coin.';
+    return appText.kCoinTradeSignInAgain;
   }
   if (msg.contains('could not find the function') || msg.contains('pgrst202')) {
-    return 'Coin trading is not set up on this server yet.';
+    return appText.kCoinTradeNotSetUp;
   }
-  return 'Trade failed. Please try again.';
+  return appText.kCoinTradeFailed;
 }
 
 /// "RM0.1000" — the rate shown beside a trade.

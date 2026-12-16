@@ -14,6 +14,7 @@
 import 'package:flutter/foundation.dart';
 
 import 'commission_promotions.dart' show parseTimeOfDay, timeOfDayLabel;
+import '../l10n/l10n.dart' show appText;
 
 double? _numOrNull(Object? v) => v is num ? v.toDouble() : double.tryParse('${v ?? ''}');
 double _num(Object? v) => _numOrNull(v) ?? 0;
@@ -359,8 +360,10 @@ class PromoOffer {
 
   /// "RM5.00 off" or "10% off (up to RM3.00)".
   String get discountLabel => discountType == PromoDiscountType.percent
-      ? '${_trim(discountValue)}% off${maxDiscount == null ? '' : ' (up to ${promoMoney(maxDiscount)})'}'
-      : '${promoMoney(discountValue)} off';
+      ? (maxDiscount == null
+          ? appText.kPromoCodesPercentOff(_trim(discountValue))
+          : appText.kPromoCodesPercentOffUpTo(_trim(discountValue), promoMoney(maxDiscount)))
+      : appText.kPromoCodesAmountOff(promoMoney(discountValue));
 }
 
 /// What promo_check answered for a typed code.
@@ -387,27 +390,27 @@ class PromoCheckResult {
 
 /// The plain reason for a code that doesn't apply (the server sends its own).
 String promoReasonText(String? reason) => switch (reason) {
-  'not_found' || 'inactive' => "This code isn't valid.",
-  'not_started' => "This code isn't active yet.",
-  'expired' => 'This code has expired.',
-  'ride_type' => "This code can't be used on this kind of ride.",
-  'not_for_you' => "This code isn't available on your account.",
-  'first_ride_only' => 'This code is for your first ride only.',
-  'not_now' => "This code can't be used at this time.",
-  'outside_area' => "This code doesn't apply to this pickup or drop-off.",
-  'service' => "This code doesn't apply to this service.",
-  'min_fare' => 'The fare is under this code\'s minimum.',
-  'used_up' => 'This code has been fully used.',
-  'used_by_you' => "You've already used this code.",
-  'rate_limited' => 'Too many tries. Please wait a few minutes and try again.',
-  'ended_early' => 'The trip ended early, so the promo was not applied.',
-  _ => "This code can't be used on this ride.",
+  'not_found' || 'inactive' => appText.kPromoCodesNotValid,
+  'not_started' => appText.kPromoCodesNotActiveYet,
+  'expired' => appText.kPromoCodesExpired,
+  'ride_type' => appText.kPromoCodesRideType,
+  'not_for_you' => appText.kPromoCodesNotForYou,
+  'first_ride_only' => appText.kPromoCodesFirstRideOnly,
+  'not_now' => appText.kPromoCodesNotNow,
+  'outside_area' => appText.kPromoCodesOutsideArea,
+  'service' => appText.kPromoCodesService,
+  'min_fare' => appText.kPromoCodesMinFare,
+  'used_up' => appText.kPromoCodesUsedUp,
+  'used_by_you' => appText.kPromoCodesUsedByYou,
+  'rate_limited' => appText.kPromoCodesRateLimited,
+  'ended_early' => appText.kPromoCodesEndedEarly,
+  _ => appText.kPromoCodesCantUse,
 };
 
 /// "You pay about RM15.00 after promo".
 String promoPayLine(double fare, double discount) {
   final pay = fare - discount;
-  return 'You pay about ${promoMoney(pay < 0 ? 0 : pay)} after promo';
+  return appText.kPromoCodesPayAbout(promoMoney(pay < 0 ? 0 : pay));
 }
 
 /// The promo on a booked ride, as its row holds it.

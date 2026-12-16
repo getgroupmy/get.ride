@@ -21,6 +21,7 @@ import 'app_notice.dart';
 import 'common.dart' show BrandMark;
 import 'net_image.dart';
 import 'page_style_host.dart';
+import '../l10n/l10n.dart';
 
 /// The latest published build for a platform ('ios' / 'android'). Android
 /// always names this device's processor (`abi`, 64-bit when it can't tell):
@@ -116,11 +117,11 @@ class AppInstallHeader extends ConsumerWidget {
         const SizedBox(height: 16),
         const BrandMark(size: 36),
         const SizedBox(height: 4),
-        Text('Your ride, your way.', style: theme.textTheme.bodyLarge),
+        Text(context.t.wAppBuildWidgetsTagline, style: theme.textTheme.bodyLarge),
         const SizedBox(height: 12),
         Chip(
           avatar: Icon(platform == 'ios' ? Icons.phone_iphone : Icons.android, size: 18),
-          label: Text(platform == 'ios' ? 'For iPhone' : 'For Android'),
+          label: Text(platform == 'ios' ? context.t.wAppBuildWidgetsForIphone : context.t.wAppBuildWidgetsForAndroid),
         ),
       ],
     );
@@ -155,7 +156,7 @@ Future<void> _open(BuildContext context, WidgetRef ref, String url) async {
     unawaited(showAppNotice(
       id: 'notice.app-build',
       context: context,
-      message: 'Could not open $url',
+      message: context.t.wCommonCouldNotOpen(url),
       kind: NoticeKind.error,
     ));
   }
@@ -363,7 +364,7 @@ class AppInstallButton extends ConsumerWidget {
     key: const ValueKey('app-install-button'),
     onPressed: app.installable && app.installUrl != null ? () => _open(context, ref, app.installUrl!) : null,
     icon: const Icon(Icons.install_mobile),
-    label: Text('Install ${app.label}'),
+    label: Text(context.t.wAppBuildWidgetsInstall(app.label)),
   );
 }
 
@@ -383,8 +384,8 @@ class AppOtherApkLink extends ConsumerWidget {
       onPressed: () => _open(context, ref, other.url),
       child: Text(
         other.abi == abiArm32
-            ? "Older phone, or it won't install? Download the 32-bit version"
-            : 'Newer phone? Download the 64-bit version',
+            ? context.t.wAppBuildWidgetsOlderPhone
+            : context.t.wAppBuildWidgetsNewerPhone,
         textAlign: TextAlign.center,
       ),
     );
@@ -401,6 +402,6 @@ class AppDownloadButton extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) => TextButton.icon(
     onPressed: app.downloadUrl == null ? null : () => _open(context, ref, app.downloadUrl!),
     icon: const Icon(Icons.download_outlined),
-    label: Text('Download ${app.fileName}'),
+    label: Text(context.t.wAppBuildWidgetsDownload(app.fileName)),
   );
 }

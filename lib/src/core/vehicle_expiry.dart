@@ -5,6 +5,7 @@
 library;
 
 import 'date_order.dart';
+import '../l10n/l10n.dart' show appText;
 
 typedef ExpiredDoc = ({String name, String? expiryDate});
 
@@ -22,7 +23,7 @@ List<ExpiredVehicle> parseExpiredVehicles(Object? raw) {
       for (final d in (r['expired'] is List ? r['expired'] as List : const []))
         if (d is Map)
           (
-            name: '${d['name'] ?? ''}'.trim().isEmpty ? 'Document' : '${d['name']}'.trim(),
+            name: '${d['name'] ?? ''}'.trim().isEmpty ? appText.kVehicleExpiryDocument : '${d['name']}'.trim(),
             expiryDate: d['expiry_date'] == null ? null : '${d['expiry_date']}',
           ),
     ];
@@ -36,8 +37,10 @@ List<ExpiredVehicle> parseExpiredVehicles(Object? raw) {
 String expiredVehiclesText(List<ExpiredVehicle> vehicles, {DateOrder? order}) => [
   for (final v in vehicles)
     for (final d in v.expired)
-      '${v.plate.isEmpty ? 'Vehicle' : v.plate}: ${d.name}'
-      '${d.expiryDate == null ? '' : ' (expired ${formatStoredDateForUser(d.expiryDate, order: order)})'}',
+      d.expiryDate == null
+          ? appText.kVehicleExpiryLine(v.plate.isEmpty ? appText.kVehicleExpiryVehicle : v.plate, d.name)
+          : appText.kVehicleExpiryLineExpired(v.plate.isEmpty ? appText.kVehicleExpiryVehicle : v.plate, d.name,
+              formatStoredDateForUser(d.expiryDate, order: order)),
 ].join('\n');
 
 /// Which held vehicle the driver should renew first: the one in use, else

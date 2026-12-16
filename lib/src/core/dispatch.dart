@@ -8,6 +8,8 @@ library;
 
 import 'dart:math' as math;
 
+import '../l10n/l10n.dart' show appText;
+
 // ---- Small helpers --------------------------------------------------------------
 
 double? _d(Object? v) => v is num ? v.toDouble() : (v is String ? double.tryParse(v) : null);
@@ -182,16 +184,17 @@ class StandFee {
 
   /// "RM 3 per order, paid by the customer"; "No fee".
   String get label {
-    if (type == FeeType.none || value <= 0) return 'No fee';
-    final amount = type == FeeType.fixed ? 'RM ${_money(value)} per order' : '${_pct(value)}% of the fare';
-    return '$amount, paid by the ${payer == FeePayer.customer ? 'customer' : 'driver'}';
+    if (type == FeeType.none || value <= 0) return appText.kDispatchNoFee;
+    final amount =
+        type == FeeType.fixed ? appText.kDispatchPerOrder(_money(value)) : appText.kDispatchPercentOfFare(_pct(value));
+    return payer == FeePayer.customer ? appText.kDispatchPaidByCustomer(amount) : appText.kDispatchPaidByDriver(amount);
   }
 
   String get platformLabel => platformValue <= 0
-      ? 'No platform fee'
+      ? appText.kDispatchNoPlatformFee
       : platformType == FeeType.fixed
-      ? 'RM ${_money(platformValue)} per order'
-      : '${_pct(platformValue)}% of the stand fee';
+      ? appText.kDispatchPerOrder(_money(platformValue))
+      : appText.kDispatchPercentOfStandFee(_pct(platformValue));
 }
 
 String _money(double v) => v.toStringAsFixed(2);
@@ -213,9 +216,9 @@ const _creditLimitTop = 1000000.0;
 /// What is wrong with a credit limit, or null: admins RM 0 up (empty: no
 /// limit), a stand admin RM 0 to the admin's cap.
 String? creditLimitProblem(double? limit, {required bool admin, required double max}) {
-  if (limit == null) return admin ? null : 'Enter the limit.';
+  if (limit == null) return admin ? null : appText.kDispatchEnterLimit;
   final top = admin ? _creditLimitTop : max;
-  if (limit < 0 || limit > top) return 'The limit is RM 0 to RM ${_money(top)}.';
+  if (limit < 0 || limit > top) return appText.kDispatchLimitRange(_money(top));
   return null;
 }
 
@@ -226,7 +229,7 @@ String _rmWhole(double v) {
 }
 
 /// "Top up to send counter-paid orders": a stand past its credit limit.
-const standCreditTopUpText = 'Top up to send counter-paid orders';
+String get standCreditTopUpText => appText.kDispatchCreditTopUp;
 
 /// A stand's GET.credit standing for counter-paid orders (`dispatch_stand_credit`).
 class StandCredit {
@@ -262,8 +265,8 @@ class StandCredit {
 
   /// "GET.credit: RM −320 of −500 limit"; "GET.credit: RM 150".
   String get label => limit == null || !applies
-      ? 'GET.credit: RM ${_rmWhole(balance)}'
-      : 'GET.credit: RM ${_rmWhole(balance)} of ${_rmWhole(-limit!)} limit';
+      ? appText.kDispatchCredit(_rmWhole(balance))
+      : appText.kDispatchCreditOfLimit(_rmWhole(balance), _rmWhole(-limit!));
 
   /// Whether a counter-paid order costing [due] may go out (`dispatch_credit_check`).
   bool allows(double due) => !applies || (available != null && available! > 0 && due <= available!);
@@ -288,13 +291,17 @@ enum DispatchMode {
 
 /// How a Call centre customer asked for the ride.
 enum BookedVia {
-  phone('Phone call', 'phone call'),
-  sms('SMS', 'SMS'),
-  whatsapp('WhatsApp', 'WhatsApp');
+  phone,
+  sms,
+  whatsapp;
 
-  const BookedVia(this.label, this.inLine);
-  final String label;
-  final String inLine;
+  String get label => switch (this) {
+    phone => appText.kDispatchPhoneCall,
+    sms => 'SMS',
+    whatsapp => 'WhatsApp',
+  };
+
+  String get inLine => this == phone ? appText.kDispatchPhoneCallLower : label;
 
   static BookedVia? parse(Object? v) => switch (v) {
     'phone' => phone,
@@ -328,13 +335,21 @@ String formatPickupAt(DateTime at) {
 }
 
 enum GroupKind {
-  closed('Closed group', 'Only its members get the order.'),
-  open('Open group', 'Its members get it first for a few seconds, then any nearby driver can take it.'),
-  fleet('Fleet', 'Every driver of the fleet gets it, wherever they are.');
+  closed,
+  open,
+  fleet;
 
-  const GroupKind(this.label, this.description);
-  final String label;
-  final String description;
+  String get label => switch (this) {
+    closed => appText.kDispatchClosedGroup,
+    open => appText.kDispatchOpenGroup,
+    fleet => appText.kDispatchFleet,
+  };
+
+  String get description => switch (this) {
+    closed => appText.kDispatchClosedGroupHow,
+    open => appText.kDispatchOpenGroupHow,
+    fleet => appText.kDispatchFleetHow,
+  };
 
   static GroupKind parse(Object? v) => switch (v) {
     'open' => open,
@@ -379,20 +394,29 @@ int assignSecondsLeft(DateTime? offerUntil, DateTime now) =>
 // ---- Stands, groups, people -----------------------------------------------------
 
 enum StandKind {
-  mall('Mall'),
-  hotel('Hotel'),
-  busTerminal('Bus terminal'),
-  trainStation('Train station'),
-  airport('Airport'),
-  hospital('Hospital'),
-  eventVenue('Event venue'),
-  other('Other'),
+  mall,
+  hotel,
+  busTerminal,
+  trainStation,
+  airport,
+  hospital,
+  eventVenue,
+  other,
 
   /// The admins' own pickup for phone and text bookings.
-  callCentre('Call centre');
+  callCentre;
 
-  const StandKind(this.label);
-  final String label;
+  String get label => switch (this) {
+    mall => appText.kDispatchMall,
+    hotel => appText.kDispatchHotel,
+    busTerminal => appText.kDispatchBusTerminal,
+    trainStation => appText.kDispatchTrainStation,
+    airport => appText.kDispatchAirport,
+    hospital => appText.kDispatchHospital,
+    eventVenue => appText.kDispatchEventVenue,
+    other => appText.kDispatchOther,
+    callCentre => appText.kDispatchCallCentre,
+  };
 
   String get db => switch (this) {
     callCentre => 'call_centre',
@@ -501,15 +525,21 @@ class StandPerms {
 
 /// The access chips a stand admin gives their staff.
 enum StaffAccess {
-  assign('Assign'),
-  broadcast('Broadcast'),
-  fixedFare('Fixed fare'),
-  cancel('Cancel'),
-  reassign('Reassign'),
-  reports('See reports');
+  assign,
+  broadcast,
+  fixedFare,
+  cancel,
+  reassign,
+  reports;
 
-  const StaffAccess(this.label);
-  final String label;
+  String get label => switch (this) {
+    assign => appText.kDispatchAssign,
+    broadcast => appText.kDispatchBroadcast,
+    fixedFare => appText.kDispatchFixedFare,
+    cancel => appText.kDispatchCancel,
+    reassign => appText.kDispatchReassign,
+    reports => appText.kDispatchSeeReports,
+  };
 }
 
 class DispatchGroup {
@@ -549,7 +579,7 @@ class DispatchGroup {
 
   /// "Members first for 30 s." on an open group; the kind's description.
   String get howItWorks =>
-      kind == GroupKind.open ? '${kind.description} Members first for $membersFirstSec s.' : kind.description;
+      kind == GroupKind.open ? appText.kDispatchMembersFirst(kind.description, '$membersFirstSec') : kind.description;
 
   Map<String, dynamic> toRow() => {
     'name': name.trim(),
@@ -665,11 +695,11 @@ class DispatchStand {
 
   /// What is wrong with the form, or null.
   String? get problem {
-    if (name.trim().isEmpty) return 'Give the stand a name.';
-    if (!isStandCode(code)) return 'The short code is 2 to 6 letters or digits.';
-    if (!adminOnly && (lat == null || lng == null)) return 'Pick the stand on the map.';
-    if (fee.type == FeeType.percent && fee.value > 100) return 'A percentage fee is 0 to 100.';
-    if (fee.platformType == FeeType.percent && fee.platformValue > 100) return 'A percentage fee is 0 to 100.';
+    if (name.trim().isEmpty) return appText.kDispatchGiveName;
+    if (!isStandCode(code)) return appText.kDispatchCodeRule;
+    if (!adminOnly && (lat == null || lng == null)) return appText.kDispatchPickOnMap;
+    if (fee.type == FeeType.percent && fee.value > 100) return appText.kDispatchPercentRange;
+    if (fee.platformType == FeeType.percent && fee.platformValue > 100) return appText.kDispatchPercentRange;
     return null;
   }
 }
@@ -677,12 +707,15 @@ class DispatchStand {
 // ---- Orders ---------------------------------------------------------------------
 
 enum FareMode {
-  meter('Meter'),
-  estimate('App fare'),
-  fixed('Fixed');
+  meter,
+  estimate,
+  fixed;
 
-  const FareMode(this.label);
-  final String label;
+  String get label => switch (this) {
+    meter => appText.kDispatchMeter,
+    estimate => appText.kDispatchAppFare,
+    fixed => appText.kDispatchFixed,
+  };
 
   static FareMode parse(Object? v) => switch (v) {
     'estimate' => estimate,
@@ -692,12 +725,15 @@ enum FareMode {
 }
 
 enum CounterPayment {
-  counter('Paid at counter'),
-  cash('Cash to driver'),
-  app('Card / e-wallet');
+  counter,
+  cash,
+  app;
 
-  const CounterPayment(this.label);
-  final String label;
+  String get label => switch (this) {
+    counter => appText.kDispatchPaidAtCounter,
+    cash => appText.kDispatchCashToDriver,
+    app => appText.kDispatchCardEwallet,
+  };
 
   /// Taken at the counter (the stand's GET.credit pays the driver).
   bool get atCounter => this != cash;
@@ -715,14 +751,19 @@ enum CounterPayment {
 
 /// The board's columns.
 enum BoardColumn {
-  scheduled('Scheduled'),
-  waiting('Waiting for a driver'),
-  coming('Driver coming'),
-  onTheWay('On the way'),
-  done('Done');
+  scheduled,
+  waiting,
+  coming,
+  onTheWay,
+  done;
 
-  const BoardColumn(this.label);
-  final String label;
+  String get label => switch (this) {
+    scheduled => appText.kDispatchScheduled,
+    waiting => appText.kDispatchWaitingForDriver,
+    coming => appText.kDispatchDriverComing,
+    onTheWay => appText.kDispatchOnTheWay,
+    done => appText.kDispatchDone,
+  };
 }
 
 BoardColumn boardColumnFor(String status) => switch (status) {
@@ -744,7 +785,7 @@ class DispatchEvent {
   final DateTime? at;
 
   /// "Aina · Broadcast to Pavilion stand drivers".
-  String get line => [actor ?? 'System', detail ?? action].join(' · ');
+  String get line => [actor ?? appText.kDispatchSystem, detail ?? action].join(' · ');
 }
 
 class DispatchOrder {
@@ -794,9 +835,9 @@ class DispatchOrder {
   /// The driver and their car as labelled lines: "Driver: Mei Ling",
   /// "Car: Silver Toyota Vios", "Plate: VBA 8821".
   List<String> get driverLines => [
-    'Driver: ${driverName ?? 'on the way'}',
-    if (driverVehicle != null) 'Car: $driverVehicle',
-    if (driverPlate != null) 'Plate: $driverPlate',
+    appText.kDispatchDriverLine(driverName ?? appText.kDispatchDriverOnTheWay),
+    if (driverVehicle != null) appText.kDispatchCarLine(driverVehicle!),
+    if (driverPlate != null) appText.kDispatchPlateLine(driverPlate!),
   ];
   String? get driverVehicle => _s(raw['partner_vehicle']);
   String? get tripCode => _s(raw['trip_code']);
@@ -823,16 +864,16 @@ class DispatchOrder {
 
   /// "Menara A to KLCC" for a Call centre order (its own pickup); the
   /// destination for a stand's.
-  String get routeLine => bookedVia != null && pickupName != null ? '$pickupName to $dropName' : dropName;
+  String get routeLine => bookedVia != null && pickupName != null ? appText.kDispatchRoute(pickupName!, dropName) : dropName;
 
   /// A booking ahead's state: "Driver confirmed", "Waiting for Ali to
   /// confirm", or "Goes out 30 min before".
   String get scheduleState {
-    if (driverConfirmed) return 'Driver confirmed';
+    if (driverConfirmed) return appText.kDispatchDriverConfirmed;
     if (mode == DispatchMode.assign && offerStatus == 'pending') {
-      return 'Waiting for ${targetDriverName ?? 'the driver'} to confirm';
+      return appText.kDispatchWaitingToConfirm(targetDriverName ?? appText.kDispatchTheDriver);
     }
-    return 'Goes out $leadMinutes min before';
+    return appText.kDispatchGoesOut('$leadMinutes');
   }
 
   bool get waiting => status == 'open';
@@ -845,19 +886,19 @@ class DispatchOrder {
 
   /// Who it was sent to: the driver, the group, or anyone nearby.
   String sentTo(DateTime now) {
-    if (mode == DispatchMode.assign) return targetDriverName ?? 'a driver';
-    if (mode == DispatchMode.nearby) return 'nearby drivers';
-    if (widenedAt != null) return 'any nearby driver';
-    final g = groupName ?? 'the group';
-    if (groupKind == GroupKind.open && openAfter != null && !openAfter!.isAfter(now)) return '$g, then anyone nearby';
+    if (mode == DispatchMode.assign) return targetDriverName ?? appText.kDispatchADriver;
+    if (mode == DispatchMode.nearby) return appText.kDispatchNearbyDrivers;
+    if (widenedAt != null) return appText.kDispatchAnyNearbyDriver;
+    final g = groupName ?? appText.kDispatchTheGroup;
+    if (groupKind == GroupKind.open && openAfter != null && !openAfter!.isAfter(now)) return appText.kDispatchThenAnyone(g);
     return g;
   }
 
   /// "Fixed RM 28", "Meter", "App fare RM 22".
   String get fareText => switch (fareMode) {
-    FareMode.meter => fare == null ? 'Meter' : 'Meter RM ${_money(fare!)}',
-    FareMode.estimate => 'App fare${fare == null ? '' : ' RM ${_money(fare!)}'}',
-    FareMode.fixed => 'Fixed${fare == null ? '' : ' RM ${_money(fare!)}'}',
+    FareMode.meter => fare == null ? appText.kDispatchMeter : appText.kDispatchMeterFare(_money(fare!)),
+    FareMode.estimate => fare == null ? appText.kDispatchAppFare : appText.kDispatchAppFareAmount(_money(fare!)),
+    FareMode.fixed => fare == null ? appText.kDispatchFixed : appText.kDispatchFixedFareAmount(_money(fare!)),
   };
 
   /// What the customer pays: the fare and the fee they bear (null on a
@@ -894,34 +935,34 @@ class DispatchOrder {
   /// The card's payment line for a card / e-wallet order; null for the others.
   String? get payLine {
     if (payment != CounterPayment.app || isScheduled) return null;
-    if (!payLink) return 'No payment gateway set · take it at the counter';
-    if (paidByLink) return 'Pay link · Paid';
-    if (payStatus == 'paid' && payTest) return 'Pay link · Test payment (not paid out)';
-    if (payUrl != null) return 'Pay link · Pending';
-    if ((fare ?? 0) <= 0) return 'Pay link · after the meter fare';
-    return 'Pay link · not sent';
+    if (!payLink) return appText.kDispatchNoGateway;
+    if (paidByLink) return appText.kDispatchPayLinkPaid;
+    if (payStatus == 'paid' && payTest) return appText.kDispatchPayLinkTest;
+    if (payUrl != null) return appText.kDispatchPayLinkPending;
+    if ((fare ?? 0) <= 0) return appText.kDispatchPayLinkAfterMeter;
+    return appText.kDispatchPayLinkNotSent;
   }
 
   /// The pill on a card: "Sent 18 s ago", "No answer", "Coming", ….
   String pill(DateTime now) {
-    if (isScheduled) return pickupAt == null ? 'Scheduled' : formatPickupAt(pickupAt!);
+    if (isScheduled) return pickupAt == null ? appText.kDispatchScheduled : formatPickupAt(pickupAt!);
     switch (status) {
       case 'open':
-        if (returned(now)) return 'No answer · back to you';
+        if (returned(now)) return appText.kDispatchNoAnswer;
         final at = offeredAt ?? createdAt;
-        return 'Sent ${at == null ? 0 : now.difference(at).inSeconds.clamp(0, 1 << 30)} s ago';
+        return appText.kDispatchSentAgo('${at == null ? 0 : now.difference(at).inSeconds.clamp(0, 1 << 30)}');
       case 'accepted':
-        return 'Coming';
+        return appText.kDispatchComing;
       case 'arrived':
-        return 'At the stand';
+        return appText.kDispatchAtStand;
       case 'on_trip':
-        return 'On the way';
+        return appText.kDispatchOnTheWay;
       case 'completed':
-        return 'Done';
+        return appText.kDispatchDone;
       case 'expired':
-        return 'Nobody took it';
+        return appText.kDispatchNobodyTookIt;
       default:
-        return 'Cancelled';
+        return appText.kDispatchCancelled;
     }
   }
 }
@@ -976,13 +1017,17 @@ OrderActions orderActions(DispatchOrder o, StandPerms p) => o.isScheduled
 // ---- Drivers near the stand -----------------------------------------------------
 
 enum DriverState {
-  atStand('At the stand'),
-  free('Free'),
-  onTrip('On a trip'),
-  offline('Offline');
+  atStand,
+  free,
+  onTrip,
+  offline;
 
-  const DriverState(this.label);
-  final String label;
+  String get label => switch (this) {
+    atStand => appText.kDispatchAtStand,
+    free => appText.kDispatchFree,
+    onTrip => appText.kDispatchOnATrip,
+    offline => appText.kDispatchOffline,
+  };
 
   static DriverState parse(Object? v) => switch (v) {
     'at_stand' => atStand,
@@ -1125,33 +1170,33 @@ class NewOrder {
   /// What stops it being sent, or null.
   String? problemFor(DispatchStand stand, {DateTime? now}) {
     if (stand.isCallCentre) {
-      if (bookedVia == null) return 'Say how the customer booked.';
+      if (bookedVia == null) return appText.kDispatchSayHowBooked;
       if ((pickupName ?? '').trim().isEmpty || pickupLat == null || pickupLng == null) {
-        return 'Find the pickup address.';
+        return appText.kDispatchFindPickup;
       }
       if (customerName.trim().isEmpty || customerPhone.trim().isEmpty) {
-        return "A phone booking needs the customer's name and phone.";
+        return appText.kDispatchPhoneNeedsName;
       }
     }
     if (pickupAt != null && pickupAt!.isBefore((now ?? DateTime.now()).add(Duration(minutes: leadMinutes + 5)))) {
-      return 'Pick a time at least ${leadMinutes + 5} minutes from now.';
+      return appText.kDispatchPickTime('${leadMinutes + 5}');
     }
-    if (dropName.trim().isEmpty) return 'Say where the customer is going.';
-    if (passengers < 1 || passengers > 20) return 'Passengers are 1 to 20.';
+    if (dropName.trim().isEmpty) return appText.kDispatchSayWhere;
+    if (passengers < 1 || passengers > 20) return appText.kDispatchPassengersRange;
     final digits = customerPhone.replaceAll(RegExp(r'\D'), '');
     if (customerPhone.trim().isNotEmpty && (digits.length < 6 || digits.length > 20)) {
-      return "The phone number doesn't look right.";
+      return appText.kDispatchPhoneWrong;
     }
-    if (fareMode == FareMode.fixed && !stand.canFixFare) return "You can't set a fixed fare here.";
-    if (fareMode != FareMode.meter && (fare == null || fare! <= 0)) return 'Enter the fare.';
+    if (fareMode == FareMode.fixed && !stand.canFixFare) return appText.kDispatchNoFixedFare;
+    if (fareMode != FareMode.meter && (fare == null || fare! <= 0)) return appText.kDispatchEnterFare;
     if (mode == DispatchMode.assign) {
-      if (!stand.perms.assign) return "You can't assign drivers here.";
-      if (driverId == null) return 'Pick a driver.';
+      if (!stand.perms.assign) return appText.kDispatchNoAssign;
+      if (driverId == null) return appText.kDispatchPickDriver;
     } else if (mode == DispatchMode.nearby) {
-      if (!stand.isCallCentre) return 'Pick a group.';
+      if (!stand.isCallCentre) return appText.kDispatchPickGroup;
     } else {
-      if (!stand.perms.broadcast) return "You can't broadcast here.";
-      if (groupId == null) return 'Pick a group.';
+      if (!stand.perms.broadcast) return appText.kDispatchNoBroadcast;
+      if (groupId == null) return appText.kDispatchPickGroup;
     }
     return null;
   }
@@ -1235,21 +1280,27 @@ class StandOrderInfo {
   final CounterPayment payment;
   final DateTime? offerUntil;
 
-  String get title => assignedToMe ? 'Assigned to you' : 'Stand order · ${groupName ?? 'nearby drivers'}';
+  String get title => assignedToMe
+      ? appText.kDispatchAssignedToYou
+      : appText.kDispatchStandOrder(groupName ?? appText.kDispatchNearbyDrivers);
 
   /// "Pavilion KL · Ticket PAV-0041 · Paid at counter".
-  String get details => [standName, if (ticketNo.isNotEmpty) 'Ticket $ticketNo', payment.label].join(' · ');
+  String get details => [standName, if (ticketNo.isNotEmpty) appText.kDispatchTicket(ticketNo), payment.label].join(' · ');
 }
 
 /// A driver's place in a group they may join.
 enum JoinState {
-  none('Ask to join'),
-  pending('Waiting for approval'),
-  approved('Member'),
-  rejected('Not approved');
+  none,
+  pending,
+  approved,
+  rejected;
 
-  const JoinState(this.label);
-  final String label;
+  String get label => switch (this) {
+    none => appText.kDispatchAskToJoin,
+    pending => appText.kDispatchWaitingApproval,
+    approved => appText.kDispatchMember,
+    rejected => appText.kDispatchNotApproved,
+  };
 
   static JoinState parse(Object? v) => switch (v) {
     'pending' => pending,
@@ -1260,7 +1311,7 @@ enum JoinState {
 }
 
 /// Who approves a request to join [kind]: a fleet's owner, else an admin.
-String approverOf(GroupKind kind) => kind == GroupKind.fleet ? 'the fleet owner' : 'an admin';
+String approverOf(GroupKind kind) => kind == GroupKind.fleet ? appText.kDispatchFleetOwner : appText.kDispatchAnAdmin;
 
 // ---- Statements ---------------------------------------------------------------------
 

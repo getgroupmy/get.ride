@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../config.dart';
 import '../../widgets/in_app_page.dart';
 import '../../core/installed_app.dart';
+import '../../l10n/l10n.dart';
 
 typedef LinkOpener = Future<void> Function(BuildContext context, String url, {String? title});
 
@@ -22,26 +23,26 @@ class RulesTermsCard extends StatelessWidget {
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
-            child: Text('Rules & terms', style: Theme.of(context).textTheme.titleSmall),
+            child: Text(context.t.setRulesTermsCardTitle, style: Theme.of(context).textTheme.titleSmall),
           ),
           ListTile(
             key: const ValueKey('terms-of-service'),
             leading: const Icon(Icons.gavel_outlined),
-            title: const Text('Terms and conditions'),
+            title: Text(context.t.setRulesTermsCardTerms),
             trailing: const Icon(Icons.chevron_right),
-            onTap: () => open(context, AppConfig.termsUrl, title: 'Terms and conditions'),
+            onTap: () => open(context, AppConfig.termsUrl, title: context.t.setRulesTermsCardTerms),
           ),
           ListTile(
             key: const ValueKey('privacy-policy'),
             leading: const Icon(Icons.privacy_tip_outlined),
-            title: const Text('Privacy Policy'),
+            title: Text(context.t.setRulesTermsCardPrivacy),
             trailing: const Icon(Icons.chevron_right),
-            onTap: () => open(context, AppConfig.privacyUrl, title: 'Privacy Policy'),
+            onTap: () => open(context, AppConfig.privacyUrl, title: context.t.setRulesTermsCardPrivacy),
           ),
           ListTile(
             key: const ValueKey('licenses'),
             leading: const Icon(Icons.description_outlined),
-            title: const Text('Licenses'),
+            title: Text(context.t.setRulesTermsCardLicenses),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => showLicensePage(
               context: context,

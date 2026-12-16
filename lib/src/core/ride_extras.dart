@@ -6,6 +6,7 @@
 /// `ride_extra_keys`. Pure.
 library;
 
+import '../l10n/l10n.dart' show appText;
 import 'ride_assistance.dart';
 import 'ride_confirm.dart' show RideOptions;
 import 'ride_option_settings.dart';
@@ -112,8 +113,9 @@ List<({RideOptionKind option, String title, List<RideExtraSwitch> items})> rideE
 /// The feed's line for [n] requests left out; null for none.
 String? hiddenExtrasText(int n) => n <= 0
     ? null
-    : '$n ${n == 1 ? 'request' : 'requests'} not shown: ${n == 1 ? 'it includes' : 'they include'} an extra you '
-          'turned off.';
+    : n == 1
+    ? appText.kRideExtrasHiddenOne('$n')
+    : appText.kRideExtrasHiddenMany('$n');
 
 /// The admin's read-only list: each key turned off, by its name where the
 /// catalogue still has it.

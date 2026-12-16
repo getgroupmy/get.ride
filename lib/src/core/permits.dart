@@ -9,6 +9,7 @@ library;
 import 'dart:ui' show Color;
 
 import 'date_order.dart';
+import '../l10n/l10n.dart' show appText;
 
 String _s(Object? v) => v is String ? v.trim() : (v == null ? '' : '$v'.trim());
 bool _b(Object? v, [bool d = false]) => v is bool ? v : (v is String ? v.toLowerCase() == 'true' : d);
@@ -238,15 +239,22 @@ String? permitTypeProblem(PermitType t) {
 
 /// A vehicle's permit status.
 enum PermitStatus {
-  withPermit('with', 'With permit'),
-  without('without', 'Without'),
-  bypass('bypass', 'Bypass'),
-  expired('expired', 'Expired'),
-  none('none', 'Not required');
+  withPermit('with'),
+  without('without'),
+  bypass('bypass'),
+  expired('expired'),
+  none('none');
 
-  const PermitStatus(this.wire, this.label);
+  const PermitStatus(this.wire);
   final String wire;
-  final String label;
+
+  String get label => switch (this) {
+    withPermit => appText.kPermitsStatusWith,
+    without => appText.kPermitsStatusWithout,
+    bypass => appText.kPermitsStatusBypass,
+    expired => appText.kPermitsStatusExpired,
+    none => appText.kPermitsStatusNone,
+  };
 
   static PermitStatus parse(Object? v) =>
       PermitStatus.values.firstWhere((s) => s.wire == _s(v), orElse: () => PermitStatus.none);
@@ -386,14 +394,14 @@ class PermitItem {
 /// bypass shows none).
 String? permitButtonLabel(List<PermitItem> items) {
   if (items.isEmpty) return null;
-  if (items.length > 1) return 'Permits';
+  if (items.length > 1) return appText.kPermitsPermits;
   final p = items.single;
   return p.shortName.isNotEmpty ? p.shortName : p.name;
 }
 
 /// The permit sheet's title.
 String permitSheetTitle(List<PermitItem> items) =>
-    items.length == 1 ? items.single.name : 'Permits';
+    items.length == 1 ? items.single.name : appText.kPermitsPermits;
 
 /// The driver's badge for one permit: its words and how serious it is.
 enum PermitBadgeTone { ok, warn, bad }
@@ -402,17 +410,24 @@ enum PermitBadgeTone { ok, warn, bad }
   if (p.state == 'with') {
     final d = daysUntil(p.validUntil, today);
     if (d != null && d <= (p.warnDays ?? 0)) {
-      return (text: d == 0 ? 'Expires today' : 'Expires in $d ${d == 1 ? 'day' : 'days'}', tone: PermitBadgeTone.warn);
+      return (
+        text: d == 0
+            ? appText.kPermitsExpiresToday
+            : d == 1
+            ? appText.kPermitsExpiresInDayOne('$d')
+            : appText.kPermitsExpiresInDaysMany('$d'),
+        tone: PermitBadgeTone.warn,
+      );
     }
-    return (text: 'Permit valid', tone: PermitBadgeTone.ok);
+    return (text: appText.kPermitsPermitValid, tone: PermitBadgeTone.ok);
   }
   if (bypassUntil != null && bypassUntil.isAfter(today)) {
-    return (text: 'Bypass until ${formatDateForUser(bypassUntil.toLocal())}', tone: PermitBadgeTone.warn);
+    return (text: appText.kPermitsBypassUntil(formatDateForUser(bypassUntil.toLocal())), tone: PermitBadgeTone.warn);
   }
   return switch (p.state) {
-    'expired' => (text: 'Permit expired', tone: PermitBadgeTone.bad),
-    'pending' => (text: 'Waiting for review', tone: PermitBadgeTone.warn),
-    _ => (text: 'No permit yet', tone: PermitBadgeTone.bad),
+    'expired' => (text: appText.kPermitsPermitExpired, tone: PermitBadgeTone.bad),
+    'pending' => (text: appText.kPermitsWaitingForReview, tone: PermitBadgeTone.warn),
+    _ => (text: appText.kPermitsNoPermitYet, tone: PermitBadgeTone.bad),
   };
 }
 
@@ -430,10 +445,10 @@ enum PermitBadgeTone { ok, warn, bad }
     if (d == null || d > (p.warnDays ?? 0)) return null;
     final renew = p.uploader == PermitUploader.admin ? p.renewalLine : '';
     return (
-      title: 'Your ${p.name} expires on ${formatDateForUser(until)}.',
+      title: appText.kPermitsYourPermitExpiresOn(p.name, formatDateForUser(until)),
       body: [
         if (renew.isNotEmpty) renew,
-        if (p.uploader == PermitUploader.admin) 'The new permit will appear here.' else 'Upload the renewed permit in Documents.',
+        if (p.uploader == PermitUploader.admin) appText.kPermitsNewWillAppear else appText.kPermitsUploadRenewed,
       ].join(' '),
       blocked: false,
     );
@@ -441,16 +456,18 @@ enum PermitBadgeTone { ok, warn, bad }
   if (bypassUntil != null && bypassUntil.isAfter(today)) return null;
   if (!p.required || !p.enforce) return null;
   final expired = p.state == 'expired';
-  final what = expired ? '${p.name} expired' : 'No ${p.name}';
+  final noPlate = plate == null || plate.isEmpty;
   final renew = p.uploader == PermitUploader.admin ? p.renewalLine : '';
   return (
-    title: "$what: you can't go online for rides${plate == null || plate.isEmpty ? '' : ' with $plate'}.",
+    title: expired
+        ? (noPlate ? appText.kPermitsExpiredCantGoOnline(p.name) : appText.kPermitsExpiredCantGoOnlineWith(p.name, plate))
+        : (noPlate ? appText.kPermitsMissingCantGoOnline(p.name) : appText.kPermitsMissingCantGoOnlineWith(p.name, plate)),
     body: [
       if (p.uploader == PermitUploader.admin) ...[
         if (renew.isNotEmpty) renew,
-        "You'll be notified when it's uploaded.",
+        appText.kPermitsNotifiedWhenUploaded,
       ] else
-        'Upload it in Documents.',
+        appText.kPermitsUploadInDocuments,
     ].join(' '),
     blocked: true,
   );

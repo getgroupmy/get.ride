@@ -44,6 +44,7 @@ import 'scheduled_ride_repository.dart';
 import 'session_tracker.dart' show lookupCallerIp;
 import '../core/ride_cache.dart';
 import '../core/scheduled_rides.dart' show ScheduledRide;
+import '../l10n/l10n.dart' show appText;
 
 /// What "Find a driver" made: a ride now, or a booking for later.
 typedef Booked = ({RideRequest? now, ScheduledRide? later});
@@ -143,9 +144,9 @@ class RideRepository {
     Future<void> Function(Map<String, dynamic> row)? bookHireDays,
   }) async {
     final uid = _uid;
-    if (uid == null) throw StateError('Sign in to book a ride.');
+    if (uid == null) throw StateError(appText.kRideRepositorySignInToBook);
     if (hireHours == null && bookHireDays == null && (dropName == null || dropLat == null || dropLng == null)) {
-      throw StateError('Choose where you are going.');
+      throw StateError(appText.kRideRepositoryChooseDestination);
     }
     final otp = (1000 + math.Random.secure().nextInt(9000)).toString();
     final row = {
@@ -313,7 +314,7 @@ class RideRepository {
         if (qr != null) throw qr;
         // Never quietly book someone else's ride as the rider's own.
         if (bookedFor != null && e.message.contains('booked_for')) {
-          throw StateError("Booking for someone else isn't available yet. Please try again later.");
+          throw StateError(appText.kRideRepositoryBookForUnavailable);
         }
         // Never quietly turn a direct booking into one for everybody: a
         // database without 0161 can't book by code.
@@ -1148,7 +1149,7 @@ class RideRepository {
   /// Only the ride's rider can make one.
   Future<String> shareToken(String rideId) async {
     final v = await _db.rpc('ride_share_link', params: {'p_ride': rideId});
-    if (v is! String || v.isEmpty) throw StateError("This ride can't be shared.");
+    if (v is! String || v.isEmpty) throw StateError(appText.kRideRepositoryCannotShare);
     return v;
   }
 

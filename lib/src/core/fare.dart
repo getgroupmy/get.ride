@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import '../l10n/l10n.dart' show appText;
 
 /// TEKSI tariffs, ported from `calculateFare` in the Expo app's
 /// `utils/maps.ts` so both clients quote the same fare for the same trip.
@@ -116,11 +117,12 @@ class RideService {
 
 /// Used only when the admin Vehicle Services catalogue cannot be read. The
 /// names are the seeded services' (0259 partner type services), so a ride
-/// booked from this list still reaches the partner types that take it.
-const rideServices = <RideService>[
-  RideService('Teksi', 'Metered taxi', 1.0, 4),
-  RideService('Ride', 'Everyday rides', 1.1, 4),
-  RideService('Comfort', 'Newer, roomier cars', 1.3, 4),
-  RideService('6-seater', 'Up to 6 seats', 1.5, 6),
-  RideService('Premium', 'Executive cars', 2.0, 4),
+/// booked from this list still reaches the partner types that take it. The
+/// descriptions are in the app's language; the names are stored, so English.
+List<RideService> get rideServices => <RideService>[
+  RideService('Teksi', appText.kFareTeksiDescription, 1.0, 4),
+  RideService('Ride', appText.kFareRideDescription, 1.1, 4),
+  RideService('Comfort', appText.kFareComfortDescription, 1.3, 4),
+  RideService('6-seater', appText.kFareSixSeaterDescription, 1.5, 6),
+  RideService('Premium', appText.kFarePremiumDescription, 2.0, 4),
 ];

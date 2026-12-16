@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/ride_chat.dart' show formatVoiceDuration;
 import 'app_notice.dart';
+import '../l10n/l10n.dart';
 
 /// Plays one voice note.
 abstract class VoicePlayback {
@@ -129,7 +130,7 @@ class _VoiceNotePlayerState extends ConsumerState<VoiceNotePlayer> {
         unawaited(showAppNotice(
           id: 'notice.voice-note',
           context: context,
-          message: "Couldn't play that voice note.",
+          message: context.t.wVoiceNoteCouldNotPlay,
           kind: NoticeKind.error,
         ));
       }
@@ -151,7 +152,7 @@ class _VoiceNotePlayerState extends ConsumerState<VoiceNotePlayer> {
         children: [
           IconButton(
             key: const ValueKey('voice-note-play'),
-            tooltip: _playing ? 'Pause' : 'Play voice note',
+            tooltip: _playing ? context.t.wVoiceNotePause : context.t.wVoiceNotePlay,
             color: c,
             onPressed: _toggle,
             icon: _loading
@@ -176,7 +177,7 @@ class _VoiceNotePlayerState extends ConsumerState<VoiceNotePlayer> {
                 Text(
                   _playing || _at > Duration.zero
                       ? formatVoiceDuration(_at)
-                      : (len == null ? 'Voice note' : formatVoiceDuration(len)),
+                      : (len == null ? context.t.wVoiceNoteVoiceNote : formatVoiceDuration(len)),
                   style: Theme.of(context).textTheme.labelSmall?.copyWith(color: c),
                 ),
               ],
@@ -213,7 +214,7 @@ class VoiceRecordingBar extends StatelessWidget {
       children: [
         IconButton(
           key: const ValueKey('voice-cancel'),
-          tooltip: 'Delete recording',
+          tooltip: context.t.wVoiceNoteDelete,
           color: cs.error,
           onPressed: onCancel,
           icon: const Icon(Icons.delete_outline),
@@ -233,7 +234,7 @@ class VoiceRecordingBar extends StatelessWidget {
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    'Recording… up to ${formatVoiceDuration(max)}',
+                    context.t.wVoiceNoteRecordingUpTo(formatVoiceDuration(max)),
                     overflow: TextOverflow.ellipsis,
                     style: t.bodySmall?.copyWith(color: cs.onSurfaceVariant),
                   ),
@@ -245,7 +246,7 @@ class VoiceRecordingBar extends StatelessWidget {
         const SizedBox(width: 8),
         IconButton.filled(
           key: const ValueKey('voice-send'),
-          tooltip: 'Send voice note',
+          tooltip: context.t.wVoiceNoteSend,
           onPressed: onSend,
           icon: const Icon(Icons.send),
         ),

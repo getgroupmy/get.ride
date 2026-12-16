@@ -20,26 +20,41 @@ import '../admin/screens/people/people_logic.dart';
 import 'partner_registration.dart';
 import 'partner_type_rules.dart' show permitRequirements;
 import 'vehicle_onboarding.dart';
+import '../l10n/l10n.dart' show appText;
 
 enum OnboardingStep {
-  identity('identity', 'Verify your identity'),
-  avatar('avatar', 'Profile photo'),
-  serviceArea('service-area', 'Service area'),
-  partnerType('partner-type', 'Partner Service type'),
-  id('id', 'National ID'),
-  details('details', 'Check your details'),
-  company('company', 'Your company'),
-  driverPermit('driver-permit', 'Driver permit'),
-  vehicle('vehicle', 'Register vehicle'),
-  vehicleDocs('vehicle-documents', 'Vehicle documents'),
-  requirements('requirements', 'Service documents'),
-  done('done', 'Pending admin approval');
+  identity('identity'),
+  avatar('avatar'),
+  serviceArea('service-area'),
+  partnerType('partner-type'),
+  id('id'),
+  details('details'),
+  company('company'),
+  driverPermit('driver-permit'),
+  vehicle('vehicle'),
+  vehicleDocs('vehicle-documents'),
+  requirements('requirements'),
+  done('done');
 
-  const OnboardingStep(this.key, this.label);
+  const OnboardingStep(this.key);
 
   /// The value stored in `partners.onboarding_step`.
   final String key;
-  final String label;
+
+  String get label => switch (this) {
+    identity => appText.kPartnerOnboardingVerifyIdentity,
+    avatar => appText.kPartnerOnboardingProfilePhoto,
+    serviceArea => appText.kPartnerOnboardingServiceArea,
+    partnerType => appText.kPartnerOnboardingPartnerType,
+    id => appText.kPartnerOnboardingNationalId,
+    details => appText.kPartnerOnboardingCheckDetails,
+    company => appText.kPartnerOnboardingYourCompany,
+    driverPermit => appText.kPartnerOnboardingDriverPermit,
+    vehicle => appText.kPartnerOnboardingRegisterVehicle,
+    vehicleDocs => appText.kPartnerOnboardingVehicleDocuments,
+    requirements => appText.kPartnerOnboardingServiceDocuments,
+    done => appText.kPartnerOnboardingPendingApproval,
+  };
 
   /// Every step a partner may fill in, in order (without [done]).
   static const wizard = [
@@ -187,8 +202,7 @@ Map<String, dynamic> newPartnerStub({
 /// Partner Service types (0299 `PARTNER_TYPES_LOCKED`); null for any other
 /// error. A change of type is reviewed again, so an admin makes it.
 String? partnerTypesLockedMessage(Object error) => '$error'.contains('PARTNER_TYPES_LOCKED')
-    ? "Your account is approved, so your Partner Service types can't be changed here. "
-        'Contact support to add or change one: an admin reviews it first.'
+    ? appText.kPartnerOnboardingTypesLocked
     : null;
 
 /// Every compulsory document has an upload that is neither rejected nor
@@ -247,7 +261,9 @@ List<RequiredDoc> withRequiredPermit(
   ];
   if (permits.isEmpty) return docs;
   final need = needs.first;
-  final label = need.region.isEmpty ? 'Required for ${need.type}' : 'Required for ${need.type} in ${need.region}';
+  final label = need.region.isEmpty
+      ? appText.kPartnerOnboardingRequiredFor(need.type)
+      : appText.kPartnerOnboardingRequiredForIn(need.type, need.region);
   final out = [...docs];
   for (final e in permits) {
     final i = out.indexWhere((d) => d.id == e.id);

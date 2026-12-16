@@ -3,6 +3,7 @@
 // unlocks, and a driver's own cancel rate. Pure. The server works the fee
 // out the same way (ride_cancel_fee) and is the one that charges it.
 import '../data/models.dart';
+import '../l10n/l10n.dart' show appText;
 import 'format.dart' show formatMoney;
 
 /// The rules at a place: Default, or a country / state / city / suburb's own
@@ -119,13 +120,11 @@ String minSec(Duration d) {
 /// The rider's line over Cancel: "Free to cancel for 1:42", or what it costs.
 String cancelTermsLine(CancelRules rules, RideRequest r, DateTime now, {String Function(double)? money}) {
   final left = freeCancelLeft(rules, acceptedAt: r.acceptedAt, arrivedAt: r.arrivedAt, now: now);
-  if (left != null) return 'Free to cancel for ${minSec(left)}';
+  if (left != null) return appText.kCityCancelFreeFor(minSec(left));
   final fee = cityCancelFee(rules, acceptedAt: r.acceptedAt, arrivedAt: r.arrivedAt, at: now);
-  if (fee <= 0) return 'Free to cancel';
+  if (fee <= 0) return appText.kCityCancelFree;
   final m = money?.call(fee) ?? formatMoney(fee, r.currency);
-  return r.arrivedAt != null
-      ? 'Your driver is here: cancelling now costs $m'
-      : 'Cancelling now costs $m. Safety reasons are always free.';
+  return r.arrivedAt != null ? appText.kCityCancelDriverHereCosts(m) : appText.kCityCancelCostsNow(m);
 }
 
 /// What cancelling [r] at [at] costs under [terms]. A freight trip (0271)
@@ -145,18 +144,19 @@ double cancelFeeFor(CancelTerms terms, RideRequest r, DateTime at) {
 String cancelTermsLineFor(CancelTerms terms, RideRequest r, DateTime now, {String Function(double)? money}) {
   if (!terms.freight) return cancelTermsLine(terms.rules, r, now, money: money);
   final fee = cancelFeeFor(terms, r, now);
-  if (fee <= 0) return 'Free to cancel';
-  return 'Your ${r.isCourier ? 'courier' : 'driver'} is here: cancelling now costs ${money?.call(fee) ?? formatMoney(fee, r.currency)}';
+  if (fee <= 0) return appText.kCityCancelFree;
+  final m = money?.call(fee) ?? formatMoney(fee, r.currency);
+  return r.isCourier ? appText.kCityCancelCourierHereCosts(m) : appText.kCityCancelDriverHereCosts(m);
 }
 
 /// The confirm sheet's line for the fees still owed from earlier rides
 /// (my_owed_fees), or null for none.
 String? owedFeesNote(double owed, String currency) =>
-    owed > 0 ? '+ ${formatMoney(owed, currency)} owed from an earlier ride' : null;
+    owed > 0 ? appText.kCityCancelOwed(formatMoney(owed, currency)) : null;
 
 /// The Cancel button: "Cancel ride" or "Cancel ride (RM3.00)".
 String cancelButtonLabel(double fee, {String Function(double)? money}) =>
-    fee <= 0 ? 'Cancel ride' : 'Cancel ride (${money?.call(fee) ?? formatMoney(fee)})';
+    fee <= 0 ? appText.kCityCancelButton : appText.kCityCancelButtonFee(money?.call(fee) ?? formatMoney(fee));
 
 /// Whether a ride is a city ride the rules apply to: taken by a driver,
 /// before pickup, not a scheduled booking.
@@ -203,10 +203,10 @@ class DriverCancelStats {
   /// "Your cancel rate this week: 12% (3 of 25). Above 20% you can't send
   /// offers for 30 min."
   String describe() {
-    final period = days == 7 ? 'this week' : 'in the last $days days';
     final pct = percent == percent.roundToDouble() ? percent.toStringAsFixed(0) : percent.toStringAsFixed(1);
-    return 'Your cancel rate $period: $pct% ($cancels of $rides). '
-        'Above $limitPercent% you can\'t send offers for $pauseMinutes min.';
+    return days == 7
+        ? appText.kCityCancelRateThisWeek(pct, '$cancels', '$rides', '$limitPercent', '$pauseMinutes')
+        : appText.kCityCancelRateDays('$days', pct, '$cancels', '$rides', '$limitPercent', '$pauseMinutes');
   }
 }
 

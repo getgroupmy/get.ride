@@ -5,6 +5,7 @@
 /// the master. Pure.
 library;
 
+import '../l10n/l10n.dart' show appText;
 import 'partner_type_rules.dart' show RegionScope;
 import 'ride_option_places.dart' show OptionPlaceScope;
 import 'service_boxes.dart' show BoxRowKind, boxRowsOf, legacyBoxRows;
@@ -39,7 +40,7 @@ enum HomeSectionType {
 }
 
 /// What the search bar says unless the admin words it.
-const homeSearchDefaultText = 'Where to & for how much?';
+String get homeSearchDefaultText => appText.kHomeLayoutSearchDefault;
 const homeSearchMaxText = 60;
 
 /// Recent places with the sheet all the way down: 0 to 4, 2 unless set.

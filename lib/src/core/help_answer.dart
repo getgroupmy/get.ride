@@ -6,6 +6,7 @@ library;
 
 import 'help_article.dart';
 import 'help_search.dart';
+import '../l10n/l10n.dart' show appText;
 
 /// Where the support chat is (Account → Help & support).
 const helpSupportRoute = '/account/support';
@@ -66,12 +67,12 @@ class HelpReply {
   bool get offersSupport => kind == HelpReplyKind.unknown;
 }
 
-const helpUnknownText = "Sorry, I don't know the answer to that yet. Our support team can help you in a chat.";
+String get helpUnknownText => appText.kHelpAnswerUnknown;
 
 /// Said under [helpUnknownText] once the question is in the admins' list.
-const helpNotedText = "I've passed your question on so we can add an answer.";
-const helpSuggestionsText = 'I found a few things that might help:';
-const helpTentativeIntro = 'This might help:';
+String get helpNotedText => appText.kHelpAnswerNoted;
+String get helpSuggestionsText => appText.kHelpAnswerSuggestions;
+String get helpTentativeIntro => appText.kHelpAnswerTentative;
 
 /// [a] and [b] as the same question: case, spacing and end punctuation aside.
 bool sameHelpQuestion(String a, String b) {
@@ -92,7 +93,7 @@ HelpReply composeHelpReply(List<HelpHit> hits, HelpThresholds th, {String? quest
     for (final h in hits)
       if (h.score >= th.minimum && h.article.answer.trim().isNotEmpty) h,
   ];
-  if (ok.isEmpty) return const HelpReply(kind: HelpReplyKind.unknown, text: helpUnknownText);
+  if (ok.isEmpty) return HelpReply(kind: HelpReplyKind.unknown, text: helpUnknownText);
   if (question != null) {
     final exact = ok.where((h) => _asksExactly(h.article, question)).firstOrNull;
     if (exact != null) {

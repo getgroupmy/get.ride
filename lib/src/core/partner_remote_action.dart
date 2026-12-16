@@ -4,6 +4,8 @@
 // shows, and the link a notification opens.
 library;
 
+import '../l10n/l10n.dart' show appText;
+
 /// What the phone can be asked to do.
 enum RemoteAction {
   goOnline('go_online', 'Go online'),
@@ -29,10 +31,10 @@ enum RemoteAction {
   /// The phone's question until the driver taps it (as the server's
   /// partner_remote_action_prompt).
   String get prompt => switch (this) {
-        goOnline => 'Support asked you to go online',
-        goOffline => 'Support asked you to go offline',
-        linkVehicle => 'Support asked you to use a vehicle',
-        unlinkVehicle => 'Support asked you to hand back your vehicle',
+        goOnline => appText.kPartnerRemoteActionGoOnline,
+        goOffline => appText.kPartnerRemoteActionGoOffline,
+        linkVehicle => appText.kPartnerRemoteActionUseVehicle,
+        unlinkVehicle => appText.kPartnerRemoteActionHandBack,
       };
 
   /// What the card says once the phone did it.

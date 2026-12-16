@@ -5,6 +5,7 @@
 library;
 
 import '../admin/screens/commerce/countries.dart';
+import '../l10n/l10n.dart' show appText;
 
 /// `<user id>/id_<ms>.<ext>` in the `ID_Image` bucket: the uploader's own
 /// folder, which is all migration 0095 lets a non-admin write to.
@@ -26,7 +27,7 @@ Map<String, String?> identityPatch({required String country, required String idN
 String? profileEmailProblem(String email) {
   final e = email.trim();
   if (e.isEmpty) return null;
-  return RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(e) ? null : 'Enter a valid email address';
+  return RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(e) ? null : appText.kProfileIdentityInvalidEmail;
 }
 
 /// Why [raw] can't be saved as the passport / ID number, or null when it
@@ -35,10 +36,10 @@ String? profileEmailProblem(String email) {
 String? idNumberProblem(String raw) {
   final v = normalizeIdNumber(raw);
   if (v.isEmpty) return null;
-  if (!RegExp(r'^[A-Z0-9 /-]+$').hasMatch(v)) return 'Use letters and numbers as printed on your ID';
+  if (!RegExp(r'^[A-Z0-9 /-]+$').hasMatch(v)) return appText.kProfileIdentityIdLetters;
   final chars = v.replaceAll(RegExp(r'[\s/-]'), '').length;
-  if (chars < 5) return 'Too short for a passport or ID number';
-  if (chars > 20) return 'Too long for a passport or ID number';
+  if (chars < 5) return appText.kProfileIdentityIdTooShort;
+  if (chars > 20) return appText.kProfileIdentityIdTooLong;
   return null;
 }
 

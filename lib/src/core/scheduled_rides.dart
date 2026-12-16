@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 
 import 'date_order.dart' show formatWeekdayDayMonthForUser;
 import 'place_fees.dart' show PlaceFeeLine, placeFeeLinesOf, placeFeesTotal;
+import '../l10n/l10n.dart' show appText;
 
 /// Admin → App Settings → Scheduled rides, as `scheduled_rides_config()`
 /// returns it. Off until the admin turns it on.
@@ -171,17 +172,19 @@ DateTime latestPickup(DateTime now, ScheduledRidesConfig c) => now.add(Duration(
 /// Why [at] can't be booked at [now], or null.
 /// "30 minutes", "12 hours", "3 days": the soonest a pickup may be booked.
 String pickupLeadText(int minutes) => minutes >= 1440 && minutes % 1440 == 0
-    ? '${minutes ~/ 1440} ${minutes == 1440 ? 'day' : 'days'}'
+    ? (minutes == 1440 ? appText.kScheduledRidesDay('${minutes ~/ 1440}') : appText.kScheduledRidesDays('${minutes ~/ 1440}'))
     : minutes >= 120 && minutes % 60 == 0
-    ? '${minutes ~/ 60} hours'
-    : '$minutes minutes';
+    ? appText.kScheduledRidesHours('${minutes ~/ 60}')
+    : appText.kScheduledRidesMinutes('$minutes');
 
 String? pickupTimeProblem(DateTime at, DateTime now, ScheduledRidesConfig c) {
   if (at.isBefore(now.add(Duration(minutes: c.minLeadMinutes)))) {
-    return 'Pick a time at least ${pickupLeadText(c.minLeadMinutes)} from now.';
+    return appText.kScheduledRidesTooSoon(pickupLeadText(c.minLeadMinutes));
   }
   if (at.isAfter(latestPickup(now, c))) {
-    return 'Rides can be booked up to ${c.maxDaysAhead} ${c.maxDaysAhead == 1 ? 'day' : 'days'} ahead.';
+    return c.maxDaysAhead == 1
+        ? appText.kScheduledRidesTooFarDay('${c.maxDaysAhead}')
+        : appText.kScheduledRidesTooFarDays('${c.maxDaysAhead}');
   }
   return null;
 }
@@ -260,7 +263,9 @@ class ScheduledRide {
   /// "Daily hire · day 2 of 3"; null for anything else.
   String? get hireDayLabel => !isHireDay
       ? null
-      : '${hireTitle ?? 'Hire'} · day $hireDayNo${hireDays == null ? '' : ' of $hireDays'}';
+      : hireDays == null
+      ? appText.kScheduledRidesHireDay(hireTitle ?? appText.kScheduledRidesHire, '$hireDayNo')
+      : appText.kScheduledRidesHireDayOf(hireTitle ?? appText.kScheduledRidesHire, '$hireDayNo', '$hireDays');
 
   /// The place fees locked when it was booked (0324: request.charges with
   /// locked), charged at release whatever they are by then.
@@ -358,37 +363,37 @@ class ScheduledRide {
 
 /// The booking's state in a few words, for its card.
 String scheduledStatusLabel(ScheduledRide r) => switch (r.status) {
-  ScheduledStatus.scheduled => 'Booked · finding a driver nearer the time',
-  ScheduledStatus.assigned => 'Driver confirmed',
-  ScheduledStatus.released => r.partnerId != null ? 'Your driver is on the way' : 'Finding your driver now',
-  ScheduledStatus.completed => 'Completed',
+  ScheduledStatus.scheduled => appText.kScheduledRidesStatusScheduled,
+  ScheduledStatus.assigned => appText.kScheduledRidesStatusAssigned,
+  ScheduledStatus.released => r.partnerId != null ? appText.kScheduledRidesStatusDriverComing : appText.kScheduledRidesStatusFinding,
+  ScheduledStatus.completed => appText.kScheduledRidesStatusCompleted,
   ScheduledStatus.cancelled => switch (r.cancelFeeStatus) {
-    'charged' => 'Cancelled · late fee charged',
-    'due' || 'billed' => 'Cancelled · late fee added to your next ride',
-    'paid' => 'Cancelled · late fee paid',
-    _ => 'Cancelled',
+    'charged' => appText.kScheduledRidesStatusLateCharged,
+    'due' || 'billed' => appText.kScheduledRidesStatusLateDue,
+    'paid' => appText.kScheduledRidesStatusLatePaid,
+    _ => appText.kScheduledRidesStatusCancelled,
   },
-  ScheduledStatus.expired => 'No driver was found · not charged',
+  ScheduledStatus.expired => appText.kScheduledRidesStatusExpired,
 };
 
 /// The server's refusal (SCHEDULED_* with a hint) as one sentence.
 String scheduleErrorMessage(String message, {String? hint}) {
   if (hint != null && hint.trim().isNotEmpty) return hint.trim();
   // Not SCHEDULED_OFFER_GONE, which starts the same.
-  if (RegExp(r'SCHEDULED_OFF\b').hasMatch(message)) return 'Scheduled rides are not available.';
-  if (message.contains('SCHEDULED_TIME')) return 'Pick another pickup time.';
-  if (message.contains('SCHEDULED_LIMIT')) return 'You already have 5 upcoming rides.';
-  if (message.contains('SCHEDULED_TAKEN')) return 'Another driver has taken this ride.';
-  if (message.contains('SCHEDULED_CLASH')) return 'You already have a ride within an hour of this one.';
-  if (message.contains('SCHEDULED_ON_TRIP')) return 'The trip has already started.';
-  if (message.contains('SCHEDULED_CLOSED')) return 'This booking can no longer be cancelled.';
-  if (message.contains('SCHEDULED_NOT_ADVANCE')) return "Mark it as interested: you'll be told when you can accept it.";
-  if (message.contains('SCHEDULED_TOO_LATE')) return 'It is too close to pickup for that.';
-  if (message.contains('SCHEDULED_OFFER_GONE')) return 'This request is no longer open.';
-  if (message.contains('SCHEDULED_CODE_SELF')) return 'That is your own code.';
-  if (message.contains('SCHEDULED_CODE_WAIT')) return "Too many codes that didn't match. Try again later.";
-  if (message.contains('SCHEDULED_CODE')) return "Check the driver's My Ride code, or scan their GET.me QR.";
-  if (message.contains('RIDE_FARE_INVALID')) return 'The fare could not be worked out. Please try again.';
+  if (RegExp(r'SCHEDULED_OFF\b').hasMatch(message)) return appText.kScheduledRidesErrOff;
+  if (message.contains('SCHEDULED_TIME')) return appText.kScheduledRidesErrTime;
+  if (message.contains('SCHEDULED_LIMIT')) return appText.kScheduledRidesErrLimit;
+  if (message.contains('SCHEDULED_TAKEN')) return appText.kScheduledRidesErrTaken;
+  if (message.contains('SCHEDULED_CLASH')) return appText.kScheduledRidesErrClash;
+  if (message.contains('SCHEDULED_ON_TRIP')) return appText.kScheduledRidesErrOnTrip;
+  if (message.contains('SCHEDULED_CLOSED')) return appText.kScheduledRidesErrClosed;
+  if (message.contains('SCHEDULED_NOT_ADVANCE')) return appText.kScheduledRidesErrNotAdvance;
+  if (message.contains('SCHEDULED_TOO_LATE')) return appText.kScheduledRidesErrTooLate;
+  if (message.contains('SCHEDULED_OFFER_GONE')) return appText.kScheduledRidesErrOfferGone;
+  if (message.contains('SCHEDULED_CODE_SELF')) return appText.kScheduledRidesErrCodeSelf;
+  if (message.contains('SCHEDULED_CODE_WAIT')) return appText.kScheduledRidesErrCodeWait;
+  if (message.contains('SCHEDULED_CODE')) return appText.kScheduledRidesErrCode;
+  if (message.contains('RIDE_FARE_INVALID')) return appText.kScheduledRidesErrFare;
   return message;
 }
 
@@ -458,12 +463,14 @@ class ScheduledOffer {
 
   /// What the driver asked reads: who wants what.
   String get incomingTitle => switch (kind) {
-    ScheduledOfferKind.transfer => '${otherName ?? 'A driver'} wants to hand this ride to you',
-    ScheduledOfferKind.assign => 'A passenger chose you for this ride',
+    ScheduledOfferKind.transfer =>
+      otherName == null ? appText.kScheduledRidesHandToSomeone : appText.kScheduledRidesHandTo(otherName!),
+    ScheduledOfferKind.assign => appText.kScheduledRidesChosen,
   };
 
   /// What the one who asked reads while waiting.
-  String get waitingLabel => 'Waiting for ${otherName ?? 'the driver'} to accept';
+  String get waitingLabel =>
+      otherName == null ? appText.kScheduledRidesWaitingForDriver : appText.kScheduledRidesWaitingFor(otherName!);
 }
 
 /// "Today", "Tomorrow" or "Fri 16 Oct" ("Fri Oct 16" where the month comes
@@ -472,8 +479,8 @@ String bookingDayLabel(DateTime at, DateTime now) {
   final day = DateTime(at.year, at.month, at.day);
   final today = DateTime(now.year, now.month, now.day);
   final diff = day.difference(today).inDays;
-  if (diff == 0) return 'Today';
-  if (diff == 1) return 'Tomorrow';
+  if (diff == 0) return appText.kScheduledRidesToday;
+  if (diff == 1) return appText.kScheduledRidesTomorrow;
   return formatWeekdayDayMonthForUser(at);
 }
 

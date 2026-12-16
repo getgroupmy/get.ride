@@ -5,6 +5,7 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart' hide Path;
 import 'focus_order.dart';
 import 'map_brightness.dart';
+import '../l10n/l10n.dart';
 
 /// Street zoom a recentred map lands on (Expo's recenter animates to 16).
 const recenterZoom = 16.0;
@@ -26,10 +27,11 @@ bool recenterMap(MapController map, LatLng? at, {double zoom = recenterZoom, Off
 /// with a black outline arrow on a light map, a charcoal disc with a white
 /// one on a dark map.
 class RecenterButton extends StatelessWidget {
-  const RecenterButton({super.key, required this.onPressed, this.tooltip = 'My location', this.headingUp = false});
+  const RecenterButton({super.key, required this.onPressed, this.tooltip, this.headingUp = false});
 
   final VoidCallback? onPressed;
-  final String tooltip;
+  /// Null: the button's own name, in the language on screen.
+  final String? tooltip;
 
   /// Following with the map turned to the heading (heading-up): the icon fills
   /// in and goes blue to show navigation is on, like Apple/Google Maps.
@@ -49,7 +51,7 @@ class RecenterButton extends StatelessWidget {
     final dark = mapIsDark(context);
     final ink = dark ? Colors.white : const Color(0xFF111111);
     return Tooltip(
-      message: tooltip,
+      message: tooltip ?? context.t.wMapRecenterMyLocation,
       child: Material(
         key: const ValueKey('map-recenter'),
         color: dark ? darkFill : lightFill,
@@ -83,12 +85,13 @@ class RecenterButton extends StatelessWidget {
 /// true north. Tapping it returns the map to north-up. Shown only while the map
 /// is turned away from north.
 class CompassButton extends StatelessWidget {
-  const CompassButton({super.key, required this.bearing, required this.onPressed, this.tooltip = 'Point north'});
+  const CompassButton({super.key, required this.bearing, required this.onPressed, this.tooltip});
 
   /// The map camera's rotation in degrees (0 = north-up).
   final double bearing;
   final VoidCallback? onPressed;
-  final String tooltip;
+  /// Null: the button's own name, in the language on screen.
+  final String? tooltip;
 
   @override
   Widget build(BuildContext context) => FocusLast(child: _build(context));
@@ -97,7 +100,7 @@ class CompassButton extends StatelessWidget {
     final dark = mapIsDark(context);
     final ink = dark ? Colors.white : const Color(0xFF111111);
     return Tooltip(
-      message: tooltip,
+      message: tooltip ?? context.t.wMapRecenterPointNorth,
       child: Material(
         key: const ValueKey('map-compass'),
         color: dark ? RecenterButton.darkFill : RecenterButton.lightFill,
@@ -170,10 +173,11 @@ class _CompassPainter extends CustomPainter {
 /// "Show whole route" (inDrive's): the [RecenterButton]'s disc holding a
 /// winding route from a ringed start to a pin ([RouteIcon]).
 class RouteFitButton extends StatelessWidget {
-  const RouteFitButton({super.key, required this.onPressed, this.tooltip = 'Show whole route'});
+  const RouteFitButton({super.key, required this.onPressed, this.tooltip});
 
   final VoidCallback? onPressed;
-  final String tooltip;
+  /// Null: the button's own name, in the language on screen.
+  final String? tooltip;
 
   // Floats over the map: reached after the page's own content
   // ([FocusLast], on wide layouts).
@@ -184,7 +188,7 @@ class RouteFitButton extends StatelessWidget {
     final dark = mapIsDark(context);
     final ink = dark ? Colors.white : const Color(0xFF111111);
     return Tooltip(
-      message: tooltip,
+      message: tooltip ?? context.t.wMapRecenterShowWholeRoute,
       child: Material(
         color: dark ? RecenterButton.darkFill : RecenterButton.lightFill,
         shape: const CircleBorder(),

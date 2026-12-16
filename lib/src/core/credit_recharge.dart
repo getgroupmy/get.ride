@@ -4,6 +4,7 @@
 library;
 
 import 'server_timeout.dart';
+import '../l10n/l10n.dart' show appText;
 
 /// Parses a typed amount: digits with at most two decimals, else null.
 double? parseRechargeAmount(String text) {
@@ -15,8 +16,8 @@ double? parseRechargeAmount(String text) {
 /// Why [amount] cannot be recharged from a GET.wallet holding [walletBalance],
 /// or null when it can.
 String? rechargeCreditProblem(double? amount, double walletBalance) {
-  if (amount == null || amount <= 0) return 'Enter an amount greater than 0.';
-  if (amount > walletBalance + 1e-9) return 'Not enough balance in GET.wallet.';
+  if (amount == null || amount <= 0) return appText.kCreditRechargeEnterAmount;
+  if (amount > walletBalance + 1e-9) return appText.kCreditRechargeNotEnough;
   return null;
 }
 
@@ -25,13 +26,13 @@ String rechargeCreditErrorMessage(Object error) {
   final slow = serverTimeoutText(error);
   if (slow != null) return slow;
   final s = error.toString().toLowerCase();
-  if (s.contains('insufficient_balance')) return 'Not enough balance in GET.wallet.';
-  if (s.contains('invalid_amount')) return 'Enter an amount greater than 0.';
+  if (s.contains('insufficient_balance')) return appText.kCreditRechargeNotEnough;
+  if (s.contains('invalid_amount')) return appText.kCreditRechargeEnterAmount;
   if (s.contains('not_authorized') ||
       s.contains('42501') ||
       s.contains('permission denied') ||
       s.contains('row-level security')) {
-    return "Your session can't access the shared wallet. Please sign in again.";
+    return appText.kCreditRechargeNoAccess;
   }
-  return 'Recharge failed. Please try again.';
+  return appText.kCreditRechargeFailed;
 }

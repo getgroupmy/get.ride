@@ -15,6 +15,7 @@
 library;
 
 import '../admin/screens/people/people_logic.dart';
+import '../l10n/l10n.dart' show appText;
 import 'document_text.dart';
 import 'partner_type_rules.dart';
 
@@ -141,10 +142,10 @@ String serviceCardText({
   final parts = <String>[];
   if (r.vehicleRequired) {
     final limit = effectiveMaxVehicleAge(type, [type], entries, area);
-    parts.add(limit == null ? 'Vehicle service' : 'Vehicle up to ${limit.maxYears} years old');
+    parts.add(limit == null ? appText.kPartnerRegistrationVehicleService : appText.kPartnerRegistrationVehicleAge('${limit.maxYears}'));
   }
   final needs = [...documents, ?driverPermit];
-  parts.add(needs.isEmpty ? 'No service documents set up yet' : 'Needs: ${needs.join(', ')}');
+  parts.add(needs.isEmpty ? appText.kPartnerRegistrationNoDocs : appText.kPartnerRegistrationNeeds(needs.join(', ')));
   return parts.join(' · ');
 }
 
@@ -177,9 +178,9 @@ EligibilityNotice? eligibilityNotice({
 
 /// The line that opens the notice.
 String eligibilityLead(IdDocType? idType) => switch (idType) {
-      IdDocType.passport => 'You are registering with a passport.',
-      IdDocType.mypr => 'You are registering as a permanent resident.',
-      _ => 'Your ID shows you are not a citizen.',
+      IdDocType.passport => appText.kPartnerRegistrationLeadPassport,
+      IdDocType.mypr => appText.kPartnerRegistrationLeadPr,
+      _ => appText.kPartnerRegistrationLeadNotCitizen,
     };
 
 // ---- Details read from the ID ------------------------------------------------------------------------
@@ -193,12 +194,12 @@ String? detailsProblem({
   required DateTime? dateOfBirth,
   required String address,
 }) {
-  if (number.trim().isEmpty) return 'Enter your ID number.';
-  if (name.trim().isEmpty) return 'Enter your full name as it is on your ID.';
-  if (dateOfBirth == null) return 'Enter your date of birth.';
-  if (address.trim().isEmpty) return 'Enter your address as it is on your ID.';
+  if (number.trim().isEmpty) return appText.kPartnerRegistrationEnterIdNumber;
+  if (name.trim().isEmpty) return appText.kPartnerRegistrationEnterName;
+  if (dateOfBirth == null) return appText.kPartnerRegistrationEnterDob;
+  if (address.trim().isEmpty) return appText.kPartnerRegistrationEnterAddress;
   if ((idType == IdDocType.mykad || idType == IdDocType.mypr) && !myKadDobMatches(number, dateOfBirth)) {
-    return 'For a ${idType!.label}, the date of birth must match the first six digits of the number.';
+    return appText.kPartnerRegistrationDobMismatch(idType!.label);
   }
   return null;
 }
@@ -253,16 +254,16 @@ String ownerMismatchText({
   String? driverId,
   bool hasCompany = false,
 }) {
-  final you = hasCompany ? 'you or your company' : 'your ID';
+  final you = hasCompany ? appText.kPartnerRegistrationYouOrCompany : appText.kPartnerRegistrationYourId;
   bool myKad(String? s) => RegExp(r'^\d{12}$').hasMatch(idKey(s));
   final idDiffers = myKad(ownerId) && myKad(driverId) && !sameIdNumber(ownerId, driverId);
   final nameDiffers = !namesMatch(owner, driverName);
   final what = idDiffers && nameDiffers
-      ? "The owner's name and ID number on the grant don't match $you"
+      ? appText.kPartnerRegistrationOwnerNameIdDiffer(you)
       : idDiffers
-          ? "The owner's ID number on the grant doesn't match $you"
-          : "The owner on the grant doesn't match $you";
-  return "$what. After saving, add the owner's consent (authorisation) letter to drive this vehicle.";
+          ? appText.kPartnerRegistrationOwnerIdDiffers(you)
+          : appText.kPartnerRegistrationOwnerDiffers(you);
+  return appText.kPartnerRegistrationOwnerConsent(what);
 }
 
 // ---- Driver permit checks ------------------------------------------------------------------------------
@@ -302,20 +303,22 @@ List<PermitCheck> driverPermitChecks({
     key: 'name_id',
     ok: nameOk && icOk,
     text: nameOk && icOk
-        ? 'Name and ID number match your ID'
+        ? appText.kPartnerRegistrationNameIdMatch
         : !nameOk && !icOk
-            ? "The name and ID number on the permit don't match your ID"
+            ? appText.kPartnerRegistrationNameIdDiffer
             : !nameOk
-                ? "The name on the permit doesn't match your ID"
-                : "The ID number on the permit doesn't match your ID",
+                ? appText.kPartnerRegistrationNameDiffers
+                : appText.kPartnerRegistrationIdDiffers,
   ));
   if (_t(companyName).isNotEmpty) {
     final ok = companyNamesMatch(p.operatorName, companyName);
-    final reg = _t(companyRegNo).isEmpty ? '' : ' (SSM ${_t(companyRegNo).split(' ').first})';
+    final ssm = _t(companyRegNo).isEmpty ? null : _t(companyRegNo).split(' ').first;
     out.add(PermitCheck(
       key: 'operator',
       ok: ok,
-      text: ok ? 'Operator matches your company$reg' : "The operator on the permit isn't your company$reg",
+      text: ok
+          ? (ssm == null ? appText.kPartnerRegistrationOperatorMatches : appText.kPartnerRegistrationOperatorMatchesSsm(ssm))
+          : (ssm == null ? appText.kPartnerRegistrationOperatorNotYours : appText.kPartnerRegistrationOperatorNotYoursSsm(ssm)),
     ));
   }
   if (_t(p.plate).isNotEmpty) {
@@ -325,39 +328,41 @@ List<PermitCheck> driverPermitChecks({
       key: 'plate',
       ok: ok,
       text: !has
-          ? 'Plate ${p.plate} is checked against the vehicle you register next'
+          ? appText.kPartnerRegistrationPlateLater('${p.plate}')
           : ok
-              ? 'Plate matches your vehicle'
-              : "The plate on the permit (${p.plate}) isn't your vehicle's ($vehiclePlate)",
+              ? appText.kPartnerRegistrationPlateMatches
+              : appText.kPartnerRegistrationPlateDiffers('${p.plate}', '$vehiclePlate'),
     ));
     if (p.position != null) {
       out.add(PermitCheck(
         key: 'position',
         ok: true,
         text: p.position == 1
-            ? 'You are the 1st driver for ${p.plate}.'
-            : 'You are the ${driverPositionLabel(p.position!)} for ${p.plate}. The taxi is shared, not handed over.',
+            ? appText.kPartnerRegistrationFirstDriver('${p.plate}')
+            : appText.kPartnerRegistrationNthDriver(driverPositionLabel(p.position!), '${p.plate}'),
       ));
     }
   }
   final until = p.validUntil;
   if (until == null) {
-    out.add(const PermitCheck(key: 'expiry', ok: false, blocking: true, text: 'Enter the date the permit is valid until.'));
+    out.add(PermitCheck(key: 'expiry', ok: false, blocking: true, text: appText.kPartnerRegistrationEnterValidUntil));
   } else {
     final day = DateTime(today.year, today.month, today.day);
     final left = DateTime(until.year, until.month, until.day).difference(day).inDays;
     if (left < 0) {
-      out.add(const PermitCheck(
+      out.add(PermitCheck(
         key: 'expiry',
         ok: false,
         blocking: true,
-        text: "This permit has expired. Renew it, then upload the new one: an expired permit can't be submitted.",
+        text: appText.kPartnerRegistrationPermitExpired,
       ));
     } else if (left <= driverPermitRemindDays) {
       out.add(PermitCheck(
         key: 'expiry',
         ok: true,
-        text: 'Valid for $left more day${left == 1 ? '' : 's'}. Renew it soon: we remind you before it ends.',
+        text: left == 1
+            ? appText.kPartnerRegistrationValidDaysSoonOne('$left')
+            : appText.kPartnerRegistrationValidDaysSoonMany('$left'),
       ));
     } else {
       final months = (left / 30.4).floor();
@@ -365,8 +370,10 @@ List<PermitCheck> driverPermitChecks({
         key: 'expiry',
         ok: true,
         text: months >= 1
-            ? 'Valid for $months more month${months == 1 ? '' : 's'}. We remind you $driverPermitRemindDays days before it ends.'
-            : 'Valid for $left more days. We remind you $driverPermitRemindDays days before it ends.',
+            ? (months == 1
+                ? appText.kPartnerRegistrationValidMonthsOne('$months', '$driverPermitRemindDays')
+                : appText.kPartnerRegistrationValidMonthsMany('$months', '$driverPermitRemindDays'))
+            : appText.kPartnerRegistrationValidDays('$left', '$driverPermitRemindDays'),
       ));
     }
   }
@@ -481,22 +488,25 @@ String _monthYear(DateTime d) => '${d.month.toString().padLeft(2, '0')}/${d.year
 /// 03/2036." and the like.
 String vehicleAgeLine(VehicleServiceStatus s) {
   final l = s.limit;
-  if (l == null) return '${s.service}: no age limit.';
+  if (l == null) return appText.kPartnerRegistrationNoAgeLimit(s.service);
   final limit = s.coveredBy == null
-      ? 'limit ${l.maxYears} years'
-      : 'this vehicle is registered for ${s.coveredBy}, so its limit of ${l.maxYears} years applies';
-  if (s.state == VehicleServiceState.pausedAge) return '${s.service}: $limit. Not active until you add a newer vehicle.';
+      ? appText.kPartnerRegistrationLimitYears('${l.maxYears}')
+      : appText.kPartnerRegistrationLimitCovered('${s.coveredBy}', '${l.maxYears}');
+  if (s.state == VehicleServiceState.pausedAge) return appText.kPartnerRegistrationAgePaused(s.service, limit);
   final until = s.activeUntil;
-  return until == null ? '${s.service}: $limit.' : '${s.service}: $limit. Active until ${_monthYear(until)}.';
+  return until == null
+      ? appText.kPartnerRegistrationAge(s.service, limit)
+      : appText.kPartnerRegistrationAgeUntil(s.service, limit, _monthYear(until));
 }
 
 /// The vehicle permit line for one service.
 String vehiclePermitLine(VehicleServiceStatus s) {
   final p = s.permit;
-  if (p == null) return "${s.service}: no vehicle permit needed here.";
-  final by = p.issuer.isEmpty ? '' : ' (${p.issuer})';
-  return '${s.service}: needs ${p.name.isEmpty ? 'a vehicle permit' : p.name}$by. GET.ride applies and uploads it for '
-      'this vehicle after approval. ${s.service} turns on once it is uploaded.';
+  if (p == null) return appText.kPartnerRegistrationNoPermit(s.service);
+  final permit = p.name.isEmpty ? appText.kPartnerRegistrationAVehiclePermit : p.name;
+  return p.issuer.isEmpty
+      ? appText.kPartnerRegistrationNeedsPermit(s.service, permit)
+      : appText.kPartnerRegistrationNeedsPermitBy(s.service, permit, p.issuer);
 }
 
 // ---- Service documents --------------------------------------------------------------------------------

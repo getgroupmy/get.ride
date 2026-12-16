@@ -10,6 +10,7 @@ library;
 import 'dart:ui' show PlatformDispatcher;
 
 import 'dial_countries.dart';
+import '../l10n/l10n.dart' show appText;
 
 enum DateOrder { dmy, mdy, ymd }
 
@@ -39,13 +40,17 @@ List<DatePart> datePartsIn(DateOrder order) => switch (order) {
 
 /// "DD", "MM" or "YYYY".
 String datePartLabel(DatePart p) => switch (p) {
-      DatePart.day => 'DD',
-      DatePart.month => 'MM',
-      DatePart.year => 'YYYY',
+      DatePart.day => appText.kDateOrderBoxDay,
+      DatePart.month => appText.kDateOrderBoxMonth,
+      DatePart.year => appText.kDateOrderBoxYear,
     };
 
 /// "day", "month" or "year": what a screen reader says after the field's name.
-String datePartName(DatePart p) => p.name;
+String datePartName(DatePart p) => switch (p) {
+      DatePart.day => appText.kDateOrderPartDay,
+      DatePart.month => appText.kDateOrderPartMonth,
+      DatePart.year => appText.kDateOrderPartYear,
+    };
 
 /// How many digits a box holds.
 int datePartLength(DatePart p) => p == DatePart.year ? 4 : 2;
@@ -149,12 +154,20 @@ String formatStoredDateForUser(Object? stored, {DateOrder? order}) {
   return d == null ? s : formatDateForUser(d, order: order);
 }
 
-const _monthsShort = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const _monthsLong = [
-  'January', 'February', 'March', 'April', 'May', 'June',
-  'July', 'August', 'September', 'October', 'November', 'December',
+List<String> get _monthsShort => [
+  appText.kDateOrderJan, appText.kDateOrderFeb, appText.kDateOrderMar, appText.kDateOrderApr,
+  appText.kDateOrderMayShort, appText.kDateOrderJun, appText.kDateOrderJul, appText.kDateOrderAug,
+  appText.kDateOrderSep, appText.kDateOrderOct, appText.kDateOrderNov, appText.kDateOrderDec,
 ];
-const _weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+List<String> get _monthsLong => [
+  appText.kDateOrderJanuary, appText.kDateOrderFebruary, appText.kDateOrderMarch, appText.kDateOrderApril,
+  appText.kDateOrderMay, appText.kDateOrderJune, appText.kDateOrderJuly, appText.kDateOrderAugust,
+  appText.kDateOrderSeptember, appText.kDateOrderOctober, appText.kDateOrderNovember, appText.kDateOrderDecember,
+];
+List<String> get _weekdays => [
+  appText.kDateOrderMon, appText.kDateOrderTue, appText.kDateOrderWed, appText.kDateOrderThu,
+  appText.kDateOrderFri, appText.kDateOrderSat, appText.kDateOrderSun,
+];
 
 /// A day with its weekday and month name, in the user's order: "Fri 16 Oct"
 /// where the day comes first, "Fri Oct 16" where the month does.
@@ -236,22 +249,30 @@ DateBoxesCheck checkDateBoxes({
   DateTime? now,
 }) {
   final d = day.trim(), m = month.trim(), y = year.trim();
-  if (d.isEmpty && m.isEmpty && y.isEmpty) return (date: null, error: required ? 'Enter the date' : null);
-  final missing = [if (d.isEmpty) 'day', if (m.isEmpty) 'month', if (y.isEmpty) 'year'];
-  if (missing.isNotEmpty) {
-    final list = missing.length == 1
-        ? missing.single
-        : '${missing.sublist(0, missing.length - 1).join(', ')} and ${missing.last}';
-    return (date: null, error: 'Enter the $list');
-  }
+  if (d.isEmpty && m.isEmpty && y.isEmpty) return (date: null, error: required ? appText.kDateOrderEnterDate : null);
+  final missing = switch ((d.isEmpty, m.isEmpty, y.isEmpty)) {
+    (true, true, true) => appText.kDateOrderEnterDayMonthYear,
+    (true, true, false) => appText.kDateOrderEnterDayMonth,
+    (true, false, true) => appText.kDateOrderEnterDayYear,
+    (false, true, true) => appText.kDateOrderEnterMonthYear,
+    (true, false, false) => appText.kDateOrderEnterDay,
+    (false, true, false) => appText.kDateOrderEnterMonth,
+    (false, false, true) => appText.kDateOrderEnterYear,
+    (false, false, false) => null,
+  };
+  if (missing != null) return (date: null, error: missing);
   final di = int.tryParse(d), mi = int.tryParse(m), yi = int.tryParse(y);
-  if (yi == null || y.length != 4) return (date: null, error: 'Enter the year as 4 digits, e.g. 2027');
-  if (mi == null || mi < 1 || mi > 12) return (date: null, error: 'The month must be 01 to 12');
-  if (di == null || di < 1 || di > 31) return (date: null, error: 'The day must be 01 to 31');
+  if (yi == null || y.length != 4) return (date: null, error: appText.kDateOrderYearFourDigits);
+  if (mi == null || mi < 1 || mi > 12) return (date: null, error: appText.kDateOrderMonthRange);
+  if (di == null || di < 1 || di > 31) return (date: null, error: appText.kDateOrderDayRange);
   final date = realDate(yi, mi, di);
   if (date == null) {
-    final leap = mi == 2 && di == 29 ? ' ($yi is not a leap year)' : '';
-    return (date: null, error: '$di ${_monthsLong[mi - 1]} $yi is not a real date$leap');
+    return (
+      date: null,
+      error: mi == 2 && di == 29
+          ? appText.kDateOrderNotRealDateLeap('$di', _monthsLong[mi - 1], '$yi')
+          : appText.kDateOrderNotRealDate('$di', _monthsLong[mi - 1], '$yi'),
+    );
   }
   DateTime dayOf(DateTime t) => DateTime(t.year, t.month, t.day);
   final today = dayOf(now ?? DateTime.now());
@@ -260,7 +281,7 @@ DateBoxesCheck checkDateBoxes({
     return (
       date: null,
       error: beforeFirst ??
-          (f == today ? "The date can't be in the past" : "The date can't be before ${formatDateForUser(f, order: order)}"),
+          (f == today ? appText.kDateOrderNotInPast : appText.kDateOrderNotBefore(formatDateForUser(f, order: order))),
     );
   }
   if (lastDate != null && date.isAfter(dayOf(lastDate))) {
@@ -268,7 +289,7 @@ DateBoxesCheck checkDateBoxes({
     return (
       date: null,
       error: afterLast ??
-          (l == today ? "The date can't be in the future" : "The date can't be after ${formatDateForUser(l, order: order)}"),
+          (l == today ? appText.kDateOrderNotInFuture : appText.kDateOrderNotAfter(formatDateForUser(l, order: order))),
     );
   }
   return (date: date, error: null);

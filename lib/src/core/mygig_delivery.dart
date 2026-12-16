@@ -6,6 +6,7 @@
 // who pays, what is due at the door, the proof, and every line a return
 // needs before it starts. The server decides; these only explain.
 import 'mygig.dart';
+import '../l10n/l10n.dart' show appText;
 
 double _d(Object? v, [double fallback = 0]) =>
     v is num ? v.toDouble() : double.tryParse('${v ?? ''}') ?? fallback;
@@ -17,19 +18,25 @@ List<Object?> _l(Object? v) => v is List ? v : const [];
 DateTime? _t(Object? v) => DateTime.tryParse('${v ?? ''}')?.toLocal();
 
 /// The sizes, smallest first, with what fits each (the admin's hints).
-const mygigDeliverySizes = <(String, String, String)>[
-  ('small', 'Small', 'Envelope or small box, up to 5 kg'),
-  ('medium', 'Medium', 'Shoebox, up to 10 kg'),
-  ('large', 'Large', 'Carton, up to 30 kg'),
-  ('bulky', 'Bulky', 'Furniture, appliances, up to 300 kg'),
+List<(String, String, String)> get mygigDeliverySizes => [
+  ('small', appText.kMygigDeliverySmall, appText.kMygigDeliverySmallHint),
+  ('medium', appText.kMygigDeliveryMedium, appText.kMygigDeliveryMediumHint),
+  ('large', appText.kMygigDeliveryLarge, appText.kMygigDeliveryLargeHint),
+  ('bulky', appText.kMygigDeliveryBulky, appText.kMygigDeliveryBulkyHint),
 ];
 
-String mygigDeliverySizeName(String k) => mygigDeliverySizes.where((s) => s.$1 == k).firstOrNull?.$2 ?? 'Small';
+String mygigDeliverySizeName(String k) =>
+    mygigDeliverySizes.where((s) => s.$1 == k).firstOrNull?.$2 ?? appText.kMygigDeliverySmall;
 
 /// A driver's vehicle for deliveries.
-const mygigDeliveryVehicles = <(String, String)>[('bike', 'Motorbike'), ('car', 'Car'), ('van', 'Van')];
+List<(String, String)> get mygigDeliveryVehicles => [
+  ('bike', appText.kMygigDeliveryMotorbike),
+  ('car', appText.kMygigDeliveryCar),
+  ('van', appText.kMygigDeliveryVan),
+];
 
-String mygigDeliveryVehicleName(String k) => mygigDeliveryVehicles.where((v) => v.$1 == k).firstOrNull?.$2 ?? 'Car';
+String mygigDeliveryVehicleName(String k) =>
+    mygigDeliveryVehicles.where((v) => v.$1 == k).firstOrNull?.$2 ?? appText.kMygigDeliveryCar;
 
 /// The admin's delivery part of the myGiG settings (mygig_defaults on the server).
 class MygigDeliverySettings {
@@ -70,7 +77,10 @@ class MygigDeliverySettings {
   /// "needs a car or van".
   String needsText(String size) {
     final who = [for (final v in mygigDeliveryVehicles) if (sizeFits(size, v.$1)) v.$2.toLowerCase()];
-    return who.isEmpty ? 'not offered' : 'needs a ${who.join(' or ')}';
+    if (who.isEmpty) return appText.kMygigDeliveryNotOffered;
+    return who.length == 1
+        ? appText.kMygigDeliveryNeedsA(who.first)
+        : appText.kMygigDeliveryNeedsAOr(who.sublist(0, who.length - 1).join(appText.kMygigDeliveryOr), who.last);
   }
 }
 
@@ -185,14 +195,24 @@ class MygigDeliveryQuote {
 
   /// The price's lines, as the driver and the sender see them.
   List<(String, double)> lines({required String sizeKey, required double weight, required double freeKg}) => [
-    ('Delivery · $vehicleName · ${km.toStringAsFixed(1)} km${drops > 1 ? ' · $drops drop-offs' : ''}', fare),
-    if (size > 0) ('Size · ${mygigDeliverySizeName(sizeKey)}', size),
-    if (kg > 0) ('Weight over ${_trim(freeKg)} kg · ${_trim(weight)} kg', kg),
-    if (fragile > 0) ('Fragile handling', fragile),
-    if (extraDrops > 0) ('Extra drop-offs · ${drops - 1}', extraDrops),
-    ('Cover${coverUpTo > coverFree ? ' · ${_trim(coverPct)}% above ${mygigMoney(coverFree)}' : ''}', cover),
+    (
+      drops > 1
+          ? appText.kMygigDeliveryLineDeliveryDrops(vehicleName, km.toStringAsFixed(1), '$drops')
+          : appText.kMygigDeliveryLineDelivery(vehicleName, km.toStringAsFixed(1)),
+      fare,
+    ),
+    if (size > 0) (appText.kMygigDeliveryLineSize(mygigDeliverySizeName(sizeKey)), size),
+    if (kg > 0) (appText.kMygigDeliveryLineWeight(_trim(freeKg), _trim(weight)), kg),
+    if (fragile > 0) (appText.kMygigDeliveryLineFragile, fragile),
+    if (extraDrops > 0) (appText.kMygigDeliveryLineExtraDrops('${drops - 1}'), extraDrops),
+    (
+      coverUpTo > coverFree
+          ? appText.kMygigDeliveryLineCoverAbove(_trim(coverPct), mygigMoney(coverFree))
+          : appText.kMygigDeliveryLineCover,
+      cover,
+    ),
     if (showTax && tax > 0) (taxName, tax),
-    if (rounded > 0) ('Rounded up', rounded),
+    if (rounded > 0) (appText.kMygigDeliveryLineRounded, rounded),
   ];
 }
 
@@ -213,15 +233,15 @@ String? mygigParcelProblem({
   required bool noProhibited,
   List<String> offTypes = const [],
 }) {
-  if (type == null || !s.itemTypes.contains(type)) return 'Choose what is being sent.';
-  if (offTypes.contains(type)) return 'You don’t take ${type.toLowerCase()} (Delivery settings).';
-  if (!s.sizeFits(size, vehicle)) return 'Your ${vehicleName.toLowerCase()} can’t carry this size.';
+  if (type == null || !s.itemTypes.contains(type)) return appText.kMygigDeliveryChooseWhat;
+  if (offTypes.contains(type)) return appText.kMygigDeliveryNoType(type.toLowerCase());
+  if (!s.sizeFits(size, vehicle)) return appText.kMygigDeliveryCantCarry(vehicleName.toLowerCase());
   if (kg <= 0 || kg > s.maxKg(vehicle)) {
-    return 'Too heavy for your ${vehicleName.toLowerCase()} (up to ${_trim(s.maxKg(vehicle))} kg).';
+    return appText.kMygigDeliveryTooHeavy(vehicleName.toLowerCase(), _trim(s.maxKg(vehicle)));
   }
-  if (value > s.maxValue) return 'The declared value is over the ${mygigMoney(s.maxValue)} limit.';
-  if (photos == 0) return 'Take a photo of the item.';
-  if (!noProhibited) return 'The sender must confirm there are no prohibited items.';
+  if (value > s.maxValue) return appText.kMygigDeliveryValueOver(mygigMoney(s.maxValue));
+  if (photos == 0) return appText.kMygigDeliveryTakePhoto;
+  if (!noProhibited) return appText.kMygigDeliveryNoProhibited;
   return null;
 }
 
@@ -243,18 +263,18 @@ String? mygigRouteProblem({
   required List<MygigDropDraft> drops,
 }) {
   final typed = senderPhone.trim().isNotEmpty;
-  if (senderPhoneRequired && !mygigPhoneComplete(senderPhone)) return 'Enter the sender’s phone.';
-  if (typed && !mygigPhoneComplete(senderPhone)) return 'Finish the sender’s phone number, or clear it.';
-  if (sender.state == MygigLookupState.blocked) return 'You blocked this number.';
+  if (senderPhoneRequired && !mygigPhoneComplete(senderPhone)) return appText.kMygigDeliverySenderPhone;
+  if (typed && !mygigPhoneComplete(senderPhone)) return appText.kMygigDeliveryFinishSenderPhone;
+  if (sender.state == MygigLookupState.blocked) return appText.kMygigDeliveryBlockedNumber;
   if ((sender.needsName || !typed) && senderName.trim().isEmpty) {
-    return typed ? 'Enter the sender’s name: this number isn’t registered.' : 'Enter the sender’s name.';
+    return typed ? appText.kMygigDeliverySenderNameNotRegistered : appText.kMygigDeliverySenderName;
   }
   for (final (i, d) in drops.indexed) {
     final n = drops.length > 1 ? ' ${i + 1}' : '';
-    if (!d.placeSet) return 'Choose drop-off$n.';
-    if (!mygigPhoneComplete(d.phone)) return 'Enter the recipient’s phone for drop-off$n.';
-    if (d.lookup.state == MygigLookupState.blocked) return 'You blocked the number for drop-off$n.';
-    if (d.lookup.needsName && d.name.trim().isEmpty) return 'Enter the recipient’s name for drop-off$n.';
+    if (!d.placeSet) return appText.kMygigDeliveryChooseDrop(n);
+    if (!mygigPhoneComplete(d.phone)) return appText.kMygigDeliveryRecipientPhone(n);
+    if (d.lookup.state == MygigLookupState.blocked) return appText.kMygigDeliveryBlockedDrop(n);
+    if (d.lookup.needsName && d.name.trim().isEmpty) return appText.kMygigDeliveryRecipientName(n);
   }
   return null;
 }
@@ -275,19 +295,18 @@ List<MygigPay> mygigDeliveryPayOptions(MygigLookup l) => [
 
 /// May the recipient pay; else why not.
 String? mygigRecipientPaysNo({required MygigDeliverySettings s, required MygigDeliveryPrefs p, required MygigPay pay}) {
-  if (!p.takeRecipientPays) return 'You don’t take recipient pays (Delivery settings).';
-  if (!s.recipientPays) return 'get.ride has switched off recipient pays.';
-  if (pay == MygigPay.business) return 'A business account pays the delivery itself.';
+  if (!p.takeRecipientPays) return appText.kMygigDeliveryNoRecipientPays;
+  if (!s.recipientPays) return appText.kMygigDeliveryRecipientPaysOff;
+  if (pay == MygigPay.business) return appText.kMygigDeliveryBusinessPays;
   return null;
 }
 
 /// May the delivery have cash on delivery; else why not.
 String? mygigCodNo({required MygigDeliverySettings s, required MygigDeliveryPrefs p, required bool senderRegistered}) {
-  if (!p.takeCod) return 'You don’t take cash on delivery (Delivery settings).';
-  if (!s.codOn) return 'get.ride has switched off cash on delivery here.';
+  if (!p.takeCod) return appText.kMygigDeliveryNoCod;
+  if (!s.codOn) return appText.kMygigDeliveryCodOff;
   if (!senderRegistered) {
-    return 'Cash on delivery needs a registered sender: the money goes to their GET.wallet. '
-        'Nothing can be paid out to someone without the app.';
+    return appText.kMygigDeliveryCodRegistered;
   }
   return null;
 }
@@ -304,20 +323,21 @@ String? mygigDeliverySendProblem({
 }) {
   final problem = quote?.problem['message'];
   if (problem is String && problem.isNotEmpty) return problem;
-  if (quote == null) return 'Working out the price…';
-  if (codOn && codAmount <= 0) return 'Enter the amount to collect, or switch cash on delivery off.';
-  if (codOn && codAmount > codMax) return 'Cash on delivery is up to ${mygigMoney(codMax)}.';
-  if (!inApp && !hasPhone) return 'A sender without in-app payment pays a refundable deposit by link: enter their phone.';
-  if (way == null) return 'Choose how the sender accepts.';
+  if (quote == null) return appText.kMygigDeliveryWorkingOut;
+  if (codOn && codAmount <= 0) return appText.kMygigDeliveryCodAmount;
+  if (codOn && codAmount > codMax) return appText.kMygigDeliveryCodMax(mygigMoney(codMax));
+  if (!inApp && !hasPhone) return appText.kMygigDeliveryDepositPhone;
+  if (way == null) return appText.kMygigDeliveryChooseWay;
   return null;
 }
 
 /// The deposit, in words (the price step and the sender's page).
 String mygigDepositText(MygigDeliveryDeposit d) =>
-    'No app account to charge later, so a refundable deposit of ${mygigMoney(d.total)} is paid by link when the sender '
-    'accepts: return up to ${mygigMoney(d.ret)}, waiting up to ${_trim(d.waitMin)} min ${mygigMoney(d.wait)}'
-    '${d.fare > 0 ? ', the delivery fare ${mygigMoney(d.fare)} in case the recipient doesn’t pay' : ''}, and a '
-    '${mygigMoney(d.fee)} guarantee fee that isn’t refunded. The rest is refunded once it isn’t needed.';
+    d.fare > 0
+        ? appText.kMygigDeliveryDepositFare(mygigMoney(d.total), mygigMoney(d.ret), _trim(d.waitMin), mygigMoney(d.wait),
+            mygigMoney(d.fare), mygigMoney(d.fee))
+        : appText.kMygigDeliveryDeposit(mygigMoney(d.total), mygigMoney(d.ret), _trim(d.waitMin), mygigMoney(d.wait),
+            mygigMoney(d.fee));
 
 /// "If it comes back", as the sender reads it when they accept.
 String mygigComesBackText({
@@ -328,16 +348,21 @@ String mygigComesBackText({
   required int drops,
 }) {
   final dep = q.deposit;
-  final failed = 'Nobody there or refused: you pay ${mygigMoney(q.maxFail)} at most'
-      '${dep != null ? ', from the ${mygigMoney(dep.total)} deposit paid now and refunded when it’s delivered' : inApp ? ', from $payName only if it happens' : ''}.';
-  final asked = ' If ${drops > 1 ? 'a recipient asks' : 'the recipient asks'} to send it back: '
-      '${recipientPaysAsked ? 'they pay' : 'you pay'} the return fare first. You’ll be asked to acknowledge any return.';
-  return failed + asked;
+  final most = mygigMoney(q.maxFail);
+  final failed = dep != null
+      ? appText.kMygigDeliveryFailedDeposit(most, mygigMoney(dep.total))
+      : inApp
+      ? appText.kMygigDeliveryFailedInApp(most, payName)
+      : appText.kMygigDeliveryFailed(most);
+  final asked = drops > 1
+      ? (recipientPaysAsked ? appText.kMygigDeliveryAskedARecipientThey : appText.kMygigDeliveryAskedARecipientYou)
+      : (recipientPaysAsked ? appText.kMygigDeliveryAskedRecipientThey : appText.kMygigDeliveryAskedRecipientYou);
+  return '$failed $asked';
 }
 
 /// The sender's Accept button.
 String mygigDeliveryAcceptLabel({required double payNow, required double total}) =>
-    payNow > 0 ? 'Accept and pay ${mygigMoney(payNow)}' : 'Accept · ${mygigMoney(total)}';
+    payNow > 0 ? appText.kMygigDeliveryAcceptPay(mygigMoney(payNow)) : appText.kMygigDeliveryAccept(mygigMoney(total));
 
 /// What the sender pays by link when accepting: the fare (paying by link) and the deposit.
 double mygigDeliveryPayNow({required MygigDeliveryQuote q, required bool senderPays, required MygigPay pay}) =>
@@ -378,7 +403,9 @@ class MygigDeliveryDrop {
   String get proofText {
     final p = proof;
     if (p.isEmpty) return '';
-    return p['kind'] == 'code' ? 'Delivery code given' : 'Handed to ${p['name'] ?? 'the recipient'}, with a photo';
+    if (p['kind'] == 'code') return appText.kMygigDeliveryCodeGiven;
+    final name = p['name'];
+    return name == null ? appText.kMygigDeliveryHandedRecipient : appText.kMygigDeliveryHandedTo('$name');
   }
 }
 
@@ -428,21 +455,27 @@ List<MygigReturnLine> mygigReturnLines(MygigDeliveryReturn r,
     {required String sender, required String recipient, required String payName, required bool senderInApp}) {
   final c = r.checks;
   final pay = r.failed
-      ? (ok: true, title: 'Return fee ${mygigMoney(r.amount)}',
-         sub: r.method == 'app' ? 'Charged to $payName when it’s back' : 'From the sender’s return deposit')
+      ? (ok: true, title: appText.kMygigDeliveryReturnFee(mygigMoney(r.amount)),
+         sub: r.method == 'app' ? appText.kMygigDeliveryChargedTo(payName) : appText.kMygigDeliveryFromReturnDeposit)
       : r.payer == 'sender'
-      ? (ok: c.pay, title: '$sender pays ${mygigMoney(r.amount)}',
-         sub: c.pay ? 'Paid and acknowledged' : 'Waiting for them to accept and pay')
+      ? (ok: c.pay, title: appText.kMygigDeliveryPays(sender, mygigMoney(r.amount)),
+         sub: c.pay ? appText.kMygigDeliveryPaidAcknowledged : appText.kMygigDeliveryWaitingAcceptPay)
       : r.method == 'link'
-      ? (ok: c.pay, title: '$recipient pays ${mygigMoney(r.amount)} by link', sub: c.pay ? 'Paid on the link' : 'Waiting for the payment')
-      : (ok: c.pay, title: '$recipient pays ${mygigMoney(r.amount)} in cash',
-         sub: '${r.driverCash ? 'You confirmed it' : 'Confirm when you have it'} · '
-             '${r.recipientCashAck ? '$recipient confirmed it on the link' : 'waiting for $recipient to confirm on the link'}');
+      ? (ok: c.pay, title: appText.kMygigDeliveryPaysByLink(recipient, mygigMoney(r.amount)),
+         sub: c.pay ? appText.kMygigDeliveryPaidOnLink : appText.kMygigDeliveryWaitingPayment)
+      : (ok: c.pay, title: appText.kMygigDeliveryPaysInCash(recipient, mygigMoney(r.amount)),
+         sub: '${r.driverCash ? appText.kMygigDeliveryYouConfirmed : appText.kMygigDeliveryConfirmWhenHave} · '
+             '${r.recipientCashAck ? appText.kMygigDeliveryConfirmedOnLink(recipient) : appText.kMygigDeliveryWaitingConfirmLink(recipient)}');
   return [
     pay,
-    (ok: c.photo, title: 'Photo of the item now', sub: c.photo ? 'Saved with the return' : 'Shows its condition before it goes back'),
-    (ok: c.sender, title: '$sender acknowledges',
-     sub: c.sender ? 'They know it’s coming and have the return code' : senderInApp ? 'Asked in their app' : 'Asked on a WhatsApp / SMS link'),
+    (ok: c.photo, title: appText.kMygigDeliveryPhotoNow,
+     sub: c.photo ? appText.kMygigDeliverySavedWithReturn : appText.kMygigDeliveryShowsCondition),
+    (ok: c.sender, title: appText.kMygigDeliveryAcknowledges(sender),
+     sub: c.sender
+         ? appText.kMygigDeliveryKnowsComing
+         : senderInApp
+         ? appText.kMygigDeliveryAskedInApp
+         : appText.kMygigDeliveryAskedOnLink),
   ];
 }
 
@@ -517,25 +550,28 @@ class MygigDelivery {
 
   /// What still stops Start delivery, or null.
   String? get startProblem {
-    if (pickupPhotos < needPhotos) return 'Take ${needPhotos > 1 ? '$needPhotos photos' : 'a photo'} of the item first.';
-    if (!itemMatches || !sealed) return 'Check the item matches and write the seal code on it first.';
+    if (pickupPhotos < needPhotos) {
+      return needPhotos > 1 ? appText.kMygigDeliveryTakePhotosFirst('$needPhotos') : appText.kMygigDeliveryTakePhotoFirst;
+    }
+    if (!itemMatches || !sealed) return appText.kMygigDeliveryCheckSeal;
     final part = acceptPart;
     if (part != null) {
-      return 'The sender pays ${mygigMoney(_d(part['amount']))} by link first.';
+      return appText.kMygigDeliverySenderPaysLinkFirst(mygigMoney(_d(part['amount'])));
     }
-    if (senderCashDue) return 'Collect ${mygigMoney(total)} in cash from the sender first.';
+    if (senderCashDue) return appText.kMygigDeliveryCollectCashFirst(mygigMoney(total));
     return null;
   }
 
   /// Who pays the waiting at drop-off [d], in words.
   String waitLine(MygigDeliveryDrop d, double freeMin) {
-    final who = recipientPays && d.n == 1 && d.paidHow == null
-        ? 'added to what ${d.name} pays'
+    final min = _trim(freeMin);
+    return recipientPays && d.n == 1 && d.paidHow == null
+        ? appText.kMygigDeliveryWaitRecipient(min, d.name)
         : inApp
-        ? 'charged to ${mygigPayName(pay)}'
-        : 'paid from the sender’s deposit${waitLeft == null ? '' : ' (${mygigMoney(waitLeft!)} left)'}. When that is used up, '
-            'start a return: you’re never left waiting unpaid';
-    return 'Waiting after ${_trim(freeMin)} min: $who.';
+        ? appText.kMygigDeliveryWaitInApp(min, mygigPayName(pay))
+        : waitLeft == null
+        ? appText.kMygigDeliveryWaitDeposit(min)
+        : appText.kMygigDeliveryWaitDepositLeft(min, mygigMoney(waitLeft!));
   }
 
   /// The deposit can't pay any more waiting: time to start the return.
@@ -554,12 +590,12 @@ bool mygigProofOk({required String rule, required String code, required bool han
 
 /// What the hand-over still needs, in words, or null.
 String? mygigHandoverProblem({required MygigDeliveryDrop d, required String rule, required bool proofOk}) {
-  if (d.due > 0 && d.paidHow == null) return 'Collect the payment first.';
+  if (d.due > 0 && d.paidHow == null) return appText.kMygigDeliveryCollectFirst;
   if (proofOk) return null;
   return switch (rule) {
-    'photo' => 'Take the hand-over photo.',
-    'codeOrPhoto' => 'Enter the delivery code, or hand it to someone else with a photo.',
-    _ => 'Enter the delivery code.',
+    'photo' => appText.kMygigDeliveryHandoverPhoto,
+    'codeOrPhoto' => appText.kMygigDeliveryCodeOrPhoto,
+    _ => appText.kMygigDeliveryEnterCode,
   };
 }
 

@@ -6,6 +6,8 @@
 // Scheduled myGiG and the passenger's app show it.
 import 'mygig.dart' show mygigMoney;
 
+import '../l10n/l10n.dart' show appText;
+
 double _d(Object? v, [double fallback = 0]) =>
     v is num ? v.toDouble() : double.tryParse('${v ?? ''}') ?? fallback;
 int _i(Object? v, [int fallback = 0]) => v is num ? v.toInt() : int.tryParse('${v ?? ''}') ?? fallback;
@@ -24,20 +26,20 @@ enum MygigKind { trip, hourly, daily, weekly, monthly }
 extension MygigKindText on MygigKind {
   /// "Hourly hire".
   String get label => switch (this) {
-    MygigKind.trip => 'myGiG ride',
-    MygigKind.hourly => 'Hourly hire',
-    MygigKind.daily => 'Daily hire',
-    MygigKind.weekly => 'Weekly hire',
-    MygigKind.monthly => 'Monthly hire',
+    MygigKind.trip => appText.kMygigHireKindTrip,
+    MygigKind.hourly => appText.kMygigHireKindHourly,
+    MygigKind.daily => appText.kMygigHireKindDaily,
+    MygigKind.weekly => appText.kMygigHireKindWeekly,
+    MygigKind.monthly => appText.kMygigHireKindMonthly,
   };
 
   /// The chip: "Trip", "Hourly".
   String get chip => switch (this) {
-    MygigKind.trip => 'Trip',
-    MygigKind.hourly => 'Hourly',
-    MygigKind.daily => 'Daily',
-    MygigKind.weekly => 'Weekly',
-    MygigKind.monthly => 'Monthly',
+    MygigKind.trip => appText.kMygigHireChipTrip,
+    MygigKind.hourly => appText.kMygigHireChipHourly,
+    MygigKind.daily => appText.kMygigHireChipDaily,
+    MygigKind.weekly => appText.kMygigHireChipWeekly,
+    MygigKind.monthly => appText.kMygigHireChipMonthly,
   };
 
   bool get hire => this != MygigKind.trip;
@@ -86,7 +88,7 @@ class MygigHireRates {
 
   /// "RM40.00 an hour, RM350.00 a day, RM1900.00 a week, RM7200.00 a month".
   String get text =>
-      '${mygigMoney(hour)} an hour, ${mygigMoney(day)} a day, ${mygigMoney(week)} a week, ${mygigMoney(month)} a month';
+      appText.kMygigHireRatesText(mygigMoney(hour), mygigMoney(day), mygigMoney(week), mygigMoney(month));
 }
 
 /// The admin's settings for later bookings and hire by time where the
@@ -167,48 +169,55 @@ List<MygigKind> mygigKindsOn(MygigHireSettings s, MygigHirePrefs p) =>
 
 /// "30 min", "1 hour", "12 hours", "2 days" (as the server's mygig_lead_text).
 String mygigLeadText(int minutes) {
-  if (minutes < 60) return '$minutes min';
+  if (minutes < 60) return appText.kMygigHireLeadMin('$minutes');
   if (minutes < 1440 || minutes % 1440 != 0) {
     final h = minutes / 60;
     final n = h == h.roundToDouble() ? h.toStringAsFixed(0) : h.toStringAsFixed(1);
-    return minutes == 60 ? '1 hour' : '$n hours';
+    return minutes == 60 ? appText.kMygigHireLeadOneHour : appText.kMygigHireLeadHours(n);
   }
   final d = minutes ~/ 1440;
-  return d == 1 ? '1 day' : '$d days';
+  return d == 1 ? appText.kMygigHireLeadOneDay : appText.kMygigHireLeadDays('$d');
 }
 
 /// Mon..Sun, ISO numbers 1..7.
-const mygigWeekdayNames = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-const _months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+List<String> get mygigWeekdayNames => [
+  appText.kMygigHireDayMon, appText.kMygigHireDayTue, appText.kMygigHireDayWed, appText.kMygigHireDayThu, appText.kMygigHireDayFri, appText.kMygigHireDaySat, appText.kMygigHireDaySun,
+];
+List<String> get _months => [
+  appText.kMygigHireMonthJan, appText.kMygigHireMonthFeb, appText.kMygigHireMonthMar, appText.kMygigHireMonthApr, appText.kMygigHireMonthMay, appText.kMygigHireMonthJun, appText.kMygigHireMonthJul, appText.kMygigHireMonthAug, appText.kMygigHireMonthSep, appText.kMygigHireMonthOct, appText.kMygigHireMonthNov, appText.kMygigHireMonthDec,
+];
 
 /// "Mon to Fri", "Mon, Wed, Fri".
 String mygigWeekdaysText(List<int> days) {
   final d = [...days]..sort();
   if (d.length >= 3 && d.last - d.first == d.length - 1) {
-    return '${mygigWeekdayNames[d.first - 1]} to ${mygigWeekdayNames[d.last - 1]}';
+    final names = mygigWeekdayNames;
+    return appText.kMygigHireDayRange(names[d.first - 1], names[d.last - 1]);
   }
-  return d.map((x) => mygigWeekdayNames[(x - 1).clamp(0, 6)]).join(', ');
+  final names = mygigWeekdayNames;
+  return d.map((x) => names[(x - 1).clamp(0, 6)]).join(', ');
 }
 
 /// "6:30 pm".
 String mygigClock(int minuteOfDay) {
   final h = minuteOfDay ~/ 60, m = minuteOfDay % 60;
   final h12 = h % 12 == 0 ? 12 : h % 12;
-  return '$h12:${m.toString().padLeft(2, '0')} ${h < 12 ? 'am' : 'pm'}';
+  final time = '$h12:${m.toString().padLeft(2, '0')}';
+  return h < 12 ? appText.kMygigHireClockAm(time) : appText.kMygigHireClockPm(time);
 }
 
 /// "Mon 2 Nov" / "Today" / "Tomorrow" for [day] seen from [now].
 String mygigDayText(DateTime day, DateTime now) {
   final d = DateTime(day.year, day.month, day.day), n = DateTime(now.year, now.month, now.day);
   final diff = d.difference(n).inDays;
-  if (diff == 0) return 'Today';
-  if (diff == 1) return 'Tomorrow';
-  return '${mygigWeekdayNames[d.weekday - 1]} ${d.day} ${_months[d.month - 1]}';
+  if (diff == 0) return appText.kMygigHireToday;
+  if (diff == 1) return appText.kMygigHireTomorrow;
+  return appText.kMygigHireDayDate(mygigWeekdayNames[d.weekday - 1], '${d.day}', _months[d.month - 1]);
 }
 
 /// "Today, 6:30 pm".
 String mygigWhenText(DateTime at, DateTime now) =>
-    '${mygigDayText(at, now)}, ${mygigClock(at.hour * 60 + at.minute)}';
+    appText.kMygigHireWhen(mygigDayText(at, now), mygigClock(at.hour * 60 + at.minute));
 
 /// The start times the driver picks from, every 15 minutes.
 List<int> get mygigTimeChoices => [for (var m = 0; m < 24 * 60; m += 15) m];
@@ -281,13 +290,17 @@ class MygigBookingChoice {
 
   /// "Daily hire · 2 days, 10 h a day".
   String get whatText => switch (kind) {
-    MygigKind.trip => 'myGiG ride',
-    MygigKind.hourly => 'Hourly hire · ${_h(hours)} hours',
-    MygigKind.daily => 'Daily hire · $days day${days == 1 ? '' : 's'}, ${_h(hoursPerDay)} h a day',
-    MygigKind.weekly =>
-      'Weekly hire · $periods week${periods == 1 ? '' : 's'}, ${mygigWeekdaysText(weekdays)}, ${_h(hoursPerDay)} h a day',
-    MygigKind.monthly =>
-      'Monthly hire · $periods month${periods == 1 ? '' : 's'}, ${mygigWeekdaysText(weekdays)}, ${_h(hoursPerDay)} h a day',
+    MygigKind.trip => appText.kMygigHireKindTrip,
+    MygigKind.hourly => appText.kMygigHireWhatHourly(_h(hours)),
+    MygigKind.daily => days == 1
+        ? appText.kMygigHireWhatDailyOne('$days', _h(hoursPerDay))
+        : appText.kMygigHireWhatDailyMany('$days', _h(hoursPerDay)),
+    MygigKind.weekly => periods == 1
+        ? appText.kMygigHireWhatWeeklyOne('$periods', mygigWeekdaysText(weekdays), _h(hoursPerDay))
+        : appText.kMygigHireWhatWeeklyMany('$periods', mygigWeekdaysText(weekdays), _h(hoursPerDay)),
+    MygigKind.monthly => periods == 1
+        ? appText.kMygigHireWhatMonthlyOne('$periods', mygigWeekdaysText(weekdays), _h(hoursPerDay))
+        : appText.kMygigHireWhatMonthlyMany('$periods', mygigWeekdaysText(weekdays), _h(hoursPerDay)),
   };
 }
 
@@ -296,22 +309,21 @@ String _h(double v) => v == v.roundToDouble() ? v.toStringAsFixed(0) : v.toStrin
 /// Why the booking's time can't be (the server's words), or null.
 String? mygigWhenProblem(MygigBookingChoice c, MygigHireSettings s, DateTime now) {
   if (!c.isLater) return null;
-  if (!s.laterEnabled) return 'Bookings for later aren’t offered here.';
+  if (!s.laterEnabled) return appText.kMygigHireLaterOff;
   final at = c.at;
-  if (at == null) return 'Choose the start date and time.';
-  if (!at.isAfter(now)) return 'That time has passed. Choose a later time.';
+  if (at == null) return appText.kMygigHireChooseStart;
+  if (!at.isAfter(now)) return appText.kMygigHireTimePassed;
   final lead = s.leadMin(c.kind);
   if (at.isBefore(now.add(Duration(minutes: lead)))) {
-    return '${c.kind == MygigKind.trip ? 'A later ride' : c.kind.label} must start at least ${mygigLeadText(lead)} from now.';
+    return appText.kMygigHireMustStartLead(c.kind == MygigKind.trip ? appText.kMygigHireALaterRide : c.kind.label, mygigLeadText(lead));
   }
-  if (at.isAfter(now.add(Duration(days: s.aheadDays)))) return 'Bookings go up to ${s.aheadDays} days ahead.';
+  if (at.isAfter(now.add(Duration(days: s.aheadDays)))) return appText.kMygigHireAheadDays('${s.aheadDays}');
   return null;
 }
 
 /// "Later rides must be booked at least 30 min ahead (set by get.ride)."
 String mygigLeadNote(MygigKind k, MygigHireSettings s) =>
-    '${k == MygigKind.trip ? 'Later rides' : k.label} must be booked at least ${mygigLeadText(s.leadMin(k))} ahead '
-    '(set by get.ride). Saved in your Scheduled myGiG. You both get a reminder before.';
+    appText.kMygigHireLeadNote(k == MygigKind.trip ? appText.kMygigHireLaterRides : k.label, mygigLeadText(s.leadMin(k)));
 
 /// How a booking is paid (mygig_booking_plan).
 enum MygigPlanKind { now, start, linkFirst, deposit, full, business }
@@ -351,7 +363,7 @@ MygigPlan mygigPlanFor(MygigBookingChoice c, String pay, {required bool register
         : MygigPlan(kind: MygigPlanKind.linkFirst, payNow: total, payNowByLink: true);
   }
   final problem = !inApp && s.nonApp == 'no'
-      ? '${c.kind.label} needs a registered passenger paying in the app (set by get.ride).'
+      ? appText.kMygigHireNeedsRegistered(c.kind.label)
       : null;
   if (c.kind == MygigKind.daily) {
     final dep = _cents(total * s.depositPct / 100);
@@ -363,45 +375,51 @@ MygigPlan mygigPlanFor(MygigBookingChoice c, String pay, {required bool register
 
 /// The payment box on the trip details: {title, body}.
 ({String title, String body}) mygigPlanText(MygigBookingChoice c, MygigPlan p, MygigHireSettings s,
-    {required String payName, String? business, String balanceHow = 'cash or by link'}) {
-  final kept = c.kind == MygigKind.daily ? 'deposit' : 'payment';
-  final cancel = 'Free to cancel until ${_h(s.freeCancelHours(c.kind))} h before the start; after that the $kept is kept.';
+    {required String payName, String? business, String? balanceHow}) {
+  final how = balanceHow ?? appText.kMygigHireCashOrLink;
+  final cancel = c.kind == MygigKind.daily
+      ? appText.kMygigHireCancelDeposit(_h(s.freeCancelHours(c.kind)))
+      : appText.kMygigHireCancelPayment(_h(s.freeCancelHours(c.kind)));
   switch (p.kind) {
     case MygigPlanKind.now:
       return (
-        title: 'Paid as a myGiG ride',
-        body: 'Overtime and extra km are added at the end, with tolls and parking. Nothing can be charged after the fact '
-            'to a passenger without in-app payment, so they pay before the trip ends.',
+        title: appText.kMygigHirePaidAsRideTitle,
+        body: appText.kMygigHirePlanNowBody,
       );
     case MygigPlanKind.business:
-      return (title: 'On ${business ?? 'the business account'}’s monthly invoice', body: 'Nothing to pay now. $cancel');
+      return (
+        title: appText.kMygigHirePlanBusinessTitle(business ?? appText.kMygigHireTheBusinessAccount),
+        body: appText.kMygigHirePlanBusinessBody(cancel),
+      );
     case MygigPlanKind.start:
-      return (title: 'Charged when you start', body: 'From $payName, when you start the ${c.kind == MygigKind.trip ? 'ride' : 'hire'}. $cancel');
+      return (
+        title: appText.kMygigHirePlanStartTitle,
+        body: c.kind == MygigKind.trip
+            ? appText.kMygigHirePlanStartBodyRide(payName, cancel)
+            : appText.kMygigHirePlanStartBodyHire(payName, cancel),
+      );
     case MygigPlanKind.linkFirst:
       return (
-        title: '${mygigMoney(p.payNow)} by link to confirm',
-        body: 'Nothing can be charged later without in-app payment, so the booking is confirmed once this is paid '
-            '(card, FPX or DuitNow). $cancel',
+        title: appText.kMygigHirePlanLinkTitle(mygigMoney(p.payNow)),
+        body: appText.kMygigHirePlanLinkBody(cancel),
       );
     case MygigPlanKind.deposit:
       return p.payNowByLink
           ? (
-              title: 'Deposit ${mygigMoney(p.payNow)} by link to confirm',
-              body: 'Nothing can be charged later, so the booking is confirmed once the deposit is paid (card, FPX or '
-                  'DuitNow). The balance ${mygigMoney(p.balance)} is paid before day 1 starts, $balanceHow. $cancel',
+              title: appText.kMygigHirePlanDepositLinkTitle(mygigMoney(p.payNow)),
+              body: appText.kMygigHirePlanDepositLinkBody(mygigMoney(p.balance), how, cancel),
             )
           : (
-              title: 'Deposit ${mygigMoney(p.payNow)} (${_h(s.depositPct)}%) when they accept',
-              body: 'From $payName. The balance ${mygigMoney(p.balance)} is charged before day 1 starts. $cancel',
+              title: appText.kMygigHirePlanDepositAppTitle(mygigMoney(p.payNow), _h(s.depositPct)),
+              body: appText.kMygigHirePlanDepositAppBody(payName, mygigMoney(p.balance), cancel),
             );
     case MygigPlanKind.full:
       return p.payNowByLink
           ? (
-              title: '${mygigMoney(p.payNow)} in full by link to confirm',
-              body: 'Nothing can be charged later, so the booking is confirmed once this is paid (card, FPX or DuitNow). '
-                  '$cancel',
+              title: appText.kMygigHirePlanFullLinkTitle(mygigMoney(p.payNow)),
+              body: appText.kMygigHirePlanFullLinkBody(cancel),
             )
-          : (title: '${mygigMoney(p.payNow)} in full when they accept', body: 'From $payName. $cancel');
+          : (title: appText.kMygigHirePlanFullAppTitle(mygigMoney(p.payNow)), body: appText.kMygigHirePlanFromBody(payName, cancel));
   }
 }
 
@@ -438,8 +456,8 @@ class MygigBooking {
   double get lateFee => _d(raw['lateFee']);
   Map<String, dynamic> get trip => _m(raw['trip']);
   bool get directed => _b(trip['directed']);
-  String get pickupName => '${_m(trip['pickup'])['name'] ?? 'the pickup'}';
-  String get dropName => '${_m(trip['drop'])['name'] ?? 'the drop-off'}';
+  String get pickupName => '${_m(trip['pickup'])['name'] ?? appText.kMygigHireThePickup}';
+  String get dropName => '${_m(trip['drop'])['name'] ?? appText.kMygigHireTheDropOff}';
   double get hoursPerDay => _d(raw['hoursPerDay'], 10);
   double get hours => _d(raw['hours'], 0);
   List<int> get weekdays => [for (final w in (raw['weekdays'] is List ? raw['weekdays'] as List : const [])) _i(w)];
@@ -450,7 +468,7 @@ class MygigBooking {
   String? get dayText => _s(raw['dayText']);
   String? get rideId => _s(raw['rideId']);
   String? get rideStatus => _s(raw['rideStatus']);
-  String get name => _s(raw['name']) ?? 'myGiG passenger';
+  String get name => _s(raw['name']) ?? appText.kMygigHirePassenger;
   String? get phone => _s(raw['phone']);
   bool get registered => _b(raw['registered']);
   Map<String, dynamic> get driver => _m(raw['driver']);
@@ -460,29 +478,31 @@ class MygigBooking {
 
   /// "To Sentral" / "Weekly hire · Mon to Fri, 10 h a day".
   String get whatText => switch (kind) {
-    MygigKind.trip => 'To $dropName',
-    MygigKind.hourly => 'Hourly hire · ${_h(hours)} hours${directed ? ', as directed' : ''}',
-    MygigKind.daily => 'Daily hire · $days day${days == 1 ? '' : 's'}, ${_h(hoursPerDay)} h a day',
-    _ => '$title · ${mygigWeekdaysText(weekdays)}, ${_h(hoursPerDay)} h a day',
+    MygigKind.trip => appText.kMygigHireTo(dropName),
+    MygigKind.hourly => directed ? appText.kMygigHireWhatHourlyDirected(_h(hours)) : appText.kMygigHireWhatHourly(_h(hours)),
+    MygigKind.daily => days == 1
+        ? appText.kMygigHireWhatDailyOne('$days', _h(hoursPerDay))
+        : appText.kMygigHireWhatDailyMany('$days', _h(hoursPerDay)),
+    _ => appText.kMygigHireWhatPeriodic(title, mygigWeekdaysText(weekdays), _h(hoursPerDay)),
   };
 
   /// What is paid, for the driver's card: "RM120.00 paid by link".
   String get payText {
-    if (plan == 'business') return 'Monthly invoice';
-    if (awaitingPayment) return 'Waiting for ${mygigMoney(linkOwed)} by link';
-    if (paid >= price - 0.005 && price > 0) return '${mygigMoney(paid)} paid';
-    if (paid > 0) return '${mygigMoney(paid)} paid, ${mygigMoney(due)} before day 1';
-    if (plan == 'start') return 'Charged when the ride starts';
-    return 'Pays ${mygigMoney(due)} before it starts';
+    if (plan == 'business') return appText.kMygigHirePayInvoice;
+    if (awaitingPayment) return appText.kMygigHirePayWaitingLink(mygigMoney(linkOwed));
+    if (paid >= price - 0.005 && price > 0) return appText.kMygigHirePayPaid(mygigMoney(paid));
+    if (paid > 0) return appText.kMygigHirePayPaidDue(mygigMoney(paid), mygigMoney(due));
+    if (plan == 'start') return appText.kMygigHirePayAtStart;
+    return appText.kMygigHirePayBeforeStart(mygigMoney(due));
   }
 
   /// "Free to cancel until Sun 1 Nov, 8:00 am" / "A late cancel keeps RM105.00".
   String cancelText(DateTime now) {
     final until = freeCancelUntil;
-    if (until != null && now.isBefore(until)) return 'Free to cancel until ${mygigWhenText(until, now)}';
-    if (keepIfCancelled > 0) return 'Cancelling now keeps ${mygigMoney(keepIfCancelled)} for the driver';
-    if (lateFee > 0) return 'Cancelling now costs a ${mygigMoney(lateFee)} cancellation fee';
-    return 'Cancelling now is free';
+    if (until != null && now.isBefore(until)) return appText.kMygigHireFreeCancelUntil(mygigWhenText(until, now));
+    if (keepIfCancelled > 0) return appText.kMygigHireCancelKeeps(mygigMoney(keepIfCancelled));
+    if (lateFee > 0) return appText.kMygigHireCancelFee(mygigMoney(lateFee));
+    return appText.kMygigHireCancelFree;
   }
 
   /// "Ends · Mon 2 Nov, 6:00 pm" etc. for the start line.
@@ -490,12 +510,12 @@ class MygigBooking {
 
   /// The status, in words.
   String get statusText => switch (status) {
-    'awaiting_payment' => 'Waiting for payment',
-    'booked' => 'Booked',
-    'in_progress' => 'Going',
-    'completed' => 'Done',
-    'cancelled' => 'Cancelled',
-    'expired' => 'Ended',
+    'awaiting_payment' => appText.kMygigHireStatusAwaitingPayment,
+    'booked' => appText.kMygigHireStatusBooked,
+    'in_progress' => appText.kMygigHireStatusInProgress,
+    'completed' => appText.kMygigHireStatusCompleted,
+    'cancelled' => appText.kMygigHireStatusCancelled,
+    'expired' => appText.kMygigHireStatusExpired,
     _ => status,
   };
 }
@@ -514,12 +534,14 @@ List<MygigBooking> mygigBookingsFrom(Object? v) => [
   required double overtimeRate,
   required DateTime now,
 }) {
-  if (startedAt == null) return (usedMin: 0, overtimeMin: 0, overtime: 0, used: '0 h');
+  if (startedAt == null) return (usedMin: 0, overtimeMin: 0, overtime: 0, used: appText.kMygigHireUsedHours('0'));
   final used = now.difference(startedAt).inMinutes.clamp(0, 100000);
   final over = used - (hours * 60).round();
   final step = stepMin < 1 ? 30 : stepMin;
   final overMin = over <= 0 ? 0 : ((over + step - 1) ~/ step) * step;
-  final text = '${used ~/ 60} h${used % 60 == 0 ? '' : ' ${used % 60} min'}';
+  final text = used % 60 == 0
+      ? appText.kMygigHireUsedHours('${used ~/ 60}')
+      : appText.kMygigHireUsedHoursMin('${used ~/ 60}', '${used % 60}');
   return (usedMin: used, overtimeMin: overMin, overtime: _cents(overMin / 60 * overtimeRate), used: text);
 }
 
@@ -543,13 +565,15 @@ String mygigBookedText({required String name, required Map<String, dynamic> book
   final payNow = _d(booking['payNow']);
   final paid = switch ('${booking['plan'] ?? ''}') {
     _ when status == 'awaiting_payment' || booking['payNowBy'] == 'link' =>
-      'It is confirmed once they pay ${mygigMoney(payNow)} by link (sent to their phone).',
-    'deposit' => '${mygigMoney(payNow)} paid now as the deposit.',
-    'full' => '${mygigMoney(payNow)} paid now.',
-    'business' => 'On the business account’s monthly invoice.',
-    'start' => 'Charged in the app when you start.',
-    _ => 'Paid as a myGiG ride.',
+      appText.kMygigHireBookedPaidLink(mygigMoney(payNow)),
+    'deposit' => appText.kMygigHireBookedPaidDeposit(mygigMoney(payNow)),
+    'full' => appText.kMygigHireBookedPaidFull(mygigMoney(payNow)),
+    'business' => appText.kMygigHireBookedPaidBusiness,
+    'start' => appText.kMygigHireBookedPaidStart,
+    _ => appText.kMygigHireBookedPaidRide,
   };
-  return '$name · ${kind == MygigKind.trip ? 'myGiG ride' : kind.label}${at == null ? '' : ' from ${mygigWhenText(at, now)}'}, '
-      '${mygigMoney(total)}. $paid It is in your Scheduled myGiG, and you both get a reminder before.';
+  final what = kind == MygigKind.trip ? appText.kMygigHireKindTrip : kind.label;
+  return at == null
+      ? appText.kMygigHireBookedText(name, what, mygigMoney(total), paid)
+      : appText.kMygigHireBookedTextFrom(name, what, mygigWhenText(at, now), mygigMoney(total), paid);
 }

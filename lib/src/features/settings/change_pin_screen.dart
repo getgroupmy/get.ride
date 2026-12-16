@@ -6,6 +6,7 @@ import '../../core/pin_change.dart';
 import '../../providers.dart';
 import '../../widgets/common.dart';
 import '../../widgets/page_style_host.dart';
+import '../../l10n/l10n.dart';
 
 /// Whether the signed-in account has a PIN yet. When it can't be told the
 /// answer is yes: the screen then asks for the current PIN, and "Forgot
@@ -137,7 +138,7 @@ class _ChangePinFlowState extends ConsumerState<_ChangePinFlow> {
         final problem = newPinProblem(_new ?? '', code, current: _current);
         if (problem != null) {
           // Expo: a mismatch is typed again; a PIN that isn't new is chosen again.
-          _go(problem.startsWith('PINs do not match') ? PinChangeStep.confirm : PinChangeStep.create, error: problem);
+          _go(problem == appText.kPinChangeMismatch ? PinChangeStep.confirm : PinChangeStep.create, error: problem);
           return;
         }
         // The current PIN proves it's them; after "Forgot PIN?" the SMS
@@ -150,7 +151,7 @@ class _ChangePinFlowState extends ConsumerState<_ChangePinFlow> {
   Future<void> _forgot() => _run(() async {
     final auth = ref.read(authRepositoryProvider);
     final phone = auth.currentPhone;
-    if (phone == null) throw StateError('Sign in again to reset your PIN.');
+    if (phone == null) throw StateError(context.t.setChangePinScreenSignInAgain);
     await auth.sendOtp(phone, createUser: false);
     if (mounted) _go(PinChangeStep.code);
   });
@@ -158,7 +159,7 @@ class _ChangePinFlowState extends ConsumerState<_ChangePinFlow> {
   Future<void> _resend() => _run(() async {
     final auth = ref.read(authRepositoryProvider);
     await auth.sendOtp(auth.currentPhone ?? '', createUser: false);
-    if (mounted) showInfo(context, 'Code sent');
+    if (mounted) showInfo(context, context.t.setChangePinScreenCodeSent);
   });
 
   Future<void> _done(bool synced) async {
@@ -170,14 +171,14 @@ class _ChangePinFlowState extends ConsumerState<_ChangePinFlow> {
         return AlertDialog(
           key: const ValueKey('pin-updated'),
           icon: Icon(Icons.check_circle, color: t.colorScheme.primary, size: 48),
-          title: Text(widget.hasPin ? 'New PIN Has Been Updated' : 'Your PIN Has Been Set'),
+          title: Text(widget.hasPin ? c.t.setChangePinScreenUpdated : c.t.setChangePinScreenSet),
           content: Text(
             synced
-                ? 'Use it the next time you sign in.'
-                : 'Use it the next time you sign in. We may text you a code once to confirm it\'s you.',
+                ? c.t.setChangePinScreenUseNextTime
+                : c.t.setChangePinScreenUseNextTimeMayText,
             textAlign: TextAlign.center,
           ),
-          actions: [FilledButton(onPressed: () => Navigator.pop(c), child: const Text('Close'))],
+          actions: [FilledButton(onPressed: () => Navigator.pop(c), child: Text(c.t.setChangePinScreenClose))],
         );
       },
     );
@@ -203,7 +204,7 @@ class _ChangePinFlowState extends ConsumerState<_ChangePinFlow> {
       },
       child: Scaffold(
         appBar: AppBar(
-          title: Text(widget.hasPin ? 'Change PIN' : 'Set PIN'),
+          title: Text(widget.hasPin ? context.t.setChangePinScreenChangeTitle : context.t.setChangePinScreenSetTitle),
           leading: BackButton(onPressed: _busy ? null : _back),
         ),
         body: SingleChildScrollView(
@@ -269,7 +270,7 @@ class _ChangePinFlowState extends ConsumerState<_ChangePinFlow> {
                       key: const ValueKey('pin-forgot'),
                       onPressed: _busy ? null : _forgot,
                       icon: const Icon(Icons.sms_outlined),
-                      label: const Text('Forgot PIN? Verify by SMS'),
+                      label: Text(context.t.setChangePinScreenForgot),
                     ),
                   ),
                 if (_step == PinChangeStep.code)
@@ -278,7 +279,7 @@ class _ChangePinFlowState extends ConsumerState<_ChangePinFlow> {
                       key: const ValueKey('pin-resend'),
                       onPressed: _busy ? null : _resend,
                       icon: const Icon(Icons.refresh),
-                      label: const Text('Resend code'),
+                      label: Text(context.t.setChangePinScreenResend),
                     ),
                   ),
               ],

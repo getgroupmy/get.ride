@@ -9,6 +9,7 @@ import 'dart:math' as math;
 import 'package:intl/intl.dart';
 
 import 'multi_day_hire.dart' show multiHireRefusalText;
+import '../l10n/l10n.dart' show appText;
 
 /// The only package today; daily, weekly and monthly come later.
 const hirePackageHourly = 'hourly';
@@ -259,26 +260,26 @@ class HireQuote {
 /// "4 hr", "1.5 hr".
 String hireHoursText(num h) {
   final v = h.toDouble();
-  return '${v == v.roundToDouble() ? v.round() : v.toStringAsFixed(1)} hr';
+  return appText.kHourlyHireHours('${v == v.roundToDouble() ? v.round() : v.toStringAsFixed(1)}');
 }
 
 /// "30 min", "1 hr", "1 hr 30 min".
 String hireMinutesText(int minutes) {
-  if (minutes < 60) return '$minutes min';
+  if (minutes < 60) return appText.kHourlyHireMinutes('$minutes');
   final h = minutes ~/ 60, m = minutes % 60;
-  return m == 0 ? '$h hr' : '$h hr $m min';
+  return m == 0 ? appText.kHourlyHireHours('$h') : appText.kHourlyHireHoursMinutes('$h', '$m');
 }
 
 /// "Hourly hire · 4 hr".
-String hireTitle(num hours) => 'Hourly hire · ${hireHoursText(hours)}';
+String hireTitle(num hours) => appText.kHourlyHireTitle(hireHoursText(hours));
 
 /// The card's line under a hire price: "RM 40 / hr · 60 km included".
 String hireRateLine(HireQuote q, String Function(double) money) =>
-    '${money(q.rate ?? 0)} / hr · ${_km(q.kmIncluded)} km included';
+    appText.kHourlyHireRateLine(money(q.rate ?? 0), _km(q.kmIncluded));
 
 /// What isn't in the price: "Overtime RM 50 / hr, extra km RM 1.20 / km, fuel included".
 String hireTermsLine(HireQuote q, String Function(double) money) =>
-    'Overtime ${money(q.overtimePerHour)} / hr, extra km ${money(q.extraKm)} / km, fuel included';
+    appText.kHourlyHireTermsLine(money(q.overtimePerHour), money(q.extraKm));
 
 String _km(double km) => km == km.roundToDouble() ? '${km.round()}' : km.toStringAsFixed(1);
 
@@ -411,7 +412,7 @@ class RideHire {
 
   /// "Hourly hire · 4 hr", or "Daily hire · day 2 of 3".
   String get heading => isDay
-      ? '${title ?? 'Hire'} · day $dayNo of ${days ?? dayNo}'
+      ? appText.kHourlyHireDayHeading(title ?? appText.kHourlyHireHire, '$dayNo', '${days ?? dayNo}')
       : hireTitle(hours);
 
   bool get started => startedAt != null;
@@ -426,7 +427,7 @@ class RideHire {
   int usedMinutes(DateTime now) => startedAt == null ? 0 : math.max(0, now.difference(startedAt!).inMinutes);
 
   /// "1 hr 20 min of 4 hr".
-  String usedText(DateTime now) => '${hireMinutesText(usedMinutes(now))} of ${hireMinutesText(totalMinutes)}';
+  String usedText(DateTime now) => appText.kHourlyHireUsedOf(hireMinutesText(usedMinutes(now)), hireMinutesText(totalMinutes));
 
   /// What an extension of [minutes] costs (rounded up to the step).
   double extensionAmount(int minutes) => hireOvertimeAmount(minutes, stepMinutes, overtimeRate);
@@ -467,10 +468,20 @@ class RideHire {
   }
 
   /// The hire's lines for a receipt: the settled ones, else the booked hours.
-  List<HireLine> lines(double fare) =>
-      settledLines.isNotEmpty
-          ? settledLines
-          : [(label: isDay ? heading : 'Hourly hire ${hireHoursText(hours)}', amount: fare)];
+  /// In English when [english] is (the receipt's PDF, drawn with a
+  /// Latin-only font).
+  List<HireLine> lines(double fare, {bool english = false}) {
+    if (settledLines.isNotEmpty) return settledLines;
+    if (!english) return [(label: isDay ? heading : appText.kHourlyHireLine(hireHoursText(hours)), amount: fare)];
+    final h = hours;
+    final hrs = '${h == h.roundToDouble() ? h.round() : h.toStringAsFixed(1)} hr';
+    return [
+      (
+        label: isDay ? '${title ?? 'Hire'} · day $dayNo of ${days ?? dayNo}' : 'Hourly hire $hrs',
+        amount: fare,
+      ),
+    ];
+  }
 }
 
 /// "9:00 am".
@@ -479,30 +490,30 @@ String hireClock(DateTime t) => DateFormat('h:mm a').format(t.toLocal()).toLower
 /// "Hourly hire · 4 hr, 9:00 am to 1:00 pm" for a booking at [pickup].
 String hireSpanText(num hours, DateTime pickup, [String Function(DateTime) time = hireClock]) {
   final end = pickup.add(Duration(minutes: (hours * 60).round()));
-  return '${hireTitle(hours)}, ${time(pickup)} to ${time(end)}';
+  return appText.kHourlyHireSpan(hireTitle(hours), time(pickup), time(end));
 }
 
 /// What the rider reads when the server refuses a hire (its HIRE_* code).
 String? hireRefusalText(String? message) {
   final m = message ?? '';
-  const codes = {
-    'HIRE_OFF': 'Hiring a driver by the hour is not available.',
-    'HIRE_SERVICE_OFF': "This vehicle can't be hired by the hour here. Choose another.",
-    'HIRE_NO_RATE': 'This vehicle has no hourly price here yet. Choose another.',
-    'HIRE_HOURS': 'Choose a number of hours within the range shown.',
-    'HIRE_CASH': 'Hourly hire is paid in the app. Choose GET.wallet.',
-    'HIRE_NOW_OFF': 'Hourly hire can only be booked for later.',
-    'HIRE_LATER_OFF': "Hourly hire can't be booked for later.",
-    'HIRE_BUSINESS': "This hire can't be charged to a business account.",
-    'HIRE_BALANCE': 'Top up your GET.wallet: the hire price is held until the hire ends.',
-    'HIRE_EXTEND_PENDING': 'An extension is already waiting for an answer.',
-    'HIRE_EXTEND_GONE': 'This extension was already answered.',
-    'HIRE_EXTEND_CHOICE': 'Choose one of the times offered.',
-    'HIRE_NOT_ON': 'This hire is not on the go.',
-    'HIRE_KM': 'Enter the km driven (0 to 5000).',
-    'HIRE_DRIVER_OFF': 'Turn on "Take hourly hire" in your preferences to take hourly hires.',
-    'HIRE_FIXED_FARE': 'Hourly hire is at a fixed price.',
-    'HIRE_END_USE': 'Use End hire to finish an hourly hire.',
+  final codes = {
+    'HIRE_OFF': appText.kHourlyHireErrOff,
+    'HIRE_SERVICE_OFF': appText.kHourlyHireErrServiceOff,
+    'HIRE_NO_RATE': appText.kHourlyHireErrNoRate,
+    'HIRE_HOURS': appText.kHourlyHireErrHours,
+    'HIRE_CASH': appText.kHourlyHireErrCash,
+    'HIRE_NOW_OFF': appText.kHourlyHireErrNowOff,
+    'HIRE_LATER_OFF': appText.kHourlyHireErrLaterOff,
+    'HIRE_BUSINESS': appText.kHourlyHireErrBusiness,
+    'HIRE_BALANCE': appText.kHourlyHireErrBalance,
+    'HIRE_EXTEND_PENDING': appText.kHourlyHireErrExtendPending,
+    'HIRE_EXTEND_GONE': appText.kHourlyHireErrExtendGone,
+    'HIRE_EXTEND_CHOICE': appText.kHourlyHireErrExtendChoice,
+    'HIRE_NOT_ON': appText.kHourlyHireErrNotOn,
+    'HIRE_KM': appText.kHourlyHireErrKm,
+    'HIRE_DRIVER_OFF': appText.kHourlyHireErrDriverOff,
+    'HIRE_FIXED_FARE': appText.kHourlyHireErrFixedFare,
+    'HIRE_END_USE': appText.kHourlyHireErrEndUse,
   };
   for (final e in codes.entries) {
     if (m.contains(e.key)) return e.value;
@@ -512,9 +523,9 @@ String? hireRefusalText(String? message) {
 
 /// What the rider pays if they end now, in plain words.
 String hireEarlyEndText(HireEarlyEndPays pays, double minHours) => switch (pays) {
-  HireEarlyEndPays.booked => 'Ending early still pays the hours booked.',
-  HireEarlyEndPays.minimum => 'Ending early pays the hours used, at least ${hireHoursText(minHours)}.',
-  HireEarlyEndPays.used => 'Ending early pays the hours used.',
+  HireEarlyEndPays.booked => appText.kHourlyHireEarlyEndBooked,
+  HireEarlyEndPays.minimum => appText.kHourlyHireEarlyEndMinimum(hireHoursText(minHours)),
+  HireEarlyEndPays.used => appText.kHourlyHireEarlyEndUsed,
 };
 
 /// The hire on an admin's ride details: the package and hours, the rates,

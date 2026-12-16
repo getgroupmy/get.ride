@@ -345,7 +345,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get gigDelAnotherPlace => '其他地点';
 
   @override
-  String get gigDelPickupLocation => '取件位置';
+  String get gigDelPickupLocation => '取件地点';
 
   @override
   String get gigDelChange => '更改';
@@ -1961,7 +1961,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get gigSetNotOfferedTitle => '此处不提供 myGiG';
 
   @override
-  String get gigSetNotOfferedBody => '此处不为您的伙伴服务类型提供 myGiG。';
+  String get gigSetNotOfferedBody => '此处不为您的 Partner Service 类型提供 myGiG。';
 
   @override
   String get gigSetSheetIntro => '有乘客拦下了您。对方手机上有 get.ride 应用吗？';
@@ -3570,7 +3570,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get apprTabPendingUpload => '待上传';
 
   @override
-  String get apprTabPermits => '许可证';
+  String get apprTabPermits => '准证';
 
   @override
   String get apprNoLiveSelfies => '没有待验证的实时自拍';
@@ -4827,7 +4827,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get apprOwnerPhone => '车主电话';
 
   @override
-  String get apprSectionServicesPermits => '服务与许可证';
+  String get apprSectionServicesPermits => '服务与准证';
 
   @override
   String apprWhoCanDrive(String count) {
@@ -4962,7 +4962,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get apprSpecStatus => '状态';
 
   @override
-  String get apprSpecVin => 'VIN';
+  String get apprSpecVin => '车辆识别码（VIN）';
 
   @override
   String get apprSpecEngineNo => '引擎号码';
@@ -4982,22 +4982,22 @@ class AppLocalizationsZh extends AppLocalizations {
   String get apprBypassOff => '电召车豁免已关闭。';
 
   @override
-  String get apprPermitRevoked => '许可证已撤销。';
+  String get apprPermitRevoked => '准证已撤销。';
 
   @override
-  String get apprCantManagePermits => '您无法管理此车辆的许可证。';
+  String get apprCantManagePermits => '您无法管理此车辆的准证。';
 
   @override
-  String get apprPermitNotOnFile => '该许可证已不在记录中。';
+  String get apprPermitNotOnFile => '该准证已不在记录中。';
 
   @override
-  String get apprCouldNotUpdatePermit => '无法更新许可证。请重试。';
+  String get apprCouldNotUpdatePermit => '无法更新准证。请重试。';
 
   @override
-  String get apprPermitDetailsUnavailable => '此处无法查看许可证详情。';
+  String get apprPermitDetailsUnavailable => '此处无法查看准证详情。';
 
   @override
-  String get apprNoPermitsConfigured => '此车辆未配置许可证。';
+  String get apprNoPermitsConfigured => '此车辆未配置准证。';
 
   @override
   String get apprVehicleAge => '车龄';
@@ -5038,10 +5038,10 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get apprBypassHelp => '允许此车辆在没有有效许可证的情况下接电召车订单。';
+  String get apprBypassHelp => '允许此车辆在没有有效准证的情况下接电召车订单。';
 
   @override
-  String get apprBypassTitle => '电召车许可证豁免';
+  String get apprBypassTitle => '电召车准证豁免';
 
   @override
   String get apprPermitOnFile => '已存档';
@@ -5058,13 +5058,13 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get apprPermit => '许可证';
+  String get apprPermit => '准证';
 
   @override
   String get apprReplace => '替换';
 
   @override
-  String get apprNoPermitApplies => '此车辆不在您的范围内，或不适用任何许可证。';
+  String get apprNoPermitApplies => '此车辆不在您的范围内，或不适用任何准证。';
 
   @override
   String get apprPdfUnreadable => '无法读取该 PDF。请改用照片。';
@@ -5077,17 +5077,17 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String apprPermitPlateMismatch(String permitPlate, String vehiclePlate) {
-    return '此许可证显示车牌为 $permitPlate——不是 $vehiclePlate。请确认是否为正确的许可证。';
+    return '此准证显示车牌为 $permitPlate——不是 $vehiclePlate。请确认是否为正确的准证。';
   }
 
   @override
-  String get apprReadFromPermit => '已从许可证读取。保存前请检查资料。';
+  String get apprReadFromPermit => '已从准证读取。保存前请检查资料。';
 
   @override
-  String get apprCantScanPermits => '您无法扫描许可证。';
+  String get apprCantScanPermits => '您无法扫描准证。';
 
   @override
-  String get apprCouldNotReadPermit => '无法读取许可证。请改为手动输入资料。';
+  String get apprCouldNotReadPermit => '无法读取准证。请改为手动输入资料。';
 
   @override
   String apprNameSaved(String name) {
@@ -5095,10 +5095,10 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get apprCouldNotSavePermit => '无法保存许可证。请重试。';
+  String get apprCouldNotSavePermit => '无法保存准证。请重试。';
 
   @override
-  String get apprPutPermitOnFile => '为此车辆存档许可证。';
+  String get apprPutPermitOnFile => '为此车辆存档准证。';
 
   @override
   String get apprScanAPhoto => '扫描照片';
@@ -5110,27 +5110,27 @@ class AppLocalizationsZh extends AppLocalizations {
   String get apprChooseAPdf => '选择 PDF';
 
   @override
-  String get apprPermitNumber => '许可证号码';
+  String get apprPermitNumber => '准证号码';
 
   @override
-  String get apprSavePermit => '保存许可证';
+  String get apprSavePermit => '保存准证';
 
   @override
   String get apprPutOnFile => '存档';
 
   @override
   String apprPermitReadsFor(String plate) {
-    return '许可证显示车牌为 $plate。';
+    return '准证显示车牌为 $plate。';
   }
 
   @override
   String apprPermitMatches(String plate) {
-    return '许可证与 $plate 相符。';
+    return '准证与 $plate 相符。';
   }
 
   @override
   String apprPermitReadsForNot(String permitPlate, String vehiclePlate) {
-    return '许可证显示车牌为 $permitPlate——不是 $vehiclePlate。';
+    return '准证显示车牌为 $permitPlate——不是 $vehiclePlate。';
   }
 
   @override
@@ -5205,7 +5205,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get apprSeatsHelper => '依据车辆所有权证书';
 
   @override
-  String get apprVin => 'VIN';
+  String get apprVin => '车辆识别码（VIN）';
 
   @override
   String get apprEngineNo => '引擎号码';
@@ -5271,13 +5271,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get apprStatusUnapprovedDocs => '未批准 · 文件';
 
   @override
-  String get apprStatusPermitPending => '许可证待处理';
+  String get apprStatusPermitPending => '准证待处理';
 
   @override
-  String get apprStatusPermitNotVerified => '许可证未验证';
+  String get apprStatusPermitNotVerified => '准证未验证';
 
   @override
-  String get apprStatusPermitVerified => '许可证已验证';
+  String get apprStatusPermitVerified => '准证已验证';
 
   @override
   String get apprStatusChangesNeeded => '需要修改';
@@ -5640,11 +5640,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String meterOdoKm(String km) {
-    return 'ODO $km km';
+    return '里程表 $km km';
   }
 
   @override
-  String get meterOdoNone => 'ODO —';
+  String get meterOdoNone => '里程表 —';
 
   @override
   String get meterLocating => '正在定位…';
@@ -7600,7 +7600,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String evVin(String vin) {
-    return 'VIN $vin';
+    return '车辆识别码 $vin';
   }
 
   @override
@@ -7663,7 +7663,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get evLocation => '地点';
 
   @override
-  String get evVinLabel => 'VIN';
+  String get evVinLabel => '车辆识别码（VIN）';
 
   @override
   String get evWheels => '轮毂';
@@ -8161,7 +8161,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get bizIntro =>
-      '由公司支付其员工预订的行程：市内行程、预约行程、Freight 和 Courier。照常预订，并选择 \"Business: (您的公司)\" 作为付款方式。';
+      '由公司支付其员工预订的行程：市内行程、预约行程、货运和快递。照常预订，并选择 \"Business: (您的公司)\" 作为付款方式。';
 
   @override
   String bizInvitedAs(String role) {
@@ -8331,7 +8331,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get bizCap => '上限';
 
   @override
-  String get bizRuleFreight => '预订人可预订 Freight 和 Courier';
+  String get bizRuleFreight => '预订人可预订货运和快递';
 
   @override
   String get bizSaveRules => '保存规则';
@@ -8920,7 +8920,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get reviewImOutside => '我在外面';
 
   @override
-  String get reviewWhereAreYou => '你在哪里？';
+  String get reviewWhereAreYou => '您在哪里？';
 
   @override
   String get reviewWait2Min => '请等 2 分钟';
@@ -8970,7 +8970,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String reviewDemoVoice(String name) {
-    return '“你好，我是 $name。我听得到你。”（演示语音）';
+    return '“您好，我是 $name。我听得到您。”（演示语音）';
   }
 
   @override
@@ -9433,10 +9433,11 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get drvRegNoServiceTypes => '此地区暂未提供任何伙伴服务类型。请更改服务地区，或联系客服。';
+  String get drvRegNoServiceTypes =>
+      '此地区暂未提供任何 Partner Service 类型。请更改服务地区，或联系客服。';
 
   @override
-  String get drvRegSearchServiceTypes => '搜索伙伴服务类型';
+  String get drvRegSearchServiceTypes => '搜索 Partner Service 类型';
 
   @override
   String get drvRegMayNotBeEligible => '您可能不符合加入部分服务的资格';
@@ -10020,7 +10021,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get drvRegSelectArea => '请至少选择一个您将提供服务的国家、州属和城市。';
 
   @override
-  String get drvRegSelectServiceType => '请至少选择一种伙伴服务类型。';
+  String get drvRegSelectServiceType => '请至少选择一种 Partner Service 类型。';
 
   @override
   String drvRegNotOfferedInArea(String services) {
@@ -10088,7 +10089,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get drvRegAreaFromLocation => '已根据您当前的位置填写。如果您将在其他地方工作，请更改。';
 
   @override
-  String get drvRegChooseServiceType => '选择您的伙伴服务类型';
+  String get drvRegChooseServiceType => '选择您的 Partner Service 类型';
 
   @override
   String drvRegChooseServiceTypeSub(String area) {
@@ -10449,7 +10450,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get drvHomeFilterRequests => '筛选请求';
 
   @override
-  String get drvHomeMinimumFare => '最低车资';
+  String get drvHomeMinimumFare => '最低车费';
 
   @override
   String drvHomeAdminAllowsUpTo(String amount) {
@@ -10515,7 +10516,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get drvHomeAnotherDriverGotRide => '另一位司机已接下这趟行程。';
 
   @override
-  String get drvHomeRiderRaisedFare => '乘客提高了车资。您可以接受或重新出价。';
+  String get drvHomeRiderRaisedFare => '乘客提高了车费。您可以接受或重新出价。';
 
   @override
   String get drvHomeRiderDeclinedOffer => '乘客拒绝了您的出价。';
@@ -10525,7 +10526,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String drvHomeRiderRaisedFareTo(String fare) {
-    return '乘客将车资提高到 $fare。您可以接受或重新出价。';
+    return '乘客将车费提高到 $fare。您可以接受或重新出价。';
   }
 
   @override
@@ -10564,7 +10565,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get drvHomeOk => '好的';
 
   @override
-  String get drvHomeOfferYourFare => '提出您的车资';
+  String get drvHomeOfferYourFare => '出价';
 
   @override
   String drvHomeDemoAskedNothingSent(String name, String fare) {
@@ -10598,7 +10599,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get drvHomeOfferAFare => '提出车资';
+  String get drvHomeOfferAFare => '出价';
 
   @override
   String get drvHomeDecline => '拒绝';
@@ -10734,7 +10735,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String drvHomePassengerRaisedFare(String from, String to) {
-    return '乘客将车资从 $from 提高到 $to。';
+    return '乘客将车费从 $from 提高到 $to。';
   }
 
   @override
@@ -10784,7 +10785,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get drvHomeOfferAnotherFare => '提出其他车资';
+  String get drvHomeOfferAnotherFare => '重新出价';
 
   @override
   String get drvHomeSkip => '跳过';
@@ -10826,7 +10827,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get drvHomeNotAvailableHere => '此处不可用';
 
   @override
-  String get drvHomeTypeNotOfferedHere => '此处不提供您的伙伴服务类型。';
+  String get drvHomeTypeNotOfferedHere => '此处不提供您的 Partner Service 类型。';
 
   @override
   String get drvHomeCantGoOnlineYet => '您暂时无法上线';
@@ -10985,10 +10986,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get drvHomeGetStarted => '开始';
 
   @override
-  String get drvHomeNoJobsForType => '此处没有适合您伙伴服务类型的订单';
+  String get drvHomeNoJobsForType => '此处没有适合您 Partner Service 类型的订单';
 
   @override
-  String get drvHomeTypeNotOfferedArea => '此地区不提供您的伙伴服务类型。';
+  String get drvHomeTypeNotOfferedArea => '此地区不提供您的 Partner Service 类型。';
 
   @override
   String get drvHomeBackOnline => '您已重新上线';
@@ -11053,7 +11054,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get drvHomeRide => '行程';
 
   @override
-  String get drvHomePlusMemberFullFare => 'GET.Plus 会员：您可获得全额车资';
+  String get drvHomePlusMemberFullFare => 'GET.Plus 会员：您可获得全额车费';
 
   @override
   String drvHomeDistanceAway(String distance) {
@@ -11084,7 +11085,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get drvHomeOfferPrice => '出价';
 
   @override
-  String get drvHomeFareRaised => '车资已提高';
+  String get drvHomeFareRaised => '车费已提高';
 
   @override
   String get drvHomeNewRequest => '新请求';
@@ -11344,7 +11345,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String drvTripWaitAdded(String amount) {
-    return '在下车地点的等候时间使车资增加了 $amount。';
+    return '在下车地点的等候时间使车费增加了 $amount。';
   }
 
   @override
@@ -11461,7 +11462,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get drvTripHandoverExplain =>
-      '需先经乘客同意。接手的伙伴会在车辆所在处与您会面，收取车资并支付佣金，行程结束时将净收入的一部分以 GET credit 转给您。';
+      '需先经乘客同意。接手的伙伴会在车辆所在处与您会面，收取车费并支付佣金，行程结束时将净收入的一部分以 GET credit 转给您。';
 
   @override
   String get drvTripReasonOptional => '原因（可选）';
@@ -11502,12 +11503,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String drvTripMeetShareSome(String name) {
-    return '您收取车资并支付佣金。行程结束时，净收入的一部分将以 GET credit 转给 $name。';
+    return '您收取车费并支付佣金。行程结束时，净收入的一部分将以 GET credit 转给 $name。';
   }
 
   @override
   String drvTripMeetSharePct(String percent, String name) {
-    return '您收取车资并支付佣金。行程结束时，净收入的 $percent% 将以 GET credit 转给 $name。';
+    return '您收取车费并支付佣金。行程结束时，净收入的 $percent% 将以 GET credit 转给 $name。';
   }
 
   @override
@@ -11569,7 +11570,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get drvTripSelectTariff => '选择收费标准';
 
   @override
-  String get drvTripTariffHint => '为此次接客选择车资结构。';
+  String get drvTripTariffHint => '为此次接客选择车费结构。';
 
   @override
   String get drvTripServices => '服务';
@@ -11601,7 +11602,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get drvTripStartDriving => '开始驾驶';
 
   @override
-  String get drvTripEstimatedFare => '预计车资';
+  String get drvTripEstimatedFare => '预计车费';
 
   @override
   String get drvTripReadyToRoll => '准备出发';
@@ -11616,7 +11617,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get drvTripDropoffCaps => '下车地点';
 
   @override
-  String get drvTripDriveSafely => '请安全驾驶。车资仅为估算；计价表按实际路线和交通收费。';
+  String get drvTripDriveSafely => '请安全驾驶。车费仅为估算；计价表按实际路线和交通收费。';
 
   @override
   String get drvTripStart => '开始';
@@ -11845,12 +11846,12 @@ class AppLocalizationsZh extends AppLocalizations {
     String fare,
     String agreed,
   ) {
-    return '车资按已预订 $planned 公里中实际行驶的 $driven 公里重新计算：$fare，而非 $agreed。';
+    return '车费按已预订 $planned 公里中实际行驶的 $driven 公里重新计算：$fare，而非 $agreed。';
   }
 
   @override
   String drvTripEarlyNoDistance(String fare) {
-    return '无法测量行驶距离，因此维持预订车资 $fare。';
+    return '无法测量行驶距离，因此维持预订车费 $fare。';
   }
 
   @override
@@ -11972,7 +11973,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get drvTripCompleteTrip => '完成行程';
 
   @override
-  String get drvTripAddCharges => '添加乘客在车资之外需支付的过路费或其他费用。';
+  String get drvTripAddCharges => '添加乘客在车费之外需支付的过路费或其他费用。';
 
   @override
   String get drvTripTolls => '过路费';
@@ -11995,7 +11996,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get drvTripComplete => '完成';
 
   @override
-  String get drvTripTripFare => '行程车资';
+  String get drvTripTripFare => '行程车费';
 
   @override
   String drvTripOtherChargesNote(String note) {
@@ -12597,7 +12598,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get drvVehViewPermit => '查看已上传的准证';
 
   @override
-  String get drvVehMeterDigital => '数码计价表';
+  String get drvVehMeterDigital => 'Meter Digital';
 
   @override
   String get drvVehIcMismatch => '身份证号码不一致';
@@ -12736,7 +12737,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get drvVehCouldntDoThat => '操作失败。请重试。';
 
   @override
-  String get drvVehStandGroups => '站点群组';
+  String get drvVehStandGroups => '德士站群组';
 
   @override
   String get drvVehStandGroupsIntro =>
@@ -12979,7 +12980,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String drvCitySeatDeclineBody(String rider) {
-    return '会通知 $rider，已冻结的车资将退还给对方。';
+    return '会通知 $rider，已冻结的车费将退还给对方。';
   }
 
   @override
@@ -12989,7 +12990,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get drvCityDecline => '拒绝';
 
   @override
-  String get drvCitySeatTripFinished => '行程已完成。应用内车资扣除佣金后支付给您。';
+  String get drvCitySeatTripFinished => '行程已完成。应用内车费扣除佣金后支付给您。';
 
   @override
   String get drvCityCancelTitle => '取消此行程？';
@@ -13105,7 +13106,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String drvCityFixedFareLine(String amount) {
-    return '此路线固定车资 $amount。';
+    return '此路线固定车费 $amount。';
   }
 
   @override
@@ -13114,7 +13115,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get drvCityRidersFare => '乘客车资';
+  String get drvCityRidersFare => '乘客车费';
 
   @override
   String get drvCityUploadPermit => '上传准证';
@@ -13160,7 +13161,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get drvCityFixedFareRoute => '此路线为固定车资。';
+  String get drvCityFixedFareRoute => '此路线为固定车费。';
 
   @override
   String drvCityDiffOnRiders(String diff, String fare) {
@@ -13311,16 +13312,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get drvCityRiderRated => '乘客为您评分了';
 
   @override
-  String get drvCityTitle => '城际';
+  String get drvCityTitle => 'City to City';
 
   @override
-  String get drvCityBlockedTitle => '您暂时无法接城际行程';
+  String get drvCityBlockedTitle => '您暂时无法接 City to City 行程';
 
   @override
   String get drvCitySkipNoPenalty => '可跳过任何请求：无罚款';
 
   @override
-  String get drvCityNoRequestsTitle => '目前没有城际请求';
+  String get drvCityNoRequestsTitle => '目前没有 City to City 请求';
 
   @override
   String get drvCityNoRequestsBody => '乘客发出请求后，来自您服务地区的请求会显示在这里。';
@@ -13353,7 +13354,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get drvCityDrivingSinceCard => '大多数路线需要数年驾龄。请添加您驾照的首次签发日期。';
 
   @override
-  String get drvCityNoTripsTitle => '还没有城际行程';
+  String get drvCityNoTripsTitle => '还没有 City to City 行程';
 
   @override
   String get drvCityNoTripsBody => '对请求出价。乘客选择您后，行程会显示在这里。';
@@ -13481,7 +13482,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get drvMoneyMeterTrips => '其中计价表 / TEKSI';
 
   @override
-  String get drvMoneyFares => '车资';
+  String get drvMoneyFares => '车费';
 
   @override
   String get drvMoneySurcharges => '附加费';
@@ -14154,7 +14155,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String homeAutoAcceptOffer(String amount) {
-    return '自动接受 $amount 的报价';
+    return '自动接受 $amount 的出价';
   }
 
   @override
@@ -14667,7 +14668,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get confirmFamilyHost => '家庭主账户';
+  String get confirmFamilyHost => 'Family 户主';
 
   @override
   String confirmFamilyLeftThisMonth(String amount) {
@@ -14894,7 +14895,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get trackYouRaisedFare => '您已提高车费';
 
   @override
-  String get trackOfferChanged => '该报价在您接受前已变更。';
+  String get trackOfferChanged => '该出价在您接受前已变更。';
 
   @override
   String get trackRequestCancelled => '请求已取消';
@@ -14909,7 +14910,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String trackAutoAccept(String amount) {
-    return '自动接受 $amount 的报价';
+    return '自动接受 $amount 的出价';
   }
 
   @override
@@ -15072,18 +15073,18 @@ class AppLocalizationsZh extends AppLocalizations {
   String get trackAllDriversVerified => '所有司机均已验证';
 
   @override
-  String get trackOneOffer => '1 个报价——选择司机';
+  String get trackOneOffer => '1 个出价——选择司机';
 
   @override
   String trackNOffers(String n) {
-    return '$n 个报价——选择司机';
+    return '$n 个出价——选择司机';
   }
 
   @override
-  String get trackAcceptOneThatSuits => '接受适合您的报价';
+  String get trackAcceptOneThatSuits => '接受适合您的出价';
 
   @override
-  String get trackNoOffersYet => '暂无报价';
+  String get trackNoOffersYet => '暂无出价';
 
   @override
   String get trackRaiseAndSearch => '提高车费并重新搜索';
@@ -15201,10 +15202,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tripChatNotYourRideBody => '只有此行程的乘客和司机可以在这里聊天。';
 
   @override
-  String get tripChatYourDriverC2c => '您的司机 · 城际';
+  String get tripChatYourDriverC2c => '您的司机 · City to City';
 
   @override
-  String get tripChatYourPassengerC2c => '您的乘客 · 城际';
+  String get tripChatYourPassengerC2c => '您的乘客 · City to City';
 
   @override
   String tripCallPeer(String name) {
@@ -15392,7 +15393,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tripReceiptPlatformFees => '平台费';
 
   @override
-  String get tripReceiptStandFee => '的士站费';
+  String get tripReceiptStandFee => '德士站费用';
 
   @override
   String get tripReceiptYouEarn => '您的收入';
@@ -16010,7 +16011,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String walletC2cYouOwe(String amount) {
-    return '城际：您欠 $amount';
+    return 'City to City：您欠 $amount';
   }
 
   @override
@@ -17117,7 +17118,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get accountIdentityLocked => '姓名、证件号码和照片已锁定';
 
   @override
-  String get accountIdentityLockedBody => '您是已获批准的合作伙伴。如需更改，请联系客服。';
+  String get accountIdentityLockedBody => '您是已获批准的伙伴。如需更改，请联系客服。';
 
   @override
   String get accountFullName => '全名';
@@ -17228,7 +17229,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get accountDismiss => '关闭';
 
   @override
-  String get accountDriverSignupNote => '拍照之后，您将设置合作伙伴账户：证件、您提供的服务和您的文件。';
+  String get accountDriverSignupNote => '拍照之后，您将设置伙伴账户：证件、您提供的服务和您的文件。';
 
   @override
   String get accountPinMustBe6 => 'PIN 必须是 6 位数字';
@@ -17451,7 +17452,7 @@ class AppLocalizationsZh extends AppLocalizations {
       '已保存到您的个人资料。您的证件、出生日期和性别只能由我们的团队更改。';
 
   @override
-  String get accountContinuePartnerRegistration => '继续合作伙伴注册';
+  String get accountContinuePartnerRegistration => '继续伙伴注册';
 
   @override
   String get accountStartBooking => '开始预订';
@@ -18137,7 +18138,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get courierYourCompany => '您的公司';
 
   @override
-  String get courierRequestSent => '请求已发出。快递员会向您报价。';
+  String get courierRequestSent => '请求已发出。快递员会向您出价。';
 
   @override
   String get courierMyDeliveries => '我的快递';
@@ -18187,7 +18188,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get courierSearchVehicles => '搜索车辆';
 
   @override
-  String get courierBiggerSeeOffer => '使用此车型或更大车型的快递员会看到您的报价。';
+  String get courierBiggerSeeOffer => '使用此车型或更大车型的快递员会看到您的出价。';
 
   @override
   String get courierAddons => '附加服务';
@@ -18322,7 +18323,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get freightRequestSent => '请求已发出。司机会向您报价。';
+  String get freightRequestSent => '请求已发出。司机会向您出价。';
 
   @override
   String get freightMyRequestsTitle => '我的货运请求';
@@ -18391,10 +18392,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get freightRemovePhoto => '删除照片';
 
   @override
-  String get freightYourOffer => '您的报价';
+  String get freightYourOffer => '您的出价';
 
   @override
-  String get freightOfferYourFare => '出您的价';
+  String get freightOfferYourFare => '出价';
 
   @override
   String freightTotal(String amount) {
@@ -18429,7 +18430,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get freightHouseStreet => '门牌号和街道';
 
   @override
-  String get freightHouseStreetHint => 'No. 12, Jalan Ampang, Level 3';
+  String get freightHouseStreetHint => 'Jalan Ampang 12号，3楼';
 
   @override
   String get freightNext => '下一步';
@@ -18453,7 +18454,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get freightNotClosedBody => '非封闭厢式';
 
   @override
-  String get freightOptionsAdded => '帮手和选项已加入您的报价。';
+  String get freightOptionsAdded => '帮手和选项已加入您的出价。';
 
   @override
   String get freightProhibitedItems => '违禁物品';
@@ -18489,19 +18490,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get freightTryAgain => '重试';
 
   @override
-  String get freightNoDeliveries => '还没有快递。寄个包裹，快递员会向您报价。';
+  String get freightNoDeliveries => '还没有快递。寄个包裹，快递员会向您出价。';
 
   @override
-  String get freightNoRequests => '还没有货运请求。创建一个，司机会向您报价。';
+  String get freightNoRequests => '还没有货运请求。创建一个，司机会向您出价。';
 
   @override
   String get freightCancelTitle => '取消此请求？';
 
   @override
-  String get freightCancelCouriers => '快递员将不再看到它或报价。';
+  String get freightCancelCouriers => '快递员将不再看到它或出价。';
 
   @override
-  String get freightCancelDrivers => '司机将不再看到它或报价。';
+  String get freightCancelDrivers => '司机将不再看到它或出价。';
 
   @override
   String get freightKeepIt => '保留';
@@ -18511,26 +18512,26 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String freightYourOfferAmount(String amount) {
-    return '您的报价 $amount';
+    return '您的出价 $amount';
   }
 
   @override
-  String get freightWaitingCourierOffers => '等待快递员报价';
+  String get freightWaitingCourierOffers => '等待快递员出价';
 
   @override
-  String get freightWaitingDriverOffers => '等待司机报价';
+  String get freightWaitingDriverOffers => '等待司机出价';
 
   @override
-  String get freightOfferGone => '该报价已不存在。';
+  String get freightOfferGone => '该出价已不存在。';
 
   @override
-  String get cityToCity => '城际';
+  String get cityToCity => 'City to City';
 
   @override
   String get cityHeroTitle => '要去更远？包一辆车去另一个城市，门到门。';
 
   @override
-  String get cityHeroBody => 'GET.ride 显示大多数司机接受的车费。您来选择，司机报价。';
+  String get cityHeroBody => 'GET.ride 显示大多数司机接受的车费。您来选择，司机出价。';
 
   @override
   String get cityPlanATrip => '规划行程';
@@ -18542,10 +18543,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get cityYourTrips => '您的行程';
 
   @override
-  String get cityNoTrips => '还没有城际行程。在上方规划一个吧。';
+  String get cityNoTrips => '还没有 City to City 行程。在上方规划一个吧。';
 
   @override
-  String get cityOffersFromDrivers => '司机的报价';
+  String get cityOffersFromDrivers => '司机的出价';
 
   @override
   String get citySeatRequest => '座位请求';
@@ -18923,11 +18924,11 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get cityFamilyHost => '家庭主账户';
+  String get cityFamilyHost => 'Family 户主';
 
   @override
   String cityOwnerGetWallet(String owner) {
-    return '$owner GET wallet';
+    return '$owner的 GET.wallet';
   }
 
   @override
@@ -19187,7 +19188,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String citySuggested(String suggested, String card, String addOn) {
-    return '建议 $suggested：车费标准 $card + 城际 $addOn';
+    return '建议 $suggested：车费标准 $card + City to City $addOn';
   }
 
   @override
@@ -19198,7 +19199,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String cityNotAvailableFrom(String place) {
-    return '$place暂未提供城际服务。';
+    return '$place暂未提供 City to City 服务。';
   }
 
   @override
@@ -19241,11 +19242,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String cityAcceptNamesOffer(String name) {
-    return '接受 $name 的报价';
+    return '接受 $name 的出价';
   }
 
   @override
-  String get cityAcceptThisOffer => '接受此报价';
+  String get cityAcceptThisOffer => '接受此出价';
 
   @override
   String cityPayAfterSub(String route) {
@@ -20190,10 +20191,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get familyRemove => '移除';
 
   @override
-  String get familyTitle => '家庭';
+  String get familyTitle => 'Family';
 
   @override
-  String get familyNotAvailable => '您所在地区暂未开放家庭功能';
+  String get familyNotAvailable => '您所在地区暂未开放 Family 功能';
 
   @override
   String get familyRideAsFamily => '全家一起出行';
@@ -20557,4 +20558,14539 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get familyCheckCode => '核对代码';
+
+  @override
+  String get kHelpKb1Title => '如何注册？';
+
+  @override
+  String get kHelpKb1Answer =>
+      '在第一个画面输入您的手机号码，然后点按“注册并发送验证码”。我们会以短信发送 6 位数验证码；输入后，再设置 6 位数登录 PIN。您可以在同一步骤中填写朋友的推荐码。\n\n如果运营方已暂停新注册，没有账户的号码会收到提示，暂时无法注册；现有账户仍可登录。';
+
+  @override
+  String get kHelpKb2Title => '如何登录？';
+
+  @override
+  String get kHelpKb2Answer =>
+      '输入您的手机号码。如果您已有账户，请输入 6 位数 PIN；无需短信，而且同一个 PIN 可在任何设备上使用。连续输错 5 次 PIN 后，登录将被锁定 15 分钟。';
+
+  @override
+  String get kHelpKb3Title => '我忘记了 PIN';
+
+  @override
+  String get kHelpKb3Answer =>
+      '在 PIN 画面点按“忘记 PIN？通过短信验证”。我们会把验证码发送到您的号码；输入后设置新的 PIN。\n\n已经登录？前往 设置 > 更改登录 PIN，并在该处选择“忘记 PIN？”：验证码会发送到您账户本身的号码。';
+
+  @override
+  String get kHelpKb3Action => '更改登录 PIN';
+
+  @override
+  String get kHelpKb4Title => '如何更改 PIN？';
+
+  @override
+  String get kHelpKb4Answer =>
+      '前往 设置 > 更改登录 PIN。输入当前 PIN，设置新的 6 位数 PIN 并再输入一次。新 PIN 会立即在两个 GET.ride 应用中生效。';
+
+  @override
+  String get kHelpKb4Action => '更改登录 PIN';
+
+  @override
+  String get kHelpKb5Title => '我收不到短信验证码';
+
+  @override
+  String get kHelpKb5Answer =>
+      '请检查号码和国家代码是否正确，等一分钟，然后点按“重新发送验证码”。确保手机有信号，并且没有拦截陌生发件人的短信。如果仍然收不到，手机号码画面上的“连接诊断”按钮可检查连接，并可发送测试验证码。';
+
+  @override
+  String get kHelpKb6Title => '如何更改手机号码？';
+
+  @override
+  String get kHelpKb6Answer =>
+      '前往 设置 > 更改手机号码，输入新号码。我们会向该号码发送验证码；输入验证码后更改即生效。您的登录 PIN 保持不变。已属于其他账户的号码无法使用。';
+
+  @override
+  String get kHelpKb6Action => '更改手机号码';
+
+  @override
+  String get kHelpKb7Title => '如何更改姓名或头像？';
+
+  @override
+  String get kHelpKb7Answer =>
+      '打开 账户 > 编辑个人资料（或点按菜单顶部您的名字）。您可以更改姓名和电邮，并拍摄或选择头像。司机来接您时会看到您的照片。';
+
+  @override
+  String get kHelpKb7Action => '编辑个人资料';
+
+  @override
+  String get kHelpKb8Title => '如何切换到深色模式？';
+
+  @override
+  String get kHelpKb8Answer => '前往 设置 > 外观，选择浅色、深色或系统。“系统”会跟随手机的设置。';
+
+  @override
+  String get kHelpKb8Action => '打开设置';
+
+  @override
+  String get kHelpKb9Title => '各个标签页有什么用途？';
+
+  @override
+  String get kHelpKb9Answer =>
+      '“叫车”用于预订行程，“行程”列出您的记录，“钱包”存放您的余额，“驾驶”供伙伴使用，“账户”包含您的个人资料、安全与设置。菜单按钮会打开侧边菜单，里面有相同的页面。账户 > 用户指南 会说明应用的每个部分。';
+
+  @override
+  String get kHelpKb9Action => '打开用户指南';
+
+  @override
+  String get kHelpKb10Title => '如何预订行程？';
+
+  @override
+  String get kHelpKb10Answer =>
+      '在“叫车”标签页，上车地点就是您的当前位置。点按“去哪里？”，搜索目的地，选择最近或已保存的地点，或在地图上选择。选择服务，以现金或 GET.wallet 付款，如有需要可给司机留言，然后点按“找司机”。附近的司机会立即收到请求；无人接单的请求会在 7 分钟后过期。';
+
+  @override
+  String get kHelpKb10Action => '预订行程';
+
+  @override
+  String get kHelpKb11Title => '车费如何计算？';
+
+  @override
+  String get kHelpKb11Answer =>
+      '车费根据路线的距离和时间估算（有实时路况时会采用），并按您所选的服务定价。预估过路费会另外显示，不包含在车费内。在允许出价的地区，您可以在预订前自定车费（建议车费的 70% 至 400%）。';
+
+  @override
+  String get kHelpKb12Title => '我可以自己出价吗？';
+
+  @override
+  String get kHelpKb12Answer =>
+      '在您所在地区允许出价时，预订页面会显示建议车费以及 − 和 + 按钮，您可以输入建议车费 70% 至 400% 之间的金额。等候期间，司机也可能向您发出还价；您可以接受、拒绝或提高车费。同一时间只保留一位司机的出价。';
+
+  @override
+  String get kHelpKb12Action => '预订行程';
+
+  @override
+  String get kHelpKb13Title => '等候时如何提高车费？';
+
+  @override
+  String get kHelpKb13Answer =>
+      '在请求仍在寻找司机时，使用行程画面上的加价按钮（+RM1、+RM5 或 +RM10）。加价后车费最高可达首次报价的 4 倍；加价会清除现有的司机出价，并再次通知司机。如果一段时间后仍无人接单，应用会建议帮您提高车费。';
+
+  @override
+  String get kHelpKb14Title => '司机给出了不同的价格';
+
+  @override
+  String get kHelpKb14Answer =>
+      '司机的还价会以卡片形式显示在行程画面上，附有其车辆和评分。点按“接受”即以该价格预订这位司机，或点按“拒绝”继续以您的车费等候。出价有效 45 秒；如果有更新的出价取代它，只有当前显示的出价可以接受。';
+
+  @override
+  String get kHelpKb15Title => '途中可以添加停靠点吗？';
+
+  @override
+  String get kHelpKb15Answer =>
+      '可以。在预订页面点按“再添加一个停靠点”。您最多可在上车地点和目的地之间添加 4 个停靠点；它们按顺序经过，路线和车费也会包含这些停靠点。司机会看到每个停靠点。';
+
+  @override
+  String get kHelpKb15Action => '预订行程';
+
+  @override
+  String get kHelpKb16Title => '如何为他人预订行程？';
+
+  @override
+  String get kHelpKb16Answer =>
+      '在预订页面选择“为他人预订”，输入乘客的姓名和手机号码，或从通讯录选择。除了您自己的行程，您还可以为他人预订任意数量的行程，每位乘客一单。与他们分享行程链接，让他们可以跟踪车辆并查看行程代码。';
+
+  @override
+  String get kHelpKb16Action => '预订行程';
+
+  @override
+  String get kHelpKb17Title => '如何保存“家”和“公司”？';
+
+  @override
+  String get kHelpKb17Answer =>
+      '在“去哪里？”中打开“已保存”标签。设置“家”和“公司”，并添加其他常去的地点，每个地点都可设定等候的入口。已保存的地点存在您的账户中，只有您能看到。您需要先登录。';
+
+  @override
+  String get kHelpKb17Action => '预订行程';
+
+  @override
+  String get kHelpKb18Title => '可以用现金或钱包付款吗？';
+
+  @override
+  String get kHelpKb18Answer =>
+      '预订前，在预订页面选择现金或 GET.wallet。如果您有 GET.coin，也可以开启 GET.coin，在下车时抵扣部分车费；余额照常支付。';
+
+  @override
+  String get kHelpKb19Title => '优惠码可以用吗？';
+
+  @override
+  String get kHelpKb19Answer =>
+      '预订页面有优惠码栏，但目前没有进行中的促销活动，因此不接受优惠码。目前可以省钱的方式是行程的 GET.coin 奖励和推荐奖金。';
+
+  @override
+  String get kHelpKb20Title => '此处无法使用 GET.ride';
+
+  @override
+  String get kHelpKb20Answer =>
+      'GET.ride 只在运营方设定的区域内运作，而区域也可能被暂停。如果您的上车地点、停靠点或目的地在这些区域之外，应用会提示并建议您更改该地点。请尝试附近的主要道路，或移除该停靠点。如果登录时看到“服务不可用”，表示您的网络已被封锁；请尝试其他连接或联系客服。';
+
+  @override
+  String get kHelpKb21Title => '可以要求儿童座椅或携带宠物吗？';
+
+  @override
+  String get kHelpKb21Answer =>
+      '在预订页面打开“选项”，即可要求儿童安全座椅、说明您携带宠物，或乘客人数超过一般轿车的座位。其他需求可写在给司机的留言中。';
+
+  @override
+  String get kHelpKb22Title => '如何追踪我的司机？';
+
+  @override
+  String get kHelpKb22Answer =>
+      '司机接单后，行程画面会显示其姓名、照片、车辆、车牌和评分，并在地图上显示其车辆驶向您的位置。画面会实时更新；即使关闭应用，再次打开也会回到该行程。';
+
+  @override
+  String get kHelpKb23Title => '什么是行程代码？';
+
+  @override
+  String get kHelpKb23Answer =>
+      '行程开始前，行程代码会显示在您的行程画面上。司机到达时把代码告诉他：司机输入代码以确认接到正确的乘客，然后才开始行程。车辆到达前切勿分享代码。';
+
+  @override
+  String get kHelpKb24Title => '如何联系我的司机？';
+
+  @override
+  String get kHelpKb24Answer =>
+      '司机接单后，使用行程画面上的“通话”或“消息”。“通话”会通过流动数据或 Wi-Fi 在应用内拨打给司机，不会显示双方的电话号码；如果有对方号码，按住“通话”即可拨打普通电话。“消息”会打开本行程的应用内聊天。';
+
+  @override
+  String get kHelpKb25Title => '如何取消行程？';
+
+  @override
+  String get kHelpKb25Answer =>
+      '行程开始前，在行程画面点按“取消行程”并选择原因；行程会立即取消。上车后，该按钮会变为“申请取消”：系统会请司机确认，在司机确认之前画面会显示“已申请取消”。';
+
+  @override
+  String get kHelpKb26Title => '司机取消了行程';
+
+  @override
+  String get kHelpKb26Answer =>
+      '司机只能在您上车前取消，并须提供原因，行程画面会显示该原因。已取消的行程不会向您收费。您可以立即从地图预订另一趟行程。';
+
+  @override
+  String get kHelpKb26Action => '预订行程';
+
+  @override
+  String get kHelpKb27Title => '如何与家人分享行程？';
+
+  @override
+  String get kHelpKb27Answer =>
+      '点按行程画面上的分享按钮。它会发送一个 getride.my 链接，任何人无论有无账户都能打开，在地图上跟踪车辆。链接会显示司机、车辆和路线，但绝不显示电话号码。';
+
+  @override
+  String get kHelpKb28Title => 'SOS 有什么作用？';
+
+  @override
+  String get kHelpKb28Answer =>
+      '行程中点按“SOS · 紧急求助”。您可以拨打 999（警察、救护车和消防），或以短信通知您的紧急联系人，附上您的位置、司机和车辆资料。不在行程中时，账户 > 安全 > 紧急 SOS 会向您的联系人发送您所在位置的地图链接。';
+
+  @override
+  String get kHelpKb28Action => '打开“安全”';
+
+  @override
+  String get kHelpKb29Title => '如何添加紧急联系人？';
+
+  @override
+  String get kHelpKb29Answer =>
+      '前往 账户 > 紧急联系人，最多添加 5 人，可手动输入或从通讯录选择。紧急 SOS 会发送消息给他们。请在需要 SOS 之前至少添加一人。';
+
+  @override
+  String get kHelpKb29Action => '紧急联系人';
+
+  @override
+  String get kHelpKb30Title => '什么是 VoiceProtection？';
+
+  @override
+  String get kHelpKb30Answer =>
+      'VoiceProtection 是“设置”和“安全”中的一个开关。开启后，司机的手机会从“开始行程”到行程结束期间录制行程音频。录音保存在该手机上，绝不会在应用中播放，并在 24 小时后删除。只有当行程被举报且客服人员要求时，录音才会交给我们的团队。录音期间，乘客的行程画面会显示“您的司机正在为安全录音”。仅限手机。';
+
+  @override
+  String get kHelpKb30Action => '打开“安全”';
+
+  @override
+  String get kHelpKb31Title => '过往行程和收据在哪里？';
+
+  @override
+  String get kHelpKb31Answer =>
+      '打开“行程”查看您预订的行程；作为司机，可在司机菜单中打开“行程记录”查看您驾驶的行程。点按已完成的行程即可查看收据，包括预订编号、路线、时间、司机和车辆、付款方式、车费以及任何过路费或其他费用。可打印，或点按 PDF 分享或下载。点按顶部的预订编号即可复制。';
+
+  @override
+  String get kHelpKb31Action => '打开“行程”';
+
+  @override
+  String get kHelpKb32Title => '为什么我被收取过路费？';
+
+  @override
+  String get kHelpKb32Answer =>
+      '过路费和其他费用由司机在行程结束时申报，并在收据上单独列出，与行程车费分开。如有疑问，请打开该行程并附上预订编号联系客服。';
+
+  @override
+  String get kHelpKb32Action => '打开“行程”';
+
+  @override
+  String get kHelpKb33Title => '如何从行程中赚取 GET.coin？';
+
+  @override
+  String get kHelpKb33Answer =>
+      '完成的行程可赚取 GET.coin，数量按行程车费计算。行程结束时在行程画面领取奖励；如果行程结束时应用已关闭，可从收据领取。每趟行程的奖励只发放一次。';
+
+  @override
+  String get kHelpKb33Action => '打开“行程”';
+
+  @override
+  String get kHelpKb34Title => 'GET.wallet、GET.credit 和 GET.coin 是什么？';
+
+  @override
+  String get kHelpKb34Answer =>
+      'GET.wallet 是您的主要余额，乘客和司机身份都可使用。GET.credit 供伙伴使用：用于支付行程佣金和应用内服务，并从 GET.wallet 充值；欠佣金时可能变为负数。GET.coin 是奖励币，可用于支付车费和 QR 付款、与 GET.wallet 互换，或发送给他人。';
+
+  @override
+  String get kHelpKb34Action => '打开钱包';
+
+  @override
+  String get kHelpKb35Title => '如何为钱包充值？';
+
+  @override
+  String get kHelpKb35Answer =>
+      '目前尚不支持应用内充值：由于未连接支付网关，无法在应用内为 GET.wallet 充值。如需加入资金，请联系客服。在此期间，您可以通过行程和推荐赚取 GET.coin。';
+
+  @override
+  String get kHelpKb35Action => '与客服聊天';
+
+  @override
+  String get kHelpKb36Title => '如何把 GET.coin 发送给他人？';
+
+  @override
+  String get kHelpKb36Answer =>
+      '打开 钱包 > GET.coin：买入、卖出、发送，选择“发送”，输入对方的手机号码或钱包 ID 以及金额。对方会收到一个待接受的请求；在对方接受之前不会转出任何金额，请求会在 15 分钟后过期。等候期间您可以撤回请求。为保护隐私，您只会看到对方名字的简写。';
+
+  @override
+  String get kHelpKb36Action => '发送 GET.coin';
+
+  @override
+  String get kHelpKb37Title => '有人发送了 GET.coin 给我';
+
+  @override
+  String get kHelpKb37Answer =>
+      '无论您在哪个画面，都会弹出一张批准卡片，显示发送人和金额。点按“接受”即可收取，或选择拒绝。未处理的请求会在 15 分钟后过期。';
+
+  @override
+  String get kHelpKb37Action => '打开钱包';
+
+  @override
+  String get kHelpKb38Title => '如何买入或卖出 GET.coin？';
+
+  @override
+  String get kHelpKb38Answer =>
+      '打开 钱包 > GET.coin：买入、卖出、发送。买入会从 GET.wallet 扣除 RM，卖出则把 RM 存回。买入和卖出价格由运营方设定，会在您确认前显示；交易以服务器的价格结算。';
+
+  @override
+  String get kHelpKb38Action => '交易 GET.coin';
+
+  @override
+  String get kHelpKb39Title => '如何用 QR 码付款？';
+
+  @override
+  String get kHelpKb39Answer =>
+      '打开 钱包 > 扫码支付，将相机对准QR 码（或粘贴代码）。商家的代码从 GET.wallet 付款，可选择部分以 GET.coin 支付。GET.ride 账户的代码会打开“发送”，收款方为该账户。';
+
+  @override
+  String get kHelpKb39Action => '扫码支付';
+
+  @override
+  String get kHelpKb40Title => '如何用我的 QR 收款？';
+
+  @override
+  String get kHelpKb40Answer =>
+      '打开 钱包 > 收款 显示您的QR 码，可选择设定固定金额（有效 60 秒）。GET.coin QR 码显示同一个代码以及您的钱包 ID。';
+
+  @override
+  String get kHelpKb40Action => '显示我的 QR';
+
+  @override
+  String get kHelpKb41Title => '钱包记录在哪里？';
+
+  @override
+  String get kHelpKb41Answer =>
+      '打开 钱包 > 查看全部。记录页面按月显示您的交易，每个钱包各有标签（伙伴另有 GET.credit），并有行程、奖励、推荐和转账等分类标签，每一行都可查看详情。';
+
+  @override
+  String get kHelpKb41Action => '钱包记录';
+
+  @override
+  String get kHelpKb42Title => '推荐如何运作？';
+
+  @override
+  String get kHelpKb42Answer =>
+      '打开 账户 > 邀请好友，获取您的推荐码和邀请链接。好友以新账户注册，并在设置 PIN 的步骤输入您的推荐码，您和好友都可获得 GET.coin 奖金。推荐码只限过去 7 天内创建的账户使用。';
+
+  @override
+  String get kHelpKb42Action => '邀请好友';
+
+  @override
+  String get kHelpKb43Title => '如何成为司机？';
+
+  @override
+  String get kHelpKb43Answer =>
+      '打开“驾驶”标签页并点按“开始”。申请按顺序进行：如果您还没有头像，先拍一张实时自拍；然后是服务区域、您将提供的 Partner Service 类型、身份证件（MyKad、MyPR 或护照）及从中读取的资料；接着，如果您的服务需要，还有您的公司、驾驶准证和车辆及其文件；最后是服务文件。申请会从您上次停下的地方继续。提交后由管理员审核；账户获批后即可接单。';
+
+  @override
+  String get kHelpKb43Action => '开始申请';
+
+  @override
+  String get kHelpKb44Title => '我的伙伴申请被拒绝了';
+
+  @override
+  String get kHelpKb44Answer =>
+      '“驾驶”标签页会显示“申请未获批准”以及管理员给出的原因。修正指出的问题（通常是文件），然后再次点按“提交审核”。您也可以在该画面联系客服。';
+
+  @override
+  String get kHelpKb44Action => '打开“驾驶”';
+
+  @override
+  String get kHelpKb45Title => '审批需要多久？';
+
+  @override
+  String get kHelpKb45Answer =>
+      '您的申请正由管理员审核；在作出决定前，“驾驶”标签页会显示“等待批准”，有结果时会通知您。如果显示“需要文件”，表示管理员要求更新部分文件：请上传任何被拒绝或已过期的文件。';
+
+  @override
+  String get kHelpKb45Action => '打开“驾驶”';
+
+  @override
+  String get kHelpKb46Title => '如何上传或更新文件？';
+
+  @override
+  String get kHelpKb46Answer =>
+      '打开“驾驶”（或 司机菜单 > 文件）。每份必需文件都会显示其状态；为任何被拒绝或已过期的文件上传新照片。照片会尽可能先自动检查，再由管理员审核。';
+
+  @override
+  String get kHelpKb46Action => '更新文件';
+
+  @override
+  String get kHelpKb47Title => '如何登记我的车辆？';
+
+  @override
+  String get kHelpKb47Answer =>
+      '前往 驾驶 > 我的车辆 > 添加车辆。输入车牌、品牌和型号、年份及颜色，添加四张照片和车主（或选择“我自己的车辆”），然后上传车辆文件。车辆会由管理员审核。已登记在其他账户下的车牌无法添加。';
+
+  @override
+  String get kHelpKb47Action => '添加车辆';
+
+  @override
+  String get kHelpKb48Title => '如何上线并接单？';
+
+  @override
+  String get kHelpKb48Answer =>
+      '在“驾驶”标签页把自己切换为上线。开放的请求按距离由近至远列出；接受即可接单。“自动接单”会替您接受新请求，“允许 OfferMe 请求”让您在乘客允许时发送自己的价格。上线前会检查您的文件。';
+
+  @override
+  String get kHelpKb48Action => '打开“驾驶”';
+
+  @override
+  String get kHelpKb49Title => '如何向乘客出价？';
+
+  @override
+  String get kHelpKb49Answer =>
+      '在开放出价的请求上点按“出价”，并选择预设幅度（+20%、+30% 或 +50%）。乘客最多有 45 秒回应；您会看到自己是中标、被更高出价取代、被拒绝，还是乘客提高了车费。关闭“允许 OfferMe 请求”即只接受乘客的价格。';
+
+  @override
+  String get kHelpKb50Title => '如何完成行程？';
+
+  @override
+  String get kHelpKb50Answer =>
+      '在行程画面：“导航”会打开您的导航应用，然后标记“已到达”，输入乘客的行程代码，开始行程，并在下车地点完成行程，同时申报任何过路费或其他费用。行程完成时会从 GET.credit 扣除佣金。';
+
+  @override
+  String get kHelpKb51Title => '为什么从 GET.credit 扣除佣金？';
+
+  @override
+  String get kHelpKb51Answer =>
+      '平台佣金按运营方为您所在区域设定的费率，在每趟完成的行程后从 GET.credit 扣除一次。欠佣金时 GET.credit 可能变为负数。请在钱包画面从 GET.wallet 为它充值。';
+
+  @override
+  String get kHelpKb51Action => '打开钱包';
+
+  @override
+  String get kHelpKb52Title => '什么是目的地模式？';
+
+  @override
+  String get kHelpKb52Answer =>
+      '在“驾驶”标签页上线时，设定您要前往的地点并开启目的地模式。能让您至少接近目的地 2 km 的请求会优先列出，并标示为“顺路往您的目的地”；自动接单只会接受这些请求。';
+
+  @override
+  String get kHelpKb52Action => '打开“驾驶”';
+
+  @override
+  String get kHelpKb53Title => '共享车辆如何运作？';
+
+  @override
+  String get kHelpKb53Answer =>
+      '一辆车可由车主及管理员添加的司机驾驶。在“驾驶”标签页的车辆卡片上选择车辆；同一时间只有一位司机可以使用。完成后点按“交还”，让下一位司机可以使用。';
+
+  @override
+  String get kHelpKb53Action => '打开“驾驶”';
+
+  @override
+  String get kHelpKb54Title => '会打开哪个导航应用？';
+
+  @override
+  String get kHelpKb54Answer =>
+      '在 设置 > 导航应用 中可选择 Google Maps、Waze 或（Apple 设备上的）Apple Maps。行程中的“导航”按钮会打开您所选的应用。';
+
+  @override
+  String get kHelpKb54Action => '打开设置';
+
+  @override
+  String get kHelpKb55Title => '什么是 TEKSI 模式？';
+
+  @override
+  String get kHelpKb55Answer =>
+      'TEKSI 是计价德士服务；网约车则从应用接收行程请求。同时拥有两种类型的伙伴可在菜单的“伙伴模式”中选择其一。TEKSI 会打开您的德士司机准证，其中的 Meter Digital 按钮可启动计价表；系统会先检查您的文件、车辆和准证。';
+
+  @override
+  String get kHelpKb55Action => '驾驶准证';
+
+  @override
+  String get kHelpKb56Title => 'Meter Digital 如何运作？';
+
+  @override
+  String get kHelpKb56Answer =>
+      'Meter Digital 按运营方的费率表为路边载客计费。如已连接车辆的 OBD-II 读取器，就用它测量行程；在费率表允许时改用 GPS。乘客上车后按“开始”，需要时按“暂停 / 继续”，到达目的地时按“结束”。“日间 / 夜间”和“附加费”键用于套用夜间费率和额外收费。进行中的载客在结束前无法离开。';
+
+  @override
+  String get kHelpKb56Action => '打开计价表';
+
+  @override
+  String get kHelpKb57Title => '结束载客后会怎样？';
+
+  @override
+  String get kHelpKb57Answer =>
+      '“结束”会立即停止计费。然后申报乘客人数、行李、过路费和其他费用，以及是否涉及机场（会加收机场附加费）。“继续载客”会让乘客重新上车，并从现在重新开始计费。该次载客会连同收据保存到行程记录，收据可打印或复制。';
+
+  @override
+  String get kHelpKb57Action => '打开计价表';
+
+  @override
+  String get kHelpKb58Title => '为什么我无法打开计价表？';
+
+  @override
+  String get kHelpKb58Answer =>
+      '打开计价表前，应用会检查您的 TEKSI 文件是否齐全、您是否有车辆，以及您的德士司机准证是否与身份证相符、未过期且属于您正在驾驶的车辆。提示信息会说明哪项检查未通过；请更新文件或选择正确的车辆。';
+
+  @override
+  String get kHelpKb58Action => '驾驶准证';
+
+  @override
+  String get kHelpKb59Title => '如何连接 OBD-II 读取器？';
+
+  @override
+  String get kHelpKb59Answer =>
+      '从计价表的读取器按钮打开 OBD-II 读取器画面。通过地址添加 Wi-Fi 读取器，或扫描蓝牙 LE 读取器（它不会出现在手机本身的蓝牙列表中），选择后连接。连接断开后会自动重连。浏览器无法连接读取器。';
+
+  @override
+  String get kHelpKb59Action => 'OBD-II 读取器';
+
+  @override
+  String get kHelpKb60Title => '“车辆信息”显示什么？';
+
+  @override
+  String get kHelpKb60Answer =>
+      '连接 OBD-II 读取器后，“车辆信息”会显示里程表、油量和预估续航、VIN 和 ECU 识别资料、已储存及待处理的故障码、就绪监测项，以及车辆回报的所有参数。';
+
+  @override
+  String get kHelpKb60Action => '车辆信息';
+
+  @override
+  String get kHelpKb61Title => '如何设置收据打印机？';
+
+  @override
+  String get kHelpKb61Answer =>
+      '从计价表的打印机按钮，添加通过应用内扫描找到的蓝牙 LE 打印机，或通过 IP 地址（端口 9100）添加 Wi-Fi 打印机，选择纸张宽度（58 或 80 mm），选中打印机并进行测试打印。之后收据会直接打印到该打印机。';
+
+  @override
+  String get kHelpKb61Action => '收据打印机';
+
+  @override
+  String get kHelpKb62Title => '我的德士司机准证在哪里？';
+
+  @override
+  String get kHelpKb62Answer =>
+      'TEKSI 伙伴可在 驾驶 > 准证徽章 查看准证：已上传的德士司机准证、审核状态和到期日（30 天内到期会有提醒）。准证更新后，请从您的文件上传新的准证。';
+
+  @override
+  String get kHelpKb62Action => '驾驶准证';
+
+  @override
+  String get kHelpKb63Title => '如何联系客服？';
+
+  @override
+  String get kHelpKb63Answer =>
+      '打开“帮助与客服”并点按“与我们聊天”。我们的团队会在聊天中回复，您也可以发送照片或视频。在聊天中使用“致电客服”即可进行应用内语音通话。';
+
+  @override
+  String get kHelpKb63Action => '与客服聊天';
+
+  @override
+  String get kHelpKb64Title => '如何举报行程问题？';
+
+  @override
+  String get kHelpKb64Answer =>
+      '从“行程”打开该行程以找到预订编号，然后在“帮助与客服”中开始聊天，告诉我们发生了什么。如有遗失物品，请说明物品是什么以及您坐的位置。紧急情况下请先使用 SOS。';
+
+  @override
+  String get kHelpKb64Action => '与客服聊天';
+
+  @override
+  String get kHelpKb65Title => '我会收到通知吗？';
+
+  @override
+  String get kHelpKb65Answer =>
+      '在 Android 和 iPhone 上，应用会发送推送通知，包括行程请求（伙伴）、GET.coin 转账以及运营方的更新。请在手机设置中允许 GET.ride 的通知。点按通知会打开相应的画面。';
+
+  @override
+  String get kHelpKb66Title => '可以订购 TEKSI EV 吗？';
+
+  @override
+  String get kHelpKb66Answer =>
+      '账户 > 预订 TEKSI EV 会引导您选择车型和规格、订购费用、车主、车牌、融资、交车顾问和交车日期。应用内不会收取任何费用；付款由后台记录。您可以随时离开，稍后继续订购。';
+
+  @override
+  String get kHelpKb66Action => '预订 TEKSI EV';
+
+  @override
+  String get kHelpKb67Title => '如何添加帮助文章？';
+
+  @override
+  String get kHelpKb67Answer =>
+      '管理 > 设置 > 帮助文章 列出所有文章。您可以创建、编辑、停用或删除文章，并设定受众和可选的应用内操作。“未解答问题”标签显示没有匹配结果、或被标记为没有帮助的提问；“据此创建文章”会以该问题新建一篇文章。';
+
+  @override
+  String get kHelpKb67Action => '帮助文章';
+
+  @override
+  String get kHelpKb68Title => '如何审核伙伴文件？';
+
+  @override
+  String get kHelpKb68Answer =>
+      '管理 > 文件 是审核队列：打开文件及其自动检查结果，然后附上备注批准或拒绝。管理 > 伙伴 用于设定伙伴状态；拒绝或封锁时须附上原因，伙伴会看到。';
+
+  @override
+  String get kHelpKb68Action => '文件';
+
+  @override
+  String get kHelpKb69Title => '如何向所有人发送推送通知？';
+
+  @override
+  String get kHelpKb69Answer => '管理 > 推送通知 可向所有人、乘客或伙伴发送消息，并保留已发送内容的记录。';
+
+  @override
+  String get kHelpKb69Action => '推送通知';
+
+  @override
+  String get kHelpKb70Title => '如何删除我的账户？';
+
+  @override
+  String get kHelpKb70Answer =>
+      '设置 > 删除账户。使用 PIN 或短信验证码确认。行程进行中无法删除；即将进行的预约行程会免费取消。您的行程、收据和任何余额会保留记录并冻结，您的号码可再次注册为新账户。如果您回来，可请客服把旧记录关联到新账户。';
+
+  @override
+  String get kHelpKb70Action => '删除账户';
+
+  @override
+  String get kBookForDuplicateForOthers => '您已为这位乘客预订了一趟进行中的行程。';
+
+  @override
+  String get kBookForDuplicateOwn => '您已有一个进行中的行程请求。同一时间只能发送一个。';
+
+  @override
+  String get kBookForEnterName => '请输入乘客姓名。';
+
+  @override
+  String get kBookForNameTooLong => '姓名太长。';
+
+  @override
+  String get kBookForEnterPhone => '请输入乘客的手机号码。';
+
+  @override
+  String get kFareTeksiDescription => '计价德士';
+
+  @override
+  String get kFareRideDescription => '日常出行';
+
+  @override
+  String get kFareComfortDescription => '较新、较宽敞的车';
+
+  @override
+  String get kFareSixSeaterDescription => '最多 6 个座位';
+
+  @override
+  String get kFarePremiumDescription => '行政级轿车';
+
+  @override
+  String get kRideReadAloudYourPassenger => '您的乘客';
+
+  @override
+  String kRideReadAloudSharedLocation(String who) {
+    return '$who分享了一个位置。';
+  }
+
+  @override
+  String kRideReadAloudSentPhoto(String who) {
+    return '$who发送了一张照片。';
+  }
+
+  @override
+  String kRideReadAloudSentVoiceNote(String who) {
+    return '$who发送了一条语音消息。';
+  }
+
+  @override
+  String kRideReadAloudSentMessage(String who) {
+    return '$who发送了一条消息。';
+  }
+
+  @override
+  String kRideReadAloudSays(String who, String body) {
+    return '$who说：$body';
+  }
+
+  @override
+  String get kSideMenuComingSoonTitle => '即将推出';
+
+  @override
+  String get kSideMenuComingSoonBody => '此功能暂未开放。';
+
+  @override
+  String kSignInSecurityPasskeyWrongAddress(String host) {
+    return '通行密钥可在 $host 和 GET.ride 手机应用中使用，不能在此页面使用。请打开 $host 保存通行密钥或用它登录。';
+  }
+
+  @override
+  String get kSignInSecuritySignedOutElsewhere =>
+      '您已在另一部设备上登录，因此此处已退出登录。如果不是您本人操作，请重新登录并更改 PIN。';
+
+  @override
+  String kSignInSecuritySignedOutAllowedDevices(String allowed) {
+    return '此账户已在允许的设备数量（$allowed）上登录，因此登录最久的这部设备已被退出。如果不是您本人操作，请重新登录并更改 PIN。';
+  }
+
+  @override
+  String get kSupportMediaSendPhotoOrVideo => '请发送照片或视频。';
+
+  @override
+  String get kSupportMediaFileUnreadable => '无法读取该文件。';
+
+  @override
+  String get kSupportMediaFileTooBig => '请选择小于 50 MB 的文件。';
+
+  @override
+  String get kCallRingerHandle => '行程通话';
+
+  @override
+  String get kCallRingerMissedSubtitle => '关于您行程的未接来电';
+
+  @override
+  String get kCallRingerChannel => '行程通话';
+
+  @override
+  String get kCallRingerMissedChannel => '未接的行程通话';
+
+  @override
+  String get kCallRingerAccept => '接听';
+
+  @override
+  String get kCallRingerDecline => '拒绝';
+
+  @override
+  String get kRideRepositorySignInToBook => '请登录以预订行程。';
+
+  @override
+  String get kRideRepositoryChooseDestination => '请选择您的目的地。';
+
+  @override
+  String get kRideRepositoryBookForUnavailable => '暂时无法为他人预订。请稍后再试。';
+
+  @override
+  String get kRideRepositoryCannotShare => '无法分享此行程。';
+
+  @override
+  String get kAccountDeletionBookingOne => '您即将进行的预约行程将被取消，不收取任何费用。';
+
+  @override
+  String kAccountDeletionBookingMany(String count) {
+    return '您即将进行的 $count 趟预约行程将被取消，不收取任何费用。';
+  }
+
+  @override
+  String get kAccountDeletionSignedOut => '您将在所有设备上退出登录，且无法再登录此账户。';
+
+  @override
+  String get kAccountDeletionBalancesFrozen =>
+      '您的 GET.wallet、GET.credit 和 GET.coin 余额将被冻结。请先使用或结清。';
+
+  @override
+  String get kAccountDeletionRecordsKept => '根据法律要求，您的行程和收据会保留记录。';
+
+  @override
+  String get kAccountDeletionPhoneFree =>
+      '您的手机号码将被释放：再次用它注册会创建新账户。如有需要，客服可把您的旧记录转移到新账户。';
+
+  @override
+  String kAccountDeletionWiped(String days) {
+    return '$days 天后，您的个人资料将从账户中清除。客服记录和备份中的副本会被安全保存，不会用于其他用途。';
+  }
+
+  @override
+  String get kAccountDeletionWrongPin => 'PIN 不正确。请重试。';
+
+  @override
+  String get kAccountDeletionConfirmNeeded => '请先用 PIN 或短信验证码确认是您本人。';
+
+  @override
+  String get kAccountDeletionActiveRide => '请先完成您的行程。行程结束后即可删除账户。';
+
+  @override
+  String get kAccountDeletionAlreadyDeleted => '此账户已被删除。';
+
+  @override
+  String get kAccountDeletionFailed => '无法删除您的账户。请重试。';
+
+  @override
+  String get kAppDisplayServiceComingSoon => '此服务暂未开放。请稍后再来查看。';
+
+  @override
+  String get kAppDisplayRegistrationClosedTitle => '暂停新注册';
+
+  @override
+  String get kAppDisplayRegistrationClosedMessage => '此号码没有账户。如需新注册，请联系管理员。';
+
+  @override
+  String get kAppDisplayRegistrationClosedNoNumber =>
+      '目前无法创建新账户。如果您已有账户，请用该账户的号码登录。如需新账户，请联系管理员。';
+
+  @override
+  String get kAppDisplayNoAccountTitle => '找不到账户';
+
+  @override
+  String get kAppDisplayNoAccountMessage => '此号码没有账户，而且目前暂停新注册。';
+
+  @override
+  String get kAppDisplayPassengerSignUpPaused => '新乘客账户注册已暂停。您可以注册为司机。';
+
+  @override
+  String get kAppDisplayDriverSignUpPaused => '新司机账户注册已暂停。您可以注册为乘客。';
+
+  @override
+  String get kAppDisplayPartnerRegistrationPausedTitle => '新伙伴注册已暂停';
+
+  @override
+  String get kAppDisplayPartnerRegistrationPausedMessage =>
+      '我们目前不接受新的伙伴申请。请稍后再来查看。';
+
+  @override
+  String get kAppDisplayPinDriverPaused => '新司机账户注册目前已暂停。请稍后再试。';
+
+  @override
+  String get kAppDisplayPinPassengerPaused => '新乘客账户注册目前已暂停。请稍后再试。';
+
+  @override
+  String get kAppDisplayPinPaused => '新账户注册目前已暂停。请稍后再试。';
+
+  @override
+  String get kBleHandshakeBluetoothOff => '蓝牙已关闭 — 请使用行程代码';
+
+  @override
+  String get kBleHandshakeSearchingDriver => '正在寻找乘客的手机…';
+
+  @override
+  String get kBleHandshakeSearchingRider => '正在寻找司机的手机…';
+
+  @override
+  String get kBleHandshakeNearbyDriver => '乘客的手机就在附近…';
+
+  @override
+  String get kBleHandshakeNearbyRider => '司机的手机就在附近…';
+
+  @override
+  String get kBleHandshakeDetectedDriver => '已在您附近检测到乘客';
+
+  @override
+  String get kBleHandshakeDetectedRider => '已在您附近检测到司机';
+
+  @override
+  String get kBleHandshakeCountdown => '已找到乘客 — 正在开始行程';
+
+  @override
+  String get kBleHandshakeMatchedDriver => '✓ 乘客正确';
+
+  @override
+  String get kBleHandshakeMatchedRider => '✓ 车辆正确';
+
+  @override
+  String get kBleHandshakeStarted => '已通过蓝牙开始行程';
+
+  @override
+  String get kBleHandshakeUseCode => '使用行程代码';
+
+  @override
+  String get kBleHandshakeNextToYou => '就在您身旁';
+
+  @override
+  String kBleHandshakeAboutMetres(String metres) {
+    return '约 $metres 米';
+  }
+
+  @override
+  String get kBleHandshakeOver30m => '30 米以外';
+
+  @override
+  String get kBookingChipsNow => '现在';
+
+  @override
+  String get kBookingChipsLater => '稍后';
+
+  @override
+  String kCityCancelFreeFor(String time) {
+    return '$time 内可免费取消';
+  }
+
+  @override
+  String get kCityCancelFree => '可免费取消';
+
+  @override
+  String kCityCancelDriverHereCosts(String amount) {
+    return '您的司机已到达：现在取消需支付 $amount';
+  }
+
+  @override
+  String kCityCancelCourierHereCosts(String amount) {
+    return '您的快递员已到达：现在取消需支付 $amount';
+  }
+
+  @override
+  String kCityCancelCostsNow(String amount) {
+    return '现在取消需支付 $amount。因安全原因取消一律免费。';
+  }
+
+  @override
+  String kCityCancelOwed(String amount) {
+    return '+ 之前行程尚欠 $amount';
+  }
+
+  @override
+  String get kCityCancelButton => '取消行程';
+
+  @override
+  String kCityCancelButtonFee(String amount) {
+    return '取消行程（$amount）';
+  }
+
+  @override
+  String kCityCancelRateThisWeek(
+    String percent,
+    String cancels,
+    String rides,
+    String limit,
+    String minutes,
+  ) {
+    return '您本周的取消率：$percent%（$rides 趟中取消 $cancels 趟）。超过 $limit% 将有 $minutes 分钟无法出价。';
+  }
+
+  @override
+  String kCityCancelRateDays(
+    String days,
+    String percent,
+    String cancels,
+    String rides,
+    String limit,
+    String minutes,
+  ) {
+    return '您过去 $days 天的取消率：$percent%（$rides 趟中取消 $cancels 趟）。超过 $limit% 将有 $minutes 分钟无法出价。';
+  }
+
+  @override
+  String get kCourierPayerMe => '我';
+
+  @override
+  String get kCourierPayerRecipient => '收件人';
+
+  @override
+  String kCourierParcelSizeUpTo(String size, String kg) {
+    return '$size · 最重 $kg 公斤';
+  }
+
+  @override
+  String get kCourierAddPickup => '请添加取件地点。';
+
+  @override
+  String get kCourierAddDrop => '请添加送达地点。';
+
+  @override
+  String get kCourierAddRecipientPhone => '请添加收件人的手机号码。';
+
+  @override
+  String get kCourierPhoneExample => '请输入手机号码，例如 +60 12 345 6789。';
+
+  @override
+  String get kCourierChooseSize => '请选择包裹尺寸。';
+
+  @override
+  String get kCourierChooseVehicle => '请选择车辆。';
+
+  @override
+  String kCourierTooHeavy(String vehicle) {
+    return '此包裹对$vehicle来说太重。';
+  }
+
+  @override
+  String get kCourierEnterValue => '请输入物品的价值。';
+
+  @override
+  String get kCourierValueOverLimit => '您的物品价值超过此地的上限。';
+
+  @override
+  String get kCourierConfirmProhibited => '请确认您的包裹不含任何违禁物品。';
+
+  @override
+  String get kCourierOfferPrice => '请出价。';
+
+  @override
+  String get kCourierStatusOpen => '正在寻找快递员';
+
+  @override
+  String get kCourierStatusAccepted => '快递员正在前来';
+
+  @override
+  String get kCourierStatusArrived => '快递员已到取件地点';
+
+  @override
+  String get kCourierStatusOnTrip => '正在前往收件人处';
+
+  @override
+  String get kCourierStatusCompleted => '已送达';
+
+  @override
+  String get kCourierStatusCancelled => '已取消';
+
+  @override
+  String get kCourierStatusExpired => '找不到快递员';
+
+  @override
+  String get kCourierCodeWrong => '代码不正确。请再问一次收件人。';
+
+  @override
+  String kCourierCodeTooManyTries(String minutes) {
+    return '尝试次数过多。请在 $minutes 分钟后再试。';
+  }
+
+  @override
+  String get kCourierCodeCheckFailed => '无法核对代码。请重试。';
+
+  @override
+  String get kCourierCodeGive => '把此代码交给收件人。快递员输入代码即可完成配送。';
+
+  @override
+  String kCourierCodeAlsoSent(String channels) {
+    return '我们也会通过 $channels 把代码发送给收件人。快递员输入代码即可完成配送。';
+  }
+
+  @override
+  String kCourierCodeSent(String channels) {
+    return '我们会通过 $channels 把代码发送给收件人。快递员输入代码即可完成配送。';
+  }
+
+  @override
+  String get kCourierSmsAndWhatsApp => '短信和 WhatsApp';
+
+  @override
+  String kCourierRecipientPays(String amount) {
+    return '收件人在送达时以现金支付 $amount。';
+  }
+
+  @override
+  String kCourierCollectFromRecipient(String amount) {
+    return '向收件人收取现金 $amount。';
+  }
+
+  @override
+  String get kDocKindsColourDiffers => '与输入的颜色不符（车辆注册卡以马来文印出颜色）。';
+
+  @override
+  String get kDocKindsOwnerNotOnFile => '与登记人不符：需要车主授权书。';
+
+  @override
+  String get kDocKindsExpired => '已过期。';
+
+  @override
+  String kDocKindsEndsInDays(String days) {
+    return '$days 天后到期。';
+  }
+
+  @override
+  String get kDocKindsWithinYear => '必须是过去 12 个月内的。';
+
+  @override
+  String get kDocKindsOverAge => '超过 15 年：已超出网约车车龄上限。';
+
+  @override
+  String get kDocKindsYearNotOnFile => '与登记的年份不符。';
+
+  @override
+  String get kIdCheckReadPassportNumber => '护照号码';
+
+  @override
+  String get kIdCheckReadIcNumber => '身份证号码';
+
+  @override
+  String get kIdCheckReadIdNumber => '证件号码';
+
+  @override
+  String get kIdCheckReadTryOnceMore => '您还可以再试一次。';
+
+  @override
+  String kIdCheckReadTryMoreTimes(String count) {
+    return '您还可以再试 $count 次。';
+  }
+
+  @override
+  String get kIdCheckReadLimit => '您已尝试 3 次。我们的团队会核对您的证件，并为您添加姓名和地址。';
+
+  @override
+  String get kIdCheckReadClosed => '此证件核查已不在等候中，因此无需再次读取。';
+
+  @override
+  String get kIdCheckReadBusy => '我们的读卡系统正忙。请一分钟后再试。';
+
+  @override
+  String get kIdCheckReadBadPhoto => '该照片无法使用。请重新拍摄。';
+
+  @override
+  String get kIdCheckReadFailed => '暂时无法读取您的证件。请重试。';
+
+  @override
+  String get kIdCheckReadOtherCard => '这是另一张证件。请使用核查时所用的同一张 MyKad。';
+
+  @override
+  String get kIdCheckReadThanks => '谢谢，我们已读取您的姓名和地址。我们的团队会核对您的证件，并通知您结果。';
+
+  @override
+  String get kIdCheckReadStillAddress =>
+      '我们仍无法读取您的地址。请重新拍摄 MyKad 正面：平放在桌上，光线充足，没有反光。';
+
+  @override
+  String get kIdCheckReadStillName =>
+      '我们仍无法读取您的姓名。请重新拍摄 MyKad 正面：平放在桌上，光线充足，没有反光。';
+
+  @override
+  String get kIdCheckReadStillBoth =>
+      '我们仍无法读取您的姓名和地址。请重新拍摄 MyKad 正面：平放在桌上，光线充足，没有反光。';
+
+  @override
+  String get kIdCheckReadMale => '男';
+
+  @override
+  String get kIdCheckReadFemale => '女';
+
+  @override
+  String get kIdCheckReadOther => '其他';
+
+  @override
+  String get kIdCheckReadMalaysian => '马来西亚';
+
+  @override
+  String get kIdCheckReadSingaporean => '新加坡';
+
+  @override
+  String get kIdCheckReadIndonesian => '印尼';
+
+  @override
+  String get kIdCheckReadThai => '泰国';
+
+  @override
+  String get kIdCheckReadFilipino => '菲律宾';
+
+  @override
+  String get kIdCheckReadBruneian => '文莱';
+
+  @override
+  String get kIdCheckReadIndian => '印度';
+
+  @override
+  String get kIdCheckReadChinese => '中国';
+
+  @override
+  String get kIdCheckReadBangladeshi => '孟加拉国';
+
+  @override
+  String get kIdCheckReadNepali => '尼泊尔';
+
+  @override
+  String get kIdCheckReadPakistani => '巴基斯坦';
+
+  @override
+  String get kIdCheckReadMyanmar => '缅甸';
+
+  @override
+  String get kIdCheckReadVietnamese => '越南';
+
+  @override
+  String get kIdCheckReadBritish => '英国';
+
+  @override
+  String get kIdCheckReadAmerican => '美国';
+
+  @override
+  String get kInboxJustNow => '刚刚';
+
+  @override
+  String kInboxMinutesAgo(String minutes) {
+    return '$minutes 分钟前';
+  }
+
+  @override
+  String kInboxHoursAgo(String hours) {
+    return '$hours 小时前';
+  }
+
+  @override
+  String get kInboxYesterday => '昨天';
+
+  @override
+  String kInboxDaysAgo(String days) {
+    return '$days 天前';
+  }
+
+  @override
+  String get kInboxMonthJan => '1月';
+
+  @override
+  String get kInboxMonthFeb => '2月';
+
+  @override
+  String get kInboxMonthMar => '3月';
+
+  @override
+  String get kInboxMonthApr => '4月';
+
+  @override
+  String get kInboxMonthMay => '5月';
+
+  @override
+  String get kInboxMonthJun => '6月';
+
+  @override
+  String get kInboxMonthJul => '7月';
+
+  @override
+  String get kInboxMonthAug => '8月';
+
+  @override
+  String get kInboxMonthSep => '9月';
+
+  @override
+  String get kInboxMonthOct => '10月';
+
+  @override
+  String get kInboxMonthNov => '11月';
+
+  @override
+  String get kInboxMonthDec => '12月';
+
+  @override
+  String get kObdAdaptersRetryBluetooth =>
+      '每隔几秒重试一次。请检查已打开点火开关、读取器已插好且在附近，并且没有其他应用或手机连接着它。';
+
+  @override
+  String get kObdAdaptersRetryMfi =>
+      '每隔几秒重试一次。请检查已打开点火开关，读取器已在 设置 > 蓝牙 中配对，并且没有被其他应用使用。';
+
+  @override
+  String get kObdAdaptersRetryUsb => '每隔几秒重试一次。请检查已打开点火开关且数据线已插好。';
+
+  @override
+  String get kObdAdaptersRetryWifi => '每隔几秒重试一次。请检查已打开点火开关，并且手机已连接读取器的 Wi-Fi。';
+
+  @override
+  String get kObdAdaptersNameTooLong => '名称不得超过 60 个字符。';
+
+  @override
+  String get kObdAdaptersInvalidHost => '请输入有效的 IP 地址或主机名。';
+
+  @override
+  String get kObdAdaptersInvalidPort => '端口必须是 1 至 65535 之间的整数。';
+
+  @override
+  String get kObdAdaptersPickFromScan => '请从扫描结果中选择读取器。';
+
+  @override
+  String get kObdAdaptersPickFromPaired => '请从已配对的配件中选择读取器。';
+
+  @override
+  String kPremiumPlusCarsYearOne(String years) {
+    return '车龄 $years 年或以下的车辆';
+  }
+
+  @override
+  String kPremiumPlusCarsYearsMany(String years) {
+    return '车龄 $years 年或以下的车辆';
+  }
+
+  @override
+  String get kPremiumPlusListedModels => '指定车型';
+
+  @override
+  String get kPremiumPlusListedCarModels => '指定车型';
+
+  @override
+  String kPremiumPlusRatedAtLeast(String rating) {
+    return '评分 $rating+';
+  }
+
+  @override
+  String kPremiumPlusWithTrips(String trips) {
+    return '完成 $trips+ 趟行程';
+  }
+
+  @override
+  String kPremiumPlusDriversFirst(String rule) {
+    return '司机须$rule';
+  }
+
+  @override
+  String kPremiumPlusDriversAfter(String rule) {
+    return '司机须$rule';
+  }
+
+  @override
+  String kPremiumPlusOff(String percent) {
+    return '$percent% 折扣';
+  }
+
+  @override
+  String kPremiumPlusOffUpTo(String percent, String amount) {
+    return '$percent% 折扣（最多 $amount）';
+  }
+
+  @override
+  String get kPremiumPlusPriorityMatching => '优先匹配';
+
+  @override
+  String get kPremiumPlusNoFreeCancelsLeft => '本月已无免费取消次数';
+
+  @override
+  String kPremiumPlusFreeCancelLeftOne(String count) {
+    return '本月剩余 $count 次免费取消';
+  }
+
+  @override
+  String kPremiumPlusFreeCancelsLeftMany(String count) {
+    return '本月剩余 $count 次免费取消';
+  }
+
+  @override
+  String get kPremiumPlusMember => 'GET.Plus 会员';
+
+  @override
+  String get kPremiumPlusCoveredByYourFamily => '费用由您的 Family 方案承担';
+
+  @override
+  String kPremiumPlusCoveredByHost(String host) {
+    return '费用由 $host 的 Family 方案承担';
+  }
+
+  @override
+  String kPremiumPlusCoveredByHostS(String host) {
+    return '费用由 $host 的 Family 方案承担';
+  }
+
+  @override
+  String get kPremiumPlusStatusActive => '有效';
+
+  @override
+  String get kPremiumPlusStatusPaymentDue => '待付款';
+
+  @override
+  String get kPremiumPlusStatusEnded => '已结束';
+
+  @override
+  String get kPremiumPlusStatusExpired => '已过期';
+
+  @override
+  String get kPremiumPlusCantTakePremium =>
+      '您暂时无法接 Premium 请求。请在“服务”中查看 Premium 的要求。';
+
+  @override
+  String get kPremiumPlusTopUpToJoin => '请为 GET.wallet 充值以加入 GET.Plus。';
+
+  @override
+  String kPremiumPlusTopUpPrice(String price) {
+    return '请为 GET.wallet 充值：GET.Plus 每月 $price。';
+  }
+
+  @override
+  String get kPremiumPlusPriceChanged => 'GET.Plus 的价格刚刚变更。请查看后再试。';
+
+  @override
+  String get kPremiumPlusNotOffered => '此地区暂未提供 GET.Plus。';
+
+  @override
+  String get kPremiumPlusNotMember => '您不是 GET.Plus 会员。';
+
+  @override
+  String get kPremiumPlusFailed => '无法完成操作。请检查网络连接后再试。';
+
+  @override
+  String kRideExtrasHiddenOne(String count) {
+    return '$count 个请求未显示：其中包含您已关闭的附加项。';
+  }
+
+  @override
+  String kRideExtrasHiddenMany(String count) {
+    return '$count 个请求未显示：其中包含您已关闭的附加项。';
+  }
+
+  @override
+  String get kTeksiTariffNewLine => 'RM4 + RM1 / 公里 + RM0.30 / 分钟';
+
+  @override
+  String get kTeksiTariffOldLineA => 'a) 每公里或不足一公里 RM4.00';
+
+  @override
+  String get kTeksiTariffOldLineB => 'b) 每 200 米 RM0.35 或';
+
+  @override
+  String get kTeksiTariffOldLineC => 'c) 每 36 秒 RM0.35';
+
+  @override
+  String get kTeksiTariffBaseFare => '起步价 RM4.00';
+
+  @override
+  String get kTeksiTariffPerKm => '+ 每公里 RM1.00';
+
+  @override
+  String get kTeksiTariffPerMinute => '+ 每分钟 RM0.30';
+
+  @override
+  String get kTeksiTariffNewBlurb => '按公里和分钟统一计价。更简单，更可预期。';
+
+  @override
+  String get kTeksiTariffOldBlurb => '标准管制计价表 — 按距离或时间跳表。';
+
+  @override
+  String get kTeksiTariffNewRates => '新费率';
+
+  @override
+  String get kTeksiTariffOldRates => '旧费率';
+
+  @override
+  String kTeksiTariffRateCard(String name) {
+    return '费率表：$name';
+  }
+
+  @override
+  String get kWalletQrDamaged => '无法读取此 GET 代码。请索取新的代码。';
+
+  @override
+  String get kWalletQrNotGetCode => '这不是 GET 付款代码。请扫描 GET.wallet QR 付款。';
+
+  @override
+  String get kWalletQrAmountOverZero => '请输入大于 0 的金额。';
+
+  @override
+  String get kWalletQrMaxPayment => '单笔付款最高为 RM100,000。';
+
+  @override
+  String get kWalletQrNotEnoughBalance => 'GET.wallet 余额不足。';
+
+  @override
+  String get kWalletQrAmountRange => '请输入 RM0.01 至 RM100,000 之间的金额。';
+
+  @override
+  String get kWalletQrSessionNoAccess => '您的登录会话无法访问共享钱包。请重新登录。';
+
+  @override
+  String get kWalletQrPaymentFailed => '付款失败。请重试。';
+
+  @override
+  String kWalletQrAccountNo(String number) {
+    return '账号 $number';
+  }
+
+  @override
+  String get kWalletQrShareCoin => '在 GET.ride 中扫描此代码即可发送 GET.coin。';
+
+  @override
+  String kWalletQrShareCoinTo(String name) {
+    return '在 GET.ride 中扫描此代码即可向 $name 发送 GET.coin。';
+  }
+
+  @override
+  String get kWalletQrSharePayMe => '在 GET.ride 中扫描此代码即可付款给我。';
+
+  @override
+  String kWalletQrSharePayTo(String name) {
+    return '在 GET.ride 中扫描此代码即可付款给 $name。';
+  }
+
+  @override
+  String kWalletQrShareAmount(String amount, String seconds) {
+    return '金额：$amount（代码在 $seconds 秒后失效）。';
+  }
+
+  @override
+  String get kWalletQrHowToPoint => '将相机对准对方的 GET.ride QR 码，让整个代码都在框内。';
+
+  @override
+  String get kWalletQrHowToDark => '太暗读不到？用手电筒按钮打开手电筒。';
+
+  @override
+  String get kWalletQrHowToPaste => '没有相机，或读不到代码？把代码的文字粘贴到相机下方的输入框。';
+
+  @override
+  String get kWalletQrHowToOpens =>
+      '对方的代码会打开向该人发送 GET.coin 的画面。GET.ride 以外的代码不会付款。';
+
+  @override
+  String get kWalletQrHowToConfirm => '输入金额，并在发送前检查确认信息。';
+
+  @override
+  String get kTeamRepositoryNewTeam => '新团队';
+
+  @override
+  String get kTeamRepositoryUser => '用户';
+
+  @override
+  String get kTeamRepositoryCodeTooShort => '该推荐码似乎太短。请检查后再试。';
+
+  @override
+  String get kTeamRepositoryCodeNotFound => '找不到使用该推荐码的人。';
+
+  @override
+  String get kTeamRepositoryOwnCode => '这是您自己的代码 — 请输入队友的代码。';
+
+  @override
+  String get kTeamRepositoryAlreadyOnTeam => '您已在一个团队中。请使用“更换团队”来转换。';
+
+  @override
+  String get kTeamRepositoryJoinFirst => '请先加入团队，再申请更换。';
+
+  @override
+  String get kTeamRepositorySameTeam => '您已在该团队中。';
+
+  @override
+  String get kTeamRepositoryRequestPending => '您已有一个等待审核的更换申请。';
+
+  @override
+  String get kTeamRepositoryReasonRequired => '请说明更换的原因。';
+
+  @override
+  String get kTeamRepositorySignIn => '请登录以管理您的团队。';
+
+  @override
+  String get kCreditRechargeEnterAmount => '请输入大于 0 的金额。';
+
+  @override
+  String get kCreditRechargeNotEnough => 'GET.wallet 余额不足。';
+
+  @override
+  String get kCreditRechargeNoAccess => '您的登录会话无法访问共享钱包。请重新登录。';
+
+  @override
+  String get kCreditRechargeFailed => '充值失败。请重试。';
+
+  @override
+  String get kIcInfoMale => '男';
+
+  @override
+  String get kIcInfoFemale => '女';
+
+  @override
+  String get kVehicleExpiryDocument => '文件';
+
+  @override
+  String get kVehicleExpiryVehicle => '车辆';
+
+  @override
+  String kVehicleExpiryLine(String vehicle, String document) {
+    return '$vehicle：$document';
+  }
+
+  @override
+  String kVehicleExpiryLineExpired(
+    String vehicle,
+    String document,
+    String date,
+  ) {
+    return '$vehicle：$document（$date 已过期）';
+  }
+
+  @override
+  String get kSavedPlacesChooseAddress => '请先选择地址';
+
+  @override
+  String get kSavedPlacesGiveName => '请为此地点命名';
+
+  @override
+  String get kSavedPlacesNameTooLong => '名称太长';
+
+  @override
+  String get kSavedDraftsJustNow => '刚才';
+
+  @override
+  String kSavedDraftsMinAgo(String mins) {
+    return '$mins 分钟前';
+  }
+
+  @override
+  String kSavedDraftsFreightLine(String ago) {
+    return '您$ago正在预订货运搬运。';
+  }
+
+  @override
+  String kSavedDraftsFromTo(String pickup, String drop) {
+    return '$pickup 至 $drop';
+  }
+
+  @override
+  String get kSavedDraftsContinueBooking => '继续预订';
+
+  @override
+  String get kSavedDraftsStartOver => '重新开始';
+
+  @override
+  String kSavedDraftsSize(String size) {
+    return '尺寸 $size';
+  }
+
+  @override
+  String kSavedDraftsTo(String place) {
+    return '寄往 $place';
+  }
+
+  @override
+  String kSavedDraftsCourierLine(String ago) {
+    return '您$ago正在寄送包裹。';
+  }
+
+  @override
+  String get kSavedDraftsContinueSending => '继续寄送';
+
+  @override
+  String kSavedDraftsNext(String step) {
+    return '下一步：$step';
+  }
+
+  @override
+  String kSavedDraftsVehicleLine(String ago) {
+    return '您$ago正在添加车辆。';
+  }
+
+  @override
+  String get kSavedDraftsContinueAdding => '继续添加';
+
+  @override
+  String get kSavedDraftsNotNow => '以后再说';
+
+  @override
+  String get kRideDraftJustNow => '刚才';
+
+  @override
+  String kRideDraftMinAgo(String mins) {
+    return '$mins 分钟前';
+  }
+
+  @override
+  String kRideDraftLine(String when) {
+    return '您$when正在预订行程。';
+  }
+
+  @override
+  String kRideDraftLineFor(String name, String when) {
+    return '您$when正在为 $name 预订行程。';
+  }
+
+  @override
+  String get kRoadInfoMotorway => '高速公路';
+
+  @override
+  String get kRoadInfoTrunk => '干线公路';
+
+  @override
+  String get kRoadInfoPrimary => '主要道路';
+
+  @override
+  String get kRoadInfoSecondary => '次要道路';
+
+  @override
+  String get kRoadInfoTertiary => '三级道路';
+
+  @override
+  String get kRoadInfoMinor => '小路';
+
+  @override
+  String get kRoadInfoResidential => '住宅区道路';
+
+  @override
+  String get kRoadInfoService => '辅路';
+
+  @override
+  String get kRoadInfoLivingStreet => '生活街道';
+
+  @override
+  String get kCoinTransferEnterRecipient => '请输入手机号码或钱包 ID。';
+
+  @override
+  String get kCoinTransferNotSelf => '您不能发送 GET.coin 给自己。';
+
+  @override
+  String get kCoinTransferEnterAmount => '请输入大于 0 的金额。';
+
+  @override
+  String get kCoinTransferNotEnough => 'GET.coin 不足，无法发送。';
+
+  @override
+  String get kCoinTransferRecipientNotFound => '找不到收款人。请检查号码后再试。';
+
+  @override
+  String get kCoinTransferSignInToSend => '请重新登录以发送 GET.coin。';
+
+  @override
+  String get kCoinTransferNotSetUp => '此服务器尚未开通发送 GET.coin。';
+
+  @override
+  String get kCoinTransferRequestFailed => '转账请求失败。请重试。';
+
+  @override
+  String get kCoinTransferAlreadyHandled => '此转账请求已处理。';
+
+  @override
+  String get kCoinTransferNotFound => '找不到转账请求。';
+
+  @override
+  String get kCoinTransferNotYours => '此转账请求不是发给您的。';
+
+  @override
+  String get kCoinTransferSignInToRespond => '请重新登录以回应。';
+
+  @override
+  String get kCoinTransferSomethingWrong => '出了点问题。请重试。';
+
+  @override
+  String get kCoinTransferTheRecipient => '收款人';
+
+  @override
+  String kCoinTransferAccepted(String who, String coins) {
+    return '$who已接受。已发送 $coins。';
+  }
+
+  @override
+  String kCoinTransferDeclined(String who) {
+    return '$who已拒绝。没有发送任何 GET.coin。';
+  }
+
+  @override
+  String get kCoinTransferCancelled => '请求已取消。没有发送任何 GET.coin。';
+
+  @override
+  String kCoinTransferNoAnswer(String who) {
+    return '$who未及时回应。没有发送任何 GET.coin。';
+  }
+
+  @override
+  String get kCoinTransferFailedLow => '转账失败：接受时 GET.coin 不足。';
+
+  @override
+  String get kCoinTransferTheSender => '发送人';
+
+  @override
+  String kCoinTransferReceived(String coins, String name) {
+    return '您收到了 $name 发送的 $coins。';
+  }
+
+  @override
+  String get kCoinTransferExpired => '此转账请求已过期。';
+
+  @override
+  String get kCoinTransferSenderShort => '发送人已没有足够的 GET.coin 完成此转账。';
+
+  @override
+  String get kRideBiddingUnavailableHere => '此处目前无法使用 GET.ride。';
+
+  @override
+  String kRideBiddingOfferMore(String fare) {
+    return '出价须高于乘客的 $fare。';
+  }
+
+  @override
+  String kRideBiddingTooHigh(String times) {
+    return '已超过车费的 $times×。';
+  }
+
+  @override
+  String get kRideBiddingNewDriver => '新司机';
+
+  @override
+  String kRideBiddingTrip(String count) {
+    return '$count 趟行程';
+  }
+
+  @override
+  String kRideBiddingTrips(String count) {
+    return '$count 趟行程';
+  }
+
+  @override
+  String get kRideOffersCheapest => '最便宜';
+
+  @override
+  String get kRideOffersNearest => '最近';
+
+  @override
+  String get kRideOffersTopRated => '评分最高';
+
+  @override
+  String kRideOffersMoreWaiting(String count) {
+    return '还有 $count 个等候中';
+  }
+
+  @override
+  String get kRideOffersNeedVehicle => '此订单需要车辆。请在“伙伴”中选择您正在驾驶的车辆，然后即可出价。';
+
+  @override
+  String get kRideOffersPaused => '您本周取消了太多行程，因此出价功能暂停一段时间。';
+
+  @override
+  String kRideOffersPausedUntil(String time) {
+    return '您本周取消了太多行程。您可在 $time 再次出价。';
+  }
+
+  @override
+  String get kRideOffersDeclined => '乘客拒绝了您的出价。';
+
+  @override
+  String get kRideOffersAmount => '出价不得低于乘客的车费，最高为其 4 倍。';
+
+  @override
+  String get kRideOffersClosed => '此请求已不再开放。';
+
+  @override
+  String get kRideOffersGone => '该出价已失效。';
+
+  @override
+  String get kRideOffersTooMany => '此请求的出价太多。';
+
+  @override
+  String get kRideOffersCouldNotSend => '无法发送。请检查网络连接后再试。';
+
+  @override
+  String get kRideChatSent => '已发送';
+
+  @override
+  String get kRideChatDelivered => '已送达';
+
+  @override
+  String get kRideChatRead => '已读';
+
+  @override
+  String get kRideChatSharedLocation => '分享了一个位置';
+
+  @override
+  String get kRideChatSentVoiceNote => '发送了一条语音消息';
+
+  @override
+  String get kRideChatSentPhoto => '发送了一张照片';
+
+  @override
+  String kRideChatPhotoCaption(String caption) {
+    return '照片：$caption';
+  }
+
+  @override
+  String get kRideChatPhotoUnreadable => '无法读取该照片。';
+
+  @override
+  String get kRideChatPhotoTooBig => '请选择小于 15 MB 的照片。';
+
+  @override
+  String get kRideChatRiderAtPickup => '我已在上车地点';
+
+  @override
+  String get kRideChatRiderLate => '我会迟到 2 分钟';
+
+  @override
+  String get kRideChatRiderCallMe => '请打电话给我';
+
+  @override
+  String get kRideChatOk => '好';
+
+  @override
+  String get kRideChatDriverArrived => '我已到达';
+
+  @override
+  String get kRideChatDriverOnWay => '我正在路上';
+
+  @override
+  String get kRideChatDriverTraffic => '遇到塞车，约 5 分钟';
+
+  @override
+  String get kRideChatToday => '今天';
+
+  @override
+  String get kRideChatYesterday => '昨天';
+
+  @override
+  String kScheduledRidesDay(String count) {
+    return '$count 天';
+  }
+
+  @override
+  String kScheduledRidesDays(String count) {
+    return '$count 天';
+  }
+
+  @override
+  String kScheduledRidesHours(String count) {
+    return '$count 小时';
+  }
+
+  @override
+  String kScheduledRidesMinutes(String count) {
+    return '$count 分钟';
+  }
+
+  @override
+  String kScheduledRidesTooSoon(String lead) {
+    return '请选择至少 $lead 后的时间。';
+  }
+
+  @override
+  String kScheduledRidesTooFarDay(String count) {
+    return '行程最多可提前 $count 天预订。';
+  }
+
+  @override
+  String kScheduledRidesTooFarDays(String count) {
+    return '行程最多可提前 $count 天预订。';
+  }
+
+  @override
+  String get kScheduledRidesHire => '包车';
+
+  @override
+  String kScheduledRidesHireDay(String title, String day) {
+    return '$title · 第 $day 天';
+  }
+
+  @override
+  String kScheduledRidesHireDayOf(String title, String day, String days) {
+    return '$title · 第 $day 天，共 $days 天';
+  }
+
+  @override
+  String get kScheduledRidesStatusScheduled => '已预订 · 临近时间时寻找司机';
+
+  @override
+  String get kScheduledRidesStatusAssigned => '司机已确认';
+
+  @override
+  String get kScheduledRidesStatusDriverComing => '您的司机正在前来';
+
+  @override
+  String get kScheduledRidesStatusFinding => '正在为您寻找司机';
+
+  @override
+  String get kScheduledRidesStatusCompleted => '已完成';
+
+  @override
+  String get kScheduledRidesStatusLateCharged => '已取消 · 已收取逾时取消费';
+
+  @override
+  String get kScheduledRidesStatusLateDue => '已取消 · 逾时取消费将计入下一趟行程';
+
+  @override
+  String get kScheduledRidesStatusLatePaid => '已取消 · 逾时取消费已支付';
+
+  @override
+  String get kScheduledRidesStatusCancelled => '已取消';
+
+  @override
+  String get kScheduledRidesStatusExpired => '找不到司机 · 未收费';
+
+  @override
+  String get kScheduledRidesErrOff => '预约行程暂不可用。';
+
+  @override
+  String get kScheduledRidesErrTime => '请选择其他上车时间。';
+
+  @override
+  String get kScheduledRidesErrLimit => '您已有 5 趟即将进行的行程。';
+
+  @override
+  String get kScheduledRidesErrTaken => '另一位司机已接下此行程。';
+
+  @override
+  String get kScheduledRidesErrClash => '您在此行程前后一小时内已有另一趟行程。';
+
+  @override
+  String get kScheduledRidesErrOnTrip => '行程已经开始。';
+
+  @override
+  String get kScheduledRidesErrClosed => '此预订已无法取消。';
+
+  @override
+  String get kScheduledRidesErrNotAdvance => '请标记为有兴趣：可以接受时会通知您。';
+
+  @override
+  String get kScheduledRidesErrTooLate => '距离上车时间太近，无法执行此操作。';
+
+  @override
+  String get kScheduledRidesErrOfferGone => '此请求已不再开放。';
+
+  @override
+  String get kScheduledRidesErrCodeSelf => '这是您自己的代码。';
+
+  @override
+  String get kScheduledRidesErrCodeWait => '不匹配的代码太多。请稍后再试。';
+
+  @override
+  String get kScheduledRidesErrCode => '请检查司机的 My Ride 代码，或扫描其 GET.me QR。';
+
+  @override
+  String get kScheduledRidesErrFare => '无法计算车费。请重试。';
+
+  @override
+  String kScheduledRidesHandTo(String name) {
+    return '$name想把此行程转交给您';
+  }
+
+  @override
+  String get kScheduledRidesHandToSomeone => '一位司机想把此行程转交给您';
+
+  @override
+  String get kScheduledRidesChosen => '一位乘客为此行程选择了您';
+
+  @override
+  String kScheduledRidesWaitingFor(String name) {
+    return '等待$name接受';
+  }
+
+  @override
+  String get kScheduledRidesWaitingForDriver => '等待司机接受';
+
+  @override
+  String get kScheduledRidesToday => '今天';
+
+  @override
+  String get kScheduledRidesTomorrow => '明天';
+
+  @override
+  String get kVehicleAssignmentOwner => '车主';
+
+  @override
+  String get kVehicleAssignmentDriver => '司机';
+
+  @override
+  String get kVehicleAssignmentCoDriver => '副司机';
+
+  @override
+  String get kVehicleAssignmentDrivingNow => '驾驶中';
+
+  @override
+  String get kVehicleAssignmentAvailable => '可用';
+
+  @override
+  String get kVehicleAssignmentPendingReview => '待审核';
+
+  @override
+  String get kVehicleAssignmentSetupNotFinished => '设置未完成';
+
+  @override
+  String get kVehicleAssignmentContactAdmin => '联系管理员';
+
+  @override
+  String get kVehicleAssignmentVehicle => '车辆';
+
+  @override
+  String get kVehicleAssignmentLocked => '此车辆已被锁定。请联系管理员。';
+
+  @override
+  String get kVehicleAssignmentReviewing => '管理员仍在审核此车辆。';
+
+  @override
+  String get kVehicleAssignmentFinishSetup => '请先完成设置。';
+
+  @override
+  String get kVehicleAssignmentOwnerUnfinished => '车主尚未完成设置。';
+
+  @override
+  String get kVehicleAssignmentSignInToUse => '请重新登录以使用车辆。';
+
+  @override
+  String get kVehicleAssignmentInUse => '另一位司机正在使用此车辆。请先请他交还。';
+
+  @override
+  String get kVehicleAssignmentBusy => '您正在驾驶另一辆车。请先交还那辆车。';
+
+  @override
+  String get kVehicleAssignmentNotAssigned => '您已不再被分配到此车辆。';
+
+  @override
+  String get kVehicleAssignmentNotApproved => '此车辆尚未获准驾驶。';
+
+  @override
+  String get kVehicleAssignmentTooOld => '此车辆对您在此地的 Partner Service 类型来说车龄太旧。';
+
+  @override
+  String get kVehicleAssignmentCouldNotSelect => '无法选择此车辆。请重试。';
+
+  @override
+  String get kVehicleAssignmentSignInToRelease => '请重新登录以交还车辆。';
+
+  @override
+  String get kVehicleAssignmentCouldNotRelease => '无法交还车辆。请重试。';
+
+  @override
+  String kAirportQueueGuideStep(String count) {
+    return '如何前往 · $count 个步骤 ›';
+  }
+
+  @override
+  String kAirportQueueGuideSteps(String count) {
+    return '如何前往 · $count 个步骤 ›';
+  }
+
+  @override
+  String get kAirportQueueNoDriver => '目前没有空闲的机场司机。请几分钟后再试。';
+
+  @override
+  String get kAirportQueueTheAirport => '机场';
+
+  @override
+  String get kAirportQueueThePlace => '该地点';
+
+  @override
+  String get kAirportQueueAirportQueue => '机场排队';
+
+  @override
+  String get kAirportQueuePlaceQueue => '地点排队';
+
+  @override
+  String kAirportQueueServiceQueue(String service) {
+    return '$service 排队';
+  }
+
+  @override
+  String get kAirportQueueOutsideAirport => '在机场外';
+
+  @override
+  String get kAirportQueueOutsidePlace => '在该地点外';
+
+  @override
+  String kAirportQueueAt(String where) {
+    return '在 $where';
+  }
+
+  @override
+  String kAirportQueueDroppedAt(String where) {
+    return '已在 $where 让乘客下车';
+  }
+
+  @override
+  String kAirportQueueInQueue(String queue) {
+    return '在$queue中';
+  }
+
+  @override
+  String get kAirportQueueQueueOrder => '排队订单';
+
+  @override
+  String get kAirportQueueAirportOrder => '机场订单';
+
+  @override
+  String get kAirportQueueCantJoin => '无法加入排队';
+
+  @override
+  String get kAirportQueueNormalOrders => '一般订单。';
+
+  @override
+  String get kAirportQueueGoToZoneAirport => '前往候车区以接收机场订单。';
+
+  @override
+  String get kAirportQueueGoToZonePlace => '前往候车区以接收地点订单。';
+
+  @override
+  String kAirportQueueGoWithin(String min, String queue) {
+    return '请在 $min 分钟内前往候车区以加入$queue。';
+  }
+
+  @override
+  String kAirportQueueLeftZone(String min) {
+    return '您已离开候车区。请在 $min 分钟内返回以保留您的位置。';
+  }
+
+  @override
+  String kAirportQueueOfWaiting(String total) {
+    return '/ 共 $total 位等候 · 请留在候车区内以保留您的位置';
+  }
+
+  @override
+  String get kAirportQueuePickupAtAirport => '在机场上车';
+
+  @override
+  String get kAirportQueuePickupAtPlace => '在该地点上车';
+
+  @override
+  String get kAirportQueueNoServiceAirport =>
+      '您的车辆尚无已批准的服务类型，因此无法加入机场排队。请在车辆上选择一个，或请客服批准。';
+
+  @override
+  String get kAirportQueueNoServicePlace =>
+      '您的车辆尚无已批准的服务类型，因此无法加入地点排队。请在车辆上选择一个，或请客服批准。';
+
+  @override
+  String kAirportQueueDropFirstAirport(String where) {
+    return '只有在 $where 让乘客下车的司机才能等候机场订单。';
+  }
+
+  @override
+  String kAirportQueueDropFirstPlace(String where) {
+    return '只有在 $where 让乘客下车的司机才能等候地点订单。';
+  }
+
+  @override
+  String get kMygigNoCharge => '不收费';
+
+  @override
+  String kMygigPctOfFare(String pct) {
+    return '每笔车费的 $pct%';
+  }
+
+  @override
+  String kMygigPerTrip(String amount) {
+    return '每趟 $amount';
+  }
+
+  @override
+  String kMygigPerDay(String amount) {
+    return '每天 $amount';
+  }
+
+  @override
+  String kMygigPerWeek(String amount) {
+    return '每周 $amount';
+  }
+
+  @override
+  String kMygigPerMonth(String amount) {
+    return '每月 $amount';
+  }
+
+  @override
+  String kMygigPerHalf(String amount) {
+    return '每 6 个月 $amount';
+  }
+
+  @override
+  String kMygigPerYear(String amount) {
+    return '每年 $amount';
+  }
+
+  @override
+  String get kMygigADay => '每天';
+
+  @override
+  String get kMygigAWeek => '每周';
+
+  @override
+  String get kMygigAMonth => '每月';
+
+  @override
+  String get kMygigEveryHalf => '每 6 个月';
+
+  @override
+  String get kMygigAYear => '每年';
+
+  @override
+  String get kMygigLenToday => '今天';
+
+  @override
+  String get kMygigLenWeek => '1 周';
+
+  @override
+  String get kMygigLenMonth => '1 个月';
+
+  @override
+  String get kMygigLenHalf => '6 个月';
+
+  @override
+  String get kMygigLenYear => '1 年';
+
+  @override
+  String get kMygigPlanNone => '您无需支付 myGiG 费用。';
+
+  @override
+  String kMygigPlanTrip(String fee) {
+    return 'myGiG 费用：$fee，每趟行程结束时从您的 GET.credit 扣除。';
+  }
+
+  @override
+  String kMygigPlanPassUntil(String date) {
+    return 'myGiG 通行证有效至 $date。';
+  }
+
+  @override
+  String kMygigPlanPassNeeded(String fee) {
+    return '需要 myGiG 通行证：$fee。';
+  }
+
+  @override
+  String kMygigToday(String today) {
+    return '今日 myGiG：$today';
+  }
+
+  @override
+  String kMygigTodayOf(String today, String limit) {
+    return '今日 myGiG：$today / $limit';
+  }
+
+  @override
+  String kMygigNoteLatest(String version) {
+    return '已注册 · get.ride $version（最新版）。无需填写姓名。您可以把车费发送到对方的应用。';
+  }
+
+  @override
+  String kMygigNoteOld(String version) {
+    return '已注册 · get.ride $version，并非最新版。无需填写姓名。请通过 WhatsApp 或短信发送行程链接。';
+  }
+
+  @override
+  String kMygigNoteOldLatest(String version, String latest) {
+    return '已注册 · get.ride $version，并非最新版（$latest）。无需填写姓名。请通过 WhatsApp 或短信发送行程链接。';
+  }
+
+  @override
+  String get kMygigOlderVersion => '旧版本';
+
+  @override
+  String get kMygigNoteNone => '请输入对方姓名。通过 WhatsApp 或短信发送行程链接。';
+
+  @override
+  String get kMygigNoteBlocked => '在 myGiG 设置中解除屏蔽，即可再次接受该号码的行程。';
+
+  @override
+  String get kMygigNoteShort => '号码输入完整后将进行检查…';
+
+  @override
+  String get kMygigWayApp => '发送到对方的应用';
+
+  @override
+  String get kMygigWayWhatsapp => '发送 WhatsApp 链接';
+
+  @override
+  String get kMygigWaySms => '发送短信链接';
+
+  @override
+  String get kMygigWayHere => '在此手机上显示';
+
+  @override
+  String get kMygigWayAppSub => '对方在 get.ride 中接受，并在那里跟踪行程';
+
+  @override
+  String get kMygigWayLinkSub => '通过行程链接接受车费并跟踪行程';
+
+  @override
+  String get kMygigWayHereSub => '把手机转向乘客';
+
+  @override
+  String get kMygigPayCash => '现金';
+
+  @override
+  String get kMygigPayLink => '通过链接付款';
+
+  @override
+  String get kMygigHost => '户主';
+
+  @override
+  String kMygigPayFamily(String host) {
+    return 'Family · $host的 GET.wallet';
+  }
+
+  @override
+  String get kMygigAccount => '账户';
+
+  @override
+  String kMygigPayBusiness(String name) {
+    return '企业 · $name';
+  }
+
+  @override
+  String get kMygigFeeNoteNotRegistered =>
+      '未注册：现金或通过链接付款。此行程不收取取消费或爽约费：事后没有账户可以扣款。';
+
+  @override
+  String kMygigFeeNoteCash(String more) {
+    return '现金付款：不收取取消费或爽约费。选择 GET.wallet$more 即可涵盖这些费用。';
+  }
+
+  @override
+  String kMygigFeeNoteLink(String more) {
+    return '通过链接付款：不收取取消费或爽约费。选择 GET.wallet$more 即可涵盖这些费用。';
+  }
+
+  @override
+  String get kMygigFeeNoteFamily => '、Family';
+
+  @override
+  String get kMygigFeeNoteBusiness => '、企业';
+
+  @override
+  String kMygigCancelFee(String amount) {
+    return '取消费 $amount';
+  }
+
+  @override
+  String get kMygigNoCancelFee => '无取消费';
+
+  @override
+  String kMygigNoShowFee(String amount) {
+    return '爽约费 $amount';
+  }
+
+  @override
+  String get kMygigNoNoShowFee => '无爽约费';
+
+  @override
+  String kMygigFeeNoteTerms(String min, String cancel, String noShow) {
+    return '如果对方在接受后（$min 分钟后）取消或没有出现：$cancel，$noShow。';
+  }
+
+  @override
+  String kMygigLineFare(String what, String km) {
+    return '车费 · $what · $km 公里';
+  }
+
+  @override
+  String kMygigLineBusy(String label) {
+    return '繁忙时段 · $label';
+  }
+
+  @override
+  String kMygigLineLuggage(String bags) {
+    return '行李 · $bags';
+  }
+
+  @override
+  String kMygigLineApproach(String km) {
+    return '前往上车地点 · $km 公里';
+  }
+
+  @override
+  String kMygigLineApproachWaived(String km) {
+    return '前往上车地点 · $km 公里（已免除）';
+  }
+
+  @override
+  String get kMygigPlaceFee => '地点费';
+
+  @override
+  String kMygigLinePickupFee(String name) {
+    return '$name · 上车';
+  }
+
+  @override
+  String kMygigLineDropFee(String name) {
+    return '$name · 下车';
+  }
+
+  @override
+  String get kMygigServiceTax => '服务税';
+
+  @override
+  String get kMygigRoundedUp => '进位调整';
+
+  @override
+  String get kMygigTaxIncluded => '价格已含服务税';
+
+  @override
+  String kMygigBagsSmall(String count) {
+    return '$count 个小';
+  }
+
+  @override
+  String kMygigBagsMedium(String count) {
+    return '$count 个中';
+  }
+
+  @override
+  String kMygigBagsLarge(String count) {
+    return '$count 个大';
+  }
+
+  @override
+  String kMygigBagsOne(String list) {
+    return '$list型行李';
+  }
+
+  @override
+  String kMygigBagsMany(String list) {
+    return '$list型行李';
+  }
+
+  @override
+  String get kMygigNoLuggage => '无行李';
+
+  @override
+  String get kMygigSizeSmall => '小';
+
+  @override
+  String get kMygigSizeSmallHint => '背包、手提包';
+
+  @override
+  String get kMygigSizeMedium => '中';
+
+  @override
+  String get kMygigSizeMediumHint => '56 cm 以内的登机箱';
+
+  @override
+  String get kMygigSizeLarge => '大';
+
+  @override
+  String get kMygigSizeLargeHint => '托运行李箱、箱子';
+
+  @override
+  String get kMygigFollowingApp => '在对方应用中跟踪';
+
+  @override
+  String get kMygigNotShared => '未分享';
+
+  @override
+  String get kMygigTripLinkSent => '行程链接已发送';
+
+  @override
+  String get kMygigFollowingLink => '通过行程链接跟踪';
+
+  @override
+  String get kMygigRefNobody => 'get.ride 已暂时关闭 myGiG。您仍可照常接受行程请求。';
+
+  @override
+  String get kMygigRefNotSelected => 'myGiG 只开放给特定司机。请联系 get.ride 客服申请。';
+
+  @override
+  String get kMygigRefBlocked => 'get.ride 已为您的账户关闭 myGiG。请联系客服了解原因。';
+
+  @override
+  String get kMygigRefLimit => '您已达到今日的 myGiG 上限。';
+
+  @override
+  String get kMygigRefPassNeeded => '请购买 myGiG 通行证以接 myGiG 行程。';
+
+  @override
+  String get kMygigRefOffline => '请上线以接 myGiG 行程。';
+
+  @override
+  String get kMygigRefNoVehicle => 'myGiG 需要一辆使用中的车辆。请先选择您正在驾驶的车辆。';
+
+  @override
+  String get kMygigRefEnded => '此请求已结束。请重新发送。';
+
+  @override
+  String get kMygigRefUnavailable => 'myGiG 目前不可用。';
+
+  @override
+  String get kMygigOffForYou => '您的 myGiG 已关闭';
+
+  @override
+  String get kMygigLimitReached => '已达到每日 myGiG 上限';
+
+  @override
+  String get kMygigOnARide => '您正在行程中';
+
+  @override
+  String get kMygigFinishRideFirst => '请先完成当前的行程。';
+
+  @override
+  String get kAppIconsStandard => '标准';
+
+  @override
+  String get kAppIconsChineseNewYear => '农历新年';
+
+  @override
+  String get kAppIconsThaipusam => '大宝森节';
+
+  @override
+  String get kAppIconsRamadan => '斋戒月';
+
+  @override
+  String get kAppIconsHariRaya => '开斋节';
+
+  @override
+  String get kAppIconsHarvest => '丰收节（Gawai & Kaamatan）';
+
+  @override
+  String get kAppIconsMerdeka => '国庆日与马来西亚日';
+
+  @override
+  String get kAppIconsMidAutumn => '中秋节';
+
+  @override
+  String get kAppIconsDeepavali => '屠妖节';
+
+  @override
+  String get kAppIconsChristmas => '圣诞节';
+
+  @override
+  String get kAppIconsNewYear => '新年';
+
+  @override
+  String get kAppIconsMonsoon => '季候风';
+
+  @override
+  String get kAppIconsPayday => '发薪日';
+
+  @override
+  String get kActiveLocationOnline => '您已上线';
+
+  @override
+  String get kActiveLocationOnlineText => '正在分享您的位置，方便附近的乘客找到您。';
+
+  @override
+  String get kActiveLocationTrip => '行程进行中';
+
+  @override
+  String get kActiveLocationTripText => '正在与您的乘客分享您的位置。';
+
+  @override
+  String get kActiveLocationRider => '您的司机正在前来';
+
+  @override
+  String get kActiveLocationRiderText => '正在与您的司机分享您的位置。';
+
+  @override
+  String get kActiveLocationMeter => 'Meter Digital 正在运行';
+
+  @override
+  String get kActiveLocationMeterText => '正在测量行程以计算车费。';
+
+  @override
+  String get kActiveLocationChannel => '实时位置';
+
+  @override
+  String get kAuthRepositoryLookupFailed => '无法验证号码。请重试。';
+
+  @override
+  String get kAuthRepositoryNoSession => '验证失败 — 未返回登录会话。';
+
+  @override
+  String get kAuthRepositoryPinUnavailable => '无法连接登录服务。请检查网络连接，或使用短信验证码登录。';
+
+  @override
+  String get kAuthRepositorySignInToChangePin => '请重新登录以更改 PIN。';
+
+  @override
+  String get kAuthRepositoryIncorrectPin => 'PIN 不正确。请重试。';
+
+  @override
+  String get kAuthRepositoryCouldNotCheckPin => '无法核对您的 PIN。请重试。';
+
+  @override
+  String get kAuthRepositoryProofRequired => '请先确认是您本人：输入当前 PIN，或使用“忘记 PIN？”。';
+
+  @override
+  String get kAuthRepositoryIncorrectCurrentPin => '当前 PIN 不正确。请重试。';
+
+  @override
+  String get kAvatarUnreadable => '无法读取该照片。';
+
+  @override
+  String get kAvatarTooBig => '请选择小于 5 MB 的照片。';
+
+  @override
+  String get kPhoneRulesNotAvailable => '不可用';
+
+  @override
+  String get kPhoneRulesNewAccountsClosed => '暂停新账户注册';
+
+  @override
+  String get kPhoneRulesTooManySignUps => '目前注册人数过多';
+
+  @override
+  String get kPhoneRulesCheckNumber => '请检查您的号码';
+
+  @override
+  String get kPhoneRulesCantSignIn => '此号码无法用于登录。';
+
+  @override
+  String get kPinChangeVerifyTitle => '输入当前 PIN';
+
+  @override
+  String get kPinChangeVerifySubtitle => '验证您的身份以更改 PIN';
+
+  @override
+  String get kPinChangeCodeTitle => '输入验证码';
+
+  @override
+  String kPinChangeCodeSubtitle(String phone) {
+    return '我们已向 $phone 发送 6 位数验证码';
+  }
+
+  @override
+  String get kPinChangeYourPhone => '您的手机';
+
+  @override
+  String get kPinChangeCreateNewTitle => '设置新 PIN';
+
+  @override
+  String get kPinChangeCreateTitle => '设置 PIN';
+
+  @override
+  String get kPinChangeCreateSubtitle => '选择一个 6 位数 PIN 用于登录';
+
+  @override
+  String get kPinChangeConfirmTitle => '确认新 PIN';
+
+  @override
+  String get kPinChangeConfirmSubtitle => '快完成了！请再输入一次';
+
+  @override
+  String get kPinChangeMustBe6 => 'PIN 必须是 6 位数。';
+
+  @override
+  String get kPinChangeMismatch => 'PIN 不一致。请重试。';
+
+  @override
+  String get kPinChangeSameAsCurrent => '新 PIN 必须与当前 PIN 不同。';
+
+  @override
+  String get kAuthUtilsEnterName => '请输入您的姓名。';
+
+  @override
+  String kAuthUtilsNameTooLong(String max) {
+    return '姓名最多 $max 个字符。';
+  }
+
+  @override
+  String get kAuthUtilsStoreReviewOff => '应用商店审核登录已关闭。请用您自己的号码登录。';
+
+  @override
+  String get kAuthUtilsCantReachSignIn => '无法连接登录服务。请检查网络连接后再试。';
+
+  @override
+  String get kAuthUtilsIncorrectPin => 'PIN 不正确。请重试。';
+
+  @override
+  String get kAuthUtilsPinLockedUseSms =>
+      '输错 PIN 次数过多。您的 PIN 暂时被锁定，请使用短信验证码登录。';
+
+  @override
+  String kAuthUtilsWrongPinTriesOne(String count) {
+    return 'PIN 错误。还剩 $count 次机会。';
+  }
+
+  @override
+  String kAuthUtilsWrongPinTriesMany(String count) {
+    return 'PIN 错误。还剩 $count 次机会。';
+  }
+
+  @override
+  String kAuthUtilsSignInLockOne(String minutes) {
+    return 'PIN 已锁定 $minutes 分钟，或使用短信验证码登录。';
+  }
+
+  @override
+  String kAuthUtilsSignInLockMany(String minutes) {
+    return 'PIN 已锁定 $minutes 分钟，或使用短信验证码登录。';
+  }
+
+  @override
+  String kAuthUtilsPinLockOne(String minutes) {
+    return '错误尝试次数过多。请在 $minutes 分钟后再试。';
+  }
+
+  @override
+  String kAuthUtilsPinLockMany(String minutes) {
+    return '错误尝试次数过多。请在 $minutes 分钟后再试。';
+  }
+
+  @override
+  String kAuthUtilsRateLimitOne(String minutes) {
+    return '此网络的尝试次数过多。请在 $minutes 分钟后再试。';
+  }
+
+  @override
+  String kAuthUtilsRateLimitMany(String minutes) {
+    return '此网络的尝试次数过多。请在 $minutes 分钟后再试。';
+  }
+
+  @override
+  String get kAuthUtilsDeviceEmulator =>
+      '此设备不支持创建账户。请使用实体手机注册；如果您认为这是错误，请联系客服。';
+
+  @override
+  String get kAuthUtilsDeviceLimit =>
+      '此设备已关联多个账户，因此无法在此创建新账户。请登录您现有的账户；如果您认为这是错误，请联系客服。';
+
+  @override
+  String get kAuthUtilsInvalidPhone => '请输入有效的手机号码。';
+
+  @override
+  String get kAuthUtilsSameNumber => '这已经是您的号码。';
+
+  @override
+  String get kAuthUtilsNumberTaken => '此号码已关联到另一个账户。';
+
+  @override
+  String get kDocAutoCheckNotRead => '我们无法读取。请在光线充足处拍一张清晰的照片，四个角都要拍到。';
+
+  @override
+  String get kDocAutoCheckNotAPhoto => '我们无法读取此文件。请上传文件的照片。';
+
+  @override
+  String get kDocAutoCheckTooBig => '文件太大。请上传较小的照片。';
+
+  @override
+  String get kDocAutoCheckNoFile => '我们无法打开文件。请重新上传。';
+
+  @override
+  String get kDocAutoCheckNotADocument => '这看起来不像是文件。';
+
+  @override
+  String get kDocAutoCheckWrongDocument => '这看起来是另一份文件，并非所要求的文件。';
+
+  @override
+  String get kDocAutoCheckExpired => '此文件已过期。请上传更新后的文件。';
+
+  @override
+  String get kDocAutoCheckNoExpiryRead => '我们无法读取到期日。';
+
+  @override
+  String get kDocAutoCheckExpiryDiffers => '我们无法清楚读取到期日。';
+
+  @override
+  String get kDocAutoCheckNoPlateRead => '我们无法读取车牌号码。';
+
+  @override
+  String get kDocAutoCheckPlateDiffers => '上面的车牌号码不是这辆车的。';
+
+  @override
+  String get kDocAutoCheckNoOwnerRead => '我们无法读取车主的姓名或证件号码。';
+
+  @override
+  String get kDocAutoCheckIdDiffers => '上面的证件号码不是您的。';
+
+  @override
+  String get kDocAutoCheckNoIdRead => '我们无法读取上面的证件号码。';
+
+  @override
+  String get kDocAutoCheckNameDiffers => '上面的姓名不是您的。';
+
+  @override
+  String get kDocAutoCheckNoNameRead => '我们无法读取上面的姓名。';
+
+  @override
+  String get kDocAutoCheckFaceSelfie => '上面的照片与您的自拍不符。';
+
+  @override
+  String get kDocAutoCheckFaceId => '上面的照片与您的证件照片不符。';
+
+  @override
+  String get kDocAutoCheckNoPlatePhoto => '您的车辆照片中没有一张清楚显示车牌。';
+
+  @override
+  String get kDocAutoCheckPlateNotYours =>
+      '上面的车牌号码不属于您的任何车辆。请先添加该德士，或请车主给您使用权限。';
+
+  @override
+  String get kDocAutoCheckOwnerDiffers => '上面的车主与车辆注册卡不符。';
+
+  @override
+  String get kDocAutoCheckFieldDocumentNumber => '文件编号';
+
+  @override
+  String get kDocAutoCheckFieldStartDate => '开始日期';
+
+  @override
+  String get kDocAutoCheckFieldExpiryDate => '到期日';
+
+  @override
+  String get kDocAutoCheckFieldInsurer => '保险公司';
+
+  @override
+  String get kDocAutoCheckFieldVehiclePlate => '车牌号码';
+
+  @override
+  String get kDocAutoCheckFieldName => '姓名';
+
+  @override
+  String get kDocAutoCheckFieldIdNumber => '证件号码';
+
+  @override
+  String get kDriverServicesCar => '汽车';
+
+  @override
+  String kDriverServicesPausedAge(String service, String years) {
+    return '$service已暂停：车龄超过 $years 年上限';
+  }
+
+  @override
+  String kDriverServicesWaitingFor(String service, String document) {
+    return '$service正在等待$document';
+  }
+
+  @override
+  String get kDriverServicesADocument => '一份文件';
+
+  @override
+  String kDriverServicesWaitingPermit(String service) {
+    return '$service正在等待车辆准证';
+  }
+
+  @override
+  String get kDriverServicesTabTransport => '载客';
+
+  @override
+  String get kDriverServicesTabDeliveries => '配送';
+
+  @override
+  String get kDriverServicesNotInType => '不在您的 Partner Service 类型内';
+
+  @override
+  String get kDriverServicesCarNotApproved => '您车辆的服务尚未获批';
+
+  @override
+  String kDriverServicesCarSeats(String seats) {
+    return '此车有 $seats 个座位';
+  }
+
+  @override
+  String kDriverServicesNeedsCar(String service) {
+    return '需要$service车辆';
+  }
+
+  @override
+  String get kDriverServicesPermitMissing => '缺少准证';
+
+  @override
+  String get kDriverServicesNotInArea => '您所在地区未提供';
+
+  @override
+  String get kDriverServicesMainServices => '主要服务';
+
+  @override
+  String get kDriverServicesStreetHail => '路边招车';
+
+  @override
+  String get kDriverServicesStreetHailHint => '在路上拦下您的乘客';
+
+  @override
+  String get kDriverServicesMeterHail => '计价表（路边招车）';
+
+  @override
+  String get kDriverServicesMeterHailHint => '为直接上车的乘客启动计价表';
+
+  @override
+  String get kDriverServicesHailDestination => '带目的地的路边招车';
+
+  @override
+  String get kDriverServicesHailDestinationHint => '先设定目的地并报出车费';
+
+  @override
+  String get kDriverServicesAddOns => '附加服务';
+
+  @override
+  String get kDriverServicesAddOnsHint => '要求这些服务的请求';
+
+  @override
+  String kDriverServicesToggleOn(String service) {
+    return '$service已开启。您将收到这类请求。';
+  }
+
+  @override
+  String kDriverServicesToggleOff(String service) {
+    return '$service已关闭。您将不会收到这类请求。';
+  }
+
+  @override
+  String get kDriverServicesKeptOn => '由 get.ride 保持开启';
+
+  @override
+  String get kDriverServicesKeptOff => '由 get.ride 保持关闭';
+
+  @override
+  String get kDriverServicesLocked => '由 get.ride 设定。如需更改，请联系客服。';
+
+  @override
+  String get kDriverServicesFooter =>
+      '您只会收到已开启服务的请求。显示为灰色的服务不适合此车辆、您的 Partner Service 类型或您的准证。更改会立即生效。';
+
+  @override
+  String get kDriverServicesWhatStartMeter => '为直接上车的乘客启动计价表';
+
+  @override
+  String get kDriverServicesWhatSetDestination => '为路边招车设定目的地';
+
+  @override
+  String kDriverServicesIsOff(String service) {
+    return '$service已关闭';
+  }
+
+  @override
+  String kDriverServicesKeptOffBody(String service, String action) {
+    return 'get.ride 为您保持$service关闭，因此您无法$action。如需更改，请联系客服。';
+  }
+
+  @override
+  String kDriverServicesTurnedOffBody(String service, String action) {
+    return '您已在“服务”中关闭$service，因此无法$action。请先在“服务”中开启。';
+  }
+
+  @override
+  String kFuelRangeTankCapacity(String min, String max) {
+    return '油箱容量必须在 $min 至 $max 升之间。';
+  }
+
+  @override
+  String kFuelRangeConsumption(String min, String max) {
+    return '平均油耗必须在 $min 至 $max L/100 km 之间。';
+  }
+
+  @override
+  String get kFuelRangeSourceMeasured => '根据此车辆本身的油耗测得';
+
+  @override
+  String get kFuelRangeSourceFuelRate => '来自引擎的实时燃油率';
+
+  @override
+  String get kFuelRangeSourceMaf => '根据实时进气量估算';
+
+  @override
+  String get kFuelRangeSourceConfigured => '您输入的平均值 — 尚无实时测量';
+
+  @override
+  String kGodViewLiveSharedWithSupport(String left) {
+    return '正与客服实时分享 · 剩余 $left';
+  }
+
+  @override
+  String kHomeSectionsComingSoon(String service) {
+    return '$service暂未开放。请稍后再来查看。';
+  }
+
+  @override
+  String get kServiceBoxesSoon => '即将推出';
+
+  @override
+  String get kServiceBoxesNew => '新';
+
+  @override
+  String get kMygigHireKindTrip => 'myGiG 行程';
+
+  @override
+  String get kMygigHireKindHourly => '按小时包车';
+
+  @override
+  String get kMygigHireKindDaily => '按天包车';
+
+  @override
+  String get kMygigHireKindWeekly => '按周包车';
+
+  @override
+  String get kMygigHireKindMonthly => '按月包车';
+
+  @override
+  String get kMygigHireChipTrip => '单程';
+
+  @override
+  String get kMygigHireChipHourly => '按小时';
+
+  @override
+  String get kMygigHireChipDaily => '按天';
+
+  @override
+  String get kMygigHireChipWeekly => '按周';
+
+  @override
+  String get kMygigHireChipMonthly => '按月';
+
+  @override
+  String kMygigHireRatesText(
+    String hour,
+    String day,
+    String week,
+    String month,
+  ) {
+    return '每小时 $hour，每天 $day，每周 $week，每月 $month';
+  }
+
+  @override
+  String kMygigHireLeadMin(String minutes) {
+    return '$minutes 分钟';
+  }
+
+  @override
+  String get kMygigHireLeadOneHour => '1 小时';
+
+  @override
+  String kMygigHireLeadHours(String hours) {
+    return '$hours 小时';
+  }
+
+  @override
+  String get kMygigHireLeadOneDay => '1 天';
+
+  @override
+  String kMygigHireLeadDays(String days) {
+    return '$days 天';
+  }
+
+  @override
+  String get kMygigHireDayMon => '周一';
+
+  @override
+  String get kMygigHireDayTue => '周二';
+
+  @override
+  String get kMygigHireDayWed => '周三';
+
+  @override
+  String get kMygigHireDayThu => '周四';
+
+  @override
+  String get kMygigHireDayFri => '周五';
+
+  @override
+  String get kMygigHireDaySat => '周六';
+
+  @override
+  String get kMygigHireDaySun => '周日';
+
+  @override
+  String get kMygigHireMonthJan => '1月';
+
+  @override
+  String get kMygigHireMonthFeb => '2月';
+
+  @override
+  String get kMygigHireMonthMar => '3月';
+
+  @override
+  String get kMygigHireMonthApr => '4月';
+
+  @override
+  String get kMygigHireMonthMay => '5月';
+
+  @override
+  String get kMygigHireMonthJun => '6月';
+
+  @override
+  String get kMygigHireMonthJul => '7月';
+
+  @override
+  String get kMygigHireMonthAug => '8月';
+
+  @override
+  String get kMygigHireMonthSep => '9月';
+
+  @override
+  String get kMygigHireMonthOct => '10月';
+
+  @override
+  String get kMygigHireMonthNov => '11月';
+
+  @override
+  String get kMygigHireMonthDec => '12月';
+
+  @override
+  String kMygigHireDayRange(String from, String to) {
+    return '$from至$to';
+  }
+
+  @override
+  String kMygigHireClockAm(String time) {
+    return '上午 $time';
+  }
+
+  @override
+  String kMygigHireClockPm(String time) {
+    return '下午 $time';
+  }
+
+  @override
+  String get kMygigHireToday => '今天';
+
+  @override
+  String get kMygigHireTomorrow => '明天';
+
+  @override
+  String kMygigHireDayDate(String weekday, String day, String month) {
+    return '$month$day日 $weekday';
+  }
+
+  @override
+  String kMygigHireWhen(String day, String time) {
+    return '$day，$time';
+  }
+
+  @override
+  String kMygigHireWhatHourly(String hours) {
+    return '按小时包车 · $hours 小时';
+  }
+
+  @override
+  String kMygigHireWhatHourlyDirected(String hours) {
+    return '按小时包车 · $hours 小时，按乘客指示行驶';
+  }
+
+  @override
+  String kMygigHireWhatDailyOne(String days, String hours) {
+    return '按天包车 · $days 天，每天 $hours 小时';
+  }
+
+  @override
+  String kMygigHireWhatDailyMany(String days, String hours) {
+    return '按天包车 · $days 天，每天 $hours 小时';
+  }
+
+  @override
+  String kMygigHireWhatWeeklyOne(String weeks, String weekdays, String hours) {
+    return '按周包车 · $weeks 周，$weekdays，每天 $hours 小时';
+  }
+
+  @override
+  String kMygigHireWhatWeeklyMany(String weeks, String weekdays, String hours) {
+    return '按周包车 · $weeks 周，$weekdays，每天 $hours 小时';
+  }
+
+  @override
+  String kMygigHireWhatMonthlyOne(
+    String months,
+    String weekdays,
+    String hours,
+  ) {
+    return '按月包车 · $months 个月，$weekdays，每天 $hours 小时';
+  }
+
+  @override
+  String kMygigHireWhatMonthlyMany(
+    String months,
+    String weekdays,
+    String hours,
+  ) {
+    return '按月包车 · $months 个月，$weekdays，每天 $hours 小时';
+  }
+
+  @override
+  String get kMygigHireLaterOff => '此处不提供稍后预订。';
+
+  @override
+  String get kMygigHireChooseStart => '请选择开始日期和时间。';
+
+  @override
+  String get kMygigHireTimePassed => '该时间已过。请选择较晚的时间。';
+
+  @override
+  String get kMygigHireALaterRide => '稍后的行程';
+
+  @override
+  String kMygigHireMustStartLead(String booking, String lead) {
+    return '$booking必须在至少 $lead 后开始。';
+  }
+
+  @override
+  String kMygigHireAheadDays(String days) {
+    return '最多可提前 $days 天预订。';
+  }
+
+  @override
+  String get kMygigHireLaterRides => '稍后的行程';
+
+  @override
+  String kMygigHireLeadNote(String booking, String lead) {
+    return '$booking必须至少提前 $lead 预订（由 get.ride 设定）。会保存在您的预约 myGiG 中。届时双方都会提前收到提醒。';
+  }
+
+  @override
+  String kMygigHireNeedsRegistered(String hire) {
+    return '$hire需要已注册并在应用内付款的乘客（由 get.ride 设定）。';
+  }
+
+  @override
+  String get kMygigHireCashOrLink => '以现金或通过链接';
+
+  @override
+  String kMygigHireCancelDeposit(String hours) {
+    return '开始前 $hours 小时可免费取消；之后押金不予退还。';
+  }
+
+  @override
+  String kMygigHireCancelPayment(String hours) {
+    return '开始前 $hours 小时可免费取消；之后款项不予退还。';
+  }
+
+  @override
+  String get kMygigHirePaidAsRideTitle => '按 myGiG 行程付款';
+
+  @override
+  String get kMygigHirePlanNowBody =>
+      '超时和额外公里数会在结束时连同过路费和停车费一并加收。没有应用内付款的乘客事后无法再扣款，因此须在行程结束前付清。';
+
+  @override
+  String kMygigHirePlanBusinessTitle(String business) {
+    return '计入 $business 的月结发票';
+  }
+
+  @override
+  String get kMygigHireTheBusinessAccount => '企业账户';
+
+  @override
+  String kMygigHirePlanBusinessBody(String cancel) {
+    return '现在无需付款。$cancel';
+  }
+
+  @override
+  String get kMygigHirePlanStartTitle => '开始时扣款';
+
+  @override
+  String kMygigHirePlanStartBodyRide(String payment, String cancel) {
+    return '在您开始行程时从 $payment 扣款。$cancel';
+  }
+
+  @override
+  String kMygigHirePlanStartBodyHire(String payment, String cancel) {
+    return '在您开始包车时从 $payment 扣款。$cancel';
+  }
+
+  @override
+  String kMygigHirePlanLinkTitle(String amount) {
+    return '通过链接支付 $amount 以确认';
+  }
+
+  @override
+  String kMygigHirePlanLinkBody(String cancel) {
+    return '没有应用内付款就无法事后扣款，因此付款后（银行卡、FPX 或 DuitNow）预订才会确认。$cancel';
+  }
+
+  @override
+  String kMygigHirePlanDepositLinkTitle(String amount) {
+    return '通过链接支付押金 $amount 以确认';
+  }
+
+  @override
+  String kMygigHirePlanDepositLinkBody(
+    String balance,
+    String how,
+    String cancel,
+  ) {
+    return '事后无法扣款，因此支付押金后（银行卡、FPX 或 DuitNow）预订才会确认。余款 $balance 须在第 1 天开始前$how支付。$cancel';
+  }
+
+  @override
+  String kMygigHirePlanDepositAppTitle(String amount, String percent) {
+    return '对方接受时支付押金 $amount（$percent%）';
+  }
+
+  @override
+  String kMygigHirePlanDepositAppBody(
+    String payment,
+    String balance,
+    String cancel,
+  ) {
+    return '从 $payment 扣款。余款 $balance 会在第 1 天开始前扣除。$cancel';
+  }
+
+  @override
+  String kMygigHirePlanFullLinkTitle(String amount) {
+    return '通过链接全额支付 $amount 以确认';
+  }
+
+  @override
+  String kMygigHirePlanFullLinkBody(String cancel) {
+    return '事后无法扣款，因此付款后（银行卡、FPX 或 DuitNow）预订才会确认。$cancel';
+  }
+
+  @override
+  String kMygigHirePlanFullAppTitle(String amount) {
+    return '对方接受时全额支付 $amount';
+  }
+
+  @override
+  String kMygigHirePlanFromBody(String payment, String cancel) {
+    return '从 $payment 扣款。$cancel';
+  }
+
+  @override
+  String get kMygigHireThePickup => '上车地点';
+
+  @override
+  String get kMygigHireTheDropOff => '下车地点';
+
+  @override
+  String get kMygigHirePassenger => 'myGiG 乘客';
+
+  @override
+  String kMygigHireTo(String place) {
+    return '前往 $place';
+  }
+
+  @override
+  String kMygigHireWhatPeriodic(String hire, String weekdays, String hours) {
+    return '$hire · $weekdays，每天 $hours 小时';
+  }
+
+  @override
+  String get kMygigHirePayInvoice => '月结发票';
+
+  @override
+  String kMygigHirePayWaitingLink(String amount) {
+    return '等待通过链接支付 $amount';
+  }
+
+  @override
+  String kMygigHirePayPaid(String amount) {
+    return '已付 $amount';
+  }
+
+  @override
+  String kMygigHirePayPaidDue(String paid, String due) {
+    return '已付 $paid，第 1 天前需付 $due';
+  }
+
+  @override
+  String get kMygigHirePayAtStart => '行程开始时扣款';
+
+  @override
+  String kMygigHirePayBeforeStart(String amount) {
+    return '开始前支付 $amount';
+  }
+
+  @override
+  String kMygigHireFreeCancelUntil(String when) {
+    return '$when前可免费取消';
+  }
+
+  @override
+  String kMygigHireCancelKeeps(String amount) {
+    return '现在取消，$amount 将归司机';
+  }
+
+  @override
+  String kMygigHireCancelFee(String amount) {
+    return '现在取消需支付取消费 $amount';
+  }
+
+  @override
+  String get kMygigHireCancelFree => '现在取消免费';
+
+  @override
+  String get kMygigHireStatusAwaitingPayment => '等待付款';
+
+  @override
+  String get kMygigHireStatusBooked => '已预订';
+
+  @override
+  String get kMygigHireStatusInProgress => '进行中';
+
+  @override
+  String get kMygigHireStatusCompleted => '已完成';
+
+  @override
+  String get kMygigHireStatusCancelled => '已取消';
+
+  @override
+  String get kMygigHireStatusExpired => '已结束';
+
+  @override
+  String kMygigHireUsedHours(String hours) {
+    return '$hours 小时';
+  }
+
+  @override
+  String kMygigHireUsedHoursMin(String hours, String minutes) {
+    return '$hours 小时 $minutes 分钟';
+  }
+
+  @override
+  String kMygigHireBookedPaidLink(String amount) {
+    return '对方通过链接（已发送到其手机）支付 $amount 后即确认。';
+  }
+
+  @override
+  String kMygigHireBookedPaidDeposit(String amount) {
+    return '已支付 $amount 作为押金。';
+  }
+
+  @override
+  String kMygigHireBookedPaidFull(String amount) {
+    return '已支付 $amount。';
+  }
+
+  @override
+  String get kMygigHireBookedPaidBusiness => '计入企业账户的月结发票。';
+
+  @override
+  String get kMygigHireBookedPaidStart => '您开始时在应用内扣款。';
+
+  @override
+  String get kMygigHireBookedPaidRide => '按 myGiG 行程付款。';
+
+  @override
+  String kMygigHireBookedText(
+    String name,
+    String booking,
+    String total,
+    String paid,
+  ) {
+    return '$name · $booking，$total。$paid已加入您的预约 myGiG，届时双方都会提前收到提醒。';
+  }
+
+  @override
+  String kMygigHireBookedTextFrom(
+    String name,
+    String booking,
+    String when,
+    String total,
+    String paid,
+  ) {
+    return '$name · $booking，从 $when 开始，$total。$paid已加入您的预约 myGiG，届时双方都会提前收到提醒。';
+  }
+
+  @override
+  String get kPartnerRegistrationVehicleService => '车辆服务';
+
+  @override
+  String kPartnerRegistrationVehicleAge(String years) {
+    return '车龄最多 $years 年';
+  }
+
+  @override
+  String get kPartnerRegistrationNoDocs => '尚未设置服务文件';
+
+  @override
+  String kPartnerRegistrationNeeds(String documents) {
+    return '需要：$documents';
+  }
+
+  @override
+  String get kPartnerRegistrationLeadPassport => '您正在以护照注册。';
+
+  @override
+  String get kPartnerRegistrationLeadPr => '您正在以永久居民身份注册。';
+
+  @override
+  String get kPartnerRegistrationLeadNotCitizen => '您的证件显示您不是公民。';
+
+  @override
+  String get kPartnerRegistrationEnterIdNumber => '请输入您的证件号码。';
+
+  @override
+  String get kPartnerRegistrationEnterName => '请输入与证件相同的全名。';
+
+  @override
+  String get kPartnerRegistrationEnterDob => '请输入您的出生日期。';
+
+  @override
+  String get kPartnerRegistrationEnterAddress => '请输入与证件相同的地址。';
+
+  @override
+  String kPartnerRegistrationDobMismatch(String idType) {
+    return '对于$idType，出生日期必须与号码的前六位数字相符。';
+  }
+
+  @override
+  String get kPartnerRegistrationYouOrCompany => '您或您的公司';
+
+  @override
+  String get kPartnerRegistrationYourId => '您的证件';
+
+  @override
+  String kPartnerRegistrationOwnerNameIdDiffer(String you) {
+    return '车辆注册卡上车主的姓名和证件号码与$you不符';
+  }
+
+  @override
+  String kPartnerRegistrationOwnerIdDiffers(String you) {
+    return '车辆注册卡上车主的证件号码与$you不符';
+  }
+
+  @override
+  String kPartnerRegistrationOwnerDiffers(String you) {
+    return '车辆注册卡上的车主与$you不符';
+  }
+
+  @override
+  String kPartnerRegistrationOwnerConsent(String problem) {
+    return '$problem。保存后，请添加车主同意您驾驶此车辆的授权书。';
+  }
+
+  @override
+  String get kPartnerRegistrationNameIdMatch => '姓名和证件号码与您的证件相符';
+
+  @override
+  String get kPartnerRegistrationNameIdDiffer => '准证上的姓名和证件号码与您的证件不符';
+
+  @override
+  String get kPartnerRegistrationNameDiffers => '准证上的姓名与您的证件不符';
+
+  @override
+  String get kPartnerRegistrationIdDiffers => '准证上的证件号码与您的证件不符';
+
+  @override
+  String get kPartnerRegistrationOperatorMatches => '营运者与您的公司相符';
+
+  @override
+  String kPartnerRegistrationOperatorMatchesSsm(String ssm) {
+    return '营运者与您的公司相符（SSM $ssm）';
+  }
+
+  @override
+  String get kPartnerRegistrationOperatorNotYours => '准证上的营运者不是您的公司';
+
+  @override
+  String kPartnerRegistrationOperatorNotYoursSsm(String ssm) {
+    return '准证上的营运者不是您的公司（SSM $ssm）';
+  }
+
+  @override
+  String kPartnerRegistrationPlateLater(String plate) {
+    return '车牌 $plate 将与您接下来登记的车辆核对';
+  }
+
+  @override
+  String get kPartnerRegistrationPlateMatches => '车牌与您的车辆相符';
+
+  @override
+  String kPartnerRegistrationPlateDiffers(String plate, String vehicle) {
+    return '准证上的车牌（$plate）不是您车辆的车牌（$vehicle）';
+  }
+
+  @override
+  String kPartnerRegistrationFirstDriver(String plate) {
+    return '您是 $plate 的第 1 位司机。';
+  }
+
+  @override
+  String kPartnerRegistrationNthDriver(String position, String plate) {
+    return '您是 $plate 的$position。这辆德士是共用的，并非转让。';
+  }
+
+  @override
+  String get kPartnerRegistrationEnterValidUntil => '请输入准证的有效期限。';
+
+  @override
+  String get kPartnerRegistrationPermitExpired =>
+      '此准证已过期。请更新后上传新准证：已过期的准证无法提交。';
+
+  @override
+  String kPartnerRegistrationValidDaysSoonOne(String days) {
+    return '还有 $days 天有效。请尽快更新：到期前我们会提醒您。';
+  }
+
+  @override
+  String kPartnerRegistrationValidDaysSoonMany(String days) {
+    return '还有 $days 天有效。请尽快更新：到期前我们会提醒您。';
+  }
+
+  @override
+  String kPartnerRegistrationValidMonthsOne(String months, String remind) {
+    return '还有 $months 个月有效。我们会在到期前 $remind 天提醒您。';
+  }
+
+  @override
+  String kPartnerRegistrationValidMonthsMany(String months, String remind) {
+    return '还有 $months 个月有效。我们会在到期前 $remind 天提醒您。';
+  }
+
+  @override
+  String kPartnerRegistrationValidDays(String days, String remind) {
+    return '还有 $days 天有效。我们会在到期前 $remind 天提醒您。';
+  }
+
+  @override
+  String kPartnerRegistrationNoAgeLimit(String service) {
+    return '$service：没有车龄限制。';
+  }
+
+  @override
+  String kPartnerRegistrationLimitYears(String years) {
+    return '上限 $years 年';
+  }
+
+  @override
+  String kPartnerRegistrationLimitCovered(String type, String years) {
+    return '此车辆登记为$type，因此适用其 $years 年的上限';
+  }
+
+  @override
+  String kPartnerRegistrationAgePaused(String service, String limit) {
+    return '$service：$limit。添加较新的车辆前不会启用。';
+  }
+
+  @override
+  String kPartnerRegistrationAge(String service, String limit) {
+    return '$service：$limit。';
+  }
+
+  @override
+  String kPartnerRegistrationAgeUntil(
+    String service,
+    String limit,
+    String month,
+  ) {
+    return '$service：$limit。有效至 $month。';
+  }
+
+  @override
+  String kPartnerRegistrationNoPermit(String service) {
+    return '$service：此处不需要车辆准证。';
+  }
+
+  @override
+  String get kPartnerRegistrationAVehiclePermit => '车辆准证';
+
+  @override
+  String kPartnerRegistrationNeedsPermit(String service, String permit) {
+    return '$service：需要$permit。获批后，GET.ride 会为此车辆申请并上传。上传后 $service 即会开启。';
+  }
+
+  @override
+  String kPartnerRegistrationNeedsPermitBy(
+    String service,
+    String permit,
+    String issuer,
+  ) {
+    return '$service：需要$permit（$issuer）。获批后，GET.ride 会为此车辆申请并上传。上传后 $service 即会开启。';
+  }
+
+  @override
+  String get kPartnerStatementMonthJan => '1月';
+
+  @override
+  String get kPartnerStatementMonthFeb => '2月';
+
+  @override
+  String get kPartnerStatementMonthMar => '3月';
+
+  @override
+  String get kPartnerStatementMonthApr => '4月';
+
+  @override
+  String get kPartnerStatementMonthMay => '5月';
+
+  @override
+  String get kPartnerStatementMonthJun => '6月';
+
+  @override
+  String get kPartnerStatementMonthJul => '7月';
+
+  @override
+  String get kPartnerStatementMonthAug => '8月';
+
+  @override
+  String get kPartnerStatementMonthSep => '9月';
+
+  @override
+  String get kPartnerStatementMonthOct => '10月';
+
+  @override
+  String get kPartnerStatementMonthNov => '11月';
+
+  @override
+  String get kPartnerStatementMonthDec => '12月';
+
+  @override
+  String kPartnerStatementMonthYear(String month, String year) {
+    return '$year年$month';
+  }
+
+  @override
+  String kPartnerStatementWeekSameMonth(
+    String startDay,
+    String endDay,
+    String month,
+    String year,
+  ) {
+    return '$year年$month$startDay日 – $endDay日';
+  }
+
+  @override
+  String kPartnerStatementWeekTwoMonths(
+    String startDay,
+    String startMonth,
+    String endDay,
+    String endMonth,
+    String year,
+  ) {
+    return '$year年$startMonth$startDay日 – $endMonth$endDay日';
+  }
+
+  @override
+  String get kPartnerStatementTooMany => '您在这一小时内下载了很多结单。请稍后再试。';
+
+  @override
+  String get kPartnerStatementApprovedOnly => '结单仅供已获批的司机使用。';
+
+  @override
+  String get kPartnerStatementCantGet => '无法获取结单。请检查网络连接后再试。';
+
+  @override
+  String get kPartnerStatementAccountNumber => '请输入 6 至 20 位数的账号。';
+
+  @override
+  String kRideConfirmDurationMin(String minutes) {
+    return '约 $minutes 分钟';
+  }
+
+  @override
+  String kRideConfirmDurationHour(String hours) {
+    return '约 $hours 小时';
+  }
+
+  @override
+  String kRideConfirmDurationHours(String hours) {
+    return '约 $hours 小时';
+  }
+
+  @override
+  String kRideConfirmDurationHourMin(String hours, String minutes) {
+    return '约 $hours 小时 $minutes 分钟';
+  }
+
+  @override
+  String kRideConfirmDurationHoursMin(String hours, String minutes) {
+    return '约 $hours 小时 $minutes 分钟';
+  }
+
+  @override
+  String get kRidePetsPickOne => '请至少选择一种宠物类型。';
+
+  @override
+  String kRidePetsSizeOne(String count) {
+    return '$count 个体型';
+  }
+
+  @override
+  String kRidePetsSizeMany(String count) {
+    return '$count 个体型';
+  }
+
+  @override
+  String kRidePetsPhotoOne(String count) {
+    return '$count 张照片';
+  }
+
+  @override
+  String kRidePetsPhotoMany(String count) {
+    return '$count 张照片';
+  }
+
+  @override
+  String kRidePetsAnd(String first, String second) {
+    return '$first和$second';
+  }
+
+  @override
+  String kRidePetsStillNeeded(String items) {
+    return '仍需要：$items。';
+  }
+
+  @override
+  String get kRiderLiveMapBusyTitle => '繁忙地区';
+
+  @override
+  String get kRiderLiveMapBusyHint => '目前预订量高的地方';
+
+  @override
+  String get kRiderLiveMapPeopleTitle => '我的家人';
+
+  @override
+  String get kRiderLiveMapPeopleHint => '正在行程中的 Family 成员';
+
+  @override
+  String get kRiderLiveMapTeamTitle => '团队';
+
+  @override
+  String get kRiderLiveMapTeamHint => '公司行程中的员工';
+
+  @override
+  String get kRiderLiveMapLevelALittle => '稍微繁忙';
+
+  @override
+  String get kRiderLiveMapLevelBusy => '繁忙';
+
+  @override
+  String get kRiderLiveMapLevelQuite => '相当繁忙';
+
+  @override
+  String get kRiderLiveMapLevelVery => '非常繁忙';
+
+  @override
+  String get kRiderLiveMapLevelExtremely => '极度繁忙';
+
+  @override
+  String kRiderLiveMapQuieter(String distance, String direction) {
+    return '$direction $distance 处较空闲';
+  }
+
+  @override
+  String kRiderLiveMapQuieterFare(
+    String distance,
+    String direction,
+    String factor,
+  ) {
+    return '$direction $distance 处较空闲：约 $factor';
+  }
+
+  @override
+  String get kRiderLiveMapThisArea => '此地区';
+
+  @override
+  String kRiderLiveMapAreaName(String area) {
+    return '$area一带';
+  }
+
+  @override
+  String get kRiderLiveMapUsualFares => '一般车费';
+
+  @override
+  String kRiderLiveMapFareTimes(String factor) {
+    return '约为平常的 $factor';
+  }
+
+  @override
+  String kRiderLiveMapAboutMin(String minutes) {
+    return '约 $minutes 分钟';
+  }
+
+  @override
+  String get kRiderLiveMapGettingBusier => '越来越繁忙';
+
+  @override
+  String get kRiderLiveMapGettingQuieter => '越来越空闲';
+
+  @override
+  String get kRiderLiveMapAboutSame => '大致相同';
+
+  @override
+  String get kRiderLiveMapUpdatedNow => '刚刚更新';
+
+  @override
+  String kRiderLiveMapUpdatedSeconds(String seconds) {
+    return '$seconds 秒前更新';
+  }
+
+  @override
+  String kRiderLiveMapUpdatedMinutes(String minutes) {
+    return '$minutes 分钟前更新';
+  }
+
+  @override
+  String kRiderLiveMapOnARide(String name) {
+    return '$name · 行程中';
+  }
+
+  @override
+  String kRiderLiveMapOnATrip(String name) {
+    return '$name · 行程中';
+  }
+
+  @override
+  String kRiderLiveMapToPlace(String name, String place) {
+    return '$name · 前往 $place';
+  }
+
+  @override
+  String kRiderLiveMapDriverComing(String name) {
+    return '$name · 司机正在前来';
+  }
+
+  @override
+  String kRiderLiveMapWaiting(String name) {
+    return '$name · 等候中';
+  }
+
+  @override
+  String kRiderLiveMapArrived(String name) {
+    return '$name · 已到达';
+  }
+
+  @override
+  String get kRiderLiveMapTripOnARide => '行程中';
+
+  @override
+  String kRiderLiveMapTripRideTo(String place) {
+    return '前往 $place 的行程';
+  }
+
+  @override
+  String get kRiderLiveMapTripDriverOnWay => '司机正在前来';
+
+  @override
+  String get kRiderLiveMapTripLooking => '正在寻找司机';
+
+  @override
+  String get kRiderLiveMapTripArrived => '已到达';
+
+  @override
+  String kRiderLiveMapTripArrivedAt(String place) {
+    return '已到达 $place';
+  }
+
+  @override
+  String get kRiderLiveMapTripLastSeen => '最后出现在此';
+
+  @override
+  String get kRiderLiveMapTripOnMap => '在地图上';
+
+  @override
+  String kRiderLiveMapPickupIn(String minutes) {
+    return '$minutes 分钟后上车';
+  }
+
+  @override
+  String kRiderLiveMapEta(String minutes) {
+    return '预计 $minutes 分钟到达';
+  }
+
+  @override
+  String get kRiderLiveMapYourCompany => '您的公司';
+
+  @override
+  String kRiderLiveMapPaidByHidden(String company) {
+    return '由$company支付。$company的任何人都不会在地图上看到。';
+  }
+
+  @override
+  String kRiderLiveMapEveryoneSees(String company) {
+    return '在下车之前，$company的所有人都能在地图上看到此行程。';
+  }
+
+  @override
+  String kRiderLiveMapAdminsSee(String company) {
+    return '在下车之前，$company的差旅管理员能在地图上看到此行程。';
+  }
+
+  @override
+  String get kStoreReviewRefusal => '这是应用商店审核演示账户。它只使用模拟的乘客、司机和行程，因此此真实操作已关闭。';
+
+  @override
+  String get kStoreReviewNewsOffers => '向我发送新闻和优惠';
+
+  @override
+  String get kStoreReviewPermLocationTitle => '使用应用期间的位置';
+
+  @override
+  String get kStoreReviewPermLocationWhy =>
+      '当应用在您的屏幕上打开时，GET.ride 会使用您的位置。\n\n用途：\n• 为您设定上车地点，免去输入的麻烦。\n• 显示您附近的车辆，以及它们需要多久才能到达。\n• 显示您所在地的价格和服务（某些地方如机场有其专属费用和上车地点）。\n• 让司机知道在哪里接您，以及行程中您的位置。\n• 在您选择时，与家人或朋友分享您的行程。\n• 安全：SOS 会把您的精确位置通知我们的安全团队，您也可以选择用短信发送给紧急联系人。\n• 应用打开期间每隔几分钟签到一次，让我们的客服团队能在实时地图上看到您；如果您开启了“新闻与优惠”，您所在地区的公告也能送达给您。\n\n谁能看到：您的司机或乘客，仅限行程期间；您分享行程的对象；您分享的 Family 成员；以及 GET.ride 客服和安全团队。位置资料绝不出售。\n\n何时停止：当 GET.ride 不在您的屏幕上时，除非行程正在进行、您作为司机已上线，或 Meter Digital 正在运行（请参阅“始终允许使用位置”）。\n\n您的选择：如果拒绝，您仍可输入上车地址来预订。';
+
+  @override
+  String get kStoreReviewPermLocationBackgroundTitle => '始终允许使用位置';
+
+  @override
+  String get kStoreReviewPermCameraTitle => '相机';
+
+  @override
+  String get kStoreReviewPermCameraWhy =>
+      '只有在您点按相机或扫描按钮时才会打开相机。\n\n用途：\n• 拍摄您的文件，例如身份证件、驾照、车辆注册卡和准证（司机）。\n• 确认是您本人的实时自拍核查。\n• 拍摄取件和送达时的包裹、宠物，或遗留在车内的物品。\n• 您在聊天中发送的照片。\n• 扫描 QR 码，例如钱包付款、司机代码和推荐码。\n\n谁能看到照片：文件和自拍：仅限 GET.ride 审核团队，保存在私密储存空间。聊天照片：与您聊天的人，以及您举报问题时的客服团队。包裹照片：该次配送的相关人员和我们的客服团队。\n\n您的选择：如果拒绝，您可以改为选择现有照片，并继续使用应用的其他功能。';
+
+  @override
+  String get kStoreReviewPermMicrophoneTitle => '麦克风';
+
+  @override
+  String get kStoreReviewPermMicrophoneWhy =>
+      '麦克风只用于以下功能，并且只在您启动或开启时使用。\n\n应用内通话：与司机或乘客讨论上车事宜，或与我们的客服团队通话，无需分享您的电话号码。麦克风只在通话期间开启。通话不会被录音。\n\n聊天语音消息：按住麦克风按钮录制简短消息，然后发送。只有接收者，以及您举报问题时的客服团队，才能播放。\n\n音频保护（可选，在您开启前保持关闭）：为了您的安全，乘客（音频保护）或司机（VoiceProtection）可选择在行程中录下车内声音，从“开始行程”到结束。录音以加密方式保存在该手机上；无法在手机上播放，也不会上传。录音会在 24 小时后自动删除（乘客则按您所在地区设定的时间，最长 7 天，以应用显示为准）。如果该行程被举报有问题，我们的客服团队可要求手机发送录音，只有获授权的客服人员才能收听。乘客录音时，司机会收到通知。司机的手机录音时，司机的行程画面会显示，乘客的行程画面会显示“您的司机正在为安全录音”，并附上我们隐私政策的链接。\n\n何时停止：通话结束、发送或取消语音消息，或行程结束时。\n\n您的选择：如果拒绝，您仍可用文字聊天并使用应用，但无法进行应用内通话、发送语音消息或使用音频保护。';
+
+  @override
+  String get kStoreReviewPermNotificationsTitle => '通知';
+
+  @override
+  String get kStoreReviewPermNotificationsWhy =>
+      '当 GET.ride 没有在屏幕上打开时，通知会告诉您正在发生的事。您会收到所使用模式（乘客或司机）的通知。\n\n您的行程（乘客）：司机出价及司机接单；司机到达、开始行程和结束行程；您预订的稍后行程、包车预订和 City to City 行程的提醒；您的 Family 预订或支付的行程的更新。\n\n您的工作（司机）：附近的新行程、配送和包车请求，并带有提示音，以免错过；乘客取消；您已接受的稍后预订的提醒；您的账户：审批、即将过期的文件、GET.credit 和结单。\n\n消息和通话：来自司机、乘客或客服团队的聊天消息和应用内通话。司机或乘客的来电可像普通电话一样在锁屏上响铃。\n\n金钱：付款、小费、钱包转账、收据和结单。\n\n安全：行程安全检查以及安全团队的更新。\n\n来自 GET.ride 的新闻与优惠：不定期的公告和促销，有时只针对您所在地区，以通知和短信发送到您的号码。除非您在下方选择“向我发送新闻和优惠”，否则保持关闭；可随时在 设置 > 通知 > 新闻与优惠 中开启或关闭，或回复 STOP 给促销短信。行程、安全、付款和账户消息会一直发送。\n\n您的选择：您可以随时在手机设置中关闭通知。关闭后，您可能会错过司机出价、司机到达，以及作为司机的新请求。';
+
+  @override
+  String get kStoreReviewPermBluetoothTitle => '附近的设备（蓝牙）';
+
+  @override
+  String get kStoreReviewPermBluetoothWhy =>
+      '蓝牙用于把您的手机连接到附近的设备，绝不用于查找您的位置。\n\n上车和行程核对（乘客和司机，在 GET.ride 已开启的地区）：您的手机和司机的手机会确认彼此就在旁边，以确认您上了正确的车、行程中您与司机仍在一起，在某些地方还可以不必输入代码就开始行程。每部手机发送的短代码每趟行程都会更换，绝不包含您的姓名或电话号码。如果网络中断，您与司机或乘客的聊天消息可以在手机之间直接传送。\n\n司机设备（司机）：用于读取车速和距离的 OBD-II 读取器（Meter Digital），以及收据打印机。\n\n何时运行：只在您的行程前后，或设备已连接时。\n\n您的选择：如果拒绝，您改为输入行程代码，司机也可以在没有读取器或打印机的情况下使用应用。';
+
+  @override
+  String get kStoreReviewPermCallsTitle => '在后台进行的通话';
+
+  @override
+  String get kStoreReviewPermCallsWhy =>
+      'GET.ride 有自己的应用内通话，因此您的电话号码会保密。您可以就上车事宜致电司机或乘客，也可以联系我们的客服团队。\n\n用途：\n• 当您切换到其他应用（例如地图或短信）或屏幕关闭时，保持通话连接。\n• 即使 GET.ride 在后台，也能像普通电话一样为司机或乘客的来电响铃。\n• 仅为该通话保持麦克风和扬声器运作。\n\n您会看到：通话期间，手机会显示 GET.ride 通话正在进行。\n\n何时停止：通话一结束就停止。没有通话时，不会为通话运行任何程序。\n\n谁能听到：只有您和通话中的对方。通话不会被录音（如果您或司机开启了音频保护，它会在行程中录下车内声音：请参阅“麦克风”）。';
+
+  @override
+  String get kStoreReviewPermPhotosTitle => '照片和文件';
+
+  @override
+  String get kStoreReviewPermPhotosWhy =>
+      '只有在您点按按钮附加、上传或保存内容时，GET.ride 才会打开您的照片或文件。您可以只允许访问选定的照片。它只会看到您所选的内容，绝不会看到图库或文件夹中的其他内容。\n\n选择现有的照片或文件：\n• 您的头像。\n• 用于司机账户的文件和车辆照片。\n• 与司机、乘客或客服团队聊天时的照片或文件。\n• 包裹、宠物或遗失物品的照片。\n• 以图片保存的司机 QR 码。\n• 企业账户：发票和公司文件。\n\n保存到手机：您选择下载的收据、计价表收据、发票和司机结单（PDF 格式）。\n\n谁能看到：文件：仅限 GET.ride 审核团队，保存在私密储存空间。聊天照片和文件：接收者，以及您举报问题时的客服团队。您的头像：行程期间的司机或乘客。\n\n您的选择：如果拒绝，您仍可改用相机拍摄新照片，并继续使用应用的其他功能。';
+
+  @override
+  String get kStoreReviewPermLocalNetworkTitle => '本地网络';
+
+  @override
+  String get kStoreReviewPermLocalNetworkWhy =>
+      '仅限 iPhone，供司机使用：连接车内的 Wi-Fi OBD-II 读取器或 Wi-Fi 收据打印机，用于 Meter Digital。\n\n何时运行：只在您连接或使用此类设备时。不会读取您网络上的其他任何内容。\n\n您的选择：如果拒绝，请使用蓝牙读取器或打印机，或不使用。';
+
+  @override
+  String get kStoreReviewTourRiderHomeTitle => '首页';
+
+  @override
+  String get kStoreReviewTourRiderHomeBody =>
+      '这是乘客的首页：您周围的地图和预订面板。此账户中的一切都是模拟的：不涉及真实的司机、乘客或付款。';
+
+  @override
+  String get kStoreReviewTourRiderPickADestinationTitle => '选择目的地';
+
+  @override
+  String get kStoreReviewTourRiderPickADestinationBody =>
+      '点按“去哪里？”并选择地点。上车地点就是您所在的位置；您可以移动它。';
+
+  @override
+  String get kStoreReviewTourRiderFareAndVehiclesTitle => '车费和车型';
+
+  @override
+  String get kStoreReviewTourRiderFareAndVehiclesBody =>
+      '每种车型都会显示此行程的车费。选择一种，以及付款方式。';
+
+  @override
+  String get kStoreReviewTourRiderRequestARideTitle => '叫车';
+
+  @override
+  String get kStoreReviewTourRiderRequestARideBody =>
+      '点按“找司机”。在此演示中，请求只留在这部手机上；不会有真实的司机收到。';
+
+  @override
+  String get kStoreReviewTourRiderDriverOffersTitle => '司机出价';
+
+  @override
+  String get kStoreReviewTourRiderDriverOffersBody =>
+      '模拟司机会回应：每个出价会滑入，显示司机、车辆、到达您所需的时间和价格。接受其中一个。未处理的出价会滑走。';
+
+  @override
+  String get kStoreReviewTourRiderDriverOnTheWayTitle => '司机正在前来';
+
+  @override
+  String get kStoreReviewTourRiderDriverOnTheWayBody =>
+      '行程画面会显示车辆驶向您的上车地点，以及预计到达时间。';
+
+  @override
+  String get kStoreReviewTourRiderTripInProgressAndArrivalTitle => '行程进行中与到达';
+
+  @override
+  String get kStoreReviewTourRiderTripInProgressAndArrivalBody =>
+      '上车后，车辆会沿路线前往您的目的地，到达时会通知您。';
+
+  @override
+  String get kStoreReviewTourRiderPayRateAndReceiptTitle => '付款、评分和收据';
+
+  @override
+  String get kStoreReviewTourRiderPayRateAndReceiptBody =>
+      '最后您付款（此处为模拟）、为司机评分，收据会保存在“行程”中。';
+
+  @override
+  String get kStoreReviewTourRiderScheduledRidesTitle => '预约行程';
+
+  @override
+  String get kStoreReviewTourRiderScheduledRidesBody =>
+      '预订稍后的行程：在预订面板上选择日期和时间。您的预订会列在这里。';
+
+  @override
+  String get kStoreReviewTourRiderHireByTimeAndCityToCityTitle =>
+      '按时包车和 City to City';
+
+  @override
+  String get kStoreReviewTourRiderHireByTimeAndCityToCityBody =>
+      '在预订面板上，“按时包车”可按小时、天、周或月预订司机和车辆，City to City 则预订城市之间的长途行程。演示司机会回应这两种预订。';
+
+  @override
+  String get kStoreReviewTourRiderCourierAndFreightTitle => '快递和货运';
+
+  @override
+  String get kStoreReviewTourRiderCourierAndFreightBody =>
+      '在首页，快递用于寄送包裹，货运则以货车或罗里运送货物。演示快递员和司机会发出出价并完成配送。';
+
+  @override
+  String get kStoreReviewTourRiderChatAndCallTitle => '聊天和通话';
+
+  @override
+  String get kStoreReviewTourRiderChatAndCallBody =>
+      '在演示行程中，“聊天”和“通话”会联系演示司机：聊天会回复，通话会接通，但不会有真实的消息或通话。';
+
+  @override
+  String get kStoreReviewTourRiderFamilyTitle => 'Family';
+
+  @override
+  String get kStoreReviewTourRiderFamilyBody =>
+      'Family 让户主为家庭成员预订并支付行程，可设定限额、为儿童设置上车码，并提供每位成员都能看到的行程分享。在这里，您是一个有两名成员的演示 Family 的户主。';
+
+  @override
+  String get kStoreReviewTourRiderWalletTitle => '钱包';
+
+  @override
+  String get kStoreReviewTourRiderWalletBody =>
+      'GET.wallet 用于支付行程和小费。从演示余额充值和付款，并可在 使用说明 > 试用所有功能 中用 QR 向商店付款。不会有真实的金钱转移。';
+
+  @override
+  String get kStoreReviewTourRiderSafetyAndSOSTitle => '安全和 SOS';
+
+  @override
+  String get kStoreReviewTourRiderSafetyAndSOSBody =>
+      '紧急联系人、行程分享和 SOS 按钮都在这里。在真实行程中，SOS 会通知我们的安全团队。点按“紧急 SOS”查看每个步骤：在此演示中不会发送任何内容给任何人。';
+
+  @override
+  String get kStoreReviewTourRiderHelpAndSupportTitle => '帮助与客服';
+
+  @override
+  String get kStoreReviewTourRiderHelpAndSupportBody =>
+      '“与我们聊天”会打开一个会回复的演示客服聊天。不会发送任何内容给我们的团队。';
+
+  @override
+  String get kStoreReviewTourRiderTryEveryFeatureTitle => '试用所有功能';
+
+  @override
+  String get kStoreReviewTourRiderTryEveryFeatureBody =>
+      '菜单 > 使用说明 > 试用所有功能 列出每项功能、试用方法以及打开它的按钮。';
+
+  @override
+  String get kStoreReviewTourDriverGoOnlineTitle => '上线';
+
+  @override
+  String get kStoreReviewTourDriverGoOnlineBody =>
+      '这是司机模式。打开开关即可上线。应用会先说明为什么需要始终使用您的位置，然后再请求权限。此演示司机绝不会接触到真实的乘客。';
+
+  @override
+  String get kStoreReviewTourDriverARequestArrivesTitle => '收到请求';
+
+  @override
+  String get kStoreReviewTourDriverARequestArrivesBody =>
+      '上线期间，模拟的行程请求会带着上车地点、下车地点、距离和车费进来。接受其中一个。';
+
+  @override
+  String get kStoreReviewTourDriverOfferYourOwnFareTitle => '自己出价';
+
+  @override
+  String get kStoreReviewTourDriverOfferYourOwnFareBody =>
+      '在请求上，“出价”会发送您自己的价格。演示乘客会接受（最多高 30%）或拒绝。';
+
+  @override
+  String get kStoreReviewTourDriverNavigateToThePickupTitle => '导航至上车地点';
+
+  @override
+  String get kStoreReviewTourDriverNavigateToThePickupBody =>
+      '行程画面会带您前往乘客处（模拟），如有需要也会打开您的导航应用。';
+
+  @override
+  String get kStoreReviewTourDriverStartTheTripTitle => '开始行程';
+
+  @override
+  String get kStoreReviewTourDriverStartTheTripBody => '在上车地点，乘客上车后点按“开始行程”。';
+
+  @override
+  String get kStoreReviewTourDriverCompleteTheTripTitle => '完成行程';
+
+  @override
+  String get kStoreReviewTourDriverCompleteTheTripBody => '在下车地点完成行程并收取车费。';
+
+  @override
+  String get kStoreReviewTourDriverEarningsTitle => '收入';
+
+  @override
+  String get kStoreReviewTourDriverEarningsBody =>
+      '“收入”按日和周显示您的收入（此演示账户为空：演示车费会进入钱包中的演示 GET.credit）。';
+
+  @override
+  String get kStoreReviewTourDriverStatementsTitle => '结单';
+
+  @override
+  String get kStoreReviewTourDriverStatementsBody => '月结单列出每趟行程、费用和付款。';
+
+  @override
+  String get kStoreReviewTourDriverGETCreditTitle => 'GET.credit';
+
+  @override
+  String get kStoreReviewTourDriverGETCreditBody =>
+      'GET.credit 是司机的余额，佣金和费用从中扣除。用“充值”把演示 GET.wallet 的钱转入；演示车费也会进入这里。';
+
+  @override
+  String get kStoreReviewTourDriverDocumentsAndPermitsTitle => '文件和准证';
+
+  @override
+  String get kStoreReviewTourDriverDocumentsAndPermitsBody =>
+      '驾照、车辆文件和准证及其到期日都保存在这里。';
+
+  @override
+  String get kStoreReviewTourDriverMyGiGTitle => 'myGiG';
+
+  @override
+  String get kStoreReviewTourDriverMyGiGBody =>
+      'myGiG 让司机接载在路边拦车的乘客，价格由应用计算。输入对方的目的地并发送：演示乘客会接受，行程随即开始。';
+
+  @override
+  String get kStoreReviewTourDriverScheduledJobsTitle => '预约订单';
+
+  @override
+  String get kStoreReviewTourDriverScheduledJobsBody =>
+      '司机可接的稍后预订：接受演示预订，或将其交还。';
+
+  @override
+  String get kStoreReviewTourDriverPreferencesTitle => '偏好设置';
+
+  @override
+  String get kStoreReviewTourDriverPreferencesBody => '选择您接的服务以及您的请求偏好。';
+
+  @override
+  String kStoreReviewStep(String step, String count) {
+    return '第 $step 步，共 $count 步';
+  }
+
+  @override
+  String get kVehicleOnboardingStepPlate => '注册卡';
+
+  @override
+  String get kVehicleOnboardingStepMakeModel => '品牌和型号';
+
+  @override
+  String get kVehicleOnboardingStepYearColor => '年份和颜色';
+
+  @override
+  String get kVehicleOnboardingStepPhotos => '照片';
+
+  @override
+  String get kVehicleOnboardingStepOwner => '车主';
+
+  @override
+  String get kVehicleOnboardingStepDocuments => '文件';
+
+  @override
+  String get kVehicleOnboardingStepDone => '已提交';
+
+  @override
+  String get kVehicleOnboardingYearColor => '请输入年份和颜色。';
+
+  @override
+  String kVehicleOnboardingYearDigits(String min, String max) {
+    return '请以 4 位数输入年份，从 $min 至 $max。';
+  }
+
+  @override
+  String get kVehicleOnboardingOwnVehicle => '请告诉我们这是否是您自己的车辆。';
+
+  @override
+  String get kVehicleOnboardingOwnerFields => '请输入车主的姓名、电话和证件号码。';
+
+  @override
+  String get kVehicleOnboardingBlocked => '已封锁';
+
+  @override
+  String get kVehicleOnboardingBlockedBody => '此车辆已被封锁。请联系客服。';
+
+  @override
+  String get kVehicleOnboardingRejected => '已拒绝';
+
+  @override
+  String get kVehicleOnboardingRejectedBody =>
+      '此车辆已被拒绝。请检查下方的文件，并重新上传任何被拒绝的文件。';
+
+  @override
+  String get kVehicleOnboardingApproved => '已批准';
+
+  @override
+  String get kVehicleOnboardingApprovedBody => '此车辆已获批准，可以使用。';
+
+  @override
+  String get kVehicleOnboardingPending => '待审核';
+
+  @override
+  String get kVehicleOnboardingPendingBody => '管理员正在审核车辆资料和文件。';
+
+  @override
+  String get kVehicleOnboardingServiceMissing => '请选择车辆服务。';
+
+  @override
+  String kVehicleOnboardingNeededFor(String services) {
+    return '$services需要：您可以稍后添加';
+  }
+
+  @override
+  String kVehicleOnboardingAnd(String first, String second) {
+    return '$first和$second';
+  }
+
+  @override
+  String get kAppPermissionsNotificationsTitle => '通知';
+
+  @override
+  String get kAppPermissionsNotificationsWhy => 'GET.ride 关闭时的行程请求、来电和行程更新。';
+
+  @override
+  String get kAppPermissionsLocationTitle => '位置';
+
+  @override
+  String get kAppPermissionsLocationWhy => '寻找上车地点，并在上线或行程中分享您的位置。';
+
+  @override
+  String get kAppPermissionsMicrophoneTitle => '麦克风';
+
+  @override
+  String get kAppPermissionsMicrophoneWhy => '与司机、乘客或客服通话、语音消息，以及您开启后的行程录音。';
+
+  @override
+  String get kAppPermissionsCameraTitle => '相机';
+
+  @override
+  String get kAppPermissionsCameraWhy => '扫描 QR 码和拍摄您的证件。';
+
+  @override
+  String get kAppPermissionsBluetoothTitle => '蓝牙';
+
+  @override
+  String get kAppPermissionsBluetoothWhy =>
+      '用于 Meter Digital 的 OBD-II 读取器和收据打印机。';
+
+  @override
+  String get kAppPermissionsFullScreenCallsTitle => '全屏来电';
+
+  @override
+  String get kAppPermissionsFullScreenCallsWhy => '在锁屏上显示来电。';
+
+  @override
+  String get kAppPermissionsStateAlways => '始终';
+
+  @override
+  String get kAppPermissionsStateAllowed => '已允许';
+
+  @override
+  String get kAppPermissionsStateWhileUsing => '使用应用期间';
+
+  @override
+  String get kAppPermissionsStateOff => '关闭';
+
+  @override
+  String get kAppPermissionsStateNotAsked => '尚未询问';
+
+  @override
+  String get kAppPermissionsStateUnknown => '未知';
+
+  @override
+  String get kAppPermissionsBackgroundDisclosure =>
+      'GET.ride 会收集位置数据，以便进行行程追踪、安全保障和接收行程请求，即使应用已关闭或未在使用。\n\n何时在后台收集：\n• 行程中（乘客和司机）：让您的司机或乘客以及我们的安全团队能看到车辆位置，SOS 也能分享您的准确位置。\n• 您作为司机上线期间：向您发送附近的行程请求，为您匹配最近的乘客，并记录行程路线和距离，用于车费、收据和您的结单。\n• Meter Digital 运行时（德士司机）：测量行程以计算计价表车费。\n• 选择“始终允许”（iPhone 上为“始终”）的司机：即使应用已关闭，大约每 15 分钟或您移动约 200 米时记录大致位置，以便您需要帮助时，我们的安全和客服团队能看到您最后的位置。\n• 乘客：仅在您自己的行程中，从上车地点到下车地点。在 GET.ride 提供此功能的地区，您也可以在设置中开启“应用关闭时与 GET.ride 安全团队分享我的最后位置”：之后同样的定时记录也会为您运行，直到您关闭为止。除非您开启，否则为关闭状态。\n\n谁能看到：您的司机或乘客（仅在您的行程中），以及 GET.ride 安全和客服团队（在其实时地图上）。绝不出售。\n\n您的选择：您可以随时在手机设置中更改。选择“使用应用期间”时，15 分钟定时记录不会运行，只有在 GET.ride 打开或显示您已上线、正在行程中或计价表正在运行时才会收集位置。在部分手机上，司机可能需要“始终”才能上线。';
+
+  @override
+  String get kAppPermissionsBlockServiceOffTitle => '开启位置';
+
+  @override
+  String get kAppPermissionsBlockServiceOffMessage => '此手机的位置功能已关闭。';
+
+  @override
+  String get kAppPermissionsBlockLocationNotAskedTitle => '允许位置权限';
+
+  @override
+  String get kAppPermissionsBlockLocationNotAskedMessage =>
+      'GET.ride 需要您的位置来确定上车地点和附近的司机。';
+
+  @override
+  String get kAppPermissionsBlockLocationOffTitle => '在设置中允许位置权限';
+
+  @override
+  String get kAppPermissionsBlockLocationOffMessage =>
+      'GET.ride 的位置权限已关闭。请在设置中开启。';
+
+  @override
+  String get kAppPermissionsBlockAllTheTimeTitle => '始终允许使用位置';
+
+  @override
+  String get kAppPermissionsBlockNotPreciseTitle => '精确位置';
+
+  @override
+  String get kAppPermissionsBlockNotPreciseMessage =>
+      'GET.ride 只获准使用您的大致位置，可能与您的实际位置相差几公里。这样无法准确找到您的上车地点、显示附近车辆或追踪行程。请允许精确位置。';
+
+  @override
+  String get kAppPermissionsBlockNotificationsNotAskedTitle => '允许通知';
+
+  @override
+  String get kAppPermissionsBlockNotificationsNotAskedMessage =>
+      '这样 GET.ride 不在屏幕上时，您也能收到行程请求、来电和行程更新。';
+
+  @override
+  String get kAppPermissionsBlockNotificationsOffTitle => '开启通知';
+
+  @override
+  String get kAppPermissionsBlockNotificationsOffMessage =>
+      'GET.ride 的通知已关闭，您将收不到行程请求、来电或行程更新。请在设置中开启。';
+
+  @override
+  String get kAppPermissionsPathIosAlways => '设置 > GET.ride > 位置 > 始终';
+
+  @override
+  String get kAppPermissionsPathAndroidAllTheTime =>
+      '设置 > 应用 > GET.ride > 权限 > 位置信息 > 始终允许';
+
+  @override
+  String get kAppPermissionsPathIosPrecise => '设置 > GET.ride > 位置 > 精确位置';
+
+  @override
+  String get kAppPermissionsPathAndroidPrecise =>
+      '设置 > 应用 > GET.ride > 权限 > 位置信息 > 使用精确位置';
+
+  @override
+  String get kAppPermissionsPathIosNotifications => '设置 > GET.ride > 通知 > 允许通知';
+
+  @override
+  String get kCoinTradeEnterAmount => '请输入大于 0 的金额。';
+
+  @override
+  String get kCoinTradeRateUnavailable => 'GET.coin 价格暂不可用，请重试。';
+
+  @override
+  String get kCoinTradeTooSmall => '金额太小，无法交易。';
+
+  @override
+  String get kCoinTradeSupplyCapReached => '已达供应上限 — 无法再发行 GET.coin。';
+
+  @override
+  String kCoinTradeOnlyLeft(String coins) {
+    return '距供应上限仅剩 $coins。';
+  }
+
+  @override
+  String get kCoinTradeNotEnoughWallet => 'GET.wallet 余额不足。';
+
+  @override
+  String get kCoinTradeNotEnoughCoin => '可出售的 GET.coin 不足。';
+
+  @override
+  String get kCoinTradeSignInAgain => '请重新登录以交易 GET.coin。';
+
+  @override
+  String get kCoinTradeNotSetUp => '此服务器尚未开通 GET.coin 交易。';
+
+  @override
+  String get kCoinTradeFailed => '交易失败，请重试。';
+
+  @override
+  String get kEkycStartOff => '身份验证暂不可用，请稍后再试。';
+
+  @override
+  String get kEkycSignInAgain => '请重新登录。';
+
+  @override
+  String get kEkycStartFailed => '无法开始身份验证。请检查网络连接后重试。';
+
+  @override
+  String get kEkycVerified => '身份已验证。';
+
+  @override
+  String get kEkycBeingReviewed => '谢谢。您的证件正在审核中，我们会尽快通知您。';
+
+  @override
+  String get kEkycTimedOut => '身份验证超时，请重新开始。';
+
+  @override
+  String get kEkycNotFinished => '身份验证未完成，请重试。';
+
+  @override
+  String get kRideCancelDriverTooLong => '司机太久没到';
+
+  @override
+  String get kRideCancelDriverNotMoving => '司机没有移动';
+
+  @override
+  String get kRideCancelWrongCar => '车辆不符';
+
+  @override
+  String get kRideCancelChangedPlans => '改变计划';
+
+  @override
+  String get kRideCancelBookedByMistake => '误订';
+
+  @override
+  String get kRideCancelDriverAskedCancel => '司机要求我取消';
+
+  @override
+  String get kRideCancelOther => '其他';
+
+  @override
+  String get kRideCancelDriversTooFar => '司机距离太远';
+
+  @override
+  String get kRideCancelHighFares => '车费太高';
+
+  @override
+  String get kRideCancelAccidentalRequest => '误发请求';
+
+  @override
+  String get kRideCancelWrongPoints => '上车地点或目的地错误';
+
+  @override
+  String get kRideCancelNoOffers => '没有司机出价';
+
+  @override
+  String get kRideCancelBetterAlternative => '找到更好的选择';
+
+  @override
+  String get kRideCancelPassengerNoShow => '乘客未出现';
+
+  @override
+  String get kRideCancelWrongAddress => '上车地址错误';
+
+  @override
+  String get kRideCancelPassengerCancelled => '乘客要求取消';
+
+  @override
+  String get kRideCancelTrafficTooFar => '太远 / 交通拥堵';
+
+  @override
+  String get kRideCancelVehicleIssue => '车辆问题';
+
+  @override
+  String get kRideCancelDriverCancelled => '您的司机已取消此行程。';
+
+  @override
+  String kRideCancelDriverCancelledWhy(String reason) {
+    return '您的司机已取消此行程：$reason';
+  }
+
+  @override
+  String get kRideCancelByYou => '已由您取消';
+
+  @override
+  String get kRideCancelByPassenger => '已由乘客取消';
+
+  @override
+  String get kRideCancelByDriver => '已由司机取消';
+
+  @override
+  String get kRideCancelCancelled => '已取消';
+
+  @override
+  String get kRegionServiceSwitchesThisService => '此服务';
+
+  @override
+  String kRegionServiceSwitchesNotOfferedTitle(String service) {
+    return '此处不提供 $service';
+  }
+
+  @override
+  String kRegionServiceSwitchesNotOfferedMessage(String service) {
+    return '此上车地点不提供 $service。请为此行程选择其他服务。';
+  }
+
+  @override
+  String get kSupportCallSupport => '客服';
+
+  @override
+  String get kSupportCallCalling => '正在呼叫…';
+
+  @override
+  String get kSupportCallIncoming => '来电';
+
+  @override
+  String get kSupportCallConnecting => '正在连接…';
+
+  @override
+  String get kSupportCallDeclined => '通话被拒绝';
+
+  @override
+  String get kSupportCallEnded => '通话已结束';
+
+  @override
+  String get kSupportCallNoAnswer => '无人接听';
+
+  @override
+  String get kSupportCallMissed => '未接来电';
+
+  @override
+  String get kSupportCallCancelled => '通话已取消';
+
+  @override
+  String get kWalletHistoryCatRide => '行程';
+
+  @override
+  String get kWalletHistoryCatReward => '奖励';
+
+  @override
+  String get kWalletHistoryCatReferral => '推荐';
+
+  @override
+  String get kWalletHistoryCatTransfer => '转账';
+
+  @override
+  String get kWalletHistoryCatReload => '充值';
+
+  @override
+  String get kWalletHistoryCatRefund => '退款';
+
+  @override
+  String get kWalletHistoryCatOther => '其他';
+
+  @override
+  String get kWalletHistoryTopup => '钱包充值';
+
+  @override
+  String get kWalletHistoryRechargeIn => '已收到充值';
+
+  @override
+  String get kWalletHistoryRechargeOut => '充值到 GET.credit';
+
+  @override
+  String get kWalletHistoryPayment => '付款';
+
+  @override
+  String get kWalletHistoryCommission => '佣金';
+
+  @override
+  String get kWalletHistoryRefund => '退款';
+
+  @override
+  String get kWalletHistoryReward => '行程奖励';
+
+  @override
+  String get kWalletHistoryRedeem => '用 GET.coin 支付';
+
+  @override
+  String get kWalletHistoryTransferOut => '已转出';
+
+  @override
+  String get kWalletHistoryTransferIn => '已转入';
+
+  @override
+  String get kWalletHistoryReferral => '推荐奖金';
+
+  @override
+  String get kWalletHistoryAdjustment => '调整';
+
+  @override
+  String get kWalletHistoryMethodWallet => '钱包余额';
+
+  @override
+  String get kWalletHistoryMethodQr => 'QR 付款';
+
+  @override
+  String get kWalletHistoryMethodCoinTrade => 'GET.coin 交易';
+
+  @override
+  String get kWalletHistoryMethodRideFare => '行程车费';
+
+  @override
+  String get kWalletHistoryThisMonth => '本月';
+
+  @override
+  String get kWalletHistoryLastMonth => '上个月';
+
+  @override
+  String get kDeliveryAddonsCoverNotOffered => '此处不提供包裹保障。';
+
+  @override
+  String get kDeliveryAddonsCoverEnterValue => '请输入物品价值以投保。';
+
+  @override
+  String kDeliveryAddonsCoverMax(String amount) {
+    return '此处包裹保障最高 $amount。';
+  }
+
+  @override
+  String get kDeliveryAddonsRoundTripNotOffered => '此处不提供往返服务。';
+
+  @override
+  String get kDeliveryAddonsStairsFreightOnly => '楼梯搬运仅限货运。';
+
+  @override
+  String get kDeliveryAddonsStairsNotOffered => '此处不提供楼梯搬运。';
+
+  @override
+  String kDeliveryAddonsStairsMaxFloors(String floors) {
+    return '此处每端最多 $floors 层无电梯的楼梯搬运。';
+  }
+
+  @override
+  String kDeliveryAddonsStairsNeedHelper(String floors) {
+    return '无电梯达 $floors 层起，请加一名帮手。';
+  }
+
+  @override
+  String get kDeliveryAddonsColdFreightOnly => '冷藏车仅限货运。';
+
+  @override
+  String get kDeliveryAddonsColdNotOffered => '此处不提供冷藏车。';
+
+  @override
+  String get kDeliveryAddonsColdLevelNotOffered => '此处不提供该温度。';
+
+  @override
+  String get kDeliveryAddonsColdNeedsVehicle => '如需冷藏运输，请选择冷藏车辆。';
+
+  @override
+  String get kDeliveryAddonsCodCourierOnly => '货到付款仅限快递。';
+
+  @override
+  String get kDeliveryAddonsCodNotOffered => '此处不提供货到付款。';
+
+  @override
+  String get kDeliveryAddonsCodEnterCash => '请输入快递员为物品代收的现金。';
+
+  @override
+  String kDeliveryAddonsCodMax(String amount) {
+    return '此处货到付款每件包裹最高 $amount。';
+  }
+
+  @override
+  String kDeliveryAddonsCoverNote(String pct, String min, String max) {
+    return '申报价值的 $pct%，最低 $min，最高 $max';
+  }
+
+  @override
+  String kDeliveryAddonsCodNote(String pct, String min) {
+    return '收件人付款给司机；扣除 $pct%（最低 $min）后存入您的 GET.wallet';
+  }
+
+  @override
+  String kDeliveryAddonsRoundTripOff(String pct) {
+    return '去程价格的 $pct% 折扣';
+  }
+
+  @override
+  String get kDeliveryAddonsRoundTripFullFare => '按去程车费';
+
+  @override
+  String kDeliveryAddonsRoundTripNote(String price) {
+    return '送达后返回取件地点，$price。例如：送回空箱或已签署的文件';
+  }
+
+  @override
+  String kDeliveryAddonsReturnWait(String minutes) {
+    return '在送达点等候，前 $minutes 分钟免费';
+  }
+
+  @override
+  String kDeliveryAddonsReturnWaitRule(String amount, String minutes) {
+    return '之后每分钟 $amount，最多 $minutes 分钟';
+  }
+
+  @override
+  String get kDeliveryAddonsReturnWaitFree => '之后不收费';
+
+  @override
+  String kDeliveryAddonsReturnLegOff(String pct) {
+    return '返程（$pct% 折扣）';
+  }
+
+  @override
+  String get kDeliveryAddonsReturnLeg => '返程';
+
+  @override
+  String kDeliveryAddonsCodPays(String amount) {
+    return '货到付款：收件人支付 $amount';
+  }
+
+  @override
+  String kDeliveryAddonsCodToYou(String amount) {
+    return '扣除 $amount 后转给您';
+  }
+
+  @override
+  String get kDeliveryAddonsClaimEnterAmount => '请输入索赔金额。';
+
+  @override
+  String kDeliveryAddonsClaimUpTo(String amount) {
+    return '索赔金额最高为申报价值 $amount。';
+  }
+
+  @override
+  String get kDeliveryAddonsClaimSayWhat => '请说明发生了什么。';
+
+  @override
+  String get kDeliveryAddonsClaimApproved => '已批准';
+
+  @override
+  String get kDeliveryAddonsClaimRejected => '未批准';
+
+  @override
+  String get kDeliveryAddonsClaimWaiting => '等待决定';
+
+  @override
+  String get kTripCardActionCall => '通话';
+
+  @override
+  String get kTripCardActionChat => '聊天';
+
+  @override
+  String get kTripCardActionShare => '分享行程';
+
+  @override
+  String get kTripCardActionSos => 'SOS';
+
+  @override
+  String get kTripCardActionCancel => '取消';
+
+  @override
+  String get kTripCardActionRate => '评分';
+
+  @override
+  String get kTripCardParcel => '包裹';
+
+  @override
+  String get kTripCardParcelSmall => '小包裹';
+
+  @override
+  String get kTripCardParcelMedium => '中包裹';
+
+  @override
+  String get kTripCardParcelLarge => '大包裹';
+
+  @override
+  String kTripCardMinutes(String minutes) {
+    return '$minutes 分钟';
+  }
+
+  @override
+  String kTripCardKmLeft(String distance) {
+    return '剩余 $distance';
+  }
+
+  @override
+  String get kTripCardYourDriver => '您的司机';
+
+  @override
+  String get kTripCardPassenger => '乘客';
+
+  @override
+  String kTripCardRoute(String pickup, String drop) {
+    return '$pickup 至 $drop';
+  }
+
+  @override
+  String get kTripCardOnTheWay => '在路上';
+
+  @override
+  String kTripCardDrvPickUp(String rider) {
+    return '接 $rider';
+  }
+
+  @override
+  String kTripCardDrvPickUpIn(String rider, String minutes) {
+    return '$minutes 分钟后接 $rider';
+  }
+
+  @override
+  String get kTripCardDrvCollectParcel => '取包裹';
+
+  @override
+  String kTripCardDrvCollectParcelIn(String minutes) {
+    return '$minutes 分钟后取包裹';
+  }
+
+  @override
+  String get kTripCardDrvGoToLoading => '前往装货点';
+
+  @override
+  String kTripCardDrvLoadingIn(String minutes) {
+    return '$minutes 分钟后到装货点';
+  }
+
+  @override
+  String get kTripCardWaiting => '等候中';
+
+  @override
+  String kTripCardDrvWaitingFor(String rider) {
+    return '等候 $rider';
+  }
+
+  @override
+  String kTripCardDrvCollectFrom(String rider) {
+    return '从 $rider 处取包裹';
+  }
+
+  @override
+  String get kTripCardDrvLoadingCargo => '正在装货';
+
+  @override
+  String kTripCardDrvAt(String place) {
+    return '在 $place';
+  }
+
+  @override
+  String get kTripCardOnTrip => '行程中';
+
+  @override
+  String get kTripCardDrvToDropOff => '正前往下车地点';
+
+  @override
+  String get kTripCardDrvToDeliver => '正在前往送达';
+
+  @override
+  String kTripCardDrvDropOffAt(String time) {
+    return '$time 到达下车地点';
+  }
+
+  @override
+  String kTripCardDrvDeliveryAt(String time) {
+    return '$time 送达';
+  }
+
+  @override
+  String get kTripCardDone => '完成';
+
+  @override
+  String get kTripCardDrvTripComplete => '行程完成';
+
+  @override
+  String get kTripCardParcelDelivered => '包裹已送达';
+
+  @override
+  String get kTripCardCargoDelivered => '货物已送达';
+
+  @override
+  String get kTripCardFinding => '寻找中';
+
+  @override
+  String get kTripCardLookingDriver => '正在寻找司机';
+
+  @override
+  String get kTripCardLookingCourier => '正在寻找快递员';
+
+  @override
+  String get kTripCardLookingVan => '正在寻找货车或罗里';
+
+  @override
+  String get kTripCardFreight => '货运';
+
+  @override
+  String get kTripCardRide => '行程';
+
+  @override
+  String get kTripCardOffersHere => '出价将显示在这里';
+
+  @override
+  String kTripCardDriverOnTheWay(String driver) {
+    return '$driver 正在赶来';
+  }
+
+  @override
+  String kTripCardDriverMinAway(String driver, String minutes) {
+    return '$driver 还有 $minutes 分钟到达';
+  }
+
+  @override
+  String kTripCardDriverComingParcel(String driver) {
+    return '$driver 正前来取包裹';
+  }
+
+  @override
+  String kTripCardDriverPicksUpIn(String driver, String minutes) {
+    return '$driver $minutes 分钟后到达接载';
+  }
+
+  @override
+  String kTripCardDriverComingLoad(String driver) {
+    return '$driver 正前来装货';
+  }
+
+  @override
+  String kTripCardDriverLoadsIn(String driver, String minutes) {
+    return '$driver $minutes 分钟后装货';
+  }
+
+  @override
+  String get kTripCardArrived => '已到达';
+
+  @override
+  String get kTripCardHere => '已到';
+
+  @override
+  String kTripCardDriverArrived(String driver) {
+    return '$driver 已到达';
+  }
+
+  @override
+  String get kTripCardArrivedEmphasis => '已到达';
+
+  @override
+  String kTripCardMeetAt(String place) {
+    return '在 $place 会合';
+  }
+
+  @override
+  String kTripCardDriverAtPickup(String driver) {
+    return '$driver 已在上车地点';
+  }
+
+  @override
+  String get kTripCardAtPickupEmphasis => '已在上车地点';
+
+  @override
+  String get kTripCardHandOver => '交出包裹';
+
+  @override
+  String get kTripCardLoading => '装货中';
+
+  @override
+  String get kTripCardLoad => '装货';
+
+  @override
+  String get kTripCardLoadingYourCargo => '正在装载您的货物';
+
+  @override
+  String kTripCardDriverAtLoading(String driver) {
+    return '$driver 已在装货点';
+  }
+
+  @override
+  String get kTripCardYouOnYourWay => '您正在路上';
+
+  @override
+  String kTripCardYouArriveAt(String time) {
+    return '您将于 $time 到达';
+  }
+
+  @override
+  String get kTripCardShareTrip => '分享您的行程';
+
+  @override
+  String get kTripCardFamilyFollow => 'Family 成员可实时追踪您的行程';
+
+  @override
+  String get kTripCardOnWay => '途中';
+
+  @override
+  String get kTripCardParcelOnTheWay => '包裹运送中';
+
+  @override
+  String kTripCardDeliversAt(String time) {
+    return '$time 送达';
+  }
+
+  @override
+  String get kTripCardParcelPickedUp => '包裹已取件';
+
+  @override
+  String kTripCardParcelPickedUpAt(String time) {
+    return '包裹已于 $time 取件';
+  }
+
+  @override
+  String get kTripCardCargoOnTheWay => '货物运送中';
+
+  @override
+  String kTripCardArrivesAt(String time) {
+    return '$time 到达';
+  }
+
+  @override
+  String get kTripCardYouArrived => '您已到达';
+
+  @override
+  String get kTripCardHowWasRide => '您的行程如何？';
+
+  @override
+  String kTripCardTapToRate(String driver) {
+    return '点击为 $driver 评分';
+  }
+
+  @override
+  String get kTripCardDelivered => '已送达';
+
+  @override
+  String kTripCardReceivedBy(String name) {
+    return '由 $name 签收';
+  }
+
+  @override
+  String get kTripCardHowWasDelivery => '这次送货如何？';
+
+  @override
+  String get kTripCardHowWasMove => '这次搬运如何？';
+
+  @override
+  String kLiveEtaArrivingNarrow(String minutes, String distance) {
+    return '$minutes 分钟后到达 · $distance';
+  }
+
+  @override
+  String kLiveEtaTripNarrow(String minutes, String distance) {
+    return '$minutes 分钟 · $distance';
+  }
+
+  @override
+  String kLiveEtaArriving(String minutes, String time, String distance) {
+    return '$minutes 分钟后到达 · $time · $distance';
+  }
+
+  @override
+  String kLiveEtaTrip(String time, String minutes, String distance) {
+    return '$time 到达 · $minutes 分钟 · $distance';
+  }
+
+  @override
+  String get kSigninChecksRoleStandAdmin => '德士站管理员';
+
+  @override
+  String get kSigninChecksRoleFleetOwner => '车队老板';
+
+  @override
+  String get kSigninChecksRoleStandStaff => '德士站职员';
+
+  @override
+  String get kSigninChecksRoleDispatch => '调度员';
+
+  @override
+  String get kSigninChecksLineId => '证件';
+
+  @override
+  String get kSigninChecksLinePhoto => '照片';
+
+  @override
+  String get kSigninChecksStateApproved => '已批准';
+
+  @override
+  String get kSigninChecksStateWaiting => '等待审核';
+
+  @override
+  String get kSigninChecksStateNotSent => '未发送';
+
+  @override
+  String get kSigninChecksStateReceived => '已收到';
+
+  @override
+  String get kSigninChecksStateNotAccepted => '未通过';
+
+  @override
+  String get kSigninChecksRejectBlurry => '照片模糊';
+
+  @override
+  String get kSigninChecksRejectFaceUnclear => '面部不清晰';
+
+  @override
+  String get kSigninChecksRejectNameMismatch => '姓名不符';
+
+  @override
+  String get kSigninChecksRejectExpired => '已过期';
+
+  @override
+  String get kSigninChecksRejectWrongDocument => '证件错误';
+
+  @override
+  String get kSigninChecksRejectOther => '其他';
+
+  @override
+  String get kSigninChecksRejectDuplicateId => '证件已用于其他账户';
+
+  @override
+  String get kSigninChecksRejectDuplicateFace => '面孔已用于其他账户';
+
+  @override
+  String get kObdPidRpm => '发动机转速';
+
+  @override
+  String get kObdPidSpeed => '车速';
+
+  @override
+  String get kObdPidCoolantTemp => '冷却液温度';
+
+  @override
+  String get kObdPidEngineLoad => '发动机负荷';
+
+  @override
+  String get kObdPidThrottle => '节气门';
+
+  @override
+  String get kObdPidFuelLevel => '油量';
+
+  @override
+  String get kObdPidModuleVoltage => '电池 / ECU 电压';
+
+  @override
+  String get kObdPidIntakeTemp => '进气温度';
+
+  @override
+  String get kObdPidOdometer => '里程表';
+
+  @override
+  String get kObdVehicleSilent =>
+      '读取器已连接，但车辆没有响应标准 OBD-II。大多数电动车不响应：它们把电池、续航和里程保存在厂商专属的数据中。如果是燃油车，请打开点火开关（或将车辆切换到 Ready），它就会开始响应。';
+
+  @override
+  String get kEvProfileSignalSoc => '电量';
+
+  @override
+  String get kEvProfileSignalRange => '续航';
+
+  @override
+  String get kEvProfileSignalOdometer => '里程表';
+
+  @override
+  String get kEvProfileSignalSoh => '电池健康度';
+
+  @override
+  String get kEvProfileSignalAuxVoltage => '12 V 电池';
+
+  @override
+  String get kEvProfileSignalCharging => '充电中';
+
+  @override
+  String get kEvProfileSignalSpeed => '速度';
+
+  @override
+  String get kEvProfileSignalBatteryTemp => '电池温度';
+
+  @override
+  String get kEvProfileSignalHvVoltage => '高压电池';
+
+  @override
+  String get kEvProfileSignalHvCurrent => '电池电流';
+
+  @override
+  String get kEvProfileYes => '是';
+
+  @override
+  String get kEvProfileNo => '否';
+
+  @override
+  String get kVehicleInfoIdVin => '车辆识别码（VIN）';
+
+  @override
+  String get kVehicleInfoIdCalibrationId => '标定 ID';
+
+  @override
+  String get kVehicleInfoIdCvn => '标定验证码';
+
+  @override
+  String get kVehicleInfoIdEcuName => 'ECU 名称';
+
+  @override
+  String get kVehicleInfoCountryChina => '中国';
+
+  @override
+  String get kVehicleInfoCountryFrance => '法国';
+
+  @override
+  String get kVehicleInfoCountryGermany => '德国';
+
+  @override
+  String get kVehicleInfoCountryIndonesia => '印尼';
+
+  @override
+  String get kVehicleInfoCountryItaly => '意大利';
+
+  @override
+  String get kVehicleInfoCountryJapan => '日本';
+
+  @override
+  String get kVehicleInfoCountryMalaysia => '马来西亚';
+
+  @override
+  String get kVehicleInfoCountrySouthKorea => '韩国';
+
+  @override
+  String get kVehicleInfoCountryThailand => '泰国';
+
+  @override
+  String get kVehicleInfoCountryUnitedKingdom => '英国';
+
+  @override
+  String get kVehicleInfoCountryUnitedStates => '美国';
+
+  @override
+  String get kVehicleInfoDtcStored => '已存储故障码';
+
+  @override
+  String get kVehicleInfoDtcStoredHint => '已确认的故障 — 正是它们点亮发动机故障灯。';
+
+  @override
+  String get kVehicleInfoDtcPending => '待定故障码';
+
+  @override
+  String get kVehicleInfoDtcPendingHint => '出现过一次但尚未确认。如果故障不再出现，会自动清除。';
+
+  @override
+  String get kVehicleInfoDtcPermanent => '永久故障码';
+
+  @override
+  String get kVehicleInfoDtcPermanentHint => '无法用诊断工具清除 — 维修确认后车辆会自行清除。';
+
+  @override
+  String get kVehicleInfoSystemPowertrain => '动力系统';
+
+  @override
+  String get kVehicleInfoSystemChassis => '底盘';
+
+  @override
+  String get kVehicleInfoSystemBody => '车身';
+
+  @override
+  String get kVehicleInfoSystemNetwork => '网络';
+
+  @override
+  String get kVehicleInfoSystemUnknown => '未知系统';
+
+  @override
+  String get kVehicleInfoAreaFuelAirAux => '燃油和空气计量、辅助排放控制';
+
+  @override
+  String get kVehicleInfoAreaFuelAir => '燃油和空气计量';
+
+  @override
+  String get kVehicleInfoAreaFuelAirInjector => '燃油和空气计量 — 喷油器电路';
+
+  @override
+  String get kVehicleInfoAreaIgnition => '点火系统或失火';
+
+  @override
+  String get kVehicleInfoAreaAuxEmission => '辅助排放控制';
+
+  @override
+  String get kVehicleInfoAreaSpeedIdle => '车速、怠速控制、辅助输入';
+
+  @override
+  String get kVehicleInfoAreaComputerOutput => '电脑输出电路';
+
+  @override
+  String get kVehicleInfoAreaTransmission => '变速箱';
+
+  @override
+  String get kVehicleInfoAreaTransmissionModule => '变速箱 / 控制模块';
+
+  @override
+  String get kVehicleInfoScopeGeneric => '通用 (SAE)';
+
+  @override
+  String get kVehicleInfoScopeMaker => '厂商专属';
+
+  @override
+  String get kVehicleInfoMonitorMisfire => '失火';
+
+  @override
+  String get kVehicleInfoMonitorFuelSystem => '燃油系统';
+
+  @override
+  String get kVehicleInfoMonitorComponents => '部件';
+
+  @override
+  String get kVehicleInfoMonitorCatalyst => '催化器';
+
+  @override
+  String get kVehicleInfoMonitorHeatedCatalyst => '加热催化器';
+
+  @override
+  String get kVehicleInfoMonitorEvap => '蒸发系统';
+
+  @override
+  String get kVehicleInfoMonitorSecondaryAir => '二次空气系统';
+
+  @override
+  String get kVehicleInfoMonitorAcRefrigerant => '空调制冷剂';
+
+  @override
+  String get kVehicleInfoMonitorOxygenSensor => '氧传感器';
+
+  @override
+  String get kVehicleInfoMonitorOxygenSensorHeater => '氧传感器加热器';
+
+  @override
+  String get kVehicleInfoMonitorEgr => 'EGR 系统';
+
+  @override
+  String get kVehicleInfoMonitorNmhcCatalyst => 'NMHC 催化器';
+
+  @override
+  String get kVehicleInfoMonitorNoxAftertreatment => 'NOx / SCR 后处理';
+
+  @override
+  String get kVehicleInfoMonitorBoostPressure => '增压压力';
+
+  @override
+  String get kVehicleInfoMonitorExhaustGasSensor => '排气传感器';
+
+  @override
+  String get kVehicleInfoMonitorPmFilter => '颗粒过滤器';
+
+  @override
+  String get kVehicleInfoMonitorEgrVvt => 'EGR 和 VVT';
+
+  @override
+  String get kVehicleInfoProbeFirmware => '适配器固件';
+
+  @override
+  String get kVehicleInfoProbeDeviceDescription => '设备描述';
+
+  @override
+  String get kVehicleInfoProbeBatteryVoltage => '电池电压（适配器）';
+
+  @override
+  String get kVehicleInfoProbeProtocol => '协议';
+
+  @override
+  String get kVehicleInfoWriteClearDtcLabel => '清除故障码';
+
+  @override
+  String get kVehicleInfoWriteClearDtcDescription =>
+      '模式 04 — 清除已存储和待定的故障码，关闭发动机故障灯并重置就绪监控。';
+
+  @override
+  String get kVehicleInfoWriteClearDtcWarningTitle => '清除诊断故障码？';
+
+  @override
+  String get kVehicleInfoWriteClearDtcWarningBody =>
+      '这会写入您车辆的 ECU。它会清除已存储和待定的故障码，关闭发动机故障灯，并把所有就绪监控重置为“未就绪”。\n\n根本故障并未修复 — 如果故障仍在，故障码会再次出现。清除还会抹掉排放就绪数据，因此在完成一次完整驾驶循环前，车辆可能无法通过检验。\n\n请仅在发动机熄火且车辆静止时执行。';
+
+  @override
+  String get kVehicleInfoWriteClearDtcConfirmLabel => '清除故障码';
+
+  @override
+  String get kVehicleInfoWriteSetProtocolLabel => '设置 CAN 协议';
+
+  @override
+  String get kVehicleInfoWriteSetProtocolDescription =>
+      '将适配器固定为特定的 OBD-II 协议，而不是自动检测。适用于车辆协商出错误协议的情况。';
+
+  @override
+  String get kVehicleInfoWriteSetProtocolWarningTitle => '更改适配器协议？';
+
+  @override
+  String get kVehicleInfoWriteSetProtocolWarningBody =>
+      '这会重新配置读取器，而不是车辆。重新协商期间实时连接会中断；如果选择了车辆不支持的协议，在您改回自动之前将完全没有数据。';
+
+  @override
+  String get kVehicleInfoWriteSetProtocolConfirmLabel => '设置协议';
+
+  @override
+  String get kVehicleInfoWriteResetAdapterLabel => '重置读取器';
+
+  @override
+  String get kVehicleInfoWriteResetAdapterDescription =>
+      '发送 ATZ — 完全重置适配器，就像拔下再插上一样。不影响车辆。';
+
+  @override
+  String get kVehicleInfoWriteResetAdapterWarningTitle => '重置读取器？';
+
+  @override
+  String get kVehicleInfoWriteResetAdapterWarningBody =>
+      '适配器会重启，连接会中断。不会写入车辆。之后应用会重新连接，需要几秒钟。';
+
+  @override
+  String get kVehicleInfoWriteResetAdapterConfirmLabel => '重置读取器';
+
+  @override
+  String get kVehicleInfoWriteRawCommandLabel => '发送原始指令';
+
+  @override
+  String get kVehicleInfoWriteRawCommandDescription =>
+      '通过读取器发送指令：AT 指令发给读取器本身，OBD-II 服务指令转发给车辆的 ECU。用于诊断不配合的读取器，或发送您已了解的车辆专属指令。';
+
+  @override
+  String get kVehicleInfoWriteRawCommandWarningTitle => '发送原始指令？';
+
+  @override
+  String get kVehicleInfoWriteRawCommandWarningBody =>
+      '原始指令会直接传给适配器，OBD-II 服务指令会不经检查地转发给车辆的 ECU。\n\n输错的指令通常无害 — 适配器会回复“?” — 但写入类服务（04、08、2F、31、3E 及厂商专属范围）可能改变车辆运行方式、清除无法恢复的数据，或让模块停留在诊断状态，直到断电重启。\n\n请只发送您理解的指令，并确保车辆静止。';
+
+  @override
+  String get kVehicleInfoWriteRawCommandConfirmLabel => '发送指令';
+
+  @override
+  String get kVehicleInfoWriteNeedReader => '请先连接 OBD-II 读取器。';
+
+  @override
+  String get kVehicleInfoWriteDemo => '演示模式为虚拟数据 — 无法写入车辆。';
+
+  @override
+  String get kVehicleInfoWriteStopFirst => '写入前请先停车。';
+
+  @override
+  String get kVehicleInfoWriteNoMode04 => '此车辆未报告支持模式 04（清除故障码）。';
+
+  @override
+  String get kVehicleInfoRawEnter => '请输入指令。';
+
+  @override
+  String get kVehicleInfoRawTooLong => '指令最多 24 个字符。';
+
+  @override
+  String get kVehicleInfoRawChars => 'ELM327 指令只能包含字母、数字和 @。';
+
+  @override
+  String get kVehicleInfoRawWholeBytes => 'OBD-II 请求必须是完整字节 — 请使用偶数个十六进制数字。';
+
+  @override
+  String get kVehicleInfoRawHex => 'OBD-II 请求为十六进制。适配器指令以 AT 开头。';
+
+  @override
+  String get kAiPortraitFaceMessage => '您的面孔会保持与已验证照片一致。请改为调整服装、背景或构图。';
+
+  @override
+  String kAiPortraitCommentTooLong(String max) {
+    return '评论请少于 $max 个字符。';
+  }
+
+  @override
+  String get kAiPortraitBeingMadeHere => '您的新照片正在生成中，完成后会显示在这里。';
+
+  @override
+  String get kAiPortraitFaceChanged => '新照片没有保持您的面孔，因此您的照片保持不变。';
+
+  @override
+  String get kAiPortraitFailed => '无法生成新照片，请稍后再试。';
+
+  @override
+  String kAiPortraitAskAgainWhen(String when) {
+    return '您可以在$when再次申请新照片。';
+  }
+
+  @override
+  String kAiPortraitInHour(String count) {
+    return ' $count 小时后';
+  }
+
+  @override
+  String kAiPortraitInHours(String count) {
+    return ' $count 小时后';
+  }
+
+  @override
+  String get kAiPortraitInAMinute => '一分钟后';
+
+  @override
+  String kAiPortraitInMinutes(String count) {
+    return ' $count 分钟后';
+  }
+
+  @override
+  String get kAiPortraitOncePerDay => '每 24 小时可申请一次新照片。';
+
+  @override
+  String kAiPortraitWaitTryAgain(String when) {
+    return '每 24 小时可申请一次新照片。请在$when再试。';
+  }
+
+  @override
+  String get kAiPortraitBusy => '您的新照片正在生成中，完成后会显示在您的个人资料上。';
+
+  @override
+  String get kAiPortraitNotReady => '身份验证通过后才会生成您的照片。';
+
+  @override
+  String get kAiPortraitOff => '暂时无法生成新照片。';
+
+  @override
+  String get kCityToCitySeatsParcelSmall => '小';
+
+  @override
+  String get kCityToCitySeatsParcelMedium => '中';
+
+  @override
+  String get kCityToCitySeatsParcelLarge => '大';
+
+  @override
+  String get kCityToCitySeatsParcelSmallHint => '可放在腿上：信封或鞋盒';
+
+  @override
+  String get kCityToCitySeatsParcelMediumHint => '登机箱';
+
+  @override
+  String get kCityToCitySeatsParcelLargeHint => '行李箱';
+
+  @override
+  String kCityToCitySeatsMinutes(String minutes) {
+    return '$minutes 分钟';
+  }
+
+  @override
+  String kCityToCitySeatsHours(String hours) {
+    return '$hours 小时';
+  }
+
+  @override
+  String kCityToCitySeatsHoursMinutes(String hours, String minutes) {
+    return '$hours 小时 $minutes 分钟';
+  }
+
+  @override
+  String get kCityToCitySeatsFixedPrice => '此路线的座位价格是固定的。';
+
+  @override
+  String kCityToCitySeatsAtLeast(String amount) {
+    return '每个座位最低 $amount。';
+  }
+
+  @override
+  String kCityToCitySeatsAtMost(String amount) {
+    return '每个座位最高 $amount。';
+  }
+
+  @override
+  String get kCityToCitySeatsHintFixed => '由 GET.ride 为此路线设定';
+
+  @override
+  String get kCityToCitySeatsHintFree => '任意价格；乘客预订前可看到';
+
+  @override
+  String kCityToCitySeatsHintRange(String low, String high) {
+    return '每座允许 $low 至 $high（管理员设定范围）';
+  }
+
+  @override
+  String kCityToCitySeatsDoorLine(String km, String perKm) {
+    return '$km 公里内上门接载（每公里 + $perKm）';
+  }
+
+  @override
+  String get kCityToCitySeatsOnce => '一次';
+
+  @override
+  String get kCityToCitySeatsEveryDay => '每天';
+
+  @override
+  String get kCityToCitySeatsWeekdays => '工作日';
+
+  @override
+  String get kCityToCitySeatsEveryWeek => '每周';
+
+  @override
+  String get kCityToCitySeatsRepeatEveryDay => '每天重复';
+
+  @override
+  String get kCityToCitySeatsRepeatWeekdays => '工作日重复';
+
+  @override
+  String kCityToCitySeatsRepeatEveryWeekday(String weekday) {
+    return '每$weekday重复';
+  }
+
+  @override
+  String kCityToCitySeatsEveryWeekday(String weekday) {
+    return '每$weekday';
+  }
+
+  @override
+  String get kCityToCitySeatsOnlyApproved => '只有已批准的司机才能发布行程。';
+
+  @override
+  String get kCityToCitySeatsNotOffered => '此处尚未提供按座位计价的行程。';
+
+  @override
+  String get kCityToCitySeatsCantTakeRoute => '您暂时无法接这条路线。';
+
+  @override
+  String kCityToCitySeatsEarnLine(String seats, String price, String total) {
+    return '$seats x $price = $total';
+  }
+
+  @override
+  String get kCityToCitySeatsCommissionOff => 'City to City 佣金从乘客支付的金额中扣除。';
+
+  @override
+  String kCityToCitySeatsYouKeep(String amount, String pct) {
+    return '扣除 $pct% City to City 佣金后，您可得 $amount。';
+  }
+
+  @override
+  String kCityToCitySeatsPostOne(String seats) {
+    return '发布 $seats 个座位的行程';
+  }
+
+  @override
+  String kCityToCitySeatsPostMany(String seats) {
+    return '发布 $seats 个座位的行程';
+  }
+
+  @override
+  String kCityToCitySeatsPostTrips(String button, String trips) {
+    return '$button（$trips 趟）';
+  }
+
+  @override
+  String get kCityToCitySeatsStatusPosted => '已发布';
+
+  @override
+  String get kCityToCitySeatsStatusOnTrip => '行程中';
+
+  @override
+  String get kCityToCitySeatsStatusDone => '已完成';
+
+  @override
+  String get kCityToCitySeatsStatusCancelled => '已取消';
+
+  @override
+  String kCityToCitySeatsRoute(String from, String to) {
+    return '$from 至 $to';
+  }
+
+  @override
+  String kCityToCitySeatsSizeParcel(String size) {
+    return '$size包裹';
+  }
+
+  @override
+  String kCityToCitySeatsSeatsOne(String count) {
+    return '$count 个座位';
+  }
+
+  @override
+  String kCityToCitySeatsSeatsMany(String count) {
+    return '$count 个座位';
+  }
+
+  @override
+  String kCityToCitySeatsDoorPickup(String clock, String place) {
+    return '$clock上门：$place';
+  }
+
+  @override
+  String kCityToCitySeatsDoorPickupKm(String clock, String place, String km) {
+    return '$clock上门：$place，偏离 $km 公里';
+  }
+
+  @override
+  String kCityToCitySeatsPayCash(String amount) {
+    return '$amount，现金';
+  }
+
+  @override
+  String kCityToCitySeatsPayPaidInApp(String amount) {
+    return '$amount，已在应用内支付';
+  }
+
+  @override
+  String kCityToCitySeatsPayRefunded(String amount) {
+    return '$amount，已退款';
+  }
+
+  @override
+  String kCityToCitySeatsPayAfterTrip(String amount) {
+    return '$amount，行程结束后在应用内支付';
+  }
+
+  @override
+  String get kCityToCitySeatsNameEach => '请填写每位乘客的姓名，一人一座。';
+
+  @override
+  String get kCityToCitySeatsTagWomenOnly => '仅限女性';
+
+  @override
+  String get kCityToCitySeatsTagInstant => '即时';
+
+  @override
+  String get kCityToCitySeatsTagDriverApproves => '司机审批';
+
+  @override
+  String get kCityToCitySeatsTagDoorPickup => '上门接载';
+
+  @override
+  String get kCityToCitySeatsTagTakesParcels => '可带包裹';
+
+  @override
+  String get kCityToCitySeatsFull => '已满';
+
+  @override
+  String kCityToCitySeatsLeftOne(String count) {
+    return '剩 $count 个座位';
+  }
+
+  @override
+  String kCityToCitySeatsLeftMany(String count) {
+    return '剩 $count 个座位';
+  }
+
+  @override
+  String get kCityToCitySeatsJoinInstant => '即时：点击即预订';
+
+  @override
+  String kCityToCitySeatsJoinApproveOne(String hours) {
+    return '司机审批：您将在 $hours 小时内收到回复';
+  }
+
+  @override
+  String kCityToCitySeatsJoinApproveMany(String hours) {
+    return '司机审批：您将在 $hours 小时内收到回复';
+  }
+
+  @override
+  String kCityToCitySeatsSendParcel(String total) {
+    return '寄包裹 · $total';
+  }
+
+  @override
+  String kCityToCitySeatsRequestParcel(String total) {
+    return '申请包裹空间 · $total';
+  }
+
+  @override
+  String kCityToCitySeatsBookOne(String seats, String total) {
+    return '预订 $seats 个座位 · $total';
+  }
+
+  @override
+  String kCityToCitySeatsBookMany(String seats, String total) {
+    return '预订 $seats 个座位 · $total';
+  }
+
+  @override
+  String kCityToCitySeatsRequestOne(String seats, String total) {
+    return '申请 $seats 个座位 · $total';
+  }
+
+  @override
+  String kCityToCitySeatsRequestMany(String seats, String total) {
+    return '申请 $seats 个座位 · $total';
+  }
+
+  @override
+  String get kCityToCitySeatsWholeCar => '包整车';
+
+  @override
+  String get kCityToCitySeatsParcel => '包裹';
+
+  @override
+  String get kCityToCitySeatsFareBack => '暂扣的车费已退回给您。';
+
+  @override
+  String get kCityToCitySeatsDeclined => '司机拒绝了此请求。';
+
+  @override
+  String get kCityToCitySeatsExpired => '司机未及时回复。';
+
+  @override
+  String get kCityToCitySeatsDriverCancelled => '司机已取消此行程。';
+
+  @override
+  String kCityToCitySeatsDoorNote(String km, String extra) {
+    return '上门接载 · 偏离路线 $km 公里 · + $extra';
+  }
+
+  @override
+  String get kDocAuthenticityIdDocument => '身份证件';
+
+  @override
+  String get kDocAuthenticityDriverPermit => '驾驶准证';
+
+  @override
+  String get kDocAuthenticityCompanyRegistration => '公司注册 (SSM)';
+
+  @override
+  String get kDocAuthenticityVehicleGrant => '车辆注册卡 (VOC)';
+
+  @override
+  String get kDocAuthenticityAuthorisationLetter => '授权书';
+
+  @override
+  String get kDocAuthenticityHireAgreement => '租车协议';
+
+  @override
+  String get kDocAuthenticityVehiclePhoto => '车辆照片';
+
+  @override
+  String get kDocAuthenticityDocument => '文件';
+
+  @override
+  String get kDocDetectPointCamera => '将相机对准整页';
+
+  @override
+  String get kDocDetectMoveCloser => '靠近一点';
+
+  @override
+  String get kDocDetectMoveBack => '往后移，让整页都在框内';
+
+  @override
+  String get kDocDetectKeepMiddle => '让页面保持在框的中间';
+
+  @override
+  String get kDocDetectHoldSteady => '保持稳定';
+
+  @override
+  String get kDocDetectPageFound => '已识别页面，请拍照';
+
+  @override
+  String get kDocumentTextPassport => '护照';
+
+  @override
+  String get kDocumentTextLicence => '驾照';
+
+  @override
+  String get kDocumentTextMykadHint => '马来西亚公民。';
+
+  @override
+  String get kDocumentTextMyprHint => '永久居民（红卡）。';
+
+  @override
+  String get kDocumentTextPassportHint => '其他所有人。';
+
+  @override
+  String get kDocumentTextLicenceHint => '带有您照片的驾照。';
+
+  @override
+  String get kDocumentTextPhotoPage => '照片页';
+
+  @override
+  String get kDocumentTextVisaPass => '签证 / 工作准证';
+
+  @override
+  String get kDocumentTextFront => '正面';
+
+  @override
+  String get kDocumentTextBack => '背面';
+
+  @override
+  String kDocumentTextDriverSt(String n) {
+    return '第 $n 位司机';
+  }
+
+  @override
+  String kDocumentTextDriverNd(String n) {
+    return '第 $n 位司机';
+  }
+
+  @override
+  String kDocumentTextDriverRd(String n) {
+    return '第 $n 位司机';
+  }
+
+  @override
+  String kDocumentTextDriverTh(String n) {
+    return '第 $n 位司机';
+  }
+
+  @override
+  String get kImageShareSavedDownloads => '图片已保存到下载';
+
+  @override
+  String get kImageShareSaved => '图片已保存';
+
+  @override
+  String kImageShareSavedTo(String path) {
+    return '图片已保存到 $path';
+  }
+
+  @override
+  String get kImageShareFailed => '无法保存图片，请改用分享。';
+
+  @override
+  String get kMyRideOnline => '在线';
+
+  @override
+  String get kMyRideSeenLastHour => '一小时内在线';
+
+  @override
+  String get kMyRideSeenToday => '今天在线';
+
+  @override
+  String get kMyRideAway => '暂离';
+
+  @override
+  String get kMyRideInvalidCode => '这不像 My Ride 代码。代码由 8 个字母和数字组成。';
+
+  @override
+  String get kMyRideNotFound => '没有司机使用此代码。请向您的司机确认。';
+
+  @override
+  String get kMyRideOwnCode => '这是您自己的代码。';
+
+  @override
+  String get kMyRideUnavailable => '暂时无法添加此司机。';
+
+  @override
+  String get kMyRideRateLimited => '尝试的代码太多。请稍等片刻再试。';
+
+  @override
+  String get kMyRideNoProfile => '请先完成账户设置。';
+
+  @override
+  String get kMyRideExpiredCode => '此 GET.me 代码已过期。请向司机索取当前代码。';
+
+  @override
+  String get kMyRideWrongCode => '这不是司机的 GET.me 代码。';
+
+  @override
+  String get kMyRideAddFailed => '无法添加司机，请重试。';
+
+  @override
+  String kMyRideLimitReached(String max) {
+    return '您已有 $max 位常用司机。请先移除一位再添加。';
+  }
+
+  @override
+  String get kMygigDeliverySmall => '小';
+
+  @override
+  String get kMygigDeliveryMedium => '中';
+
+  @override
+  String get kMygigDeliveryLarge => '大';
+
+  @override
+  String get kMygigDeliveryBulky => '大件';
+
+  @override
+  String get kMygigDeliverySmallHint => '信封或小盒子，最多 5 公斤';
+
+  @override
+  String get kMygigDeliveryMediumHint => '鞋盒，最多 10 公斤';
+
+  @override
+  String get kMygigDeliveryLargeHint => '纸箱，最多 30 公斤';
+
+  @override
+  String get kMygigDeliveryBulkyHint => '家具、电器，最多 300 公斤';
+
+  @override
+  String get kMygigDeliveryMotorbike => '摩托车';
+
+  @override
+  String get kMygigDeliveryCar => '汽车';
+
+  @override
+  String get kMygigDeliveryVan => '货车';
+
+  @override
+  String get kMygigDeliveryNotOffered => '不提供';
+
+  @override
+  String kMygigDeliveryNeedsA(String vehicle) {
+    return '需要$vehicle';
+  }
+
+  @override
+  String kMygigDeliveryNeedsAOr(String vehicles, String last) {
+    return '需要$vehicles或$last';
+  }
+
+  @override
+  String get kMygigDeliveryOr => '或';
+
+  @override
+  String kMygigDeliveryLineDelivery(String vehicle, String km) {
+    return '配送 · $vehicle · $km 公里';
+  }
+
+  @override
+  String kMygigDeliveryLineDeliveryDrops(
+    String vehicle,
+    String km,
+    String drops,
+  ) {
+    return '配送 · $vehicle · $km 公里 · $drops 个送达点';
+  }
+
+  @override
+  String kMygigDeliveryLineSize(String size) {
+    return '尺寸 · $size';
+  }
+
+  @override
+  String kMygigDeliveryLineWeight(String freeKg, String kg) {
+    return '超过 $freeKg 公斤的重量 · $kg 公斤';
+  }
+
+  @override
+  String get kMygigDeliveryLineFragile => '易碎品处理';
+
+  @override
+  String kMygigDeliveryLineExtraDrops(String count) {
+    return '额外送达点 · $count';
+  }
+
+  @override
+  String get kMygigDeliveryLineCover => '保障';
+
+  @override
+  String kMygigDeliveryLineCoverAbove(String pct, String amount) {
+    return '保障 · 超过 $amount 部分的 $pct%';
+  }
+
+  @override
+  String get kMygigDeliveryLineRounded => '进位调整';
+
+  @override
+  String get kMygigDeliveryChooseWhat => '请选择寄送的物品。';
+
+  @override
+  String get kMygigDeliveryTakePhoto => '请拍摄物品照片。';
+
+  @override
+  String get kMygigDeliveryNoProhibited => '寄件人必须确认没有违禁物品。';
+
+  @override
+  String get kMygigDeliverySenderPhone => '请输入寄件人电话。';
+
+  @override
+  String get kMygigDeliveryFinishSenderPhone => '请填完寄件人的电话号码，或清空。';
+
+  @override
+  String get kMygigDeliveryBlockedNumber => '您已屏蔽此号码。';
+
+  @override
+  String get kMygigDeliveryNoRecipientPays => '您不接受收件人付款（配送设置）。';
+
+  @override
+  String get kMygigDeliveryRecipientPaysOff => 'get.ride 已关闭收件人付款。';
+
+  @override
+  String get kMygigDeliveryBusinessPays => '企业账户自行支付配送费。';
+
+  @override
+  String get kMygigDeliveryNoCod => '您不接受货到付款（配送设置）。';
+
+  @override
+  String get kMygigDeliveryCodOff => 'get.ride 已在此处关闭货到付款。';
+
+  @override
+  String get kMygigDeliveryWorkingOut => '正在计算价格…';
+
+  @override
+  String get kMygigDeliveryCodAmount => '请输入代收金额，或关闭货到付款。';
+
+  @override
+  String get kMygigDeliveryDepositPhone => '没有应用内付款的寄件人需通过链接支付可退押金：请输入其电话。';
+
+  @override
+  String get kMygigDeliveryChooseWay => '请选择寄件人确认的方式。';
+
+  @override
+  String get kMygigDeliveryCheckSeal => '请先核对物品，并在上面写上封条码。';
+
+  @override
+  String get kMygigDeliveryCollectFirst => '请先收款。';
+
+  @override
+  String get kMygigDeliveryHandoverPhoto => '请拍摄交接照片。';
+
+  @override
+  String get kMygigDeliveryCodeOrPhoto => '请输入送达码，或拍照后交给他人。';
+
+  @override
+  String get kMygigDeliveryEnterCode => '请输入送达码。';
+
+  @override
+  String kMygigDeliveryNoType(String type) {
+    return '您不接 $type（配送设置）。';
+  }
+
+  @override
+  String kMygigDeliveryCantCarry(String vehicle) {
+    return '您的$vehicle无法运载此尺寸。';
+  }
+
+  @override
+  String kMygigDeliveryTooHeavy(String vehicle, String kg) {
+    return '对您的$vehicle来说太重（最多 $kg 公斤）。';
+  }
+
+  @override
+  String kMygigDeliveryValueOver(String amount) {
+    return '申报价值超过 $amount 上限。';
+  }
+
+  @override
+  String get kMygigDeliverySenderNameNotRegistered => '请输入寄件人姓名：此号码未注册。';
+
+  @override
+  String get kMygigDeliverySenderName => '请输入寄件人姓名。';
+
+  @override
+  String kMygigDeliveryChooseDrop(String n) {
+    return '请选择送达点$n。';
+  }
+
+  @override
+  String kMygigDeliveryRecipientPhone(String n) {
+    return '请输入送达点$n的收件人电话。';
+  }
+
+  @override
+  String kMygigDeliveryBlockedDrop(String n) {
+    return '您已屏蔽送达点$n的号码。';
+  }
+
+  @override
+  String kMygigDeliveryRecipientName(String n) {
+    return '请输入送达点$n的收件人姓名。';
+  }
+
+  @override
+  String get kMygigDeliveryCodRegistered =>
+      '货到付款需要已注册的寄件人：款项会存入其 GET.wallet。无法付款给没有应用的人。';
+
+  @override
+  String kMygigDeliveryCodMax(String amount) {
+    return '货到付款最高 $amount。';
+  }
+
+  @override
+  String kMygigDeliveryDeposit(
+    String total,
+    String ret,
+    String waitMin,
+    String wait,
+    String fee,
+  ) {
+    return '没有可稍后扣款的应用账户，因此寄件人确认时需通过链接支付 $total 可退押金：退回最多 $ret，等候最多 $waitMin 分钟 $wait，以及不退还的 $fee 担保费。不需要时余额会退还。';
+  }
+
+  @override
+  String kMygigDeliveryDepositFare(
+    String total,
+    String ret,
+    String waitMin,
+    String wait,
+    String fare,
+    String fee,
+  ) {
+    return '没有可稍后扣款的应用账户，因此寄件人确认时需通过链接支付 $total 可退押金：退回最多 $ret，等候最多 $waitMin 分钟 $wait，收件人不付款时的配送费 $fare，以及不退还的 $fee 担保费。不需要时余额会退还。';
+  }
+
+  @override
+  String kMygigDeliveryFailed(String most) {
+    return '无人或被拒收：您最多支付 $most。';
+  }
+
+  @override
+  String kMygigDeliveryFailedDeposit(String most, String deposit) {
+    return '无人或被拒收：您最多支付 $most，从现在支付的 $deposit 押金中扣除，送达后退还押金。';
+  }
+
+  @override
+  String kMygigDeliveryFailedInApp(String most, String payName) {
+    return '无人或被拒收：您最多支付 $most，仅在发生时从 $payName 扣除。';
+  }
+
+  @override
+  String get kMygigDeliveryAskedRecipientThey =>
+      '如果收件人要求退回：由他们先支付退回费用。任何退回都会请您确认。';
+
+  @override
+  String get kMygigDeliveryAskedRecipientYou =>
+      '如果收件人要求退回：由您先支付退回费用。任何退回都会请您确认。';
+
+  @override
+  String get kMygigDeliveryAskedARecipientThey =>
+      '如果有收件人要求退回：由他们先支付退回费用。任何退回都会请您确认。';
+
+  @override
+  String get kMygigDeliveryAskedARecipientYou =>
+      '如果有收件人要求退回：由您先支付退回费用。任何退回都会请您确认。';
+
+  @override
+  String kMygigDeliveryAcceptPay(String amount) {
+    return '接受并支付 $amount';
+  }
+
+  @override
+  String kMygigDeliveryAccept(String amount) {
+    return '接受 · $amount';
+  }
+
+  @override
+  String get kMygigDeliveryCodeGiven => '已提供送达码';
+
+  @override
+  String get kMygigDeliveryHandedRecipient => '已交给收件人，附照片';
+
+  @override
+  String kMygigDeliveryHandedTo(String name) {
+    return '已交给 $name，附照片';
+  }
+
+  @override
+  String kMygigDeliveryReturnFee(String amount) {
+    return '退回费 $amount';
+  }
+
+  @override
+  String kMygigDeliveryChargedTo(String payName) {
+    return '退回后从 $payName 扣款';
+  }
+
+  @override
+  String get kMygigDeliveryFromReturnDeposit => '从寄件人的退回押金扣除';
+
+  @override
+  String kMygigDeliveryPays(String name, String amount) {
+    return '$name 支付 $amount';
+  }
+
+  @override
+  String get kMygigDeliveryPaidAcknowledged => '已支付并确认';
+
+  @override
+  String get kMygigDeliveryWaitingAcceptPay => '等待对方接受并付款';
+
+  @override
+  String kMygigDeliveryPaysByLink(String name, String amount) {
+    return '$name 通过链接支付 $amount';
+  }
+
+  @override
+  String get kMygigDeliveryPaidOnLink => '已通过链接支付';
+
+  @override
+  String get kMygigDeliveryWaitingPayment => '等待付款';
+
+  @override
+  String kMygigDeliveryPaysInCash(String name, String amount) {
+    return '$name 现金支付 $amount';
+  }
+
+  @override
+  String get kMygigDeliveryYouConfirmed => '您已确认';
+
+  @override
+  String get kMygigDeliveryConfirmWhenHave => '收到后请确认';
+
+  @override
+  String kMygigDeliveryConfirmedOnLink(String name) {
+    return '$name 已在链接上确认';
+  }
+
+  @override
+  String kMygigDeliveryWaitingConfirmLink(String name) {
+    return '等待 $name 在链接上确认';
+  }
+
+  @override
+  String get kMygigDeliveryPhotoNow => '现在拍摄物品照片';
+
+  @override
+  String get kMygigDeliverySavedWithReturn => '已随退回记录保存';
+
+  @override
+  String get kMygigDeliveryShowsCondition => '显示退回前的状况';
+
+  @override
+  String kMygigDeliveryAcknowledges(String name) {
+    return '$name 确认';
+  }
+
+  @override
+  String get kMygigDeliveryKnowsComing => '对方知道物品将退回，并已有退回码';
+
+  @override
+  String get kMygigDeliveryAskedInApp => '已在对方的应用中询问';
+
+  @override
+  String get kMygigDeliveryAskedOnLink => '已通过 WhatsApp / SMS 链接询问';
+
+  @override
+  String get kMygigDeliveryTakePhotoFirst => '请先拍摄物品照片。';
+
+  @override
+  String kMygigDeliveryTakePhotosFirst(String count) {
+    return '请先拍摄 $count 张物品照片。';
+  }
+
+  @override
+  String kMygigDeliverySenderPaysLinkFirst(String amount) {
+    return '寄件人需先通过链接支付 $amount。';
+  }
+
+  @override
+  String kMygigDeliveryCollectCashFirst(String amount) {
+    return '请先向寄件人收取现金 $amount。';
+  }
+
+  @override
+  String kMygigDeliveryWaitRecipient(String min, String name) {
+    return '超过 $min 分钟的等候：加到 $name 的应付金额中。';
+  }
+
+  @override
+  String kMygigDeliveryWaitInApp(String min, String payName) {
+    return '超过 $min 分钟的等候：从 $payName 扣款。';
+  }
+
+  @override
+  String kMygigDeliveryWaitDeposit(String min) {
+    return '超过 $min 分钟的等候：从寄件人的押金中支付。押金用完后，请开始退回：您绝不会白白等候。';
+  }
+
+  @override
+  String kMygigDeliveryWaitDepositLeft(String min, String left) {
+    return '超过 $min 分钟的等候：从寄件人的押金中支付（剩余 $left）。押金用完后，请开始退回：您绝不会白白等候。';
+  }
+
+  @override
+  String get kPartnerRemoteActionGoOnline => '客服请您上线';
+
+  @override
+  String get kPartnerRemoteActionGoOffline => '客服请您下线';
+
+  @override
+  String get kPartnerRemoteActionUseVehicle => '客服请您使用车辆';
+
+  @override
+  String get kPartnerRemoteActionHandBack => '客服请您交还车辆';
+
+  @override
+  String get kPartnerStatusActive => '已启用';
+
+  @override
+  String get kPartnerStatusBlockedTitle => '账户已被封锁';
+
+  @override
+  String get kPartnerStatusBlockedMessage => '您的伙伴账户已被封锁，无法接单。如果您认为有误，请联系客服。';
+
+  @override
+  String get kPartnerStatusRejectedTitle => '申请未获批准';
+
+  @override
+  String get kPartnerStatusRejectedMessage => '管理员无法批准您的申请。请修正所指出的问题，然后重新提交审核。';
+
+  @override
+  String get kPartnerStatusChangesTitle => '需要修改';
+
+  @override
+  String get kPartnerStatusChangesMessage => '管理员已审核您的申请。点击下方标记的项目查看原因并修正。';
+
+  @override
+  String get kPartnerStatusIncompleteTitle => '完成您的伙伴申请';
+
+  @override
+  String get kPartnerStatusIncompleteMessage => '还有几个步骤未完成，之后管理员才能审核您的账户。';
+
+  @override
+  String get kPartnerStatusDocsTitle => '需要文件';
+
+  @override
+  String get kPartnerStatusDocsMessage =>
+      '管理员需要您更新部分文件后才能批准账户。请检查您的文件，并重新上传被拒或已过期的文件。';
+
+  @override
+  String get kPartnerStatusWaitingTitle => '等待批准';
+
+  @override
+  String get kPartnerStatusWaitingMessage => '您的申请正在由管理员审核。账户获批后即可在此接单。';
+
+  @override
+  String get kPartnerStatusResubmittedMessage => '您已重新提交申请审核。管理员批准后即可在此接单。';
+
+  @override
+  String get kPermissionAskLocationOffPhone => '此手机的位置功能已关闭';
+
+  @override
+  String get kPermissionAskLocationOffTitle => 'GET.ride 的位置权限已关闭';
+
+  @override
+  String get kPermissionAskNotificationsOffTitle => 'GET.ride 的通知已关闭';
+
+  @override
+  String get kPermissionAskServiceOff =>
+      '您手机的位置功能已关闭，GET.ride 无法找到您的上车地点。请打开位置设置并开启。';
+
+  @override
+  String get kPermissionAskWebLocation =>
+      '您的浏览器阻止了此网站获取位置。点击地址旁的锁形图标，将“位置”设为“允许”，然后重新加载页面。';
+
+  @override
+  String get kPermissionAskWebNotifications =>
+      '您的浏览器阻止了此网站的通知。点击地址旁的锁形图标，将“通知”设为“允许”，然后重新加载页面。';
+
+  @override
+  String get kPermissionAskLocationIos =>
+      'GET.ride 的位置权限已关闭。请打开 设置 > 位置，选择“使用 App 期间”。';
+
+  @override
+  String get kPermissionAskLocationAndroid =>
+      'GET.ride 的位置权限已关闭。请打开 设置 > 权限 > 位置信息，选择“仅在使用该应用时允许”。';
+
+  @override
+  String get kPermissionAskNotificationsIos =>
+      'GET.ride 的通知已关闭。请打开 设置 > 通知，开启“允许通知”。';
+
+  @override
+  String get kPermissionAskNotificationsAndroid =>
+      'GET.ride 的通知已关闭。请打开 设置 > 通知，开启“所有 GET.ride 通知”。';
+
+  @override
+  String get kPermissionAskHintWeb => '被您的浏览器阻止：请使用地址旁的锁形图标。';
+
+  @override
+  String get kPermissionAskHintLocation => '之前已拒绝，手机不会再询问。请在设置中允许。';
+
+  @override
+  String get kPermissionAskHintNotifications => '之前已拒绝，手机不会再询问。请在设置中开启。';
+
+  @override
+  String get kPickupSlotsToday => '今天';
+
+  @override
+  String get kPrintersNameTooLong => '名称不能超过 60 个字符。';
+
+  @override
+  String get kPrintersEnterIp => '请输入打印机的 IP 地址。';
+
+  @override
+  String get kPrintersValidHost => '请输入有效的 IP 地址或主机名。';
+
+  @override
+  String get kPrintersPort => '端口必须是 1 到 65535 之间的整数。';
+
+  @override
+  String get kPrintersPickScan => '请从扫描结果中选择打印机。';
+
+  @override
+  String get kPrintersPickPaired => '请从已配对设备中选择打印机。';
+
+  @override
+  String get kPrintersIsReader => '该设备是您的 OBD-II 读取器，不是打印机。请改选打印机。';
+
+  @override
+  String get kPrintersBrowser => '浏览器无法连接收据打印机打印。请使用手机应用。';
+
+  @override
+  String get kPrintersIphoneClassic =>
+      'iPhone 只能连接经 Apple MFi 认证的经典蓝牙打印机。请使用低功耗蓝牙 (Bluetooth LE) 或 Wi-Fi 打印机。';
+
+  @override
+  String get kPrintersClassicAndroidOnly =>
+      '经典蓝牙打印机仅适用于 Android 手机应用。此处请使用低功耗蓝牙 (Bluetooth LE) 或 Wi-Fi 打印机。';
+
+  @override
+  String kPrintersNotSupported(String label) {
+    return '不支持 $label 打印机。';
+  }
+
+  @override
+  String get kPrintersNotBonded => '请先在 Android 蓝牙设置中配对打印机，然后回到这里重新选择。';
+
+  @override
+  String get kPrintersBluetoothOff => '蓝牙已关闭。请开启以打印。';
+
+  @override
+  String get kPrintersPermission => 'GET.ride 未获准使用蓝牙。请在手机设置中为此应用允许“附近的设备”。';
+
+  @override
+  String get kPrintersNoBluetooth => '此手机没有蓝牙。';
+
+  @override
+  String kPrintersOutOfRange(String name) {
+    return '$name 已关闭或超出范围。请开启它，靠近此手机，并确保没有其他手机连接着它。';
+  }
+
+  @override
+  String kPrintersDropped(String name) {
+    return '打印时与 $name 的连接中断。请检查打印机后重试。';
+  }
+
+  @override
+  String kPrintersCouldNotPrint(String name) {
+    return '无法打印到 $name。';
+  }
+
+  @override
+  String kPrintersCouldNotPrintWhy(String name, String message) {
+    return '无法打印到 $name：$message。';
+  }
+
+  @override
+  String get kServerTimeoutMessage => '服务器响应时间过长，请重试。';
+
+  @override
+  String get kServerTimeoutUnconfirmed => '服务器未及时确认。此操作可能已经完成，请先查看钱包记录再重试。';
+
+  @override
+  String get kRideShareLooking => '正在寻找司机';
+
+  @override
+  String get kRideShareDriverOnWay => '司机正前往上车地点';
+
+  @override
+  String kRideShareNamedDriverOnWay(String driver) {
+    return '$driver 正前往上车地点';
+  }
+
+  @override
+  String get kRideShareDriverArrived => '司机已到达上车地点';
+
+  @override
+  String kRideShareNamedDriverArrived(String driver) {
+    return '$driver 已到达上车地点';
+  }
+
+  @override
+  String kRideShareOnTrip(String passenger, String drop) {
+    return '$passenger 正前往 $drop';
+  }
+
+  @override
+  String kRideShareArrived(String passenger, String drop) {
+    return '$passenger 已到达 $drop';
+  }
+
+  @override
+  String get kRideShareCancelled => '此行程已取消';
+
+  @override
+  String get kRideShareExpired => '此行程未找到司机';
+
+  @override
+  String get kAccountRepositoryNotSignedIn => '未登录';
+
+  @override
+  String get kAccountRepositorySendPhotoVideo => '请发送照片或视频。';
+
+  @override
+  String get kAccountRepositoryNothingRecorded => '没有录到任何内容。';
+
+  @override
+  String kVehicleScanSupported(String base) {
+    return '支持的参数 $base';
+  }
+
+  @override
+  String get kVehicleScanReading => '正在读取参数';
+
+  @override
+  String get kVehicleScanMonitors => '就绪监控';
+
+  @override
+  String get kVehicleScanIdentity => '车辆身份';
+
+  @override
+  String kAppBuildsBuild(String build) {
+    return '版本 $build';
+  }
+
+  @override
+  String get kAppBuildsLatestBuild => '最新版本';
+
+  @override
+  String kAppBuildsShareText(String build, String platform, String url) {
+    return '安装 $platform 版 GET.ride $build：$url';
+  }
+
+  @override
+  String kAppBuildsNoBuild(String platform) {
+    return '$platform 尚未发布任何版本。';
+  }
+
+  @override
+  String get kAppBuildsIosStoreSigned =>
+      '此 iPhone 版本为 App Store 签名：可以下载（用于 Transporter），但无法直接安装。请使用 TestFlight，或在发布流程中加入 Ad Hoc 描述文件。';
+
+  @override
+  String get kAppBuildsIosHint =>
+      '请在 iPhone 的 Safari 中打开此页面并点击安装。仅能安装在 Ad Hoc 描述文件中已注册的 iPhone 上。';
+
+  @override
+  String get kAppBuildsAndroidHint =>
+      '请在 Android 手机上打开此页面并点击安装，出现提示时允许从浏览器安装。如果已安装 Google Play 版 GET.ride，请先卸载：此版本的签名不同。';
+
+  @override
+  String get kBusinessAccountsRoleAdmin => '管理员';
+
+  @override
+  String get kBusinessAccountsRoleBooker => '预订人';
+
+  @override
+  String get kBusinessAccountsRoleRider => '乘客';
+
+  @override
+  String get kBusinessAccountsRoleAdminHelp => '管理成员、规则和发票；可预订任何允许的服务';
+
+  @override
+  String get kBusinessAccountsRoleBookerHelp => '为自己和他人预订';
+
+  @override
+  String get kBusinessAccountsRoleRiderHelp => '为自己预订行程';
+
+  @override
+  String get kBusinessAccountsPickDifferentHours => '请为开始和结束选择不同的时间。';
+
+  @override
+  String get kBusinessAccountsNoLimit => '无限额';
+
+  @override
+  String kBusinessAccountsPerMonth(String amount) {
+    return '$amount / 月';
+  }
+
+  @override
+  String kBusinessAccountsDefaultLimit(String limit) {
+    return '默认（$limit）';
+  }
+
+  @override
+  String kBusinessAccountsAmountSoFar(String amount) {
+    return '$amount（截至目前）';
+  }
+
+  @override
+  String kBusinessAccountsTripsOne(String count) {
+    return '$count 趟行程';
+  }
+
+  @override
+  String kBusinessAccountsTripsMany(String count) {
+    return '$count 趟行程';
+  }
+
+  @override
+  String kBusinessAccountsDeliveriesOne(String count) {
+    return '$count 次配送';
+  }
+
+  @override
+  String kBusinessAccountsDeliveriesMany(String count) {
+    return '$count 次配送';
+  }
+
+  @override
+  String kBusinessAccountsPrepaidWallet(String balance) {
+    return '预付钱包 $balance';
+  }
+
+  @override
+  String kBusinessAccountsDueInDays(String days) {
+    return '$days 天内到期';
+  }
+
+  @override
+  String get kCityRideExtrasYourDriver => '您的司机';
+
+  @override
+  String get kCityRideExtrasAllToYourDriver => '全部归您的司机所有。';
+
+  @override
+  String kCityRideExtrasAllToName(String name) {
+    return '全部归 $name 所有。';
+  }
+
+  @override
+  String kCityRideExtrasYourDriverGetsPct(String percent) {
+    return '您的司机可得其中 $percent%。';
+  }
+
+  @override
+  String kCityRideExtrasNameGetsPct(String name, String percent) {
+    return '$name 可得其中 $percent%。';
+  }
+
+  @override
+  String kCityRideExtrasTipLaterOne(String days) {
+    return '您也可以在 $days 天内从收据中打赏。';
+  }
+
+  @override
+  String kCityRideExtrasTipLaterMany(String days) {
+    return '您也可以在 $days 天内从收据中打赏。';
+  }
+
+  @override
+  String get kCityRideExtrasTipNoBalance => '余额不足以支付此小费。请充值，或选择另一个余额。';
+
+  @override
+  String get kCityRideExtrasTipExpired => '此行程的打赏时间已过。';
+
+  @override
+  String get kCityRideExtrasTipAmount => '此处不能以该金额打赏。';
+
+  @override
+  String get kCityRideExtrasTipOff => '此处不接受小费。';
+
+  @override
+  String get kCityRideExtrasTipOwnTrip => '您不能为自己的行程打赏。';
+
+  @override
+  String get kCityRideExtrasCoinUnavailable => 'GET.coin 暂时无法使用。';
+
+  @override
+  String get kCityRideExtrasTipFailed => '打赏未成功，请重试。';
+
+  @override
+  String kCityRideExtrasWaitingRuleOne(
+    String free,
+    String perMinute,
+    String cap,
+  ) {
+    return '等候：司机到达后的前 $free 分钟免费，之后每分钟 $perMinute（最多 $cap）。预约行程从预订的时间开始计算。';
+  }
+
+  @override
+  String kCityRideExtrasWaitingRuleMany(
+    String free,
+    String perMinute,
+    String cap,
+  ) {
+    return '等候：司机到达后的前 $free 分钟免费，之后每分钟 $perMinute（最多 $cap）。预约行程从预订时间开始计算。';
+  }
+
+  @override
+  String get kCityRideExtrasWaitingStartsAtBooked => '等候从预订时间开始计算';
+
+  @override
+  String get kCityRideExtrasWaitingCapped => '等候费（已达上限）';
+
+  @override
+  String get kCityRideExtrasWaitingRunning => '等候费计算中';
+
+  @override
+  String get kCityRideExtrasFreeWaiting => '免费等候';
+
+  @override
+  String kCityRideExtrasFreeLeft(String time) {
+    return '免费剩余 $time';
+  }
+
+  @override
+  String kCityRideExtrasWaitedNote(
+    String minutes,
+    String free,
+    String perMinute,
+    String cap,
+  ) {
+    return '已等候 $minutes 分钟。免费 $free 分钟，之后每分钟 $perMinute，最多 $cap。';
+  }
+
+  @override
+  String get kCityRideExtrasTooFarToArrive => '您距离上车地点太远，无法点击“已到达”。请先靠近。';
+
+  @override
+  String get kCityRideExtrasLuggageFree => '免费';
+
+  @override
+  String kCityRideExtrasLuggageFreeThen(String free, String price) {
+    return '$free 件免费，之后每件 $price';
+  }
+
+  @override
+  String kCityRideExtrasLuggagePerBag(String price) {
+    return '每件 $price';
+  }
+
+  @override
+  String kCityRideExtrasBagsOne(String count) {
+    return '$count 件行李';
+  }
+
+  @override
+  String kCityRideExtrasBagsMany(String count) {
+    return '$count 件行李';
+  }
+
+  @override
+  String get kDateOrderBoxDay => '日';
+
+  @override
+  String get kDateOrderBoxMonth => '月';
+
+  @override
+  String get kDateOrderBoxYear => '年';
+
+  @override
+  String get kDateOrderPartDay => '日';
+
+  @override
+  String get kDateOrderPartMonth => '月';
+
+  @override
+  String get kDateOrderPartYear => '年';
+
+  @override
+  String get kDateOrderJan => '1月';
+
+  @override
+  String get kDateOrderFeb => '2月';
+
+  @override
+  String get kDateOrderMar => '3月';
+
+  @override
+  String get kDateOrderApr => '4月';
+
+  @override
+  String get kDateOrderMayShort => '5月';
+
+  @override
+  String get kDateOrderJun => '6月';
+
+  @override
+  String get kDateOrderJul => '7月';
+
+  @override
+  String get kDateOrderAug => '8月';
+
+  @override
+  String get kDateOrderSep => '9月';
+
+  @override
+  String get kDateOrderOct => '10月';
+
+  @override
+  String get kDateOrderNov => '11月';
+
+  @override
+  String get kDateOrderDec => '12月';
+
+  @override
+  String get kDateOrderJanuary => '1月';
+
+  @override
+  String get kDateOrderFebruary => '2月';
+
+  @override
+  String get kDateOrderMarch => '3月';
+
+  @override
+  String get kDateOrderApril => '4月';
+
+  @override
+  String get kDateOrderMay => '5月';
+
+  @override
+  String get kDateOrderJune => '6月';
+
+  @override
+  String get kDateOrderJuly => '7月';
+
+  @override
+  String get kDateOrderAugust => '8月';
+
+  @override
+  String get kDateOrderSeptember => '9月';
+
+  @override
+  String get kDateOrderOctober => '10月';
+
+  @override
+  String get kDateOrderNovember => '11月';
+
+  @override
+  String get kDateOrderDecember => '12月';
+
+  @override
+  String get kDateOrderMon => '周一';
+
+  @override
+  String get kDateOrderTue => '周二';
+
+  @override
+  String get kDateOrderWed => '周三';
+
+  @override
+  String get kDateOrderThu => '周四';
+
+  @override
+  String get kDateOrderFri => '周五';
+
+  @override
+  String get kDateOrderSat => '周六';
+
+  @override
+  String get kDateOrderSun => '周日';
+
+  @override
+  String get kDateOrderEnterDate => '请输入日期';
+
+  @override
+  String get kDateOrderEnterDayMonthYear => '请输入日、月和年';
+
+  @override
+  String get kDateOrderEnterDayMonth => '请输入日和月';
+
+  @override
+  String get kDateOrderEnterDayYear => '请输入日和年';
+
+  @override
+  String get kDateOrderEnterMonthYear => '请输入月和年';
+
+  @override
+  String get kDateOrderEnterDay => '请输入日';
+
+  @override
+  String get kDateOrderEnterMonth => '请输入月';
+
+  @override
+  String get kDateOrderEnterYear => '请输入年';
+
+  @override
+  String get kDateOrderYearFourDigits => '请输入 4 位数年份，例如 2027';
+
+  @override
+  String get kDateOrderMonthRange => '月份必须为 01 至 12';
+
+  @override
+  String get kDateOrderDayRange => '日期必须为 01 至 31';
+
+  @override
+  String kDateOrderNotRealDate(String day, String month, String year) {
+    return '$year年$month$day日 不是有效日期';
+  }
+
+  @override
+  String kDateOrderNotRealDateLeap(String day, String month, String year) {
+    return '$year年$month$day日 不是有效日期（$year 年不是闰年）';
+  }
+
+  @override
+  String get kDateOrderNotInPast => '日期不能早于今天';
+
+  @override
+  String kDateOrderNotBefore(String date) {
+    return '日期不能早于 $date';
+  }
+
+  @override
+  String get kDateOrderNotInFuture => '日期不能晚于今天';
+
+  @override
+  String kDateOrderNotAfter(String date) {
+    return '日期不能晚于 $date';
+  }
+
+  @override
+  String kFareInfoPerKm(String amount) {
+    return '每公里车费：$amount';
+  }
+
+  @override
+  String kFareInfoPerMinute(String amount) {
+    return '每分钟车费：$amount';
+  }
+
+  @override
+  String kFareInfoMinimumFare(String amount) {
+    return '最低车费：$amount';
+  }
+
+  @override
+  String kFareInfoBaseFare(String amount) {
+    return '起步价：$amount';
+  }
+
+  @override
+  String kFareInfoBookingFee(String amount) {
+    return '预订费：$amount';
+  }
+
+  @override
+  String kFareInfoFlagFall(String amount) {
+    return '起步价（首公里）：$amount';
+  }
+
+  @override
+  String kFareInfoTaxiThen(String amount) {
+    return '之后：每 200 米或 36 秒 $amount';
+  }
+
+  @override
+  String get kFareInfoMeteredNote =>
+      '应用中的车费为估算。最终车费以计价表为准。由于交通等因素，计价表上的车费可能更高。';
+
+  @override
+  String get kFareInfoNotesTitle => '应用中的车费：';
+
+  @override
+  String get kFareInfoNoteTraffic => '已考虑交通状况';
+
+  @override
+  String get kFareInfoNoteBeforeRide => '在行程开始前计算';
+
+  @override
+  String get kFareInfoNoteNoTolls => '不包括过路费或等候费';
+
+  @override
+  String get kFareInfoHighDemand => '需求高 — 车费较高';
+
+  @override
+  String get kFareInfoLowDemand => '需求低 — 车费较低';
+
+  @override
+  String get kFareInfoHighDemandDetail => '需求高 — 车费暂时较高';
+
+  @override
+  String get kFareInfoLowDemandDetail => '需求低 — 车费暂时较低';
+
+  @override
+  String kFareInfoIncludesHighDemand(String amount) {
+    return '含高需求加价 +$amount';
+  }
+
+  @override
+  String kFareInfoHigherByPct(String percent) {
+    return '由于此路线的需求和交通状况，目前车费高出 $percent%。情况缓解后会回落。';
+  }
+
+  @override
+  String get kFareInfoHigher => '由于此路线的需求和交通状况，目前车费较高。情况缓解后会回落。';
+
+  @override
+  String get kFareOfferEnterFare => '输入您的车费';
+
+  @override
+  String kFareOfferMinimum(String amount) {
+    return '最低车费为 $amount';
+  }
+
+  @override
+  String kFareOfferMaximum(String amount) {
+    return '最高车费为 $amount';
+  }
+
+  @override
+  String get kLivenessTurnLeft => '把头转向左边';
+
+  @override
+  String get kLivenessTurnRight => '把头转向右边';
+
+  @override
+  String get kLivenessLookUp => '向上看';
+
+  @override
+  String get kLivenessLookDown => '向下看';
+
+  @override
+  String get kLivenessBlink => '慢慢眨眼';
+
+  @override
+  String get kLivenessFaceInFrame => '请将脸放入框内';
+
+  @override
+  String get kLivenessOnlyYou => '画面中只能有您一人';
+
+  @override
+  String get kLivenessCloser => '再靠近一点';
+
+  @override
+  String get kLivenessLookStraight => '请直视相机';
+
+  @override
+  String get kLivenessBackToMiddle => '把头转回中间';
+
+  @override
+  String get kLivenessChinUp => '稍微抬起下巴';
+
+  @override
+  String get kLivenessChinDown => '稍微低下下巴';
+
+  @override
+  String get kLivenessOpenEyes => '请睁开眼睛';
+
+  @override
+  String get kLivenessHoldStill => '保持不动';
+
+  @override
+  String get kMeterConsoleUnknownDriver => '司机';
+
+  @override
+  String get kMeterConsoleGpsReady => 'GPS 就绪';
+
+  @override
+  String get kMeterConsoleGpsReadyMessage => '计价表根据手机自身的定位计算载客行程。';
+
+  @override
+  String get kMeterConsoleLocationOff => '位置已关闭';
+
+  @override
+  String kMeterConsoleLocationOffMessage(String problem) {
+    return '$problem请为此应用允许位置权限，然后开始载客。';
+  }
+
+  @override
+  String get kMeterConsoleAcquiringGps => '正在获取 GPS…';
+
+  @override
+  String get kMeterConsoleAcquiringGpsMessage => '尚未获得定位。手机一定位成功，载客就会自动开始。';
+
+  @override
+  String get kMeterConsoleVehicleLinked => '车辆已连接';
+
+  @override
+  String get kMeterConsoleVehicleLinkedMessage =>
+      'OBD-II 读取器正在响应。计价表根据车辆自身的车速计算载客行程。';
+
+  @override
+  String get kMeterConsoleConnecting => '正在连接车辆…';
+
+  @override
+  String get kMeterConsoleConnectingMessage =>
+      '正在连接 OBD-II 读取器。车辆一响应，载客就会自动开始。';
+
+  @override
+  String get kMeterConsoleNoReaderSaved => '此手机未保存 OBD-II 读取器';
+
+  @override
+  String kMeterConsoleReaderUnreachable(String error) {
+    return '无法连接读取器：$error';
+  }
+
+  @override
+  String get kMeterConsoleNoReaderConnected => '未连接 OBD-II 读取器';
+
+  @override
+  String get kMeterConsoleNoVehicleLink => '未连接车辆';
+
+  @override
+  String kMeterConsoleNoLinkUseGps(String reason) {
+    return '$reason。请重试读取器，或使用 GPS 开始此次载客。';
+  }
+
+  @override
+  String kMeterConsoleNoLinkObdRetry(String reason) {
+    return '$reason。此费率表仅按车辆的 OBD-II 读取器计费：请重试读取器，或在读取器设置中检查。';
+  }
+
+  @override
+  String kMeterConsoleNoLinkObdAdd(String reason) {
+    return '$reason。此费率表仅按车辆的 OBD-II 读取器计费：请在读取器设置中添加一个。';
+  }
+
+  @override
+  String get kMyQrReferralDescription => '朋友扫描后会用您的推荐码注册。';
+
+  @override
+  String get kMyQrMeDescription => '乘客扫描后会把您加入他们的 My Ride 司机。';
+
+  @override
+  String get kMyQrNowDescription => '乘客扫描后会直接预订您。请求只会发给您。';
+
+  @override
+  String get kMyQrActive => '有效';
+
+  @override
+  String get kMyQrExpired => '已过期';
+
+  @override
+  String get kMyQrTurnedOff => '已关闭';
+
+  @override
+  String get kMyQrTtlHour => '1 小时';
+
+  @override
+  String get kMyQrTtlDay => '24 小时';
+
+  @override
+  String get kMyQrTtlWeek => '7 天';
+
+  @override
+  String get kMyQrTtlNever => '永不';
+
+  @override
+  String get kMyQrNeverExpires => '永不过期';
+
+  @override
+  String kMyQrExpiresInMin(String minutes) {
+    return '$minutes 分钟后过期';
+  }
+
+  @override
+  String kMyQrExpiresInHours(String hours) {
+    return '$hours 小时后过期';
+  }
+
+  @override
+  String kMyQrExpiresInDays(String days) {
+    return '$days 天后过期';
+  }
+
+  @override
+  String get kMyQrSignInToBook => '请登录以预订此司机。';
+
+  @override
+  String get kMyQrSignInToAdd => '请登录以将此司机加入 My Ride。';
+
+  @override
+  String get kMyQrCodeExpired => '此代码已过期。请索取新代码。';
+
+  @override
+  String get kMyQrNotGetRideCode => '这不是 GET.ride 代码。';
+
+  @override
+  String get kMyQrTooManyTried => '尝试的代码太多。请稍等片刻再试。';
+
+  @override
+  String get kMyQrCantReadYet => '暂时无法读取此代码。请稍后再试。';
+
+  @override
+  String get kMyQrCouldntUpdate => '无法更新代码，请重试。';
+
+  @override
+  String get kMyQrPickExpiry => '请选择代码的过期时间。';
+
+  @override
+  String get kMyQrForDrivers => 'GET.me 和 GET.now 代码仅供司机使用。';
+
+  @override
+  String get kMyQrDriverCantUse => '您的司机账户暂时无法使用此代码。';
+
+  @override
+  String get kMyQrFinishSetup => '请先完成账户设置。';
+
+  @override
+  String get kMyQrNotFound => '找不到该代码。';
+
+  @override
+  String get kMyQrOnlyLast10 => '只有最近 10 个代码可以重新使用。请创建新代码。';
+
+  @override
+  String get kMyQrTooManyChanges => '更改次数太多。请稍等片刻再试。';
+
+  @override
+  String get kMyQrNowExpired => '此 GET.now 代码已过期。请向司机索取当前代码。';
+
+  @override
+  String get kMyQrSelfBooking => '您不能用自己的 GET.now 代码预订自己。';
+
+  @override
+  String get kMyQrDriverUnavailable => '此司机暂时无法接单。';
+
+  @override
+  String get kMyQrBookingNotAvailable => '暂不支持通过 QR 预订司机。请稍后再试。';
+
+  @override
+  String get kMyQrServiceTooLow => '此司机的车辆不能提供此服务。请选择其他服务，或不使用代码预订。';
+
+  @override
+  String get kMyQrReferralCode => '推荐码';
+
+  @override
+  String get kMyQrMyRideCode => 'My Ride 代码';
+
+  @override
+  String kMyQrKindCode(String kind) {
+    return '$kind 代码';
+  }
+
+  @override
+  String get kOnlineSelfieNewPhone => '您正在使用新手机。请快速自拍一张，以确认是您本人。';
+
+  @override
+  String get kOnlineSelfieRandomCheck => '随机安全检查。上线前请快速自拍一张。';
+
+  @override
+  String get kOnlineSelfieMatch => '谢谢，确认是您本人。您已上线。';
+
+  @override
+  String get kOnlineSelfieLow => '已保存供管理员检查。您已上线。';
+
+  @override
+  String get kOnlineSelfieNotChecked => '已保存供管理员比对。您已上线。';
+
+  @override
+  String get kPermitsStatusWith => '有准证';
+
+  @override
+  String get kPermitsStatusWithout => '无准证';
+
+  @override
+  String get kPermitsStatusBypass => '豁免';
+
+  @override
+  String get kPermitsStatusExpired => '已过期';
+
+  @override
+  String get kPermitsStatusNone => '不需要';
+
+  @override
+  String get kPermitsPermits => '准证';
+
+  @override
+  String get kPermitsExpiresToday => '今天到期';
+
+  @override
+  String kPermitsExpiresInDayOne(String days) {
+    return '$days 天后到期';
+  }
+
+  @override
+  String kPermitsExpiresInDaysMany(String days) {
+    return '$days 天后到期';
+  }
+
+  @override
+  String get kPermitsPermitValid => '准证有效';
+
+  @override
+  String kPermitsBypassUntil(String date) {
+    return '豁免至 $date';
+  }
+
+  @override
+  String get kPermitsPermitExpired => '准证已过期';
+
+  @override
+  String get kPermitsWaitingForReview => '等待审核';
+
+  @override
+  String get kPermitsNoPermitYet => '尚无准证';
+
+  @override
+  String kPermitsYourPermitExpiresOn(String permit, String date) {
+    return '您的$permit将于 $date 到期。';
+  }
+
+  @override
+  String get kPermitsNewWillAppear => '新准证将显示在这里。';
+
+  @override
+  String get kPermitsUploadRenewed => '请在“文件”中上传续期后的准证。';
+
+  @override
+  String kPermitsExpiredCantGoOnline(String permit) {
+    return '$permit已过期：您无法上线接单。';
+  }
+
+  @override
+  String kPermitsExpiredCantGoOnlineWith(String permit, String plate) {
+    return '$permit已过期：您无法使用 $plate 上线接单。';
+  }
+
+  @override
+  String kPermitsMissingCantGoOnline(String permit) {
+    return '没有$permit：您无法上线接单。';
+  }
+
+  @override
+  String kPermitsMissingCantGoOnlineWith(String permit, String plate) {
+    return '没有$permit：您无法使用 $plate 上线接单。';
+  }
+
+  @override
+  String get kPermitsNotifiedWhenUploaded => '上传后会通知您。';
+
+  @override
+  String get kPermitsUploadInDocuments => '请在“文件”中上传。';
+
+  @override
+  String get kRaiseNudgeFewDrivers => '附近司机较少';
+
+  @override
+  String kRaiseNudgeNearestDriver(String minutes) {
+    return '最近的司机约 $minutes 分钟可到';
+  }
+
+  @override
+  String get kRouteEstimateToll => '收费站';
+
+  @override
+  String get kRouteEstimateTollRoad => '收费公路';
+
+  @override
+  String get kRouteEstimateAi => 'AI';
+
+  @override
+  String get kRouteEstimateRoad => '道路';
+
+  @override
+  String get kRouteEstimateWazeExplainer => '距离、行程时间和过路费来自 Waze 实时路况';
+
+  @override
+  String get kRouteEstimateGmapExplainer => '距离和行程时间来自 Google Maps 实时路况';
+
+  @override
+  String get kRouteEstimateAppleExplainer => '距离和行程时间来自 Apple Maps';
+
+  @override
+  String get kRouteEstimateAiExplainer => '车费和行程时间由 AI 根据当前路况和需求计算';
+
+  @override
+  String get kRouteEstimateRoadExplainer => '道路距离和一般行程时间。此行程无法获取实时路况';
+
+  @override
+  String get kRouteEstimateWazeSpoken => 'Waze 实时路况估算';
+
+  @override
+  String get kRouteEstimateGmapSpoken => 'Google Maps 实时路况估算';
+
+  @override
+  String get kRouteEstimateAppleSpoken => 'Apple Maps 估算';
+
+  @override
+  String get kRouteEstimateAiSpoken => 'AI 估算';
+
+  @override
+  String get kRouteEstimateRoadSpoken => '无实时路况的道路估算';
+
+  @override
+  String kRouteEstimateHeavyTraffic(String minutes) {
+    return '目前交通拥堵：比道路畅通时多花约 $minutes 分钟。';
+  }
+
+  @override
+  String kRouteEstimateLightTraffic(String minutes) {
+    return '目前交通顺畅：比平时少花约 $minutes 分钟。';
+  }
+
+  @override
+  String get kRouteEstimateHeavierThanUsual => '此路线目前比平时更拥堵。';
+
+  @override
+  String get kRouteEstimateLighterThanUsual => '此路线目前比平时更顺畅。';
+
+  @override
+  String get kRouteEstimateTrafficUnavailableTitle => '无法获取当前路况';
+
+  @override
+  String get kRouteEstimateTrafficUnavailableMessage => '实际行程时间和距离可能有所不同';
+
+  @override
+  String get kTaxiMeterNoSignal => '无信号';
+
+  @override
+  String get kTaxiMeterObdOnly =>
+      '此费率表仅按车辆的 OBD-II 读取器计费。开始前请连接读取器（右上角的 OBD-II 读取器）。';
+
+  @override
+  String get kTaxiMeterNoSignalCaps => '无信号';
+
+  @override
+  String get kBleOffTurnOn => '蓝牙已关闭。请开启以使用蓝牙设备。';
+
+  @override
+  String get kBleNotAllowed => 'GET.ride 未获准使用蓝牙。请在手机设置中为此应用允许。';
+
+  @override
+  String get kBleNoLe => '此设备不支持低功耗蓝牙 (Bluetooth LE)。';
+
+  @override
+  String get kBleNotReadyYet => '蓝牙尚未就绪。请稍后再试。';
+
+  @override
+  String get kBleBrowser => '浏览器无法连接蓝牙设备。请使用手机应用。';
+
+  @override
+  String get kBleOff => '蓝牙已关闭';
+
+  @override
+  String get kBleCantBeFound => '无法通过蓝牙找到此手机';
+
+  @override
+  String get kBleNotReady => '蓝牙未就绪';
+
+  @override
+  String get kPaymentsRepositoryInvalidAmount => '无法支付该金额。请检查最低和最高金额。';
+
+  @override
+  String get kPaymentsRepositoryTooMany => '过去一小时内付款次数太多。请稍后再试。';
+
+  @override
+  String get kPaymentsRepositoryTopUpUnavailable => '暂时无法充值。';
+
+  @override
+  String get kPaymentsRepositorySignIn => '请重新登录以付款。';
+
+  @override
+  String get kPaymentsRepositoryProviderFailed => '支付服务商无法发起付款。请稍后再试。';
+
+  @override
+  String get kPaymentsRepositoryNotStarted => '无法发起付款。请检查网络连接后重试。';
+
+  @override
+  String kRidePaymentBalance(String amount) {
+    return '余额 $amount';
+  }
+
+  @override
+  String get kRidePaymentNotEnoughBalance => '余额不足';
+
+  @override
+  String get kRidePaymentNotAvailableNow => '暂不可用';
+
+  @override
+  String kRidePaymentCoinsNeeded(String needed, String balance) {
+    return '需要 $needed · 余额 $balance';
+  }
+
+  @override
+  String get kRidePaymentNotEnoughCoin => 'GET.coin 不足';
+
+  @override
+  String get kRidePaymentNotAvailableYet => '尚不可用';
+
+  @override
+  String get kRidePaymentTimeout => '付款未及时确认。重试不会重复扣款。';
+
+  @override
+  String get kRidePaymentInsufficient => '余额不足以支付此行程。';
+
+  @override
+  String get kRidePaymentAmountChanged => '应付金额已变更。请确认后重新付款。';
+
+  @override
+  String get kRidePaymentCoinUnavailable => 'GET.coin 暂时无法使用。';
+
+  @override
+  String get kRidePaymentNotComplete => '行程尚未完成。';
+
+  @override
+  String get kRidePaymentSignIn => '请重新登录以支付此行程。';
+
+  @override
+  String get kRidePaymentNoDriver => '此行程没有可支付的司机。';
+
+  @override
+  String get kRidePaymentFailed => '付款未成功，请重试。';
+
+  @override
+  String kRidePaymentPaidCash(String amount) {
+    return '已现金支付 $amount';
+  }
+
+  @override
+  String kRidePaymentPaidWallet(String amount) {
+    return '已用 GET.wallet 支付 $amount';
+  }
+
+  @override
+  String kRidePaymentPaidCoin(String amount) {
+    return '已用 GET.coin 支付 $amount';
+  }
+
+  @override
+  String kRidePaymentChargedBusiness(String amount) {
+    return '已向企业账户收取 $amount';
+  }
+
+  @override
+  String kRidePaymentPaid(String amount) {
+    return '已支付 $amount';
+  }
+
+  @override
+  String get kDemoAccountWrongCode => '这不是演示验证码。';
+
+  @override
+  String get kDemoAccountOff => '演示账户目前已关闭。请返回并用您自己的号码登录。';
+
+  @override
+  String get kDemoAccountTooManyTriesMinute => '尝试次数太多。请一分钟后再试。';
+
+  @override
+  String kDemoAccountTooManyTriesMinutes(String minutes) {
+    return '尝试次数太多。请 $minutes 分钟后再试。';
+  }
+
+  @override
+  String get kDemoAccountEnterCode => '请输入 6 位演示验证码。';
+
+  @override
+  String get kDemoAccountUnreachable => '无法连接登录服务。请检查网络连接后重试。';
+
+  @override
+  String get kDemoAccountGone => '此账户已被重置或删除，您已被登出。请重新登录以继续。';
+
+  @override
+  String kRideStopsStopN(String number) {
+    return '停靠点 $number';
+  }
+
+  @override
+  String get kStreetHailNoRoute => '找不到路线';
+
+  @override
+  String kStreetHailRoute(String km, String minutes) {
+    return '$km 公里 · 约 $minutes 分钟';
+  }
+
+  @override
+  String get kTripChargesTollsNotAmount => '请以金额填写过路费，例如 5.50。';
+
+  @override
+  String get kTripChargesOtherNotAmount => '请以金额填写其他费用，例如 3.00。';
+
+  @override
+  String kTripChargesTooBig(String max) {
+    return '单项费用最多 $max。';
+  }
+
+  @override
+  String get kTripChargesSayWhatFor => '请说明其他费用的用途。';
+
+  @override
+  String kTripChargesNoteTooLong(String max) {
+    return '备注请少于 $max 个字符。';
+  }
+
+  @override
+  String get kTripProgressPassengerAgreedCancel => '乘客已同意取消此行程。';
+
+  @override
+  String get kTripProgressRideCancelled => '此行程已取消。';
+
+  @override
+  String kTripProgressPassengerCancelledWhy(String reason) {
+    return '乘客已取消此行程：$reason';
+  }
+
+  @override
+  String get kPaymentTypesCash => '现金';
+
+  @override
+  String get kProvidedPermitsWaiting => '等待 GET.ride 上传';
+
+  @override
+  String get kProvidedPermitsUploaded => '已由 GET.ride 上传';
+
+  @override
+  String get kProvidedPermitsVehiclePermit => '车辆准证';
+
+  @override
+  String kDriverPermitIcMismatch(String permitIc, String profileIc) {
+    return '您德士司机准证上的 IC 号码（$permitIc）与个人资料（$profileIc）不符。请更新文件使其一致。';
+  }
+
+  @override
+  String get kDriverPermitExpired => '您的德士司机准证已过期。请续期并上传新准证。';
+
+  @override
+  String kDriverPermitPlateMismatch(String plate, String permitPlate) {
+    return '您驾驶的车辆（$plate）与准证上的车辆（$permitPlate）不符。请选择相符的车辆。';
+  }
+
+  @override
+  String get kDocumentAiDocumentNumberMultiple => '文件号码（找到多个）';
+
+  @override
+  String get kDocumentAiDocumentNumber => '文件号码';
+
+  @override
+  String get kDocumentAiStartDate => '开始日期';
+
+  @override
+  String get kDocumentAiExpiryDate => '到期日期';
+
+  @override
+  String get kDocumentAiInsuranceProvider => '保险公司';
+
+  @override
+  String get kDocumentAiPwdFlag => '残障人士标记';
+
+  @override
+  String get kDocumentAiNotSetUp => 'AI 检查尚未设置。管理员将会审核。';
+
+  @override
+  String get kDocumentAiOff => '管理员将会审核。';
+
+  @override
+  String get kDocumentAiTooLarge => '照片太大，无法自动检查。管理员将会审核。';
+
+  @override
+  String get kDocumentAiNotDeployed => 'AI 检查尚不可用。管理员将会审核。';
+
+  @override
+  String get kDocumentAiSignedOut => '请重新登录以自动检查文件。管理员将会审核。';
+
+  @override
+  String get kDocumentAiFailed => '无法自动检查。管理员将会审核。';
+
+  @override
+  String get kHomeLayoutSearchDefault => '去哪里？出多少？';
+
+  @override
+  String get kRideSafetySosReminder => '安全报告会优先发送给安全团队，全天候处理。现在有危险？请使用 SOS。';
+
+  @override
+  String kRideSafetyCoverLine(String insurer, String policy, String amount) {
+    return '乘客个人意外保障由 $insurer 提供，保单 $policy，最高 $amount。';
+  }
+
+  @override
+  String get kRideSafetyClaim => '索赔方法：在下方报告此行程。保障详情由管理员按地区设定。';
+
+  @override
+  String kRideSafetyClaimCall(String hotline) {
+    return '索赔方法：在下方报告此行程或致电 $hotline。保障详情由管理员按地区设定。';
+  }
+
+  @override
+  String kRideSafetyClaimWithinOne(String days) {
+    return '索赔方法：请在 $days 天内在下方报告此行程。保障详情由管理员按地区设定。';
+  }
+
+  @override
+  String kRideSafetyClaimWithinMany(String days) {
+    return '索赔方法：请在 $days 天内在下方报告此行程。保障详情由管理员按地区设定。';
+  }
+
+  @override
+  String kRideSafetyClaimCallWithinOne(String hotline, String days) {
+    return '索赔方法：请在 $days 天内在下方报告此行程或致电 $hotline。保障详情由管理员按地区设定。';
+  }
+
+  @override
+  String kRideSafetyClaimCallWithinMany(String hotline, String days) {
+    return '索赔方法：请在 $days 天内在下方报告此行程或致电 $hotline。保障详情由管理员按地区设定。';
+  }
+
+  @override
+  String get kRideSafetyPermit => '准证';
+
+  @override
+  String kRideSafetyPermitLine(String permit) {
+    return '司机持有准证：$permit。';
+  }
+
+  @override
+  String kRideSafetyPermitLineBy(String issuer, String permit) {
+    return '司机持有 $issuer 发出的准证：$permit。';
+  }
+
+  @override
+  String kRideSafetyPermitLineUntil(String permit, String date) {
+    return '司机持有准证：$permit，有效期至 $date。';
+  }
+
+  @override
+  String kRideSafetyPermitLineByUntil(
+    String issuer,
+    String permit,
+    String date,
+  ) {
+    return '司机持有 $issuer 发出的准证：$permit，有效期至 $date。';
+  }
+
+  @override
+  String get kRideSafetyThisDriver => '此司机';
+
+  @override
+  String get kRideSafetyCoveredTitle => '您在此行程中受到保障';
+
+  @override
+  String get kRideSafetyPermitTitle => '您司机的准证';
+
+  @override
+  String get kRideSafetyReportSent => '报告已发送：工单。客服会在 帮助 › 我的工单 中回复。';
+
+  @override
+  String kRideSafetyReportSentNumber(String number) {
+    return '报告已发送：工单 #$number。客服会在 帮助 › 我的工单 中回复。';
+  }
+
+  @override
+  String kRideSafetyReportSentCategory(String category) {
+    return '报告已发送：工单（$category）。客服会在 帮助 › 我的工单 中回复。';
+  }
+
+  @override
+  String kRideSafetyReportSentNumberCategory(String number, String category) {
+    return '报告已发送：工单 #$number（$category）。客服会在 帮助 › 我的工单 中回复。';
+  }
+
+  @override
+  String kRideSafetyDriverBlocked(String driver) {
+    return '$driver 已被屏蔽。';
+  }
+
+  @override
+  String kRideSafetyCouldNotBlock(String driver, String error) {
+    return '无法屏蔽 $driver：$error';
+  }
+
+  @override
+  String kRideSafetyBlockSheet(String driver) {
+    return '您将不会再与 $driver 匹配：对方看不到您的请求，您也不会收到对方的出价。对方不会收到通知。您可以在 设置 › 已屏蔽的司机 中解除屏蔽。';
+  }
+
+  @override
+  String get kRideSafetyDriver => '司机';
+
+  @override
+  String kRideSafetyBlockedOn(String date) {
+    return '于 $date 屏蔽';
+  }
+
+  @override
+  String get kRideSafetySortNewest => '最新';
+
+  @override
+  String get kRideSafetySortPrice => '价格';
+
+  @override
+  String get kRideSafetySortDistance => '距离';
+
+  @override
+  String get kRideSafetyAllRequests => '附近所有请求，由近到远';
+
+  @override
+  String kRideSafetyFromFare(String fare) {
+    return '$fare 起';
+  }
+
+  @override
+  String kRideSafetyWithinKm(String km) {
+    return '$km 公里内';
+  }
+
+  @override
+  String get kRideSafetyNewestFirst => '最新优先';
+
+  @override
+  String get kRideSafetyHighestFareFirst => '车费最高优先';
+
+  @override
+  String get kRideSafetyNearestFirst => '最近优先';
+
+  @override
+  String kRideSafetyHiddenOne(String count) {
+    return '$count 个请求被您的筛选条件隐藏';
+  }
+
+  @override
+  String kRideSafetyHiddenMany(String count) {
+    return '$count 个请求被您的筛选条件隐藏';
+  }
+
+  @override
+  String get kTelematicsMon => '周一';
+
+  @override
+  String get kTelematicsTue => '周二';
+
+  @override
+  String get kTelematicsWed => '周三';
+
+  @override
+  String get kTelematicsThu => '周四';
+
+  @override
+  String get kTelematicsFri => '周五';
+
+  @override
+  String get kTelematicsSat => '周六';
+
+  @override
+  String get kTelematicsSun => '周日';
+
+  @override
+  String get kTelematicsJan => '1月';
+
+  @override
+  String get kTelematicsFeb => '2月';
+
+  @override
+  String get kTelematicsMar => '3月';
+
+  @override
+  String get kTelematicsApr => '4月';
+
+  @override
+  String get kTelematicsMay => '5月';
+
+  @override
+  String get kTelematicsJun => '6月';
+
+  @override
+  String get kTelematicsJul => '7月';
+
+  @override
+  String get kTelematicsAug => '8月';
+
+  @override
+  String get kTelematicsSep => '9月';
+
+  @override
+  String get kTelematicsOct => '10月';
+
+  @override
+  String get kTelematicsNov => '11月';
+
+  @override
+  String get kTelematicsDec => '12月';
+
+  @override
+  String kTelematicsWeekOf(String date) {
+    return '$date 当周';
+  }
+
+  @override
+  String get kTelematicsRide => '行程';
+
+  @override
+  String get kTelematicsTaxiMeter => '德士（计价表）';
+
+  @override
+  String get kTelematicsStandOrder => '德士站订单';
+
+  @override
+  String get kTelematicsAirportQueue => '机场排队';
+
+  @override
+  String get kTelematicsScheduled => '预约';
+
+  @override
+  String get kTelematicsCallCentre => '呼叫中心';
+
+  @override
+  String get kTelematicsDriver => '司机';
+
+  @override
+  String get kTelematicsDriverNotRecorded => '未记录司机';
+
+  @override
+  String get kTelematicsVehicleNotRecorded => '未记录车辆';
+
+  @override
+  String get kTelematicsNoPlate => '无车牌';
+
+  @override
+  String get kMygigExtrasHandOver => '转交给其他司机';
+
+  @override
+  String get kMygigExtrasReassign => '改派给其他司机';
+
+  @override
+  String get kMygigExtrasFirstDriverKeeps => '由第一位司机继续此行程';
+
+  @override
+  String get kMygigExtrasCancelledNoCharge => '行程免费取消';
+
+  @override
+  String get kMygigExtrasDriver => '司机';
+
+  @override
+  String get kMygigExtrasNewRating => '新';
+
+  @override
+  String get kMygigExtrasOther => '其他';
+
+  @override
+  String get kMygigExtrasRide => 'myGiG 行程';
+
+  @override
+  String get kMygigExtrasThePickup => '上车地点';
+
+  @override
+  String get kMygigExtrasAsDirected => '按指示';
+
+  @override
+  String get kMygigExtrasTheDropOff => '下车地点';
+
+  @override
+  String get kMygigExtrasStop => '停靠点';
+
+  @override
+  String get kMygigExtrasNow => '现在';
+
+  @override
+  String kMygigExtrasNowMeet(String driver) {
+    return '现在：在途中与 $driver 会合换车';
+  }
+
+  @override
+  String kMygigExtrasPassengerOne(String count) {
+    return '$count 位乘客';
+  }
+
+  @override
+  String kMygigExtrasPassengerMany(String count) {
+    return '$count 位乘客';
+  }
+
+  @override
+  String get kMygigExtrasNoLuggage => '无行李';
+
+  @override
+  String kMygigExtrasBagOne(String count) {
+    return '$count 件行李';
+  }
+
+  @override
+  String kMygigExtrasBagMany(String count) {
+    return '$count 件行李';
+  }
+
+  @override
+  String get kMygigExtrasBusinessAccount => '企业账户';
+
+  @override
+  String get kMygigExtrasPayByLink => '通过链接付款';
+
+  @override
+  String get kMygigExtrasCash => '现金';
+
+  @override
+  String kMygigExtrasMoneyLineMoves(String pay, String amount) {
+    return '付款方式：$pay；已支付的 $amount 将转给您。';
+  }
+
+  @override
+  String kMygigExtrasMoneyLine(String pay) {
+    return '付款方式：$pay。';
+  }
+
+  @override
+  String kMygigExtrasPassengerMoneyMoves(
+    String pay,
+    String amount,
+    String driver,
+  ) {
+    return '$pay。您支付的 $amount 将转给 $driver。其他一切不变。';
+  }
+
+  @override
+  String kMygigExtrasPassengerMoney(String pay) {
+    return '$pay。其他一切不变。';
+  }
+
+  @override
+  String kMygigExtrasStatusDriver(String driver, String amount) {
+    return '已发送给 $driver。对方会看到行程和相同的价格 $amount，并必须勾选按约定价格接受。';
+  }
+
+  @override
+  String kMygigExtrasStatusPassenger(String driver, String where) {
+    return '$driver 已接受。等待乘客：$where。乘客可确认 $driver、继续由您服务，或免费取消。';
+  }
+
+  @override
+  String kMygigExtrasStatusDone(String driver) {
+    return '已转交给 $driver。';
+  }
+
+  @override
+  String kMygigExtrasStatusDoneKept(String driver, String amount) {
+    return '已转交给 $driver。您前往上车地点可得 $amount。';
+  }
+
+  @override
+  String kMygigExtrasStatusDeclined(String driver) {
+    return '$driver 无法接单。此行程仍由您负责。';
+  }
+
+  @override
+  String get kMygigExtrasStatusKept => '乘客选择继续由您服务。没有任何变化。';
+
+  @override
+  String get kMygigExtrasStatusCancelled => '已取消，乘客无需付费。';
+
+  @override
+  String get kMygigExtrasStatusExpired => '未及时回复。此行程仍由您负责。';
+
+  @override
+  String get kMygigExtrasStatusStopped => '您已停止改派。此行程仍由您负责。';
+
+  @override
+  String get kMygigExtrasReachApp => '在对方的 get.ride 应用中';
+
+  @override
+  String get kMygigExtrasReachSms => '通过短信发送的链接';
+
+  @override
+  String get kMygigExtrasReachWhatsapp => '通过您发送的 WhatsApp 链接';
+
+  @override
+  String get kMygigExtrasReachHere => '在您的手机上（给对方看）';
+
+  @override
+  String get kMygigExtrasAreaNearYou => '您附近的区域';
+
+  @override
+  String kMygigExtrasHourAm(String hour) {
+    return '上午 $hour 点';
+  }
+
+  @override
+  String kMygigExtrasHourPm(String hour) {
+    return '下午 $hour 点';
+  }
+
+  @override
+  String get kMygigExtrasNotEnoughRides => '这一天此处的 myGiG 行程还不够多。';
+
+  @override
+  String kMygigExtrasBusiestAt(String hours) {
+    return '最繁忙时段：$hours。';
+  }
+
+  @override
+  String kMygigExtrasListAnd(String items, String last) {
+    return '$items和$last';
+  }
+
+  @override
+  String get kMygigExtrasYourDriver => '您的司机';
+
+  @override
+  String get kMygigExtrasAppTitle => '下载 get.ride 应用';
+
+  @override
+  String kMygigExtrasAppBody(String driver) {
+    return '预订 $driver 或任何司机，追踪您的行程并保存收据。';
+  }
+
+  @override
+  String kMygigExtrasAppBodyCode(String driver, String code) {
+    return '使用 $driver 的推荐码 $code 注册。预订 $driver 或任何司机，追踪您的行程并保存收据。';
+  }
+
+  @override
+  String kMygigExtrasAppBodyCoins(String driver, String code, String coins) {
+    return '使用 $driver 的推荐码 $code 注册，即得 $coins GET.coin。预订 $driver 或任何司机，追踪您的行程并保存收据。';
+  }
+
+  @override
+  String get kMygigExtrasEnterTip => '请输入小费。';
+
+  @override
+  String kMygigExtrasTipMax(String amount) {
+    return '小费最多 $amount。';
+  }
+
+  @override
+  String get kMygigExtrasIdPassport => '护照';
+
+  @override
+  String get kMygigExtrasIdBrn => '商业注册';
+
+  @override
+  String get kMygigExtrasIdArmy => '军警证件';
+
+  @override
+  String get kMygigExtrasEinvoiceName => '请输入发票上的名称。';
+
+  @override
+  String get kMygigExtrasEinvoiceEmail => '请输入用于电子发票的电邮地址。';
+
+  @override
+  String get kMygigExtrasEinvoiceTinOrId => '请输入您的税号 (TIN)，或身份证或护照号码。';
+
+  @override
+  String get kMygigExtrasEinvoiceTinShape => '税号 (TIN) 由 6 至 20 个字母和数字组成。';
+
+  @override
+  String get kMygigExtrasEinvoiceWholeId => '请输入完整的证件号码。';
+
+  @override
+  String get kMygigExtrasEinvoiceSaved =>
+      '已保存。get.ride 会将其提交至 LHDN MyInvois，验证后将电子发票电邮给您。';
+
+  @override
+  String kMygigExtrasUsuallyGoesTo(String place) {
+    return '通常前往 $place';
+  }
+
+  @override
+  String kMygigExtrasRidesWithYouOne(String count) {
+    return '与您的 $count 趟 myGiG 行程';
+  }
+
+  @override
+  String kMygigExtrasRidesWithYouMany(String count) {
+    return '与您的 $count 趟 myGiG 行程';
+  }
+
+  @override
+  String kFreightUpToKg(String kg) {
+    return '最多 $kg 公斤';
+  }
+
+  @override
+  String kFreightSizeCm(String length, String width, String height) {
+    return '$length x $width x $height 厘米';
+  }
+
+  @override
+  String kFreightSizeM(String length, String width, String height) {
+    return '长/宽/高 $length/$width/$height 米';
+  }
+
+  @override
+  String get kFreightHelperOne => '司机负责装卸搬运，每件最多 30 公斤';
+
+  @override
+  String get kFreightHelperTwo => '司机加一名帮手，可搬较重物品';
+
+  @override
+  String get kFreightClosedBody => '仅限有篷货车和罗里，防雨防尘';
+
+  @override
+  String get kFreightRideAlong => '一个座位，让您随货同行';
+
+  @override
+  String get kFreightFree => '免费';
+
+  @override
+  String get kFreightPickupSoon => '10-20 分钟';
+
+  @override
+  String get kFreightPickupWithinHour => '最多 1 小时';
+
+  @override
+  String get kFreightPickupSchedule => '预约';
+
+  @override
+  String kFreightSuggested(String low, String high) {
+    return '此行程和车辆建议价格为 $low 至 $high。';
+  }
+
+  @override
+  String get kFreightEnterFare => '输入您的运费';
+
+  @override
+  String get kFreightAddPickup => '请添加取货地点。';
+
+  @override
+  String get kFreightAddDestination => '请添加目的地。';
+
+  @override
+  String get kFreightDescribeCargo => '请描述您的货物。';
+
+  @override
+  String get kFreightChooseSize => '请选择车辆尺寸。';
+
+  @override
+  String get kFreightEnterValue => '请输入物品价值。';
+
+  @override
+  String get kFreightValueOverLimit => '您的物品价值超过此处的上限。';
+
+  @override
+  String get kFreightConfirmProhibited => '请确认您的货物不含违禁物品。';
+
+  @override
+  String get kFreightOfferFare => '请出价。';
+
+  @override
+  String get kFreightWaitPhoto => '请等待照片上传完成。';
+
+  @override
+  String get kFreightStatusOpen => '正在寻找司机';
+
+  @override
+  String get kFreightStatusAccepted => '司机正在赶来';
+
+  @override
+  String get kFreightStatusArrived => '司机已到达';
+
+  @override
+  String get kFreightStatusOnTrip => '正前往目的地';
+
+  @override
+  String get kFreightStatusCompleted => '已送达';
+
+  @override
+  String get kFreightStatusCancelled => '已取消';
+
+  @override
+  String get kFreightStatusExpired => '未找到司机';
+
+  @override
+  String kFreightMinFree(String minutes) {
+    return '$minutes 分钟免费';
+  }
+
+  @override
+  String kFreightMinFreeThen(String minutes, String amount) {
+    return '$minutes 分钟免费，之后每分钟 $amount';
+  }
+
+  @override
+  String kFreightValueAtMost(String amount) {
+    return '此处物品价值最高为 $amount。';
+  }
+
+  @override
+  String get kPartnerReviewGroupDetails => '您的资料';
+
+  @override
+  String get kPartnerReviewGroupNationalId => '身份证';
+
+  @override
+  String get kPartnerReviewGroupCompany => '您的公司';
+
+  @override
+  String get kPartnerReviewGroupDriverPermit => '驾驶准证';
+
+  @override
+  String get kPartnerReviewGroupServices => 'Partner Service 类型';
+
+  @override
+  String get kPartnerReviewGroupVehicle => '车辆';
+
+  @override
+  String get kPartnerReviewGroupVehicleDocs => '车辆文件';
+
+  @override
+  String get kPartnerReviewGroupServiceDocs => '服务文件';
+
+  @override
+  String get kPartnerReviewGroupVehiclePermits => '车辆准证';
+
+  @override
+  String kPartnerReviewFilesAdded(String added, String total) {
+    return '已添加 $added/$total';
+  }
+
+  @override
+  String kPartnerReviewValidUntil(String date) {
+    return '有效期至 $date';
+  }
+
+  @override
+  String get kPartnerReviewNotUploaded => '未上传';
+
+  @override
+  String get kPartnerReviewUploaded => '已上传';
+
+  @override
+  String get kPartnerReviewFixed => '已修正 · 将随申请一起提交';
+
+  @override
+  String get kPartnerReviewApproved => '已批准';
+
+  @override
+  String kPartnerReviewRejected(String note) {
+    return '被拒：$note';
+  }
+
+  @override
+  String kPartnerReviewChangedByAdmin(String note) {
+    return '管理员已修改：$note';
+  }
+
+  @override
+  String get kPartnerReviewRetakePhoto => '重新拍照';
+
+  @override
+  String get kPartnerReviewEdit => '编辑';
+
+  @override
+  String get kPartnerReviewUploadAgain => '重新上传';
+
+  @override
+  String get kPartnerReviewChangeServices => '更改服务';
+
+  @override
+  String get kPartnerReviewView => '查看';
+
+  @override
+  String kPartnerReviewFixAgain(String action) {
+    return '再次$action';
+  }
+
+  @override
+  String get kFamilyRuleNever => '从不';
+
+  @override
+  String get kFamilyRuleRide => '行程中';
+
+  @override
+  String get kFamilyRuleAlways => '始终（如成员允许）';
+
+  @override
+  String get kFamilyMemberLineNever => 'Family 中没有人能看到您的位置。';
+
+  @override
+  String get kFamilyMemberLineRide =>
+      '您在行程中时，您的户主可以看到您的位置。只要此功能开启，就会显示“已与家人共享”标签。';
+
+  @override
+  String get kFamilyMemberLineAlways =>
+      '您的户主可随时看到您的位置，但仅在您开启“与家人共享”之后。只要此功能开启，就会显示“已与家人共享”标签。';
+
+  @override
+  String kFamilyListAnd(String items, String last) {
+    return '$items和$last';
+  }
+
+  @override
+  String get kFamilyMember => '成员';
+
+  @override
+  String get kFamilySomeone => '某人';
+
+  @override
+  String get kFamilyNoServicesYet => '暂无服务';
+
+  @override
+  String kFamilyPayWith(String host, String services) {
+    return '您可以用 $host 的 GET.wallet 支付：$services。';
+  }
+
+  @override
+  String kFamilyPayWithS(String host, String services) {
+    return '您可以用 $host 的 GET.wallet 支付：$services。';
+  }
+
+  @override
+  String kFamilyPayWithMonth(String host, String month, String services) {
+    return '您可以用 $host 的 GET.wallet 支付（每月最多 $month）：$services。';
+  }
+
+  @override
+  String kFamilyPayWithMonthS(String host, String month, String services) {
+    return '您可以用 $host 的 GET.wallet 支付（每月最多 $month）：$services。';
+  }
+
+  @override
+  String kFamilyPayWithTrip(String host, String trip, String services) {
+    return '您可以用 $host 的 GET.wallet 支付（每趟行程最多 $trip）：$services。';
+  }
+
+  @override
+  String kFamilyPayWithTripS(String host, String trip, String services) {
+    return '您可以用 $host 的 GET.wallet 支付（每趟行程最多 $trip）：$services。';
+  }
+
+  @override
+  String kFamilyPayWithMonthTrip(
+    String host,
+    String month,
+    String trip,
+    String services,
+  ) {
+    return '您可以用 $host 的 GET.wallet 支付（每月最多 $month，每趟行程最多 $trip）：$services。';
+  }
+
+  @override
+  String kFamilyPayWithMonthTripS(
+    String host,
+    String month,
+    String trip,
+    String services,
+  ) {
+    return '您可以用 $host 的 GET.wallet 支付（每月最多 $month，每趟行程最多 $trip）：$services。';
+  }
+
+  @override
+  String kFamilyTermsNever(String host) {
+    return '$host 看不到您的位置。$host 能看到由 Family 支付的行程。';
+  }
+
+  @override
+  String kFamilyTermsRide(String host) {
+    return '您在由 Family 支付的行程中时，$host 可以看到您的位置以及这些行程。只要此功能开启，就会显示“已与家人共享”标签。';
+  }
+
+  @override
+  String kFamilyTermsAlways(String host) {
+    return '您在行程中时，$host 可以看到您的位置；其他时间仅在您开启“与家人共享”后才可见。只要此功能开启，就会显示“已与家人共享”标签。';
+  }
+
+  @override
+  String kFamilyTermsPlus(String host) {
+    return '$host 是会员期间，$host 的 GET.Plus 也覆盖您：会员价、优先匹配，以及 Family 每月的免费取消次数。';
+  }
+
+  @override
+  String kFamilyTermsPlusS(String host) {
+    return '$host 是会员期间，$host 的 GET.Plus 也覆盖您：会员价、优先匹配，以及 Family 每月的免费取消次数。';
+  }
+
+  @override
+  String get kFamilyTermsVisibility => '您随时可以看到谁能看到您。没有人能在您不知情的情况下查看您。';
+
+  @override
+  String get kFamilyTermsLeave => '您可以随时退出；共享会立即停止。';
+
+  @override
+  String kFamilyPayLabel(String host) {
+    return 'Family · $host 的 GET.wallet';
+  }
+
+  @override
+  String kFamilyPayLabelS(String host) {
+    return 'Family · $host 的 GET.wallet';
+  }
+
+  @override
+  String get kFamilyHost => 'Family 户主';
+
+  @override
+  String kFamilyLeftThisMonth(String amount) {
+    return '您本月剩余 $amount';
+  }
+
+  @override
+  String get kFamilyNotAllowedService => '此服务不允许使用';
+
+  @override
+  String kFamilyChildChip(String name) {
+    return '$name（儿童）';
+  }
+
+  @override
+  String kFamilyViewerHost(String name, String what) {
+    return '$name（Family 户主）：$what。';
+  }
+
+  @override
+  String kFamilyViewer(String name, String what) {
+    return '$name：$what。';
+  }
+
+  @override
+  String get kFamilyLiveLocation => '实时位置';
+
+  @override
+  String get kFamilySafetyTeamSees =>
+      'GET.ride 安全团队：仅在因报告或 SOS 打开时可见；每次查看都会被记录，您可以要求查看记录。';
+
+  @override
+  String get kFamilyOnARide => '行程中';
+
+  @override
+  String kFamilyOnARideRoute(String route) {
+    return '行程中 · $route';
+  }
+
+  @override
+  String kFamilyFromTo(String from, String to) {
+    return '$from 至 $to';
+  }
+
+  @override
+  String get kFamilySharingLocation => '正在共享位置';
+
+  @override
+  String kFamilyNear(String area) {
+    return '在 $area 附近';
+  }
+
+  @override
+  String get kFamilyParent => '家长';
+
+  @override
+  String get kFamilyChild => '儿童';
+
+  @override
+  String kFamilyChildIntro(String name, String bookedBy) {
+    return '$name，由 $bookedBy 预订。上车前请核对照片并索取 4 位数上车码。';
+  }
+
+  @override
+  String kFamilyChildIntroAge(String name, String age, String bookedBy) {
+    return '$name，$age，由 $bookedBy 预订。上车前请核对照片并索取 4 位数上车码。';
+  }
+
+  @override
+  String kFamilyChildIntroAdult(String name, String bookedBy) {
+    return '$name，由 $bookedBy 预订。上车前请核对照片并索取 4 位数上车码（有一名成人同行）。';
+  }
+
+  @override
+  String kFamilyChildIntroAgeAdult(String name, String age, String bookedBy) {
+    return '$name，$age，由 $bookedBy 预订。上车前请核对照片并索取 4 位数上车码（有一名成人同行）。';
+  }
+
+  @override
+  String get kFamilySignInAgain => '请重新登录以执行此操作。';
+
+  @override
+  String get kFamilyDidntWork => '操作未成功，请重试。';
+
+  @override
+  String get kFamilyErrNotMember => '您不在任何为您付款的 Family 中。';
+
+  @override
+  String get kFamilyErrOff => '您所在地区不提供 Family。';
+
+  @override
+  String get kFamilyErrModuleOff => '此服务不支持 Family 付款。';
+
+  @override
+  String get kFamilyErrServiceNotAllowed => '您的 Family 不涵盖此服务。';
+
+  @override
+  String get kFamilyErrRideLimit => '这超出了 Family 的单次行程限额。';
+
+  @override
+  String get kFamilyErrLimitReached => '本月的 Family 限额不足以支付此项。';
+
+  @override
+  String get kFamilyErrNotHost => '只有 Family 户主可以为 Family 成员预订。';
+
+  @override
+  String get kFamilyErrBookForOff => '此服务不支持为 Family 成员预订。';
+
+  @override
+  String get kFamilyErrChildNotAllowed => '此服务不能为儿童预订。';
+
+  @override
+  String get kFamilyErrChildTooYoung => '此儿童须由成人陪同乘车。';
+
+  @override
+  String get kFamilyErrChildrenOff => '您所在地区不提供儿童行程。';
+
+  @override
+  String get kFamilyErrOnlyForMember => 'Family 付款仅限成员本人的行程。';
+
+  @override
+  String get kFamilyErrWomenDriversOnly => '这是儿童行程：仅限女司机接单。';
+
+  @override
+  String get kFamilyErrPickupCodeNeeded => '请输入儿童的上车码以开始行程。';
+
+  @override
+  String get kFamilyErrFull => '您的 Family 已满。请申请更多成员名额。';
+
+  @override
+  String get kFamilyErrAlreadyInvited => '此号码已在您的 Family 中。';
+
+  @override
+  String get kFamilyErrAlreadyMember => '您已在一个 Family 中。请先退出。';
+
+  @override
+  String get kFamilyErrCantInvite => '无法邀请此号码。';
+
+  @override
+  String get kFamilyErrInviteGone => '此邀请已结束。';
+
+  @override
+  String get kFamilyErrMonthCap => '该每月限额高于您所在地区的允许范围。';
+
+  @override
+  String get kFamilyErrPerRideChoice => '请从提供的单次行程限额中选择一个。';
+
+  @override
+  String get kFamilyErrLocationNotAllowed => '您所在地区不允许这种程度的位置共享。';
+
+  @override
+  String get kFamilyErrBadPhone => '请输入对方的电话号码。';
+
+  @override
+  String get kFamilyErrNameNeeded => '请输入姓名。';
+
+  @override
+  String get kFamilyErrChildAge => '儿童是指未满 18 岁者。请通过电话号码邀请成人。';
+
+  @override
+  String get kFamilyErrCapWanted => '申请的成员数须多于您现有的人数。';
+
+  @override
+  String get kFamilyErrReasonNeeded => '请填写原因，至少 10 个字符。';
+
+  @override
+  String get kFamilyErrCodeUsed => '该儿童已被接走。';
+
+  @override
+  String get kFamilyErrNotFamilyTrip => 'Family 不支付此行程。';
+
+  @override
+  String get kFamilyErrGone => '此 Family 已不存在。';
+
+  @override
+  String get kFamilyErrRequestGone => '此请求已处理。';
+
+  @override
+  String get kFamilyErrUnknownService => '请从列表中选择服务。';
+
+  @override
+  String get kFamilyErrFixed => '行程的乘车人无法更改。';
+
+  @override
+  String get kFamilyErrBusiness => '商务行程由公司支付，而非 Family。';
+
+  @override
+  String get kFamilyInvited => '已邀请';
+
+  @override
+  String get kFamilyInviteExpired => '邀请已过期';
+
+  @override
+  String get kFamilyInvitedToday => '已邀请 · 今天到期';
+
+  @override
+  String kFamilyInvitedDaysOne(String days) {
+    return '已邀请 · $days 天后到期';
+  }
+
+  @override
+  String kFamilyInvitedDaysMany(String days) {
+    return '已邀请 · $days 天后到期';
+  }
+
+  @override
+  String get kFamilyOnARideNow => '正在行程中';
+
+  @override
+  String get kFamilyChildProfile => '儿童资料 · 由您为其预订行程';
+
+  @override
+  String get kFamilyOnARideShared => '行程中 · 已与您共享';
+
+  @override
+  String kFamilySpentOfLimit(String spent, String limit) {
+    return '本月 $spent / $limit';
+  }
+
+  @override
+  String get kFamilyReasonReport => '一份举报';
+
+  @override
+  String get kFamilyReasonSos => '一次 SOS';
+
+  @override
+  String get kFamilyReasonLegal => '一项法律要求';
+
+  @override
+  String get kFamilyReasonSupport => '客服支持';
+
+  @override
+  String kFamilyYoureIn(String host) {
+    return '您在 $host 的 Family 中';
+  }
+
+  @override
+  String kFamilyYoureInS(String host) {
+    return '您在 $host 的 Family 中';
+  }
+
+  @override
+  String kFamilyJoined(String host) {
+    return '您已加入 $host 的 Family。您可以随时退出。';
+  }
+
+  @override
+  String kFamilyJoinedS(String host) {
+    return '您已加入 $host 的 Family。您可以随时退出。';
+  }
+
+  @override
+  String kFamilyOwnerGetWallet(String owner) {
+    return '$owner 的 GET.wallet';
+  }
+
+  @override
+  String kFamilyOwnerGetWalletS(String owner) {
+    return '$owner 的 GET.wallet';
+  }
+
+  @override
+  String get kModelsStatusOpen => '正在寻找司机';
+
+  @override
+  String get kModelsStatusAccepted => '司机正在赶来';
+
+  @override
+  String get kModelsStatusArrived => '司机已到达';
+
+  @override
+  String get kModelsStatusOnTrip => '行程中';
+
+  @override
+  String get kModelsStatusCompleted => '已完成';
+
+  @override
+  String get kModelsStatusCancelled => '已取消';
+
+  @override
+  String get kModelsStatusExpired => '未找到司机';
+
+  @override
+  String get kModelsPassenger => '乘客';
+
+  @override
+  String get kModelsNewDropOff => '新下车地点';
+
+  @override
+  String get kModelsSupport => '客服支持';
+
+  @override
+  String get kDispatchRepositoryCantGiveRole => '您不能分配该角色。';
+
+  @override
+  String get kDispatchRepositoryAlreadyAdmin => '对方已是该德士站的管理员。';
+
+  @override
+  String get kDispatchRepositorySelf => '您不能将自己添加为员工。';
+
+  @override
+  String get kDispatchRepositoryCheckNamePhone => '请检查姓名和电话号码。';
+
+  @override
+  String kDispatchRepositoryCouldntCreateId(String code) {
+    return '无法创建 ID（$code）。请重试。';
+  }
+
+  @override
+  String get kDispatchRepositoryNoGateway => '调度未设置支付网关：请在柜台收款。';
+
+  @override
+  String get kDispatchRepositoryFareUnknown => '车费确定后才会生成链接。';
+
+  @override
+  String get kDispatchRepositoryAlreadyPaid => '此订单已付款。';
+
+  @override
+  String get kDispatchRepositoryOrderClosed => '此订单已关闭。';
+
+  @override
+  String get kDispatchRepositoryGatewayNeedsForm =>
+      '此支付网关无法发送链接。请为调度付款链接选择其他网关。';
+
+  @override
+  String get kDispatchRepositoryNotAuthorized => '只有此德士站的人员才能发送其付款链接。';
+
+  @override
+  String get kDispatchRepositoryLinkFailed => '无法生成付款链接。请重试。';
+
+  @override
+  String get kApproverInboxRepositoryRegistrationDate => '注册日期';
+
+  @override
+  String get kApproverInboxRepositoryStartDate => '开始日期';
+
+  @override
+  String get kApproverInboxRepositoryUser => '用户';
+
+  @override
+  String get kApproverInboxRepositoryDocument => '文件';
+
+  @override
+  String get kApproverInboxRepositoryFront => '正面';
+
+  @override
+  String get kApproverInboxRepositoryBack => '背面';
+
+  @override
+  String get kApproverInboxRepositoryLeft => '左侧';
+
+  @override
+  String get kApproverInboxRepositoryRight => '右侧';
+
+  @override
+  String get kConnectionCheckTooSlow => 'GET.ride 响应超时。请稍后重试。';
+
+  @override
+  String get kConnectionCheckServerError => 'GET.ride 返回了错误。请稍后重试。';
+
+  @override
+  String get kConnectionCheckUnreachable => '无法连接 GET.ride。请检查您的网络连接后重试。';
+
+  @override
+  String get kDocCapturedAtUpload => '上传时';
+
+  @override
+  String get kDocCapturedTypedByPartner => '由伙伴输入';
+
+  @override
+  String get kDocCapturedServerReading => '服务器读取';
+
+  @override
+  String get kDocCapturedYourScan => '您的扫描';
+
+  @override
+  String kDocCapturedSummary(String captured, String required) {
+    return '已采集 $captured/$required 个必填字段';
+  }
+
+  @override
+  String kDocCapturedMismatches(String count) {
+    return '$count 项不符';
+  }
+
+  @override
+  String kDocCapturedToCheck(String count) {
+    return '$count 项待检查';
+  }
+
+  @override
+  String get kDocCapturedNotReadYet => '服务器尚未读取。';
+
+  @override
+  String kDocCapturedLastReadBy(String engine) {
+    return '上次由 $engine 在服务器上读取';
+  }
+
+  @override
+  String get kDocCapturedTheServer => '服务器';
+
+  @override
+  String get kProfileIdentityInvalidEmail => '请输入有效的电邮地址';
+
+  @override
+  String get kProfileIdentityIdLetters => '请按证件上印的字母和数字填写';
+
+  @override
+  String get kProfileIdentityIdTooShort => '护照或证件号码太短';
+
+  @override
+  String get kProfileIdentityIdTooLong => '护照或证件号码太长';
+
+  @override
+  String get kOptionChargeNoCharge => '免费';
+
+  @override
+  String kOptionChargePercentOfFare(String percent) {
+    return '车费的 $percent%';
+  }
+
+  @override
+  String get kTripHistoryAll => '全部';
+
+  @override
+  String get kTripHistoryOngoing => '进行中';
+
+  @override
+  String get kTripHistoryCompleted => '已完成';
+
+  @override
+  String get kTripHistoryCancelled => '已取消';
+
+  @override
+  String get kIdAutoCheckSelfieMatches => '您的自拍与证件照片相符';
+
+  @override
+  String get kIdAutoCheckComparing => '正在比对您的自拍与证件照片';
+
+  @override
+  String get kIdAutoCheckWeakMatch => '您的自拍与证件照片相似度不足';
+
+  @override
+  String get kIdAutoCheckNoMatch => '您的自拍无法与证件照片匹配';
+
+  @override
+  String get kIdAutoCheckIdMatches => '证件号码与您的卡片相符';
+
+  @override
+  String get kIdAutoCheckIdUnreadable => '无法清晰读取您的证件';
+
+  @override
+  String get kIdAutoCheckIdMismatch => '您输入的证件号码与卡片不符';
+
+  @override
+  String get kIdAutoCheckLivePassed => '实时自拍（眨眼）已通过';
+
+  @override
+  String get kIdAutoCheckTakeLiveSelfie => '请在个人资料中拍摄实时自拍（眨眼）';
+
+  @override
+  String get kIdAutoCheckVerified => '您已通过验证';
+
+  @override
+  String get kIdAutoCheckTeamWillCheck => '谢谢。我们的团队将尽快审核您的证件。';
+
+  @override
+  String get kHelpAnswerUnknown => '抱歉，我暂时还不知道答案。我们的客服团队可以在聊天中为您提供帮助。';
+
+  @override
+  String get kHelpAnswerNoted => '我已转交您的问题，以便我们补充答案。';
+
+  @override
+  String get kHelpAnswerSuggestions => '我找到了一些可能有帮助的内容：';
+
+  @override
+  String get kHelpAnswerTentative => '这可能有帮助：';
+
+  @override
+  String get kRideRatingPoor => '差';
+
+  @override
+  String get kRideRatingFair => '一般';
+
+  @override
+  String get kRideRatingGood => '好';
+
+  @override
+  String get kRideRatingVeryGood => '很好';
+
+  @override
+  String get kRideRatingExcellent => '非常好';
+
+  @override
+  String get kRideRatingTapStar => '点击星星评分';
+
+  @override
+  String get kRideRatingWhatWentWrong => '哪里不满意？';
+
+  @override
+  String get kRideRatingWhatWentWell => '哪里满意？';
+
+  @override
+  String get kRideRatingNotRated => '未评分。';
+
+  @override
+  String get kRideRatingRatedOne => '您给了 1 星。';
+
+  @override
+  String kRideRatingRatedMany(String stars) {
+    return '您给了 $stars 星。';
+  }
+
+  @override
+  String get kRideRatingTooLate => '此行程已过评分期限。';
+
+  @override
+  String get kRideRatingNotFinished => '行程结束后即可评分。';
+
+  @override
+  String get kRideRatingChooseStars => '请选择 1 至 5 星。';
+
+  @override
+  String get kRideRatingOnlyPassenger => '只有乘客可以为此行程评分。';
+
+  @override
+  String get kRideRatingSaveFailed => '无法保存您的评分。请检查网络连接后重试。';
+
+  @override
+  String get kSmsCodeExpired => '该验证码已过期。请再次发送关键词短信以获取新验证码。';
+
+  @override
+  String get kSmsCodeAlreadyUsed => '该验证码已被使用。请再次发送关键词短信以获取新验证码。';
+
+  @override
+  String get kSmsCodeTooManyWrong => '错误次数过多。请再次发送关键词短信以获取新验证码。';
+
+  @override
+  String get kSmsCodeNotFound => '未向此号码发送验证码。请先用此手机发送关键词短信。';
+
+  @override
+  String get kSmsCodeWrongOneLeft => '验证码不正确。还剩 1 次机会。';
+
+  @override
+  String kSmsCodeWrongTriesLeft(String count) {
+    return '验证码不正确。还剩 $count 次机会。';
+  }
+
+  @override
+  String get kSmsCodeWrong => '验证码不正确。';
+
+  @override
+  String get kSmsCodeLockedMinute => '尝试次数过多。请一分钟后重试，或使用“忘记 PIN？通过短信验证”。';
+
+  @override
+  String kSmsCodeLockedMinutes(String minutes) {
+    return '尝试次数过多。请 $minutes 分钟后重试，或使用“忘记 PIN？通过短信验证”。';
+  }
+
+  @override
+  String get kSmsCodeOff => '发送短信索取验证码的功能目前已关闭。请改用我们发送给您的短信验证码。';
+
+  @override
+  String get kSmsCodeNeedsOtp => '此账户需要我们通过短信发送的验证码。请使用“忘记 PIN？通过短信验证”。';
+
+  @override
+  String get kSmsCodeEnterCode => '请输入短信中的验证码。';
+
+  @override
+  String get kSmsCodeCheckFailed => '目前无法验证该验证码。请重试，或使用我们发送给您的短信验证码。';
+
+  @override
+  String kMeterTripStillToDeclare(String items) {
+    return '仍需申报：$items';
+  }
+
+  @override
+  String get kMeterTripPassengers => '乘客';
+
+  @override
+  String get kMeterTripLuggage => '行李';
+
+  @override
+  String get kMeterTripAirport => '机场';
+
+  @override
+  String get kPlaceFeesPickup => '上车地点';
+
+  @override
+  String get kPlaceFeesDropOff => '下车地点';
+
+  @override
+  String get kPlaceFeesStop => '停靠点';
+
+  @override
+  String get kEvWizardChooseModel => '选择车型';
+
+  @override
+  String get kEvWizardSpecification => '规格';
+
+  @override
+  String get kEvWizardOrderFee => '订购费';
+
+  @override
+  String get kEvWizardOwnership => '所有权';
+
+  @override
+  String get kEvWizardLicencePlate => '车牌';
+
+  @override
+  String get kEvWizardFinancing => '融资';
+
+  @override
+  String get kEvWizardDeliveryAdvisor => '交车顾问';
+
+  @override
+  String get kEvWizardScheduleDelivery => '预约交车';
+
+  @override
+  String get kEvWizardDeliveryChecklist => '交车检查清单';
+
+  @override
+  String get kEvWizardCash => '现金';
+
+  @override
+  String get kEvWizardHirePurchase => '分期付款';
+
+  @override
+  String get kEvWizardLeasing => '租赁';
+
+  @override
+  String get kEvWizardRental => '租用';
+
+  @override
+  String get kEvWizardFullBalance => '全额付清';
+
+  @override
+  String kEvWizardFillIn(String fields) {
+    return '请填写$fields。';
+  }
+
+  @override
+  String get kEvWizardFullName => '全名';
+
+  @override
+  String get kEvWizardIdNumber => '证件号码';
+
+  @override
+  String get kEvWizardAddress => '地址';
+
+  @override
+  String get kEvWizardRelationship => '关系';
+
+  @override
+  String get kEvWizardCompanyName => '公司名称';
+
+  @override
+  String get kEvWizardRegistrationNumber => '注册号码';
+
+  @override
+  String get kEvWizardCompanyAddress => '公司地址';
+
+  @override
+  String get kEvWizardCashBalance => '现金余款';
+
+  @override
+  String get kEvWizardLeasingAddon => '租赁附加费';
+
+  @override
+  String get kPartnerOnboardingVerifyIdentity => '验证您的身份';
+
+  @override
+  String get kPartnerOnboardingProfilePhoto => '个人头像';
+
+  @override
+  String get kPartnerOnboardingServiceArea => '服务区域';
+
+  @override
+  String get kPartnerOnboardingPartnerType => 'Partner Service 类型';
+
+  @override
+  String get kPartnerOnboardingNationalId => '身份证';
+
+  @override
+  String get kPartnerOnboardingCheckDetails => '核对您的资料';
+
+  @override
+  String get kPartnerOnboardingYourCompany => '您的公司';
+
+  @override
+  String get kPartnerOnboardingDriverPermit => '驾驶准证';
+
+  @override
+  String get kPartnerOnboardingRegisterVehicle => '登记车辆';
+
+  @override
+  String get kPartnerOnboardingVehicleDocuments => '车辆文件';
+
+  @override
+  String get kPartnerOnboardingServiceDocuments => '服务文件';
+
+  @override
+  String get kPartnerOnboardingPendingApproval => '等待管理员审批';
+
+  @override
+  String get kPartnerOnboardingTypesLocked =>
+      '您的账户已获批准，因此无法在此更改 Partner Service 类型。如需添加或更改，请联系客服：管理员会先进行审核。';
+
+  @override
+  String kPartnerOnboardingRequiredFor(String type) {
+    return '$type 必需';
+  }
+
+  @override
+  String kPartnerOnboardingRequiredForIn(String type, String region) {
+    return '$region 的 $type 必需';
+  }
+
+  @override
+  String kRideAssistanceMore(String names, String count) {
+    return '$names 及另外 $count 项';
+  }
+
+  @override
+  String get kRideAssistancePickOne => '请至少选择一项。';
+
+  @override
+  String kRideAssistanceChooseOption(String names) {
+    return '请为$names选择一个选项。';
+  }
+
+  @override
+  String get kRegistrationRulesThisService => '此服务';
+
+  @override
+  String get kRegistrationRulesYourArea => '您所在的地区';
+
+  @override
+  String get kRegistrationRulesMalaysianCitizens => '马来西亚公民';
+
+  @override
+  String kRegistrationRulesCitizensOf(String country) {
+    return '$country公民';
+  }
+
+  @override
+  String kRegistrationRulesIdPassport(String number) {
+    return '您的证件是护照$number。';
+  }
+
+  @override
+  String kRegistrationRulesIdMypr(String number) {
+    return '您的证件是 MyPR$number：永久居民不是公民。';
+  }
+
+  @override
+  String kRegistrationRulesIdLicence(String number) {
+    return '您的证件是驾照$number：驾照不显示公民身份。';
+  }
+
+  @override
+  String get kRegistrationRulesIdNotCitizen => '您的证件显示您不是公民。';
+
+  @override
+  String get kRegistrationRulesAddIdFirst => '请先添加您的身份证。';
+
+  @override
+  String kRegistrationRulesForCitizensTitle(String type, String citizens) {
+    return '$type 仅限$citizens';
+  }
+
+  @override
+  String kRegistrationRulesMyKadOnlyBody(
+    String type,
+    String place,
+    String idSays,
+  ) {
+    return '$place 的 $type 只接受持有 MyKad 的伙伴。$idSays 请选择其他 Partner Service 类型，或使用 MyKad 注册。';
+  }
+
+  @override
+  String kRegistrationRulesCitizensOnlyBody(
+    String type,
+    String place,
+    String idSays,
+  ) {
+    return '$place 的 $type 只接受公民。$idSays 请选择其他 Partner Service 类型，或使用公民证件注册。';
+  }
+
+  @override
+  String get kRegistrationRulesServerNote => '由服务器返回，因此适用于所有应用版本。您的回答已保留。';
+
+  @override
+  String get kRegistrationRulesChangeType => '更改类型';
+
+  @override
+  String get kRegistrationRulesRetakeSelfieTitle => '重新自拍';
+
+  @override
+  String kRegistrationRulesLiveSelfieBody(String type, String place) {
+    return '$place 的 $type 需要通过实时检测拍摄的自拍（两个动作，然后一张正面照）。请重拍个人头像，然后重新提交。';
+  }
+
+  @override
+  String get kRegistrationRulesRetakeSelfie => '重新自拍';
+
+  @override
+  String get kRegistrationRulesCompanyNumber => '公司注册号';
+
+  @override
+  String get kRegistrationRulesRegistrationDocument => '注册文件';
+
+  @override
+  String get kRegistrationRulesAddCompanyTitle => '添加您的公司注册资料';
+
+  @override
+  String kRegistrationRulesCompanyBodySsm(String type, String place) {
+    return '$place 的 $type 需要公司注册号和注册文件（SSM）。请添加后重新提交。';
+  }
+
+  @override
+  String kRegistrationRulesCompanyBody(String type, String place) {
+    return '$place 的 $type 需要公司注册号和注册文件。请添加后重新提交。';
+  }
+
+  @override
+  String kRegistrationRulesMissing(String items) {
+    return '缺少：$items。';
+  }
+
+  @override
+  String get kRegistrationRulesAddCompany => '添加公司';
+
+  @override
+  String get kRegistrationRulesDriverPermitLower => '驾驶准证';
+
+  @override
+  String get kRegistrationRulesUploadPermitTitle => '上传您的驾驶准证';
+
+  @override
+  String kRegistrationRulesUploadPermitTitleNamed(String permit) {
+    return '上传您的驾驶准证（$permit）';
+  }
+
+  @override
+  String kRegistrationRulesPermitExpiredOn(String permit, String date) {
+    return '您的 $permit 已于 $date 过期：过期准证视为缺失。请上传新的准证（须显示有效期），然后重新提交。';
+  }
+
+  @override
+  String kRegistrationRulesPermitExpired(String permit) {
+    return '您的 $permit 已过期：过期准证视为缺失。请上传新的准证（须显示有效期），然后重新提交。';
+  }
+
+  @override
+  String kRegistrationRulesPermitNoExpiry(String permit) {
+    return '请按卡片上所示输入 $permit 的有效期，然后重新提交。';
+  }
+
+  @override
+  String kRegistrationRulesPermitNeeded(
+    String type,
+    String place,
+    String permit,
+  ) {
+    return '$place 的 $type 需要 $permit。请上传正面照片（须显示有效期），然后重新提交。';
+  }
+
+  @override
+  String get kRegistrationRulesSignUpSaved => '您的其余注册资料已保存。';
+
+  @override
+  String get kRegistrationRulesUpload => '上传';
+
+  @override
+  String get kRegistrationRulesStateDone => '已完成';
+
+  @override
+  String get kRegistrationRulesStateNeeded => '必需';
+
+  @override
+  String get kRegistrationRulesStateLater => '稍后';
+
+  @override
+  String get kRegistrationRulesStateNotNeeded => '不需要';
+
+  @override
+  String get kRegistrationRulesCitizensOnly => '仅限公民';
+
+  @override
+  String get kRegistrationRulesNotNeededForTypes => '这些类型不需要';
+
+  @override
+  String get kRegistrationRulesYourId => '您的证件';
+
+  @override
+  String kRegistrationRulesNotCitizenId(String types, String id) {
+    return '$types：$id 不是公民证件';
+  }
+
+  @override
+  String get kRegistrationRulesId => '证件';
+
+  @override
+  String get kRegistrationRulesLiveSelfie => '实时自拍';
+
+  @override
+  String kRegistrationRulesSelfieTaken(String types) {
+    return '$types：已通过实时检测拍摄';
+  }
+
+  @override
+  String kRegistrationRulesSelfieRetake(String types) {
+    return '$types：请通过实时检测重新自拍';
+  }
+
+  @override
+  String get kRegistrationRulesCompanyRegistration => '公司注册';
+
+  @override
+  String kRegistrationRulesAddThe(String types, String items) {
+    return '$types：请添加$items';
+  }
+
+  @override
+  String kRegistrationRulesAnd(String first, String second) {
+    return '$first和$second';
+  }
+
+  @override
+  String get kRegistrationRulesDriverPermit => '驾驶准证';
+
+  @override
+  String kRegistrationRulesDriverPermitNamed(String permit) {
+    return '驾驶准证（$permit）';
+  }
+
+  @override
+  String kRegistrationRulesUploadNamed(String type, String permit) {
+    return '$type：上传 $permit';
+  }
+
+  @override
+  String get kRegistrationRulesPermitExpiry => '驾驶准证有效期';
+
+  @override
+  String get kRegistrationRulesTypeExpiry => '输入有效期';
+
+  @override
+  String kRegistrationRulesExpiredUploadNew(String date) {
+    return '已于 $date 过期：请上传新的';
+  }
+
+  @override
+  String kRegistrationRulesValidUntil(String date) {
+    return '有效期至 $date';
+  }
+
+  @override
+  String get kRegistrationRulesVehiclePermit => '车辆准证';
+
+  @override
+  String kRegistrationRulesVehiclePermitNamed(String permit) {
+    return '车辆准证（$permit）';
+  }
+
+  @override
+  String kRegistrationRulesAlso(String type, String others) {
+    return '$type，以及 $others';
+  }
+
+  @override
+  String kRegistrationRulesPausedUntilUploaded(String types) {
+    return '$types：上传前暂停';
+  }
+
+  @override
+  String get kRegistrationRulesVehicleAge => '车龄';
+
+  @override
+  String get kRegistrationRulesNoAgeLimit => '这些类型无车龄限制';
+
+  @override
+  String get kRegistrationRulesRegisterVehicleFirst => '请先登记您的车辆';
+
+  @override
+  String kRegistrationRulesYearsFor(String years, String service) {
+    return '$service 为 $years 年';
+  }
+
+  @override
+  String kRegistrationRulesOverPaused(String vehicle, String limits) {
+    return '$vehicle：超过$limits：已暂停';
+  }
+
+  @override
+  String kRegistrationRulesCovers(String by, String service) {
+    return '（$by 涵盖 $service）';
+  }
+
+  @override
+  String kRegistrationRulesWithin(String vehicle, String years, String covers) {
+    return '$vehicle：$years 年以内$covers';
+  }
+
+  @override
+  String kRegistrationRulesLead(String names) {
+    return '您选择了 $names。以下是您提交时服务器会检查的规则。';
+  }
+
+  @override
+  String kRegistrationRulesIn(String names, String countries) {
+    return '$countries的 $names';
+  }
+
+  @override
+  String get kUserGuideSectionGettingStarted => '入门';
+
+  @override
+  String get kUserGuideSigningInTitle => '登录';
+
+  @override
+  String get kUserGuideSigningInBody =>
+      '输入您的手机号码。如果您已有账户，请用 6 位数 PIN 登录；否则我们会通过短信发送一次性验证码，再由您设置 PIN。输错 PIN 5 次后，登录将被锁定 15 分钟。';
+
+  @override
+  String get kUserGuideForgotYourPINTitle => '忘记 PIN';
+
+  @override
+  String get kUserGuideForgotYourPINBody => '在 PIN 页面，选择改用短信验证，然后设置新 PIN。';
+
+  @override
+  String get kUserGuideTheTabsTitle => '标签页';
+
+  @override
+  String get kUserGuideTheTabsBody =>
+      '“叫车”用于预订行程，“行程”列出您的记录，“钱包”保存您的余额，“驾驶”供伙伴使用，“账户”包含您的个人资料、安全和设置。';
+
+  @override
+  String get kUserGuideSectionRiding => '乘车';
+
+  @override
+  String get kUserGuideBookingARideTitle => '预订行程';
+
+  @override
+  String get kUserGuideBookingARideBody =>
+      '在“叫车”页面，设置上车地点（默认为您当前的位置）和目的地。搜索地点、从最近的目的地中选择，或在地图上选取。选择服务、现金或钱包，可为司机添加备注，然后预订。';
+
+  @override
+  String get kUserGuideFaresTitle => '车费';
+
+  @override
+  String get kUserGuideFaresBody => '车费根据路线及（如有）实时路况估算。预估过路费另行显示，不含在车费内。';
+
+  @override
+  String get kUserGuideOffersFromDriversTitle => '司机的出价';
+
+  @override
+  String get kUserGuideOffersFromDriversBody =>
+      '在允许出价的地方，司机可能提出不同的价格。您可以接受、拒绝，或提高自己的车费以更快吸引司机。';
+
+  @override
+  String get kUserGuideDuringTheTripTitle => '行程中';
+
+  @override
+  String get kUserGuideDuringTheTripBody =>
+      '行程页面显示您的司机、车辆及其在地图上的位置。司机到达时，请告诉司机您的行程代码。使用 SOS · 紧急求助拨打 999，或将您的位置发给紧急联系人。';
+
+  @override
+  String get kUserGuideCancellingTitle => '取消';
+
+  @override
+  String get kUserGuideCancellingBody => '在司机接单前，您可以直接取消。之后取消则需司机同意。';
+
+  @override
+  String get kUserGuideRewardsTitle => '奖励';
+
+  @override
+  String get kUserGuideRewardsBody => '完成的行程可赚取 GET.coin。请在行程页面或收据中领取。';
+
+  @override
+  String get kUserGuideSectionTrips => '行程';
+
+  @override
+  String get kUserGuideHistoryAndReceiptsTitle => '记录和收据';
+
+  @override
+  String get kUserGuideHistoryAndReceiptsBody =>
+      '“行程”列出您预订或驾驶过的每一趟行程。打开任一行程即可查看收据，并可分享或打印。';
+
+  @override
+  String get kUserGuideSectionWallet => '钱包';
+
+  @override
+  String get kUserGuideYourBalancesTitle => '您的余额';
+
+  @override
+  String get kUserGuideYourBalancesBody =>
+      'GET.wallet 是您的主要余额。GET.credit 用于支付伙伴佣金和应用内服务，从 GET.wallet 充值。GET.coin 是奖励币，可兑换、交易或转送。';
+
+  @override
+  String get kUserGuidePayingAndReceivingTitle => '付款与收款';
+
+  @override
+  String get kUserGuidePayingAndReceivingBody =>
+      '扫描商家或朋友的 QR 码，用 GET.wallet 付款。出示您自己的 QR 码即可收款或收币。';
+
+  @override
+  String get kUserGuideSendingGETCoinTitle => '转送 GET.coin';
+
+  @override
+  String get kUserGuideSendingGETCoinBody =>
+      '通过账户 ID 或电话号码转送 GET.coin。收款人有 15 分钟时间接受；在对方接受前不会转出任何款项。';
+
+  @override
+  String get kUserGuideAddingFundsTitle => '充值';
+
+  @override
+  String get kUserGuideAddingFundsBody => '应用内充值暂未开放。请联系客服为 GET.wallet 充值。';
+
+  @override
+  String get kUserGuideSectionDriving => '驾驶';
+
+  @override
+  String get kUserGuideBecomingAPartnerTitle => '成为伙伴';
+
+  @override
+  String get kUserGuideBecomingAPartnerBody =>
+      '在“驾驶”页面，点击“开始”，然后添加您的资料、文件和车辆。管理员批准您的账户后即可接单。';
+
+  @override
+  String get kUserGuideTakingRequestsTitle => '接单';
+
+  @override
+  String get kUserGuideTakingRequestsBody =>
+      '上线即可查看待接请求，最近的排在前面。接受一个，或在乘客允许时提出您自己的价格。自动接单会为您接收新请求。';
+
+  @override
+  String get kUserGuideDestinationModeTitle => '目的地模式';
+
+  @override
+  String get kUserGuideDestinationModeBody =>
+      '设置您要前往的地方并开启：能让您离目的地至少近 2 km 的行程会排在前面，自动接单也只接这些行程。';
+
+  @override
+  String get kUserGuideOnATripTitle => '行程中';
+
+  @override
+  String get kUserGuideOnATripBody =>
+      '“导航”会打开您选择的导航应用（设置 > 导航应用）。标记已到达，核对乘客的行程代码，开始并完成行程。行程完成时，佣金从 GET.credit 扣除。';
+
+  @override
+  String get kUserGuideSharedVehiclesTitle => '共用车辆';
+
+  @override
+  String get kUserGuideSharedVehiclesBody =>
+      '如果您驾驶与其他司机共用的车辆，请在“驾驶”中选择该车，结束后交还，以便下一位司机使用。';
+
+  @override
+  String get kUserGuideSectionTEKSIMeter => 'TEKSI 计价表';
+
+  @override
+  String get kUserGuideMeterDigitalTitle => 'Meter Digital';
+
+  @override
+  String get kUserGuideMeterDigitalBody =>
+      'TEKSI 司机使用应用内计价表为路边载客计费。连接了车辆的 OBD-II 读取器时会使用它，费率表允许时则改用 GPS。';
+
+  @override
+  String get kUserGuideEndingAHireTitle => '结束载客';
+
+  @override
+  String get kUserGuideEndingAHireBody =>
+      '“结束”会停止计价表。然后记录乘客、行李、过路费以及是否涉及机场，再打印或分享收据。';
+
+  @override
+  String get kUserGuideReadersAndPrintersTitle => '读取器和打印机';
+
+  @override
+  String get kUserGuideReadersAndPrintersBody =>
+      '通过计价表的按钮添加 Wi-Fi 或蓝牙 OBD-II 读取器以及热敏收据打印机。“车辆信息”显示读取器能获取的车辆资料。';
+
+  @override
+  String get kUserGuideSectionSafety => '安全';
+
+  @override
+  String get kUserGuideEmergencyContactsAndSOSTitle => '紧急联系人和 SOS';
+
+  @override
+  String get kUserGuideEmergencyContactsAndSOSBody =>
+      '最多添加 5 位信任的联系人。紧急 SOS 会向他们所有人发送附带您所在位置地图链接的信息。';
+
+  @override
+  String get kUserGuideVoiceProtectionTitle => 'VoiceProtection';
+
+  @override
+  String get kUserGuideVoiceProtectionBody =>
+      '开启后，行程开始时会在您的手机上录音，并在手机中保存 24 小时。只有当行程被举报且客服人员要求时，录音才会发送给我们的团队。录音期间，乘客会在行程页面看到提示。';
+
+  @override
+  String get kUserGuideSectionAccountAndSettings => '账户和设置';
+
+  @override
+  String get kUserGuideProfileTitle => '个人资料';
+
+  @override
+  String get kUserGuideProfileBody => '在“账户”中编辑您的姓名、照片和资料。在“设置”中更改电话号码或 PIN。';
+
+  @override
+  String get kUserGuideInviteFriendsTitle => '邀请好友';
+
+  @override
+  String get kUserGuideInviteFriendsBody =>
+      '分享您的推荐码。好友以新账户使用该码注册后，您和好友都能获得 GET.coin。';
+
+  @override
+  String get kUserGuideAppearanceTitle => '外观';
+
+  @override
+  String get kUserGuideAppearanceBody => '在“设置”中选择浅色、深色或跟随系统主题。';
+
+  @override
+  String get kUserGuideHelpTitle => '帮助';
+
+  @override
+  String get kUserGuideHelpBody =>
+      '帮助助手会立即回答常见问题。“帮助与客服”会开启与我们团队的聊天。条款、隐私和许可协议位于 设置 > 规则与条款。';
+
+  @override
+  String get kDispatchNoFee => '无费用';
+
+  @override
+  String kDispatchPerOrder(String amount) {
+    return '每单 RM $amount';
+  }
+
+  @override
+  String kDispatchPercentOfFare(String percent) {
+    return '车费的 $percent%';
+  }
+
+  @override
+  String kDispatchPaidByCustomer(String amount) {
+    return '$amount，由顾客支付';
+  }
+
+  @override
+  String kDispatchPaidByDriver(String amount) {
+    return '$amount，由司机支付';
+  }
+
+  @override
+  String get kDispatchNoPlatformFee => '无平台费';
+
+  @override
+  String kDispatchPercentOfStandFee(String percent) {
+    return '德士站费用的 $percent%';
+  }
+
+  @override
+  String get kDispatchEnterLimit => '请输入限额。';
+
+  @override
+  String kDispatchLimitRange(String max) {
+    return '限额为 RM 0 至 RM $max。';
+  }
+
+  @override
+  String get kDispatchCreditTopUp => '充值后才能发送柜台付款订单';
+
+  @override
+  String kDispatchCredit(String balance) {
+    return 'GET.credit：RM $balance';
+  }
+
+  @override
+  String kDispatchCreditOfLimit(String balance, String limit) {
+    return 'GET.credit：RM $balance / 限额 $limit';
+  }
+
+  @override
+  String get kDispatchPhoneCall => '电话';
+
+  @override
+  String get kDispatchPhoneCallLower => '电话';
+
+  @override
+  String get kDispatchClosedGroup => '封闭群组';
+
+  @override
+  String get kDispatchClosedGroupHow => '只有其成员会收到订单。';
+
+  @override
+  String get kDispatchOpenGroup => '开放群组';
+
+  @override
+  String get kDispatchOpenGroupHow => '其成员会先收到几秒钟，之后附近任何司机都可以接单。';
+
+  @override
+  String get kDispatchFleet => '车队';
+
+  @override
+  String get kDispatchFleetHow => '车队的每位司机都会收到，无论身在何处。';
+
+  @override
+  String kDispatchMembersFirst(String description, String seconds) {
+    return '$description成员优先 $seconds 秒。';
+  }
+
+  @override
+  String get kDispatchMall => '商场';
+
+  @override
+  String get kDispatchHotel => '酒店';
+
+  @override
+  String get kDispatchBusTerminal => '巴士总站';
+
+  @override
+  String get kDispatchTrainStation => '火车站';
+
+  @override
+  String get kDispatchAirport => '机场';
+
+  @override
+  String get kDispatchHospital => '医院';
+
+  @override
+  String get kDispatchEventVenue => '活动场地';
+
+  @override
+  String get kDispatchOther => '其他';
+
+  @override
+  String get kDispatchCallCentre => '呼叫中心';
+
+  @override
+  String get kDispatchAssign => '指派';
+
+  @override
+  String get kDispatchBroadcast => '广播';
+
+  @override
+  String get kDispatchFixedFare => '固定车费';
+
+  @override
+  String get kDispatchCancel => '取消';
+
+  @override
+  String get kDispatchReassign => '重新指派';
+
+  @override
+  String get kDispatchSeeReports => '查看报表';
+
+  @override
+  String get kDispatchGiveName => '请为德士站命名。';
+
+  @override
+  String get kDispatchCodeRule => '简码为 2 至 6 个字母或数字。';
+
+  @override
+  String get kDispatchPickOnMap => '请在地图上选择德士站。';
+
+  @override
+  String get kDispatchPercentRange => '百分比费用为 0 至 100。';
+
+  @override
+  String get kDispatchMeter => '计价表';
+
+  @override
+  String get kDispatchAppFare => '应用车费';
+
+  @override
+  String get kDispatchFixed => '固定';
+
+  @override
+  String kDispatchMeterFare(String fare) {
+    return '计价表 RM $fare';
+  }
+
+  @override
+  String kDispatchAppFareAmount(String fare) {
+    return '应用车费 RM $fare';
+  }
+
+  @override
+  String kDispatchFixedFareAmount(String fare) {
+    return '固定 RM $fare';
+  }
+
+  @override
+  String get kDispatchPaidAtCounter => '柜台已付';
+
+  @override
+  String get kDispatchCashToDriver => '现金付给司机';
+
+  @override
+  String get kDispatchCardEwallet => '银行卡 / 电子钱包';
+
+  @override
+  String get kDispatchScheduled => '预约';
+
+  @override
+  String get kDispatchWaitingForDriver => '等待司机';
+
+  @override
+  String get kDispatchDriverComing => '司机正在赶来';
+
+  @override
+  String get kDispatchOnTheWay => '在途中';
+
+  @override
+  String get kDispatchDone => '已完成';
+
+  @override
+  String get kDispatchSystem => '系统';
+
+  @override
+  String kDispatchDriverLine(String name) {
+    return '司机：$name';
+  }
+
+  @override
+  String get kDispatchDriverOnTheWay => '在途中';
+
+  @override
+  String kDispatchCarLine(String car) {
+    return '车辆：$car';
+  }
+
+  @override
+  String kDispatchPlateLine(String plate) {
+    return '车牌：$plate';
+  }
+
+  @override
+  String kDispatchRoute(String pickup, String drop) {
+    return '$pickup 至 $drop';
+  }
+
+  @override
+  String get kDispatchDriverConfirmed => '司机已确认';
+
+  @override
+  String kDispatchWaitingToConfirm(String driver) {
+    return '等待$driver确认';
+  }
+
+  @override
+  String get kDispatchTheDriver => '司机';
+
+  @override
+  String kDispatchGoesOut(String minutes) {
+    return '提前 $minutes 分钟发出';
+  }
+
+  @override
+  String get kDispatchADriver => '一位司机';
+
+  @override
+  String get kDispatchNearbyDrivers => '附近的司机';
+
+  @override
+  String get kDispatchAnyNearbyDriver => '附近任何司机';
+
+  @override
+  String get kDispatchTheGroup => '该群组';
+
+  @override
+  String kDispatchThenAnyone(String group) {
+    return '$group，然后附近任何人';
+  }
+
+  @override
+  String get kDispatchNoGateway => '未设置支付网关 · 请在柜台收款';
+
+  @override
+  String get kDispatchPayLinkPaid => '付款链接 · 已付';
+
+  @override
+  String get kDispatchPayLinkTest => '付款链接 · 测试付款（未结算）';
+
+  @override
+  String get kDispatchPayLinkPending => '付款链接 · 待处理';
+
+  @override
+  String get kDispatchPayLinkAfterMeter => '付款链接 · 计价表车费之后';
+
+  @override
+  String get kDispatchPayLinkNotSent => '付款链接 · 未发送';
+
+  @override
+  String get kDispatchNoAnswer => '无回应 · 已退回给您';
+
+  @override
+  String kDispatchSentAgo(String seconds) {
+    return '$seconds 秒前发出';
+  }
+
+  @override
+  String get kDispatchComing => '正在赶来';
+
+  @override
+  String get kDispatchAtStand => '在德士站';
+
+  @override
+  String get kDispatchNobodyTookIt => '无人接单';
+
+  @override
+  String get kDispatchCancelled => '已取消';
+
+  @override
+  String get kDispatchFree => '空闲';
+
+  @override
+  String get kDispatchOnATrip => '行程中';
+
+  @override
+  String get kDispatchOffline => '离线';
+
+  @override
+  String get kDispatchSayHowBooked => '请说明顾客的预订方式。';
+
+  @override
+  String get kDispatchFindPickup => '请查找上车地址。';
+
+  @override
+  String get kDispatchPhoneNeedsName => '电话预订需要顾客的姓名和电话。';
+
+  @override
+  String kDispatchPickTime(String minutes) {
+    return '请选择至少 $minutes 分钟之后的时间。';
+  }
+
+  @override
+  String get kDispatchSayWhere => '请说明顾客的目的地。';
+
+  @override
+  String get kDispatchPassengersRange => '乘客人数为 1 至 20。';
+
+  @override
+  String get kDispatchPhoneWrong => '电话号码似乎不正确。';
+
+  @override
+  String get kDispatchNoFixedFare => '您不能在此设置固定车费。';
+
+  @override
+  String get kDispatchEnterFare => '请输入车费。';
+
+  @override
+  String get kDispatchNoAssign => '您不能在此指派司机。';
+
+  @override
+  String get kDispatchPickDriver => '请选择司机。';
+
+  @override
+  String get kDispatchPickGroup => '请选择群组。';
+
+  @override
+  String get kDispatchNoBroadcast => '您不能在此广播。';
+
+  @override
+  String get kDispatchAssignedToYou => '已指派给您';
+
+  @override
+  String kDispatchStandOrder(String group) {
+    return '德士站订单 · $group';
+  }
+
+  @override
+  String kDispatchTicket(String number) {
+    return '票号 $number';
+  }
+
+  @override
+  String get kDispatchAskToJoin => '申请加入';
+
+  @override
+  String get kDispatchWaitingApproval => '等待批准';
+
+  @override
+  String get kDispatchMember => '成员';
+
+  @override
+  String get kDispatchNotApproved => '未获批准';
+
+  @override
+  String get kDispatchFleetOwner => '车队老板';
+
+  @override
+  String get kDispatchAnAdmin => '一位管理员';
+
+  @override
+  String get wCommonCancel => '取消';
+
+  @override
+  String get wCommonTryAgain => '重试';
+
+  @override
+  String get wCommonOk => '确定';
+
+  @override
+  String get wCommonShowDetails => '显示详情';
+
+  @override
+  String get wCommonHideDetails => '隐藏详情';
+
+  @override
+  String get wCommonSend => '发送';
+
+  @override
+  String wCommonCouldNotOpen(String url) {
+    return '无法打开 $url';
+  }
+
+  @override
+  String get wRouteTitleSignIn => '登录';
+
+  @override
+  String get wRouteTitleProfilePhoto => '个人头像';
+
+  @override
+  String get wRouteTitleTrips => '行程';
+
+  @override
+  String get wRouteTitleTrip => '行程';
+
+  @override
+  String get wRouteTitleScheduledRides => '预约行程';
+
+  @override
+  String get wRouteTitleYourRide => '您的行程';
+
+  @override
+  String get wRouteTitleWallet => '钱包';
+
+  @override
+  String get wRouteTitleTransactionHistory => '交易记录';
+
+  @override
+  String get wRouteTitleReceive => '收款';
+
+  @override
+  String get wRouteTitleScanToPay => '扫码付款';
+
+  @override
+  String get wRouteTitleAccount => '账户';
+
+  @override
+  String get wRouteTitleProfile => '个人资料';
+
+  @override
+  String get wRouteTitleEditProfile => '编辑个人资料';
+
+  @override
+  String get wRouteTitleSettings => '设置';
+
+  @override
+  String get wRouteTitleNotifications => '通知';
+
+  @override
+  String get wRouteTitleSafety => '安全';
+
+  @override
+  String get wRouteTitleEmergencyContacts => '紧急联系人';
+
+  @override
+  String get wRouteTitleSupport => '客服支持';
+
+  @override
+  String get wRouteTitleHelpAssistant => '帮助助手';
+
+  @override
+  String get wRouteTitleUserGuide => '用户指南';
+
+  @override
+  String get wRouteTitleInviteFriends => '邀请好友';
+
+  @override
+  String get wRouteTitleMyQR => 'My QR';
+
+  @override
+  String get wRouteTitleDrive => '驾驶';
+
+  @override
+  String get wRouteTitleEarnings => '收入';
+
+  @override
+  String get wRouteTitleTripHistory => '行程记录';
+
+  @override
+  String get wRouteTitleMyPermit => '我的准证';
+
+  @override
+  String get wRouteTitleServices => '服务';
+
+  @override
+  String get wRouteTitleMyRideCode => 'My Ride 代码';
+
+  @override
+  String get wRouteTitleMyGiGSettings => 'myGiG 设置';
+
+  @override
+  String get wRouteTitleMyGiGPass => 'myGiG 通行证';
+
+  @override
+  String get wRouteTitleScheduledMyGiG => '预约 myGiG';
+
+  @override
+  String get wRouteTitleReassignTheRide => '重新指派行程';
+
+  @override
+  String get wRouteTitleTakeOverThisRide => '接手此行程？';
+
+  @override
+  String get wRouteTitleMyGiGHotspots => 'myGiG 热点';
+
+  @override
+  String get wRouteTitleMyGiGDelivery => 'myGiG 配送';
+
+  @override
+  String get wRouteTitleDeliverySettings => '配送设置';
+
+  @override
+  String get wRouteTitleYourDelivery => '您的配送';
+
+  @override
+  String get wRouteTitleYourDriverIsChanging => '您的司机正在更换';
+
+  @override
+  String get wRouteTitleAcceptYourRide => '接受您的行程';
+
+  @override
+  String get wRouteTitleBecomeAPartner => '成为伙伴';
+
+  @override
+  String get wRouteTitleTaxiPermit => '德士准证';
+
+  @override
+  String get wRouteTitleStatements => '结单';
+
+  @override
+  String get wRouteTitleMyRatings => '我的评分';
+
+  @override
+  String get wRouteTitleCurrentTrip => '当前行程';
+
+  @override
+  String get wRouteTitleMyVehicles => '我的车辆';
+
+  @override
+  String get wRouteTitleAddVehicle => '添加车辆';
+
+  @override
+  String get wRouteTitleMeter => '计价表';
+
+  @override
+  String get wRouteTitlePrinter => '打印机';
+
+  @override
+  String get wRouteTitleOBDReader => 'OBD 读取器';
+
+  @override
+  String get wRouteTitleVehicleInfo => '车辆信息';
+
+  @override
+  String get wRouteTitleDestination => '目的地';
+
+  @override
+  String get wRouteTitleSharedRide => '分享的行程';
+
+  @override
+  String get wRouteTitleYourTrip => '您的行程';
+
+  @override
+  String get wRouteTitleVerifyStatement => '核实结单';
+
+  @override
+  String get wRouteTitleDiagnostics => '诊断';
+
+  @override
+  String get wRouteTitleDeleteYourAccount => '删除您的账户';
+
+  @override
+  String wCommonDigitCode(String count) {
+    return '$count 位数验证码';
+  }
+
+  @override
+  String get wCommonNoConnection => '无法连接 GET.ride。请检查您的网络连接后重试。';
+
+  @override
+  String get wCommonTimedOut => 'GET.ride 响应超时。请稍后重试。';
+
+  @override
+  String get wCommonGenericError => '出了点问题。请重试。';
+
+  @override
+  String get wCommonServerError => 'GET.ride 返回了错误。请稍后重试。';
+
+  @override
+  String get wCommonIdNumberTakenTitle => '此证件号码已被注册';
+
+  @override
+  String get wCommonIdNumberTakenMessage =>
+      '另一个 GET.ride 账户正在使用此证件号码。请登录该账户；如果那不是您的账户，请联系客服。\n\n证件号码只比对字母和数字：900101-14-5678 和 900101145678 视为相同。';
+
+  @override
+  String get wCommonContactSupport => '联系客服';
+
+  @override
+  String get wCommonYoureOnline => '您已上线';
+
+  @override
+  String get wCommonGoOfflineToBook => '请先下线再预订行程。';
+
+  @override
+  String get wCommonSomethingWentWrong => '出了点问题';
+
+  @override
+  String get wCommonRetry => '重试';
+
+  @override
+  String get wSideMenuStyleNew => '新用户';
+
+  @override
+  String wSideMenuStyleOn(String name) {
+    return '$name 上的 GET.ride';
+  }
+
+  @override
+  String wSearchSelectSearchIn(String title) {
+    return '搜索$title';
+  }
+
+  @override
+  String get wSearchSelectSearch => '搜索';
+
+  @override
+  String get wSearchSelectClear => '清除';
+
+  @override
+  String wSearchSelectChoices(String count) {
+    return '$count 个选项';
+  }
+
+  @override
+  String wSearchSelectOf(String shown, String total) {
+    return '$shown / $total';
+  }
+
+  @override
+  String wSearchSelectNothingMatches(String query) {
+    return '没有与“$query”匹配的结果。';
+  }
+
+  @override
+  String get wImageShareCopiedForSharing => '已复制 — 可粘贴到任何地方';
+
+  @override
+  String get wImageShareNotReady => '无法生成图片。请重试。';
+
+  @override
+  String get wImageShareCopiedForPasting => '已复制。可粘贴到 WhatsApp 或任何应用。';
+
+  @override
+  String get wImageShareCouldNotCopy => '无法复制。请重试。';
+
+  @override
+  String get wImageShareSaved => '图片已保存';
+
+  @override
+  String wImageShareSavedAnd(String copied) {
+    return '图片已保存。$copied';
+  }
+
+  @override
+  String get wImageShareCouldNotShare => '无法分享图片。请重试。';
+
+  @override
+  String get wImageShareShare => '分享';
+
+  @override
+  String get wImageShareDownload => '下载';
+
+  @override
+  String get wImageShareSaveImage => '保存图片';
+
+  @override
+  String get wInAppPageNotStored => '此文件并非由 GET.ride 存储，因此未打开。';
+
+  @override
+  String get wInAppPagePayment => '付款';
+
+  @override
+  String get wInAppPagePhoneApp => '此付款方式需在 GET.ride 手机应用中打开。';
+
+  @override
+  String get wInAppPageOpeningPayment => '正在打开付款页面…';
+
+  @override
+  String get wInAppPagePictureFailed => '无法加载此图片。';
+
+  @override
+  String get wInAppPageDocumentFailed => '无法加载此文件。';
+
+  @override
+  String get wVoiceNoteCouldNotPlay => '无法播放该语音消息。';
+
+  @override
+  String get wVoiceNotePause => '暂停';
+
+  @override
+  String get wVoiceNotePlay => '播放语音消息';
+
+  @override
+  String get wVoiceNoteVoiceNote => '语音消息';
+
+  @override
+  String get wVoiceNoteDelete => '删除录音';
+
+  @override
+  String wVoiceNoteRecordingUpTo(String duration) {
+    return '录音中… 最长 $duration';
+  }
+
+  @override
+  String get wVoiceNoteSend => '发送语音消息';
+
+  @override
+  String get wDocCameraOpening => '正在打开相机';
+
+  @override
+  String get wDocCameraHoldStill => '请保持不动';
+
+  @override
+  String get wDocCameraFitPage => '将整页放入框内，然后拍照';
+
+  @override
+  String get wDocCameraNoCamera => '此设备没有可用的相机。请改从相册中选择照片。';
+
+  @override
+  String get wDocCameraTakeFailed => '无法拍照。请重试。';
+
+  @override
+  String get wDocCameraTip => '将页面平放在光线充足、无反光的地方，并将手机垂直置于其上方。';
+
+  @override
+  String get wDocCameraTakePhoto => '拍照';
+
+  @override
+  String get wDocCameraNoBrowserCheck => '浏览器中无法使用页面检查。';
+
+  @override
+  String get wConnectionStatusDialogConnected => '已连接';
+
+  @override
+  String get wConnectionStatusDialogNotConnected => '未连接到服务器';
+
+  @override
+  String get wConnectionStatusDialogConnectedBody => '已成功连接到服务器。';
+
+  @override
+  String get wConnectionStatusDialogNotConnectedBody => '在恢复连接前，部分功能可能无法使用。';
+
+  @override
+  String get wConnectionStatusDialogRebuild => '需要重新构建：此版本缺少服务器地址或密钥。';
+
+  @override
+  String get wConnectionStatusDialogWhatHappened => '发生了什么';
+
+  @override
+  String get wConnectionStatusDialogDiagnose => '诊断';
+
+  @override
+  String get wConnectionStatusDialogContinue => '继续';
+
+  @override
+  String get wVehicleColourFieldBodyColour => '车身颜色';
+
+  @override
+  String get wVehicleColourFieldMoreThanOne => '车身是否有不止一种颜色？';
+
+  @override
+  String get wVehicleColourFieldTwo => '是，两种颜色';
+
+  @override
+  String get wVehicleColourFieldOne => '否，一种颜色';
+
+  @override
+  String get wVehicleColourFieldPickMain => '选择主颜色';
+
+  @override
+  String get wVehicleColourFieldPickColour => '选择颜色';
+
+  @override
+  String get wVehicleColourFieldPickSecond => '选择第二种颜色';
+
+  @override
+  String get wVehicleColourFieldColour => '颜色';
+
+  @override
+  String wVehicleColourFieldWas(String colour) {
+    return '原为：$colour。请从列表中选择。';
+  }
+
+  @override
+  String wVehicleColourFieldNotOnList(String colour) {
+    return '“$colour”不在列表中。请重新选择。';
+  }
+
+  @override
+  String get wVehicleColourFieldPickA => '选择一种颜色';
+
+  @override
+  String get wDropChangePromptChangeQ => '更改下车地点？';
+
+  @override
+  String get wDropChangePromptWantsTo => '乘客想将下车地点改为：';
+
+  @override
+  String get wDropChangePromptReject => '拒绝';
+
+  @override
+  String get wDropChangePromptAccept => '接受';
+
+  @override
+  String get wDropChangePromptChange => '更改下车地点';
+
+  @override
+  String wDropChangePromptWas(String place) {
+    return '原为 $place';
+  }
+
+  @override
+  String get wDropChangePromptSameFareNow => '车费不变。立即生效。';
+
+  @override
+  String get wDropChangePromptSameFareWait => '车费不变。需先由司机接受新的下车地点。';
+
+  @override
+  String get wDropChangePromptNow => '立即生效。';
+
+  @override
+  String get wDropChangePromptWait => '需先由司机接受新的下车地点和车费。';
+
+  @override
+  String get wDropChangePromptKeep => '保留原地点';
+
+  @override
+  String get wDropChangePromptRequest => '申请更改';
+
+  @override
+  String get wLiveSelfieCheckFailedTitle => '无法开始人脸检测';
+
+  @override
+  String get wLiveSelfieCheckFailedBody =>
+      '按照屏幕上的动作完成后即会拍摄自拍，并在此手机上检测。请关闭其他正在使用相机的应用，允许 GET.ride 使用相机，然后重试。';
+
+  @override
+  String get wLiveSelfieLookAtCamera => '请看着相机，然后拍照';
+
+  @override
+  String get wLiveSelfieNoCamera => '此设备没有可用的相机。请选择一张清晰的面部照片。';
+
+  @override
+  String get wLiveSelfieCheckFailedHint => '无法开始人脸检测。';
+
+  @override
+  String get wLiveSelfieTitle => '自拍';
+
+  @override
+  String wLiveSelfieStepLine(String step) {
+    return '$step · 在此手机上检测，以确认确实是您本人。';
+  }
+
+  @override
+  String get wLiveSelfieTakePhoto => '拍照';
+
+  @override
+  String get wLiveSelfieTip => '面向光源，将手机举至与眼睛齐平，并让整张脸都在框内。';
+
+  @override
+  String get wLiveSelfieChoosePhoto => '选择照片';
+
+  @override
+  String get wLiveSelfieNoBrowserCheck => '浏览器中无法使用实时检测。照片将标记为未检测。';
+
+  @override
+  String get wLiveSelfiePhoto => '拍照';
+
+  @override
+  String wLiveSelfieMoveOf(String n, String total) {
+    return '动作 $n/$total';
+  }
+
+  @override
+  String get wRideRatingCardUnavailable => '评分功能暂未开放。';
+
+  @override
+  String get wRideRatingCardRateDriver => '为您的司机评分';
+
+  @override
+  String wRideRatingCardRateName(String name) {
+    return '为$name评分';
+  }
+
+  @override
+  String get wRideRatingCardYourRating => '您的评分 ';
+
+  @override
+  String get wRideRatingCardEdit => '编辑';
+
+  @override
+  String get wRideRatingCardHowWas => '您的行程如何？';
+
+  @override
+  String get wRideRatingCardOneStar => '1 星';
+
+  @override
+  String wRideRatingCardStars(String count) {
+    return '$count 星';
+  }
+
+  @override
+  String get wRideRatingCardTapStar => '点击星星，会立即保存。';
+
+  @override
+  String get wRideRatingCardSkip => '跳过';
+
+  @override
+  String get wRideRatingCardTagsNote => '标签在您点击后片刻即会保存。司机只看到总数，不会知道是谁。';
+
+  @override
+  String get wRideRatingCardComment => '评论（选填）';
+
+  @override
+  String get wRideRatingCardCommentHint => '有什么想让司机知道的吗？';
+
+  @override
+  String get wRideRatingCardSavedAsYouWrite => '边写边保存。';
+
+  @override
+  String get wRideRatingCardSaving => '正在保存…';
+
+  @override
+  String get wRideRatingCardSaved => '评分已保存';
+
+  @override
+  String get wTripSafetyGetHelp => '获取帮助';
+
+  @override
+  String get wTripSafetyDriverTold => '已通知您的司机。您会在这里收到回复。';
+
+  @override
+  String get wTripSafetyLeftSomething => '有东西落下了？';
+
+  @override
+  String get wTripSafetyTellDriver => '告诉司机您落在车上的物品。';
+
+  @override
+  String get wTripSafetyReport => '报告';
+
+  @override
+  String wTripSafetyDriverNote(String note) {
+    return '司机：$note';
+  }
+
+  @override
+  String get wTripSafetyWhatLeft => '您落下了什么？';
+
+  @override
+  String get wTripSafetyLostHint => '例如：黑色雨伞，后座';
+
+  @override
+  String get wTripSafetyOnePassengerLeft => '一位乘客落下了物品';
+
+  @override
+  String wTripSafetyPassengersLeft(String count) {
+    return '$count 位乘客落下了物品';
+  }
+
+  @override
+  String get wTripSafetyCheckCar => '请检查您的车辆并回复。';
+
+  @override
+  String get wTripSafetyNotFound => '未找到';
+
+  @override
+  String get wTripSafetyFoundIt => '已找到';
+
+  @override
+  String get wTripSafetyReturned => '已归还';
+
+  @override
+  String get wTripSafetyHowGetBack => '乘客如何取回？（选填）';
+
+  @override
+  String get wTripSafetyHowReturned => '是如何归还的？（选填）';
+
+  @override
+  String get wAppBuildWidgetsTagline => '您的行程，随您所想。';
+
+  @override
+  String get wAppBuildWidgetsForIphone => '适用于 iPhone';
+
+  @override
+  String get wAppBuildWidgetsForAndroid => '适用于 Android';
+
+  @override
+  String wAppBuildWidgetsInstall(String version) {
+    return '安装 $version';
+  }
+
+  @override
+  String get wAppBuildWidgetsOlderPhone => '手机较旧或无法安装？下载 32 位版本';
+
+  @override
+  String get wAppBuildWidgetsNewerPhone => '手机较新？下载 64 位版本';
+
+  @override
+  String wAppBuildWidgetsDownload(String file) {
+    return '下载 $file';
+  }
+
+  @override
+  String get wPermitBoardViewCouldNotLoad => '无法加载准证';
+
+  @override
+  String get wPermitBoardViewPending => '待处理';
+
+  @override
+  String get wPermitBoardViewTemporary => '临时';
+
+  @override
+  String get wPermitBoardViewApproved => '已批准';
+
+  @override
+  String get wPermitBoardViewSearchHint => '搜索车牌、司机或准证';
+
+  @override
+  String get wPermitBoardViewNothingMatches => '没有匹配的结果。';
+
+  @override
+  String get wPermitBoardViewNoRequests => '没有准证申请';
+
+  @override
+  String get wPermitBoardViewNoRequestsBody =>
+      '司机会在“我的准证”中申请缺少的车辆准证。临时豁免结束但仍无准证的车辆也会显示在这里。';
+
+  @override
+  String get wPermitBoardViewNoTemporary => '没有临时豁免';
+
+  @override
+  String get wPermitBoardViewNoTemporaryBody => '暂时允许在无准证情况下上线的车辆会显示在这里。';
+
+  @override
+  String get wPermitBoardViewNoApproved => '没有已批准的准证';
+
+  @override
+  String get wPermitBoardViewNoApprovedBody => '已存档的车辆准证会显示在这里。';
+
+  @override
+  String get wPermitBoardViewTheVehicle => '该车辆';
+
+  @override
+  String wPermitBoardViewSaved(String permit) {
+    return '$permit 已保存。已通知司机。';
+  }
+
+  @override
+  String get wPermitBoardViewPermit => '准证';
+
+  @override
+  String wPermitBoardViewExemptGiven(String vehicle) {
+    return '已给予 $vehicle 临时豁免。已通知司机。';
+  }
+
+  @override
+  String wPermitBoardViewExemptGivenUntil(String vehicle, String date) {
+    return '已给予 $vehicle 临时豁免，至 $date。已通知司机。';
+  }
+
+  @override
+  String get wPermitBoardViewEndQ => '结束豁免？';
+
+  @override
+  String wPermitBoardViewEndBody(String vehicle) {
+    return '$vehicle 需要准证才能再次上线。司机会收到通知。';
+  }
+
+  @override
+  String get wPermitBoardViewTheVehicleCap => '该车辆';
+
+  @override
+  String get wPermitBoardViewEndExemption => '结束豁免';
+
+  @override
+  String get wPermitBoardViewEnded => '豁免已结束。已通知司机。';
+
+  @override
+  String get wPermitBoardViewPermitLower => '准证';
+
+  @override
+  String wPermitBoardViewRevokeQ(String permit) {
+    return '撤销$permit？';
+  }
+
+  @override
+  String wPermitBoardViewRevokeBody(String vehicle) {
+    return '该准证将从 $vehicle 移除。在需要准证的地方，司机须上传新准证或获得豁免后才能上线。司机会收到通知。';
+  }
+
+  @override
+  String get wPermitBoardViewRevoke => '撤销';
+
+  @override
+  String wPermitBoardViewRevokedExempt(String date) {
+    return '准证已撤销。临时豁免至 $date。已通知司机。';
+  }
+
+  @override
+  String get wPermitBoardViewRevoked => '准证已撤销。已通知司机。';
+
+  @override
+  String get wPermitBoardViewErrSettled => '此申请已处理。';
+
+  @override
+  String get wPermitBoardViewErrNotExempt => '此车辆已不在豁免期内。';
+
+  @override
+  String get wPermitBoardViewErrNotFound => '该准证已不在档案中。';
+
+  @override
+  String get wPermitBoardViewErrBadDays => '请选择 1 至 365 天。';
+
+  @override
+  String get wPermitBoardViewErrScope => '此车辆不在您的管辖范围内。';
+
+  @override
+  String get wPermitBoardViewErrNotAllowed => '您不能对此车辆执行此操作。';
+
+  @override
+  String get wPermitBoardViewErrOther => '无法完成操作。请重试。';
+
+  @override
+  String get wPermitBoardViewAsked => '已申请';
+
+  @override
+  String wPermitBoardViewAskedBy(String name) {
+    return '由$name申请';
+  }
+
+  @override
+  String wPermitBoardViewAskedOn(String date) {
+    return '于 $date 申请';
+  }
+
+  @override
+  String wPermitBoardViewAskedByOn(String name, String date) {
+    return '由$name于 $date 申请';
+  }
+
+  @override
+  String wPermitBoardViewExemptionEnded(String name, String date) {
+    return '$name · 豁免已于 $date 结束';
+  }
+
+  @override
+  String get wPermitBoardViewDriver => '司机';
+
+  @override
+  String wPermitBoardViewExemptUntil(String name, String date) {
+    return '$name · 豁免至 $date';
+  }
+
+  @override
+  String wPermitBoardViewBy(String name) {
+    return '由$name';
+  }
+
+  @override
+  String wPermitBoardViewNo(String number) {
+    return '编号 $number';
+  }
+
+  @override
+  String wPermitBoardViewExpired(String date) {
+    return '已于 $date 过期';
+  }
+
+  @override
+  String wPermitBoardViewValidUntil(String date) {
+    return '有效期至 $date';
+  }
+
+  @override
+  String get wPermitBoardViewTemporaryExemption => '临时豁免';
+
+  @override
+  String get wPermitBoardViewVehiclePermit => '车辆准证';
+
+  @override
+  String get wPermitBoardViewUpload => '上传准证（图片或 PDF）';
+
+  @override
+  String get wPermitBoardViewChangeDays => '更改豁免天数';
+
+  @override
+  String get wPermitBoardViewGiveTemporary => '给予临时豁免';
+
+  @override
+  String get wPermitBoardViewCantExempt => '您不能为此车辆给予豁免。';
+
+  @override
+  String get wPermitBoardViewViewPermit => '查看准证';
+
+  @override
+  String get wPermitBoardViewRevokeAndExempt => '撤销并给予豁免';
+
+  @override
+  String get wPermitBoardViewCantRevoke => '您不能撤销此车辆的准证。';
+
+  @override
+  String wPermitBoardViewRevokeDaysBody(String permit, String vehicle) {
+    return '$permit将被移除，$vehicle 可在无准证情况下上线：';
+  }
+
+  @override
+  String wPermitBoardViewExemptDaysBody(String vehicle) {
+    return '$vehicle 可在无准证情况下上线：';
+  }
+
+  @override
+  String get wPermitBoardViewCountryDays => '该国规定的天数';
+
+  @override
+  String wPermitBoardViewCountryDay(String count) {
+    return '该国规定的 $count 天';
+  }
+
+  @override
+  String wPermitBoardViewCountryDaysN(String count) {
+    return '该国规定的 $count 天';
+  }
+
+  @override
+  String get wPermitBoardViewCustom => '自定义';
+
+  @override
+  String get wPermitBoardViewDays => '天数';
+
+  @override
+  String get wPermitBoardViewOneTo365 => '1 至 365';
+
+  @override
+  String get wPermitBoardViewBetween => '介于 1 至 365';
+
+  @override
+  String get wPermitBoardViewRevokeAndExemptShort => '撤销并豁免';
+
+  @override
+  String get wPermitBoardViewGiveExemption => '给予豁免';
+
+  @override
+  String get authPasskeyFailureDomainNotAssociated =>
+      '此应用在本系统上尚未设置通行密钥。这是网站的设置问题，与您的操作无关。请告知 GET.ride 客服，并暂时使用 PIN 登录。';
+
+  @override
+  String get authPasskeyFailureSiteMismatch =>
+      '您的浏览器拒绝了通行密钥：此网站的通行密钥设置与其地址不符。这是网站的设置问题，与您的操作无关。请告知 GET.ride 客服，并暂时使用 PIN 登录。';
+
+  @override
+  String get authPasskeyFailureAlreadySaved => '此账户的通行密钥已保存在此设备上。';
+
+  @override
+  String get authPasskeyFailureBrowserCantSave =>
+      '此浏览器无法保存通行密钥。请换用其他浏览器，或使用 PIN 登录。';
+
+  @override
+  String get authPasskeyFailureBrowserCantUse =>
+      '此浏览器无法使用通行密钥。请换用其他浏览器，或使用 PIN 登录。';
+
+  @override
+  String get authPasskeyFailureNoScreenLockSave =>
+      '此设备没有屏幕锁，无法保存通行密钥。请开启屏幕锁或指纹，然后重试。';
+
+  @override
+  String get authPasskeyFailureNoScreenLockUse =>
+      '此设备没有屏幕锁，无法使用通行密钥。请开启屏幕锁或指纹，然后重试。';
+
+  @override
+  String authPasskeyFailureBrowserRefusedCreating(String name) {
+    return '您的浏览器拒绝了通行密钥（$name）。请重试，或使用 PIN 登录。';
+  }
+
+  @override
+  String authPasskeyFailureBrowserRefusedSignIn(String name) {
+    return '您的浏览器拒绝了通行密钥（$name）。请改用 PIN 登录。';
+  }
+
+  @override
+  String get authPasskeyNotSwitchedOn => '本系统尚未开启通行密钥。';
+
+  @override
+  String get authPasskeyNativeNoneSaved =>
+      '此设备上没有为此账户保存的通行密钥。请先用 PIN 登录，再在“设置”中保存一个。之后此按钮即可在此使用。';
+
+  @override
+  String get authPasskeyNativeNoGoogleAccount =>
+      'Android 会将通行密钥保存到您的 Google 账户，但此设备上未登录任何 Google 账户。请在“设置”中添加，或使用 PIN 登录。';
+
+  @override
+  String get authPasskeyNativeSyncUnavailable =>
+      'Android 无法连接用于保存通行密钥的账户。请确认此设备已开启 Google 密码管理工具，或使用 PIN 登录。';
+
+  @override
+  String get authPasskeyNativeUnsupported => '此设备无法使用通行密钥。请使用 PIN 登录。';
+
+  @override
+  String get authPasskeyNativeTimedOut => '通行密钥提示已超时。请重试，或使用 PIN 登录。';
+
+  @override
+  String get authPasskeyNativeAlreadyHasOne =>
+      '此设备已有此账户的通行密钥。请用它登录，或将通行密钥保存到其他地方，例如另一部手机或安全密钥。';
+
+  @override
+  String get authPasskeyNativeDetailChallenge => '登录验证请求的格式不符合预期';
+
+  @override
+  String get authPasskeyNativeDetailCredentialId => '已保存的通行密钥名称格式无法被此应用读取';
+
+  @override
+  String get authPasskeyNativeDetailUserId => '账户标识的格式不符合预期';
+
+  @override
+  String get authPasskeyNativeDetailOptions => '无法读取登录选项';
+
+  @override
+  String get authPasskeyNativeCouldNotUse => '无法在此设备上使用通行密钥。请改用 PIN 登录。';
+
+  @override
+  String authPasskeyNativeUnreadable(String detail) {
+    return '无法设置安全验证，因为系统发送了此应用无法读取的内容（$detail）。这是网站的故障，与您的操作无关：请告知 GET.ride 客服，并暂时使用 PIN 登录。';
+  }
+
+  @override
+  String get setMapSettingsCardTitle => '地图';
+
+  @override
+  String get setMapSettingsCardShowCars => '在地图上显示我附近的车辆';
+
+  @override
+  String get setMapSettingsCardShowCarsHint => '您所在地区会显示您周围的空车。关闭即可隐藏。';
+
+  @override
+  String get setMapSettingsCardRememberOverlays => '地图图层记住我上次的选择';
+
+  @override
+  String get setMapSettingsCardRememberOverlaysHint =>
+      '“繁忙地区”、“我的家人”和“团队”会保持您上次的设置。';
+
+  @override
+  String get setRulesTermsCardTitle => '规则与条款';
+
+  @override
+  String get setRulesTermsCardTerms => '条款与细则';
+
+  @override
+  String get setRulesTermsCardPrivacy => '隐私政策';
+
+  @override
+  String get setRulesTermsCardLicenses => '许可协议';
+
+  @override
+  String get setNewsOffersCardTurnedOn => '已开启新闻和优惠。';
+
+  @override
+  String get setNewsOffersCardTurnedOff => '已关闭新闻和优惠。';
+
+  @override
+  String get setNewsOffersCardNotifications => '通知';
+
+  @override
+  String get setNewsOffersCardTitle => '新闻和优惠';
+
+  @override
+  String get setNewsOffersCardText =>
+      'GET.ride 通过通知和短信发送的公告与促销。除非您开启，否则默认关闭。回复 STOP 至促销短信即可关闭。行程、安全、付款和账户信息始终会发送。';
+
+  @override
+  String get setNavigationAppCardTitle => '导航应用';
+
+  @override
+  String get setNavigationAppCardSubtitle => '行程中由“导航”打开。';
+
+  @override
+  String get setNavigationAppCardWazeNotInstalled => '未安装';
+
+  @override
+  String get setNavigationAppCardWazeHint => '如已安装则打开 Waze，否则打开 Waze 网站。';
+
+  @override
+  String get setShowLocationScreenWhen => '从司机接单到上车为止，在 GET.ride 打开期间';
+
+  @override
+  String setShowLocationScreenExplanation(String when) {
+    return '您的司机可以看到您等候的位置（$when）。这能帮助司机找到您，更快接您上车。';
+  }
+
+  @override
+  String get setShowLocationScreenWhoTitle => '谁能看到';
+
+  @override
+  String get setShowLocationScreenWhoBody =>
+      '只有接受您行程的司机，在前往您的途中于地图上看到。其他司机和乘客永远看不到。';
+
+  @override
+  String get setShowLocationScreenWhenTitle => '何时开始和停止';
+
+  @override
+  String get setShowLocationScreenWhenBody =>
+      '司机接单时开始，上车时停止。仅在 GET.ride 打开时发送；超过一分钟的位置不会显示。';
+
+  @override
+  String get setShowLocationScreenTripTitle => '行程中';
+
+  @override
+  String get setShowLocationScreenTripBody => '您的位置仍用于安全检查（察觉您与车辆是否分开），但司机看不到。';
+
+  @override
+  String get setShowLocationScreenKeptTitle => '保留哪些数据';
+
+  @override
+  String get setShowLocationScreenKeptBody =>
+      '最后发送的位置会与行程一起保留，就像上车地点和下车地点一样。在上车前关闭此功能会立即将其从行程中删除。';
+
+  @override
+  String get setShowLocationScreenHowItsShared => '如何共享';
+
+  @override
+  String get setShowLocationScreenGotIt => '知道了';
+
+  @override
+  String get setShowLocationScreenTileTitle => '向司机显示位置';
+
+  @override
+  String get setShowLocationScreenOn => '开';
+
+  @override
+  String get setShowLocationScreenOff => '关';
+
+  @override
+  String get setShowLocationScreenTitle => '显示位置';
+
+  @override
+  String setShowLocationScreenShared(String when) {
+    return '共享时段：$when。';
+  }
+
+  @override
+  String get setShowLocationScreenOffNote =>
+      '司机只会前往上车地点。行程中您的位置仍用于安全检查，不会显示给司机。';
+
+  @override
+  String get setBlockedDriversScreenTitle => '已屏蔽的司机';
+
+  @override
+  String get setBlockedDriversScreenTileSubtitle => '他们看不到您的请求';
+
+  @override
+  String setBlockedDriversScreenUnblocked(String name) {
+    return '已解除屏蔽$name。';
+  }
+
+  @override
+  String setBlockedDriversScreenIntro(String count) {
+    return '被您屏蔽的司机将看不到您的请求，也无法向您出价。对方不会收到通知。您最多可以从行程收据中屏蔽 $count 位司机。';
+  }
+
+  @override
+  String get setBlockedDriversScreenEmptyTitle => '没有已屏蔽的司机';
+
+  @override
+  String get setBlockedDriversScreenEmptyMessage => '可在与该司机的行程收据中屏蔽他。';
+
+  @override
+  String get setBlockedDriversScreenSearch => '搜索已屏蔽的司机';
+
+  @override
+  String get setBlockedDriversScreenUnblock => '解除屏蔽';
+
+  @override
+  String setBlockedDriversScreenBlockedOn(String date) {
+    return '于 $date 屏蔽';
+  }
+
+  @override
+  String get setLocationCheckinsCardDisclosureTitle => '始终允许使用位置';
+
+  @override
+  String get setLocationCheckinsCardNotNow => '暂不';
+
+  @override
+  String get setLocationCheckinsCardContinue => '继续';
+
+  @override
+  String get setLocationCheckinsCardTurnedOn => '您的最后位置将与 GET.ride 安全团队共享。';
+
+  @override
+  String get setLocationCheckinsCardTurnedOff => '已停止。应用关闭时不会共享任何信息。';
+
+  @override
+  String get setLocationCheckinsCardTitle => '应用关闭时，与 GET.ride 安全团队共享我的最后位置';
+
+  @override
+  String get setLocationCheckinsCardSubtitle =>
+      '除非您开启，否则默认关闭。大约每 15 分钟记录一次您的大致位置，以便在您需要帮助时，我们的安全团队能看到您最后所在的位置。可随时关闭。';
+
+  @override
+  String get setPermissionsCardTitle => '权限';
+
+  @override
+  String get setPermissionsCardIntro => 'GET.ride 完整运作所需的权限。点击即可更改。';
+
+  @override
+  String get setPermissionsCardWhy => '每项权限的完整用途说明';
+
+  @override
+  String get setPermissionsCardReadFailed => '无法读取权限';
+
+  @override
+  String get setPermissionsCardTryAgain => '重试';
+
+  @override
+  String get setPermissionsCardOpenSettings => '打开设置';
+
+  @override
+  String get permPermissionActionsOpenLocationSettings => '打开位置设置';
+
+  @override
+  String get permPermissionActionsAllowLocation => '允许获取位置';
+
+  @override
+  String get permPermissionActionsContinue => '继续';
+
+  @override
+  String get permPermissionActionsOpenSettings => '打开设置';
+
+  @override
+  String get permPermissionActionsAllowPrecise => '允许精确位置';
+
+  @override
+  String get permPermissionActionsAllowNotifications => '允许通知';
+
+  @override
+  String get permPermissionActionsHowToAllow => '如何允许';
+
+  @override
+  String get permPermissionActionsOk => '确定';
+
+  @override
+  String get permPermissionActionsNotNow => '暂不';
+
+  @override
+  String get setAppIconScreenTitle => '应用图标';
+
+  @override
+  String get setAppIconScreenAutomatic => '自动';
+
+  @override
+  String get setAppIconScreenLocked => '目前由 GET.ride 选择应用图标。';
+
+  @override
+  String setAppIconScreenAutomaticNow(String icon) {
+    return '随节庆、季节和促销更换。当前：$icon';
+  }
+
+  @override
+  String setAppIconScreenChosenByUs(String icon) {
+    return 'GET.ride 选择的图标：$icon';
+  }
+
+  @override
+  String get setAppIconScreenFestivals => '节庆和季节';
+
+  @override
+  String get setAppIconScreenSales => '促销和发薪日';
+
+  @override
+  String get setAppIconScreenIosNote => '图标更换时，您的 iPhone 会提示。在深色模式下，图标也会变暗。';
+
+  @override
+  String get setAppIconScreenAndroidNote =>
+      '离开应用后，新图标会显示在您的主屏幕上。在深色模式下，图标也会变暗。';
+
+  @override
+  String get setConfirmNumberScreenTheNewNumber => '新号码';
+
+  @override
+  String get setConfirmNumberScreenWaitingTitle => '确认您的新号码';
+
+  @override
+  String setConfirmNumberScreenWaitingBody(String phone) {
+    return '客服正在将您的 get.ride 账户转移到 $phone。确认后，您将用此号码登录，旧号码将失效。您的 PIN 不变。';
+  }
+
+  @override
+  String get setConfirmNumberScreenConfirmedTitle => '号码已确认';
+
+  @override
+  String setConfirmNumberScreenConfirmedBody(String phone) {
+    return '您的 get.ride 账户现在使用 $phone 登录。';
+  }
+
+  @override
+  String get setConfirmNumberScreenExpiredTitle => '此链接已过期';
+
+  @override
+  String get setConfirmNumberScreenExpiredBody => '请联系客服重新发送。';
+
+  @override
+  String get setConfirmNumberScreenInvalidTitle => '此链接无效';
+
+  @override
+  String get setConfirmNumberScreenInvalidBody => '请检查您收到的短信，或联系客服重新发送。';
+
+  @override
+  String get setConfirmNumberScreenTitle => '新电话号码';
+
+  @override
+  String get setConfirmNumberScreenConfirm => '确认新号码';
+
+  @override
+  String get setConfirmNumberScreenOpenApp => '打开 get.ride';
+
+  @override
+  String setChangePhoneScreenChanged(String phone) {
+    return '您的电话号码现为 $phone。';
+  }
+
+  @override
+  String get setChangePhoneScreenTitle => '更改电话号码';
+
+  @override
+  String setChangePhoneScreenCurrent(String phone) {
+    return '当前号码：$phone';
+  }
+
+  @override
+  String get setChangePhoneScreenEnterNew => '请输入您的新号码。我们会向其发送短信验证码以确认。';
+
+  @override
+  String get setChangePhoneScreenNewNumber => '新电话号码';
+
+  @override
+  String setChangePhoneScreenEnterCode(String phone) {
+    return '请输入发送至 $phone 的 6 位数验证码。';
+  }
+
+  @override
+  String get setChangePhoneScreenCode => '验证码';
+
+  @override
+  String get setChangePhoneScreenDifferentNumber => '使用其他号码';
+
+  @override
+  String get setChangePhoneScreenSendCode => '发送验证码';
+
+  @override
+  String get setChangePhoneScreenConfirm => '确认新号码';
+
+  @override
+  String get setChangePhoneScreenPinSame => '您的登录 PIN 不变。';
+
+  @override
+  String get setChangePinScreenSignInAgain => '请重新登录以重设 PIN。';
+
+  @override
+  String get setChangePinScreenCodeSent => '验证码已发送';
+
+  @override
+  String get setChangePinScreenUpdated => '新 PIN 已更新';
+
+  @override
+  String get setChangePinScreenSet => '您的 PIN 已设置';
+
+  @override
+  String get setChangePinScreenUseNextTime => '下次登录时请使用此 PIN。';
+
+  @override
+  String get setChangePinScreenUseNextTimeMayText =>
+      '下次登录时请使用此 PIN。我们可能会发送一次短信验证码以确认是您本人。';
+
+  @override
+  String get setChangePinScreenClose => '关闭';
+
+  @override
+  String get setChangePinScreenChangeTitle => '更改 PIN';
+
+  @override
+  String get setChangePinScreenSetTitle => '设置 PIN';
+
+  @override
+  String get setChangePinScreenForgot => '忘记 PIN？通过短信验证';
+
+  @override
+  String get setChangePinScreenResend => '重新发送验证码';
+
+  @override
+  String get setPasskeysScreenTitle => '通行密钥';
+
+  @override
+  String get setPasskeysScreenTileSubtitle => '用面容或指纹登录';
+
+  @override
+  String get setPasskeysScreenSaved => '通行密钥已保存。下次可用它登录。';
+
+  @override
+  String get setPasskeysScreenCouldNotSave => '无法在此设备上保存通行密钥。';
+
+  @override
+  String get setPasskeysScreenRemoveTitle => '移除此通行密钥？';
+
+  @override
+  String get setPasskeysScreenRemoveBodyThis =>
+      '此通行密钥将无法再登录您的账户。您仍可使用号码和 PIN 登录。';
+
+  @override
+  String setPasskeysScreenRemoveBody(String name) {
+    return '$name 将无法再登录您的账户。您仍可使用号码和 PIN 登录。';
+  }
+
+  @override
+  String get setPasskeysScreenCancel => '取消';
+
+  @override
+  String get setPasskeysScreenRemove => '移除';
+
+  @override
+  String get setPasskeysScreenIntro =>
+      '通行密钥让您用面容、指纹或屏幕锁登录，无需号码和 PIN。它保存在您的设备（或您的 Apple 或 Google 账户）上，且仅适用于 GET.ride。';
+
+  @override
+  String setPasskeysScreenOpenHost(String host) {
+    return '打开 $host';
+  }
+
+  @override
+  String get setPasskeysScreenSaveOnDevice => '在此设备上保存通行密钥';
+
+  @override
+  String get setPasskeysScreenSavedList => '已保存的通行密钥';
+
+  @override
+  String get setPasskeysScreenNoneYet => '暂无。';
+
+  @override
+  String get setPasskeysScreenPasskey => '通行密钥';
+
+  @override
+  String setPasskeysScreenSavedOn(String date) {
+    return '保存于 $date';
+  }
+
+  @override
+  String setPasskeysScreenSavedOnLastUsed(String saved, String used) {
+    return '保存于 $saved · 上次使用 $used';
+  }
+
+  @override
+  String get setPasskeysScreenOfferTitle => '下次想更快登录吗？';
+
+  @override
+  String get setPasskeysScreenOfferBody => '保存通行密钥，即可用面容或指纹登录，无需号码、PIN 或短信。';
+
+  @override
+  String get setPasskeysScreenOfferSave => '保存通行密钥';
+
+  @override
+  String get setPasskeysScreenNotNow => '暂不';
+
+  @override
+  String get setDeleteAccountScreenSignInAgain => '请重新登录以删除您的账户。';
+
+  @override
+  String get setDeleteAccountScreenDeletedTitle => '您的账户已删除';
+
+  @override
+  String get setDeleteAccountScreenDeletedBody =>
+      '感谢您使用 GET.ride。您可以随时用您的号码重新注册。';
+
+  @override
+  String get setDeleteAccountScreenClose => '关闭';
+
+  @override
+  String get setDeleteAccountScreenTitle => '删除账户';
+
+  @override
+  String get setDeleteAccountScreenTryAgain => '重试';
+
+  @override
+  String get setDeleteAccountScreenQuestion => '删除您的 GET.ride 账户？';
+
+  @override
+  String get setDeleteAccountScreenReason => '您为什么要离开？（选填）';
+
+  @override
+  String get setDeleteAccountScreenActiveRide => '您有一个进行中的行程。行程结束后才能删除账户。';
+
+  @override
+  String get setDeleteAccountScreenDeleteMine => '删除我的账户';
+
+  @override
+  String get setDeleteAccountScreenKeepMine => '保留我的账户';
+
+  @override
+  String get setDeleteAccountScreenEnterPin => '输入您的 PIN';
+
+  @override
+  String get setDeleteAccountScreenEnterCode => '输入我们发送的验证码';
+
+  @override
+  String get setDeleteAccountScreenPinBody => '请确认是您本人以删除账户。此操作无法撤销。';
+
+  @override
+  String get setDeleteAccountScreenCodeBodyYourNumber =>
+      '我们已向您的号码发送 6 位数验证码。输入后即可删除账户。';
+
+  @override
+  String setDeleteAccountScreenCodeBody(String phone) {
+    return '我们已向 $phone 发送 6 位数验证码。输入后即可删除账户。';
+  }
+
+  @override
+  String get setDeleteAccountScreenUseSms => '改用短信验证码';
+
+  @override
+  String get setDeleteAccountScreenResend => '重新发送验证码';
+
+  @override
+  String get setAuthDiagnosticsScreenFullNumber =>
+      '请输入含国家代码的完整号码，例如 +60123456789。';
+
+  @override
+  String get setAuthDiagnosticsScreenSendTitle => '发送真实短信？';
+
+  @override
+  String setAuthDiagnosticsScreenSendBody(String phone) {
+    return '登录验证码将以短信发送至 $phone。';
+  }
+
+  @override
+  String get setAuthDiagnosticsScreenCancel => '取消';
+
+  @override
+  String get setAuthDiagnosticsScreenSend => '发送';
+
+  @override
+  String get setAuthDiagnosticsScreenCopied => '报告已复制';
+
+  @override
+  String get setAuthDiagnosticsScreenTitle => '连接诊断';
+
+  @override
+  String get setAuthDiagnosticsScreenCopy => '复制报告';
+
+  @override
+  String get setAuthDiagnosticsScreenIntro =>
+      '检查此设备与 GET.ride 服务器之间的每个步骤。如有失败，请复制报告并发送给客服。';
+
+  @override
+  String get setAuthDiagnosticsScreenRunAgain => '重新运行';
+
+  @override
+  String get setAuthDiagnosticsScreenCodeNotArriving => '收不到登录验证码？';
+
+  @override
+  String get setAuthDiagnosticsScreenSendsOne => '向您输入的号码发送一条真实短信。';
+
+  @override
+  String get setAuthDiagnosticsScreenPhoneLabel => '含国家代码的电话号码';
+
+  @override
+  String get setAuthDiagnosticsScreenSendTest => '发送测试验证码';
+
+  @override
+  String get setDeleteAccountWebScreenEnterNumber => '请输入您的手机号码。';
+
+  @override
+  String get setDeleteAccountWebScreenKept => '您的账户已保留。您已从此页面退出登录。';
+
+  @override
+  String get setDeleteAccountWebScreenTitle => '删除您的账户';
+
+  @override
+  String get setDeleteAccountWebScreenHeading => '删除您的 GET.ride 账户';
+
+  @override
+  String setDeleteAccountWebScreenDeveloper(String developer) {
+    return 'GET.ride 是由 $developer 开发的叫车应用。您可以在此页面要求我们删除您的 GET.ride 账户及相关数据，无需使用应用。';
+  }
+
+  @override
+  String get setDeleteAccountWebScreenChooseHow => '选择方式';
+
+  @override
+  String get setDeleteAccountWebScreenInApp => '已在此登录 GET.ride？请在账户设置中删除';
+
+  @override
+  String get setDeleteAccountWebScreenQuestions => '问题';
+
+  @override
+  String setDeleteAccountWebScreenWriteTo(String contact) {
+    return '请发送电邮至 $contact。如果您的号码已无法接收短信，请用账户上登记的电邮联系我们，或告诉我们该号码以及您最后一次使用 GET.ride 的时间。';
+  }
+
+  @override
+  String get setDeleteAccountWebScreenRetentionTitle => '我们保留您数据的时长及原因';
+
+  @override
+  String get setDeleteAccountWebScreenSignInWay => '登录并删除';
+
+  @override
+  String get setDeleteAccountWebScreenSignInWayText =>
+      '使用您的号码和短信验证码登录。您的账户将立即删除。';
+
+  @override
+  String get setDeleteAccountWebScreenPhoneWay => '通过电话申请';
+
+  @override
+  String get setDeleteAccountWebScreenPhoneWayText =>
+      '无法登录？用短信验证码确认您的号码，我们会为您删除账户。';
+
+  @override
+  String get setDeleteAccountWebScreenSteps => '步骤';
+
+  @override
+  String get setDeleteAccountWebScreenMobileNumber => '手机号码';
+
+  @override
+  String get setDeleteAccountWebScreenTextMeCode => '发送验证码给我';
+
+  @override
+  String get setDeleteAccountWebScreenReason => '您为什么要离开？（选填）';
+
+  @override
+  String get setDeleteAccountWebScreenNewCode => '发送新验证码';
+
+  @override
+  String get setDeleteAccountWebScreenChangeNumber => '更改号码';
+
+  @override
+  String setDeleteAccountWebScreenSignedInAs(String phone) {
+    return '您已以 $phone 登录。';
+  }
+
+  @override
+  String get setDeleteAccountWebScreenActiveRide => '您有一个进行中的行程。行程结束后才能删除账户。';
+
+  @override
+  String get setDeleteAccountWebScreenDeleteMine => '删除我的账户';
+
+  @override
+  String get setDeleteAccountWebScreenKeepMine => '保留我的账户';
+
+  @override
+  String get setDeleteAccountWebScreenReceived => '已收到申请';
+
+  @override
+  String get setDeleteAccountWebScreenDeleted => '您的账户已删除';
+
+  @override
+  String setDeleteAccountWebScreenDeletedOn(String date) {
+    return '您的 GET.ride 账户将于 $date 删除。我们已在所有设备上将其退出登录。改变主意了？在此之前重新登录 GET.ride，申请即会取消。';
+  }
+
+  @override
+  String setDeleteAccountWebScreenThankYou(String days) {
+    return '感谢您使用 GET.ride。您的个人资料将在 $days后清除，详情如下。';
+  }
+
+  @override
+  String get mTripsScreenTitle => '行程';
+
+  @override
+  String get mTripsScreenScheduledTab => '预约';
+
+  @override
+  String get mCancelledCountdownClosing => '即将关闭';
+
+  @override
+  String mCancelledCountdownIn(String label, String seconds) {
+    return '$seconds 秒后$label';
+  }
+
+  @override
+  String mPickupGuideCardTitle(String door) {
+    return '如何在 $door 找到您的司机';
+  }
+
+  @override
+  String mPickupGuideCardStep(String n) {
+    return '$n 个附照片的步骤';
+  }
+
+  @override
+  String mPickupGuideCardSteps(String n) {
+    return '$n 个附照片的步骤';
+  }
+
+  @override
+  String get mPickupGuideCardClose => '关闭';
+
+  @override
+  String get mPickupGuideCardDone => '完成';
+
+  @override
+  String get mDriverCodeSheetLabel => '司机代码';
+
+  @override
+  String get mDriverCodeSheetHelper => '对方的 My Ride 代码（8 个字符）或 GET.me 链接';
+
+  @override
+  String get mDriverCodeSheetScan => '扫描对方的 QR 码';
+
+  @override
+  String mCityCancelPartsFeeNoteCourier(String fee) {
+    return '您的快递员已在取件地点：现在取消需支付 $fee，将加到您的下一个请求中。';
+  }
+
+  @override
+  String mCityCancelPartsFeeNoteDriver(String fee) {
+    return '您的司机已在上车地点：现在取消需支付 $fee，将加到您的下一个请求中。';
+  }
+
+  @override
+  String mCityCancelPartsFeeNote(String fee) {
+    return '现在取消需支付 $fee，从 GET.wallet 付给您的司机（或加到您的下一趟行程）。“司机没有移动”和“车辆不符”始终免费。';
+  }
+
+  @override
+  String get mCityCancelPartsNoShowTitle => '乘客没来？';
+
+  @override
+  String get mCityCancelPartsNoShowBody => '行程将以乘客未到结束。';
+
+  @override
+  String mCityCancelPartsNoShowBodyFee(String fee) {
+    return '行程将以乘客未到结束。乘客需支付 $fee 的未到费，扣除佣金后付给您。';
+  }
+
+  @override
+  String get mCityCancelPartsKeepWaiting => '继续等候';
+
+  @override
+  String get mCityCancelPartsEndNoShow => '以乘客未到结束';
+
+  @override
+  String mCityCancelPartsWaitingFor(String name) {
+    return '正在等候$name';
+  }
+
+  @override
+  String mCityCancelPartsUnlocksIn(String time) {
+    return '“乘客没来”将在 $time 后解锁';
+  }
+
+  @override
+  String get mCityCancelPartsCanEnd => '您可以以乘客未到结束行程';
+
+  @override
+  String get mCityCancelPartsRiderDidntCome => '乘客没来';
+
+  @override
+  String mCityCancelPartsPausedUntil(String rate, String time) {
+    return '$rate 出价已暂停至 $time。';
+  }
+
+  @override
+  String mWelcomeBackSheetFor(String name) {
+    return '为$name';
+  }
+
+  @override
+  String get mWelcomeBackSheetContinue => '继续预订';
+
+  @override
+  String get mWelcomeBackSheetStartOver => '重新开始';
+
+  @override
+  String get mWelcomeBackSheetFareNote => '继续时会重新核算车费。';
+
+  @override
+  String get mWelcomeBackSheetVehicleNote => '无论如何，它都会保留在“我的车辆”中。';
+
+  @override
+  String get mWelcomeBackSheetPricesNote => '继续时会重新核算价格。';
+
+  @override
+  String get mWelcomeBackSheetTitle => '欢迎回来';
+
+  @override
+  String get mWelcomeBackSheetPickup => '上车地点';
+
+  @override
+  String get mWelcomeBackSheetOneStop => '途中 1 个停靠点';
+
+  @override
+  String mWelcomeBackSheetStops(String n) {
+    return '途中 $n 个停靠点';
+  }
+
+  @override
+  String get mWelcomeBackSheetDestination => '目的地';
+
+  @override
+  String mUnavailableSheetPickUpWhereIn(String region) {
+    return 'GET.ride 目前不在 $region 接载乘客。';
+  }
+
+  @override
+  String get mUnavailableSheetPickUpThere => 'GET.ride 目前不在该处接载乘客。';
+
+  @override
+  String mUnavailableSheetDropOffIn(String region) {
+    return 'GET.ride 目前不提供在 $region 下车的服务。';
+  }
+
+  @override
+  String get mUnavailableSheetDropOffThere => 'GET.ride 目前不提供在该处下车的服务。';
+
+  @override
+  String mUnavailableSheetPausedIn(String region) {
+    return 'GET.ride 目前在 $region 暂停服务。';
+  }
+
+  @override
+  String get mUnavailableSheetPausedThere => 'GET.ride 目前在该处暂停服务。';
+
+  @override
+  String mUnavailableSheetOutsideIn(String region) {
+    return 'GET.ride 尚未在 $region 的该区域运营。';
+  }
+
+  @override
+  String get mUnavailableSheetNoPickupYet => '我们尚未在该处提供接载服务。';
+
+  @override
+  String get mUnavailableSheetNoGoYet => '我们尚未开通该地点。';
+
+  @override
+  String get mUnavailableSheetTryStop => '请尝试移除或更改停靠点。';
+
+  @override
+  String get mUnavailableSheetTryPickup => '请尝试更改上车地点。';
+
+  @override
+  String get mUnavailableSheetTryDestination => '请尝试更改目的地。';
+
+  @override
+  String mUnavailableSheetMessage(String why, String next) {
+    return '$why$next';
+  }
+
+  @override
+  String get mUnavailableSheetChangePickup => '更改上车地点';
+
+  @override
+  String get mUnavailableSheetRemoveStop => '移除停靠点';
+
+  @override
+  String get mUnavailableSheetChangeDestination => '更改目的地';
+
+  @override
+  String get mUnavailableSheetClose => '关闭';
+
+  @override
+  String get mUnavailableSheetTitle => '抱歉，GET.ride 目前无法使用';
+
+  @override
+  String get mTripHistoryViewRateRider => '为乘客评分';
+
+  @override
+  String get mTripHistoryViewLoadError => '无法加载您的行程';
+
+  @override
+  String get mTripHistoryViewTryAgain => '重试';
+
+  @override
+  String get mTripHistoryViewNoTrips => '暂无行程';
+
+  @override
+  String mTripHistoryViewNoFilteredTrips(String filter) {
+    return '没有$filter的行程';
+  }
+
+  @override
+  String get mTripHistoryViewDriverEmpty => '您驾驶的行程会显示在这里。';
+
+  @override
+  String get mTripHistoryViewRiderEmpty => '您预订的行程会显示在这里。';
+
+  @override
+  String get mTripHistoryViewLoadMore => '加载更多';
+
+  @override
+  String mTripHistoryViewTo(String place) {
+    return '至 $place';
+  }
+
+  @override
+  String get mTripHistoryViewNotCharged => '未收费';
+
+  @override
+  String mTripHistoryViewPromo(String code, String amount) {
+    return '优惠 $code −$amount';
+  }
+
+  @override
+  String get mBookForSheetTitle => '谁乘车？';
+
+  @override
+  String get mBookForSheetIntro => '司机会与对方会面并致电。您可以在这里跟踪行程。';
+
+  @override
+  String get mBookForSheetFamily => '您的 Family';
+
+  @override
+  String get mBookForSheetAdult => '有成人陪同乘车';
+
+  @override
+  String mBookForSheetTooYoung(String name) {
+    return '$name年龄太小，不能单独乘车。';
+  }
+
+  @override
+  String get mBookForSheetPickupCode => '司机会核对您在应用中收到的 4 位数上车码。';
+
+  @override
+  String get mBookForSheetContacts => '从通讯录中选择';
+
+  @override
+  String get mBookForSheetNoPhone => '该联系人没有电话号码。';
+
+  @override
+  String get mBookForSheetContactsError => '无法打开您的通讯录。请重试。';
+
+  @override
+  String get mBookForSheetName => '乘客姓名';
+
+  @override
+  String get mBookForSheetPhone => '乘客电话';
+
+  @override
+  String get mBookForSheetDone => '完成';
+
+  @override
+  String get mRiderLivenessFlowPending => '您的实时自拍正在审核中。获批后即可继续。';
+
+  @override
+  String get mRiderLivenessFlowTitle => '拍摄实时自拍';
+
+  @override
+  String get mRiderLivenessFlowBody => '您的个人资料需要一张新的实时自拍才能继续。只需几秒钟，之后会交由审核员验证。';
+
+  @override
+  String get mRiderLivenessFlowNotNow => '暂不';
+
+  @override
+  String get mRiderLivenessFlowTake => '自拍';
+
+  @override
+  String get mRiderLivenessFlowSendError => '无法发送您的自拍。请重试。';
+
+  @override
+  String get mRiderLivenessFlowThanks => '谢谢 — 您的自拍正在审核中。获批后即可继续。';
+
+  @override
+  String mDriverCardPlate(String plate) {
+    return '车牌号 $plate';
+  }
+
+  @override
+  String get mDriverCardYourDriver => '您的司机';
+
+  @override
+  String mDriverCardRated(String rating) {
+    return '评分 $rating（满分 5）';
+  }
+
+  @override
+  String get mRouteCheckAlerted => '我们已通知您的紧急联系人和 GET.ride 客服。';
+
+  @override
+  String get mRouteCheckOk => '我没事';
+
+  @override
+  String get mRouteCheckSos => 'SOS';
+
+  @override
+  String mRouteCheckNoAnswer(String seconds) {
+    return '$seconds 秒内无回应：我们将通知您的紧急联系人和客服。';
+  }
+
+  @override
+  String get mVoiceProtectionControllerMicOff => '麦克风权限已关闭，因此此行程未录音。';
+
+  @override
+  String get mVoiceProtectionControllerStartFailed => '无法开始行程录音。';
+
+  @override
+  String get mWebBuildGateUpdated => 'GET.ride 已更新';
+
+  @override
+  String get mWebBuildGateReloadHint => '请重新加载此页面以获取最新版本。';
+
+  @override
+  String get mWebBuildGateLater => '稍后';
+
+  @override
+  String get mWebBuildGateReload => '重新加载';
+
+  @override
+  String get mMapPlacePickerFinding => '正在查找地址…';
+
+  @override
+  String get mMapPlacePickerNoFix => '无法找到您的位置。请开启定位后重试。';
+
+  @override
+  String get mMapPlacePickerBack => '返回';
+
+  @override
+  String get mMapPlacePickerThisPlace => '此地点';
+
+  @override
+  String get mMapPlacePickerChooseEntrance => '选择入口';
+
+  @override
+  String get mMapPlacePickerDone => '完成';
+
+  @override
+  String get mMapPlacePickerUseMyLocation => '使用我的位置';
+
+  @override
+  String get mLiveRideMapRecenter => '重新居中';
+
+  @override
+  String get mLiveRideMapFollowCar => '跟随车辆';
+
+  @override
+  String get mLiveRideMapPassengerHere => '乘客在这里';
+
+  @override
+  String get mLiveRideMapPassenger => '乘客';
+
+  @override
+  String get mHirePartsAskMoreTime => '请乘客延长时间';
+
+  @override
+  String mHirePartsLonger(String time) {
+    return '包车时间延长 $time。';
+  }
+
+  @override
+  String get mHirePartsAsked => '已发出请求。乘客已收到通知，并会在应用中回复。';
+
+  @override
+  String mHirePartsTimeUsed(String time) {
+    return '已用时间：$time';
+  }
+
+  @override
+  String mHirePartsEndsAt(String time) {
+    return '$time 结束';
+  }
+
+  @override
+  String get mHirePartsTimeUp => '预订时间已到。';
+
+  @override
+  String get mHirePartsNearlyUp => '包车时间即将结束。';
+
+  @override
+  String get mHirePartsClockStarts => '开始行程时开始计时。';
+
+  @override
+  String mHirePartsKmIncluded(String km, String rate) {
+    return '含 $km 公里，之后每公里 $rate';
+  }
+
+  @override
+  String mHirePartsWaitingRider(String time) {
+    return '正在等待乘客回复是否延长 $time。';
+  }
+
+  @override
+  String mHirePartsRiderAsked(String time) {
+    return '乘客要求延长 $time。';
+  }
+
+  @override
+  String get mHirePartsAskExtend => '申请延长';
+
+  @override
+  String get mHirePartsEndHire => '结束包车';
+
+  @override
+  String get mHirePartsEndTitle => '结束包车';
+
+  @override
+  String mHirePartsKmAreIncluded(String km) {
+    return '含 $km 公里。超出部分将加到价格中。';
+  }
+
+  @override
+  String get mHirePartsKmDriven => '此次包车行驶的公里数';
+
+  @override
+  String get mHirePartsMeasured => '由应用测量';
+
+  @override
+  String get mHirePartsKm => '公里';
+
+  @override
+  String get mHirePartsCancel => '取消';
+
+  @override
+  String get mHirePartsTakeHire => '接按小时包车';
+
+  @override
+  String get mHirePartsTakeHireHint => '乘客按小时以固定价格包下您和您的车。在时间结束前您须一直陪同。';
+
+  @override
+  String get mMultiHirePartsOneDay => '1 天';
+
+  @override
+  String mMultiHirePartsDays(String n) {
+    return '$n 天';
+  }
+
+  @override
+  String mMultiHirePartsOneWeekDays(String days) {
+    return '1 周，$days 天';
+  }
+
+  @override
+  String mMultiHirePartsWeeksDays(String n, String days) {
+    return '$n 周，$days 天';
+  }
+
+  @override
+  String mMultiHirePartsOneMonthDays(String days) {
+    return '1 个月，$days 天';
+  }
+
+  @override
+  String mMultiHirePartsMonthsDays(String n, String days) {
+    return '$n 个月，$days 天';
+  }
+
+  @override
+  String mMultiHirePartsHoursADay(String hours) {
+    return '每天 $hours';
+  }
+
+  @override
+  String mMultiHirePartsKmADay(String km) {
+    return '每天 $km 公里';
+  }
+
+  @override
+  String get mMultiHirePartsOvernight => '含过夜';
+
+  @override
+  String mMultiHirePartsKmAWeek(String km) {
+    return '每周 $km 公里';
+  }
+
+  @override
+  String mMultiHirePartsKmAMonth(String km) {
+    return '每月 $km 公里';
+  }
+
+  @override
+  String mMultiHirePartsMoreDays(String n, String date) {
+    return '及另外 $n 天，至 $date';
+  }
+
+  @override
+  String mMultiHirePartsFrom(String place) {
+    return '从 $place';
+  }
+
+  @override
+  String get mMultiHirePartsFromPickup => '从上车地点';
+
+  @override
+  String mMultiHirePartsTo(String place) {
+    return '至 $place';
+  }
+
+  @override
+  String mMultiHirePartsTaken(String date) {
+    return '从 $date 起每天都由您接。已通知乘客。';
+  }
+
+  @override
+  String get mMultiHirePartsTakeEveryDay => '接下每一天';
+
+  @override
+  String mCourierPartsParcel(String size) {
+    return '包裹 $size';
+  }
+
+  @override
+  String get mCourierPartsEnterCode => '输入确认码';
+
+  @override
+  String get mCourierPartsAskRecipient => '请向收件人索取 4 位数确认码。确认无误后再交付包裹。';
+
+  @override
+  String get mCourierPartsCancel => '取消';
+
+  @override
+  String get mCourierPartsConfirm => '确认';
+
+  @override
+  String get mFreightPartsClosedBody => '封闭车厢';
+
+  @override
+  String mFreightPartsDeclaredValue(String amount) {
+    return '申报价值 $amount';
+  }
+
+  @override
+  String get mFreightPartsPhotoLocked => '接单后即可查看照片。';
+
+  @override
+  String get mFreightPartsPhotoTap => '点击照片可放大查看。';
+
+  @override
+  String mFreightPartsWaiting(String time) {
+    return '已等候 $time';
+  }
+
+  @override
+  String mFreightPartsSoFar(String rule, String fee) {
+    return '$rule · 目前 $fee';
+  }
+
+  @override
+  String get mFreightPartsCameraError => '无法打开相机。请在“设置”中检查 GET.ride 是否获准使用相机。';
+
+  @override
+  String get mFreightPartsPhotoAdded => '照片已添加。';
+
+  @override
+  String get mFreightPartsAskCancelTitle => '请发件人取消？';
+
+  @override
+  String mFreightPartsAskCancelParcel(String minutes) {
+    return '包裹已在车上，因此由发件人决定。如果对方在 $minutes 分钟内未回复，请求将被取消。';
+  }
+
+  @override
+  String mFreightPartsAskCancelGoods(String minutes) {
+    return '货物已在车上，因此由发件人决定。如果对方在 $minutes 分钟内未回复，请求将被取消。';
+  }
+
+  @override
+  String get mFreightPartsKeepTrip => '保留行程';
+
+  @override
+  String get mFreightPartsAskToCancel => '申请取消';
+
+  @override
+  String get mFreightPartsSenderAsked => '已询问发件人。';
+
+  @override
+  String mFreightPartsAgain(String label) {
+    return '$label（再次）';
+  }
+
+  @override
+  String mFreightPartsWaitingFee(String minutes, String fee) {
+    return '等候 $minutes 分钟：车费 + $fee';
+  }
+
+  @override
+  String get mFreightPartsPickupPhoto => '拍摄取件照片';
+
+  @override
+  String get mFreightPartsDropoffPhoto => '拍摄送达照片';
+
+  @override
+  String get mFreightPartsCancelAsked => '正在等待发件人回复您的取消请求。';
+
+  @override
+  String get mFreightPartsAskSenderCancel => '请发件人取消';
+
+  @override
+  String mCityExtrasPartsTippedAll(String name, String amount) {
+    return '$name给了 $amount 小费（全部归您）。';
+  }
+
+  @override
+  String mCityExtrasPartsTippedNet(String name, String amount, String net) {
+    return '$name给了 $amount 小费（扣除佣金后 $net）。';
+  }
+
+  @override
+  String mCityExtrasPartsRiderTippedAll(String amount) {
+    return '您的乘客给了 $amount 小费（全部归您）。';
+  }
+
+  @override
+  String mCityExtrasPartsRiderTippedNet(String amount, String net) {
+    return '您的乘客给了 $amount 小费（扣除佣金后 $net）。';
+  }
+
+  @override
+  String get mCityExtrasPartsCashTip => '收到现金小费（仅计入您的收入）';
+
+  @override
+  String get mCityExtrasPartsHowMuch => '金额（选填）';
+
+  @override
+  String get mCityExtrasPartsOnlyYou => '仅您可见';
+
+  @override
+  String get mCityExtrasPartsSave => '保存';
+
+  @override
+  String get wPdfActionsShare => '分享';
+
+  @override
+  String get wPdfActionsShareSubtitle => '通过 WhatsApp、电邮或其他应用发送';
+
+  @override
+  String get wPdfActionsDownload => '下载';
+
+  @override
+  String get wPdfActionsDownloadSubtitle => '保存到此设备';
+
+  @override
+  String wPdfActionsSaved(String filename) {
+    return '已保存 $filename';
+  }
+
+  @override
+  String get wChatPhotoTakePhoto => '拍照';
+
+  @override
+  String get wChatPhotoChooseFromGallery => '从相册中选择';
+
+  @override
+  String get wChatPhotoAddCaption => '添加说明';
+
+  @override
+  String get wChatPhotoSendPhoto => '发送照片';
+
+  @override
+  String get wChatPhotoTitle => '照片';
+
+  @override
+  String get wTollBoothsTitle => '沿途收费站';
+
+  @override
+  String get wTollBoothsBadge => '收费';
+
+  @override
+  String wTollBoothsPlaza(String number) {
+    return '收费站 $number';
+  }
+
+  @override
+  String wTollBoothsEst(String amount) {
+    return '预估 $amount';
+  }
+
+  @override
+  String get wTollBoothsTotal => '预估过路费总额';
+
+  @override
+  String get wPermissionsNoticeTitle => 'GET.ride 向您的手机申请的权限';
+
+  @override
+  String get wPermissionsNoticeIntro =>
+      '应用首次需要时，您的手机会逐项询问您。您可以随时在手机的“设置”中更改。点击任一项，即可了解其用途、谁能看到以及何时运行。';
+
+  @override
+  String get wPermissionsNoticeDriverMode => '司机模式';
+
+  @override
+  String get wPermissionsNoticeNewsOffers => '向我发送新闻和优惠';
+
+  @override
+  String get wPermissionsNoticeNewsOffersSubtitle =>
+      '不定期的公告与促销，通过通知和短信发送。可随时在 设置 > 通知 > 新闻和优惠 中更改，或回复 STOP 至促销短信。';
+
+  @override
+  String get wPermissionsNoticeOk => '确定';
+
+  @override
+  String get wLiveSelfieGateTitle => '请先拍摄实时自拍';
+
+  @override
+  String get wLiveSelfieGateBody =>
+      '此文件上有您的照片，因此我们会将其与实时自拍比对。请将手机举至与眼睛齐平；完成两个动作后，当您直视相机时即会拍照。';
+
+  @override
+  String get wLiveSelfieGateCancel => '取消';
+
+  @override
+  String get wLiveSelfieGateTake => '自拍';
+
+  @override
+  String get wMapRecenterMyLocation => '我的位置';
+
+  @override
+  String get wMapRecenterPointNorth => '指向北方';
+
+  @override
+  String get wMapRecenterShowWholeRoute => '显示完整路线';
+
+  @override
+  String get wMapTrafficHide => '隐藏路况';
+
+  @override
+  String get wMapTrafficShow => '显示路况';
+
+  @override
+  String get wMapCreditOpen => '地图版权信息';
+
+  @override
+  String get wMapCreditClose => '关闭地图版权信息';
+
+  @override
+  String get wIdAutoCheckPanelChecking => '正在核查您的证件';
+
+  @override
+  String get wIdAutoCheckPanelFilledFromId => '您的姓名、出生日期、性别和地址已根据证件自动填写。';
+
+  @override
+  String get wIdAutoCheckPanelPassed => '已通过';
+
+  @override
+  String get wIdAutoCheckPanelNotPassed => '未通过';
+
+  @override
+  String wDialCountryPickerSemantics(String dialCode, String country) {
+    return '国家代码 $dialCode，$country';
+  }
+
+  @override
+  String get wDialCountryPickerSearch => '搜索国家或区号';
+
+  @override
+  String get wDialCountryPickerNoneFound => '未找到国家';
+
+  @override
+  String get wCancelRequestPromptTitle => '取消此行程？';
+
+  @override
+  String get wCancelRequestPromptDecline => '拒绝';
+
+  @override
+  String get wCancelRequestPromptApprove => '同意';
+
+  @override
+  String get wAppNoticeClose => '关闭';
+
+  @override
+  String get wAppNoticeOk => '确定';
+
+  @override
+  String get wAppNoticeClosesByItself => '将自动关闭';
+
+  @override
+  String get wAppIconChangedTitle => '应用图标已更新';
+
+  @override
+  String get wAppIconChangedBody => '团队已更新应用图标。尽情享受新外观吧！';
+
+  @override
+  String get wAppIconChangedContinue => '继续';
+
+  @override
+  String get wPermitViewsViewPermit => '查看准证';
+
+  @override
+  String get wPermitViewsClose => '关闭';
+
+  @override
+  String wPlateChipSemantics(String plate) {
+    return '车牌号 $plate';
+  }
+
+  @override
+  String wPlateChipRatedStars(String rating) {
+    return '评分 $rating 星';
+  }
+
+  @override
+  String get wNotificationsOffBannerTitle => '通知已关闭';
+
+  @override
+  String get wNotificationsOffBannerText => '通知已关闭。GET.ride 关闭时，您将听不到来电或新行程提示。';
+
+  @override
+  String get wNotificationsOffBannerOpenSettings => '打开设置';
+
+  @override
+  String get wSideMenuHostCloseMenu => '关闭菜单';
+
+  @override
+  String get wSideMenuHostMenu => '菜单';
+
+  @override
+  String get wSideMenuTilesComingSoonTitle => '即将推出';
+
+  @override
+  String get wSideMenuTilesComingSoonBody => '此功能暂未开放。';
+
+  @override
+  String get wSideMenuTilesOk => '确定';
+
+  @override
+  String get wSideMenuTilesNeedsVehicle => '需要一辆使用中的车辆';
+
+  @override
+  String get wSideMenuTilesSoon => '即将推出';
+
+  @override
+  String get wSideMenuTilesNew => '新';
+
+  @override
+  String get wSideMenuTeksiEv => '预订 TEKSI EV';
+
+  @override
+  String get wSideMenuCity => '市内';
+
+  @override
+  String get wSideMenuRequestHistory => '请求记录';
+
+  @override
+  String get wSideMenuScheduledRides => '稍后叫车';
+
+  @override
+  String get wSideMenuMyRide => 'My Ride';
+
+  @override
+  String get wSideMenuMyQr => 'My QR';
+
+  @override
+  String get wSideMenuFamily => 'Family';
+
+  @override
+  String get wSideMenuFreight => '货运';
+
+  @override
+  String get wSideMenuCourier => '快递';
+
+  @override
+  String get wSideMenuBuySell => '买卖';
+
+  @override
+  String get wSideMenuGrocery => '生鲜杂货';
+
+  @override
+  String get wSideMenuCityToCity => 'City to City';
+
+  @override
+  String get wSideMenuFood => '美食';
+
+  @override
+  String get wSideMenuPharmacy => '药房';
+
+  @override
+  String get wSideMenuShopping => '购物';
+
+  @override
+  String get wSideMenuMall => '商场';
+
+  @override
+  String get wSideMenuFinance => '金融';
+
+  @override
+  String get wSideMenuBillsPrepaid => '账单与预付';
+
+  @override
+  String get wSideMenuDineOut => '外出用餐';
+
+  @override
+  String get wSideMenuMart => '超市';
+
+  @override
+  String get wSideMenuExpress => '快送';
+
+  @override
+  String get wSideMenuHotel => '酒店';
+
+  @override
+  String get wSideMenuGift => '礼品';
+
+  @override
+  String get wSideMenuLoan => '贷款';
+
+  @override
+  String get wSideMenuPayLater => '先买后付';
+
+  @override
+  String get wSideMenuInsurance => '保险';
+
+  @override
+  String get wSideMenuWallet => '钱包';
+
+  @override
+  String get wSideMenuApprover => '审批';
+
+  @override
+  String get wSideMenuMyTeam => '我的团队';
+
+  @override
+  String get wSideMenuTeamLocation => '团队位置';
+
+  @override
+  String get wSideMenuNotifications => '通知';
+
+  @override
+  String get wSideMenuSafety => '安全';
+
+  @override
+  String get wSideMenuSettings => '设置';
+
+  @override
+  String get wSideMenuUserGuide => '用户指南';
+
+  @override
+  String get wSideMenuHelpAssistant => '帮助助手';
+
+  @override
+  String get wSideMenuSupport => '客服支持';
+
+  @override
+  String get wSideMenuEmergencyContacts => '紧急联系人';
+
+  @override
+  String get wSideMenuInviteFriends => '邀请好友';
+
+  @override
+  String get wSideMenuLogout => '退出登录';
+
+  @override
+  String get wSideMenuDashboard => '仪表板';
+
+  @override
+  String get wSideMenuMygig => 'myGiG';
+
+  @override
+  String get wSideMenuMygigScheduled => '预约 myGiG';
+
+  @override
+  String get wSideMenuMygigHotspots => 'myGiG 热点';
+
+  @override
+  String get wSideMenuMyRideCode => 'My Ride 代码';
+
+  @override
+  String get wSideMenuEarnings => '收入';
+
+  @override
+  String get wSideMenuTelematics => '车载信息';
+
+  @override
+  String get wSideMenuTripHistory => '行程记录';
+
+  @override
+  String get wSideMenuScheduledRidesPartner => '预约行程';
+
+  @override
+  String get wSideMenuVehicle => '车辆';
+
+  @override
+  String get wSideMenuServices => '服务';
+
+  @override
+  String get wSideMenuMyPermit => '我的准证';
+
+  @override
+  String get wSideMenuStandGroups => '德士站群组';
+
+  @override
+  String get wSideMenuVehicleInformation => '车辆信息';
+
+  @override
+  String get wSideMenuDocuments => '文件';
+
+  @override
+  String get wSideMenuSignOut => '退出登录';
+
+  @override
+  String get wSideMenuRide => '叫车';
+
+  @override
+  String get wSideMenuTrips => '行程';
+
+  @override
+  String get wSideMenuDrive => '驾驶';
+
+  @override
+  String get wSideMenuAccount => '账户';
+
+  @override
+  String get wSideMenuPartnerModeButton => '伙伴模式';
+
+  @override
+  String get wSideMenuPassengerModeButton => '乘客模式';
+
+  @override
+  String get kGateSnapOther => '其他';
+
+  @override
+  String get kRideCallYourDriver => '您的司机';
+
+  @override
+  String get kRideCallYourPassenger => '您的乘客';
+
+  @override
+  String kRideCallRideTo(String place) {
+    return '前往 $place';
+  }
+
+  @override
+  String get kRideCallAlreadyOnCall => '此行程已有通话在进行中。';
+
+  @override
+  String get kRideCallOnlyDuringRide => '仅在行程中可以通话。';
+
+  @override
+  String get kRideCallCouldNotPlace => '无法拨打电话。请检查网络连接后重试。';
+
+  @override
+  String get kRiderRatingTripOne => '1 次行程';
+
+  @override
+  String kRiderRatingTripsMany(String count) {
+    return '$count 次行程';
+  }
+
+  @override
+  String get kRiderRatingNoRatings => '暂无评分';
+
+  @override
+  String kRiderRatingFromOne(String rating) {
+    return '$rating（1 个评分）';
+  }
+
+  @override
+  String kRiderRatingFromMany(String rating, String count) {
+    return '$rating（$count 个评分）';
+  }
+
+  @override
+  String get kRiderRatingTooLate => '此行程已超过评分时限。';
+
+  @override
+  String get kRiderRatingNotFinished => '行程结束后才能为乘客评分。';
+
+  @override
+  String get kRiderRatingSendFailed => '无法提交评分。请检查网络连接后重试。';
+
+  @override
+  String get kSearchStageSearchingTitle => '正在寻找司机';
+
+  @override
+  String get kSearchStageSearchingSubtitle => '所有司机均已验证';
+
+  @override
+  String get kSearchStageOfferingTitle => '正在发出您的出价';
+
+  @override
+  String get kSearchStageOfferingSubtitle => '附近的司机可以看到您的价格';
+
+  @override
+  String get kSearchStageWaitingTitle => '正在等待回应';
+
+  @override
+  String get kSearchStageWaitingSubtitle => '由您选择司机';
+
+  @override
+  String get kSearchStageFurtherTitle => '正在扩大搜索';
+
+  @override
+  String get kSearchStageFurtherSubtitle => '正在扩大搜索范围';
+
+  @override
+  String get kSearchStageSendingTitle => '正在发送您的请求';
+
+  @override
+  String get kSearchStageSendingSubtitle => '附近的司机可以看到您的行程';
+
+  @override
+  String get kTripStartWrongCode => '行程代码不正确。请让乘客在其应用中核对。';
+
+  @override
+  String kTripStartTooManyTries(String minutes) {
+    return '错误次数过多。请在 $minutes 分钟后重试，或请乘客联系客服。';
+  }
+
+  @override
+  String get kPartnerDocCheckNotUploaded => '未上传';
+
+  @override
+  String get kPartnerDocCheckRejected => '已拒绝';
+
+  @override
+  String get kPartnerDocCheckExpired => '已过期';
+
+  @override
+  String kPartnerDocCheckMore(String count) {
+    return '• 另有 $count 项';
+  }
+
+  @override
+  String kReferralMessage(String code, String link) {
+    return '和我一起用 GET.ride！\n\n使用我的推荐码 $code 注册，我们双方都能获得 GET.coin 奖励，可用于乘车。\n\n$link';
+  }
+
+  @override
+  String get kReferralInvitedToRide => '您受邀乘车';
+
+  @override
+  String kReferralNameInviting(String name) {
+    return '$name 邀请您乘车';
+  }
+
+  @override
+  String kReferralAppliedBonus(String coins) {
+    return '推荐码已使用。欢迎奖励：$coins 已加入您的 GET.coin。';
+  }
+
+  @override
+  String get kReferralApplied => '推荐码已使用。';
+
+  @override
+  String get kReferralNotFound => '找不到该推荐码。';
+
+  @override
+  String get kReferralOwnCode => '您不能使用自己的推荐码。';
+
+  @override
+  String get kReferralAlreadyApplied => '此账户已使用过推荐码。';
+
+  @override
+  String get kReferralOff => '推荐奖励目前已关闭。';
+
+  @override
+  String get kReferralNewOnly => '推荐码仅限新账户使用。';
+
+  @override
+  String get kReferralSignInAgain => '请重新登录以使用推荐码。';
+
+  @override
+  String get kReferralCouldNotApply => '无法使用该推荐码。';
+
+  @override
+  String kReferralBonusBoth(String friendCoins, String yourCoins) {
+    return '邀请好友：好友用您的推荐码注册后，好友获得 $friendCoins，您获得 $yourCoins。';
+  }
+
+  @override
+  String kReferralBonusFriend(String coins) {
+    return '邀请好友：好友用您的推荐码注册后可获得 $coins。';
+  }
+
+  @override
+  String kReferralBonusYou(String coins) {
+    return '邀请好友：好友用您的推荐码注册后，您可获得 $coins。';
+  }
+
+  @override
+  String kReferralSignupHint(String coins) {
+    return '受好友邀请？您可获得 $coins。';
+  }
+
+  @override
+  String kHourlyHireHours(String hours) {
+    return '$hours 小时';
+  }
+
+  @override
+  String kHourlyHireMinutes(String minutes) {
+    return '$minutes 分钟';
+  }
+
+  @override
+  String kHourlyHireHoursMinutes(String hours, String minutes) {
+    return '$hours 小时 $minutes 分钟';
+  }
+
+  @override
+  String kHourlyHireTitle(String hours) {
+    return '按小时包车 · $hours';
+  }
+
+  @override
+  String kHourlyHireRateLine(String rate, String km) {
+    return '$rate / 小时 · 含 $km 公里';
+  }
+
+  @override
+  String kHourlyHireTermsLine(String overtime, String extraKm) {
+    return '超时 $overtime / 小时，超出里程 $extraKm / 公里，含油费';
+  }
+
+  @override
+  String get kHourlyHireHire => '包车';
+
+  @override
+  String kHourlyHireDayHeading(String title, String day, String days) {
+    return '$title · 第 $day 天，共 $days 天';
+  }
+
+  @override
+  String kHourlyHireUsedOf(String used, String total) {
+    return '$used / $total';
+  }
+
+  @override
+  String kHourlyHireLine(String hours) {
+    return '按小时包车 $hours';
+  }
+
+  @override
+  String kHourlyHireSpan(String title, String start, String end) {
+    return '$title，$start 至 $end';
+  }
+
+  @override
+  String get kHourlyHireErrOff => '暂不提供按小时包车服务。';
+
+  @override
+  String get kHourlyHireErrServiceOff => '此车型在此地区不能按小时包车。请选择其他车型。';
+
+  @override
+  String get kHourlyHireErrNoRate => '此车型在此地区尚无按小时价格。请选择其他车型。';
+
+  @override
+  String get kHourlyHireErrHours => '请在显示的范围内选择小时数。';
+
+  @override
+  String get kHourlyHireErrCash => '按小时包车须在应用内付款。请选择 GET.wallet。';
+
+  @override
+  String get kHourlyHireErrNowOff => '按小时包车只能预约稍后的时间。';
+
+  @override
+  String get kHourlyHireErrLaterOff => '按小时包车不能预约稍后的时间。';
+
+  @override
+  String get kHourlyHireErrBusiness => '此包车不能记入企业账户。';
+
+  @override
+  String get kHourlyHireErrBalance => '请为 GET.wallet 充值：包车费用将被冻结，直到包车结束。';
+
+  @override
+  String get kHourlyHireErrExtendPending => '已有一个延时请求在等待答复。';
+
+  @override
+  String get kHourlyHireErrExtendGone => '此延时请求已有答复。';
+
+  @override
+  String get kHourlyHireErrExtendChoice => '请选择提供的其中一个时长。';
+
+  @override
+  String get kHourlyHireErrNotOn => '此包车未在进行中。';
+
+  @override
+  String get kHourlyHireErrKm => '请输入行驶的公里数（0 至 5000）。';
+
+  @override
+  String get kHourlyHireErrDriverOff => '请在偏好设置中开启“接按小时包车”，才能接按小时包车的订单。';
+
+  @override
+  String get kHourlyHireErrFixedFare => '按小时包车为固定价格。';
+
+  @override
+  String get kHourlyHireErrEndUse => '请使用“结束包车”来结束按小时包车。';
+
+  @override
+  String get kHourlyHireEarlyEndBooked => '提前结束仍需支付预订的小时数。';
+
+  @override
+  String kHourlyHireEarlyEndMinimum(String hours) {
+    return '提前结束按已用时数付费，至少 $hours。';
+  }
+
+  @override
+  String get kHourlyHireEarlyEndUsed => '提前结束按已用时数付费。';
+
+  @override
+  String get kMultiDayHireMon => '周一';
+
+  @override
+  String get kMultiDayHireTue => '周二';
+
+  @override
+  String get kMultiDayHireWed => '周三';
+
+  @override
+  String get kMultiDayHireThu => '周四';
+
+  @override
+  String get kMultiDayHireFri => '周五';
+
+  @override
+  String get kMultiDayHireSat => '周六';
+
+  @override
+  String get kMultiDayHireSun => '周日';
+
+  @override
+  String get kMultiDayHireDayOne => '1 天';
+
+  @override
+  String kMultiDayHireDaysMany(String count) {
+    return '$count 天';
+  }
+
+  @override
+  String get kMultiDayHireWeekOne => '1 周';
+
+  @override
+  String kMultiDayHireWeeksMany(String count) {
+    return '$count 周';
+  }
+
+  @override
+  String get kMultiDayHireMonthOne => '1 个月';
+
+  @override
+  String kMultiDayHireMonthsMany(String count) {
+    return '$count 个月';
+  }
+
+  @override
+  String kMultiDayHireLeadHours(String hours) {
+    return '请至少提前 $hours 小时预订。';
+  }
+
+  @override
+  String kMultiDayHireAheadDays(String days) {
+    return '最多可提前 $days 天预订。';
+  }
+
+  @override
+  String get kMultiDayHireMealAllowance => '餐费补贴';
+
+  @override
+  String get kMultiDayHireOvernightAllowance => '过夜补贴';
+
+  @override
+  String get kMultiDayHireStatusEachDay => '正在为每一天寻找司机';
+
+  @override
+  String get kMultiDayHireStatusEndingEarly => '提前结束（已通知）';
+
+  @override
+  String get kMultiDayHireStatusEveryDay => '正在为所有日子寻找司机';
+
+  @override
+  String get kMultiDayHireStatusConfirmed => '司机已确认';
+
+  @override
+  String get kMultiDayHireStatusOnTheGo => '进行中';
+
+  @override
+  String get kMultiDayHireStatusCompleted => '已完成';
+
+  @override
+  String get kMultiDayHireStatusCancelled => '已取消';
+
+  @override
+  String get kMultiDayHireStatusNoDriver => '未找到司机';
+
+  @override
+  String get kMultiDayHirePayBusiness => '按天记入企业账户';
+
+  @override
+  String kMultiDayHirePaid(String amount) {
+    return '已支付 $amount';
+  }
+
+  @override
+  String kMultiDayHireDepositPaidBalance(String deposit, String balance) {
+    return '已付订金 $deposit，第 1 天支付 $balance';
+  }
+
+  @override
+  String kMultiDayHireDepositPaidDaily(String deposit) {
+    return '已付订金 $deposit；余款在每天结束时支付';
+  }
+
+  @override
+  String kMultiDayHireDayOf(String day, String days) {
+    return '第 $day 天，共 $days 天';
+  }
+
+  @override
+  String kMultiDayHireSpan(
+    String length,
+    String date,
+    String time,
+    String hours,
+  ) {
+    return '$length，从 $date $time 起 · 每天 $hours';
+  }
+
+  @override
+  String kMultiDayHirePeriodSpan(
+    String length,
+    String date,
+    String time,
+    String weekdays,
+    String hours,
+  ) {
+    return '$length，从 $date $time 起 · $weekdays · 每天 $hours';
+  }
+
+  @override
+  String get kMultiDayHireNoDay => '无';
+
+  @override
+  String get kMultiDayHireEveryDay => '每天';
+
+  @override
+  String kMultiDayHireDayRange(String first, String last) {
+    return '$first至$last';
+  }
+
+  @override
+  String get kMultiDayHireLateDeposit => '之后订金将不予退还。';
+
+  @override
+  String kMultiDayHireLatePercent(String percent) {
+    return '之后将扣除价格的 $percent%。';
+  }
+
+  @override
+  String get kMultiDayHireLateFirstDay => '之后将收取第一天的费用。';
+
+  @override
+  String get kMultiDayHireErrDays => '请在显示的范围内选择天数。';
+
+  @override
+  String get kMultiDayHireErrPeriods => '请在显示的范围内选择周数或月数。';
+
+  @override
+  String get kMultiDayHireErrWeekdays => '请选择星期几，至少包含一个工作日。';
+
+  @override
+  String get kMultiDayHireErrDepositOff => '此包车须在预订时全额支付。';
+
+  @override
+  String get kMultiDayHireErrLead => '请选择较晚的第一天。';
+
+  @override
+  String get kMultiDayHireErrAhead => '请选择较早的第一天。';
+
+  @override
+  String get kMultiDayHireErrPay => '此包车须从 GET.wallet 支付，或记入企业账户。';
+
+  @override
+  String get kMultiDayHireErrPrepayOff => '不提供立即全额支付。请支付订金。';
+
+  @override
+  String get kMultiDayHireErrBookingLimit => '您预订的包车已达上限。';
+
+  @override
+  String get kMultiDayHireErrWholeBooking => '此包车须整单接受所有日子：请在包车卡片上接受。';
+
+  @override
+  String get kMultiDayHireErrBookingCancel => '请从预订中取消包车：所有日子将一并取消。';
+
+  @override
+  String kPartnerTypeRulesEnterYear(String type, String years) {
+    return '请输入车辆年份：$type 的车辆车龄不得超过 $years 年。';
+  }
+
+  @override
+  String kPartnerTypeRulesEnterYearIn(String type, String place, String years) {
+    return '请输入车辆年份：$place 的 $type 车辆车龄不得超过 $years 年。';
+  }
+
+  @override
+  String kPartnerTypeRulesTooOld(String type, String years, String age) {
+    return '$type 的车辆车龄不得超过 $years 年（此车车龄 $age）。';
+  }
+
+  @override
+  String kPartnerTypeRulesTooOldIn(
+    String type,
+    String place,
+    String years,
+    String age,
+  ) {
+    return '$place 的 $type 车辆车龄不得超过 $years 年（此车车龄 $age）。';
+  }
+
+  @override
+  String get kPartnerTypeRulesHailNotOffered =>
+      '此处不为您的 Partner Service 类型提供路边招车。请改用应用接网约车订单。';
+
+  @override
+  String kPromoCodesPercentOff(String percent) {
+    return '$percent% 折扣';
+  }
+
+  @override
+  String kPromoCodesPercentOffUpTo(String percent, String max) {
+    return '$percent% 折扣（最高 $max）';
+  }
+
+  @override
+  String kPromoCodesAmountOff(String amount) {
+    return '减 $amount';
+  }
+
+  @override
+  String get kPromoCodesNotValid => '此优惠码无效。';
+
+  @override
+  String get kPromoCodesNotActiveYet => '此优惠码尚未生效。';
+
+  @override
+  String get kPromoCodesExpired => '此优惠码已过期。';
+
+  @override
+  String get kPromoCodesRideType => '此优惠码不适用于此类行程。';
+
+  @override
+  String get kPromoCodesNotForYou => '您的账户无法使用此优惠码。';
+
+  @override
+  String get kPromoCodesFirstRideOnly => '此优惠码仅限首次行程使用。';
+
+  @override
+  String get kPromoCodesNotNow => '此优惠码目前无法使用。';
+
+  @override
+  String get kPromoCodesOutsideArea => '此优惠码不适用于此上车地点或下车地点。';
+
+  @override
+  String get kPromoCodesService => '此优惠码不适用于此服务。';
+
+  @override
+  String get kPromoCodesMinFare => '车费未达此优惠码的最低消费。';
+
+  @override
+  String get kPromoCodesUsedUp => '此优惠码已达使用上限。';
+
+  @override
+  String get kPromoCodesUsedByYou => '您已使用过此优惠码。';
+
+  @override
+  String get kPromoCodesRateLimited => '尝试次数过多。请稍等几分钟后重试。';
+
+  @override
+  String get kPromoCodesEndedEarly => '行程提前结束，因此未使用优惠。';
+
+  @override
+  String get kPromoCodesCantUse => '此优惠码不能用于此行程。';
+
+  @override
+  String kPromoCodesPayAbout(String amount) {
+    return '优惠后约需支付 $amount';
+  }
+
+  @override
+  String get kRiderAudioDriverLine => '音频保护已开启（乘客）';
+
+  @override
+  String kRiderAudioDays(String days) {
+    return '$days 天';
+  }
+
+  @override
+  String kRiderAudioHours(String hours) {
+    return '$hours 小时';
+  }
+
+  @override
+  String kRiderAudioSummary(String keep) {
+    return '行程中在您的手机上录音；保存 $keep，绝不在应用内播放；如您举报行程，客服可调取';
+  }
+
+  @override
+  String get kRiderAudioNotOffered => '此处不提供';
+
+  @override
+  String kRiderAudioConsent(String keep) {
+    return '开启后，从司机开始行程到行程结束，您的手机麦克风会录下行程。录音经过加密，在您的手机上保存 $keep，之后会被删除。您无法在应用内播放录音。只有在行程被举报给客服且客服人员要求时，录音才会发送给我们的团队。您的司机会看到音频保护已开启。';
+  }
+
+  @override
+  String get kRiderAudioPrivacyLine =>
+      '开启此功能即表示您同意依照隐私声明为音频保护处理个人数据，并告知您的司机行程正在录音。';
+
+  @override
+  String get kTripHandoverAnotherDriverNearby => '附近的另一位司机';
+
+  @override
+  String get kTripHandoverAnotherDriver => '另一位司机';
+
+  @override
+  String get kTripHandoverWaitingPassenger => '正在等待乘客同意';
+
+  @override
+  String get kTripHandoverAskingNearby => '正在询问附近的伙伴：先接受者接手';
+
+  @override
+  String get kTripHandoverWaitingPartner => '正在等待伙伴接受';
+
+  @override
+  String kTripHandoverWaitingFor(String name) {
+    return '正在等待 $name 接受';
+  }
+
+  @override
+  String get kTripHandoverAnotherTakingOver => '另一位伙伴正在接手行程';
+
+  @override
+  String kTripHandoverNameTakingOver(String name) {
+    return '$name 正在接手行程';
+  }
+
+  @override
+  String get kTripHandoverDeclinedRider => '乘客希望由您完成行程';
+
+  @override
+  String get kTripHandoverDeclinedDriver => '没有伙伴接手。请继续行程。';
+
+  @override
+  String get kTripHandoverWithdrew => '您已撤回';
+
+  @override
+  String get kTripHandoverExpired => '未及时获得回应。请继续行程。';
+
+  @override
+  String kTripHandoverShareAdded(String amount) {
+    return '$amount 已加入您的 GET.credit';
+  }
+
+  @override
+  String get kTripHandoverShareSome => '您将获得此行程净收入的一部分';
+
+  @override
+  String kTripHandoverSharePercent(String percent) {
+    return '您将获得此行程净收入的 $percent%';
+  }
+
+  @override
+  String get kTripHandoverOfferTitle => '有司机需要您接手一个行程';
+
+  @override
+  String kTripHandoverOfferTitleName(String name) {
+    return '$name 需要您接手一个行程';
+  }
+
+  @override
+  String kTripHandoverTerms(String fare, String percent) {
+    return '车费 $fare · 由您收取，并将净收入的 $percent% 转给对方';
+  }
+
+  @override
+  String kTripHandoverTermsName(String fare, String percent, String name) {
+    return '车费 $fare · 由您收取，并将净收入的 $percent% 转给 $name';
+  }
+
+  @override
+  String get kTripSafetyInCarTitle => '您在车上吗？';
+
+  @override
+  String get kTripSafetyInCarBody => '您的行程已开始，但您的手机似乎不在司机身边。';
+
+  @override
+  String get kTripSafetyInCarOk => '是的，我在车上';
+
+  @override
+  String get kTripSafetyApartTitle => '您还在行程中吗？';
+
+  @override
+  String get kTripSafetyApartBody => '您的手机和司机的手机似乎已经分开。';
+
+  @override
+  String get kTripSafetyApartOk => '我没事';
+
+  @override
+  String get kTripSafetyLostWaiting => '正在等待您的司机';
+
+  @override
+  String get kTripSafetyLostFound => '已找到';
+
+  @override
+  String get kTripSafetyLostNotFound => '未找到';
+
+  @override
+  String get kTripSafetyLostReturned => '已归还';
+
+  @override
+  String get kTripSafetyLostTooLate => '此行程已超过报告时限 — 请改为联系客服。';
+
+  @override
+  String get kTripSafetyLostTooMany => '您今天已多次报告此行程。如需更多帮助，请联系客服。';
+
+  @override
+  String get kTripSafetyLostOff => '目前无法报告遗失物品。';
+
+  @override
+  String get kTripSafetyLostDescribe => '请说明您遗留了什么物品。';
+
+  @override
+  String get kTripSafetyLostSendFailed => '无法提交报告。请检查网络连接后重试。';
+
+  @override
+  String get kTripSafetyOffRouteTitle => '您的车辆已偏离计划路线';
+
+  @override
+  String kTripSafetyOffRouteBodyOne(String metres) {
+    return '车辆已偏离路线 $metres 米达 1 分钟。一切正常吗？';
+  }
+
+  @override
+  String kTripSafetyOffRouteBodyMany(String metres, String minutes) {
+    return '车辆已偏离路线 $metres 米达 $minutes 分钟。一切正常吗？';
+  }
+
+  @override
+  String get kTripSafetyStoppedTitle => '您的车辆已停下';
+
+  @override
+  String get kTripSafetyStoppedBodyOne => '车辆已 1 分钟没有移动。一切正常吗？';
+
+  @override
+  String kTripSafetyStoppedBodyMany(String minutes) {
+    return '车辆已 $minutes 分钟没有移动。一切正常吗？';
+  }
+
+  @override
+  String get kTripSafetyShareAlways => '每次行程';
+
+  @override
+  String get kTripSafetyShareNight => '仅限夜间（晚上 10 点至早上 6 点）';
+
+  @override
+  String get kTripSafetyShareNever => '从不';
+
+  @override
+  String get kTripReceiptCommission => '佣金';
+
+  @override
+  String kTripReceiptCommissionRate(String rate) {
+    return '佣金（$rate%）';
+  }
+
+  @override
+  String get kTripReceiptBalancePaid => '已付余额';
+
+  @override
+  String get kTripReceiptTotal => '总计';
+
+  @override
+  String get kTripReceiptEndedEarly => '提前结束';
+
+  @override
+  String get kTripReceiptCompleted => '已完成';
+
+  @override
+  String get kTripReceiptCancelled => '已取消';
+
+  @override
+  String get kTripReceiptExpired => '已过期';
+
+  @override
+  String get kTripReceiptTolls => '过路费';
+
+  @override
+  String get kTripReceiptOtherCharges => '其他费用';
+
+  @override
+  String kTripReceiptOtherChargesNote(String note) {
+    return '其他费用（$note）';
+  }
+
+  @override
+  String get kTripReceiptPaidWithCoin => '已用 GET.coin 支付';
+
+  @override
+  String get kTripReceiptPromo => '优惠';
+
+  @override
+  String kTripReceiptPromoCode(String code) {
+    return '优惠码 $code';
+  }
+
+  @override
+  String get kTripReceiptPromoToWallet => '优惠（转入您的 GET.wallet）';
+
+  @override
+  String kTripReceiptPromoCodeToWallet(String code) {
+    return '优惠码 $code（转入您的 GET.wallet）';
+  }
+
+  @override
+  String get kTripReceiptPlusDiscount => 'GET.Plus 会员折扣';
+
+  @override
+  String get kTripReceiptPlusDiscountToWallet =>
+      'GET.Plus 会员折扣（转入您的 GET.wallet）';
+
+  @override
+  String get kTripReceiptPassenger => '乘客';
+
+  @override
+  String get kTripReceiptDriver => '司机';
+
+  @override
+  String get kTripReceiptBookingNo => '预订编号';
+
+  @override
+  String get kTripReceiptStatus => '状态';
+
+  @override
+  String get kTripReceiptDate => '日期';
+
+  @override
+  String get kTripReceiptService => '服务';
+
+  @override
+  String get kTripReceiptPickedUp => '上车时间';
+
+  @override
+  String get kTripReceiptDroppedOff => '下车时间';
+
+  @override
+  String get kTripReceiptTripTime => '行程时长';
+
+  @override
+  String get kTripReceiptDistance => '距离';
+
+  @override
+  String get kTripReceiptPlannedDistance => '计划距离';
+
+  @override
+  String get kTripReceiptVehicle => '车辆';
+
+  @override
+  String get kTripReceiptPayment => '付款';
+
+  @override
+  String get kTripReceiptReason => '原因';
+
+  @override
+  String get kTripReceiptTripFare => '行程车费';
+
+  @override
+  String get kTripReceiptWaitingCharge => '等候费';
+
+  @override
+  String kTripReceiptWaitingLine(String minutes, String free, String rate) {
+    return '等候 $minutes 分钟（$free 分钟免费），每分钟 $rate';
+  }
+
+  @override
+  String get kCityToCityStatusOpen => '等待出价';
+
+  @override
+  String get kCityToCityStatusOffered => '已有出价';
+
+  @override
+  String get kCityToCityStatusRequested => '等待司机';
+
+  @override
+  String get kCityToCityStatusBooked => '已预订';
+
+  @override
+  String get kCityToCityStatusDriverArriving => '司机正在前往';
+
+  @override
+  String get kCityToCityStatusOnTrip => '行程中';
+
+  @override
+  String get kCityToCityStatusCompleted => '已完成';
+
+  @override
+  String get kCityToCityStatusCancelled => '已取消';
+
+  @override
+  String get kCityToCityStatusExpired => '已过期';
+
+  @override
+  String get kCityToCityStatusDeclined => '已拒绝';
+
+  @override
+  String get kCityToCityLuggageNone => '无行李';
+
+  @override
+  String get kCityToCityLuggageSmall => '小型行李';
+
+  @override
+  String get kCityToCityLuggageSuitcases => '1 至 2 个行李箱';
+
+  @override
+  String get kCityToCityLuggageMany => '3 个以上行李箱';
+
+  @override
+  String get kCityToCityPayInApp => '应用内';
+
+  @override
+  String get kCityToCityPayCash => '现金';
+
+  @override
+  String get kCityToCityPayWayMix => '先用 GET.coin，再用 GET.wallet';
+
+  @override
+  String kCityToCityCancelFreeOneHour(String fee) {
+    return '出发前 1 小时之前可免费取消，之后收取 $fee。';
+  }
+
+  @override
+  String kCityToCityCancelFreeHours(String hours, String fee) {
+    return '出发前 $hours 小时之前可免费取消，之后收取 $fee。';
+  }
+
+  @override
+  String get kCityToCityCancelFreeAnyTime => '随时可免费取消。';
+
+  @override
+  String kCityToCityRoute(String from, String to) {
+    return '$from 至 $to';
+  }
+
+  @override
+  String get kCityToCityDriver => '司机';
+
+  @override
+  String get kCityToCityNewDriver => '新司机';
+
+  @override
+  String get kCityToCityTripOne => '1 次行程';
+
+  @override
+  String kCityToCityTripsMany(String count) {
+    return '$count 次行程';
+  }
+
+  @override
+  String kCityToCityRatingTripOne(String rating) {
+    return '$rating（1 次行程）';
+  }
+
+  @override
+  String kCityToCityRatingTripsMany(String rating, String count) {
+    return '$rating（$count 次行程）';
+  }
+
+  @override
+  String get kCityToCityYourFare => '您的车费';
+
+  @override
+  String kCityToCityCancelUntilOneHour(String time, String fee) {
+    return '出发前 1 小时（$time）之前可免费取消，之后收取 $fee。该费用归司机所有。';
+  }
+
+  @override
+  String kCityToCityCancelUntilHours(String hours, String time, String fee) {
+    return '出发前 $hours 小时（$time）之前可免费取消，之后收取 $fee。该费用归司机所有。';
+  }
+
+  @override
+  String kCityToCityFixedFareOf(String fare) {
+    return '此路线的固定车费为 $fare。';
+  }
+
+  @override
+  String kCityToCityFareBetween(String low, String high) {
+    return '您的车费必须在 $low 至 $high 之间。';
+  }
+
+  @override
+  String get kCityToCityLeaveOneHour => '出发时间须至少在 1 小时后。';
+
+  @override
+  String get kCityToCityBookAheadOneDay => '此路线最多可提前 1 天预订。';
+
+  @override
+  String kCityToCityBookAheadDays(String days) {
+    return '此路线最多可提前 $days 天预订。';
+  }
+
+  @override
+  String kCityToCityQuoteFixed(String fare) {
+    return '此路线固定车费 $fare';
+  }
+
+  @override
+  String kCityToCityQuoteCard(String fare) {
+    return '车费表建议 $fare';
+  }
+
+  @override
+  String kCityToCityQuoteCardAddOn(String fare, String addOn, String total) {
+    return '建议车费：车费表 $fare + City to City $addOn = $total';
+  }
+
+  @override
+  String kCityToCityDriversTake(String fare, String route) {
+    return '$route：司机接受 $fare。';
+  }
+
+  @override
+  String kCityToCityMostDriversAccept(String low, String high, String route) {
+    return '$route：大多数司机接受 $low 至 $high。';
+  }
+
+  @override
+  String kCityToCityLeaveAt(String date, String time) {
+    return '$date $time 出发';
+  }
+
+  @override
+  String kCityToCityFlexible(String from, String to) {
+    return '弹性时间，$from 至 $to';
+  }
+
+  @override
+  String get kCityToCityExactTime => '指定时间';
+
+  @override
+  String get kCityToCityCarLineOne => '包整车，1 位乘客';
+
+  @override
+  String kCityToCityCarLineMany(String count) {
+    return '包整车，$count 位乘客';
+  }
+
+  @override
+  String get kCityToCityPassengerHintMpv => '同行人数。5 或 6 人：将匹配 MPV';
+
+  @override
+  String get kCityToCityPassengerHint => '同行人数，包括您自己';
+
+  @override
+  String kCityToCityTripLineOne(String luggage) {
+    return '包整车 · 1 位乘客 · $luggage';
+  }
+
+  @override
+  String kCityToCityTripLineMany(String count, String luggage) {
+    return '包整车 · $count 位乘客 · $luggage';
+  }
+
+  @override
+  String get kCityToCityLessThanMinute => '不到一分钟';
+
+  @override
+  String kCityToCityMinutes(String minutes) {
+    return '$minutes 分钟';
+  }
+
+  @override
+  String kCityToCityHoursMinutes(String hours, String minutes) {
+    return '$hours 小时 $minutes 分钟';
+  }
+
+  @override
+  String kCityToCityDaysHours(String days, String hours) {
+    return '$days 天 $hours 小时';
+  }
+
+  @override
+  String get kCityToCityNoOffers => '暂无出价。可接此行程的司机现在都能看到它。';
+
+  @override
+  String kCityToCityNoOffersOpen(String left) {
+    return '暂无出价。可接此行程的司机现在都能看到它。请求还将开放 $left。';
+  }
+
+  @override
+  String get kCityToCityOfferOne => '1 个出价。';
+
+  @override
+  String kCityToCityOfferOneOpen(String left) {
+    return '1 个出价。请求还将开放 $left。';
+  }
+
+  @override
+  String kCityToCityOffersMany(String count) {
+    return '$count 个出价。';
+  }
+
+  @override
+  String kCityToCityOffersManyOpen(String count, String left) {
+    return '$count 个出价。请求还将开放 $left。';
+  }
+
+  @override
+  String kCityToCityArriveAbout(String time) {
+    return '约 $time 到达';
+  }
+
+  @override
+  String kCityToCityHours(String hours) {
+    return '$hours 小时';
+  }
+
+  @override
+  String kCityToCityTripSize(String km, String time) {
+    return '$km 公里，约 $time。';
+  }
+
+  @override
+  String get kCityToCityErrNotAvailable => '此上车地点暂未开通 City to City。';
+
+  @override
+  String get kCityToCityErrBadTrip => '距离与地址不符。请重新选择地址。';
+
+  @override
+  String get kCityToCityErrTooSoon => '出发时间须至少在 1 小时后。';
+
+  @override
+  String get kCityToCityErrTooFarAhead => '此路线不能预订这么远的时间。';
+
+  @override
+  String get kCityToCityErrFareOutOfRange => '您的车费超出此路线的范围。';
+
+  @override
+  String get kCityToCityErrPaymentNotAllowed => 'City to City 不提供该付款方式。';
+
+  @override
+  String get kCityToCityErrTooMany => '您有 3 个 City to City 行程正在进行。请先完成或取消其中一个。';
+
+  @override
+  String get kCityToCityErrOfferGone => '此出价已失效。';
+
+  @override
+  String get kCityToCityErrNotOpen => '此行程已有司机，或已被取消。';
+
+  @override
+  String get kCityToCityErrExpired => '此请求已过期。请重新安排行程。';
+
+  @override
+  String get kCityToCityErrDriverBusy => '此司机刚被预订了同一时间的另一个行程。';
+
+  @override
+  String get kCityToCityErrOnTrip => '行程已开始。请与司机沟通，或联系客服。';
+
+  @override
+  String get kCityToCityErrRated => '您已为此行程评分。';
+
+  @override
+  String get kCityToCityErrOwnTrip => '您不能为自己的行程出价。';
+
+  @override
+  String get kCityToCityErrNotForYou => '此行程的起点不在您的服务区域内。';
+
+  @override
+  String get kCityToCityErrDriverNotEligible => '您暂时无法接此路线。';
+
+  @override
+  String get kCityToCityErrLeaveOutOfWindow => '该时间不在乘客的时间范围内。';
+
+  @override
+  String get kCityToCityErrBadStep => '此行程现在无法进入该步骤。';
+
+  @override
+  String get kCityToCityErrTooLate => '已过出发时间。请联系客服取消此行程。';
+
+  @override
+  String get kCityToCityErrDrivingSinceSet => '您的开始驾驶日期已有记录。如需更改，请联系客服。';
+
+  @override
+  String get kCityToCityErrBadDate => '请输入您的驾照首次签发日期。';
+
+  @override
+  String get kCityToCityErrWalletShort => '您的 GET.wallet 余额不足。请充值，或将此行程改为现金支付。';
+
+  @override
+  String get kCityToCityErrAmountChanged => '金额已变更。请核对后重试。';
+
+  @override
+  String get kCityToCityErrPayWay => '此处不提供该付款方式。请选择其他方式。';
+
+  @override
+  String get kCityToCityErrFeesOwed => '请先支付您欠下的取消费。打开钱包即可支付。';
+
+  @override
+  String get kCityToCityErrNothingToPay => '此行程无需在应用内付款。';
+
+  @override
+  String get kCityToCityErrNotDone => '请在行程完成后付款。';
+
+  @override
+  String get kCityToCityErrDefaultRule => '默认规则无法删除。';
+
+  @override
+  String get kCityToCityErrSeatsOff => '此处暂不提供按座位计价的行程。';
+
+  @override
+  String get kCityToCityErrNotADriver => '只有已获批准的司机才能发布行程。';
+
+  @override
+  String get kCityToCityErrBookingClosed => '此行程的预订已截止。';
+
+  @override
+  String get kCityToCityErrNoSeats => '此行程剩余座位不足。';
+
+  @override
+  String get kCityToCityErrTooManySeats => '超出单次预订可订的座位数。';
+
+  @override
+  String get kCityToCityErrWomenOnly => '此行程仅限女性。';
+
+  @override
+  String get kCityToCityErrDoorOff => '此行程不提供上门接载。请选择集合点。';
+
+  @override
+  String get kCityToCityErrDoorTooFar => '您的地址离路线太远。请选择集合点。';
+
+  @override
+  String get kCityToCityErrNoParcels => '此行程无法运送该包裹。';
+
+  @override
+  String get kCityToCityErrNoRepeat => '此处不提供该重复方式。';
+
+  @override
+  String get kCityToCityErrNames => '请填写每位乘客的姓名，每个座位一人。';
+
+  @override
+  String get kCityToCityErrAlreadyBooked => '您已预订此行程的座位。';
+
+  @override
+  String get kCityToCityErrSeatTrip => '请取消已发布的行程，或拒绝该请求。';
+
+  @override
+  String get kCityToCityErrDriverBlocked => '您已屏蔽此司机。请在 设置 › 已屏蔽的司机 中解除屏蔽后再预订。';
+
+  @override
+  String get kCityToCityYearDrivingOne => '1 年驾龄';
+
+  @override
+  String kCityToCityYearsDriving(String years) {
+    return '$years 年驾龄';
+  }
+
+  @override
+  String get kCityToCityCantTakeYet => '您暂时无法接此路线';
+
+  @override
+  String kCityToCityNeeds(String needs) {
+    return '需要：$needs';
+  }
+
+  @override
+  String get kCityToCityAddLicenceDate => '请添加您的驾照首次签发日期。';
+
+  @override
+  String get kCityToCityYouHaveOneYear => '您有 1 年驾龄。';
+
+  @override
+  String kCityToCityYouHaveYears(String years) {
+    return '您有 $years 年驾龄。';
+  }
+
+  @override
+  String get kCityToCityRider => '乘客';
+
+  @override
+  String get kCityToCityOpensWhenApproved => '您的伙伴账户获批后即可使用 City to City。';
+
+  @override
+  String get kCityToCityNoServiceArea => '您的服务区域尚未设置。请联系客服添加您行驶的州属。';
+
+  @override
+  String get kCityToCityPersonOne => '1 人';
+
+  @override
+  String kCityToCityPeopleMany(String count) {
+    return '$count 人';
+  }
+
+  @override
+  String kCityToCityNewRider(String name) {
+    return '$name，新乘客';
+  }
+
+  @override
+  String kCityToCityRequestWhenFlexible(String time, String people) {
+    return '$time（± 30 分钟），$people';
+  }
+
+  @override
+  String kCityToCityBookedWhen(String time, String people) {
+    return '$time，包整车，$people';
+  }
+
+  @override
+  String kCityToCityCommission(String percent) {
+    return '佣金 $percent%';
+  }
+
+  @override
+  String kCityToCityCommissionRange(String low, String high) {
+    return '佣金 $low% 至 $high%';
+  }
+
+  @override
+  String kCityToCityKeepLine(String price, String keep, String percent) {
+    return '$price，扣除 $percent% 后您得 $keep';
+  }
+
+  @override
+  String kCityToCityOfferBetween(String low, String high) {
+    return '出价须在 $low 至 $high 之间。';
+  }
+
+  @override
+  String kCityToCityOfferSent(String price) {
+    return '已发出 $price 的出价。正在等待乘客。';
+  }
+
+  @override
+  String get kCityToCityOnMyWay => '我在路上';
+
+  @override
+  String get kCityToCityRiderPickedUp => '乘客已上车';
+
+  @override
+  String get kCityToCityCompleteTrip => '完成行程';
+
+  @override
+  String get kCityToCityTagOffered => '已出价';
+
+  @override
+  String get kCityToCityTagRequest => '请求';
+
+  @override
+  String get kCityToCityTagOnTheWay => '在路上';
+
+  @override
+  String get kCityToCityTagDone => '已完成';
+
+  @override
+  String get kCityToCityMyTrips => '我的行程';
+
+  @override
+  String kCityToCityMyTripsCount(String count) {
+    return '我的行程（$count）';
+  }
+
+  @override
+  String get kCityToCityDriverDropped => '您的请求已重新开放给司机，且不收取任何费用。';
+
+  @override
+  String get kCityToCityGiveUpFree => '放弃此行程不收费。';
+
+  @override
+  String kCityToCityGiveUpCosts(String fee) {
+    return '放弃此行程需支付 $fee。';
+  }
+
+  @override
+  String kCityToCityGiveUpFreeOneHour(String fee) {
+    return '出发前 1 小时之前免费，之后收取 $fee。';
+  }
+
+  @override
+  String kCityToCityGiveUpFreeHours(String hours, String fee) {
+    return '出发前 $hours 小时之前免费，之后收取 $fee。';
+  }
+
+  @override
+  String kCityToCityWayMix(String coins, String value, String wallet) {
+    return '$coins GET.coin（$value）+ 钱包 $wallet';
+  }
+
+  @override
+  String kCityToCityWayNoCoins(String wallet) {
+    return '不用 GET.coin：钱包 $wallet';
+  }
+
+  @override
+  String kCityToCityWayBalance(String balance) {
+    return '余额 $balance';
+  }
+
+  @override
+  String kCityToCityWayCoinsShort(String coins, String value) {
+    return '$coins GET.coin = $value：不足';
+  }
+
+  @override
+  String kCityToCityWayCoins(String coins) {
+    return '$coins GET.coin';
+  }
+
+  @override
+  String get kCityToCityPayTripFare => '行程车费';
+
+  @override
+  String get kCityToCityPayCancelFeeOwed => '欠付的取消费';
+
+  @override
+  String get kCityToCityPayFromCoins => 'GET.coin 抵扣';
+
+  @override
+  String get kCityToCityPayShortBy => '尚差';
+
+  @override
+  String get kCityToCityPayPaidInCoins => '已用 GET.coin 支付';
+
+  @override
+  String get kCityToCityPayHeldInCoins => '已冻结 GET.coin';
+
+  @override
+  String get kCityToCityPayYouPayNow => '您现在支付';
+
+  @override
+  String get kCityToCityPayHeldFromWallet => '已从 GET.wallet 冻结';
+
+  @override
+  String kCityToCityTopUp(String amount) {
+    return '充值 $amount';
+  }
+
+  @override
+  String kCityToCityPayAmount(String amount) {
+    return '支付 $amount';
+  }
+
+  @override
+  String kCityToCityAcceptAndHold(String amount) {
+    return '接受并冻结 $amount';
+  }
+
+  @override
+  String kCityToCityDuesOne(String amount, String trips) {
+    return '包括您在 $trips 欠下的取消费 $amount。';
+  }
+
+  @override
+  String kCityToCityDuesMany(String amount, String trips) {
+    return '包括您在 $trips 欠下的取消费共 $amount。';
+  }
+
+  @override
+  String kCityToCityCollectInCash(String amount) {
+    return '收取现金 $amount';
+  }
+
+  @override
+  String get kCityToCityDriverPaidHeld => '已在应用内支付，冻结中';
+
+  @override
+  String get kCityToCityDriverPaid => '已在应用内支付';
+
+  @override
+  String get kCityToCityDriverPaidRefunded => '已在应用内支付，已退还';
+
+  @override
+  String get kCityToCityDriverPaidAfter => '应用内，行程后支付';
+
+  @override
+  String get kCityToCityDriverRiderPaysInApp => '乘客在应用内付款';
+
+  @override
+  String get kCityToCityRiderInAppHeld => '应用内，冻结中';
+
+  @override
+  String get kCityToCityRiderInAppPaid => '应用内，已支付';
+
+  @override
+  String get kCityToCityRiderInAppAfter => '应用内，行程后支付';
+
+  @override
+  String kCityToCityAlsoCollect(String amount) {
+    return '另请收取乘客因已取消行程所欠的 $amount。';
+  }
+
+  @override
+  String get kCityToCityOwedFromTopup => '从您下次充值中扣除';
+
+  @override
+  String get kCityToCityOwedNextInApp => '加入您下次的应用内付款';
+
+  @override
+  String get kCityToCityOwedNextCash => '由您下次现金行程的司机收取';
+
+  @override
+  String kCityToCityOwedOtherwise(String ways) {
+    return '否则将$ways。';
+  }
+
+  @override
+  String kCityToCityOwedOr(String first, String second) {
+    return '$first，或$second';
+  }
+
+  @override
+  String get kCityToCityOwedBlock => '付清后才能预订新的 City to City 行程。';
+
+  @override
+  String get kDelPageRetention1 =>
+      '您的账户删除后，会立即关闭并隐藏：您将在所有设备上退出登录，任何人都无法登录该账户或通过您的手机号码找到它，未完成的行程请求和即将进行的预订会被取消，您的号码也可以用来注册新账户。';
+
+  @override
+  String kDelPageRetention2(String days) {
+    return '之后，我们会将已关闭的账户保留 $days。在此期间，我们会保留您的行程、收据和付款记录，您的 GET.wallet、GET.credit 和 GET.coin 记录，安全报告和客服对话，以及与之相关的个人资料。';
+  }
+
+  @override
+  String get kDelPageRetention3 =>
+      '我们保留这些资料，是因为法律要求我们保存税务和财务记录，我们必须能够调查安全报告和欺诈行为，并且需要处理有关行程和付款的争议。';
+
+  @override
+  String kDelPageRetention4(String days) {
+    return '$days后，您的个人资料将从账户中清除。之后行程和付款记录只会在去除您的姓名和手机号码后保留。客服记录和备份中的副本会被安全保存，不会用于任何其他用途。';
+  }
+
+  @override
+  String get kDelPageOneDay => '1 天';
+
+  @override
+  String kDelPageDays(int count) {
+    return '$count 天';
+  }
+
+  @override
+  String get kDelPageSignInStep1 => '输入您的手机号码，然后点击“发送验证码给我”。';
+
+  @override
+  String get kDelPageSignInStep2 => '输入我们以短信发送的 6 位数验证码，即可登录。';
+
+  @override
+  String get kDelPageSignInStep3 => '阅读删除后的影响，然后点击“删除我的账户”。账户会立即删除。';
+
+  @override
+  String get kDelPagePhoneStep1 => '输入您账户的手机号码，然后点击“发送验证码给我”。';
+
+  @override
+  String kDelPagePhoneStep2(int minutes) {
+    return '输入我们以短信发送的 6 位数验证码（$minutes 分钟内有效）。';
+  }
+
+  @override
+  String get kDelPagePhoneStepNow => '您的账户会立即删除。';
+
+  @override
+  String kDelPagePhoneStepLater(String days) {
+    return '我们会在所有设备上将您退出登录，并在 $days后删除您的账户。如果改变主意，只需在此之前重新登录 GET.ride。';
+  }
+
+  @override
+  String get kDelPageDeleted1 => '您将在所有设备上退出登录，并且无法再登录此账户。';
+
+  @override
+  String get kDelPageDeleted2 => '您的手机号码会被释放。用它重新注册会建立一个新账户。';
+
+  @override
+  String get kDelPageDeleted3 => '仍在寻找司机的行程请求，以及您即将进行的预约行程，都会被取消，不收任何费用。';
+
+  @override
+  String get kDelPageDeleted4 => '司机：您会从地图上移除，您的伙伴资料会被关闭，您已接的预订会转给其他司机。';
+
+  @override
+  String get kDelPageDeleted5 => '您设备的通知令牌会被移除。';
+
+  @override
+  String get kDelPageWiped1 => '您的姓名、电邮、身份证号码、地址、出生日期、性别和国籍。';
+
+  @override
+  String get kDelPageWiped2 => '您的头像、证件照片和 PIN。';
+
+  @override
+  String get kDelPageWiped3 => '伙伴文件（驾照、准证、保险、车辆文件）及其档案。';
+
+  @override
+  String get kDelPageWiped4 => '紧急联系人、已保存地点、收藏的司机、个人 QR 码和通知。';
+
+  @override
+  String get kDelPageWiped5 => '您的位置记录和 VoiceProtection 录音。';
+
+  @override
+  String get kDelPageWiped6 => '过往行程和安全报告中您的姓名和号码。之后会显示为“已删除用户”。';
+
+  @override
+  String get kDelPageKept1 =>
+      '行程和收据（时间、地点、车费）以及付款：税务和财务记录保存法律要求保留。您的姓名和号码会被移除。';
+
+  @override
+  String get kDelPageKept2 =>
+      'GET.wallet、GET.credit 和 GET.coin 账目，以及伙伴仍欠的任何款项：原因同上。删除账户时余额会被冻结，请先用完或结清。';
+
+  @override
+  String get kDelPageKept3 => '评分和客服对话（不含您的姓名）：用于处理争议，保障乘客和司机的安全。';
+
+  @override
+  String get kDelPageKept4 => '账户已删除及删除时间的记录：用以证明我们已按您的要求处理。';
+
+  @override
+  String get kDelPageDeletedTitle => '立即删除的内容';
+
+  @override
+  String get kDelPageDeletedIntro => '您的账户删除后：';
+
+  @override
+  String kDelPageWipedTitle(String days) {
+    return '$days后清除的内容';
+  }
+
+  @override
+  String kDelPageWipedIntro(String days) {
+    return '在此之前，已删除的账户会被冻结保留，以便我们处理争议，并在您要求时将您的记录转移到新账户。$days后，我们的团队会清除：';
+  }
+
+  @override
+  String get kDelPageKeptTitle => '我们保留的内容及原因';
+
+  @override
+  String get kDelPageHowLongTitle => '保留多久';
+
+  @override
+  String kDelPageHowLongPhone(String wait) {
+    return '通过手机申请：$wait。';
+  }
+
+  @override
+  String get kDelPageNoWaiting => '无需等待';
+
+  @override
+  String kDelPageToChangeMind(String days) {
+    return '有 $days可以改变主意';
+  }
+
+  @override
+  String kDelPageHowLongFrozen(String days) {
+    return '已删除的账户（冻结）：$days，之后清除个人资料。';
+  }
+
+  @override
+  String get kDelPageHowLongLocation => '位置记录：最多 90 天，无论账户是否删除。';
+
+  @override
+  String get kDelPageHowLongNotifications => '通知：最多 90 天。';
+
+  @override
+  String kDelPageHowLongFinancial(String period) {
+    return '匿名化的行程、付款和钱包账目：$period。';
+  }
+
+  @override
+  String kDelPageHowLongSupport(String period) {
+    return '客服对话和通话记录：$period。';
+  }
+
+  @override
+  String kDelPageHowLongBackups(String period) {
+    return '备份副本：$period。不会用来恢复账户。';
+  }
+
+  @override
+  String get kDelPageFinancialPeriod => '无限期保留，不含您的姓名和手机号码';
+
+  @override
+  String get kDelPageNoEndDate => '无限期保留';
+
+  @override
+  String get kDelPageWrongCode => '验证码错误或已过期。请检查，或申请新的验证码。';
+
+  @override
+  String get kDelPageSendFailed => '无法发送您的申请，请再试一次。';
+
+  @override
+  String kDelPageCodeSent(String phone) {
+    return '如果 $phone 有 GET.ride 账户，我们已向它发送 6 位数验证码短信。一分钟后仍未收到？请检查号码，或申请新的验证码。';
+  }
+
+  @override
+  String kRemoteActionTapToConfirm(String prompt) {
+    return '$prompt。点击确认';
+  }
+
+  @override
+  String get kRemoteActionConfirm => '确认';
+
+  @override
+  String get kSavedPlaceHome => '家';
+
+  @override
+  String get kSavedPlaceWork => '公司';
 }

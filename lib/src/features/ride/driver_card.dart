@@ -7,6 +7,7 @@ import '../../core/ride_bidding.dart' show driverTripsLabel;
 import '../../data/models.dart';
 import '../../widgets/net_image.dart';
 import 'ride_tracking_screen.dart' show rideStreamProvider;
+import '../../l10n/l10n.dart';
 
 // The ride screen's driver, read the way a rider looks for their car at
 // the kerb: the plate first, the car under it, then who is driving; and
@@ -61,7 +62,7 @@ class PlateBox extends StatelessWidget {
     final t = Theme.of(context);
     final ink = colours?.fg ?? t.colorScheme.onSurface;
     return Semantics(
-      label: 'Number plate $plate',
+      label: context.t.mDriverCardPlate(plate),
       excludeSemantics: true,
       child: Container(
         key: const ValueKey('driver-plate'),
@@ -124,13 +125,13 @@ class DriverCardHeader extends StatelessWidget {
                   spacing: 8,
                   children: [
                     Text(
-                      ride.partnerName ?? 'Your driver',
+                      ride.partnerName ?? context.t.mDriverCardYourDriver,
                       key: const ValueKey('driver-name'),
                       style: t.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
                     ),
                     if (rating != null)
                       Semantics(
-                        label: 'Rated ${rating.toStringAsFixed(1)} out of 5',
+                        label: context.t.mDriverCardRated(rating.toStringAsFixed(1)),
                         excludeSemantics: true,
                         child: Row(
                           key: const ValueKey('driver-rating'),

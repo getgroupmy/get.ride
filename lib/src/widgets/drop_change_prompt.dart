@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/drop_change.dart' show DropChangeKind;
 import 'page_style_host.dart';
+import '../l10n/l10n.dart';
 
 /// The popup the driver answers when the passenger asks to move the drop-off
 /// mid-ride (migration 0341): the new destination, the new fare and the
@@ -31,11 +32,11 @@ class DropChangeRequestDialog extends StatelessWidget {
     return AlertDialog(
       key: const ValueKey('drop-change-dialog'),
       icon: Icon(Icons.edit_location_alt_outlined, color: t.colorScheme.primary),
-      title: const Text('Change drop-off?'),
+      title: Text(context.t.wDropChangePromptChangeQ),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Text('The passenger wants to change the drop-off to:', textAlign: TextAlign.center),
+          Text(context.t.wDropChangePromptWantsTo, textAlign: TextAlign.center),
           const SizedBox(height: 8),
           Text(newAddress, textAlign: TextAlign.center, style: t.textTheme.titleSmall),
           if (oldFare != null && newFare != null) ...[
@@ -71,12 +72,12 @@ class DropChangeRequestDialog extends StatelessWidget {
         OutlinedButton(
           key: const ValueKey('drop-change-reject'),
           onPressed: () => Navigator.pop(context, false),
-          child: const Text('Reject'),
+          child: Text(context.t.wDropChangePromptReject),
         ),
         FilledButton(
           key: const ValueKey('drop-change-accept'),
           onPressed: () => Navigator.pop(context, true),
-          child: const Text('Accept'),
+          child: Text(context.t.wDropChangePromptAccept),
         ),
       ],
     );
@@ -175,7 +176,7 @@ class DropChangeReviewDialog extends StatelessWidget {
     return AlertDialog(
       key: const ValueKey('drop-change-review-dialog'),
       icon: Icon(Icons.edit_location_alt_outlined, color: t.colorScheme.primary),
-      title: const Text('Change drop-off'),
+      title: Text(context.t.wDropChangePromptChange),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -185,7 +186,7 @@ class DropChangeReviewDialog extends StatelessWidget {
             dense: true,
             leading: const Icon(Icons.location_on_outlined),
             title: Text(newLabel),
-            subtitle: Text('was $oldLabel'),
+            subtitle: Text(context.t.wDropChangePromptWas(oldLabel)),
           ),
           const SizedBox(height: 8),
           Row(
@@ -216,11 +217,11 @@ class DropChangeReviewDialog extends StatelessWidget {
           Text(
             sameFare
                 ? (instant
-                    ? 'The fare stays the same. This applies straight away.'
-                    : 'The fare stays the same. Your driver needs to accept the new drop-off first.')
+                    ? context.t.wDropChangePromptSameFareNow
+                    : context.t.wDropChangePromptSameFareWait)
                 : (instant
-                    ? 'This applies straight away.'
-                    : 'Your driver needs to accept the new drop-off and fare first.'),
+                    ? context.t.wDropChangePromptNow
+                    : context.t.wDropChangePromptWait),
             textAlign: TextAlign.center,
             style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
           ),
@@ -230,12 +231,12 @@ class DropChangeReviewDialog extends StatelessWidget {
         TextButton(
           key: const ValueKey('drop-change-review-cancel'),
           onPressed: () => Navigator.pop(context, false),
-          child: const Text('Keep original'),
+          child: Text(context.t.wDropChangePromptKeep),
         ),
         FilledButton(
           key: const ValueKey('drop-change-review-confirm'),
           onPressed: () => Navigator.pop(context, true),
-          child: Text(instant ? 'Change drop-off' : 'Request change'),
+          child: Text(instant ? context.t.wDropChangePromptChange : context.t.wDropChangePromptRequest),
         ),
       ],
     );

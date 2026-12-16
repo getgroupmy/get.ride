@@ -9,6 +9,7 @@
 import 'escpos.dart';
 import 'obd_ble.dart' show BleServiceInfo, normalizeBleUuid, sameBleUuid;
 import 'obd_adapters.dart';
+import '../l10n/l10n.dart' show appText;
 
 /// The raw ESC/POS port virtually every network printer listens on.
 const printerWifiPort = 9100;
@@ -96,13 +97,13 @@ final _hostname = RegExp(r'^[A-Za-z0-9._-]+$');
   PaperWidth paper = PaperWidth.mm58,
 }) {
   final n = name.trim();
-  if (n.length > 60) return (error: 'Name must be 60 characters or fewer.', value: null);
+  if (n.length > 60) return (error: appText.kPrintersNameTooLong, value: null);
   final h = host.trim();
-  if (h.isEmpty) return (error: "Enter the printer's IP address.", value: null);
-  if (!_hostname.hasMatch(h)) return (error: 'Enter a valid IP address or hostname.', value: null);
+  if (h.isEmpty) return (error: appText.kPrintersEnterIp, value: null);
+  if (!_hostname.hasMatch(h)) return (error: appText.kPrintersValidHost, value: null);
   final p = port.trim().isEmpty ? printerWifiPort : int.tryParse(port.trim());
   if (p == null || p < 1 || p > 65535) {
-    return (error: 'Port must be a whole number between 1 and 65535.', value: null);
+    return (error: appText.kPrintersPort, value: null);
   }
   return (
     error: null,
@@ -130,9 +131,9 @@ final _hostname = RegExp(r'^[A-Za-z0-9._-]+$');
   PaperWidth paper = PaperWidth.mm58,
 }) {
   final n = name.trim();
-  if (n.length > 60) return (error: 'Name must be 60 characters or fewer.', value: null);
+  if (n.length > 60) return (error: appText.kPrintersNameTooLong, value: null);
   final device = deviceId.trim();
-  if (device.isEmpty) return (error: 'Pick the printer from the scan.', value: null);
+  if (device.isEmpty) return (error: appText.kPrintersPickScan, value: null);
   final advertised = (advertisedName ?? '').trim();
   return (
     error: null,
@@ -161,7 +162,7 @@ bool printerIsObdReader(SavedPrinter printer, Iterable<SavedObdAdapter> readers)
     (printer.transport == 'bluetooth' || printer.transport == classicPrinterTransport) &&
     isObdReaderDevice(printer.address, readers);
 
-const printerIsReaderMessage = 'That device is your OBD-II reader, not a printer. Pick the printer instead.';
+String get printerIsReaderMessage => appText.kPrintersIsReader;
 
 /// The print services mini thermal printers expose, most common first: a
 /// (service, write characteristic) pair each.
@@ -274,9 +275,9 @@ final _btAddress = RegExp(r'^[0-9A-Fa-f]{2}(:[0-9A-Fa-f]{2}){5}$');
   PaperWidth paper = PaperWidth.mm58,
 }) {
   final n = name.trim();
-  if (n.length > 60) return (error: 'Name must be 60 characters or fewer.', value: null);
+  if (n.length > 60) return (error: appText.kPrintersNameTooLong, value: null);
   final a = address.trim().toUpperCase();
-  if (!_btAddress.hasMatch(a)) return (error: 'Pick the printer from the paired devices.', value: null);
+  if (!_btAddress.hasMatch(a)) return (error: appText.kPrintersPickPaired, value: null);
   final paired = (pairedName ?? '').trim();
   return (
     error: null,
@@ -301,7 +302,7 @@ enum PrinterPlatform { android, ios, web, desktop }
 PrinterTransportAvailability printerTransportAvailability(String transport, PrinterPlatform platform) {
   const ok = (available: true, reason: null);
   if (platform == PrinterPlatform.web) {
-    return (available: false, reason: 'A browser cannot print to a receipt printer. Use the phone app.');
+    return (available: false, reason: appText.kPrintersBrowser);
   }
   switch (transport) {
     case 'wifi':
@@ -313,33 +314,31 @@ PrinterTransportAvailability printerTransportAvailability(String transport, Prin
         PrinterPlatform.android => ok,
         PrinterPlatform.ios => (
             available: false,
-            reason: 'An iPhone only talks to classic Bluetooth printers that are Apple MFi certified. '
-                'Use a Bluetooth LE or Wi-Fi printer.',
+            reason: appText.kPrintersIphoneClassic,
           ),
         _ => (
             available: false,
-            reason: 'Classic Bluetooth printers work from the Android phone app. Use a Bluetooth LE or Wi-Fi '
-                'printer here.',
+            reason: appText.kPrintersClassicAndroidOnly,
           ),
       };
     default:
       final label = printerTransportLabels[transport] ?? transport;
-      return (available: false, reason: '$label printers are not supported.');
+      return (available: false, reason: appText.kPrintersNotSupported(label));
   }
 }
 
 /// What a classic Bluetooth failure (a platform error [code]) tells the
 /// driver.
 String describeClassicPrinterError(String? code, String printerName, {String? message}) => switch (code) {
-      'not_bonded' => 'Pair the printer in Android Bluetooth settings first, then pick it again here.',
-      'bluetooth_off' => 'Bluetooth is off. Turn it on to print.',
-      'permission' => 'GET.ride is not allowed to use Bluetooth. Allow "Nearby devices" in the phone\'s settings '
-          'for this app.',
-      'no_bluetooth' => 'This phone has no Bluetooth.',
-      'connect_failed' || 'timeout' => '$printerName is off or out of range. Switch it on, keep it close to this '
-          'phone and make sure no other phone is connected to it.',
-      'write_failed' => 'The connection to $printerName dropped while printing. Check the printer and try again.',
-      _ => 'Could not print to $printerName${message == null || message.isEmpty ? '' : ': $message'}.',
+      'not_bonded' => appText.kPrintersNotBonded,
+      'bluetooth_off' => appText.kPrintersBluetoothOff,
+      'permission' => appText.kPrintersPermission,
+      'no_bluetooth' => appText.kPrintersNoBluetooth,
+      'connect_failed' || 'timeout' => appText.kPrintersOutOfRange(printerName),
+      'write_failed' => appText.kPrintersDropped(printerName),
+      _ => message == null || message.isEmpty
+          ? appText.kPrintersCouldNotPrint(printerName)
+          : appText.kPrintersCouldNotPrintWhy(printerName, message),
     };
 
 /// "Wi-Fi · 192.168.0.50:9100 · 58mm".

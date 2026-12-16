@@ -7,6 +7,7 @@
 library;
 
 import 'package:flutter/foundation.dart';
+import '../l10n/l10n.dart' show appText;
 
 /// Where the app runs, as the server's check is asked: only 'android' and
 /// 'ios' are ever checked.
@@ -68,8 +69,8 @@ class OnlineSelfieDue {
 
 /// What the modal says, by reason.
 String onlineSelfiePrompt(String reason) => reason == 'new_device'
-    ? 'You are using a new phone. Take a quick selfie so we know it is you.'
-    : 'Random safety check. Take a quick selfie before you go online.';
+    ? appText.kOnlineSelfieNewPhone
+    : appText.kOnlineSelfieRandomCheck;
 
 /// "3:00" for the time left to answer.
 String answerClock(Duration left) {
@@ -99,9 +100,9 @@ enum OnlineSelfieOutcome {
 
 /// The partner's words for [outcome] (always online).
 String onlineSelfieOutcomeText(OnlineSelfieOutcome outcome) => switch (outcome) {
-  OnlineSelfieOutcome.match => 'Thanks, it is you. You are online.',
-  OnlineSelfieOutcome.low => 'Saved for the admin to check. You are online.',
-  OnlineSelfieOutcome.notChecked => 'Saved for the admin to compare. You are online.',
+  OnlineSelfieOutcome.match => appText.kOnlineSelfieMatch,
+  OnlineSelfieOutcome.low => appText.kOnlineSelfieLow,
+  OnlineSelfieOutcome.notChecked => appText.kOnlineSelfieNotChecked,
 };
 
 /// What the check row says once compared; null while it is still pending.

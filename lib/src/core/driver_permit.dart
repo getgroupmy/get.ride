@@ -11,6 +11,8 @@
 /// is never shown as the permit.
 library;
 
+import '../l10n/l10n.dart' show appText;
+
 /// One permit, as drawn on the card.
 class DriverPermit {
   const DriverPermit({
@@ -172,12 +174,9 @@ PermitBlock? permitStartBlock(DriverPermit p, {required DateTime today, String? 
 /// What to tell the driver about [block].
 String permitBlockMessage(PermitBlock block, DriverPermit p, {String? vehiclePlate}) => switch (block) {
   PermitBlock.icMismatch =>
-    'The IC number on your taxi driver permit (${p.permitIcNumber}) does not match your profile '
-        '(${p.profileIcCandidates.join(' / ')}). Update your documents so they match.',
-  PermitBlock.expired => 'Your taxi driver permit has expired. Renew it and upload the new permit.',
-  PermitBlock.plateMismatch =>
-    'The vehicle you are driving (${vehiclePlate ?? '—'}) is not the one on your permit '
-        '(${p.vehiclePlate}). Choose the matching vehicle.',
+    appText.kDriverPermitIcMismatch('${p.permitIcNumber}', p.profileIcCandidates.join(' / ')),
+  PermitBlock.expired => appText.kDriverPermitExpired,
+  PermitBlock.plateMismatch => appText.kDriverPermitPlateMismatch(vehiclePlate ?? '—', '${p.vehiclePlate}'),
 };
 
 /// What the permit's QR code carries (Expo `partner-teksi`):

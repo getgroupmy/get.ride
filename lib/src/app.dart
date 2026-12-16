@@ -1362,8 +1362,8 @@ class _GetRideAppState extends ConsumerState<GetRideApp> {
       id: 'notice.remote-action',
       key: const ValueKey('remote-action-ask'),
       context: ctx,
-      message: '${r.action.prompt}. Tap to confirm',
-      actionLabel: 'Confirm',
+      message: appText.kRemoteActionTapToConfirm(r.action.prompt),
+      actionLabel: appText.kRemoteActionConfirm,
       onAction: () => _open(route),
     ));
   }

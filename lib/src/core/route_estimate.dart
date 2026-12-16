@@ -5,6 +5,8 @@
 /// toll_count, toll_total, tolls } | null, reason }`.
 library;
 
+import '../l10n/l10n.dart' show appText;
+
 /// One toll plaza on the route.
 class TollBooth {
   const TollBooth({this.name, required this.charge, this.lat, this.lng});
@@ -24,12 +26,12 @@ typedef TollMark = ({double lat, double lng, String label});
 
 List<TollMark> tollMarks(RouteEstimate? e, List<({double lat, double lng})> route) {
   if (e == null) return const [];
-  final located = [for (final t in e.tolls) if (t.located) (lat: t.lat!, lng: t.lng!, label: t.name ?? 'Toll')];
+  final located = [for (final t in e.tolls) if (t.located) (lat: t.lat!, lng: t.lng!, label: t.name ?? appText.kRouteEstimateToll)];
   if (located.isNotEmpty) return located;
   final any = e.tolls.isNotEmpty || (e.tollCount ?? 0) > 0;
   if (!any || route.isEmpty) return const [];
   final mid = route[route.length ~/ 2];
-  return [(lat: mid.lat, lng: mid.lng, label: 'Toll road')];
+  return [(lat: mid.lat, lng: mid.lng, label: appText.kRouteEstimateTollRoad)];
 }
 
 /// How many booths to report: the model's count, else the booths it listed.
@@ -44,43 +46,39 @@ int tollBoothCount(RouteEstimate? e) {
 /// the chip's word, [withTraffic] says whether the time includes live
 /// traffic, [explainer] is what a tap or a screen reader is told.
 enum EstimateSource {
-  waze(
-    label: 'Waze',
-    withTraffic: true,
-    explainer: 'Distance, travel time and tolls from Waze live traffic',
-    spoken: 'Waze live traffic estimate',
-  ),
-  gmap(
-    label: 'Google Maps',
-    withTraffic: true,
-    explainer: 'Distance and travel time from Google Maps live traffic',
-    spoken: 'Google Maps live traffic estimate',
-  ),
-  apple(
-    label: 'Apple Maps',
-    withTraffic: true,
-    explainer: 'Distance and travel time from Apple Maps',
-    spoken: 'Apple Maps estimate',
-  ),
-  ai(
-    label: 'AI',
-    withTraffic: true,
-    explainer: 'Fare and travel time worked out by AI from current traffic and demand',
-    spoken: 'AI estimate',
-  ),
-  road(
-    label: 'Road',
-    withTraffic: false,
-    explainer: 'Road distance and usual travel time. Live traffic was not available for this trip',
-    spoken: 'Road estimate without live traffic',
-  );
+  waze(withTraffic: true),
+  gmap(withTraffic: true),
+  apple(withTraffic: true),
+  ai(withTraffic: true),
+  road(withTraffic: false);
 
-  const EstimateSource({required this.label, required this.withTraffic, required this.explainer, required this.spoken});
+  const EstimateSource({required this.withTraffic});
 
-  final String label;
+  String get label => switch (this) {
+    waze => 'Waze',
+    gmap => 'Google Maps',
+    apple => 'Apple Maps',
+    ai => appText.kRouteEstimateAi,
+    road => appText.kRouteEstimateRoad,
+  };
+
   final bool withTraffic;
-  final String explainer;
-  final String spoken;
+
+  String get explainer => switch (this) {
+    waze => appText.kRouteEstimateWazeExplainer,
+    gmap => appText.kRouteEstimateGmapExplainer,
+    apple => appText.kRouteEstimateAppleExplainer,
+    ai => appText.kRouteEstimateAiExplainer,
+    road => appText.kRouteEstimateRoadExplainer,
+  };
+
+  String get spoken => switch (this) {
+    waze => appText.kRouteEstimateWazeSpoken,
+    gmap => appText.kRouteEstimateGmapSpoken,
+    apple => appText.kRouteEstimateAppleSpoken,
+    ai => appText.kRouteEstimateAiSpoken,
+    road => appText.kRouteEstimateRoadSpoken,
+  };
 
   /// The estimate's source from the `provider` ai-route-proxy sends: "waze",
   /// "gmap", "apple", "osrm", or an AI provider's id (and an older proxy's estimate, which
@@ -223,11 +221,11 @@ class FareTrend {
       final diff = (ai - std).abs().round();
       if (diff > 0) {
         return up
-            ? 'Heavy traffic now: the drive takes about $diff min longer than on clear roads.'
-            : 'Light traffic now: the drive takes about $diff min less than usual.';
+            ? appText.kRouteEstimateHeavyTraffic('$diff')
+            : appText.kRouteEstimateLightTraffic('$diff');
       }
     }
-    return up ? 'Heavier traffic than usual on this route right now.' : 'Lighter traffic than usual on this route right now.';
+    return up ? appText.kRouteEstimateHeavierThanUsual : appText.kRouteEstimateLighterThanUsual;
   }
 }
 
@@ -279,5 +277,5 @@ bool aiEstimateUnavailable(Object? payload) {
   return const {'no_keys', 'keys_cooling_down', 'all_keys_failed'}.contains(payload['reason']);
 }
 
-const trafficUnavailableTitle = 'Unable to fetch current traffic conditions';
-const trafficUnavailableMessage = 'Actual travel time and distance may vary';
+String get trafficUnavailableTitle => appText.kRouteEstimateTrafficUnavailableTitle;
+String get trafficUnavailableMessage => appText.kRouteEstimateTrafficUnavailableMessage;

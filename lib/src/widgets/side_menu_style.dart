@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/installed_app.dart';
 import 'net_image.dart';
+import '../l10n/l10n.dart';
 
 /// Every side menu's look (the user's, the driver's and the admin's), taken
 /// from the reference menu: a charcoal panel in either theme, grey outline
@@ -192,7 +193,7 @@ class SideMenuStars extends StatelessWidget {
     final rating = this.rating;
     if (rating == null) {
       return Text(
-        'New',
+        context.t.wSideMenuStyleNew,
         key: const ValueKey('menu-rating-new'),
         style: TextStyle(fontSize: 14, color: SideMenuColors.of(context).muted),
       );
@@ -292,7 +293,7 @@ class SideMenuSocialLinks extends StatelessWidget {
   Widget build(BuildContext context) {
     final text = SideMenuColors.of(context).text;
     Widget link(String name, Widget icon) => Tooltip(
-      message: 'GET.ride on $name',
+      message: context.t.wSideMenuStyleOn(name),
       child: Padding(padding: const EdgeInsets.symmetric(horizontal: 17), child: icon),
     );
     return Padding(

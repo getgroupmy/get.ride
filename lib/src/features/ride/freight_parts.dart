@@ -130,7 +130,7 @@ class FreightCargoView extends ConsumerWidget {
     final size = [
       ?vehicle?.loadText,
       ?vehicle?.sizeText,
-      if (vehicle?.closedBody ?? false) 'closed body',
+      if (vehicle?.closedBody ?? false) context.t.mFreightPartsClosedBody,
     ];
     return Column(
       key: ValueKey('freight-cargo-${r.id}'),
@@ -173,7 +173,7 @@ class FreightCargoView extends ConsumerWidget {
           Padding(
             padding: const EdgeInsets.only(top: 4, left: 24),
             child: Text(
-              'Declared value ${formatMoney(v, r.currency)}',
+              context.t.mFreightPartsDeclaredValue(formatMoney(v, r.currency)),
               key: const ValueKey('freight-cargo-declared'),
               style: t.textTheme.bodySmall?.copyWith(color: muted),
             ),
@@ -210,7 +210,7 @@ class FreightCargoView extends ConsumerWidget {
           Padding(
             padding: const EdgeInsets.only(top: 4),
             child: Text(
-              locked ? 'The photo shows once you accept.' : 'Tap the photo to see it larger.',
+              locked ? context.t.mFreightPartsPhotoLocked : context.t.mFreightPartsPhotoTap,
               key: const ValueKey('freight-cargo-photo-note'),
               style: t.textTheme.bodySmall?.copyWith(color: muted),
             ),
@@ -324,13 +324,13 @@ class _FreightWaitingTimerState extends State<FreightWaitingTimer> {
       Expanded(
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(
-            'Waiting ${freightTimerText(waited)}',
+            context.t.mFreightPartsWaiting(freightTimerText(waited)),
             key: const ValueKey('freight-waiting-time'),
             style: t.textTheme.titleMedium?.copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
           ),
           Text(
             fee > 0
-                ? '${freightWaitingRule(widget.values, widget.money)} · ${widget.money(fee)} so far'
+                ? context.t.mFreightPartsSoFar(freightWaitingRule(widget.values, widget.money), widget.money(fee))
                 : freightWaitingRule(widget.values, widget.money),
             key: const ValueKey('freight-waiting-rule'),
             style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
@@ -534,7 +534,7 @@ class _FreightDriverPanelState extends ConsumerState<FreightDriverPanel> {
     try {
       photo = await ref.read(photoPickerProvider)(source);
     } catch (_) {
-      if (mounted) showInfo(context, "Couldn't open the camera. Check that GET.ride may use it in Settings.");
+      if (mounted) showInfo(context, context.t.mFreightPartsCameraError);
       return;
     }
     if (photo == null || !mounted) return;
@@ -544,7 +544,7 @@ class _FreightDriverPanelState extends ConsumerState<FreightDriverPanel> {
     try {
       final path = await ref.read(freightProofUploadProvider)(photo.bytes, photo.name, kind);
       await ref.read(freightRepositoryProvider).setProof(widget.request.id, column, path);
-      if (mounted) showInfo(context, 'Photo added.');
+      if (mounted) showInfo(context, context.t.mFreightPartsPhotoAdded);
     } catch (e) {
       if (mounted) showError(context, e);
     } finally {
@@ -556,22 +556,21 @@ class _FreightDriverPanelState extends ConsumerState<FreightDriverPanel> {
     final minutes = widget.request.isCourier
         ? (ref.read(courierConfigProvider).value ?? const CourierConfig()).cancelApproveMinutes
         : (ref.read(freightConfigProvider).value ?? const FreightConfig()).cancelApproveMinutes;
-    final goods = widget.request.isCourier ? 'parcel is' : 'goods are';
+    final courier = widget.request.isCourier;
     final ok = await showAppDialog<bool>(id: 'ride.freight-driver-cancel',
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Ask the sender to cancel?'),
+        title: Text(c.t.mFreightPartsAskCancelTitle),
         content: Text(
-          'The $goods on board, so the sender decides. If they don\'t answer in $minutes min, the request is '
-          'cancelled.',
+          courier ? c.t.mFreightPartsAskCancelParcel('$minutes') : c.t.mFreightPartsAskCancelGoods('$minutes'),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Keep the trip')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(c.t.mFreightPartsKeepTrip)),
           FilledButton(
             key: const ValueKey('freight-driver-cancel-confirm'),
             style: FilledButton.styleFrom(minimumSize: const Size(0, 44)),
             onPressed: () => Navigator.pop(c, true),
-            child: const Text('Ask to cancel'),
+            child: Text(c.t.mFreightPartsAskToCancel),
           ),
         ],
       ),
@@ -579,7 +578,7 @@ class _FreightDriverPanelState extends ConsumerState<FreightDriverPanel> {
     if (ok != true || !mounted) return;
     try {
       await ref.read(rideRepositoryProvider).cancel(widget.request, reason: 'Driver asked to cancel after pickup', by: 'partner');
-      if (mounted) showInfo(context, 'The sender has been asked.');
+      if (mounted) showInfo(context, context.t.mFreightPartsSenderAsked);
     } catch (e) {
       if (mounted) showError(context, e);
     }
@@ -606,7 +605,7 @@ class _FreightDriverPanelState extends ConsumerState<FreightDriverPanel> {
       icon: _uploading == column
           ? const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2))
           : Icon(done ? Icons.check_circle_outline : Icons.photo_camera_outlined),
-      label: Text(done ? '$label (again)' : label),
+      label: Text(done ? context.t.mFreightPartsAgain(label) : label),
     );
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
       if (status == RideStatus.arrived && r.arrivedAt != null) ...[
@@ -617,7 +616,7 @@ class _FreightDriverPanelState extends ConsumerState<FreightDriverPanel> {
         Padding(
           padding: const EdgeInsets.only(bottom: 8),
           child: Text(
-            'Waiting ${r.waitingMinutes ?? 0} min: + ${money(r.waitingFee!)} on the fare',
+            context.t.mFreightPartsWaitingFee('${r.waitingMinutes ?? 0}', money(r.waitingFee!)),
             key: const ValueKey('freight-waiting-fee'),
             style: t.textTheme.bodySmall,
           ),
@@ -625,15 +624,15 @@ class _FreightDriverPanelState extends ConsumerState<FreightDriverPanel> {
       FreightProofView(request: r),
       const SizedBox(height: 8),
       if (status == RideStatus.accepted || status == RideStatus.arrived)
-        button('freight-proof-pickup-take', 'Take the pickup photo', 'proof-pickup', 'pickup_proof_path',
+        button('freight-proof-pickup-take', context.t.mFreightPartsPickupPhoto, 'proof-pickup', 'pickup_proof_path',
             r.pickupProofPath != null),
       if (status == RideStatus.onTrip) ...[
-        button('freight-proof-dropoff-take', 'Take the drop-off photo', 'proof-dropoff', 'dropoff_proof_path',
+        button('freight-proof-dropoff-take', context.t.mFreightPartsDropoffPhoto, 'proof-dropoff', 'dropoff_proof_path',
             r.dropoffProofPath != null),
         const SizedBox(height: 8),
         if (asked)
           Text(
-            'Waiting for the sender to answer your cancel request.',
+            context.t.mFreightPartsCancelAsked,
             key: const ValueKey('freight-driver-cancel-asked'),
             style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
           )
@@ -641,7 +640,7 @@ class _FreightDriverPanelState extends ConsumerState<FreightDriverPanel> {
           TextButton(
             key: const ValueKey('freight-driver-cancel'),
             onPressed: _askCancel,
-            child: const Text('Ask the sender to cancel'),
+            child: Text(context.t.mFreightPartsAskSenderCancel),
           ),
       ],
     ]);

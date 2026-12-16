@@ -23,6 +23,7 @@ import '../../data/auth_repository.dart';
 import '../../providers.dart';
 import '../../widgets/common.dart';
 import '../../widgets/dial_country_picker.dart';
+import '../../l10n/l10n.dart';
 
 /// The server's retention and grace days; the defaults when it can't be reached.
 final accountDeletionInfoProvider = FutureProvider.autoDispose<AccountDeletionInfo>((ref) async {
@@ -102,7 +103,7 @@ class _DeleteAccountWebScreenState extends ConsumerState<DeleteAccountWebScreen>
   Future<void> _sendCode() => _run(() async {
     final phone = composePhone(_country.dialCode, _number.text);
     if (phone.replaceAll(RegExp(r'\D'), '').length < 8) {
-      throw StateError('Enter your mobile number.');
+      throw StateError(context.t.setDeleteAccountWebScreenEnterNumber);
     }
     if (_way == DeletionWay.signIn) {
       // Any refusal reads the same as a code sent: nothing tells whether
@@ -173,7 +174,7 @@ class _DeleteAccountWebScreenState extends ConsumerState<DeleteAccountWebScreen>
       _check = null;
       _code.clear();
     });
-    showInfo(context, 'Your account is kept. You have been signed out of this page.');
+    showInfo(context, context.t.setDeleteAccountWebScreenKept);
   });
 
   @override
@@ -182,7 +183,7 @@ class _DeleteAccountWebScreenState extends ConsumerState<DeleteAccountWebScreen>
     final info = ref.watch(accountDeletionInfoProvider).value ?? const AccountDeletionInfo();
     final muted = mutedTextColor(t);
     return Scaffold(
-      appBar: AppBar(title: const Text('Delete your account')),
+      appBar: AppBar(title: Text(context.t.setDeleteAccountWebScreenTitle)),
       body: SingleChildScrollView(
         child: ResponsiveCenter(
           maxWidth: 820,
@@ -191,21 +192,20 @@ class _DeleteAccountWebScreenState extends ConsumerState<DeleteAccountWebScreen>
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                'Delete your GET.ride account',
+                context.t.setDeleteAccountWebScreenHeading,
                 key: const ValueKey('delete-web-title'),
                 style: t.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
               ),
               const SizedBox(height: 8),
               Text(
-                'GET.ride is a ride-hailing app made by $deletionPageDeveloper. On this page you can ask us to '
-                'delete your GET.ride account and the data that goes with it, without the app.',
+                context.t.setDeleteAccountWebScreenDeveloper(deletionPageDeveloper),
                 key: const ValueKey('delete-web-developer'),
                 style: t.textTheme.bodyLarge,
               ),
               const SizedBox(height: 16),
               _retention(t, info),
               const SizedBox(height: 20),
-              Text('Choose how', style: t.textTheme.titleMedium),
+              Text(context.t.setDeleteAccountWebScreenChooseHow, style: t.textTheme.titleMedium),
               const SizedBox(height: 8),
               _ways(t),
               const SizedBox(height: 16),
@@ -217,17 +217,16 @@ class _DeleteAccountWebScreenState extends ConsumerState<DeleteAccountWebScreen>
                   key: const ValueKey('delete-web-in-app'),
                   onPressed: _busy ? null : () => context.go(deletionPageInAppPath),
                   icon: const Icon(Icons.manage_accounts_outlined),
-                  label: const Text('Already signed in to GET.ride here? Delete it in your account settings'),
+                  label: Text(context.t.setDeleteAccountWebScreenInApp),
                 ),
               ),
               const SizedBox(height: 16),
               for (final s in deletionPageSections(info)) _section(t, s),
               const SizedBox(height: 8),
-              Text('Questions', style: t.textTheme.titleMedium),
+              Text(context.t.setDeleteAccountWebScreenQuestions, style: t.textTheme.titleMedium),
               const SizedBox(height: 4),
               SelectableText(
-                'Write to $deletionPageContact. If you can\'t receive texts on your number any more, write to us '
-                'from the email on your account, or tell us the number and when you last used GET.ride.',
+                context.t.setDeleteAccountWebScreenWriteTo(deletionPageContact),
                 style: t.textTheme.bodyMedium?.copyWith(color: muted),
               ),
             ],
@@ -247,7 +246,7 @@ class _DeleteAccountWebScreenState extends ConsumerState<DeleteAccountWebScreen>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('How long we keep your data, and why', style: t.textTheme.titleMedium),
+          Text(context.t.setDeleteAccountWebScreenRetentionTitle, style: t.textTheme.titleMedium),
           const SizedBox(height: 6),
           for (final p in deletionRetentionStatement(info))
             Padding(
@@ -265,16 +264,16 @@ class _DeleteAccountWebScreenState extends ConsumerState<DeleteAccountWebScreen>
         _WayCard(
           key: const ValueKey('delete-way-sign-in'),
           icon: Icons.login,
-          title: 'Sign in and delete',
-          text: 'Sign in with your number and a texted code. Your account is deleted straight away.',
+          title: context.t.setDeleteAccountWebScreenSignInWay,
+          text: context.t.setDeleteAccountWebScreenSignInWayText,
           selected: _way == DeletionWay.signIn,
           onTap: () => _pickWay(DeletionWay.signIn),
         ),
         _WayCard(
           key: const ValueKey('delete-way-phone'),
           icon: Icons.sms_outlined,
-          title: 'Request by phone',
-          text: 'Can\'t sign in? Confirm your number with a texted code and we delete the account for you.',
+          title: context.t.setDeleteAccountWebScreenPhoneWay,
+          text: context.t.setDeleteAccountWebScreenPhoneWayText,
           selected: _way == DeletionWay.phone,
           onTap: () => _pickWay(DeletionWay.phone),
         ),
@@ -309,7 +308,7 @@ class _DeleteAccountWebScreenState extends ConsumerState<DeleteAccountWebScreen>
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             if (_step != _Step.done) ...[
-              Text('Steps', style: t.textTheme.titleSmall),
+              Text(context.t.setDeleteAccountWebScreenSteps, style: t.textTheme.titleSmall),
               const SizedBox(height: 4),
               for (var i = 0; i < steps.length; i++)
                 Padding(
@@ -366,7 +365,7 @@ class _DeleteAccountWebScreenState extends ConsumerState<DeleteAccountWebScreen>
             keyboardType: TextInputType.phone,
             autofillHints: const [AutofillHints.telephoneNumberNational],
             inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[\d\s-]'))],
-            decoration: const InputDecoration(labelText: 'Mobile number'),
+            decoration: InputDecoration(labelText: context.t.setDeleteAccountWebScreenMobileNumber),
             onSubmitted: (_) => _sendCode(),
           ),
         ),
@@ -376,7 +375,7 @@ class _DeleteAccountWebScreenState extends ConsumerState<DeleteAccountWebScreen>
     FilledButton(
       key: const ValueKey('delete-web-send'),
       onPressed: _busy ? null : _sendCode,
-      child: const Text('Text me a code'),
+      child: Text(context.t.setDeleteAccountWebScreenTextMeCode),
     ),
   ];
 
@@ -392,7 +391,7 @@ class _DeleteAccountWebScreenState extends ConsumerState<DeleteAccountWebScreen>
         key: const ValueKey('delete-web-reason'),
         controller: _reason,
         maxLength: 300,
-        decoration: const InputDecoration(labelText: 'Why are you leaving? (optional)'),
+        decoration: InputDecoration(labelText: context.t.setDeleteAccountWebScreenReason),
       ),
       const SizedBox(height: 4),
     ],
@@ -412,7 +411,7 @@ class _DeleteAccountWebScreenState extends ConsumerState<DeleteAccountWebScreen>
           key: const ValueKey('delete-web-resend'),
           onPressed: _busy ? null : _sendCode,
           icon: const Icon(Icons.refresh),
-          label: const Text('Send a new code'),
+          label: Text(context.t.setDeleteAccountWebScreenNewCode),
         ),
         TextButton(
           onPressed: _busy
@@ -421,7 +420,7 @@ class _DeleteAccountWebScreenState extends ConsumerState<DeleteAccountWebScreen>
                   _step = _Step.phone;
                   _error = null;
                 }),
-          child: const Text('Change number'),
+          child: Text(context.t.setDeleteAccountWebScreenChangeNumber),
         ),
       ],
     ),
@@ -430,7 +429,7 @@ class _DeleteAccountWebScreenState extends ConsumerState<DeleteAccountWebScreen>
   List<Widget> _reviewStep(ThemeData t) {
     final c = _check ?? const AccountDeletionCheck();
     return [
-      Text('You are signed in as ${_phone ?? ''}.', style: t.textTheme.titleSmall),
+      Text(context.t.setDeleteAccountWebScreenSignedInAs(_phone ?? ''), style: t.textTheme.titleSmall),
       const SizedBox(height: 8),
       for (final line in accountDeletionEffects(c))
         Padding(
@@ -451,7 +450,7 @@ class _DeleteAccountWebScreenState extends ConsumerState<DeleteAccountWebScreen>
         key: const ValueKey('delete-web-reason'),
         controller: _reason,
         maxLength: 300,
-        decoration: const InputDecoration(labelText: 'Why are you leaving? (optional)'),
+        decoration: InputDecoration(labelText: context.t.setDeleteAccountWebScreenReason),
       ),
       if (c.activeRide)
         Card(
@@ -461,7 +460,7 @@ class _DeleteAccountWebScreenState extends ConsumerState<DeleteAccountWebScreen>
           child: Padding(
             padding: const EdgeInsets.all(12),
             child: Text(
-              'You have a ride under way. You can delete your account once it ends.',
+              context.t.setDeleteAccountWebScreenActiveRide,
               style: TextStyle(color: t.colorScheme.onErrorContainer),
             ),
           ),
@@ -471,12 +470,12 @@ class _DeleteAccountWebScreenState extends ConsumerState<DeleteAccountWebScreen>
         key: const ValueKey('delete-web-delete'),
         style: FilledButton.styleFrom(backgroundColor: t.colorScheme.error, foregroundColor: t.colorScheme.onError),
         onPressed: c.activeRide || _busy ? null : _deleteNow,
-        child: const Text('Delete my account'),
+        child: Text(context.t.setDeleteAccountWebScreenDeleteMine),
       ),
       TextButton(
         key: const ValueKey('delete-web-keep'),
         onPressed: _busy ? null : _keep,
-        child: const Text('Keep my account'),
+        child: Text(context.t.setDeleteAccountWebScreenKeepMine),
       ),
     ];
   }
@@ -488,7 +487,7 @@ class _DeleteAccountWebScreenState extends ConsumerState<DeleteAccountWebScreen>
       Icon(Icons.check_circle_outline, size: 40, color: t.colorScheme.primary),
       const SizedBox(height: 8),
       Text(
-        byPhone ? 'Request received' : 'Your account has been deleted',
+        byPhone ? context.t.setDeleteAccountWebScreenReceived : context.t.setDeleteAccountWebScreenDeleted,
         key: const ValueKey('delete-web-done'),
         textAlign: TextAlign.center,
         style: t.textTheme.titleLarge,
@@ -496,10 +495,8 @@ class _DeleteAccountWebScreenState extends ConsumerState<DeleteAccountWebScreen>
       const SizedBox(height: 8),
       Text(
         byPhone
-            ? 'Your GET.ride account will be deleted on ${_dateLong(after)}. We have signed it out on every device. '
-                  'Changed your mind? Sign in to GET.ride again before then and the request is cancelled.'
-            : 'Thank you for riding with GET.ride. Your personal details are wiped after '
-                  '${dayCount(info.retentionDays)}, as set out below.',
+            ? context.t.setDeleteAccountWebScreenDeletedOn(_dateLong(after))
+            : context.t.setDeleteAccountWebScreenThankYou(dayCount(info.retentionDays)),
         textAlign: TextAlign.center,
         style: t.textTheme.bodyMedium,
       ),

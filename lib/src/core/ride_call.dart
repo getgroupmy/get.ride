@@ -9,6 +9,7 @@
 import '../data/models.dart';
 import 'ride_chat.dart';
 import 'support_call.dart';
+import '../l10n/l10n.dart' show appText;
 
 /// `ride_calls.status` for [s]: the database says 'answered' where the
 /// engine says accepted.
@@ -95,7 +96,7 @@ String rideCallPeerName(RideCall call, String? me) {
   if (name != null) return name;
   // The side the other person is on.
   final peerIsDriver = outgoing ? call.callerRole == RideChatRole.rider : call.callerRole == RideChatRole.partner;
-  return peerIsDriver ? 'Your driver' : 'Your passenger';
+  return peerIsDriver ? appText.kRideCallYourDriver : appText.kRideCallYourPassenger;
 }
 
 /// The line under the name: which side of the ride they are and where the
@@ -103,12 +104,12 @@ String rideCallPeerName(RideCall call, String? me) {
 String rideCallContext(RideCall call, String? me, {RideRequest? ride}) {
   final outgoing = call.startedBy(me);
   final peerIsDriver = outgoing ? call.callerRole == RideChatRole.rider : call.callerRole == RideChatRole.partner;
-  final who = peerIsDriver ? 'Your driver' : 'Your passenger';
+  final who = peerIsDriver ? appText.kRideCallYourDriver : appText.kRideCallYourPassenger;
   final plate = peerIsDriver ? ride?.partnerPlate : null;
   final to = ride?.dropLabel.trim() ?? '';
   return [
     if (plate != null && plate.trim().isNotEmpty) '$who · ${plate.trim()}' else who,
-    if (to.isNotEmpty) 'Ride to $to',
+    if (to.isNotEmpty) appText.kRideCallRideTo(to),
   ].join('\n');
 }
 
@@ -125,7 +126,7 @@ String rideCallHome(RideCall call, String? me) {
 /// database said.
 String rideCallFailure(Object error) {
   final s = '$error';
-  if (s.contains('23505') || s.contains('ride_calls_one_live_idx')) return 'There is already a call on this ride.';
-  if (s.contains('RIDE_CALL_NOT_ALLOWED') || s.contains('42501')) return 'Calls are only available during the ride.';
-  return "Couldn't place the call. Check your connection and try again.";
+  if (s.contains('23505') || s.contains('ride_calls_one_live_idx')) return appText.kRideCallAlreadyOnCall;
+  if (s.contains('RIDE_CALL_NOT_ALLOWED') || s.contains('42501')) return appText.kRideCallOnlyDuringRide;
+  return appText.kRideCallCouldNotPlace;
 }

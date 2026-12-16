@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../l10n/l10n.dart';
 import 'page_style_host.dart';
 
 /// The popup either side of a ride answers when the other asks to cancel:
@@ -12,19 +13,19 @@ class CancelRequestDialog extends StatelessWidget {
   Widget build(BuildContext context) => AlertDialog(
     key: const ValueKey('cancel-request-dialog'),
     icon: Icon(Icons.cancel_outlined, color: Theme.of(context).colorScheme.error),
-    title: const Text('Cancel this ride?'),
+    title: Text(context.t.wCancelRequestPromptTitle),
     content: Text(message, textAlign: TextAlign.center),
     actionsAlignment: MainAxisAlignment.center,
     actions: [
       OutlinedButton(
         key: const ValueKey('cancel-request-decline'),
         onPressed: () => Navigator.pop(context, false),
-        child: const Text('Decline'),
+        child: Text(context.t.wCancelRequestPromptDecline),
       ),
       FilledButton(
         key: const ValueKey('cancel-request-approve'),
         onPressed: () => Navigator.pop(context, true),
-        child: const Text('Approve'),
+        child: Text(context.t.wCancelRequestPromptApprove),
       ),
     ],
   );

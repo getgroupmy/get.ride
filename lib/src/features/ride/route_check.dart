@@ -17,6 +17,7 @@ import '../../providers.dart';
 import '../../widgets/app_notice.dart';
 import '../../widgets/page_style_host.dart';
 import 'ride_tracking_screen.dart' show rideStreamProvider;
+import '../../l10n/l10n.dart';
 
 /// The planned route of a ride, pickup to drop-off (stops included); empty
 /// when the route service can't say (the check then only watches for a
@@ -98,7 +99,7 @@ class _RouteCheckWatcherState extends ConsumerState<RouteCheckWatcher> {
             id: 'notice.route-check',
             key: const ValueKey('route-check-alerted'),
             context: context,
-            message: 'We told your emergency contacts and GET.ride support.',
+            message: context.t.mRouteCheckAlerted,
           ));
         }
     }
@@ -175,7 +176,7 @@ class _RouteCheckSheetState extends State<RouteCheckSheet> {
                 child: FilledButton(
                   key: const ValueKey('route-check-ok'),
                   onPressed: () => Navigator.of(context).pop('ok'),
-                  child: const Text('I\'m OK'),
+                  child: Text(context.t.mRouteCheckOk),
                 ),
               ),
               const SizedBox(width: 12),
@@ -187,13 +188,13 @@ class _RouteCheckSheetState extends State<RouteCheckSheet> {
                     foregroundColor: t.colorScheme.onError,
                   ),
                   onPressed: () => Navigator.of(context).pop('sos'),
-                  child: const Text('SOS'),
+                  child: Text(context.t.mRouteCheckSos),
                 ),
               ),
             ]),
             const SizedBox(height: 8),
             Text(
-              'No answer in ${_left.clamp(0, 1 << 20)} s: we tell your emergency contacts and support.',
+              context.t.mRouteCheckNoAnswer('${_left.clamp(0, 1 << 20)}'),
               key: const ValueKey('route-check-left'),
               textAlign: TextAlign.center,
               style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),

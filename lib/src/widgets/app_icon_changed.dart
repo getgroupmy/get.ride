@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../core/app_branding.dart';
 import 'net_image.dart';
 import 'page_style_host.dart';
+import '../l10n/l10n.dart';
 
 const _seenKey = 'app_icon_seen_at';
 
@@ -62,16 +63,16 @@ Future<void> showAppIconChanged(BuildContext context, String? iconUrl) => showAp
           ),
         ],
       ),
-      title: const Text('App icon updated'),
-      content: const Text(
-        'The app icon has been refreshed by the team. Enjoy the new look!',
+      title: Text(c.t.wAppIconChangedTitle),
+      content: Text(
+        c.t.wAppIconChangedBody,
         textAlign: TextAlign.center,
       ),
       actions: [
         FilledButton(
           key: const ValueKey('app-icon-changed-ok'),
           onPressed: () => Navigator.pop(c),
-          child: const Text('Continue'),
+          child: Text(c.t.wAppIconChangedContinue),
         ),
       ],
     );

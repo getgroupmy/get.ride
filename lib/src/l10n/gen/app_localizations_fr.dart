@@ -1051,7 +1051,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get gigDelFare => 'Frais de livraison';
+  String get gigDelFare => 'Tarif de livraison';
 
   @override
   String get gigDelWaiting => 'Attente';
@@ -1288,7 +1288,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get gigSetFareOwnSub => 'Définissez vos propres prix ci-dessous';
 
   @override
-  String get gigSetBaseFare => 'Prise en charge (RM)';
+  String get gigSetBaseFare => 'Tarif de base (RM)';
 
   @override
   String get gigSetPerKmRm => 'Par km (RM)';
@@ -1529,7 +1529,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get gigSetRoundUpOff => 'Désactivé : RM16.37 s’affiche RM16.37';
 
   @override
-  String get gigSetExample => 'Exemple : un trajet de 6,6 km, environ 16 min';
+  String get gigSetExample => 'Exemple : une course de 6,6 km, environ 16 min';
 
   @override
   String get gigSetServiceTax => 'Taxe de service';
@@ -1627,7 +1627,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get gigSetAddAStop => 'Ajouter un arrêt';
 
   @override
-  String get gigSetAsDirected => 'Pas de destination · selon les indications';
+  String get gigSetAsDirected => 'Pas de dépose · selon les indications';
 
   @override
   String get gigSetDemoPassenger => 'Passager myGiG';
@@ -1637,7 +1637,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String gigSetDemoBody(String name, String amount) {
-    return '$name a accepté $amount. Dans la démo, rien n’est envoyé ; le trajet se déroule maintenant sur ce téléphone.';
+    return '$name a accepté $amount. Dans la démo, rien n’est envoyé ; la course se déroule maintenant sur ce téléphone.';
   }
 
   @override
@@ -1688,10 +1688,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get gigSetDirectedSub => 'Le passager vous indique où aller';
 
   @override
-  String get gigSetDropOff => 'Destination';
+  String get gigSetDropOff => 'Dépose';
 
   @override
-  String get gigSetChangeDrop => 'Modifier la destination';
+  String get gigSetChangeDrop => 'Modifier la dépose';
 
   @override
   String get gigSetAddStop => 'Ajouter un arrêt';
@@ -1748,7 +1748,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String gigSetGuardBody(String amount) {
-    return 'Le même trajet coûte environ $amount dans l’appli get.ride. Le passager voit aussi ce prix.';
+    return 'La même course coûte environ $amount dans l’appli get.ride. Le passager voit aussi ce prix.';
   }
 
   @override
@@ -1835,7 +1835,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get gigSetLinkNote =>
-      'Le passager paie sur son téléphone par carte, FPX ou DuitNow à la fin du trajet. S’il ne le fait pas, prenez des espèces.';
+      'Le passager paie sur son téléphone par carte, FPX ou DuitNow à la fin de la course. S’il ne le fait pas, prenez des espèces.';
 
   @override
   String get gigSetNotOffered => 'Non proposé';
@@ -1845,10 +1845,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get gigSetNoPhoneNote =>
-      'Sans téléphone, le tarif ne peut être affiché que sur ce téléphone, et aucun reçu ni lien de trajet n’est envoyé.';
+      'Sans téléphone, le tarif ne peut être affiché que sur ce téléphone, et aucun reçu ni lien de course n’est envoyé.';
 
   @override
-  String get gigSetQuickTrips => 'Trajets rapides';
+  String get gigSetQuickTrips => 'Courses rapides';
 
   @override
   String get gigSetChecking => 'Vérification une fois le numéro complet…';
@@ -1937,7 +1937,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get gigSetMonths => 'Mois';
 
   @override
-  String get gigSetOvernight => 'Trajet avec nuitée';
+  String get gigSetOvernight => 'Course avec nuitée';
 
   @override
   String gigSetOvernightSub(String amount) {
@@ -2038,7 +2038,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get gigSetNotOfferedBody =>
-      'myGiG n’est pas proposé pour votre type de service partenaire ici.';
+      'myGiG n’est pas proposé pour votre type de Partner Service ici.';
 
   @override
   String get gigSetSheetIntro =>
@@ -2051,10 +2051,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get gigSetSheetQrSub => 'Il le scanne et vous réserve dans son appli';
 
   @override
-  String get gigSetSheetEnter => 'Non, je saisis le trajet';
+  String get gigSetSheetEnter => 'Non, je saisis la course';
 
   @override
-  String get gigSetSheetEnterSub => 'Définir le trajet et lui envoyer le tarif';
+  String get gigSetSheetEnterSub => 'Définir la course et lui envoyer le tarif';
 
   @override
   String get gigSetSheetDelivery => 'Une livraison';
@@ -2191,7 +2191,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get gigSetGoOnline => 'Passer en ligne pour myGiG';
+  String get gigSetGoOnline => 'Se connecter pour myGiG';
 
   @override
   String get gigSetGoOnlineBody =>
@@ -2270,7 +2270,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get gigTripThePickup => 'le point de prise en charge';
 
   @override
-  String get gigTripTheDropOff => 'la destination';
+  String get gigTripTheDropOff => 'la dépose';
 
   @override
   String get gigTripDecline => 'Refuser';
@@ -2318,7 +2318,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette demande est terminée. Demandez au chauffeur de la renvoyer.';
 
   @override
-  String get gigTripYourTrip => 'Votre trajet';
+  String get gigTripYourTrip => 'Votre course';
 
   @override
   String get gigTripDriverChanged => 'Chauffeur changé';
@@ -2484,7 +2484,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get gigTripDone => 'Votre trajet est terminé';
+  String get gigTripDone => 'Votre course est terminée';
 
   @override
   String get gigTripRideWasCancelled => 'Cette course a été annulée';
@@ -2503,11 +2503,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get gigTripHereIsYourTrip => 'Voici votre trajet';
+  String get gigTripHereIsYourTrip => 'Voici votre course';
 
   @override
   String gigTripHiHereIsYourTrip(String name) {
-    return 'Bonjour $name, voici votre trajet';
+    return 'Bonjour $name, voici votre course';
   }
 
   @override
@@ -2527,21 +2527,21 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get gigTripYouDeclinedTrip =>
-      'Vous avez refusé ce trajet. Rien n’a été réservé.';
+      'Vous avez refusé cette course. Rien n’a été réservé.';
 
   @override
   String get gigTripDriverCancelledRequest =>
       'Le chauffeur a annulé cette demande.';
 
   @override
-  String get gigTripSeeTrip => 'Voir le trajet';
+  String get gigTripSeeTrip => 'Voir la course';
 
   @override
   String get gigTripFollowLive => 'Suivre la course en direct';
 
   @override
   String gigTripDriverSendsLinkBefore(String amount) {
-    return 'Votre chauffeur vous envoie un lien pour payer $amount avant le trajet. Ou payez-le en espèces.';
+    return 'Votre chauffeur vous envoie un lien pour payer $amount avant la course. Ou payez-le en espèces.';
   }
 
   @override
@@ -2590,7 +2590,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get gigTripReassignIntro =>
-      'Le prix, le trajet et le paiement restent les mêmes. Le nouveau chauffeur accepte d’abord, puis le passager doit confirmer le nouveau chauffeur avant tout changement.';
+      'Le prix, la course et le paiement restent les mêmes. Le nouveau chauffeur accepte d’abord, puis le passager doit confirmer le nouveau chauffeur avant tout changement.';
 
   @override
   String get gigTripWhy => 'Pourquoi';
@@ -2693,7 +2693,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get gigTripRegistered => 'inscrit';
 
   @override
-  String get gigTripNotRegistered => 'non inscrit (lien de trajet)';
+  String get gigTripNotRegistered => 'non inscrit (lien de course)';
 
   @override
   String get gigTripTakeOverQ => 'Reprendre cette course ?';
@@ -3091,7 +3091,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get gigTripNoBookingsHint =>
-      'Dans les détails du trajet, choisissez Plus tard, ou la location à la durée, pour réserver un passager à l’avance.';
+      'Dans les détails de la course, choisissez Plus tard, ou la location à la durée, pour réserver un passager à l’avance.';
 
   @override
   String get gigTripScheduledNote =>
@@ -3130,7 +3130,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get gigTripTagHourly => 'À l’heure';
 
   @override
-  String get gigTripOpenTodaysTrip => 'Ouvrir le trajet du jour';
+  String get gigTripOpenTodaysTrip => 'Ouvrir la course du jour';
 
   @override
   String gigTripStartDay(String day) {
@@ -3185,7 +3185,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get gigTripClockStarts =>
-      'Le compteur démarre quand vous commencez le trajet.';
+      'Le compteur démarre quand vous commencez la course.';
 
   @override
   String gigTripTimeUsed(String used, String hours) {
@@ -3334,7 +3334,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Payé par le GET.wallet de l’hôte Family';
 
   @override
-  String get gigTripFamilyPays => 'Family paie ce trajet';
+  String get gigTripFamilyPays => 'Family paie cette course';
 
   @override
   String get gigTripFamilyNothing => 'Family · rien à encaisser';
@@ -3365,7 +3365,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get gigTripReceiptApp => 'Reçu envoyé à son appli';
 
   @override
-  String get gigTripReceiptLink => 'Le reçu est sur son lien de trajet';
+  String get gigTripReceiptLink => 'Le reçu est sur son lien de course';
 
   @override
   String get gigTripBlockNumber => 'Bloquer ce numéro';
@@ -3377,7 +3377,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String gigTripPaxPaysBefore(String amount) {
-    return 'Le passager paie $amount par lien avant le début du trajet';
+    return 'Le passager paie $amount par lien avant le début de la course';
   }
 
   @override
@@ -3390,7 +3390,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get gigTripTripNotStarted => 'Trajet non commencé';
+  String get gigTripTripNotStarted => 'Course non commencée';
 
   @override
   String get gigTripPaxDidntAcceptNew =>
@@ -3432,13 +3432,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get gigTripTheyOpenLink =>
-      'Il ouvre le lien, voit le trajet et accepte le tarif.';
+      'Il ouvre le lien, voit la course et accepte le tarif.';
 
   @override
   String get gigTripPickup => 'Prise en charge';
 
   @override
-  String get gigTripDropOff => 'Destination';
+  String get gigTripDropOff => 'Dépose';
 
   @override
   String get gigTripNotAcceptedInTime =>
@@ -3486,7 +3486,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get gigTripAgreeBook => 'J’accepte, réserver';
 
   @override
-  String get gigTripAgreeStart => 'J’accepte, commencer le trajet';
+  String get gigTripAgreeStart => 'J’accepte, commencer la course';
 
   @override
   String get gigTripNotNow => 'Pas maintenant';
@@ -4374,10 +4374,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Impossible de mettre à jour la disponibilité. Réessayez.';
 
   @override
-  String get apprCourierEnabled => 'Courier activé.';
+  String get apprCourierEnabled => 'Coursier activé.';
 
   @override
-  String get apprCourierRemoved => 'Courier retiré.';
+  String get apprCourierRemoved => 'Coursier retiré.';
 
   @override
   String get apprCantChangeServices =>
@@ -4429,10 +4429,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get apprServices => 'Services';
 
   @override
-  String get apprCourierEnabledRemove => 'Courier activé · retirer';
+  String get apprCourierEnabledRemove => 'Coursier activé · retirer';
 
   @override
-  String get apprEnableCourier => 'Activer Courier';
+  String get apprEnableCourier => 'Activer Coursier';
 
   @override
   String get apprDriverNo => 'N° de chauffeur';
@@ -5215,7 +5215,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get apprSpecStatus => 'STATUT';
 
   @override
-  String get apprSpecVin => 'VIN';
+  String get apprSpecVin => 'NIV';
 
   @override
   String get apprSpecEngineNo => 'N° DE MOTEUR';
@@ -5478,7 +5478,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'D’après le certificat de propriété du véhicule';
 
   @override
-  String get apprVin => 'VIN';
+  String get apprVin => 'NIV';
 
   @override
   String get apprEngineNo => 'N° de moteur';
@@ -5944,11 +5944,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String meterOdoKm(String km) {
-    return 'ODO $km km';
+    return 'Compteur $km km';
   }
 
   @override
-  String get meterOdoNone => 'ODO —';
+  String get meterOdoNone => 'Compteur —';
 
   @override
   String get meterLocating => 'Localisation…';
@@ -7040,7 +7040,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get dispNow => 'Maintenant';
 
   @override
-  String get dispSchedule => 'Planifier';
+  String get dispSchedule => 'Programmer';
 
   @override
   String get dispPickupDate => 'Date de prise en charge';
@@ -7058,7 +7058,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get dispScheduledHelp =>
-      'Comme les courses planifiées dans l\'application : un chauffeur attribué doit confirmer maintenant et reçoit un rappel avant la prise en charge ; une diffusion part à l\'heure choisie ci-dessus.';
+      'Comme les courses programmées dans l\'application : un chauffeur attribué doit confirmer maintenant et reçoit un rappel avant la prise en charge ; une diffusion part à l\'heure choisie ci-dessus.';
 
   @override
   String get dispWhereTo => 'Où allez-vous ?';
@@ -7970,7 +7970,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String evVin(String vin) {
-    return 'VIN $vin';
+    return 'NIV $vin';
   }
 
   @override
@@ -8033,7 +8033,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get evLocation => 'Lieu';
 
   @override
-  String get evVinLabel => 'VIN';
+  String get evVinLabel => 'NIV';
 
   @override
   String get evWheels => 'Jantes';
@@ -8560,7 +8560,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bizIntro =>
-      'Votre entreprise paie les courses que réservent ses collaborateurs : courses en ville, courses planifiées, Freight et Courier. Réservez comme d\'habitude et choisissez \"Business: (votre entreprise)\" comme paiement.';
+      'Votre entreprise paie les courses que réservent ses collaborateurs : courses en ville, courses programmées, Transport de marchandises et Coursier. Réservez comme d\'habitude et choisissez \"Business: (votre entreprise)\" comme paiement.';
 
   @override
   String bizInvitedAs(String role) {
@@ -8737,7 +8737,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bizRuleFreight =>
-      'Les réservants peuvent réserver Freight et Courier';
+      'Les réservants peuvent réserver Transport de marchandises et Coursier';
 
   @override
   String get bizSaveRules => 'Enregistrer les règles';
@@ -9886,7 +9886,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Votre nationalité est vérifiée par rapport à votre pièce d\'identité aux étapes suivantes.';
 
   @override
-  String get drvRegDriverPermit => 'Permis de conduire';
+  String get drvRegDriverPermit => 'Permis de chauffeur';
 
   @override
   String get drvRegVehicleService => 'Service avec véhicule';
@@ -10220,18 +10220,18 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get drvRegUploadPermit => 'Importez votre permis de conducteur';
+  String get drvRegUploadPermit => 'Importez votre permis de chauffeur';
 
   @override
   String get drvRegUploadPermitSub =>
-      'Nous lisons le permis et ajoutons ses informations à votre profil de conducteur.';
+      'Nous lisons le permis et ajoutons ses informations à votre profil de chauffeur.';
 
   @override
   String get drvRegYourService => 'Votre service';
 
   @override
   String drvRegNeedsPermit(String service, String permit, String issuer) {
-    return '$service nécessite un permis de conducteur dans votre zone : $permit$issuer.';
+    return '$service nécessite un permis de chauffeur dans votre zone : $permit$issuer.';
   }
 
   @override
@@ -10256,7 +10256,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String drvRegReadFromPermit(String permit) {
-    return 'Lu sur votre $permit. Ces informations figureront sur votre profil de conducteur.';
+    return 'Lu sur votre $permit. Ces informations figureront sur votre profil de chauffeur.';
   }
 
   @override
@@ -10284,7 +10284,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get drvRegIssuedByLabel => 'Délivré par';
 
   @override
-  String get drvRegSectionDriver => 'Conducteur';
+  String get drvRegSectionDriver => 'Chauffeur';
 
   @override
   String get drvRegName => 'Nom';
@@ -10308,7 +10308,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get drvRegVehicleRegNumber => 'Numéro d\'immatriculation';
 
   @override
-  String get drvRegDriverForVehicle => 'Conducteur de ce véhicule';
+  String get drvRegDriverForVehicle => 'Chauffeur de ce véhicule';
 
   @override
   String get drvRegSectionChecks => 'Vérifications';
@@ -11291,7 +11291,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get drvHomeNoDropOffSet => 'Aucune destination définie';
+  String get drvHomeNoDropOffSet => 'Aucune dépose définie';
 
   @override
   String drvHomeDropOffDoor(String door) {
@@ -11590,7 +11590,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get drvHomeNeedsActiveVehicle => 'Nécessite un véhicule actif';
 
   @override
-  String get drvHomeDriverPermit => 'Permis de conducteur';
+  String get drvHomeDriverPermit => 'Permis de chauffeur';
 
   @override
   String get drvHomeMygigHotspots => 'Zones animées myGiG';
@@ -12366,7 +12366,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get drvTripPickupLower => 'la prise en charge';
 
   @override
-  String get drvTripNoDropoffSet => 'aucune destination définie';
+  String get drvTripNoDropoffSet => 'aucune dépose définie';
 
   @override
   String get drvTripDestinationLower => 'la destination';
@@ -13136,7 +13136,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get drvVehApprove => 'Approuver';
 
   @override
-  String get drvVehDriverPermit => 'Permis de conducteur';
+  String get drvVehDriverPermit => 'Permis de chauffeur';
 
   @override
   String get drvVehPermitWaiting =>
@@ -13153,7 +13153,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get drvVehUpdateDocuments => 'Mettre à jour les documents';
 
   @override
-  String get drvVehDriverPermitCaps => 'PERMIS DE CONDUCTEUR';
+  String get drvVehDriverPermitCaps => 'PERMIS DE CHAUFFEUR';
 
   @override
   String get drvVehPermitIntro =>
@@ -15102,7 +15102,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get confirmAddStopWorking =>
-      'Calcul de ce que l\'arrêt ajoute au trajet…';
+      'Calcul de ce que l\'arrêt ajoute à la course…';
 
   @override
   String get confirmAddThisStop => 'Ajouter cet arrêt ?';
@@ -15273,7 +15273,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get confirmPromoForThisTrip => 'Pour ce trajet';
+  String get confirmPromoForThisTrip => 'Pour cette course';
 
   @override
   String confirmPromoYouPayAbout(String amount) {
@@ -15395,7 +15395,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get confirmFamilyHost => 'Hôte de la famille';
+  String get confirmFamilyHost => 'Hôte Family';
 
   @override
   String confirmFamilyLeftThisMonth(String amount) {
@@ -15960,10 +15960,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Seuls le passager et le chauffeur de cette course peuvent discuter ici.';
 
   @override
-  String get tripChatYourDriverC2c => 'Votre chauffeur · Ville à ville';
+  String get tripChatYourDriverC2c => 'Votre chauffeur · City to City';
 
   @override
-  String get tripChatYourPassengerC2c => 'Votre passager · Ville à ville';
+  String get tripChatYourPassengerC2c => 'Votre passager · City to City';
 
   @override
   String tripCallPeer(String name) {
@@ -15971,11 +15971,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get tripChatNotYourTrip => 'Ce n\'est pas votre trajet';
+  String get tripChatNotYourTrip => 'Ce n\'est pas votre course';
 
   @override
   String get tripChatNotYourTripBody =>
-      'Seuls le passager et le chauffeur de ce trajet peuvent discuter ici.';
+      'Seuls le passager et le chauffeur de cette course peuvent discuter ici.';
 
   @override
   String get tripChatC2cEnded =>
@@ -16892,7 +16892,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get walletTopUpSubtitle =>
-      'Payez par carte, virement en ligne ou e-wallet';
+      'Payez par carte, virement en ligne ou portefeuille électronique';
 
   @override
   String get walletCoinTradeTitle => 'GET.coin : acheter, vendre, envoyer';
@@ -17173,7 +17173,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get walletNotPaid => 'Non payé';
 
   @override
-  String get walletFamilyPlan => 'Forfait familial';
+  String get walletFamilyPlan => 'Forfait Family';
 
   @override
   String walletPlusFamilyLine(String line) {
@@ -17669,13 +17669,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get accountPosterBody =>
-      'Inscris-toi avec ce code et nous gagnons tous les deux des GET.coin bonus à dépenser en courses.';
+      'Inscrivez-vous avec ce code et nous gagnons tous les deux des GET.coin bonus à dépenser en courses.';
 
   @override
-  String get accountPosterForYou => 'pour toi';
+  String get accountPosterForYou => 'pour vous';
 
   @override
-  String get accountPosterForYourFriend => 'pour ton ami';
+  String get accountPosterForYourFriend => 'pour votre ami';
 
   @override
   String accountPosterForName(String name) {
@@ -17687,7 +17687,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get accountPosterScan =>
-      'Scanne pour télécharger GET.ride et t\'inscrire';
+      'Scannez pour télécharger GET.ride et vous inscrire';
 
   @override
   String get accountYourInviteCard => 'Votre carte d\'invitation';
@@ -17819,7 +17819,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get accountBusiness => 'Entreprise';
 
   @override
-  String get accountDispatch => 'Dispatch';
+  String get accountDispatch => 'Répartition';
 
   @override
   String get accountDeleteAccount => 'Supprimer le compte';
@@ -18343,7 +18343,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get accountReviewBodyDriver =>
-      'Notre équipe vérifie rapidement les pièces d\'identité et vous préviendra. Vous pouvez explorer l\'application, mais vous pourrez vous mettre en ligne une fois vérifié.';
+      'Notre équipe vérifie rapidement les pièces d\'identité et vous préviendra. Vous pouvez explorer l\'application, mais vous pourrez vous connecter une fois vérifié.';
 
   @override
   String get accountReviewBodyRider =>
@@ -18922,7 +18922,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get courierAddonRoundTrip => 'Aller-retour';
 
   @override
-  String get courierAddonStairsPickup => 'Escaliers au départ';
+  String get courierAddonStairsPickup => 'Escaliers à la prise en charge';
 
   @override
   String courierAddonFloorsPrice(String price) {
@@ -18936,7 +18936,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get courierAddonMoreFloors => 'Plus d\'étages';
 
   @override
-  String get courierAddonStairsDrop => 'Escaliers à l\'arrivée';
+  String get courierAddonStairsDrop => 'Escaliers au dépôt';
 
   @override
   String get courierAddonFloorsNoLift => 'Étages sans ascenseur';
@@ -19002,7 +19002,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String courierClaimCoveredUpTo(String amount) {
-    return 'Votre colis était couvert jusqu\'à $amount. Les photos prises au départ et à la remise sont conservées avec la course.';
+    return 'Votre colis était couvert jusqu\'à $amount. Les photos prises à la prise en charge et à la remise sont conservées avec la course.';
   }
 
   @override
@@ -19080,10 +19080,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get courierStreetBuilding => 'Rue, bâtiment';
 
   @override
-  String get courierPickup => 'Départ';
+  String get courierPickup => 'Prise en charge';
 
   @override
-  String get courierDropOff => 'Arrivée';
+  String get courierDropOff => 'Dépôt';
 
   @override
   String get courierRecipient => 'Destinataire';
@@ -19161,10 +19161,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get freightProofOfDelivery => 'Preuve de livraison';
 
   @override
-  String get freightAtPickup => 'Au départ';
+  String get freightAtPickup => 'À la prise en charge';
 
   @override
-  String get freightAtDropOff => 'À l\'arrivée';
+  String get freightAtDropOff => 'Au dépôt';
 
   @override
   String get freightSignature => 'Signature';
@@ -19249,7 +19249,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get freightYourCompany => 'votre entreprise';
 
   @override
-  String get freightScheduledTitle => 'Transport programmé';
+  String get freightScheduledTitle => 'Transport de marchandises programmé';
 
   @override
   String freightScheduledMessage(String time) {
@@ -19276,7 +19276,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get freightPickupLocation => 'Lieu de prise en charge';
 
   @override
-  String get freightPickup => 'Départ';
+  String get freightPickup => 'Prise en charge';
 
   @override
   String get freightDestination => 'Destination';
@@ -19347,13 +19347,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get freightPickupAddress => 'Adresse de prise en charge';
 
   @override
-  String get freightDropAddress => 'Adresse d\'arrivée';
+  String get freightDropAddress => 'Adresse de dépôt';
 
   @override
   String get freightLoadingPoint => 'Lieu de chargement';
 
   @override
-  String get freightDropPoint => 'Lieu de déchargement';
+  String get freightDropPoint => 'Point de dépôt de la marchandise';
 
   @override
   String get freightAddress => 'Adresse';
@@ -19368,7 +19368,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get freightHouseStreet => 'Numéro et rue';
 
   @override
-  String get freightHouseStreetHint => 'No. 12, Jalan Ampang, Level 3';
+  String get freightHouseStreetHint => 'N° 12, Jalan Ampang, 3e étage';
 
   @override
   String get freightNext => 'Suivant';
@@ -19477,7 +19477,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get freightOfferGone => 'Cette offre n\'est plus disponible.';
 
   @override
-  String get cityToCity => 'Ville à ville';
+  String get cityToCity => 'City to City';
 
   @override
   String get cityHeroTitle =>
@@ -19498,7 +19498,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get cityNoTrips =>
-      'Aucun trajet Ville à ville pour l\'instant. Planifiez-en un ci-dessus.';
+      'Aucun trajet City to City pour l\'instant. Planifiez-en un ci-dessus.';
 
   @override
   String get cityOffersFromDrivers => 'Offres des chauffeurs';
@@ -19894,7 +19894,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get cityFamilyHost => 'Responsable de la famille';
+  String get cityFamilyHost => 'Hôte Family';
 
   @override
   String cityOwnerGetWallet(String owner) {
@@ -20063,7 +20063,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get cityPickupAddress => 'Adresse de prise en charge';
 
   @override
-  String get cityDropAddress => 'Adresse d\'arrivée';
+  String get cityDropAddress => 'Adresse de dépose';
 
   @override
   String get cityTimeToLeave => 'Heure de départ';
@@ -20164,7 +20164,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String citySuggested(String suggested, String card, String addOn) {
-    return 'Suggéré $suggested : tarif de base $card + Ville à ville $addOn';
+    return 'Suggéré $suggested : tarif de base $card + City to City $addOn';
   }
 
   @override
@@ -20175,7 +20175,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String cityNotAvailableFrom(String place) {
-    return 'Ville à ville n\'est pas encore disponible depuis $place.';
+    return 'City to City n\'est pas encore disponible depuis $place.';
   }
 
   @override
@@ -20353,7 +20353,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get hireSetPickup => 'Définir le départ';
+  String get hireSetPickup => 'Définir la prise en charge';
 
   @override
   String get hireWhereToOptional => 'Où ? (facultatif)';
@@ -20363,11 +20363,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le chauffeur reste avec vous ; ajoutez un arrêt à tout moment';
 
   @override
-  String get hireNoDropOff => 'Pas d\'arrivée';
+  String get hireNoDropOff => 'Pas de dépose';
 
   @override
   String get hireSetPickupForPrices =>
-      'Définissez le départ pour voir les prix.';
+      'Définissez la prise en charge pour voir les prix.';
 
   @override
   String get hireNoVehicleHourly =>
@@ -20555,7 +20555,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get hireDriverEachDay => 'Un chauffeur est trouvé pour chaque jour.';
 
   @override
-  String get hireOvernightTrip => 'Trajet avec nuitée';
+  String get hireOvernightTrip => 'Course avec nuitée';
 
   @override
   String get hireOvernightAway =>
@@ -21156,7 +21156,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get familyChildWomenDrivers =>
-      'Les courses des enfants sont assurées par des conductrices. ';
+      'Les courses des enfants sont assurées par des femmes chauffeurs. ';
 
   @override
   String get familyChildCodeNote =>
@@ -21210,11 +21210,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get familyRemove => 'Retirer';
 
   @override
-  String get familyTitle => 'Famille';
+  String get familyTitle => 'Family';
 
   @override
   String get familyNotAvailable =>
-      'La fonction Famille n\'est pas encore disponible dans votre zone';
+      'Family n\'est pas encore disponible dans votre zone';
 
   @override
   String get familyRideAsFamily => 'Voyagez en famille';
@@ -21295,7 +21295,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get familyRowWomenDrivers =>
-      'Conductrices (règle de l\'administrateur)';
+      'Femmes chauffeurs (règle de l\'administrateur)';
 
   @override
   String get familyRowRidesAlone => 'Voyage seul';
@@ -21511,7 +21511,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get familyInviteAppBar => 'Invitation familiale';
+  String get familyInviteAppBar => 'Invitation Family';
 
   @override
   String get familyNotNow => 'Pas maintenant';
@@ -21548,7 +21548,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get familyCodeChecked =>
-      'Code vérifié. Vous recevez un message à la prise en charge et à l\'arrivée.';
+      'Code vérifié. Vous recevez un message à la prise en charge et à la dépose.';
 
   @override
   String get familyCodeLocked =>
@@ -21556,7 +21556,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get familyCodeNeeded =>
-      'La course ne peut pas commencer sans le code. Vous recevez un message à la prise en charge et à l\'arrivée.';
+      'La course ne peut pas commencer sans le code. Vous recevez un message à la prise en charge et à la dépose.';
 
   @override
   String get familyNewCode => 'Nouveau code';
@@ -21590,4 +21590,15486 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get familyCheckCode => 'Vérifier le code';
+
+  @override
+  String get kHelpKb1Title => 'Comment m\'inscrire ?';
+
+  @override
+  String get kHelpKb1Answer =>
+      'Saisissez votre numéro de mobile sur le premier écran et touchez S\'inscrire et envoyer le code. Nous vous envoyons un code à 6 chiffres par SMS ; saisissez-le, puis choisissez un code PIN de connexion à 6 chiffres. Vous pouvez ajouter le code de parrainage d\'un ami à la même étape.\n\nSi l\'opérateur a suspendu les nouvelles inscriptions, un numéro sans compte en est informé et ne peut pas encore s\'inscrire ; les comptes existants peuvent toujours se connecter.';
+
+  @override
+  String get kHelpKb2Title => 'Comment me connecter ?';
+
+  @override
+  String get kHelpKb2Answer =>
+      'Saisissez votre numéro de mobile. Si vous avez déjà un compte, saisissez votre code PIN à 6 chiffres ; aucun SMS n\'est nécessaire et le même code PIN fonctionne sur tous les appareils. Après 5 codes PIN erronés, la connexion est bloquée pendant 15 minutes.';
+
+  @override
+  String get kHelpKb3Title => 'J\'ai oublié mon code PIN';
+
+  @override
+  String get kHelpKb3Answer =>
+      'Sur l\'écran du code PIN, touchez Code PIN oublié ? Vérifier par SMS. Nous envoyons un code à votre numéro ; saisissez-le et choisissez un nouveau code PIN.\n\nDéjà connecté ? Allez dans Paramètres > Modifier le code PIN de connexion et choisissez Code PIN oublié ? : le code est envoyé au numéro de votre compte.';
+
+  @override
+  String get kHelpKb3Action => 'Modifier le code PIN de connexion';
+
+  @override
+  String get kHelpKb4Title => 'Comment modifier mon code PIN ?';
+
+  @override
+  String get kHelpKb4Answer =>
+      'Allez dans Paramètres > Modifier le code PIN de connexion. Saisissez votre code PIN actuel, choisissez un nouveau code PIN à 6 chiffres et saisissez-le à nouveau. Le nouveau code PIN fonctionne immédiatement dans les deux applications GET.ride.';
+
+  @override
+  String get kHelpKb4Action => 'Modifier le code PIN de connexion';
+
+  @override
+  String get kHelpKb5Title => 'Je ne reçois pas le code SMS';
+
+  @override
+  String get kHelpKb5Answer =>
+      'Vérifiez que le numéro et l\'indicatif du pays sont corrects, attendez une minute, puis touchez Renvoyer le code. Assurez-vous que votre téléphone capte le réseau et ne bloque pas les messages d\'expéditeurs inconnus. Si le code n\'arrive toujours pas, le bouton Diagnostic de connexion sur l\'écran du numéro de téléphone vérifie la connexion et peut envoyer un code de test.';
+
+  @override
+  String get kHelpKb6Title => 'Comment changer mon numéro de téléphone ?';
+
+  @override
+  String get kHelpKb6Answer =>
+      'Allez dans Paramètres > Changer de numéro de téléphone et saisissez le nouveau numéro. Nous y envoyons un code ; le changement prend effet dès que vous saisissez le code. Votre code PIN de connexion reste le même. Un numéro qui appartient déjà à un autre compte ne peut pas être utilisé.';
+
+  @override
+  String get kHelpKb6Action => 'Changer de numéro de téléphone';
+
+  @override
+  String get kHelpKb7Title => 'Comment changer mon nom ou ma photo de profil ?';
+
+  @override
+  String get kHelpKb7Answer =>
+      'Ouvrez Compte > Modifier le profil (ou touchez votre nom en haut du menu). Vous pouvez changer votre nom et votre e-mail, et prendre ou choisir une photo de profil. Les chauffeurs voient votre photo lorsqu\'ils viennent vous chercher.';
+
+  @override
+  String get kHelpKb7Action => 'Modifier le profil';
+
+  @override
+  String get kHelpKb8Title => 'Comment passer en mode sombre ?';
+
+  @override
+  String get kHelpKb8Answer =>
+      'Allez dans Paramètres > Apparence et choisissez Clair, Sombre ou Système. Système suit le réglage de votre téléphone.';
+
+  @override
+  String get kHelpKb8Action => 'Ouvrir les paramètres';
+
+  @override
+  String get kHelpKb9Title => 'À quoi servent les onglets ?';
+
+  @override
+  String get kHelpKb9Answer =>
+      'Course permet de réserver une course, Courses affiche votre historique, Portefeuille contient vos soldes, Conduire est pour les partenaires, et Compte regroupe votre profil, la sécurité et les paramètres. Le bouton de menu ouvre le menu latéral avec les mêmes pages. Compte > Guide d\'utilisation explique chaque partie de l\'application.';
+
+  @override
+  String get kHelpKb9Action => 'Ouvrir le guide d\'utilisation';
+
+  @override
+  String get kHelpKb10Title => 'Comment réserver une course ?';
+
+  @override
+  String get kHelpKb10Answer =>
+      'Dans Course, le point de prise en charge est votre position actuelle. Touchez Où allez-vous ?, recherchez votre destination, choisissez un lieu récent ou enregistré, ou choisissez sur la carte. Choisissez un service, payez en espèces ou avec GET.wallet, ajoutez une note pour le chauffeur si vous le souhaitez, puis touchez Trouver un chauffeur. Les chauffeurs à proximité sont sollicités immédiatement ; une demande que personne n\'accepte expire au bout de 7 minutes.';
+
+  @override
+  String get kHelpKb10Action => 'Réserver une course';
+
+  @override
+  String get kHelpKb11Title => 'Comment le tarif est-il calculé ?';
+
+  @override
+  String get kHelpKb11Answer =>
+      'Le tarif est estimé selon la distance et la durée du trajet, en tenant compte du trafic en temps réel lorsqu\'il est disponible, et calculé selon le service choisi. Les péages estimés sont affichés à part et ne sont pas inclus dans le tarif. Là où les offres sont autorisées, vous pouvez fixer votre propre tarif avant de réserver (de 70 % à 400 % du tarif recommandé).';
+
+  @override
+  String get kHelpKb12Title => 'Puis-je proposer mon propre tarif ?';
+
+  @override
+  String get kHelpKb12Answer =>
+      'Là où les offres sont autorisées dans votre zone, la fiche de réservation affiche le tarif recommandé avec des boutons − et +, et vous pouvez saisir votre propre montant de 70 % à 400 % de celui-ci. Les chauffeurs peuvent aussi vous envoyer une contre-offre pendant que vous attendez ; acceptez-la, refusez-la ou augmentez votre tarif. Une seule offre de chauffeur est valable à la fois.';
+
+  @override
+  String get kHelpKb12Action => 'Réserver une course';
+
+  @override
+  String get kHelpKb13Title =>
+      'Comment augmenter mon tarif pendant l\'attente ?';
+
+  @override
+  String get kHelpKb13Answer =>
+      'Tant que votre demande cherche encore un chauffeur, utilisez les boutons d\'augmentation (+RM1, +RM5 ou +RM10) sur l\'écran de la course. Une augmentation peut porter le tarif jusqu\'à 4 fois le premier devis ; elle annule toute offre de chauffeur en cours et alerte à nouveau les chauffeurs. Si personne n\'a accepté au bout d\'un moment, l\'application vous propose d\'augmenter le tarif.';
+
+  @override
+  String get kHelpKb14Title => 'Un chauffeur a proposé un autre prix';
+
+  @override
+  String get kHelpKb14Answer =>
+      'La contre-offre d\'un chauffeur apparaît sous forme de carte sur l\'écran de la course, avec sa voiture et sa note. Acceptez pour réserver ce chauffeur à son prix, ou Refusez pour continuer d\'attendre à votre tarif. Une offre est valable 45 secondes ; si une offre plus récente la remplace, seule celle affichée peut être acceptée.';
+
+  @override
+  String get kHelpKb15Title => 'Puis-je ajouter des arrêts en route ?';
+
+  @override
+  String get kHelpKb15Answer =>
+      'Oui. Sur la fiche de réservation, touchez Ajouter un autre arrêt. Vous pouvez ajouter jusqu\'à 4 arrêts entre la prise en charge et la destination ; ils sont desservis dans l\'ordre, et l\'itinéraire et le tarif passent par eux. Le chauffeur voit chaque arrêt.';
+
+  @override
+  String get kHelpKb15Action => 'Réserver une course';
+
+  @override
+  String get kHelpKb16Title =>
+      'Comment réserver une course pour quelqu\'un d\'autre ?';
+
+  @override
+  String get kHelpKb16Answer =>
+      'Sur la fiche de réservation, choisissez Réserver pour quelqu\'un d\'autre et saisissez le nom et le numéro de téléphone du passager, ou Choisir dans les contacts. Vous pouvez réserver autant de courses que vous voulez pour d\'autres personnes, une par passager, en plus de la vôtre. Partagez-leur le lien de la course pour qu\'ils puissent suivre la voiture et voir le code de course.';
+
+  @override
+  String get kHelpKb16Action => 'Réserver une course';
+
+  @override
+  String get kHelpKb17Title => 'Comment enregistrer Domicile et Travail ?';
+
+  @override
+  String get kHelpKb17Answer =>
+      'Dans Où allez-vous ?, ouvrez l\'onglet Enregistré. Définissez Domicile et Travail, et ajoutez les autres lieux où vous allez souvent, chacun avec une entrée où attendre. Les lieux enregistrés sont gardés sur votre compte et vous seul pouvez les voir. Vous devez être connecté.';
+
+  @override
+  String get kHelpKb17Action => 'Réserver une course';
+
+  @override
+  String get kHelpKb18Title =>
+      'Puis-je payer en espèces ou avec le portefeuille ?';
+
+  @override
+  String get kHelpKb18Answer =>
+      'Choisissez espèces ou GET.wallet sur la fiche de réservation avant de réserver. Si vous avez des GET.coin, vous pouvez aussi activer GET.coin pour déduire une partie du tarif à l\'arrivée ; vous payez le reste comme d\'habitude.';
+
+  @override
+  String get kHelpKb19Title => 'Les codes promo fonctionnent-ils ?';
+
+  @override
+  String get kHelpKb19Answer =>
+      'La fiche de réservation comporte un champ de code promo, mais aucune promotion n\'est en cours pour le moment, donc les codes ne sont pas acceptés. Les récompenses de course en GET.coin et les bonus de parrainage sont actuellement les moyens d\'économiser.';
+
+  @override
+  String get kHelpKb20Title => 'GET.ride n\'est pas disponible ici';
+
+  @override
+  String get kHelpKb20Answer =>
+      'GET.ride ne fonctionne que dans les régions configurées par l\'opérateur, et une région peut être suspendue. Si votre point de prise en charge, un arrêt ou la destination se trouve en dehors, l\'application vous le signale et vous propose de modifier ce point. Essayez une route principale proche ou supprimez l\'arrêt. Si vous voyez Service non disponible à la connexion, votre réseau a été bloqué ; essayez une autre connexion ou contactez l\'assistance.';
+
+  @override
+  String get kHelpKb21Title =>
+      'Puis-je demander un siège enfant ou venir avec un animal ?';
+
+  @override
+  String get kHelpKb21Answer =>
+      'Ouvrez Options sur la fiche de réservation pour demander un siège de sécurité enfant, indiquer que vous voyagez avec un animal ou que vous êtes plus de passagers qu\'une voiture standard ne peut en accueillir. Ajoutez tout le reste dans la note pour votre chauffeur.';
+
+  @override
+  String get kHelpKb22Title => 'Comment suivre mon chauffeur ?';
+
+  @override
+  String get kHelpKb22Answer =>
+      'Dès qu\'un chauffeur accepte, l\'écran de la course affiche son nom, sa photo, sa voiture, sa plaque et sa note, et déplace sa voiture sur la carte pendant qu\'il vient vers vous. L\'affichage se met à jour en direct ; si vous fermez l\'application, la rouvrir vous ramène à la course.';
+
+  @override
+  String get kHelpKb23Title => 'Qu\'est-ce que le code de course ?';
+
+  @override
+  String get kHelpKb23Answer =>
+      'Le code de course s\'affiche sur l\'écran de la course jusqu\'à son départ. Donnez-le au chauffeur à son arrivée : il le saisit pour confirmer qu\'il a le bon passager avant de démarrer la course. Ne le communiquez jamais avant l\'arrivée de la voiture.';
+
+  @override
+  String get kHelpKb24Title => 'Comment contacter mon chauffeur ?';
+
+  @override
+  String get kHelpKb24Answer =>
+      'Utilisez Appel ou Message sur l\'écran de la course une fois qu\'un chauffeur a accepté. Appel fait sonner votre chauffeur dans l\'application via les données mobiles ou le Wi-Fi, sans afficher aucun numéro de téléphone ; maintenez Appel appuyé pour un appel téléphonique classique lorsque son numéro est disponible. Message ouvre le chat intégré de cette course.';
+
+  @override
+  String get kHelpKb25Title => 'Comment annuler une course ?';
+
+  @override
+  String get kHelpKb25Answer =>
+      'Avant le début de la course, touchez Annuler la course sur l\'écran de la course et choisissez une raison ; elle est annulée immédiatement. Une fois en route, le bouton devient Demander l\'annulation : le chauffeur doit confirmer, et l\'écran affiche Annulation demandée jusqu\'à ce qu\'il le fasse.';
+
+  @override
+  String get kHelpKb26Title => 'Mon chauffeur a annulé';
+
+  @override
+  String get kHelpKb26Answer =>
+      'Un chauffeur ne peut annuler qu\'avant que vous soyez à bord, et il indique une raison, affichée sur l\'écran de la course. Une course annulée ne vous est pas facturée. Vous pouvez réserver une autre course depuis la carte immédiatement.';
+
+  @override
+  String get kHelpKb26Action => 'Réserver une course';
+
+  @override
+  String get kHelpKb27Title => 'Comment partager ma course avec ma famille ?';
+
+  @override
+  String get kHelpKb27Answer =>
+      'Touchez le bouton de partage sur l\'écran de la course. Il envoie un lien getride.my que n\'importe qui peut ouvrir, avec ou sans compte, pour suivre la voiture sur une carte. Le lien montre le chauffeur, la voiture et l\'itinéraire, mais jamais les numéros de téléphone.';
+
+  @override
+  String get kHelpKb28Title => 'À quoi sert SOS ?';
+
+  @override
+  String get kHelpKb28Answer =>
+      'Pendant une course, touchez SOS · Urgence. Vous pouvez appeler le 999 (police, ambulance et pompiers) ou alerter vos contacts d\'urgence par SMS avec votre position, le chauffeur et la voiture. En dehors d\'une course, Compte > Sécurité > SOS d\'urgence envoie à vos contacts un lien vers une carte indiquant où vous êtes.';
+
+  @override
+  String get kHelpKb28Action => 'Ouvrir Sécurité';
+
+  @override
+  String get kHelpKb29Title => 'Comment ajouter des contacts d\'urgence ?';
+
+  @override
+  String get kHelpKb29Answer =>
+      'Allez dans Compte > Contacts d\'urgence et ajoutez jusqu\'à 5 personnes, saisies ou choisies dans vos contacts. Ce sont elles que SOS d\'urgence prévient. Ajoutez-en au moins une avant d\'avoir besoin du SOS.';
+
+  @override
+  String get kHelpKb29Action => 'Contacts d\'urgence';
+
+  @override
+  String get kHelpKb30Title => 'Qu\'est-ce que VoiceProtection ?';
+
+  @override
+  String get kHelpKb30Answer =>
+      'VoiceProtection est un interrupteur dans Paramètres et Sécurité. Lorsqu\'il est activé, le téléphone du chauffeur enregistre l\'audio de la course, de Démarrer la course jusqu\'à la fin. L\'enregistrement reste sur ce téléphone, n\'est jamais lu dans l\'application et est supprimé après 24 heures. Il ne parvient à notre équipe que si une course est signalée et qu\'un agent d\'assistance le demande. Pendant l\'enregistrement, le passager voit « Votre chauffeur enregistre l\'audio pour votre sécurité » sur son écran de course. Téléphones uniquement.';
+
+  @override
+  String get kHelpKb30Action => 'Ouvrir Sécurité';
+
+  @override
+  String get kHelpKb31Title => 'Où sont mes anciennes courses et mes reçus ?';
+
+  @override
+  String get kHelpKb31Answer =>
+      'Ouvrez Courses pour les courses que vous avez réservées ; en tant que chauffeur, ouvrez Historique des courses dans le menu chauffeur pour les courses que vous avez effectuées. Touchez une course terminée pour voir son reçu, avec le numéro de réservation, l\'itinéraire, les horaires, le chauffeur et la voiture, le mode de paiement, le tarif et les éventuels péages ou autres frais. Imprimez-le, ou touchez PDF pour le partager ou le télécharger. Touchez l\'ID de réservation en haut pour le copier.';
+
+  @override
+  String get kHelpKb31Action => 'Ouvrir Courses';
+
+  @override
+  String get kHelpKb32Title => 'Pourquoi des péages m\'ont-ils été facturés ?';
+
+  @override
+  String get kHelpKb32Answer =>
+      'Les péages et autres frais sont déclarés par le chauffeur à la fin de la course et figurent sur des lignes séparées de votre reçu, à part du tarif de la course. Si quelque chose semble incorrect, ouvrez la course et contactez l\'assistance avec le numéro de réservation.';
+
+  @override
+  String get kHelpKb32Action => 'Ouvrir Courses';
+
+  @override
+  String get kHelpKb33Title => 'Comment gagner des GET.coin avec mes courses ?';
+
+  @override
+  String get kHelpKb33Answer =>
+      'Une course terminée peut rapporter des GET.coin, calculés sur le tarif de la course. La récompense se réclame sur l\'écran de la course à la fin de celle-ci, ou depuis le reçu si la course s\'est terminée pendant que l\'application était fermée. Chaque course ne verse sa récompense qu\'une fois.';
+
+  @override
+  String get kHelpKb33Action => 'Ouvrir Courses';
+
+  @override
+  String get kHelpKb34Title => 'Que sont GET.wallet, GET.credit et GET.coin ?';
+
+  @override
+  String get kHelpKb34Answer =>
+      'GET.wallet est votre solde principal, utilisé en tant que passager et en tant que chauffeur. GET.credit est destiné aux partenaires : il paie la commission des courses et les services dans l\'application, et se recharge depuis GET.wallet ; il peut passer en dessous de zéro lorsqu\'une commission est due. GET.coin est une pièce de récompense utilisable pour les tarifs et les paiements QR, échangeable contre GET.wallet ou envoyée à d\'autres.';
+
+  @override
+  String get kHelpKb34Action => 'Ouvrir le portefeuille';
+
+  @override
+  String get kHelpKb35Title => 'Comment recharger mon portefeuille ?';
+
+  @override
+  String get kHelpKb35Answer =>
+      'La recharge dans l\'application n\'est pas encore disponible : aucune passerelle de paiement n\'est connectée, donc GET.wallet ne peut pas être rechargé depuis l\'application. Contactez l\'assistance si vous avez besoin d\'ajouter des fonds. En attendant, vous pouvez gagner des GET.coin avec les courses et les parrainages.';
+
+  @override
+  String get kHelpKb35Action => 'Discuter avec l\'assistance';
+
+  @override
+  String get kHelpKb36Title => 'Comment envoyer des GET.coin à quelqu\'un ?';
+
+  @override
+  String get kHelpKb36Answer =>
+      'Ouvrez Portefeuille > GET.coin : acheter, vendre, envoyer, choisissez Envoyer et saisissez le numéro de téléphone ou l\'ID de portefeuille de l\'autre personne et le montant. Elle reçoit une demande à accepter ; rien n\'est transféré tant qu\'elle n\'a pas accepté, et la demande expire après 15 minutes. Vous pouvez la retirer pendant l\'attente. Pour la confidentialité, vous ne voyez qu\'une forme abrégée de son nom.';
+
+  @override
+  String get kHelpKb36Action => 'Envoyer des GET.coin';
+
+  @override
+  String get kHelpKb37Title => 'Quelqu\'un m\'a envoyé des GET.coin';
+
+  @override
+  String get kHelpKb37Answer =>
+      'Une carte d\'approbation apparaît par-dessus l\'écran où vous êtes, avec le nom de l\'expéditeur et le montant. Acceptez pour recevoir les pièces, ou refusez. Une demande laissée sans réponse expire après 15 minutes.';
+
+  @override
+  String get kHelpKb37Action => 'Ouvrir le portefeuille';
+
+  @override
+  String get kHelpKb38Title => 'Comment acheter ou vendre des GET.coin ?';
+
+  @override
+  String get kHelpKb38Answer =>
+      'Ouvrez Portefeuille > GET.coin : acheter, vendre, envoyer. L\'achat prend des RM sur GET.wallet et la vente les y remet. Les prix d\'achat et de vente sont affichés avant confirmation et fixés par l\'opérateur ; l\'échange se règle au prix du serveur.';
+
+  @override
+  String get kHelpKb38Action => 'Échanger des GET.coin';
+
+  @override
+  String get kHelpKb39Title => 'Comment payer avec un code QR ?';
+
+  @override
+  String get kHelpKb39Answer =>
+      'Ouvrez Portefeuille > Scanner et payer et pointez l\'appareil photo vers le code (ou collez-le). Le code d\'un commerçant est payé avec GET.wallet, éventuellement en partie avec GET.coin. Le code d\'un compte GET.ride ouvre Envoyer, adressé à ce compte.';
+
+  @override
+  String get kHelpKb39Action => 'Scanner et payer';
+
+  @override
+  String get kHelpKb40Title => 'Comment recevoir de l\'argent avec mon QR ?';
+
+  @override
+  String get kHelpKb40Answer =>
+      'Ouvrez Portefeuille > Recevoir pour afficher votre code, éventuellement avec un montant fixe (valable 60 secondes). QR GET.coin affiche le même code avec votre ID de portefeuille.';
+
+  @override
+  String get kHelpKb40Action => 'Afficher mon QR';
+
+  @override
+  String get kHelpKb41Title => 'Où est l\'historique de mon portefeuille ?';
+
+  @override
+  String get kHelpKb41Answer =>
+      'Ouvrez Portefeuille > Tout voir. L\'historique parcourt vos transactions mois par mois, avec un onglet par portefeuille (GET.credit pour les partenaires), des filtres de catégorie comme Course, Récompense, Parrainage et Transfert, et le détail de chaque ligne.';
+
+  @override
+  String get kHelpKb41Action => 'Historique du portefeuille';
+
+  @override
+  String get kHelpKb42Title => 'Comment fonctionne le parrainage ?';
+
+  @override
+  String get kHelpKb42Answer =>
+      'Ouvrez Compte > Inviter des amis pour obtenir votre code et votre lien d\'invitation. Un ami qui crée un nouveau compte et saisit votre code à l\'étape du code PIN vous fait gagner des GET.coin bonus à tous les deux. Un code n\'est accepté que par un compte créé au cours des 7 derniers jours.';
+
+  @override
+  String get kHelpKb42Action => 'Inviter des amis';
+
+  @override
+  String get kHelpKb43Title => 'Comment devenir chauffeur ?';
+
+  @override
+  String get kHelpKb43Answer =>
+      'Ouvrez l\'onglet Conduire et touchez Commencer. La candidature se déroule dans l\'ordre : un selfie en direct si vous n\'avez pas encore de photo de profil, votre zone de service, les types de Partner Service que vous proposerez, votre pièce d\'identité nationale (MyKad, MyPR ou passeport) et les informations lues dessus, puis, si vos services l\'exigent, votre entreprise, votre permis de chauffeur et votre véhicule avec ses documents, et enfin les documents de service. Elle reprend là où vous vous êtes arrêté. Une fois envoyée, un administrateur l\'examine ; vous pourrez prendre des courses dès que votre compte sera approuvé.';
+
+  @override
+  String get kHelpKb43Action => 'Commencer ma candidature';
+
+  @override
+  String get kHelpKb44Title => 'Ma candidature de partenaire a été refusée';
+
+  @override
+  String get kHelpKb44Answer =>
+      'L\'onglet Conduire affiche Candidature non approuvée avec la raison de l\'administrateur. Corrigez ce qui a été signalé (généralement un document), puis touchez à nouveau Envoyer pour vérification. Vous pouvez aussi contacter l\'assistance depuis cet écran.';
+
+  @override
+  String get kHelpKb44Action => 'Ouvrir Conduire';
+
+  @override
+  String get kHelpKb45Title => 'Combien de temps prend l\'approbation ?';
+
+  @override
+  String get kHelpKb45Answer =>
+      'Votre candidature est en cours d\'examen par un administrateur ; l\'onglet Conduire affiche En attente d\'approbation jusqu\'à sa décision, et vous êtes averti lorsqu\'elle est prise. S\'il indique Documents requis, un administrateur souhaite que certains documents soient mis à jour : envoyez ceux qui sont refusés ou expirés.';
+
+  @override
+  String get kHelpKb45Action => 'Ouvrir Conduire';
+
+  @override
+  String get kHelpKb46Title => 'Comment envoyer ou renouveler mes documents ?';
+
+  @override
+  String get kHelpKb46Answer =>
+      'Ouvrez Conduire (ou le menu chauffeur > Documents). Chaque document requis affiche son statut ; envoyez une nouvelle photo de tout document refusé ou expiré. Les photos sont vérifiées automatiquement lorsque c\'est possible, puis examinées par un administrateur.';
+
+  @override
+  String get kHelpKb46Action => 'Mettre à jour les documents';
+
+  @override
+  String get kHelpKb47Title => 'Comment enregistrer mon véhicule ?';
+
+  @override
+  String get kHelpKb47Answer =>
+      'Allez dans Conduire > Mes véhicules > Ajouter un véhicule. Saisissez la plaque, la marque et le modèle, l\'année et la couleur, ajoutez quatre photos et le propriétaire (ou choisissez mon propre véhicule), puis envoyez les documents du véhicule. Il est examiné par un administrateur. Une plaque déjà enregistrée sur un autre compte ne peut pas être ajoutée.';
+
+  @override
+  String get kHelpKb47Action => 'Ajouter un véhicule';
+
+  @override
+  String get kHelpKb48Title =>
+      'Comment passer en ligne et accepter des demandes ?';
+
+  @override
+  String get kHelpKb48Answer =>
+      'Dans l\'onglet Conduire, passez en ligne. Les demandes ouvertes sont listées de la plus proche à la plus éloignée ; acceptez-en une pour la prendre. Acceptation auto prend les nouvelles demandes pour vous, et Autoriser les demandes OfferMe vous permet d\'envoyer votre propre prix quand le passager l\'accepte. Vos documents sont vérifiés avant que vous passiez en ligne.';
+
+  @override
+  String get kHelpKb48Action => 'Ouvrir Conduire';
+
+  @override
+  String get kHelpKb49Title => 'Comment proposer un prix à un passager ?';
+
+  @override
+  String get kHelpKb49Answer =>
+      'Sur une demande ouverte aux offres, touchez Proposer un prix et choisissez un préréglage (+20 %, +30 % ou +50 %). Le passager a jusqu\'à 45 secondes pour répondre ; vous voyez si vous avez gagné, été surenchéri, refusé, ou si le passager a augmenté le tarif. Désactivez Autoriser les demandes OfferMe pour n\'accepter que les prix des passagers.';
+
+  @override
+  String get kHelpKb50Title => 'Comment terminer une course ?';
+
+  @override
+  String get kHelpKb50Answer =>
+      'Sur l\'écran de la course : Naviguer ouvre votre application de navigation, puis marquez Arrivé, saisissez le code de course du passager, Démarrez la course et Terminez-la à la destination, en déclarant les éventuels péages ou autres frais. La commission est prélevée sur GET.credit à la fin de la course.';
+
+  @override
+  String get kHelpKb51Title =>
+      'Pourquoi une commission a-t-elle été prélevée sur GET.credit ?';
+
+  @override
+  String get kHelpKb51Answer =>
+      'La commission de la plateforme est prélevée sur GET.credit une fois par course terminée, au taux fixé par l\'opérateur pour votre zone. GET.credit peut passer en dessous de zéro lorsqu\'une commission est due. Rechargez-le depuis GET.wallet sur l\'écran Portefeuille.';
+
+  @override
+  String get kHelpKb51Action => 'Ouvrir le portefeuille';
+
+  @override
+  String get kHelpKb52Title => 'Qu\'est-ce que le mode destination ?';
+
+  @override
+  String get kHelpKb52Answer =>
+      'Lorsque vous êtes en ligne dans l\'onglet Conduire, indiquez où vous allez et activez le mode destination. Les demandes qui vous rapprochent d\'au moins 2 km sont listées en premier et marquées Vers votre destination ; l\'acceptation auto ne prend que celles-là.';
+
+  @override
+  String get kHelpKb52Action => 'Ouvrir Conduire';
+
+  @override
+  String get kHelpKb53Title => 'Comment fonctionnent les véhicules partagés ?';
+
+  @override
+  String get kHelpKb53Answer =>
+      'Une voiture peut être conduite par son propriétaire et par les chauffeurs ajoutés par un administrateur. Choisissez la voiture sur la carte Véhicule de l\'onglet Conduire ; un seul chauffeur peut l\'utiliser à la fois. Touchez Rendre quand vous avez fini pour que le chauffeur suivant puisse la prendre.';
+
+  @override
+  String get kHelpKb53Action => 'Ouvrir Conduire';
+
+  @override
+  String get kHelpKb54Title => 'Quelle application de navigation s\'ouvre ?';
+
+  @override
+  String get kHelpKb54Answer =>
+      'Paramètres > Application de navigation vous permet de choisir Google Maps, Waze ou (sur les appareils Apple) Plans d\'Apple. Le bouton Naviguer d\'une course ouvre celle que vous avez choisie.';
+
+  @override
+  String get kHelpKb54Action => 'Ouvrir les paramètres';
+
+  @override
+  String get kHelpKb55Title => 'Qu\'est-ce que le mode TEKSI ?';
+
+  @override
+  String get kHelpKb55Answer =>
+      'TEKSI est le service de taxi au compteur ; le VTC reçoit les demandes de course depuis l\'application. Un partenaire ayant les deux types en choisit un dans Mode partenaire du menu. TEKSI ouvre votre permis de chauffeur de taxi, où le bouton Meter Digital démarre le compteur ; vos documents, votre véhicule et votre permis sont d\'abord vérifiés.';
+
+  @override
+  String get kHelpKb55Action => 'Permis de chauffeur';
+
+  @override
+  String get kHelpKb56Title => 'Comment fonctionne Meter Digital ?';
+
+  @override
+  String get kHelpKb56Answer =>
+      'Meter Digital facture les courses hélées dans la rue selon la grille tarifaire de l\'opérateur. Il mesure la course avec le lecteur OBD-II de la voiture s\'il est connecté, et bascule sur le GPS lorsque la grille tarifaire le permet. Appuyez sur DÉMARRER quand le passager est monté, PAUSE / REPRENDRE selon les besoins, et TERMINER à destination. Les touches JOUR / NUIT et SUPPLÉMENT appliquent le tarif de nuit et les suppléments. Une course en cours ne peut pas être quittée avant d\'être terminée.';
+
+  @override
+  String get kHelpKb56Action => 'Ouvrir le compteur';
+
+  @override
+  String get kHelpKb57Title =>
+      'Que se passe-t-il quand je termine une course ?';
+
+  @override
+  String get kHelpKb57Answer =>
+      'TERMINER arrête le tarif immédiatement. Déclarez ensuite les passagers, les bagages, les péages et autres frais, et s\'il y a eu un aéroport (ce qui ajoute son supplément). REPRENDRE LA COURSE fait remonter le passager et reprend à partir de maintenant. La course est enregistrée dans le journal des courses avec un reçu que vous pouvez imprimer ou copier.';
+
+  @override
+  String get kHelpKb57Action => 'Ouvrir le compteur';
+
+  @override
+  String get kHelpKb58Title => 'Pourquoi je ne peux pas ouvrir le compteur ?';
+
+  @override
+  String get kHelpKb58Answer =>
+      'Avant d\'ouvrir le compteur, l\'application vérifie que vos documents TEKSI sont en règle, que vous avez un véhicule, et que votre permis de chauffeur de taxi correspond à votre carte d\'identité, n\'a pas expiré et appartient au véhicule que vous conduisez. Le message indique quelle vérification a échoué ; mettez à jour le document ou choisissez le bon véhicule.';
+
+  @override
+  String get kHelpKb58Action => 'Permis de chauffeur';
+
+  @override
+  String get kHelpKb59Title => 'Comment connecter un lecteur OBD-II ?';
+
+  @override
+  String get kHelpKb59Answer =>
+      'Depuis le bouton lecteur du compteur, ouvrez l\'écran Lecteur OBD-II. Ajoutez un lecteur Wi-Fi par son adresse ou recherchez un lecteur Bluetooth LE (il n\'apparaîtra pas dans la liste Bluetooth de votre téléphone), sélectionnez-le et connectez-le. La liaison se reconnecte toute seule. Un navigateur ne peut pas se connecter à un lecteur.';
+
+  @override
+  String get kHelpKb59Action => 'Lecteur OBD-II';
+
+  @override
+  String get kHelpKb60Title => 'Qu\'affiche Informations du véhicule ?';
+
+  @override
+  String get kHelpKb60Answer =>
+      'Avec un lecteur OBD-II connecté, Informations du véhicule affiche le compteur kilométrique, le niveau de carburant et une autonomie estimée, le VIN et l\'identité de l\'ECU, les codes de défaut enregistrés et en attente, les moniteurs de disponibilité et tous les paramètres transmis par la voiture.';
+
+  @override
+  String get kHelpKb60Action => 'Informations du véhicule';
+
+  @override
+  String get kHelpKb61Title => 'Comment configurer une imprimante de reçus ?';
+
+  @override
+  String get kHelpKb61Answer =>
+      'Depuis le bouton imprimante du compteur, ajoutez une imprimante Bluetooth LE trouvée avec la recherche intégrée, ou une imprimante Wi-Fi par adresse IP (port 9100), choisissez la largeur du papier (58 ou 80 mm), sélectionnez-la et lancez une impression de test. Les reçus s\'impriment ensuite directement dessus.';
+
+  @override
+  String get kHelpKb61Action => 'Imprimante de reçus';
+
+  @override
+  String get kHelpKb62Title => 'Où est mon permis de chauffeur de taxi ?';
+
+  @override
+  String get kHelpKb62Answer =>
+      'Les partenaires TEKSI voient leur permis depuis Conduire > le badge du permis : le permis de chauffeur de taxi envoyé, son statut d\'examen et sa date d\'expiration (avec un avertissement dans les 30 jours). Envoyez-en un nouveau depuis vos documents lorsqu\'il est renouvelé.';
+
+  @override
+  String get kHelpKb62Action => 'Permis de chauffeur';
+
+  @override
+  String get kHelpKb63Title => 'Comment contacter l\'assistance ?';
+
+  @override
+  String get kHelpKb63Answer =>
+      'Ouvrez Aide et assistance et touchez Discutez avec nous. Notre équipe répond dans le chat, et vous pouvez envoyer des photos ou des vidéos. Utilisez Appeler l\'assistance dans le chat pour un appel vocal dans l\'application.';
+
+  @override
+  String get kHelpKb63Action => 'Discuter avec l\'assistance';
+
+  @override
+  String get kHelpKb64Title => 'Comment signaler un problème avec une course ?';
+
+  @override
+  String get kHelpKb64Answer =>
+      'Ouvrez la course depuis Courses pour trouver son numéro de réservation, puis lancez un chat dans Aide et assistance et dites-nous ce qui s\'est passé. Pour un objet perdu, précisez de quoi il s\'agit et où vous étiez assis. En cas d\'urgence, utilisez d\'abord le SOS.';
+
+  @override
+  String get kHelpKb64Action => 'Discuter avec l\'assistance';
+
+  @override
+  String get kHelpKb65Title => 'Vais-je recevoir des notifications ?';
+
+  @override
+  String get kHelpKb65Answer =>
+      'Sur Android et iPhone, l\'application envoie des notifications push pour les demandes de course (partenaires), les transferts de GET.coin et les annonces de l\'opérateur. Autorisez les notifications pour GET.ride dans les réglages de votre téléphone. En toucher une ouvre le bon écran.';
+
+  @override
+  String get kHelpKb66Title => 'Puis-je commander un TEKSI EV ?';
+
+  @override
+  String get kHelpKb66Answer =>
+      'Compte > Réserver TEKSI EV vous guide pour choisir un modèle et une version, les frais de commande, le propriétaire, la plaque, le financement, le conseiller de livraison et la date de livraison. Rien n\'est facturé dans l\'application ; les paiements sont enregistrés par le back-office. Vous pouvez quitter et reprendre la commande plus tard.';
+
+  @override
+  String get kHelpKb66Action => 'Réserver TEKSI EV';
+
+  @override
+  String get kHelpKb67Title => 'Comment ajouter des articles d\'aide ?';
+
+  @override
+  String get kHelpKb67Answer =>
+      'Admin > Paramètres > Articles d\'aide liste tous les articles. Créez-les, modifiez-les, désactivez-les ou supprimez-les, et définissez le public et une action facultative dans l\'application. L\'onglet Questions sans réponse montre ce que les gens ont demandé sans trouver de réponse, ou qu\'ils ont jugé inutile ; Créer un article à partir de ceci démarre un nouvel article à partir de la question.';
+
+  @override
+  String get kHelpKb67Action => 'Articles d\'aide';
+
+  @override
+  String get kHelpKb68Title =>
+      'Comment examiner les documents des partenaires ?';
+
+  @override
+  String get kHelpKb68Answer =>
+      'Admin > Documents est la file d\'examen : ouvrez les fichiers d\'un document et sa vérification automatique, puis approuvez ou refusez avec une note. Admin > Partenaires définit le statut d\'un partenaire ; un refus ou un blocage comporte une raison que le partenaire voit.';
+
+  @override
+  String get kHelpKb68Action => 'Documents';
+
+  @override
+  String get kHelpKb69Title =>
+      'Comment envoyer une notification push à tout le monde ?';
+
+  @override
+  String get kHelpKb69Answer =>
+      'Admin > Notifications push envoie un message à tout le monde, aux passagers ou aux partenaires, et garde un historique de ce qui a été envoyé.';
+
+  @override
+  String get kHelpKb69Action => 'Notifications push';
+
+  @override
+  String get kHelpKb70Title => 'Comment supprimer mon compte ?';
+
+  @override
+  String get kHelpKb70Answer =>
+      'Paramètres > Supprimer le compte. Confirmez avec votre code PIN ou un code SMS. Vous ne pouvez pas supprimer pendant une course ; les courses programmées à venir sont annulées sans frais. Vos courses, vos reçus et tout solde sont conservés et gelés, et votre numéro peut à nouveau servir à créer un nouveau compte. Si vous revenez, demandez à l\'assistance de relier votre ancien historique au nouveau compte.';
+
+  @override
+  String get kHelpKb70Action => 'Supprimer le compte';
+
+  @override
+  String get kBookForDuplicateForOthers =>
+      'Vous avez déjà une course en cours pour ce passager.';
+
+  @override
+  String get kBookForDuplicateOwn =>
+      'Vous avez déjà une demande de course en cours. Une seule peut être envoyée à la fois.';
+
+  @override
+  String get kBookForEnterName => 'Saisissez le nom du passager.';
+
+  @override
+  String get kBookForNameTooLong => 'Le nom est trop long.';
+
+  @override
+  String get kBookForEnterPhone =>
+      'Saisissez le numéro de téléphone du passager.';
+
+  @override
+  String get kFareTeksiDescription => 'Taxi au compteur';
+
+  @override
+  String get kFareRideDescription => 'Courses du quotidien';
+
+  @override
+  String get kFareComfortDescription => 'Voitures plus récentes et spacieuses';
+
+  @override
+  String get kFareSixSeaterDescription => 'Jusqu\'à 6 places';
+
+  @override
+  String get kFarePremiumDescription => 'Voitures haut de gamme';
+
+  @override
+  String get kRideReadAloudYourPassenger => 'Votre passager';
+
+  @override
+  String kRideReadAloudSharedLocation(String who) {
+    return '$who a partagé une position.';
+  }
+
+  @override
+  String kRideReadAloudSentPhoto(String who) {
+    return '$who a envoyé une photo.';
+  }
+
+  @override
+  String kRideReadAloudSentVoiceNote(String who) {
+    return '$who a envoyé un message vocal.';
+  }
+
+  @override
+  String kRideReadAloudSentMessage(String who) {
+    return '$who a envoyé un message.';
+  }
+
+  @override
+  String kRideReadAloudSays(String who, String body) {
+    return '$who dit : $body';
+  }
+
+  @override
+  String get kSideMenuComingSoonTitle => 'Bientôt disponible';
+
+  @override
+  String get kSideMenuComingSoonBody =>
+      'Cette fonctionnalité n\'est pas encore disponible.';
+
+  @override
+  String kSignInSecurityPasskeyWrongAddress(String host) {
+    return 'Les clés d\'accès fonctionnent sur $host et dans l\'application mobile GET.ride, pas sur cette page. Ouvrez $host pour en enregistrer une ou vous connecter avec.';
+  }
+
+  @override
+  String get kSignInSecuritySignedOutElsewhere =>
+      'Vous vous êtes connecté sur un autre appareil, vous avez donc été déconnecté ici. Si ce n\'était pas vous, reconnectez-vous et changez votre code PIN.';
+
+  @override
+  String kSignInSecuritySignedOutAllowedDevices(String allowed) {
+    return 'Ce compte est connecté sur le nombre d\'appareils autorisé ($allowed), donc celui-ci, connecté depuis le plus longtemps, a été déconnecté. Si ce n\'était pas vous, reconnectez-vous et changez votre code PIN.';
+  }
+
+  @override
+  String get kSupportMediaSendPhotoOrVideo => 'Envoyez une photo ou une vidéo.';
+
+  @override
+  String get kSupportMediaFileUnreadable => 'Ce fichier n\'a pas pu être lu.';
+
+  @override
+  String get kSupportMediaFileTooBig =>
+      'Choisissez un fichier de moins de 50 Mo.';
+
+  @override
+  String get kCallRingerHandle => 'Appel de course';
+
+  @override
+  String get kCallRingerMissedSubtitle =>
+      'Appel manqué concernant votre course';
+
+  @override
+  String get kCallRingerChannel => 'Appels de course';
+
+  @override
+  String get kCallRingerMissedChannel => 'Appels de course manqués';
+
+  @override
+  String get kCallRingerAccept => 'Accepter';
+
+  @override
+  String get kCallRingerDecline => 'Refuser';
+
+  @override
+  String get kRideRepositorySignInToBook =>
+      'Connectez-vous pour réserver une course.';
+
+  @override
+  String get kRideRepositoryChooseDestination =>
+      'Choisissez votre destination.';
+
+  @override
+  String get kRideRepositoryBookForUnavailable =>
+      'La réservation pour quelqu\'un d\'autre n\'est pas encore disponible. Veuillez réessayer plus tard.';
+
+  @override
+  String get kRideRepositoryCannotShare =>
+      'Cette course ne peut pas être partagée.';
+
+  @override
+  String get kAccountDeletionBookingOne =>
+      'Votre course programmée à venir est annulée, sans frais.';
+
+  @override
+  String kAccountDeletionBookingMany(String count) {
+    return 'Vos $count courses programmées à venir sont annulées, sans frais.';
+  }
+
+  @override
+  String get kAccountDeletionSignedOut =>
+      'Vous êtes déconnecté sur tous les appareils et ne pourrez plus vous connecter à ce compte.';
+
+  @override
+  String get kAccountDeletionBalancesFrozen =>
+      'Vos soldes GET.wallet, GET.credit et GET.coin sont gelés. Utilisez-les ou réglez-les d\'abord.';
+
+  @override
+  String get kAccountDeletionRecordsKept =>
+      'Vos courses et vos reçus sont conservés, comme l\'exige la loi.';
+
+  @override
+  String get kAccountDeletionPhoneFree =>
+      'Votre numéro de téléphone est libéré : vous réinscrire avec crée un nouveau compte. L\'assistance peut y transférer votre ancien historique si vous le demandez.';
+
+  @override
+  String kAccountDeletionWiped(String days) {
+    return 'Après $days jours, vos données personnelles sont effacées de votre compte. Les copies dans les dossiers de l\'assistance et les sauvegardes sont conservées en sécurité et ne servent à rien d\'autre.';
+  }
+
+  @override
+  String get kAccountDeletionWrongPin =>
+      'Code PIN incorrect. Veuillez réessayer.';
+
+  @override
+  String get kAccountDeletionConfirmNeeded =>
+      'Confirmez d\'abord votre identité avec votre code PIN ou un code SMS.';
+
+  @override
+  String get kAccountDeletionActiveRide =>
+      'Terminez d\'abord votre course. Vous pourrez supprimer votre compte une fois qu\'elle sera finie.';
+
+  @override
+  String get kAccountDeletionAlreadyDeleted => 'Ce compte a déjà été supprimé.';
+
+  @override
+  String get kAccountDeletionFailed =>
+      'Impossible de supprimer votre compte. Veuillez réessayer.';
+
+  @override
+  String get kAppDisplayServiceComingSoon =>
+      'Ce service n\'est pas encore disponible. Revenez plus tard.';
+
+  @override
+  String get kAppDisplayRegistrationClosedTitle =>
+      'Les nouvelles inscriptions sont fermées';
+
+  @override
+  String get kAppDisplayRegistrationClosedMessage =>
+      'Ce numéro n\'a pas de compte. Pour une nouvelle inscription, veuillez contacter l\'administrateur.';
+
+  @override
+  String get kAppDisplayRegistrationClosedNoNumber =>
+      'Impossible de créer de nouveaux comptes pour le moment. Si vous avez déjà un compte, connectez-vous avec son numéro. Pour un nouveau compte, veuillez contacter l\'administrateur.';
+
+  @override
+  String get kAppDisplayNoAccountTitle => 'Aucun compte trouvé';
+
+  @override
+  String get kAppDisplayNoAccountMessage =>
+      'Il n\'y a pas de compte pour ce numéro, et les nouvelles inscriptions sont fermées pour le moment.';
+
+  @override
+  String get kAppDisplayPassengerSignUpPaused =>
+      'Les nouveaux comptes passager sont suspendus. Vous pouvez vous inscrire comme chauffeur.';
+
+  @override
+  String get kAppDisplayDriverSignUpPaused =>
+      'Les nouveaux comptes chauffeur sont suspendus. Vous pouvez vous inscrire comme passager.';
+
+  @override
+  String get kAppDisplayPartnerRegistrationPausedTitle =>
+      'Les nouvelles inscriptions de partenaires sont suspendues';
+
+  @override
+  String get kAppDisplayPartnerRegistrationPausedMessage =>
+      'Nous n\'acceptons pas de nouvelles candidatures de partenaires pour le moment. Revenez plus tard.';
+
+  @override
+  String get kAppDisplayPinDriverPaused =>
+      'Les nouveaux comptes chauffeur sont suspendus pour le moment. Veuillez réessayer plus tard.';
+
+  @override
+  String get kAppDisplayPinPassengerPaused =>
+      'Les nouveaux comptes passager sont suspendus pour le moment. Veuillez réessayer plus tard.';
+
+  @override
+  String get kAppDisplayPinPaused =>
+      'Les nouveaux comptes sont suspendus pour le moment. Veuillez réessayer plus tard.';
+
+  @override
+  String get kBleHandshakeBluetoothOff =>
+      'Bluetooth désactivé — utilisez le code de course';
+
+  @override
+  String get kBleHandshakeSearchingDriver =>
+      'Recherche du téléphone du passager…';
+
+  @override
+  String get kBleHandshakeSearchingRider =>
+      'Recherche du téléphone de votre chauffeur…';
+
+  @override
+  String get kBleHandshakeNearbyDriver => 'Téléphone du passager à proximité…';
+
+  @override
+  String get kBleHandshakeNearbyRider =>
+      'Le téléphone de votre chauffeur est à proximité…';
+
+  @override
+  String get kBleHandshakeDetectedDriver =>
+      'Le passager est détecté près de vous';
+
+  @override
+  String get kBleHandshakeDetectedRider =>
+      'Le prestataire est détecté près de vous';
+
+  @override
+  String get kBleHandshakeCountdown =>
+      'Passager trouvé — démarrage de la course';
+
+  @override
+  String get kBleHandshakeMatchedDriver => '✓ Bon passager';
+
+  @override
+  String get kBleHandshakeMatchedRider => '✓ Bonne voiture';
+
+  @override
+  String get kBleHandshakeStarted => 'Course démarrée par Bluetooth';
+
+  @override
+  String get kBleHandshakeUseCode => 'Utiliser le code de course';
+
+  @override
+  String get kBleHandshakeNextToYou => 'juste à côté de vous';
+
+  @override
+  String kBleHandshakeAboutMetres(String metres) {
+    return '~$metres m';
+  }
+
+  @override
+  String get kBleHandshakeOver30m => 'à plus de 30 m';
+
+  @override
+  String get kBookingChipsNow => 'Maintenant';
+
+  @override
+  String get kBookingChipsLater => 'Plus tard';
+
+  @override
+  String kCityCancelFreeFor(String time) {
+    return 'Annulation gratuite pendant $time';
+  }
+
+  @override
+  String get kCityCancelFree => 'Annulation gratuite';
+
+  @override
+  String kCityCancelDriverHereCosts(String amount) {
+    return 'Votre chauffeur est là : annuler maintenant coûte $amount';
+  }
+
+  @override
+  String kCityCancelCourierHereCosts(String amount) {
+    return 'Votre coursier est là : annuler maintenant coûte $amount';
+  }
+
+  @override
+  String kCityCancelCostsNow(String amount) {
+    return 'Annuler maintenant coûte $amount. Les raisons de sécurité sont toujours gratuites.';
+  }
+
+  @override
+  String kCityCancelOwed(String amount) {
+    return '+ $amount dû d\'une course précédente';
+  }
+
+  @override
+  String get kCityCancelButton => 'Annuler la course';
+
+  @override
+  String kCityCancelButtonFee(String amount) {
+    return 'Annuler la course ($amount)';
+  }
+
+  @override
+  String kCityCancelRateThisWeek(
+    String percent,
+    String cancels,
+    String rides,
+    String limit,
+    String minutes,
+  ) {
+    return 'Votre taux d\'annulation cette semaine : $percent % ($cancels sur $rides). Au-delà de $limit %, vous ne pouvez plus envoyer d\'offres pendant $minutes min.';
+  }
+
+  @override
+  String kCityCancelRateDays(
+    String days,
+    String percent,
+    String cancels,
+    String rides,
+    String limit,
+    String minutes,
+  ) {
+    return 'Votre taux d\'annulation sur les $days derniers jours : $percent % ($cancels sur $rides). Au-delà de $limit %, vous ne pouvez plus envoyer d\'offres pendant $minutes min.';
+  }
+
+  @override
+  String get kCourierPayerMe => 'Moi';
+
+  @override
+  String get kCourierPayerRecipient => 'Destinataire';
+
+  @override
+  String kCourierParcelSizeUpTo(String size, String kg) {
+    return '$size · jusqu\'à $kg kg';
+  }
+
+  @override
+  String get kCourierAddPickup => 'Ajoutez le lieu d\'enlèvement.';
+
+  @override
+  String get kCourierAddDrop => 'Ajoutez le lieu de livraison.';
+
+  @override
+  String get kCourierAddRecipientPhone =>
+      'Ajoutez le numéro de téléphone du destinataire.';
+
+  @override
+  String get kCourierPhoneExample =>
+      'Saisissez un numéro de téléphone, par exemple +60 12 345 6789.';
+
+  @override
+  String get kCourierChooseSize => 'Choisissez la taille du colis.';
+
+  @override
+  String get kCourierChooseVehicle => 'Choisissez un véhicule.';
+
+  @override
+  String kCourierTooHeavy(String vehicle) {
+    return 'Ce colis est trop lourd pour un(e) $vehicle.';
+  }
+
+  @override
+  String get kCourierEnterValue => 'Saisissez la valeur de vos articles.';
+
+  @override
+  String get kCourierValueOverLimit =>
+      'La valeur de vos articles dépasse la limite ici.';
+
+  @override
+  String get kCourierConfirmProhibited =>
+      'Confirmez que votre colis ne contient aucun article interdit.';
+
+  @override
+  String get kCourierOfferPrice => 'Proposez votre prix.';
+
+  @override
+  String get kCourierStatusOpen => 'Recherche de coursiers';
+
+  @override
+  String get kCourierStatusAccepted => 'Coursier en route';
+
+  @override
+  String get kCourierStatusArrived => 'Coursier au point de prise en charge';
+
+  @override
+  String get kCourierStatusOnTrip => 'En route vers le destinataire';
+
+  @override
+  String get kCourierStatusCompleted => 'Livré';
+
+  @override
+  String get kCourierStatusCancelled => 'Annulée';
+
+  @override
+  String get kCourierStatusExpired => 'Aucun coursier trouvé';
+
+  @override
+  String get kCourierCodeWrong =>
+      'Ce code n\'est pas correct. Redemandez-le au destinataire.';
+
+  @override
+  String kCourierCodeTooManyTries(String minutes) {
+    return 'Trop de tentatives. Réessayez dans $minutes min.';
+  }
+
+  @override
+  String get kCourierCodeCheckFailed =>
+      'Impossible de vérifier le code. Réessayez.';
+
+  @override
+  String get kCourierCodeGive =>
+      'Donnez ce code au destinataire. Le coursier le saisit pour terminer la livraison.';
+
+  @override
+  String kCourierCodeAlsoSent(String channels) {
+    return 'Nous l\'envoyons aussi au destinataire par $channels. Le coursier le saisit pour terminer la livraison.';
+  }
+
+  @override
+  String kCourierCodeSent(String channels) {
+    return 'Nous l\'envoyons au destinataire par $channels. Le coursier le saisit pour terminer la livraison.';
+  }
+
+  @override
+  String get kCourierSmsAndWhatsApp => 'SMS et WhatsApp';
+
+  @override
+  String kCourierRecipientPays(String amount) {
+    return 'Le destinataire paie $amount en espèces à la livraison.';
+  }
+
+  @override
+  String kCourierCollectFromRecipient(String amount) {
+    return 'Encaissez $amount en espèces auprès du destinataire.';
+  }
+
+  @override
+  String get kDocKindsColourDiffers =>
+      'Pas la couleur saisie (la carte grise l\'indique en malais).';
+
+  @override
+  String get kDocKindsOwnerNotOnFile =>
+      'Pas la personne enregistrée : une lettre d\'autorisation du propriétaire est nécessaire.';
+
+  @override
+  String get kDocKindsExpired => 'Expiré.';
+
+  @override
+  String kDocKindsEndsInDays(String days) {
+    return 'Expire dans $days jours.';
+  }
+
+  @override
+  String get kDocKindsWithinYear => 'Doit dater des 12 derniers mois.';
+
+  @override
+  String get kDocKindsOverAge => 'Plus de 15 ans : au-delà de la limite VTC.';
+
+  @override
+  String get kDocKindsYearNotOnFile => 'Pas l\'année enregistrée.';
+
+  @override
+  String get kIdCheckReadPassportNumber => 'Numéro de passeport';
+
+  @override
+  String get kIdCheckReadIcNumber => 'Numéro IC';
+
+  @override
+  String get kIdCheckReadIdNumber => 'Numéro d\'identité';
+
+  @override
+  String get kIdCheckReadTryOnceMore => 'Vous pouvez essayer encore une fois.';
+
+  @override
+  String kIdCheckReadTryMoreTimes(String count) {
+    return 'Vous pouvez encore essayer $count fois.';
+  }
+
+  @override
+  String get kIdCheckReadLimit =>
+      'Vous avez essayé 3 fois. Notre équipe va vérifier votre pièce d\'identité et ajouter votre nom et votre adresse.';
+
+  @override
+  String get kIdCheckReadClosed =>
+      'Cette vérification d\'identité n\'est plus en attente, il n\'y a donc rien à relire.';
+
+  @override
+  String get kIdCheckReadBusy =>
+      'Notre lecteur de cartes est occupé. Veuillez réessayer dans une minute.';
+
+  @override
+  String get kIdCheckReadBadPhoto =>
+      'Nous n\'avons pas pu utiliser cette photo. Veuillez la reprendre.';
+
+  @override
+  String get kIdCheckReadFailed =>
+      'Nous n\'avons pas pu lire votre carte pour le moment. Veuillez réessayer.';
+
+  @override
+  String get kIdCheckReadOtherCard =>
+      'C\'est une autre carte. Veuillez utiliser la même MyKad que pour la vérification.';
+
+  @override
+  String get kIdCheckReadThanks =>
+      'Merci, nous avons lu votre nom et votre adresse. Notre équipe vérifie votre pièce d\'identité et nous vous tiendrons informé.';
+
+  @override
+  String get kIdCheckReadStillAddress =>
+      'Nous n\'arrivons toujours pas à lire votre adresse. Prenez une nouvelle photo du recto de votre MyKad : à plat sur une table, bien éclairée, sans reflet.';
+
+  @override
+  String get kIdCheckReadStillName =>
+      'Nous n\'arrivons toujours pas à lire votre nom. Prenez une nouvelle photo du recto de votre MyKad : à plat sur une table, bien éclairée, sans reflet.';
+
+  @override
+  String get kIdCheckReadStillBoth =>
+      'Nous n\'arrivons toujours pas à lire votre nom et votre adresse. Prenez une nouvelle photo du recto de votre MyKad : à plat sur une table, bien éclairée, sans reflet.';
+
+  @override
+  String get kIdCheckReadMale => 'Homme';
+
+  @override
+  String get kIdCheckReadFemale => 'Femme';
+
+  @override
+  String get kIdCheckReadOther => 'Autre';
+
+  @override
+  String get kIdCheckReadMalaysian => 'Malaisienne';
+
+  @override
+  String get kIdCheckReadSingaporean => 'Singapourienne';
+
+  @override
+  String get kIdCheckReadIndonesian => 'Indonésienne';
+
+  @override
+  String get kIdCheckReadThai => 'Thaïlandaise';
+
+  @override
+  String get kIdCheckReadFilipino => 'Philippine';
+
+  @override
+  String get kIdCheckReadBruneian => 'Brunéienne';
+
+  @override
+  String get kIdCheckReadIndian => 'Indienne';
+
+  @override
+  String get kIdCheckReadChinese => 'Chinoise';
+
+  @override
+  String get kIdCheckReadBangladeshi => 'Bangladaise';
+
+  @override
+  String get kIdCheckReadNepali => 'Népalaise';
+
+  @override
+  String get kIdCheckReadPakistani => 'Pakistanaise';
+
+  @override
+  String get kIdCheckReadMyanmar => 'Birmane';
+
+  @override
+  String get kIdCheckReadVietnamese => 'Vietnamienne';
+
+  @override
+  String get kIdCheckReadBritish => 'Britannique';
+
+  @override
+  String get kIdCheckReadAmerican => 'Américaine';
+
+  @override
+  String get kInboxJustNow => 'À l\'instant';
+
+  @override
+  String kInboxMinutesAgo(String minutes) {
+    return 'il y a $minutes min';
+  }
+
+  @override
+  String kInboxHoursAgo(String hours) {
+    return 'il y a $hours h';
+  }
+
+  @override
+  String get kInboxYesterday => 'Hier';
+
+  @override
+  String kInboxDaysAgo(String days) {
+    return 'il y a $days jours';
+  }
+
+  @override
+  String get kInboxMonthJan => 'janv.';
+
+  @override
+  String get kInboxMonthFeb => 'févr.';
+
+  @override
+  String get kInboxMonthMar => 'mars';
+
+  @override
+  String get kInboxMonthApr => 'avr.';
+
+  @override
+  String get kInboxMonthMay => 'mai';
+
+  @override
+  String get kInboxMonthJun => 'juin';
+
+  @override
+  String get kInboxMonthJul => 'juil.';
+
+  @override
+  String get kInboxMonthAug => 'août';
+
+  @override
+  String get kInboxMonthSep => 'sept.';
+
+  @override
+  String get kInboxMonthOct => 'oct.';
+
+  @override
+  String get kInboxMonthNov => 'nov.';
+
+  @override
+  String get kInboxMonthDec => 'déc.';
+
+  @override
+  String get kObdAdaptersRetryBluetooth =>
+      'Nouvelle tentative toutes les quelques secondes. Vérifiez que le contact est mis, que le lecteur est branché et à proximité, et qu\'aucune autre application ou téléphone n\'y est connecté.';
+
+  @override
+  String get kObdAdaptersRetryMfi =>
+      'Nouvelle tentative toutes les quelques secondes. Vérifiez que le contact est mis, que le lecteur est associé dans Réglages > Bluetooth et qu\'il n\'est pas utilisé par une autre application.';
+
+  @override
+  String get kObdAdaptersRetryUsb =>
+      'Nouvelle tentative toutes les quelques secondes. Vérifiez que le contact est mis et que le câble est branché.';
+
+  @override
+  String get kObdAdaptersRetryWifi =>
+      'Nouvelle tentative toutes les quelques secondes. Vérifiez que le contact est mis et que le téléphone est connecté au Wi-Fi du lecteur.';
+
+  @override
+  String get kObdAdaptersNameTooLong =>
+      'Le nom doit comporter 60 caractères au maximum.';
+
+  @override
+  String get kObdAdaptersInvalidHost =>
+      'Saisissez une adresse IP ou un nom d\'hôte valide.';
+
+  @override
+  String get kObdAdaptersInvalidPort =>
+      'Le port doit être un nombre entier entre 1 et 65535.';
+
+  @override
+  String get kObdAdaptersPickFromScan =>
+      'Choisissez le lecteur dans la recherche.';
+
+  @override
+  String get kObdAdaptersPickFromPaired =>
+      'Choisissez le lecteur parmi les accessoires associés.';
+
+  @override
+  String kPremiumPlusCarsYearOne(String years) {
+    return 'Voitures de $years an ou plus récentes';
+  }
+
+  @override
+  String kPremiumPlusCarsYearsMany(String years) {
+    return 'Voitures de $years ans ou plus récentes';
+  }
+
+  @override
+  String get kPremiumPlusListedModels => 'modèles listés';
+
+  @override
+  String get kPremiumPlusListedCarModels => 'Modèles de voiture listés';
+
+  @override
+  String kPremiumPlusRatedAtLeast(String rating) {
+    return 'notés $rating+';
+  }
+
+  @override
+  String kPremiumPlusWithTrips(String trips) {
+    return 'avec $trips+ courses';
+  }
+
+  @override
+  String kPremiumPlusDriversFirst(String rule) {
+    return 'Chauffeurs $rule';
+  }
+
+  @override
+  String kPremiumPlusDriversAfter(String rule) {
+    return 'chauffeurs $rule';
+  }
+
+  @override
+  String kPremiumPlusOff(String percent) {
+    return '$percent % de réduction';
+  }
+
+  @override
+  String kPremiumPlusOffUpTo(String percent, String amount) {
+    return '$percent % de réduction (jusqu\'à $amount)';
+  }
+
+  @override
+  String get kPremiumPlusPriorityMatching => 'attribution prioritaire';
+
+  @override
+  String get kPremiumPlusNoFreeCancelsLeft =>
+      'plus d\'annulation gratuite ce mois-ci';
+
+  @override
+  String kPremiumPlusFreeCancelLeftOne(String count) {
+    return '$count annulation gratuite restante ce mois-ci';
+  }
+
+  @override
+  String kPremiumPlusFreeCancelsLeftMany(String count) {
+    return '$count annulations gratuites restantes ce mois-ci';
+  }
+
+  @override
+  String get kPremiumPlusMember => 'Membre GET.Plus';
+
+  @override
+  String get kPremiumPlusCoveredByYourFamily =>
+      'Couvert par votre forfait Family';
+
+  @override
+  String kPremiumPlusCoveredByHost(String host) {
+    return 'Couvert par le forfait Family de $host';
+  }
+
+  @override
+  String kPremiumPlusCoveredByHostS(String host) {
+    return 'Couvert par le forfait Family de $host';
+  }
+
+  @override
+  String get kPremiumPlusStatusActive => 'Actif';
+
+  @override
+  String get kPremiumPlusStatusPaymentDue => 'Paiement dû';
+
+  @override
+  String get kPremiumPlusStatusEnded => 'Terminé';
+
+  @override
+  String get kPremiumPlusStatusExpired => 'Expiré';
+
+  @override
+  String get kPremiumPlusCantTakePremium =>
+      'Vous ne pouvez pas encore prendre de demandes Premium. Consultez Services pour voir ce qu\'exige Premium.';
+
+  @override
+  String get kPremiumPlusTopUpToJoin =>
+      'Rechargez GET.wallet pour rejoindre GET.Plus.';
+
+  @override
+  String kPremiumPlusTopUpPrice(String price) {
+    return 'Rechargez GET.wallet : GET.Plus coûte $price par mois.';
+  }
+
+  @override
+  String get kPremiumPlusPriceChanged =>
+      'Le prix de GET.Plus vient de changer. Vérifiez-le et réessayez.';
+
+  @override
+  String get kPremiumPlusNotOffered =>
+      'GET.Plus n\'est pas encore proposé ici.';
+
+  @override
+  String get kPremiumPlusNotMember => 'Vous n\'êtes pas membre GET.Plus.';
+
+  @override
+  String get kPremiumPlusFailed =>
+      'Impossible d\'effectuer cette action. Vérifiez votre connexion et réessayez.';
+
+  @override
+  String kRideExtrasHiddenOne(String count) {
+    return '$count demande non affichée : elle comprend une option que vous avez désactivée.';
+  }
+
+  @override
+  String kRideExtrasHiddenMany(String count) {
+    return '$count demandes non affichées : elles comprennent une option que vous avez désactivée.';
+  }
+
+  @override
+  String get kTeksiTariffNewLine => 'RM4 + RM1 / km + RM0.30 / minute';
+
+  @override
+  String get kTeksiTariffOldLineA => 'a) RM4.00 par KM ou fraction';
+
+  @override
+  String get kTeksiTariffOldLineB => 'b) RM0.35 par 200 mètres ou';
+
+  @override
+  String get kTeksiTariffOldLineC => 'c) RM0.35 par 36 secondes';
+
+  @override
+  String get kTeksiTariffBaseFare => 'Prise en charge RM4.00';
+
+  @override
+  String get kTeksiTariffPerKm => '+ RM1.00 par KM';
+
+  @override
+  String get kTeksiTariffPerMinute => '+ RM0.30 par minute';
+
+  @override
+  String get kTeksiTariffNewBlurb =>
+      'Prix fixe au km et à la minute. Plus simple et prévisible.';
+
+  @override
+  String get kTeksiTariffOldBlurb =>
+      'Compteur réglementé standard — augmente selon la distance ou le temps.';
+
+  @override
+  String get kTeksiTariffNewRates => 'NOUVEAUX TARIFS';
+
+  @override
+  String get kTeksiTariffOldRates => 'ANCIENS TARIFS';
+
+  @override
+  String kTeksiTariffRateCard(String name) {
+    return 'Grille tarifaire : $name';
+  }
+
+  @override
+  String get kWalletQrDamaged =>
+      'Ce code GET est illisible. Demandez-en un nouveau.';
+
+  @override
+  String get kWalletQrNotGetCode =>
+      'Ce n\'est pas un code de paiement GET. Scannez un QR GET.wallet pour payer.';
+
+  @override
+  String get kWalletQrAmountOverZero => 'Saisissez un montant supérieur à 0.';
+
+  @override
+  String get kWalletQrMaxPayment =>
+      'Un paiement unique ne peut pas dépasser RM100,000.';
+
+  @override
+  String get kWalletQrNotEnoughBalance => 'Solde GET.wallet insuffisant.';
+
+  @override
+  String get kWalletQrAmountRange =>
+      'Saisissez un montant entre RM0.01 et RM100,000.';
+
+  @override
+  String get kWalletQrSessionNoAccess =>
+      'Votre session ne peut pas accéder au portefeuille partagé. Veuillez vous reconnecter.';
+
+  @override
+  String get kWalletQrPaymentFailed =>
+      'Le paiement a échoué. Veuillez réessayer.';
+
+  @override
+  String kWalletQrAccountNo(String number) {
+    return 'Compte n° $number';
+  }
+
+  @override
+  String get kWalletQrShareCoin =>
+      'Scannez ce code dans GET.ride pour envoyer des GET.coin.';
+
+  @override
+  String kWalletQrShareCoinTo(String name) {
+    return 'Scannez ce code dans GET.ride pour envoyer des GET.coin à $name.';
+  }
+
+  @override
+  String get kWalletQrSharePayMe =>
+      'Scannez ce code dans GET.ride pour me payer.';
+
+  @override
+  String kWalletQrSharePayTo(String name) {
+    return 'Scannez ce code dans GET.ride pour payer $name.';
+  }
+
+  @override
+  String kWalletQrShareAmount(String amount, String seconds) {
+    return 'Montant : $amount (le code expire après $seconds secondes).';
+  }
+
+  @override
+  String get kWalletQrHowToPoint =>
+      'Pointez l\'appareil photo vers le code QR GET.ride de l\'autre personne, avec tout le code dans le cadre.';
+
+  @override
+  String get kWalletQrHowToDark =>
+      'Trop sombre pour lire ? Allumez la lampe avec le bouton torche.';
+
+  @override
+  String get kWalletQrHowToPaste =>
+      'Pas d\'appareil photo, ou le code ne se lit pas ? Collez le texte du code dans le champ sous la caméra.';
+
+  @override
+  String get kWalletQrHowToOpens =>
+      'Son code ouvre Envoyer des GET.coin à cette personne. Les codes extérieurs à GET.ride ne sont pas payés.';
+
+  @override
+  String get kWalletQrHowToConfirm =>
+      'Saisissez le montant et vérifiez la confirmation avant d\'envoyer.';
+
+  @override
+  String get kTeamRepositoryNewTeam => 'la nouvelle équipe';
+
+  @override
+  String get kTeamRepositoryUser => 'Utilisateur';
+
+  @override
+  String get kTeamRepositoryCodeTooShort =>
+      'Ce code de parrainage semble trop court. Vérifiez-le et réessayez.';
+
+  @override
+  String get kTeamRepositoryCodeNotFound =>
+      'Nous n\'avons trouvé personne avec ce code de parrainage.';
+
+  @override
+  String get kTeamRepositoryOwnCode =>
+      'C\'est votre propre code — saisissez le code d\'un coéquipier.';
+
+  @override
+  String get kTeamRepositoryAlreadyOnTeam =>
+      'Vous faites déjà partie d\'une équipe. Utilisez « Changer d\'équipe » pour changer.';
+
+  @override
+  String get kTeamRepositoryJoinFirst =>
+      'Rejoignez d\'abord une équipe avant de demander un changement.';
+
+  @override
+  String get kTeamRepositorySameTeam =>
+      'Vous faites déjà partie de cette équipe.';
+
+  @override
+  String get kTeamRepositoryRequestPending =>
+      'Vous avez déjà une demande de changement en attente d\'examen.';
+
+  @override
+  String get kTeamRepositoryReasonRequired =>
+      'Veuillez indiquer une raison pour le changement.';
+
+  @override
+  String get kTeamRepositorySignIn =>
+      'Veuillez vous connecter pour gérer votre équipe.';
+
+  @override
+  String get kCreditRechargeEnterAmount =>
+      'Saisissez un montant supérieur à 0.';
+
+  @override
+  String get kCreditRechargeNotEnough => 'Solde GET.wallet insuffisant.';
+
+  @override
+  String get kCreditRechargeNoAccess =>
+      'Votre session ne peut pas accéder au portefeuille partagé. Veuillez vous reconnecter.';
+
+  @override
+  String get kCreditRechargeFailed =>
+      'La recharge a échoué. Veuillez réessayer.';
+
+  @override
+  String get kIcInfoMale => 'Homme';
+
+  @override
+  String get kIcInfoFemale => 'Femme';
+
+  @override
+  String get kVehicleExpiryDocument => 'Document';
+
+  @override
+  String get kVehicleExpiryVehicle => 'Véhicule';
+
+  @override
+  String kVehicleExpiryLine(String vehicle, String document) {
+    return '$vehicle : $document';
+  }
+
+  @override
+  String kVehicleExpiryLineExpired(
+    String vehicle,
+    String document,
+    String date,
+  ) {
+    return '$vehicle : $document (expiré le $date)';
+  }
+
+  @override
+  String get kSavedPlacesChooseAddress => 'Choisissez d\'abord l\'adresse';
+
+  @override
+  String get kSavedPlacesGiveName => 'Donnez un nom au lieu';
+
+  @override
+  String get kSavedPlacesNameTooLong => 'Le nom est trop long';
+
+  @override
+  String get kSavedDraftsJustNow => 'à l\'instant';
+
+  @override
+  String kSavedDraftsMinAgo(String mins) {
+    return 'il y a $mins min';
+  }
+
+  @override
+  String kSavedDraftsFreightLine(String ago) {
+    return 'Vous réserviez un transport de marchandises $ago.';
+  }
+
+  @override
+  String kSavedDraftsFromTo(String pickup, String drop) {
+    return '$pickup – $drop';
+  }
+
+  @override
+  String get kSavedDraftsContinueBooking => 'Continuer la réservation';
+
+  @override
+  String get kSavedDraftsStartOver => 'Recommencer';
+
+  @override
+  String kSavedDraftsSize(String size) {
+    return 'Taille $size';
+  }
+
+  @override
+  String kSavedDraftsTo(String place) {
+    return 'vers $place';
+  }
+
+  @override
+  String kSavedDraftsCourierLine(String ago) {
+    return 'Vous envoyiez un colis $ago.';
+  }
+
+  @override
+  String get kSavedDraftsContinueSending => 'Continuer l\'envoi';
+
+  @override
+  String kSavedDraftsNext(String step) {
+    return 'Étape suivante : $step';
+  }
+
+  @override
+  String kSavedDraftsVehicleLine(String ago) {
+    return 'Vous ajoutiez un véhicule $ago.';
+  }
+
+  @override
+  String get kSavedDraftsContinueAdding => 'Continuer l\'ajout';
+
+  @override
+  String get kSavedDraftsNotNow => 'Pas maintenant';
+
+  @override
+  String get kRideDraftJustNow => 'à l\'instant';
+
+  @override
+  String kRideDraftMinAgo(String mins) {
+    return 'il y a $mins min';
+  }
+
+  @override
+  String kRideDraftLine(String when) {
+    return 'Vous réserviez une course $when.';
+  }
+
+  @override
+  String kRideDraftLineFor(String name, String when) {
+    return 'Vous réserviez une course pour $name $when.';
+  }
+
+  @override
+  String get kRoadInfoMotorway => 'Autoroute';
+
+  @override
+  String get kRoadInfoTrunk => 'Route nationale';
+
+  @override
+  String get kRoadInfoPrimary => 'Route principale';
+
+  @override
+  String get kRoadInfoSecondary => 'Route secondaire';
+
+  @override
+  String get kRoadInfoTertiary => 'Route tertiaire';
+
+  @override
+  String get kRoadInfoMinor => 'Petite route';
+
+  @override
+  String get kRoadInfoResidential => 'Rue résidentielle';
+
+  @override
+  String get kRoadInfoService => 'Voie de service';
+
+  @override
+  String get kRoadInfoLivingStreet => 'Zone de rencontre';
+
+  @override
+  String get kCoinTransferEnterRecipient =>
+      'Saisissez un numéro de téléphone ou un ID de portefeuille.';
+
+  @override
+  String get kCoinTransferNotSelf =>
+      'Vous ne pouvez pas vous envoyer des pièces à vous-même.';
+
+  @override
+  String get kCoinTransferEnterAmount => 'Saisissez un montant supérieur à 0.';
+
+  @override
+  String get kCoinTransferNotEnough => 'Pas assez de GET.coin à envoyer.';
+
+  @override
+  String get kCoinTransferRecipientNotFound =>
+      'Destinataire introuvable. Vérifiez le numéro et réessayez.';
+
+  @override
+  String get kCoinTransferSignInToSend =>
+      'Reconnectez-vous pour envoyer des GET.coin.';
+
+  @override
+  String get kCoinTransferNotSetUp =>
+      'L\'envoi de GET.coin n\'est pas encore configuré sur ce serveur.';
+
+  @override
+  String get kCoinTransferRequestFailed =>
+      'La demande de transfert a échoué. Veuillez réessayer.';
+
+  @override
+  String get kCoinTransferAlreadyHandled =>
+      'Cette demande de transfert a déjà été traitée.';
+
+  @override
+  String get kCoinTransferNotFound => 'Demande de transfert introuvable.';
+
+  @override
+  String get kCoinTransferNotYours =>
+      'Cette demande de transfert ne vous est pas adressée.';
+
+  @override
+  String get kCoinTransferSignInToRespond => 'Reconnectez-vous pour répondre.';
+
+  @override
+  String get kCoinTransferSomethingWrong =>
+      'Un problème est survenu. Veuillez réessayer.';
+
+  @override
+  String get kCoinTransferTheRecipient => 'Le destinataire';
+
+  @override
+  String kCoinTransferAccepted(String who, String coins) {
+    return '$who a accepté. $coins envoyés.';
+  }
+
+  @override
+  String kCoinTransferDeclined(String who) {
+    return '$who a refusé. Aucune pièce n\'a été envoyée.';
+  }
+
+  @override
+  String get kCoinTransferCancelled =>
+      'Demande annulée. Aucune pièce n\'a été envoyée.';
+
+  @override
+  String kCoinTransferNoAnswer(String who) {
+    return '$who n\'a pas répondu à temps. Aucune pièce n\'a été envoyée.';
+  }
+
+  @override
+  String get kCoinTransferFailedLow =>
+      'Le transfert a échoué : pas assez de GET.coin au moment de l\'acceptation.';
+
+  @override
+  String get kCoinTransferTheSender => 'l\'expéditeur';
+
+  @override
+  String kCoinTransferReceived(String coins, String name) {
+    return 'Vous avez reçu $coins de $name.';
+  }
+
+  @override
+  String get kCoinTransferExpired => 'Cette demande de transfert a expiré.';
+
+  @override
+  String get kCoinTransferSenderShort =>
+      'L\'expéditeur n\'a plus assez de GET.coin pour ce transfert.';
+
+  @override
+  String get kRideBiddingUnavailableHere =>
+      'GET.ride n\'est pas disponible ici pour le moment.';
+
+  @override
+  String kRideBiddingOfferMore(String fare) {
+    return 'Proposez plus que les $fare du passager.';
+  }
+
+  @override
+  String kRideBiddingTooHigh(String times) {
+    return 'C\'est plus de $times× le tarif.';
+  }
+
+  @override
+  String get kRideBiddingNewDriver => 'Nouveau chauffeur';
+
+  @override
+  String kRideBiddingTrip(String count) {
+    return '$count course';
+  }
+
+  @override
+  String kRideBiddingTrips(String count) {
+    return '$count courses';
+  }
+
+  @override
+  String get kRideOffersCheapest => 'Le moins cher';
+
+  @override
+  String get kRideOffersNearest => 'Le plus proche';
+
+  @override
+  String get kRideOffersTopRated => 'Mieux notés';
+
+  @override
+  String kRideOffersMoreWaiting(String count) {
+    return '+$count autres en attente';
+  }
+
+  @override
+  String get kRideOffersNeedVehicle =>
+      'Cette course nécessite un véhicule. Choisissez le véhicule que vous conduisez dans Partenaire, puis vous pourrez faire une offre.';
+
+  @override
+  String get kRideOffersPaused =>
+      'Vous avez annulé trop de courses cette semaine, les offres sont donc suspendues pour un moment.';
+
+  @override
+  String kRideOffersPausedUntil(String time) {
+    return 'Vous avez annulé trop de courses cette semaine. Vous pourrez de nouveau envoyer des offres à $time.';
+  }
+
+  @override
+  String get kRideOffersDeclined => 'Le passager a refusé votre offre.';
+
+  @override
+  String get kRideOffersAmount =>
+      'Proposez le tarif du passager ou plus, jusqu\'à 4 fois celui-ci.';
+
+  @override
+  String get kRideOffersClosed => 'Cette demande n\'est plus ouverte.';
+
+  @override
+  String get kRideOffersGone => 'Cette offre n\'est plus disponible.';
+
+  @override
+  String get kRideOffersTooMany => 'Trop d\'offres sur cette demande.';
+
+  @override
+  String get kRideOffersCouldNotSend =>
+      'Envoi impossible. Vérifiez votre connexion et réessayez.';
+
+  @override
+  String get kRideChatSent => 'Envoyé';
+
+  @override
+  String get kRideChatDelivered => 'Distribué';
+
+  @override
+  String get kRideChatRead => 'Lu';
+
+  @override
+  String get kRideChatSharedLocation => 'A partagé une position';
+
+  @override
+  String get kRideChatSentVoiceNote => 'A envoyé un message vocal';
+
+  @override
+  String get kRideChatSentPhoto => 'A envoyé une photo';
+
+  @override
+  String kRideChatPhotoCaption(String caption) {
+    return 'Photo : $caption';
+  }
+
+  @override
+  String get kRideChatPhotoUnreadable => 'Cette photo n\'a pas pu être lue.';
+
+  @override
+  String get kRideChatPhotoTooBig => 'Choisissez une photo de moins de 15 Mo.';
+
+  @override
+  String get kRideChatRiderAtPickup => 'Je suis au point de prise en charge';
+
+  @override
+  String get kRideChatRiderLate => 'J\'ai 2 minutes de retard';
+
+  @override
+  String get kRideChatRiderCallMe => 'Appelez-moi, s\'il vous plaît';
+
+  @override
+  String get kRideChatOk => 'OK';
+
+  @override
+  String get kRideChatDriverArrived => 'Je suis arrivé';
+
+  @override
+  String get kRideChatDriverOnWay => 'Je suis en route';
+
+  @override
+  String get kRideChatDriverTraffic => 'Bloqué dans les bouchons, 5 minutes';
+
+  @override
+  String get kRideChatToday => 'Aujourd\'hui';
+
+  @override
+  String get kRideChatYesterday => 'Hier';
+
+  @override
+  String kScheduledRidesDay(String count) {
+    return '$count jour';
+  }
+
+  @override
+  String kScheduledRidesDays(String count) {
+    return '$count jours';
+  }
+
+  @override
+  String kScheduledRidesHours(String count) {
+    return '$count heures';
+  }
+
+  @override
+  String kScheduledRidesMinutes(String count) {
+    return '$count minutes';
+  }
+
+  @override
+  String kScheduledRidesTooSoon(String lead) {
+    return 'Choisissez une heure au moins $lead à partir de maintenant.';
+  }
+
+  @override
+  String kScheduledRidesTooFarDay(String count) {
+    return 'Les courses peuvent être réservées jusqu\'à $count jour à l\'avance.';
+  }
+
+  @override
+  String kScheduledRidesTooFarDays(String count) {
+    return 'Les courses peuvent être réservées jusqu\'à $count jours à l\'avance.';
+  }
+
+  @override
+  String get kScheduledRidesHire => 'Location';
+
+  @override
+  String kScheduledRidesHireDay(String title, String day) {
+    return '$title · jour $day';
+  }
+
+  @override
+  String kScheduledRidesHireDayOf(String title, String day, String days) {
+    return '$title · jour $day sur $days';
+  }
+
+  @override
+  String get kScheduledRidesStatusScheduled =>
+      'Réservée · recherche d\'un chauffeur plus près de l\'heure';
+
+  @override
+  String get kScheduledRidesStatusAssigned => 'Chauffeur confirmé';
+
+  @override
+  String get kScheduledRidesStatusDriverComing =>
+      'Votre chauffeur est en route';
+
+  @override
+  String get kScheduledRidesStatusFinding =>
+      'Recherche de votre chauffeur en cours';
+
+  @override
+  String get kScheduledRidesStatusCompleted => 'Terminée';
+
+  @override
+  String get kScheduledRidesStatusLateCharged =>
+      'Annulée · frais tardifs facturés';
+
+  @override
+  String get kScheduledRidesStatusLateDue =>
+      'Annulée · frais tardifs ajoutés à votre prochaine course';
+
+  @override
+  String get kScheduledRidesStatusLatePaid => 'Annulée · frais tardifs payés';
+
+  @override
+  String get kScheduledRidesStatusCancelled => 'Annulée';
+
+  @override
+  String get kScheduledRidesStatusExpired =>
+      'Aucun chauffeur trouvé · non facturée';
+
+  @override
+  String get kScheduledRidesErrOff =>
+      'Les courses programmées ne sont pas disponibles.';
+
+  @override
+  String get kScheduledRidesErrTime =>
+      'Choisissez une autre heure de prise en charge.';
+
+  @override
+  String get kScheduledRidesErrLimit => 'Vous avez déjà 5 courses à venir.';
+
+  @override
+  String get kScheduledRidesErrTaken =>
+      'Un autre chauffeur a pris cette course.';
+
+  @override
+  String get kScheduledRidesErrClash =>
+      'Vous avez déjà une course à moins d\'une heure de celle-ci.';
+
+  @override
+  String get kScheduledRidesErrOnTrip => 'La course a déjà commencé.';
+
+  @override
+  String get kScheduledRidesErrClosed =>
+      'Cette réservation ne peut plus être annulée.';
+
+  @override
+  String get kScheduledRidesErrNotAdvance =>
+      'Marquez-la comme intéressé : vous serez prévenu quand vous pourrez l\'accepter.';
+
+  @override
+  String get kScheduledRidesErrTooLate =>
+      'C\'est trop proche de l\'heure de prise en charge pour cela.';
+
+  @override
+  String get kScheduledRidesErrOfferGone =>
+      'Cette demande n\'est plus ouverte.';
+
+  @override
+  String get kScheduledRidesErrCodeSelf => 'C\'est votre propre code.';
+
+  @override
+  String get kScheduledRidesErrCodeWait =>
+      'Trop de codes erronés. Réessayez plus tard.';
+
+  @override
+  String get kScheduledRidesErrCode =>
+      'Vérifiez le code My Ride du chauffeur, ou scannez son QR GET.me.';
+
+  @override
+  String get kScheduledRidesErrFare =>
+      'Le tarif n\'a pas pu être calculé. Veuillez réessayer.';
+
+  @override
+  String kScheduledRidesHandTo(String name) {
+    return '$name souhaite vous confier cette course';
+  }
+
+  @override
+  String get kScheduledRidesHandToSomeone =>
+      'Un chauffeur souhaite vous confier cette course';
+
+  @override
+  String get kScheduledRidesChosen =>
+      'Un passager vous a choisi pour cette course';
+
+  @override
+  String kScheduledRidesWaitingFor(String name) {
+    return 'En attente de l\'acceptation de $name';
+  }
+
+  @override
+  String get kScheduledRidesWaitingForDriver =>
+      'En attente de l\'acceptation du chauffeur';
+
+  @override
+  String get kScheduledRidesToday => 'Aujourd\'hui';
+
+  @override
+  String get kScheduledRidesTomorrow => 'Demain';
+
+  @override
+  String get kVehicleAssignmentOwner => 'Propriétaire';
+
+  @override
+  String get kVehicleAssignmentDriver => 'Chauffeur';
+
+  @override
+  String get kVehicleAssignmentCoDriver => 'Co-chauffeur';
+
+  @override
+  String get kVehicleAssignmentDrivingNow => 'En cours de conduite';
+
+  @override
+  String get kVehicleAssignmentAvailable => 'Disponible';
+
+  @override
+  String get kVehicleAssignmentPendingReview => 'En attente d\'examen';
+
+  @override
+  String get kVehicleAssignmentSetupNotFinished => 'Configuration non terminée';
+
+  @override
+  String get kVehicleAssignmentContactAdmin => 'Contacter l\'administrateur';
+
+  @override
+  String get kVehicleAssignmentVehicle => 'Véhicule';
+
+  @override
+  String get kVehicleAssignmentLocked =>
+      'Ce véhicule est verrouillé. Contactez un administrateur.';
+
+  @override
+  String get kVehicleAssignmentReviewing =>
+      'Un administrateur examine encore ce véhicule.';
+
+  @override
+  String get kVehicleAssignmentFinishSetup =>
+      'Terminez d\'abord sa configuration.';
+
+  @override
+  String get kVehicleAssignmentOwnerUnfinished =>
+      'Le propriétaire n\'a pas fini de le configurer.';
+
+  @override
+  String get kVehicleAssignmentSignInToUse =>
+      'Reconnectez-vous pour utiliser un véhicule.';
+
+  @override
+  String get kVehicleAssignmentInUse =>
+      'Un autre chauffeur utilise ce véhicule. Demandez-lui d\'abord de le rendre.';
+
+  @override
+  String get kVehicleAssignmentBusy =>
+      'Vous conduisez déjà un autre véhicule. Rendez-le d\'abord.';
+
+  @override
+  String get kVehicleAssignmentNotAssigned =>
+      'Vous n\'êtes plus affecté à ce véhicule.';
+
+  @override
+  String get kVehicleAssignmentNotApproved =>
+      'Ce véhicule n\'est pas encore approuvé pour la conduite.';
+
+  @override
+  String get kVehicleAssignmentTooOld =>
+      'Ce véhicule est trop ancien pour votre type de Partner Service ici.';
+
+  @override
+  String get kVehicleAssignmentCouldNotSelect =>
+      'Impossible de sélectionner ce véhicule. Veuillez réessayer.';
+
+  @override
+  String get kVehicleAssignmentSignInToRelease =>
+      'Reconnectez-vous pour rendre le véhicule.';
+
+  @override
+  String get kVehicleAssignmentCouldNotRelease =>
+      'Impossible de rendre le véhicule. Réessayez.';
+
+  @override
+  String kAirportQueueGuideStep(String count) {
+    return 'Comment y aller · $count étape ›';
+  }
+
+  @override
+  String kAirportQueueGuideSteps(String count) {
+    return 'Comment y aller · $count étapes ›';
+  }
+
+  @override
+  String get kAirportQueueNoDriver =>
+      'Aucun chauffeur d\'aéroport n\'est libre pour le moment. Veuillez réessayer dans quelques minutes.';
+
+  @override
+  String get kAirportQueueTheAirport => 'l\'aéroport';
+
+  @override
+  String get kAirportQueueThePlace => 'le lieu';
+
+  @override
+  String get kAirportQueueAirportQueue => 'file de l\'aéroport';
+
+  @override
+  String get kAirportQueuePlaceQueue => 'file du lieu';
+
+  @override
+  String kAirportQueueServiceQueue(String service) {
+    return 'file $service';
+  }
+
+  @override
+  String get kAirportQueueOutsideAirport => 'Hors de l\'aéroport';
+
+  @override
+  String get kAirportQueueOutsidePlace => 'Hors du lieu';
+
+  @override
+  String kAirportQueueAt(String where) {
+    return 'À $where';
+  }
+
+  @override
+  String kAirportQueueDroppedAt(String where) {
+    return 'Déposé à $where';
+  }
+
+  @override
+  String kAirportQueueInQueue(String queue) {
+    return 'Dans la $queue';
+  }
+
+  @override
+  String get kAirportQueueQueueOrder => 'Commande de la file';
+
+  @override
+  String get kAirportQueueAirportOrder => 'Commande aéroport';
+
+  @override
+  String get kAirportQueueCantJoin => 'Impossible de rejoindre la file';
+
+  @override
+  String get kAirportQueueNormalOrders => 'Commandes normales.';
+
+  @override
+  String get kAirportQueueGoToZoneAirport =>
+      'Allez dans la zone d\'attente pour recevoir des commandes aéroport.';
+
+  @override
+  String get kAirportQueueGoToZonePlace =>
+      'Allez dans la zone d\'attente pour recevoir des commandes du lieu.';
+
+  @override
+  String kAirportQueueGoWithin(String min, String queue) {
+    return 'Allez dans la zone d\'attente d\'ici $min min pour rejoindre la $queue.';
+  }
+
+  @override
+  String kAirportQueueLeftZone(String min) {
+    return 'Vous avez quitté la zone d\'attente. Revenez d\'ici $min min pour garder votre place.';
+  }
+
+  @override
+  String kAirportQueueOfWaiting(String total) {
+    return 'sur $total en attente · restez dans la zone pour garder votre place';
+  }
+
+  @override
+  String get kAirportQueuePickupAtAirport => 'Prise en charge à l\'aéroport';
+
+  @override
+  String get kAirportQueuePickupAtPlace => 'Prise en charge au lieu';
+
+  @override
+  String get kAirportQueueNoServiceAirport =>
+      'Votre véhicule n\'a pas encore de type de service approuvé, il ne peut donc pas rejoindre une file d\'aéroport. Choisissez-en un sur votre véhicule, ou demandez à l\'assistance de l\'approuver.';
+
+  @override
+  String get kAirportQueueNoServicePlace =>
+      'Votre véhicule n\'a pas encore de type de service approuvé, il ne peut donc pas rejoindre une file de lieu. Choisissez-en un sur votre véhicule, ou demandez à l\'assistance de l\'approuver.';
+
+  @override
+  String kAirportQueueDropFirstAirport(String where) {
+    return 'Seuls les chauffeurs ayant déposé un passager à $where peuvent attendre des commandes aéroport.';
+  }
+
+  @override
+  String kAirportQueueDropFirstPlace(String where) {
+    return 'Seuls les chauffeurs ayant déposé un passager à $where peuvent attendre des commandes du lieu.';
+  }
+
+  @override
+  String get kMygigNoCharge => 'Gratuit';
+
+  @override
+  String kMygigPctOfFare(String pct) {
+    return '$pct % de chaque tarif';
+  }
+
+  @override
+  String kMygigPerTrip(String amount) {
+    return '$amount par course';
+  }
+
+  @override
+  String kMygigPerDay(String amount) {
+    return '$amount par jour';
+  }
+
+  @override
+  String kMygigPerWeek(String amount) {
+    return '$amount par semaine';
+  }
+
+  @override
+  String kMygigPerMonth(String amount) {
+    return '$amount par mois';
+  }
+
+  @override
+  String kMygigPerHalf(String amount) {
+    return '$amount tous les 6 mois';
+  }
+
+  @override
+  String kMygigPerYear(String amount) {
+    return '$amount par an';
+  }
+
+  @override
+  String get kMygigADay => 'par jour';
+
+  @override
+  String get kMygigAWeek => 'par semaine';
+
+  @override
+  String get kMygigAMonth => 'par mois';
+
+  @override
+  String get kMygigEveryHalf => 'tous les 6 mois';
+
+  @override
+  String get kMygigAYear => 'par an';
+
+  @override
+  String get kMygigLenToday => 'aujourd\'hui';
+
+  @override
+  String get kMygigLenWeek => '1 semaine';
+
+  @override
+  String get kMygigLenMonth => '1 mois';
+
+  @override
+  String get kMygigLenHalf => '6 mois';
+
+  @override
+  String get kMygigLenYear => '1 an';
+
+  @override
+  String get kMygigPlanNone => 'Aucuns frais myGiG pour vous.';
+
+  @override
+  String kMygigPlanTrip(String fee) {
+    return 'Frais myGiG : $fee, prélevés sur votre GET.credit à la fin de chaque course.';
+  }
+
+  @override
+  String kMygigPlanPassUntil(String date) {
+    return 'Pass myGiG actif jusqu\'au $date.';
+  }
+
+  @override
+  String kMygigPlanPassNeeded(String fee) {
+    return 'Pass myGiG nécessaire : $fee.';
+  }
+
+  @override
+  String kMygigToday(String today) {
+    return 'myGiG aujourd\'hui : $today';
+  }
+
+  @override
+  String kMygigTodayOf(String today, String limit) {
+    return 'myGiG aujourd\'hui : $today sur $limit';
+  }
+
+  @override
+  String kMygigNoteLatest(String version) {
+    return 'Inscrit · get.ride $version (dernière version). Aucun nom nécessaire. Vous pouvez envoyer le tarif à son application.';
+  }
+
+  @override
+  String kMygigNoteOld(String version) {
+    return 'Inscrit · get.ride $version, pas la dernière version. Aucun nom nécessaire. Envoyez le lien de la course par WhatsApp ou SMS.';
+  }
+
+  @override
+  String kMygigNoteOldLatest(String version, String latest) {
+    return 'Inscrit · get.ride $version, pas la dernière version ($latest). Aucun nom nécessaire. Envoyez le lien de la course par WhatsApp ou SMS.';
+  }
+
+  @override
+  String get kMygigOlderVersion => 'une ancienne version';
+
+  @override
+  String get kMygigNoteNone =>
+      'Saisissez son nom. Envoyez le lien de la course par WhatsApp ou SMS.';
+
+  @override
+  String get kMygigNoteBlocked =>
+      'Débloquez-le dans les paramètres myGiG pour accepter à nouveau ses courses.';
+
+  @override
+  String get kMygigNoteShort => 'Vérification dès que le numéro est complet…';
+
+  @override
+  String get kMygigWayApp => 'Envoyer à son application';
+
+  @override
+  String get kMygigWayWhatsapp => 'Envoyer un lien WhatsApp';
+
+  @override
+  String get kMygigWaySms => 'Envoyer un lien par SMS';
+
+  @override
+  String get kMygigWayHere => 'Afficher sur ce téléphone';
+
+  @override
+  String get kMygigWayAppSub => 'Il accepte dans get.ride et y suit la course';
+
+  @override
+  String get kMygigWayLinkSub =>
+      'Lien de course pour accepter le tarif et suivre la course';
+
+  @override
+  String get kMygigWayHereSub => 'Tournez votre téléphone vers le passager';
+
+  @override
+  String get kMygigPayCash => 'Espèces';
+
+  @override
+  String get kMygigPayLink => 'Payer par lien';
+
+  @override
+  String get kMygigHost => 'hôte';
+
+  @override
+  String kMygigPayFamily(String host) {
+    return 'Family · GET.wallet de $host';
+  }
+
+  @override
+  String get kMygigAccount => 'compte';
+
+  @override
+  String kMygigPayBusiness(String name) {
+    return 'Entreprise · $name';
+  }
+
+  @override
+  String get kMygigFeeNoteNotRegistered =>
+      'Non inscrit : espèces ou paiement par lien. Pas de frais d\'annulation ni d\'absence pour cette course : il n\'y a pas de compte à facturer après coup.';
+
+  @override
+  String kMygigFeeNoteCash(String more) {
+    return 'Paiement en espèces : pas de frais d\'annulation ni d\'absence. Choisissez GET.wallet$more pour les couvrir.';
+  }
+
+  @override
+  String kMygigFeeNoteLink(String more) {
+    return 'Paiement par lien : pas de frais d\'annulation ni d\'absence. Choisissez GET.wallet$more pour les couvrir.';
+  }
+
+  @override
+  String get kMygigFeeNoteFamily => ', Family';
+
+  @override
+  String get kMygigFeeNoteBusiness => ', entreprise';
+
+  @override
+  String kMygigCancelFee(String amount) {
+    return '$amount de frais d\'annulation';
+  }
+
+  @override
+  String get kMygigNoCancelFee => 'pas de frais d\'annulation';
+
+  @override
+  String kMygigNoShowFee(String amount) {
+    return '$amount de frais d\'absence';
+  }
+
+  @override
+  String get kMygigNoNoShowFee => 'pas de frais d\'absence';
+
+  @override
+  String kMygigFeeNoteTerms(String min, String cancel, String noShow) {
+    return 'S\'il annule après avoir accepté (après $min min) ou ne vient pas : $cancel, $noShow.';
+  }
+
+  @override
+  String kMygigLineFare(String what, String km) {
+    return 'Tarif · $what · $km km';
+  }
+
+  @override
+  String kMygigLineBusy(String label) {
+    return 'Heure de pointe · $label';
+  }
+
+  @override
+  String kMygigLineLuggage(String bags) {
+    return 'Bagages · $bags';
+  }
+
+  @override
+  String kMygigLineApproach(String km) {
+    return 'Trajet jusqu\'à la prise en charge · $km km';
+  }
+
+  @override
+  String kMygigLineApproachWaived(String km) {
+    return 'Trajet jusqu\'à la prise en charge · $km km (offert)';
+  }
+
+  @override
+  String get kMygigPlaceFee => 'Frais de lieu';
+
+  @override
+  String kMygigLinePickupFee(String name) {
+    return '$name · prise en charge';
+  }
+
+  @override
+  String kMygigLineDropFee(String name) {
+    return '$name · destination';
+  }
+
+  @override
+  String get kMygigServiceTax => 'Taxe de service';
+
+  @override
+  String get kMygigRoundedUp => 'Arrondi supérieur';
+
+  @override
+  String get kMygigTaxIncluded => 'Le prix inclut la taxe de service';
+
+  @override
+  String kMygigBagsSmall(String count) {
+    return '$count petit(s)';
+  }
+
+  @override
+  String kMygigBagsMedium(String count) {
+    return '$count moyen(s)';
+  }
+
+  @override
+  String kMygigBagsLarge(String count) {
+    return '$count grand(s)';
+  }
+
+  @override
+  String kMygigBagsOne(String list) {
+    return 'Bagage : $list';
+  }
+
+  @override
+  String kMygigBagsMany(String list) {
+    return 'Bagages : $list';
+  }
+
+  @override
+  String get kMygigNoLuggage => 'Pas de bagages';
+
+  @override
+  String get kMygigSizeSmall => 'Petit';
+
+  @override
+  String get kMygigSizeSmallHint => 'Sac à dos, sac à main';
+
+  @override
+  String get kMygigSizeMedium => 'Moyen';
+
+  @override
+  String get kMygigSizeMediumHint => 'Bagage cabine jusqu\'à 56 cm';
+
+  @override
+  String get kMygigSizeLarge => 'Grand';
+
+  @override
+  String get kMygigSizeLargeHint => 'Valise en soute, carton';
+
+  @override
+  String get kMygigFollowingApp => 'Suit dans son application';
+
+  @override
+  String get kMygigNotShared => 'Non partagé';
+
+  @override
+  String get kMygigTripLinkSent => 'Lien de course envoyé';
+
+  @override
+  String get kMygigFollowingLink => 'Suit via le lien de course';
+
+  @override
+  String get kMygigRefNobody =>
+      'get.ride a désactivé myGiG pour le moment. Vous pouvez toujours accepter des demandes de course comme d\'habitude.';
+
+  @override
+  String get kMygigRefNotSelected =>
+      'myGiG est réservé à certains chauffeurs. Contactez l\'assistance get.ride pour en faire la demande.';
+
+  @override
+  String get kMygigRefBlocked =>
+      'get.ride a désactivé myGiG pour votre compte. Contactez l\'assistance pour savoir pourquoi.';
+
+  @override
+  String get kMygigRefLimit => 'Vous avez atteint la limite myGiG du jour.';
+
+  @override
+  String get kMygigRefPassNeeded =>
+      'Prenez un pass myGiG pour faire des courses myGiG.';
+
+  @override
+  String get kMygigRefOffline => 'Passez en ligne pour faire une course myGiG.';
+
+  @override
+  String get kMygigRefNoVehicle =>
+      'myGiG nécessite un véhicule actif. Choisissez d\'abord le véhicule que vous conduisez.';
+
+  @override
+  String get kMygigRefEnded => 'Cette demande est terminée. Renvoyez-la.';
+
+  @override
+  String get kMygigRefUnavailable =>
+      'myGiG n\'est pas disponible pour le moment.';
+
+  @override
+  String get kMygigOffForYou => 'myGiG est désactivé pour vous';
+
+  @override
+  String get kMygigLimitReached => 'Limite myGiG du jour atteinte';
+
+  @override
+  String get kMygigOnARide => 'Vous êtes en course';
+
+  @override
+  String get kMygigFinishRideFirst => 'Terminez d\'abord la course en cours.';
+
+  @override
+  String get kAppIconsStandard => 'Standard';
+
+  @override
+  String get kAppIconsChineseNewYear => 'Nouvel An chinois';
+
+  @override
+  String get kAppIconsThaipusam => 'Thaipusam';
+
+  @override
+  String get kAppIconsRamadan => 'Ramadan';
+
+  @override
+  String get kAppIconsHariRaya => 'Hari Raya Aidilfitri';
+
+  @override
+  String get kAppIconsHarvest => 'Gawai & Kaamatan';
+
+  @override
+  String get kAppIconsMerdeka => 'Merdeka et Journée de la Malaisie';
+
+  @override
+  String get kAppIconsMidAutumn => 'Fête de la mi-automne';
+
+  @override
+  String get kAppIconsDeepavali => 'Deepavali';
+
+  @override
+  String get kAppIconsChristmas => 'Noël';
+
+  @override
+  String get kAppIconsNewYear => 'Nouvel An';
+
+  @override
+  String get kAppIconsMonsoon => 'Mousson';
+
+  @override
+  String get kAppIconsPayday => 'Jour de paie';
+
+  @override
+  String get kActiveLocationOnline => 'Vous êtes en ligne';
+
+  @override
+  String get kActiveLocationOnlineText =>
+      'Partage de votre position pour que les passagers à proximité vous trouvent.';
+
+  @override
+  String get kActiveLocationTrip => 'Course en cours';
+
+  @override
+  String get kActiveLocationTripText =>
+      'Partage de votre position avec votre passager.';
+
+  @override
+  String get kActiveLocationRider => 'Votre chauffeur est en route';
+
+  @override
+  String get kActiveLocationRiderText =>
+      'Partage de votre position avec votre chauffeur.';
+
+  @override
+  String get kActiveLocationMeter => 'Meter Digital est en marche';
+
+  @override
+  String get kActiveLocationMeterText => 'Mesure de la course pour le tarif.';
+
+  @override
+  String get kActiveLocationChannel => 'Position en direct';
+
+  @override
+  String get kAuthRepositoryLookupFailed =>
+      'Impossible de vérifier le numéro. Veuillez réessayer.';
+
+  @override
+  String get kAuthRepositoryNoSession =>
+      'Échec de la vérification — aucune session renvoyée.';
+
+  @override
+  String get kAuthRepositoryPinUnavailable =>
+      'Impossible de joindre la connexion. Vérifiez votre connexion internet, ou connectez-vous avec un code SMS.';
+
+  @override
+  String get kAuthRepositorySignInToChangePin =>
+      'Reconnectez-vous pour changer votre code PIN.';
+
+  @override
+  String get kAuthRepositoryIncorrectPin =>
+      'Code PIN incorrect. Veuillez réessayer.';
+
+  @override
+  String get kAuthRepositoryCouldNotCheckPin =>
+      'Impossible de vérifier votre code PIN. Veuillez réessayer.';
+
+  @override
+  String get kAuthRepositoryProofRequired =>
+      'Confirmez d\'abord votre identité : saisissez votre code PIN actuel, ou utilisez « Code PIN oublié ? ».';
+
+  @override
+  String get kAuthRepositoryIncorrectCurrentPin =>
+      'Code PIN actuel incorrect. Veuillez réessayer.';
+
+  @override
+  String get kAvatarUnreadable => 'Cette photo n\'a pas pu être lue.';
+
+  @override
+  String get kAvatarTooBig => 'Choisissez une photo de moins de 5 Mo.';
+
+  @override
+  String get kPhoneRulesNotAvailable => 'Non disponible';
+
+  @override
+  String get kPhoneRulesNewAccountsClosed => 'Nouveaux comptes fermés';
+
+  @override
+  String get kPhoneRulesTooManySignUps => 'Trop d\'inscriptions en ce moment';
+
+  @override
+  String get kPhoneRulesCheckNumber => 'Vérifiez votre numéro';
+
+  @override
+  String get kPhoneRulesCantSignIn =>
+      'Ce numéro ne peut pas être utilisé pour se connecter.';
+
+  @override
+  String get kPinChangeVerifyTitle => 'Saisissez votre code PIN actuel';
+
+  @override
+  String get kPinChangeVerifySubtitle =>
+      'Confirmez votre identité pour changer votre code PIN';
+
+  @override
+  String get kPinChangeCodeTitle => 'Saisissez le code';
+
+  @override
+  String kPinChangeCodeSubtitle(String phone) {
+    return 'Nous avons envoyé un code à 6 chiffres au $phone';
+  }
+
+  @override
+  String get kPinChangeYourPhone => 'votre téléphone';
+
+  @override
+  String get kPinChangeCreateNewTitle => 'Créez votre nouveau code PIN';
+
+  @override
+  String get kPinChangeCreateTitle => 'Créez votre code PIN';
+
+  @override
+  String get kPinChangeCreateSubtitle =>
+      'Choisissez un code PIN à 6 chiffres pour vous connecter';
+
+  @override
+  String get kPinChangeConfirmTitle => 'Confirmez votre nouveau code PIN';
+
+  @override
+  String get kPinChangeConfirmSubtitle =>
+      'Presque fini ! Saisissez-le encore une fois';
+
+  @override
+  String get kPinChangeMustBe6 => 'Le code PIN doit comporter 6 chiffres.';
+
+  @override
+  String get kPinChangeMismatch =>
+      'Les codes PIN ne correspondent pas. Veuillez réessayer.';
+
+  @override
+  String get kPinChangeSameAsCurrent =>
+      'Le nouveau code PIN doit être différent de l\'actuel.';
+
+  @override
+  String get kAuthUtilsEnterName => 'Veuillez saisir votre nom.';
+
+  @override
+  String kAuthUtilsNameTooLong(String max) {
+    return 'Votre nom peut comporter au maximum $max caractères.';
+  }
+
+  @override
+  String get kAuthUtilsStoreReviewOff =>
+      'La connexion de vérification de la boutique est désactivée. Connectez-vous avec votre propre numéro.';
+
+  @override
+  String get kAuthUtilsCantReachSignIn =>
+      'Impossible de joindre la connexion. Vérifiez votre connexion internet et réessayez.';
+
+  @override
+  String get kAuthUtilsIncorrectPin =>
+      'Code PIN incorrect. Veuillez réessayer.';
+
+  @override
+  String get kAuthUtilsPinLockedUseSms =>
+      'Trop de codes PIN erronés. Votre code PIN est bloqué pour le moment, connectez-vous donc avec un code SMS.';
+
+  @override
+  String kAuthUtilsWrongPinTriesOne(String count) {
+    return 'Code PIN erroné. $count essai restant.';
+  }
+
+  @override
+  String kAuthUtilsWrongPinTriesMany(String count) {
+    return 'Code PIN erroné. $count essais restants.';
+  }
+
+  @override
+  String kAuthUtilsSignInLockOne(String minutes) {
+    return 'Code PIN bloqué pendant $minutes minute, ou connectez-vous avec un code SMS.';
+  }
+
+  @override
+  String kAuthUtilsSignInLockMany(String minutes) {
+    return 'Code PIN bloqué pendant $minutes minutes, ou connectez-vous avec un code SMS.';
+  }
+
+  @override
+  String kAuthUtilsPinLockOne(String minutes) {
+    return 'Trop de tentatives incorrectes. Réessayez dans $minutes minute.';
+  }
+
+  @override
+  String kAuthUtilsPinLockMany(String minutes) {
+    return 'Trop de tentatives incorrectes. Réessayez dans $minutes minutes.';
+  }
+
+  @override
+  String kAuthUtilsRateLimitOne(String minutes) {
+    return 'Trop de tentatives depuis ce réseau. Réessayez dans $minutes minute.';
+  }
+
+  @override
+  String kAuthUtilsRateLimitMany(String minutes) {
+    return 'Trop de tentatives depuis ce réseau. Réessayez dans $minutes minutes.';
+  }
+
+  @override
+  String get kAuthUtilsDeviceEmulator =>
+      'Cet appareil n\'est pas pris en charge pour créer un compte. Veuillez vous inscrire sur un vrai téléphone, ou contactez l\'assistance si vous pensez qu\'il s\'agit d\'une erreur.';
+
+  @override
+  String get kAuthUtilsDeviceLimit =>
+      'Cet appareil est déjà lié à plusieurs comptes, un nouveau compte ne peut donc pas être créé ici. Veuillez vous connecter à votre compte existant, ou contactez l\'assistance si vous pensez qu\'il s\'agit d\'une erreur.';
+
+  @override
+  String get kAuthUtilsInvalidPhone =>
+      'Saisissez un numéro de téléphone valide.';
+
+  @override
+  String get kAuthUtilsSameNumber => 'C\'est déjà votre numéro.';
+
+  @override
+  String get kAuthUtilsNumberTaken =>
+      'Ce numéro est déjà lié à un autre compte.';
+
+  @override
+  String get kDocAutoCheckNotRead =>
+      'Nous n\'avons pas pu le lire. Prenez une photo nette, bien éclairée, avec les quatre coins visibles.';
+
+  @override
+  String get kDocAutoCheckNotAPhoto =>
+      'Nous n\'avons pas pu lire ce fichier. Envoyez une photo du document.';
+
+  @override
+  String get kDocAutoCheckTooBig =>
+      'Le fichier est trop volumineux. Envoyez une photo plus petite.';
+
+  @override
+  String get kDocAutoCheckNoFile =>
+      'Nous n\'avons pas pu ouvrir le fichier. Envoyez-le à nouveau.';
+
+  @override
+  String get kDocAutoCheckNotADocument =>
+      'Cela ne ressemble pas à un document.';
+
+  @override
+  String get kDocAutoCheckWrongDocument =>
+      'Cela ressemble à un autre document, pas à celui demandé.';
+
+  @override
+  String get kDocAutoCheckExpired =>
+      'Ce document a expiré. Envoyez celui renouvelé.';
+
+  @override
+  String get kDocAutoCheckNoExpiryRead =>
+      'Nous n\'avons pas pu lire la date d\'expiration.';
+
+  @override
+  String get kDocAutoCheckExpiryDiffers =>
+      'Nous n\'avons pas pu lire clairement la date d\'expiration.';
+
+  @override
+  String get kDocAutoCheckNoPlateRead =>
+      'Nous n\'avons pas pu lire le numéro de plaque.';
+
+  @override
+  String get kDocAutoCheckPlateDiffers =>
+      'Le numéro de plaque indiqué n\'est pas celui de ce véhicule.';
+
+  @override
+  String get kDocAutoCheckNoOwnerRead =>
+      'Nous n\'avons pas pu lire le nom ou le numéro d\'identité du propriétaire.';
+
+  @override
+  String get kDocAutoCheckIdDiffers =>
+      'Le numéro d\'identité indiqué n\'est pas le vôtre.';
+
+  @override
+  String get kDocAutoCheckNoIdRead =>
+      'Nous n\'avons pas pu lire le numéro d\'identité indiqué.';
+
+  @override
+  String get kDocAutoCheckNameDiffers => 'Le nom indiqué n\'est pas le vôtre.';
+
+  @override
+  String get kDocAutoCheckNoNameRead =>
+      'Nous n\'avons pas pu lire le nom indiqué.';
+
+  @override
+  String get kDocAutoCheckFaceSelfie =>
+      'La photo ne correspond pas à votre selfie.';
+
+  @override
+  String get kDocAutoCheckFaceId =>
+      'La photo ne correspond pas à la photo de votre pièce d\'identité.';
+
+  @override
+  String get kDocAutoCheckNoPlatePhoto =>
+      'Aucune des photos de votre véhicule ne montre clairement la plaque.';
+
+  @override
+  String get kDocAutoCheckPlateNotYours =>
+      'Le numéro de véhicule indiqué ne correspond à aucun de vos véhicules. Ajoutez d\'abord le taxi, ou demandez à son propriétaire de vous donner l\'accès.';
+
+  @override
+  String get kDocAutoCheckOwnerDiffers =>
+      'Le propriétaire indiqué ne correspond pas à la carte grise du véhicule.';
+
+  @override
+  String get kDocAutoCheckFieldDocumentNumber => 'Numéro du document';
+
+  @override
+  String get kDocAutoCheckFieldStartDate => 'Date de début';
+
+  @override
+  String get kDocAutoCheckFieldExpiryDate => 'Date d\'expiration';
+
+  @override
+  String get kDocAutoCheckFieldInsurer => 'Assureur';
+
+  @override
+  String get kDocAutoCheckFieldVehiclePlate => 'Plaque du véhicule';
+
+  @override
+  String get kDocAutoCheckFieldName => 'Nom';
+
+  @override
+  String get kDocAutoCheckFieldIdNumber => 'Numéro d\'identité';
+
+  @override
+  String get kDriverServicesCar => 'Voiture';
+
+  @override
+  String kDriverServicesPausedAge(String service, String years) {
+    return '$service suspendu : véhicule au-delà de la limite de $years ans';
+  }
+
+  @override
+  String kDriverServicesWaitingFor(String service, String document) {
+    return '$service en attente de $document';
+  }
+
+  @override
+  String get kDriverServicesADocument => 'un document';
+
+  @override
+  String kDriverServicesWaitingPermit(String service) {
+    return '$service en attente du permis du véhicule';
+  }
+
+  @override
+  String get kDriverServicesTabTransport => 'Transport';
+
+  @override
+  String get kDriverServicesTabDeliveries => 'Livraisons';
+
+  @override
+  String get kDriverServicesNotInType =>
+      'Pas dans votre type de Partner Service';
+
+  @override
+  String get kDriverServicesCarNotApproved =>
+      'Le service de votre voiture n\'est pas encore approuvé';
+
+  @override
+  String kDriverServicesCarSeats(String seats) {
+    return 'Cette voiture a $seats places';
+  }
+
+  @override
+  String kDriverServicesNeedsCar(String service) {
+    return 'Nécessite une voiture $service';
+  }
+
+  @override
+  String get kDriverServicesPermitMissing => 'Permis manquant';
+
+  @override
+  String get kDriverServicesNotInArea => 'Non proposé dans votre zone';
+
+  @override
+  String get kDriverServicesMainServices => 'Services principaux';
+
+  @override
+  String get kDriverServicesStreetHail => 'Hélé dans la rue';
+
+  @override
+  String get kDriverServicesStreetHailHint =>
+      'Passagers qui vous arrêtent dans la rue';
+
+  @override
+  String get kDriverServicesMeterHail => 'Compteur (hélé dans la rue)';
+
+  @override
+  String get kDriverServicesMeterHailHint =>
+      'Démarrer le compteur pour un passager sans réservation';
+
+  @override
+  String get kDriverServicesHailDestination =>
+      'Hélé dans la rue avec destination';
+
+  @override
+  String get kDriverServicesHailDestinationHint =>
+      'Indiquez où il va et annoncez d\'abord le tarif';
+
+  @override
+  String get kDriverServicesAddOns => 'Options';
+
+  @override
+  String get kDriverServicesAddOnsHint => 'Demandes qui les incluent';
+
+  @override
+  String kDriverServicesToggleOn(String service) {
+    return '$service activé. Vous recevrez ces demandes.';
+  }
+
+  @override
+  String kDriverServicesToggleOff(String service) {
+    return '$service désactivé. Vous ne recevrez pas ces demandes.';
+  }
+
+  @override
+  String get kDriverServicesKeptOn => 'Maintenu activé par get.ride';
+
+  @override
+  String get kDriverServicesKeptOff => 'Maintenu désactivé par get.ride';
+
+  @override
+  String get kDriverServicesLocked =>
+      'Défini par get.ride. Contactez l\'assistance pour le modifier.';
+
+  @override
+  String get kDriverServicesFooter =>
+      'Vous ne recevez des demandes que pour les services activés. Les services grisés ne conviennent pas à cette voiture, à votre type de Partner Service ou à vos permis. Les changements s\'appliquent immédiatement.';
+
+  @override
+  String get kDriverServicesWhatStartMeter =>
+      'démarrer le compteur pour un passager sans réservation';
+
+  @override
+  String get kDriverServicesWhatSetDestination =>
+      'indiquer une destination pour un client hélé dans la rue';
+
+  @override
+  String kDriverServicesIsOff(String service) {
+    return '$service est désactivé';
+  }
+
+  @override
+  String kDriverServicesKeptOffBody(String service, String action) {
+    return 'get.ride maintient $service désactivé pour vous, vous ne pouvez donc pas $action. Contactez l\'assistance pour le modifier.';
+  }
+
+  @override
+  String kDriverServicesTurnedOffBody(String service, String action) {
+    return 'Vous avez désactivé $service dans Services, vous ne pouvez donc pas $action. Activez-le d\'abord dans Services.';
+  }
+
+  @override
+  String kFuelRangeTankCapacity(String min, String max) {
+    return 'La capacité du réservoir doit être comprise entre $min et $max litres.';
+  }
+
+  @override
+  String kFuelRangeConsumption(String min, String max) {
+    return 'La consommation moyenne doit être comprise entre $min et $max L/100 km.';
+  }
+
+  @override
+  String get kFuelRangeSourceMeasured =>
+      'mesurée d\'après la consommation réelle de ce véhicule';
+
+  @override
+  String get kFuelRangeSourceFuelRate =>
+      'd\'après le débit de carburant du moteur en direct';
+
+  @override
+  String get kFuelRangeSourceMaf =>
+      'estimée d\'après le débit d\'air en direct';
+
+  @override
+  String get kFuelRangeSourceConfigured =>
+      'votre moyenne saisie — pas encore de mesure en direct';
+
+  @override
+  String kGodViewLiveSharedWithSupport(String left) {
+    return 'Partagé en direct avec l\'assistance · $left restant';
+  }
+
+  @override
+  String kHomeSectionsComingSoon(String service) {
+    return '$service n\'est pas encore disponible. Revenez plus tard.';
+  }
+
+  @override
+  String get kServiceBoxesSoon => 'BIENTÔT';
+
+  @override
+  String get kServiceBoxesNew => 'NOUVEAU';
+
+  @override
+  String get kMygigHireKindTrip => 'Course myGiG';
+
+  @override
+  String get kMygigHireKindHourly => 'Location à l\'heure';
+
+  @override
+  String get kMygigHireKindDaily => 'Location à la journée';
+
+  @override
+  String get kMygigHireKindWeekly => 'Location à la semaine';
+
+  @override
+  String get kMygigHireKindMonthly => 'Location au mois';
+
+  @override
+  String get kMygigHireChipTrip => 'Course';
+
+  @override
+  String get kMygigHireChipHourly => 'À l\'heure';
+
+  @override
+  String get kMygigHireChipDaily => 'Jour';
+
+  @override
+  String get kMygigHireChipWeekly => 'Semaine';
+
+  @override
+  String get kMygigHireChipMonthly => 'Mois';
+
+  @override
+  String kMygigHireRatesText(
+    String hour,
+    String day,
+    String week,
+    String month,
+  ) {
+    return '$hour l\'heure, $day la journée, $week la semaine, $month le mois';
+  }
+
+  @override
+  String kMygigHireLeadMin(String minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get kMygigHireLeadOneHour => '1 heure';
+
+  @override
+  String kMygigHireLeadHours(String hours) {
+    return '$hours heures';
+  }
+
+  @override
+  String get kMygigHireLeadOneDay => '1 jour';
+
+  @override
+  String kMygigHireLeadDays(String days) {
+    return '$days jours';
+  }
+
+  @override
+  String get kMygigHireDayMon => 'Lun';
+
+  @override
+  String get kMygigHireDayTue => 'Mar';
+
+  @override
+  String get kMygigHireDayWed => 'Mer';
+
+  @override
+  String get kMygigHireDayThu => 'Jeu';
+
+  @override
+  String get kMygigHireDayFri => 'Ven';
+
+  @override
+  String get kMygigHireDaySat => 'Sam';
+
+  @override
+  String get kMygigHireDaySun => 'Dim';
+
+  @override
+  String get kMygigHireMonthJan => 'janv.';
+
+  @override
+  String get kMygigHireMonthFeb => 'févr.';
+
+  @override
+  String get kMygigHireMonthMar => 'mars';
+
+  @override
+  String get kMygigHireMonthApr => 'avr.';
+
+  @override
+  String get kMygigHireMonthMay => 'mai';
+
+  @override
+  String get kMygigHireMonthJun => 'juin';
+
+  @override
+  String get kMygigHireMonthJul => 'juil.';
+
+  @override
+  String get kMygigHireMonthAug => 'août';
+
+  @override
+  String get kMygigHireMonthSep => 'sept.';
+
+  @override
+  String get kMygigHireMonthOct => 'oct.';
+
+  @override
+  String get kMygigHireMonthNov => 'nov.';
+
+  @override
+  String get kMygigHireMonthDec => 'déc.';
+
+  @override
+  String kMygigHireDayRange(String from, String to) {
+    return '$from à $to';
+  }
+
+  @override
+  String kMygigHireClockAm(String time) {
+    return '$time AM';
+  }
+
+  @override
+  String kMygigHireClockPm(String time) {
+    return '$time PM';
+  }
+
+  @override
+  String get kMygigHireToday => 'Aujourd\'hui';
+
+  @override
+  String get kMygigHireTomorrow => 'Demain';
+
+  @override
+  String kMygigHireDayDate(String weekday, String day, String month) {
+    return '$weekday $day $month';
+  }
+
+  @override
+  String kMygigHireWhen(String day, String time) {
+    return '$day, $time';
+  }
+
+  @override
+  String kMygigHireWhatHourly(String hours) {
+    return 'Location à l\'heure · $hours heures';
+  }
+
+  @override
+  String kMygigHireWhatHourlyDirected(String hours) {
+    return 'Location à l\'heure · $hours heures, selon les indications';
+  }
+
+  @override
+  String kMygigHireWhatDailyOne(String days, String hours) {
+    return 'Location à la journée · $days jour, $hours h par jour';
+  }
+
+  @override
+  String kMygigHireWhatDailyMany(String days, String hours) {
+    return 'Location à la journée · $days jours, $hours h par jour';
+  }
+
+  @override
+  String kMygigHireWhatWeeklyOne(String weeks, String weekdays, String hours) {
+    return 'Location à la semaine · $weeks semaine, $weekdays, $hours h par jour';
+  }
+
+  @override
+  String kMygigHireWhatWeeklyMany(String weeks, String weekdays, String hours) {
+    return 'Location à la semaine · $weeks semaines, $weekdays, $hours h par jour';
+  }
+
+  @override
+  String kMygigHireWhatMonthlyOne(
+    String months,
+    String weekdays,
+    String hours,
+  ) {
+    return 'Location au mois · $months mois, $weekdays, $hours h par jour';
+  }
+
+  @override
+  String kMygigHireWhatMonthlyMany(
+    String months,
+    String weekdays,
+    String hours,
+  ) {
+    return 'Location au mois · $months mois, $weekdays, $hours h par jour';
+  }
+
+  @override
+  String get kMygigHireLaterOff =>
+      'Les réservations à l\'avance ne sont pas proposées ici.';
+
+  @override
+  String get kMygigHireChooseStart =>
+      'Choisissez la date et l\'heure de début.';
+
+  @override
+  String get kMygigHireTimePassed =>
+      'Cette heure est passée. Choisissez une heure plus tardive.';
+
+  @override
+  String get kMygigHireALaterRide => 'Une course à l\'avance';
+
+  @override
+  String kMygigHireMustStartLead(String booking, String lead) {
+    return '$booking doit commencer au moins $lead à partir de maintenant.';
+  }
+
+  @override
+  String kMygigHireAheadDays(String days) {
+    return 'Les réservations sont possibles jusqu\'à $days jours à l\'avance.';
+  }
+
+  @override
+  String get kMygigHireLaterRides => 'Les courses à l\'avance';
+
+  @override
+  String kMygigHireLeadNote(String booking, String lead) {
+    return '$booking doivent être réservées au moins $lead à l\'avance (défini par get.ride). Enregistré dans votre myGiG programmé. Vous recevrez tous les deux un rappel avant.';
+  }
+
+  @override
+  String kMygigHireNeedsRegistered(String hire) {
+    return '$hire nécessite un passager inscrit qui paie dans l\'application (défini par get.ride).';
+  }
+
+  @override
+  String get kMygigHireCashOrLink => 'en espèces ou par lien';
+
+  @override
+  String kMygigHireCancelDeposit(String hours) {
+    return 'Annulation gratuite jusqu\'à $hours h avant le début ; ensuite, l\'acompte est conservé.';
+  }
+
+  @override
+  String kMygigHireCancelPayment(String hours) {
+    return 'Annulation gratuite jusqu\'à $hours h avant le début ; ensuite, le paiement est conservé.';
+  }
+
+  @override
+  String get kMygigHirePaidAsRideTitle => 'Payé comme une course myGiG';
+
+  @override
+  String get kMygigHirePlanNowBody =>
+      'Les heures supplémentaires et les km en plus sont ajoutés à la fin, avec les péages et le stationnement. Rien ne peut être facturé après coup à un passager sans paiement dans l\'application, il paie donc avant la fin de la course.';
+
+  @override
+  String kMygigHirePlanBusinessTitle(String business) {
+    return 'Sur la facture mensuelle de $business';
+  }
+
+  @override
+  String get kMygigHireTheBusinessAccount => 'le compte entreprise';
+
+  @override
+  String kMygigHirePlanBusinessBody(String cancel) {
+    return 'Rien à payer maintenant. $cancel';
+  }
+
+  @override
+  String get kMygigHirePlanStartTitle => 'Facturé au démarrage';
+
+  @override
+  String kMygigHirePlanStartBodyRide(String payment, String cancel) {
+    return 'Depuis $payment, au démarrage de la course. $cancel';
+  }
+
+  @override
+  String kMygigHirePlanStartBodyHire(String payment, String cancel) {
+    return 'Depuis $payment, au démarrage de la location. $cancel';
+  }
+
+  @override
+  String kMygigHirePlanLinkTitle(String amount) {
+    return '$amount par lien pour confirmer';
+  }
+
+  @override
+  String kMygigHirePlanLinkBody(String cancel) {
+    return 'Rien ne peut être facturé plus tard sans paiement dans l\'application, la réservation est donc confirmée une fois ce montant payé (carte, FPX ou DuitNow). $cancel';
+  }
+
+  @override
+  String kMygigHirePlanDepositLinkTitle(String amount) {
+    return 'Acompte de $amount par lien pour confirmer';
+  }
+
+  @override
+  String kMygigHirePlanDepositLinkBody(
+    String balance,
+    String how,
+    String cancel,
+  ) {
+    return 'Rien ne peut être facturé plus tard, la réservation est donc confirmée une fois l\'acompte payé (carte, FPX ou DuitNow). Le solde de $balance est payé avant le début du jour 1, $how. $cancel';
+  }
+
+  @override
+  String kMygigHirePlanDepositAppTitle(String amount, String percent) {
+    return 'Acompte de $amount ($percent %) à l\'acceptation';
+  }
+
+  @override
+  String kMygigHirePlanDepositAppBody(
+    String payment,
+    String balance,
+    String cancel,
+  ) {
+    return 'Depuis $payment. Le solde de $balance est facturé avant le début du jour 1. $cancel';
+  }
+
+  @override
+  String kMygigHirePlanFullLinkTitle(String amount) {
+    return '$amount en totalité par lien pour confirmer';
+  }
+
+  @override
+  String kMygigHirePlanFullLinkBody(String cancel) {
+    return 'Rien ne peut être facturé plus tard, la réservation est donc confirmée une fois ce montant payé (carte, FPX ou DuitNow). $cancel';
+  }
+
+  @override
+  String kMygigHirePlanFullAppTitle(String amount) {
+    return '$amount en totalité à l\'acceptation';
+  }
+
+  @override
+  String kMygigHirePlanFromBody(String payment, String cancel) {
+    return 'Depuis $payment. $cancel';
+  }
+
+  @override
+  String get kMygigHireThePickup => 'le point de prise en charge';
+
+  @override
+  String get kMygigHireTheDropOff => 'la destination';
+
+  @override
+  String get kMygigHirePassenger => 'Passager myGiG';
+
+  @override
+  String kMygigHireTo(String place) {
+    return 'Vers $place';
+  }
+
+  @override
+  String kMygigHireWhatPeriodic(String hire, String weekdays, String hours) {
+    return '$hire · $weekdays, $hours h par jour';
+  }
+
+  @override
+  String get kMygigHirePayInvoice => 'Facture mensuelle';
+
+  @override
+  String kMygigHirePayWaitingLink(String amount) {
+    return 'En attente de $amount par lien';
+  }
+
+  @override
+  String kMygigHirePayPaid(String amount) {
+    return '$amount payé';
+  }
+
+  @override
+  String kMygigHirePayPaidDue(String paid, String due) {
+    return '$paid payé, $due avant le jour 1';
+  }
+
+  @override
+  String get kMygigHirePayAtStart => 'Facturé au démarrage de la course';
+
+  @override
+  String kMygigHirePayBeforeStart(String amount) {
+    return 'Paie $amount avant le début';
+  }
+
+  @override
+  String kMygigHireFreeCancelUntil(String when) {
+    return 'Annulation gratuite jusqu\'à $when';
+  }
+
+  @override
+  String kMygigHireCancelKeeps(String amount) {
+    return 'Annuler maintenant laisse $amount au chauffeur';
+  }
+
+  @override
+  String kMygigHireCancelFee(String amount) {
+    return 'Annuler maintenant coûte $amount de frais d\'annulation';
+  }
+
+  @override
+  String get kMygigHireCancelFree => 'Annuler maintenant est gratuit';
+
+  @override
+  String get kMygigHireStatusAwaitingPayment => 'En attente de paiement';
+
+  @override
+  String get kMygigHireStatusBooked => 'Réservé';
+
+  @override
+  String get kMygigHireStatusInProgress => 'En cours';
+
+  @override
+  String get kMygigHireStatusCompleted => 'Terminé';
+
+  @override
+  String get kMygigHireStatusCancelled => 'Annulé';
+
+  @override
+  String get kMygigHireStatusExpired => 'Expiré';
+
+  @override
+  String kMygigHireUsedHours(String hours) {
+    return '$hours h';
+  }
+
+  @override
+  String kMygigHireUsedHoursMin(String hours, String minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String kMygigHireBookedPaidLink(String amount) {
+    return 'Elle est confirmée dès qu\'il paie $amount par lien (envoyé sur son téléphone).';
+  }
+
+  @override
+  String kMygigHireBookedPaidDeposit(String amount) {
+    return '$amount payé maintenant comme acompte.';
+  }
+
+  @override
+  String kMygigHireBookedPaidFull(String amount) {
+    return '$amount payé maintenant.';
+  }
+
+  @override
+  String get kMygigHireBookedPaidBusiness =>
+      'Sur la facture mensuelle du compte entreprise.';
+
+  @override
+  String get kMygigHireBookedPaidStart =>
+      'Facturé dans l\'application au démarrage.';
+
+  @override
+  String get kMygigHireBookedPaidRide => 'Payé comme une course myGiG.';
+
+  @override
+  String kMygigHireBookedText(
+    String name,
+    String booking,
+    String total,
+    String paid,
+  ) {
+    return '$name · $booking, $total. $paid Il figure dans votre myGiG programmé, et vous recevrez tous les deux un rappel avant.';
+  }
+
+  @override
+  String kMygigHireBookedTextFrom(
+    String name,
+    String booking,
+    String when,
+    String total,
+    String paid,
+  ) {
+    return '$name · $booking à partir du $when, $total. $paid Il figure dans votre myGiG programmé, et vous recevrez tous les deux un rappel avant.';
+  }
+
+  @override
+  String get kPartnerRegistrationVehicleService => 'Service avec véhicule';
+
+  @override
+  String kPartnerRegistrationVehicleAge(String years) {
+    return 'Véhicule de $years ans maximum';
+  }
+
+  @override
+  String get kPartnerRegistrationNoDocs =>
+      'Aucun document de service configuré pour l\'instant';
+
+  @override
+  String kPartnerRegistrationNeeds(String documents) {
+    return 'Nécessite : $documents';
+  }
+
+  @override
+  String get kPartnerRegistrationLeadPassport =>
+      'Vous vous inscrivez avec un passeport.';
+
+  @override
+  String get kPartnerRegistrationLeadPr =>
+      'Vous vous inscrivez en tant que résident permanent.';
+
+  @override
+  String get kPartnerRegistrationLeadNotCitizen =>
+      'Votre pièce d\'identité indique que vous n\'êtes pas citoyen.';
+
+  @override
+  String get kPartnerRegistrationEnterIdNumber =>
+      'Saisissez votre numéro d\'identité.';
+
+  @override
+  String get kPartnerRegistrationEnterName =>
+      'Saisissez votre nom complet tel qu\'il figure sur votre pièce d\'identité.';
+
+  @override
+  String get kPartnerRegistrationEnterDob =>
+      'Saisissez votre date de naissance.';
+
+  @override
+  String get kPartnerRegistrationEnterAddress =>
+      'Saisissez votre adresse telle qu\'elle figure sur votre pièce d\'identité.';
+
+  @override
+  String kPartnerRegistrationDobMismatch(String idType) {
+    return 'Pour une $idType, la date de naissance doit correspondre aux six premiers chiffres du numéro.';
+  }
+
+  @override
+  String get kPartnerRegistrationYouOrCompany => 'vous ou votre entreprise';
+
+  @override
+  String get kPartnerRegistrationYourId => 'votre pièce d\'identité';
+
+  @override
+  String kPartnerRegistrationOwnerNameIdDiffer(String you) {
+    return 'Le nom et le numéro d\'identité du propriétaire sur la carte grise ne correspondent pas à $you';
+  }
+
+  @override
+  String kPartnerRegistrationOwnerIdDiffers(String you) {
+    return 'Le numéro d\'identité du propriétaire sur la carte grise ne correspond pas à $you';
+  }
+
+  @override
+  String kPartnerRegistrationOwnerDiffers(String you) {
+    return 'Le propriétaire sur la carte grise ne correspond pas à $you';
+  }
+
+  @override
+  String kPartnerRegistrationOwnerConsent(String problem) {
+    return '$problem. Après l\'enregistrement, ajoutez la lettre de consentement (autorisation) du propriétaire pour conduire ce véhicule.';
+  }
+
+  @override
+  String get kPartnerRegistrationNameIdMatch =>
+      'Le nom et le numéro d\'identité correspondent à votre pièce d\'identité';
+
+  @override
+  String get kPartnerRegistrationNameIdDiffer =>
+      'Le nom et le numéro d\'identité sur le permis ne correspondent pas à votre pièce d\'identité';
+
+  @override
+  String get kPartnerRegistrationNameDiffers =>
+      'Le nom sur le permis ne correspond pas à votre pièce d\'identité';
+
+  @override
+  String get kPartnerRegistrationIdDiffers =>
+      'Le numéro d\'identité sur le permis ne correspond pas à votre pièce d\'identité';
+
+  @override
+  String get kPartnerRegistrationOperatorMatches =>
+      'L\'opérateur correspond à votre entreprise';
+
+  @override
+  String kPartnerRegistrationOperatorMatchesSsm(String ssm) {
+    return 'L\'opérateur correspond à votre entreprise (SSM $ssm)';
+  }
+
+  @override
+  String get kPartnerRegistrationOperatorNotYours =>
+      'L\'opérateur sur le permis n\'est pas votre entreprise';
+
+  @override
+  String kPartnerRegistrationOperatorNotYoursSsm(String ssm) {
+    return 'L\'opérateur sur le permis n\'est pas votre entreprise (SSM $ssm)';
+  }
+
+  @override
+  String kPartnerRegistrationPlateLater(String plate) {
+    return 'La plaque $plate est vérifiée par rapport au véhicule que vous enregistrerez ensuite';
+  }
+
+  @override
+  String get kPartnerRegistrationPlateMatches =>
+      'La plaque correspond à votre véhicule';
+
+  @override
+  String kPartnerRegistrationPlateDiffers(String plate, String vehicle) {
+    return 'La plaque sur le permis ($plate) n\'est pas celle de votre véhicule ($vehicle)';
+  }
+
+  @override
+  String kPartnerRegistrationFirstDriver(String plate) {
+    return 'Vous êtes le 1er chauffeur de $plate.';
+  }
+
+  @override
+  String kPartnerRegistrationNthDriver(String position, String plate) {
+    return 'Vous êtes le $position de $plate. Le taxi est partagé, pas cédé.';
+  }
+
+  @override
+  String get kPartnerRegistrationEnterValidUntil =>
+      'Saisissez la date de fin de validité du permis.';
+
+  @override
+  String get kPartnerRegistrationPermitExpired =>
+      'Ce permis a expiré. Renouvelez-le, puis envoyez le nouveau : un permis expiré ne peut pas être soumis.';
+
+  @override
+  String kPartnerRegistrationValidDaysSoonOne(String days) {
+    return 'Valable encore $days jour. Renouvelez-le bientôt : nous vous le rappellerons avant son expiration.';
+  }
+
+  @override
+  String kPartnerRegistrationValidDaysSoonMany(String days) {
+    return 'Valable encore $days jours. Renouvelez-le bientôt : nous vous le rappellerons avant son expiration.';
+  }
+
+  @override
+  String kPartnerRegistrationValidMonthsOne(String months, String remind) {
+    return 'Valable encore $months mois. Nous vous le rappellerons $remind jours avant son expiration.';
+  }
+
+  @override
+  String kPartnerRegistrationValidMonthsMany(String months, String remind) {
+    return 'Valable encore $months mois. Nous vous le rappellerons $remind jours avant son expiration.';
+  }
+
+  @override
+  String kPartnerRegistrationValidDays(String days, String remind) {
+    return 'Valable encore $days jours. Nous vous le rappellerons $remind jours avant son expiration.';
+  }
+
+  @override
+  String kPartnerRegistrationNoAgeLimit(String service) {
+    return '$service : pas de limite d\'âge.';
+  }
+
+  @override
+  String kPartnerRegistrationLimitYears(String years) {
+    return 'limite de $years ans';
+  }
+
+  @override
+  String kPartnerRegistrationLimitCovered(String type, String years) {
+    return 'ce véhicule est enregistré pour $type, sa limite de $years ans s\'applique donc';
+  }
+
+  @override
+  String kPartnerRegistrationAgePaused(String service, String limit) {
+    return '$service : $limit. Inactif tant que vous n\'ajoutez pas un véhicule plus récent.';
+  }
+
+  @override
+  String kPartnerRegistrationAge(String service, String limit) {
+    return '$service : $limit.';
+  }
+
+  @override
+  String kPartnerRegistrationAgeUntil(
+    String service,
+    String limit,
+    String month,
+  ) {
+    return '$service : $limit. Actif jusqu\'en $month.';
+  }
+
+  @override
+  String kPartnerRegistrationNoPermit(String service) {
+    return '$service : aucun permis de véhicule requis ici.';
+  }
+
+  @override
+  String get kPartnerRegistrationAVehiclePermit => 'un permis de véhicule';
+
+  @override
+  String kPartnerRegistrationNeedsPermit(String service, String permit) {
+    return '$service : nécessite $permit. GET.ride en fait la demande et l\'envoie pour ce véhicule après l\'approbation. $service s\'active une fois qu\'il est envoyé.';
+  }
+
+  @override
+  String kPartnerRegistrationNeedsPermitBy(
+    String service,
+    String permit,
+    String issuer,
+  ) {
+    return '$service : nécessite $permit ($issuer). GET.ride en fait la demande et l\'envoie pour ce véhicule après l\'approbation. $service s\'active une fois qu\'il est envoyé.';
+  }
+
+  @override
+  String get kPartnerStatementMonthJan => 'janv.';
+
+  @override
+  String get kPartnerStatementMonthFeb => 'févr.';
+
+  @override
+  String get kPartnerStatementMonthMar => 'mars';
+
+  @override
+  String get kPartnerStatementMonthApr => 'avr.';
+
+  @override
+  String get kPartnerStatementMonthMay => 'mai';
+
+  @override
+  String get kPartnerStatementMonthJun => 'juin';
+
+  @override
+  String get kPartnerStatementMonthJul => 'juil.';
+
+  @override
+  String get kPartnerStatementMonthAug => 'août';
+
+  @override
+  String get kPartnerStatementMonthSep => 'sept.';
+
+  @override
+  String get kPartnerStatementMonthOct => 'oct.';
+
+  @override
+  String get kPartnerStatementMonthNov => 'nov.';
+
+  @override
+  String get kPartnerStatementMonthDec => 'déc.';
+
+  @override
+  String kPartnerStatementMonthYear(String month, String year) {
+    return '$month $year';
+  }
+
+  @override
+  String kPartnerStatementWeekSameMonth(
+    String startDay,
+    String endDay,
+    String month,
+    String year,
+  ) {
+    return '$startDay – $endDay $month $year';
+  }
+
+  @override
+  String kPartnerStatementWeekTwoMonths(
+    String startDay,
+    String startMonth,
+    String endDay,
+    String endMonth,
+    String year,
+  ) {
+    return '$startDay $startMonth – $endDay $endMonth $year';
+  }
+
+  @override
+  String get kPartnerStatementTooMany =>
+      'Vous avez téléchargé beaucoup de relevés cette heure-ci. Réessayez plus tard.';
+
+  @override
+  String get kPartnerStatementApprovedOnly =>
+      'Les relevés sont réservés aux chauffeurs approuvés.';
+
+  @override
+  String get kPartnerStatementCantGet =>
+      'Impossible d\'obtenir le relevé. Vérifiez votre connexion et réessayez.';
+
+  @override
+  String get kPartnerStatementAccountNumber =>
+      'Saisissez le numéro de compte de 6 à 20 chiffres.';
+
+  @override
+  String kRideConfirmDurationMin(String minutes) {
+    return '~$minutes min';
+  }
+
+  @override
+  String kRideConfirmDurationHour(String hours) {
+    return '~$hours h';
+  }
+
+  @override
+  String kRideConfirmDurationHours(String hours) {
+    return '~$hours h';
+  }
+
+  @override
+  String kRideConfirmDurationHourMin(String hours, String minutes) {
+    return '~$hours h $minutes min';
+  }
+
+  @override
+  String kRideConfirmDurationHoursMin(String hours, String minutes) {
+    return '~$hours h $minutes min';
+  }
+
+  @override
+  String get kRidePetsPickOne => 'Choisissez au moins un type d\'animal.';
+
+  @override
+  String kRidePetsSizeOne(String count) {
+    return '$count taille';
+  }
+
+  @override
+  String kRidePetsSizeMany(String count) {
+    return '$count tailles';
+  }
+
+  @override
+  String kRidePetsPhotoOne(String count) {
+    return '$count photo';
+  }
+
+  @override
+  String kRidePetsPhotoMany(String count) {
+    return '$count photos';
+  }
+
+  @override
+  String kRidePetsAnd(String first, String second) {
+    return '$first et $second';
+  }
+
+  @override
+  String kRidePetsStillNeeded(String items) {
+    return 'Encore requis : $items.';
+  }
+
+  @override
+  String get kRiderLiveMapBusyTitle => 'Zones chargées';
+
+  @override
+  String get kRiderLiveMapBusyHint =>
+      'Là où les réservations sont nombreuses en ce moment';
+
+  @override
+  String get kRiderLiveMapPeopleTitle => 'Mes proches';
+
+  @override
+  String get kRiderLiveMapPeopleHint => 'Membres Family en course';
+
+  @override
+  String get kRiderLiveMapTeamTitle => 'Équipe';
+
+  @override
+  String get kRiderLiveMapTeamHint => 'Employés en course professionnelle';
+
+  @override
+  String get kRiderLiveMapLevelALittle => 'Un peu chargé';
+
+  @override
+  String get kRiderLiveMapLevelBusy => 'Chargé';
+
+  @override
+  String get kRiderLiveMapLevelQuite => 'Assez chargé';
+
+  @override
+  String get kRiderLiveMapLevelVery => 'Très chargé';
+
+  @override
+  String get kRiderLiveMapLevelExtremely => 'Extrêmement chargé';
+
+  @override
+  String kRiderLiveMapQuieter(String distance, String direction) {
+    return 'Plus calme $distance $direction';
+  }
+
+  @override
+  String kRiderLiveMapQuieterFare(
+    String distance,
+    String direction,
+    String factor,
+  ) {
+    return 'Plus calme $distance $direction : environ $factor';
+  }
+
+  @override
+  String get kRiderLiveMapThisArea => 'Cette zone';
+
+  @override
+  String kRiderLiveMapAreaName(String area) {
+    return 'Zone $area';
+  }
+
+  @override
+  String get kRiderLiveMapUsualFares => 'Tarifs habituels';
+
+  @override
+  String kRiderLiveMapFareTimes(String factor) {
+    return 'environ $factor l\'habituel';
+  }
+
+  @override
+  String kRiderLiveMapAboutMin(String minutes) {
+    return 'environ $minutes min';
+  }
+
+  @override
+  String get kRiderLiveMapGettingBusier => 'De plus en plus chargé';
+
+  @override
+  String get kRiderLiveMapGettingQuieter => 'De plus en plus calme';
+
+  @override
+  String get kRiderLiveMapAboutSame => 'À peu près pareil';
+
+  @override
+  String get kRiderLiveMapUpdatedNow => 'mis à jour à l\'instant';
+
+  @override
+  String kRiderLiveMapUpdatedSeconds(String seconds) {
+    return 'mis à jour il y a $seconds s';
+  }
+
+  @override
+  String kRiderLiveMapUpdatedMinutes(String minutes) {
+    return 'mis à jour il y a $minutes min';
+  }
+
+  @override
+  String kRiderLiveMapOnARide(String name) {
+    return '$name · en course';
+  }
+
+  @override
+  String kRiderLiveMapOnATrip(String name) {
+    return '$name · en déplacement';
+  }
+
+  @override
+  String kRiderLiveMapToPlace(String name, String place) {
+    return '$name · vers $place';
+  }
+
+  @override
+  String kRiderLiveMapDriverComing(String name) {
+    return '$name · chauffeur en route';
+  }
+
+  @override
+  String kRiderLiveMapWaiting(String name) {
+    return '$name · en attente';
+  }
+
+  @override
+  String kRiderLiveMapArrived(String name) {
+    return '$name · arrivé';
+  }
+
+  @override
+  String get kRiderLiveMapTripOnARide => 'En course';
+
+  @override
+  String kRiderLiveMapTripRideTo(String place) {
+    return 'Course vers $place';
+  }
+
+  @override
+  String get kRiderLiveMapTripDriverOnWay => 'Chauffeur en route';
+
+  @override
+  String get kRiderLiveMapTripLooking => 'Recherche d\'un chauffeur';
+
+  @override
+  String get kRiderLiveMapTripArrived => 'Arrivé';
+
+  @override
+  String kRiderLiveMapTripArrivedAt(String place) {
+    return 'Arrivé à $place';
+  }
+
+  @override
+  String get kRiderLiveMapTripLastSeen => 'Vu pour la dernière fois ici';
+
+  @override
+  String get kRiderLiveMapTripOnMap => 'Sur la carte';
+
+  @override
+  String kRiderLiveMapPickupIn(String minutes) {
+    return 'Prise en charge dans $minutes min';
+  }
+
+  @override
+  String kRiderLiveMapEta(String minutes) {
+    return 'Arrivée dans $minutes min';
+  }
+
+  @override
+  String get kRiderLiveMapYourCompany => 'votre entreprise';
+
+  @override
+  String kRiderLiveMapPaidByHidden(String company) {
+    return 'Payé par $company. Personne chez $company ne le voit sur une carte.';
+  }
+
+  @override
+  String kRiderLiveMapEveryoneSees(String company) {
+    return 'Tout le monde chez $company peut voir cette course sur sa carte jusqu\'à l\'arrivée.';
+  }
+
+  @override
+  String kRiderLiveMapAdminsSee(String company) {
+    return 'Les administrateurs voyages de $company peuvent voir cette course sur leur carte jusqu\'à l\'arrivée.';
+  }
+
+  @override
+  String get kStoreReviewRefusal =>
+      'Ceci est le compte de démonstration pour la vérification de la boutique. Il ne fonctionne qu\'avec des passagers, chauffeurs et courses simulés, cette action réelle est donc désactivée.';
+
+  @override
+  String get kStoreReviewNewsOffers =>
+      'M\'envoyer des actualités et des offres';
+
+  @override
+  String get kStoreReviewPermLocationTitle =>
+      'Position pendant l\'utilisation de l\'application';
+
+  @override
+  String get kStoreReviewPermLocationWhy =>
+      'GET.ride utilise votre position lorsque l\'application est ouverte à l\'écran.\n\nÀ quoi elle sert :\n• Définir votre point de prise en charge pour vous, sans avoir à le saisir.\n• Afficher les voitures proches de vous et le temps qu\'elles mettront à vous rejoindre.\n• Afficher les prix et les services là où vous êtes (certains lieux, comme les aéroports, ont leurs propres frais et points de prise en charge).\n• Montrer à votre chauffeur où vous prendre, et où vous êtes pendant la course.\n• Partager votre course avec votre famille ou vos amis quand vous le choisissez.\n• Sécurité : le SOS alerte notre équipe sécurité avec votre position exacte, et vous pouvez choisir de l\'envoyer par SMS à vos contacts d\'urgence.\n• Pendant que l\'application est ouverte, un signalement toutes les quelques minutes, pour que notre équipe d\'assistance vous voie sur sa carte en direct et que les annonces pour votre zone vous parviennent si vous avez activé Actualités et offres.\n\nQui peut la voir : votre chauffeur ou passager, uniquement pendant la course ; les personnes avec qui vous partagez votre course ; les membres Family avec qui vous la partagez ; et l\'équipe d\'assistance et de sécurité de GET.ride. Elle n\'est jamais vendue.\n\nQuand elle s\'arrête : quand GET.ride n\'est plus à l\'écran, sauf si une course est en cours, si vous êtes en ligne en tant que chauffeur ou si Meter Digital fonctionne (voir Position en permanence).\n\nVotre choix : si vous refusez, vous pouvez toujours réserver en saisissant l\'adresse de prise en charge.';
+
+  @override
+  String get kStoreReviewPermLocationBackgroundTitle =>
+      'Position en permanence';
+
+  @override
+  String get kStoreReviewPermCameraTitle => 'Appareil photo';
+
+  @override
+  String get kStoreReviewPermCameraWhy =>
+      'L\'appareil photo s\'ouvre uniquement lorsque vous touchez un bouton appareil photo ou scanner.\n\nÀ quoi il sert :\n• Photos de vos documents, comme votre pièce d\'identité, votre permis de conduire, la carte grise du véhicule et les permis (chauffeurs).\n• La vérification par selfie en direct qui confirme que c\'est bien vous.\n• Photos d\'un colis à la prise en charge et à la livraison, d\'un animal, ou d\'un objet oublié dans une voiture.\n• Photos que vous envoyez dans le chat.\n• Scanner des codes QR, comme les paiements par portefeuille, le code d\'un chauffeur et les codes de parrainage.\n\nQui peut voir les photos : documents et selfies : uniquement l\'équipe de vérification de GET.ride, dans un stockage privé. Photos du chat : la personne avec qui vous discutez, et notre équipe d\'assistance si vous signalez un problème. Photos de colis : les personnes concernées par cette livraison et notre équipe d\'assistance.\n\nVotre choix : si vous refusez, vous pouvez choisir une photo existante à la place, et utiliser le reste de l\'application.';
+
+  @override
+  String get kStoreReviewPermMicrophoneTitle => 'Microphone';
+
+  @override
+  String get kStoreReviewPermMicrophoneWhy =>
+      'Le microphone n\'est utilisé que pour les fonctionnalités ci-dessous, et uniquement lorsque vous les lancez ou les activez.\n\nAppels dans l\'application : parlez à votre chauffeur ou passager de la prise en charge, ou à notre équipe d\'assistance, sans partager votre numéro de téléphone. Le microphone n\'est actif que pendant l\'appel. Les appels ne sont pas enregistrés.\n\nMessages vocaux dans le chat : maintenez le bouton du microphone pour enregistrer un court message, puis envoyez-le. Seule la personne à qui vous l\'envoyez, et notre équipe d\'assistance si vous signalez un problème, peut l\'écouter.\n\nProtection audio (facultative, désactivée tant que vous ne l\'activez pas) : pour votre sécurité, un passager (Protection audio) ou un chauffeur (VoiceProtection) peut choisir d\'enregistrer le son dans la voiture pendant une course, de Démarrer la course jusqu\'à la fin. L\'enregistrement reste chiffré sur ce téléphone ; il ne peut pas être lu sur le téléphone et n\'est pas envoyé. Il est supprimé automatiquement après 24 heures (pour les passagers, la durée fixée pour votre zone, jusqu\'à 7 jours, comme l\'indique l\'application). Si un problème est signalé sur cette course, notre équipe d\'assistance peut demander au téléphone de l\'envoyer, et seul le personnel d\'assistance autorisé peut l\'écouter. Quand un passager enregistre, le chauffeur en est informé. Pendant que le téléphone d\'un chauffeur enregistre, son écran de course l\'indique et le passager voit « Votre chauffeur enregistre l\'audio pour votre sécurité » sur son écran de course, avec un lien vers notre Politique de confidentialité.\n\nQuand il s\'arrête : à la fin de l\'appel, quand vous envoyez ou annulez le message vocal, ou à la fin de la course.\n\nVotre choix : si vous refusez, vous pouvez toujours discuter par écrit et utiliser l\'application, mais vous ne pouvez pas passer d\'appels dans l\'application, envoyer de messages vocaux ni utiliser la protection audio.';
+
+  @override
+  String get kStoreReviewPermNotificationsTitle => 'Notifications';
+
+  @override
+  String get kStoreReviewPermNotificationsWhy =>
+      'Les notifications vous informent de ce qui se passe quand GET.ride n\'est pas ouvert à l\'écran. Vous recevez celles du mode que vous utilisez : passager ou chauffeur.\n\nVos courses (passagers) : offres des chauffeurs, et acceptation de votre chauffeur ; arrivée de votre chauffeur, début et fin de la course ; rappels pour les courses réservées à l\'avance, les locations et les trajets City to City ; nouvelles des courses que votre Family réserve ou paie.\n\nVotre travail (chauffeurs) : nouvelles demandes de course, de livraison et de location près de vous, avec un son pour ne pas les manquer ; annulation d\'un passager ; rappels pour les réservations à l\'avance que vous avez acceptées ; votre compte : approbations, documents sur le point d\'expirer, GET.credit et relevés.\n\nMessages et appels : messages du chat et appels dans l\'application de votre chauffeur, passager ou de notre équipe d\'assistance. Un appel de votre chauffeur ou passager peut sonner sur l\'écran de verrouillage comme un appel normal.\n\nArgent : paiements, pourboires, transferts de portefeuille, reçus et relevés.\n\nSécurité : contrôles de sécurité des courses et informations de notre équipe sécurité.\n\nActualités et offres de GET.ride : annonces et promotions occasionnelles, parfois pour votre zone uniquement, par notification et par SMS à votre numéro. Désactivées sauf si vous cochez « M\'envoyer des actualités et des offres » ci-dessous ; activez-les ou désactivez-les à tout moment dans Paramètres > Notifications > Actualités et offres, ou répondez STOP à un SMS promotionnel. Les messages de course, de sécurité, de paiement et de compte arrivent toujours.\n\nVotre choix : vous pouvez désactiver les notifications dans les réglages de votre téléphone à tout moment. Dans ce cas, vous risquez de manquer les offres des chauffeurs, l\'arrivée de votre chauffeur et, en tant que chauffeur, les nouvelles demandes.';
+
+  @override
+  String get kStoreReviewPermBluetoothTitle =>
+      'Appareils à proximité (Bluetooth)';
+
+  @override
+  String get kStoreReviewPermBluetoothWhy =>
+      'Le Bluetooth relie votre téléphone aux appareils à proximité. Il ne sert jamais à savoir où vous êtes.\n\nVérification à la prise en charge et pendant la course (passagers et chauffeurs, là où GET.ride l\'a activée) : votre téléphone et celui de votre chauffeur vérifient qu\'ils sont l\'un à côté de l\'autre, pour confirmer que vous montez dans la bonne voiture, que vous êtes toujours ensemble pendant la course, et à certains endroits pour démarrer la course sans saisir le code. Chaque téléphone envoie un code court qui change à chaque course et ne contient jamais votre nom ni votre numéro. Si le réseau coupe, les messages du chat avec votre chauffeur ou passager peuvent passer de téléphone à téléphone.\n\nÉquipement du chauffeur (chauffeurs) : un lecteur OBD-II pour la vitesse et la distance de la voiture (Meter Digital), et une imprimante de reçus.\n\nQuand il fonctionne : uniquement autour de votre course, ou pendant qu\'un appareil est connecté.\n\nVotre choix : si vous refusez, vous saisissez le code de course à la place, et les chauffeurs peuvent utiliser l\'application sans lecteur ni imprimante.';
+
+  @override
+  String get kStoreReviewPermCallsTitle => 'Appels en arrière-plan';
+
+  @override
+  String get kStoreReviewPermCallsWhy =>
+      'GET.ride a ses propres appels intégrés, pour que votre numéro de téléphone reste privé. Vous pouvez appeler votre chauffeur ou passager au sujet de la prise en charge, ainsi que notre équipe d\'assistance.\n\nÀ quoi cela sert :\n• Garder un appel connecté quand vous passez à une autre application, comme les cartes ou les messages, ou quand l\'écran s\'éteint.\n• Faire sonner votre téléphone pour un appel de votre chauffeur ou passager, comme un appel normal, même quand GET.ride est en arrière-plan.\n• Garder le microphone et le haut-parleur actifs pour cet appel uniquement.\n\nCe que vous verrez : votre téléphone indique qu\'un appel GET.ride est en cours pendant toute sa durée.\n\nQuand cela s\'arrête : dès la fin de l\'appel. Rien ne fonctionne pour les appels quand il n\'y a pas d\'appel.\n\nQui peut l\'entendre : uniquement vous et votre interlocuteur. Les appels ne sont pas enregistrés (la Protection audio, si vous ou votre chauffeur l\'avez activée, enregistre le son dans la voiture pendant une course : voir Microphone).';
+
+  @override
+  String get kStoreReviewPermPhotosTitle => 'Photos et fichiers';
+
+  @override
+  String get kStoreReviewPermPhotosWhy =>
+      'GET.ride ouvre vos photos ou fichiers uniquement lorsque vous touchez un bouton pour joindre, envoyer ou enregistrer quelque chose. Vous pouvez donner accès à certaines photos seulement. L\'application ne voit que ce que vous choisissez, jamais le reste de votre galerie ou de vos dossiers.\n\nChoisir une photo ou un fichier que vous avez déjà :\n• Votre photo de profil.\n• Photos de vos documents et de votre véhicule pour votre compte chauffeur.\n• Une photo ou un fichier dans le chat avec votre chauffeur, passager ou notre équipe d\'assistance.\n• Une photo d\'un colis, d\'un animal ou d\'un objet perdu.\n• Le code QR d\'un chauffeur enregistré comme image.\n• Comptes entreprise : factures et documents de l\'entreprise.\n\nEnregistrer sur votre téléphone : reçus, reçus du compteur, factures et relevés de chauffeur que vous choisissez de télécharger, en PDF.\n\nQui peut les voir : documents : uniquement l\'équipe de vérification de GET.ride, dans un stockage privé. Photos et fichiers du chat : la personne à qui vous les envoyez, et notre équipe d\'assistance si vous signalez un problème. Votre photo de profil : votre chauffeur ou passager pendant une course.\n\nVotre choix : si vous refusez, vous pouvez toujours prendre une nouvelle photo avec l\'appareil photo à la place, et utiliser le reste de l\'application.';
+
+  @override
+  String get kStoreReviewPermLocalNetworkTitle => 'Réseau local';
+
+  @override
+  String get kStoreReviewPermLocalNetworkWhy =>
+      'iPhone uniquement, pour les chauffeurs : pour joindre un lecteur OBD-II Wi-Fi ou une imprimante de reçus Wi-Fi dans le véhicule, pour Meter Digital.\n\nQuand il fonctionne : uniquement pendant que vous vous connectez à un tel appareil ou l\'utilisez. Rien d\'autre sur votre réseau n\'est lu.\n\nVotre choix : si vous refusez, utilisez un lecteur ou une imprimante Bluetooth, ou aucun.';
+
+  @override
+  String get kStoreReviewTourRiderHomeTitle => 'Accueil';
+
+  @override
+  String get kStoreReviewTourRiderHomeBody =>
+      'Voici l\'accueil d\'un passager : la carte autour de vous et le panneau de réservation. Tout dans ce compte est simulé : aucun vrai chauffeur, passager ni paiement n\'est concerné.';
+
+  @override
+  String get kStoreReviewTourRiderPickADestinationTitle =>
+      'Choisir une destination';
+
+  @override
+  String get kStoreReviewTourRiderPickADestinationBody =>
+      'Touchez « Où allez-vous ? » et choisissez un lieu. Le point de prise en charge est votre position ; vous pouvez le déplacer.';
+
+  @override
+  String get kStoreReviewTourRiderFareAndVehiclesTitle => 'Tarif et véhicules';
+
+  @override
+  String get kStoreReviewTourRiderFareAndVehiclesBody =>
+      'Chaque type de véhicule affiche son tarif pour la course. Choisissez-en un, et votre mode de paiement.';
+
+  @override
+  String get kStoreReviewTourRiderRequestARideTitle => 'Demander une course';
+
+  @override
+  String get kStoreReviewTourRiderRequestARideBody =>
+      'Touchez « Trouver un chauffeur ». Dans cette démo, la demande reste sur ce téléphone ; aucun vrai chauffeur ne la reçoit.';
+
+  @override
+  String get kStoreReviewTourRiderDriverOffersTitle => 'Offres des chauffeurs';
+
+  @override
+  String get kStoreReviewTourRiderDriverOffersBody =>
+      'Des chauffeurs simulés répondent : chaque offre arrive avec le chauffeur, la voiture, le temps pour vous rejoindre et le prix. Acceptez-en une. Les offres que vous laissez disparaissent.';
+
+  @override
+  String get kStoreReviewTourRiderDriverOnTheWayTitle => 'Chauffeur en route';
+
+  @override
+  String get kStoreReviewTourRiderDriverOnTheWayBody =>
+      'L\'écran de course montre la voiture qui se rend à votre point de prise en charge et son heure d\'arrivée.';
+
+  @override
+  String get kStoreReviewTourRiderTripInProgressAndArrivalTitle =>
+      'Course en cours et arrivée';
+
+  @override
+  String get kStoreReviewTourRiderTripInProgressAndArrivalBody =>
+      'Une fois à bord, la voiture suit l\'itinéraire jusqu\'à votre destination, et vous êtes prévenu à l\'arrivée.';
+
+  @override
+  String get kStoreReviewTourRiderPayRateAndReceiptTitle =>
+      'Paiement, note et reçu';
+
+  @override
+  String get kStoreReviewTourRiderPayRateAndReceiptBody =>
+      'À la fin, vous payez (simulé ici), notez le chauffeur, et le reçu est conservé dans Courses.';
+
+  @override
+  String get kStoreReviewTourRiderScheduledRidesTitle => 'Courses programmées';
+
+  @override
+  String get kStoreReviewTourRiderScheduledRidesBody =>
+      'Réservez une course pour plus tard : choisissez la date et l\'heure sur le panneau de réservation. Vos réservations sont listées ici.';
+
+  @override
+  String get kStoreReviewTourRiderHireByTimeAndCityToCityTitle =>
+      'Location à la durée et City to City';
+
+  @override
+  String get kStoreReviewTourRiderHireByTimeAndCityToCityBody =>
+      'Sur le panneau de réservation, « Location à la durée » réserve un chauffeur et une voiture à l\'heure, à la journée, à la semaine ou au mois, et City to City réserve un long trajet entre villes. Des chauffeurs de démo répondent aux deux.';
+
+  @override
+  String get kStoreReviewTourRiderCourierAndFreightTitle =>
+      'Coursier et transport de marchandises';
+
+  @override
+  String get kStoreReviewTourRiderCourierAndFreightBody =>
+      'Sur l\'accueil, Coursier envoie un colis et Transport de marchandises déplace des biens en camionnette ou en camion. Des coursiers et chauffeurs de démo envoient des offres et livrent.';
+
+  @override
+  String get kStoreReviewTourRiderChatAndCallTitle => 'Chat et appel';
+
+  @override
+  String get kStoreReviewTourRiderChatAndCallBody =>
+      'Pendant une course de démo, Chat et Appel joignent le chauffeur de démo : le chat répond et l\'appel se connecte, sans vrai message ni vrai appel.';
+
+  @override
+  String get kStoreReviewTourRiderFamilyTitle => 'Family';
+
+  @override
+  String get kStoreReviewTourRiderFamilyBody =>
+      'Family permet à un hôte de réserver et payer des courses pour les membres de sa famille, avec des limites, un code de prise en charge pour les enfants et un partage de course visible par chaque membre. Ici, vous êtes l\'hôte d\'une famille de démo avec deux membres.';
+
+  @override
+  String get kStoreReviewTourRiderWalletTitle => 'Portefeuille';
+
+  @override
+  String get kStoreReviewTourRiderWalletBody =>
+      'GET.wallet paie les courses et les pourboires. Rechargez et payez avec le solde de démo, et payez un commerce par QR depuis Comment ça marche > Essayer toutes les fonctionnalités. Aucun argent réel ne circule.';
+
+  @override
+  String get kStoreReviewTourRiderSafetyAndSOSTitle => 'Sécurité et SOS';
+
+  @override
+  String get kStoreReviewTourRiderSafetyAndSOSBody =>
+      'Les contacts d\'urgence, le partage de course et le bouton SOS se trouvent ici. Lors d\'une vraie course, le SOS alerte notre équipe sécurité. Touchez SOS d\'urgence pour voir chaque étape : dans cette démo, rien n\'est envoyé à personne.';
+
+  @override
+  String get kStoreReviewTourRiderHelpAndSupportTitle => 'Aide et assistance';
+
+  @override
+  String get kStoreReviewTourRiderHelpAndSupportBody =>
+      'Discutez avec nous ouvre un chat d\'assistance de démo qui répond. Rien n\'est envoyé à notre équipe.';
+
+  @override
+  String get kStoreReviewTourRiderTryEveryFeatureTitle =>
+      'Essayer toutes les fonctionnalités';
+
+  @override
+  String get kStoreReviewTourRiderTryEveryFeatureBody =>
+      'Menu > Comment ça marche > Essayer toutes les fonctionnalités liste chaque fonctionnalité avec la façon de l\'essayer et un bouton pour l\'ouvrir.';
+
+  @override
+  String get kStoreReviewTourDriverGoOnlineTitle => 'Passer en ligne';
+
+  @override
+  String get kStoreReviewTourDriverGoOnlineBody =>
+      'Voici le mode chauffeur. Activez l\'interrupteur pour passer en ligne. L\'application explique d\'abord pourquoi elle a besoin de votre position en permanence, puis la demande. Ce chauffeur de démo ne joint jamais de vrais passagers.';
+
+  @override
+  String get kStoreReviewTourDriverARequestArrivesTitle => 'Une demande arrive';
+
+  @override
+  String get kStoreReviewTourDriverARequestArrivesBody =>
+      'En ligne, des demandes de course simulées arrivent avec la prise en charge, la destination, la distance et le tarif. Acceptez-en une.';
+
+  @override
+  String get kStoreReviewTourDriverOfferYourOwnFareTitle =>
+      'Proposer votre propre tarif';
+
+  @override
+  String get kStoreReviewTourDriverOfferYourOwnFareBody =>
+      'Sur une demande, Proposer un tarif envoie votre propre prix. Le passager de démo l\'accepte (jusqu\'à 30 % de plus) ou refuse.';
+
+  @override
+  String get kStoreReviewTourDriverNavigateToThePickupTitle =>
+      'Aller au point de prise en charge';
+
+  @override
+  String get kStoreReviewTourDriverNavigateToThePickupBody =>
+      'L\'écran de course vous conduit jusqu\'au passager (simulé) et ouvre votre application de navigation si vous le souhaitez.';
+
+  @override
+  String get kStoreReviewTourDriverStartTheTripTitle => 'Démarrer la course';
+
+  @override
+  String get kStoreReviewTourDriverStartTheTripBody =>
+      'Au point de prise en charge, touchez Démarrer la course une fois le passager à bord.';
+
+  @override
+  String get kStoreReviewTourDriverCompleteTheTripTitle => 'Terminer la course';
+
+  @override
+  String get kStoreReviewTourDriverCompleteTheTripBody =>
+      'À destination, terminez la course et encaissez le tarif.';
+
+  @override
+  String get kStoreReviewTourDriverEarningsTitle => 'Gains';
+
+  @override
+  String get kStoreReviewTourDriverEarningsBody =>
+      'Gains affiche ce que vous avez gagné par jour et par semaine (vide pour ce compte de démo : les tarifs de démo vont sur le GET.credit de démo dans Portefeuille).';
+
+  @override
+  String get kStoreReviewTourDriverStatementsTitle => 'Relevés';
+
+  @override
+  String get kStoreReviewTourDriverStatementsBody =>
+      'Les relevés mensuels listent chaque course, chaque frais et chaque versement.';
+
+  @override
+  String get kStoreReviewTourDriverGETCreditTitle => 'GET.credit';
+
+  @override
+  String get kStoreReviewTourDriverGETCreditBody =>
+      'GET.credit est le solde du chauffeur sur lequel sont prélevés la commission et les frais. Transférez-y de l\'argent GET.wallet de démo avec Recharger ; les tarifs de démo y arrivent aussi.';
+
+  @override
+  String get kStoreReviewTourDriverDocumentsAndPermitsTitle =>
+      'Documents et permis';
+
+  @override
+  String get kStoreReviewTourDriverDocumentsAndPermitsBody =>
+      'Le permis de conduire, les documents du véhicule et les permis du chauffeur, avec leurs dates d\'expiration, sont conservés ici.';
+
+  @override
+  String get kStoreReviewTourDriverMyGiGTitle => 'myGiG';
+
+  @override
+  String get kStoreReviewTourDriverMyGiGBody =>
+      'myGiG permet à un chauffeur de prendre un passager qui l\'arrête dans la rue, au prix calculé par l\'application. Saisissez sa destination et envoyez : le passager de démo accepte et la course commence.';
+
+  @override
+  String get kStoreReviewTourDriverScheduledJobsTitle => 'Courses programmées';
+
+  @override
+  String get kStoreReviewTourDriverScheduledJobsBody =>
+      'Les réservations à l\'avance qu\'un chauffeur peut prendre : acceptez une réservation de démo, ou rendez-la.';
+
+  @override
+  String get kStoreReviewTourDriverPreferencesTitle => 'Préférences';
+
+  @override
+  String get kStoreReviewTourDriverPreferencesBody =>
+      'Choisissez les services que vous assurez et vos préférences de demandes.';
+
+  @override
+  String kStoreReviewStep(String step, String count) {
+    return 'Étape $step sur $count';
+  }
+
+  @override
+  String get kVehicleOnboardingStepPlate => 'Carte grise';
+
+  @override
+  String get kVehicleOnboardingStepMakeModel => 'Marque et modèle';
+
+  @override
+  String get kVehicleOnboardingStepYearColor => 'Année et couleur';
+
+  @override
+  String get kVehicleOnboardingStepPhotos => 'Photos';
+
+  @override
+  String get kVehicleOnboardingStepOwner => 'Propriétaire';
+
+  @override
+  String get kVehicleOnboardingStepDocuments => 'Documents';
+
+  @override
+  String get kVehicleOnboardingStepDone => 'Envoyé';
+
+  @override
+  String get kVehicleOnboardingYearColor =>
+      'Veuillez saisir l\'année et la couleur.';
+
+  @override
+  String kVehicleOnboardingYearDigits(String min, String max) {
+    return 'Saisissez l\'année sur 4 chiffres, de $min à $max.';
+  }
+
+  @override
+  String get kVehicleOnboardingOwnVehicle =>
+      'Veuillez nous dire s\'il s\'agit de votre propre véhicule.';
+
+  @override
+  String get kVehicleOnboardingOwnerFields =>
+      'Veuillez saisir le nom, le téléphone et le numéro d\'identité du propriétaire.';
+
+  @override
+  String get kVehicleOnboardingBlocked => 'Bloqué';
+
+  @override
+  String get kVehicleOnboardingBlockedBody =>
+      'Ce véhicule a été bloqué. Veuillez contacter l\'assistance.';
+
+  @override
+  String get kVehicleOnboardingRejected => 'Refusé';
+
+  @override
+  String get kVehicleOnboardingRejectedBody =>
+      'Ce véhicule a été refusé. Vérifiez les documents ci-dessous et renvoyez ceux qui ont été refusés.';
+
+  @override
+  String get kVehicleOnboardingApproved => 'Approuvé';
+
+  @override
+  String get kVehicleOnboardingApprovedBody =>
+      'Ce véhicule est approuvé et prêt à l\'emploi.';
+
+  @override
+  String get kVehicleOnboardingPending => 'En attente d\'examen';
+
+  @override
+  String get kVehicleOnboardingPendingBody =>
+      'Un administrateur examine les informations et les documents du véhicule.';
+
+  @override
+  String get kVehicleOnboardingServiceMissing =>
+      'Choisissez le service du véhicule.';
+
+  @override
+  String kVehicleOnboardingNeededFor(String services) {
+    return 'Requis pour $services : vous pouvez l\'ajouter plus tard';
+  }
+
+  @override
+  String kVehicleOnboardingAnd(String first, String second) {
+    return '$first et $second';
+  }
+
+  @override
+  String get kAppPermissionsNotificationsTitle => 'Notifications';
+
+  @override
+  String get kAppPermissionsNotificationsWhy =>
+      'Demandes de course, appels et suivi des courses quand GET.ride est fermé.';
+
+  @override
+  String get kAppPermissionsLocationTitle => 'Position';
+
+  @override
+  String get kAppPermissionsLocationWhy =>
+      'Trouver les points de prise en charge et partager votre position quand vous êtes en ligne ou en course.';
+
+  @override
+  String get kAppPermissionsMicrophoneTitle => 'Microphone';
+
+  @override
+  String get kAppPermissionsMicrophoneWhy =>
+      'Appels avec votre chauffeur, votre passager ou l\'assistance, messages vocaux et enregistrement audio de la course si vous l\'activez.';
+
+  @override
+  String get kAppPermissionsCameraTitle => 'Appareil photo';
+
+  @override
+  String get kAppPermissionsCameraWhy =>
+      'Scanner des codes QR et photographier vos documents.';
+
+  @override
+  String get kAppPermissionsBluetoothTitle => 'Bluetooth';
+
+  @override
+  String get kAppPermissionsBluetoothWhy =>
+      'Lecteurs OBD-II et imprimantes de reçus pour Meter Digital.';
+
+  @override
+  String get kAppPermissionsFullScreenCallsTitle => 'Appels en plein écran';
+
+  @override
+  String get kAppPermissionsFullScreenCallsWhy =>
+      'Faire sonner les appels sur l\'écran verrouillé.';
+
+  @override
+  String get kAppPermissionsStateAlways => 'Toujours';
+
+  @override
+  String get kAppPermissionsStateAllowed => 'Autorisé';
+
+  @override
+  String get kAppPermissionsStateWhileUsing => 'Lorsque l\'app est active';
+
+  @override
+  String get kAppPermissionsStateOff => 'Désactivé';
+
+  @override
+  String get kAppPermissionsStateNotAsked => 'Pas encore demandé';
+
+  @override
+  String get kAppPermissionsStateUnknown => 'Inconnu';
+
+  @override
+  String get kAppPermissionsBackgroundDisclosure =>
+      'GET.ride collecte des données de localisation pour permettre le suivi des courses, la sécurité et les demandes de course, même lorsque l\'app est fermée ou non utilisée.\n\nQuand elles sont collectées en arrière-plan :\n• Pendant une course, pour les passagers et les chauffeurs : pour que votre chauffeur ou passager, et notre équipe sécurité, voient où se trouve la voiture, et que SOS puisse partager votre position exacte.\n• Lorsque vous êtes en ligne en tant que chauffeur : pour vous envoyer des demandes de course proches, vous associer au passager le plus proche et enregistrer l\'itinéraire et la distance de la course pour le tarif, le reçu et vos relevés.\n• Lorsque Meter Digital est en marche (chauffeurs de taxi) : pour mesurer la course pour le tarif du compteur.\n• Chauffeurs qui choisissent « Toujours autoriser » (« Toujours » sur iPhone) : position approximative environ toutes les 15 minutes, ou lorsque vous vous déplacez d\'environ 200 m, même lorsque l\'app est fermée, pour que notre équipe sécurité et assistance puisse voir votre dernière position si vous avez besoin d\'aide.\n• Passagers : uniquement pendant votre propre course, de la prise en charge à la destination. Là où GET.ride le propose, vous pouvez aussi activer « Partager ma dernière position avec la sécurité GET.ride lorsque l\'app est fermée » dans Paramètres : les mêmes relevés de position s\'appliquent alors à vous aussi, jusqu\'à ce que vous le désactiviez. Désactivé sauf si vous l\'activez.\n\nQui peut la voir : votre chauffeur ou passager, uniquement pendant votre course, et l\'équipe sécurité et assistance de GET.ride (sur sa carte en direct). Elle n\'est jamais vendue.\n\nVotre choix : vous pouvez la modifier à tout moment dans les réglages de votre téléphone. Avec « Lorsque l\'app est active », les relevés toutes les 15 minutes ne fonctionnent jamais, et la position n\'est collectée que lorsque GET.ride est ouverte ou indique que vous êtes en ligne, en course ou que le compteur tourne. Sur certains téléphones, les chauffeurs peuvent avoir besoin de « Toujours » pour passer en ligne.';
+
+  @override
+  String get kAppPermissionsBlockServiceOffTitle => 'Activer la localisation';
+
+  @override
+  String get kAppPermissionsBlockServiceOffMessage =>
+      'La localisation est désactivée sur ce téléphone.';
+
+  @override
+  String get kAppPermissionsBlockLocationNotAskedTitle =>
+      'Autoriser la localisation';
+
+  @override
+  String get kAppPermissionsBlockLocationNotAskedMessage =>
+      'GET.ride a besoin de votre position pour trouver votre point de prise en charge et les chauffeurs proches.';
+
+  @override
+  String get kAppPermissionsBlockLocationOffTitle =>
+      'Autoriser la localisation dans Paramètres';
+
+  @override
+  String get kAppPermissionsBlockLocationOffMessage =>
+      'La localisation est désactivée pour GET.ride. Activez-la dans Paramètres.';
+
+  @override
+  String get kAppPermissionsBlockAllTheTimeTitle =>
+      'Localisation en permanence';
+
+  @override
+  String get kAppPermissionsBlockNotPreciseTitle => 'Position exacte';
+
+  @override
+  String get kAppPermissionsBlockNotPreciseMessage =>
+      'GET.ride n\'a accès qu\'à votre position approximative, qui peut être à quelques kilomètres de l\'endroit où vous êtes. C\'est trop imprécis pour trouver votre point de prise en charge, afficher les voitures proches ou suivre une course. Autorisez votre position exacte.';
+
+  @override
+  String get kAppPermissionsBlockNotificationsNotAskedTitle =>
+      'Autoriser les notifications';
+
+  @override
+  String get kAppPermissionsBlockNotificationsNotAskedMessage =>
+      'Pour entendre les demandes de course, les appels et les nouvelles de la course quand GET.ride n\'est pas à l\'écran.';
+
+  @override
+  String get kAppPermissionsBlockNotificationsOffTitle =>
+      'Activer les notifications';
+
+  @override
+  String get kAppPermissionsBlockNotificationsOffMessage =>
+      'Les notifications sont désactivées pour GET.ride : vous n\'entendriez pas les demandes de course, les appels ni les nouvelles de la course. Activez-les dans Paramètres.';
+
+  @override
+  String get kAppPermissionsPathIosAlways =>
+      'Réglages > GET.ride > Position > Toujours';
+
+  @override
+  String get kAppPermissionsPathAndroidAllTheTime =>
+      'Paramètres > Applications > GET.ride > Autorisations > Position > Toujours autoriser';
+
+  @override
+  String get kAppPermissionsPathIosPrecise =>
+      'Réglages > GET.ride > Position > Position exacte';
+
+  @override
+  String get kAppPermissionsPathAndroidPrecise =>
+      'Paramètres > Applications > GET.ride > Autorisations > Position > Utiliser la position exacte';
+
+  @override
+  String get kAppPermissionsPathIosNotifications =>
+      'Réglages > GET.ride > Notifications > Autoriser les notifications';
+
+  @override
+  String get kCoinTradeEnterAmount => 'Saisissez un montant supérieur à 0.';
+
+  @override
+  String get kCoinTradeRateUnavailable =>
+      'Cours de la pièce indisponible. Réessayez.';
+
+  @override
+  String get kCoinTradeTooSmall => 'Montant trop faible pour un échange.';
+
+  @override
+  String get kCoinTradeSupplyCapReached =>
+      'Plafon d\'émission atteint — plus aucun GC ne peut être créé.';
+
+  @override
+  String kCoinTradeOnlyLeft(String coins) {
+    return 'Plus que $coins avant le plafond d\'émission.';
+  }
+
+  @override
+  String get kCoinTradeNotEnoughWallet => 'Solde GET.wallet insuffisant.';
+
+  @override
+  String get kCoinTradeNotEnoughCoin => 'Pas assez de GET.coin à vendre.';
+
+  @override
+  String get kCoinTradeSignInAgain =>
+      'Reconnectez-vous pour échanger des GET.coin.';
+
+  @override
+  String get kCoinTradeNotSetUp =>
+      'L\'échange de pièces n\'est pas encore configuré sur ce serveur.';
+
+  @override
+  String get kCoinTradeFailed => 'L\'échange a échoué. Veuillez réessayer.';
+
+  @override
+  String get kEkycStartOff =>
+      'Les vérifications d\'identité ne sont pas disponibles pour le moment. Veuillez réessayer plus tard.';
+
+  @override
+  String get kEkycSignInAgain => 'Veuillez vous reconnecter.';
+
+  @override
+  String get kEkycStartFailed =>
+      'Impossible de lancer la vérification d\'identité. Vérifiez votre connexion et réessayez.';
+
+  @override
+  String get kEkycVerified => 'Identité vérifiée.';
+
+  @override
+  String get kEkycBeingReviewed =>
+      'Merci. Votre pièce d\'identité est en cours d\'examen ; nous vous tiendrons informé sous peu.';
+
+  @override
+  String get kEkycTimedOut =>
+      'La vérification d\'identité a expiré. Veuillez recommencer.';
+
+  @override
+  String get kEkycNotFinished =>
+      'La vérification d\'identité n\'a pas abouti. Veuillez réessayer.';
+
+  @override
+  String get kRideCancelDriverTooLong => 'Le chauffeur met trop de temps';
+
+  @override
+  String get kRideCancelDriverNotMoving => 'Le chauffeur ne bouge pas';
+
+  @override
+  String get kRideCancelWrongCar => 'La voiture ne correspond pas';
+
+  @override
+  String get kRideCancelChangedPlans => 'J\'ai changé mes plans';
+
+  @override
+  String get kRideCancelBookedByMistake => 'Réservé par erreur';
+
+  @override
+  String get kRideCancelDriverAskedCancel =>
+      'Le chauffeur m\'a demandé d\'annuler';
+
+  @override
+  String get kRideCancelOther => 'Autre';
+
+  @override
+  String get kRideCancelDriversTooFar => 'Les chauffeurs sont trop loin';
+
+  @override
+  String get kRideCancelHighFares => 'Tarifs trop élevés';
+
+  @override
+  String get kRideCancelAccidentalRequest => 'Demande faite par erreur';
+
+  @override
+  String get kRideCancelWrongPoints =>
+      'Mauvais point de prise en charge ou de destination';
+
+  @override
+  String get kRideCancelNoOffers => 'Aucune offre des chauffeurs';
+
+  @override
+  String get kRideCancelBetterAlternative => 'Meilleure alternative trouvée';
+
+  @override
+  String get kRideCancelPassengerNoShow => 'Passager absent';
+
+  @override
+  String get kRideCancelWrongAddress => 'Mauvaise adresse de prise en charge';
+
+  @override
+  String get kRideCancelPassengerCancelled =>
+      'Le passager a demandé d\'annuler';
+
+  @override
+  String get kRideCancelTrafficTooFar => 'Trop loin / trafic dense';
+
+  @override
+  String get kRideCancelVehicleIssue => 'Problème de véhicule';
+
+  @override
+  String get kRideCancelDriverCancelled =>
+      'Votre chauffeur a annulé cette course.';
+
+  @override
+  String kRideCancelDriverCancelledWhy(String reason) {
+    return 'Votre chauffeur a annulé cette course : $reason';
+  }
+
+  @override
+  String get kRideCancelByYou => 'Annulée par vous';
+
+  @override
+  String get kRideCancelByPassenger => 'Annulée par le passager';
+
+  @override
+  String get kRideCancelByDriver => 'Annulée par le chauffeur';
+
+  @override
+  String get kRideCancelCancelled => 'Annulée';
+
+  @override
+  String get kRegionServiceSwitchesThisService => 'Ce service';
+
+  @override
+  String kRegionServiceSwitchesNotOfferedTitle(String service) {
+    return '$service n\'est pas proposé ici';
+  }
+
+  @override
+  String kRegionServiceSwitchesNotOfferedMessage(String service) {
+    return '$service n\'est pas proposé pour les prises en charge ici. Choisissez un autre service pour cette course.';
+  }
+
+  @override
+  String get kSupportCallSupport => 'Assistance';
+
+  @override
+  String get kSupportCallCalling => 'Appel en cours…';
+
+  @override
+  String get kSupportCallIncoming => 'Appel entrant';
+
+  @override
+  String get kSupportCallConnecting => 'Connexion…';
+
+  @override
+  String get kSupportCallDeclined => 'Appel refusé';
+
+  @override
+  String get kSupportCallEnded => 'Appel terminé';
+
+  @override
+  String get kSupportCallNoAnswer => 'Pas de réponse';
+
+  @override
+  String get kSupportCallMissed => 'Appel manqué';
+
+  @override
+  String get kSupportCallCancelled => 'Appel annulé';
+
+  @override
+  String get kWalletHistoryCatRide => 'Course';
+
+  @override
+  String get kWalletHistoryCatReward => 'Récompense';
+
+  @override
+  String get kWalletHistoryCatReferral => 'Parrainage';
+
+  @override
+  String get kWalletHistoryCatTransfer => 'Transfert';
+
+  @override
+  String get kWalletHistoryCatReload => 'Recharge';
+
+  @override
+  String get kWalletHistoryCatRefund => 'Remboursement';
+
+  @override
+  String get kWalletHistoryCatOther => 'Autre';
+
+  @override
+  String get kWalletHistoryTopup => 'Recharge du portefeuille';
+
+  @override
+  String get kWalletHistoryRechargeIn => 'Recharge reçue';
+
+  @override
+  String get kWalletHistoryRechargeOut => 'Recharge vers GET.credit';
+
+  @override
+  String get kWalletHistoryPayment => 'Paiement';
+
+  @override
+  String get kWalletHistoryCommission => 'Commission';
+
+  @override
+  String get kWalletHistoryRefund => 'Remboursement';
+
+  @override
+  String get kWalletHistoryReward => 'Récompense de course';
+
+  @override
+  String get kWalletHistoryRedeem => 'Payé avec GET.coin';
+
+  @override
+  String get kWalletHistoryTransferOut => 'Transfert envoyé';
+
+  @override
+  String get kWalletHistoryTransferIn => 'Transfert reçu';
+
+  @override
+  String get kWalletHistoryReferral => 'Bonus de parrainage';
+
+  @override
+  String get kWalletHistoryAdjustment => 'Ajustement';
+
+  @override
+  String get kWalletHistoryMethodWallet => 'Solde du portefeuille';
+
+  @override
+  String get kWalletHistoryMethodQr => 'Paiement QR';
+
+  @override
+  String get kWalletHistoryMethodCoinTrade => 'Échange GET.coin';
+
+  @override
+  String get kWalletHistoryMethodRideFare => 'Tarif de la course';
+
+  @override
+  String get kWalletHistoryThisMonth => 'Ce mois-ci';
+
+  @override
+  String get kWalletHistoryLastMonth => 'Mois dernier';
+
+  @override
+  String get kDeliveryAddonsCoverNotOffered =>
+      'La protection du colis n\'est pas proposée ici.';
+
+  @override
+  String get kDeliveryAddonsCoverEnterValue =>
+      'Saisissez la valeur de vos articles pour les protéger.';
+
+  @override
+  String kDeliveryAddonsCoverMax(String amount) {
+    return 'La protection du colis va jusqu\'à $amount ici.';
+  }
+
+  @override
+  String get kDeliveryAddonsRoundTripNotOffered =>
+      'L\'aller-retour n\'est pas proposé ici.';
+
+  @override
+  String get kDeliveryAddonsStairsFreightOnly =>
+      'Les escaliers sont réservés au Transport de marchandises.';
+
+  @override
+  String get kDeliveryAddonsStairsNotOffered =>
+      'Les escaliers ne sont pas proposés ici.';
+
+  @override
+  String kDeliveryAddonsStairsMaxFloors(String floors) {
+    return '$floors étages maximum sans ascenseur à chaque bout ici.';
+  }
+
+  @override
+  String kDeliveryAddonsStairsNeedHelper(String floors) {
+    return 'À partir de $floors étages sans ascenseur, ajoutez un aide.';
+  }
+
+  @override
+  String get kDeliveryAddonsColdFreightOnly =>
+      'Le camion frigorifique est réservé au Transport de marchandises.';
+
+  @override
+  String get kDeliveryAddonsColdNotOffered =>
+      'Le camion frigorifique n\'est pas proposé ici.';
+
+  @override
+  String get kDeliveryAddonsColdLevelNotOffered =>
+      'Cette température n\'est pas proposée ici.';
+
+  @override
+  String get kDeliveryAddonsColdNeedsVehicle =>
+      'Choisissez un véhicule réfrigéré pour le camion frigorifique.';
+
+  @override
+  String get kDeliveryAddonsCodCourierOnly =>
+      'Le paiement à la livraison de l\'article est réservé au Coursier.';
+
+  @override
+  String get kDeliveryAddonsCodNotOffered =>
+      'Le paiement à la livraison n\'est pas proposé ici.';
+
+  @override
+  String get kDeliveryAddonsCodEnterCash =>
+      'Saisissez le montant que le coursier encaisse pour l\'article.';
+
+  @override
+  String kDeliveryAddonsCodMax(String amount) {
+    return 'Le paiement à la livraison va jusqu\'à $amount par colis ici.';
+  }
+
+  @override
+  String kDeliveryAddonsCoverNote(String pct, String min, String max) {
+    return '$pct % de la valeur déclarée, min. $min, jusqu\'à $max';
+  }
+
+  @override
+  String kDeliveryAddonsCodNote(String pct, String min) {
+    return 'Le destinataire paie le chauffeur ; le montant arrive sur votre GET.wallet moins $pct % (min. $min)';
+  }
+
+  @override
+  String kDeliveryAddonsRoundTripOff(String pct) {
+    return '$pct % de moins que l\'aller';
+  }
+
+  @override
+  String get kDeliveryAddonsRoundTripFullFare => 'au tarif de l\'aller';
+
+  @override
+  String kDeliveryAddonsRoundTripNote(String price) {
+    return 'Retour au point de prise en charge après le dépôt, $price. Par exemple, rapporter les caisses vides ou les papiers signés';
+  }
+
+  @override
+  String kDeliveryAddonsReturnWait(String minutes) {
+    return 'Attente au dépôt, $minutes premières min gratuites';
+  }
+
+  @override
+  String kDeliveryAddonsReturnWaitRule(String amount, String minutes) {
+    return 'puis $amount la minute, jusqu\'à $minutes min';
+  }
+
+  @override
+  String get kDeliveryAddonsReturnWaitFree => 'gratuit ensuite';
+
+  @override
+  String kDeliveryAddonsReturnLegOff(String pct) {
+    return 'Trajet retour ($pct % de réduction)';
+  }
+
+  @override
+  String get kDeliveryAddonsReturnLeg => 'Trajet retour';
+
+  @override
+  String kDeliveryAddonsCodPays(String amount) {
+    return 'Paiement à la livraison : le destinataire paie $amount';
+  }
+
+  @override
+  String kDeliveryAddonsCodToYou(String amount) {
+    return 'pour vous, moins $amount';
+  }
+
+  @override
+  String get kDeliveryAddonsClaimEnterAmount =>
+      'Saisissez le montant à réclamer.';
+
+  @override
+  String kDeliveryAddonsClaimUpTo(String amount) {
+    return 'Réclamez jusqu\'à la valeur déclarée, $amount.';
+  }
+
+  @override
+  String get kDeliveryAddonsClaimSayWhat => 'Expliquez ce qui s\'est passé.';
+
+  @override
+  String get kDeliveryAddonsClaimApproved => 'Approuvée';
+
+  @override
+  String get kDeliveryAddonsClaimRejected => 'Non approuvée';
+
+  @override
+  String get kDeliveryAddonsClaimWaiting => 'En attente de décision';
+
+  @override
+  String get kTripCardActionCall => 'Appeler';
+
+  @override
+  String get kTripCardActionChat => 'Discuter';
+
+  @override
+  String get kTripCardActionShare => 'Partager la course';
+
+  @override
+  String get kTripCardActionSos => 'SOS';
+
+  @override
+  String get kTripCardActionCancel => 'Annuler';
+
+  @override
+  String get kTripCardActionRate => 'Noter';
+
+  @override
+  String get kTripCardParcel => 'Colis';
+
+  @override
+  String get kTripCardParcelSmall => 'Petit colis';
+
+  @override
+  String get kTripCardParcelMedium => 'Colis moyen';
+
+  @override
+  String get kTripCardParcelLarge => 'Grand colis';
+
+  @override
+  String kTripCardMinutes(String minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String kTripCardKmLeft(String distance) {
+    return '$distance restants';
+  }
+
+  @override
+  String get kTripCardYourDriver => 'Votre chauffeur';
+
+  @override
+  String get kTripCardPassenger => 'Passager';
+
+  @override
+  String kTripCardRoute(String pickup, String drop) {
+    return '$pickup – $drop';
+  }
+
+  @override
+  String get kTripCardOnTheWay => 'En route';
+
+  @override
+  String kTripCardDrvPickUp(String rider) {
+    return 'Prendre en charge $rider';
+  }
+
+  @override
+  String kTripCardDrvPickUpIn(String rider, String minutes) {
+    return 'Prendre en charge $rider dans $minutes min';
+  }
+
+  @override
+  String get kTripCardDrvCollectParcel => 'Récupérer le colis';
+
+  @override
+  String kTripCardDrvCollectParcelIn(String minutes) {
+    return 'Récupérer le colis dans $minutes min';
+  }
+
+  @override
+  String get kTripCardDrvGoToLoading => 'Aller au point de chargement';
+
+  @override
+  String kTripCardDrvLoadingIn(String minutes) {
+    return 'Point de chargement dans $minutes min';
+  }
+
+  @override
+  String get kTripCardWaiting => 'En attente';
+
+  @override
+  String kTripCardDrvWaitingFor(String rider) {
+    return 'En attente de $rider';
+  }
+
+  @override
+  String kTripCardDrvCollectFrom(String rider) {
+    return 'Récupérer le colis auprès de $rider';
+  }
+
+  @override
+  String get kTripCardDrvLoadingCargo => 'Chargement de la marchandise';
+
+  @override
+  String kTripCardDrvAt(String place) {
+    return 'À $place';
+  }
+
+  @override
+  String get kTripCardOnTrip => 'En course';
+
+  @override
+  String get kTripCardDrvToDropOff => 'En route vers la destination';
+
+  @override
+  String get kTripCardDrvToDeliver => 'En route pour livrer';
+
+  @override
+  String kTripCardDrvDropOffAt(String time) {
+    return 'Arrivée à $time';
+  }
+
+  @override
+  String kTripCardDrvDeliveryAt(String time) {
+    return 'Livraison à $time';
+  }
+
+  @override
+  String get kTripCardDone => 'Terminé';
+
+  @override
+  String get kTripCardDrvTripComplete => 'Trajet terminé';
+
+  @override
+  String get kTripCardParcelDelivered => 'Colis livré';
+
+  @override
+  String get kTripCardCargoDelivered => 'Marchandise livrée';
+
+  @override
+  String get kTripCardFinding => 'Recherche';
+
+  @override
+  String get kTripCardLookingDriver => 'Recherche d\'un chauffeur';
+
+  @override
+  String get kTripCardLookingCourier => 'Recherche d\'un coursier';
+
+  @override
+  String get kTripCardLookingVan =>
+      'Recherche d\'une camionnette ou d\'un camion';
+
+  @override
+  String get kTripCardFreight => 'Transport de marchandises';
+
+  @override
+  String get kTripCardRide => 'Course';
+
+  @override
+  String get kTripCardOffersHere => 'Les offres apparaîtront ici';
+
+  @override
+  String kTripCardDriverOnTheWay(String driver) {
+    return '$driver est en route';
+  }
+
+  @override
+  String kTripCardDriverMinAway(String driver, String minutes) {
+    return '$driver est à $minutes min';
+  }
+
+  @override
+  String kTripCardDriverComingParcel(String driver) {
+    return '$driver vient chercher le colis';
+  }
+
+  @override
+  String kTripCardDriverPicksUpIn(String driver, String minutes) {
+    return '$driver arrive dans $minutes min';
+  }
+
+  @override
+  String kTripCardDriverComingLoad(String driver) {
+    return '$driver vient charger';
+  }
+
+  @override
+  String kTripCardDriverLoadsIn(String driver, String minutes) {
+    return '$driver charge dans $minutes min';
+  }
+
+  @override
+  String get kTripCardArrived => 'Arrivé';
+
+  @override
+  String get kTripCardHere => 'Là';
+
+  @override
+  String kTripCardDriverArrived(String driver) {
+    return '$driver est arrivé';
+  }
+
+  @override
+  String get kTripCardArrivedEmphasis => 'est arrivé';
+
+  @override
+  String kTripCardMeetAt(String place) {
+    return 'Rendez-vous à $place';
+  }
+
+  @override
+  String kTripCardDriverAtPickup(String driver) {
+    return '$driver est au point de prise en charge';
+  }
+
+  @override
+  String get kTripCardAtPickupEmphasis => 'au point de prise en charge';
+
+  @override
+  String get kTripCardHandOver => 'Remettez le colis';
+
+  @override
+  String get kTripCardLoading => 'Chargement';
+
+  @override
+  String get kTripCardLoad => 'Charge';
+
+  @override
+  String get kTripCardLoadingYourCargo => 'Chargement de votre marchandise';
+
+  @override
+  String kTripCardDriverAtLoading(String driver) {
+    return '$driver est au point de chargement';
+  }
+
+  @override
+  String get kTripCardYouOnYourWay => 'Vous êtes en route';
+
+  @override
+  String kTripCardYouArriveAt(String time) {
+    return 'Vous arriverez à $time';
+  }
+
+  @override
+  String get kTripCardShareTrip => 'Partagez votre course';
+
+  @override
+  String get kTripCardFamilyFollow =>
+      'Votre famille peut vous suivre en direct';
+
+  @override
+  String get kTripCardOnWay => 'En route';
+
+  @override
+  String get kTripCardParcelOnTheWay => 'Colis en route';
+
+  @override
+  String kTripCardDeliversAt(String time) {
+    return 'Livraison à $time';
+  }
+
+  @override
+  String get kTripCardParcelPickedUp => 'Colis récupéré';
+
+  @override
+  String kTripCardParcelPickedUpAt(String time) {
+    return 'Colis récupéré à $time';
+  }
+
+  @override
+  String get kTripCardCargoOnTheWay => 'Marchandise en route';
+
+  @override
+  String kTripCardArrivesAt(String time) {
+    return 'Arrivée à $time';
+  }
+
+  @override
+  String get kTripCardYouArrived => 'Vous êtes arrivé';
+
+  @override
+  String get kTripCardHowWasRide => 'Comment s\'est passée votre course ?';
+
+  @override
+  String kTripCardTapToRate(String driver) {
+    return 'Touchez pour noter $driver';
+  }
+
+  @override
+  String get kTripCardDelivered => 'Livré';
+
+  @override
+  String kTripCardReceivedBy(String name) {
+    return 'Reçu par $name';
+  }
+
+  @override
+  String get kTripCardHowWasDelivery => 'Comment s\'est passée la livraison ?';
+
+  @override
+  String get kTripCardHowWasMove => 'Comment s\'est passé le déménagement ?';
+
+  @override
+  String kLiveEtaArrivingNarrow(String minutes, String distance) {
+    return 'Arrive dans $minutes min · $distance';
+  }
+
+  @override
+  String kLiveEtaTripNarrow(String minutes, String distance) {
+    return '$minutes min · $distance';
+  }
+
+  @override
+  String kLiveEtaArriving(String minutes, String time, String distance) {
+    return 'Arrive dans $minutes min · $time · $distance';
+  }
+
+  @override
+  String kLiveEtaTrip(String time, String minutes, String distance) {
+    return 'Arrivée à $time · $minutes min · $distance';
+  }
+
+  @override
+  String get kSigninChecksRoleStandAdmin => 'administrateur de station';
+
+  @override
+  String get kSigninChecksRoleFleetOwner => 'propriétaire de flotte';
+
+  @override
+  String get kSigninChecksRoleStandStaff => 'personnel de station';
+
+  @override
+  String get kSigninChecksRoleDispatch => 'répartiteur';
+
+  @override
+  String get kSigninChecksLineId => 'Pièce d\'identité';
+
+  @override
+  String get kSigninChecksLinePhoto => 'Photo';
+
+  @override
+  String get kSigninChecksStateApproved => 'Approuvé';
+
+  @override
+  String get kSigninChecksStateWaiting => 'En attente de vérification';
+
+  @override
+  String get kSigninChecksStateNotSent => 'Non envoyé';
+
+  @override
+  String get kSigninChecksStateReceived => 'Reçu';
+
+  @override
+  String get kSigninChecksStateNotAccepted => 'Non accepté';
+
+  @override
+  String get kSigninChecksRejectBlurry => 'Photo floue';
+
+  @override
+  String get kSigninChecksRejectFaceUnclear => 'Visage peu net';
+
+  @override
+  String get kSigninChecksRejectNameMismatch => 'Le nom ne correspond pas';
+
+  @override
+  String get kSigninChecksRejectExpired => 'Expiré';
+
+  @override
+  String get kSigninChecksRejectWrongDocument => 'Mauvais document';
+
+  @override
+  String get kSigninChecksRejectOther => 'Autre';
+
+  @override
+  String get kSigninChecksRejectDuplicateId =>
+      'Pièce d\'identité sur un autre compte';
+
+  @override
+  String get kSigninChecksRejectDuplicateFace => 'Visage sur un autre compte';
+
+  @override
+  String get kObdPidRpm => 'Régime moteur (tr/min)';
+
+  @override
+  String get kObdPidSpeed => 'Vitesse du véhicule';
+
+  @override
+  String get kObdPidCoolantTemp => 'Temp. liquide de refroidissement';
+
+  @override
+  String get kObdPidEngineLoad => 'Charge moteur';
+
+  @override
+  String get kObdPidThrottle => 'Papillon des gaz';
+
+  @override
+  String get kObdPidFuelLevel => 'Niveau de carburant';
+
+  @override
+  String get kObdPidModuleVoltage => 'Tension batterie / calculateur';
+
+  @override
+  String get kObdPidIntakeTemp => 'Temp. air d\'admission';
+
+  @override
+  String get kObdPidOdometer => 'Compteur kilométrique';
+
+  @override
+  String get kObdVehicleSilent =>
+      'Le lecteur est connecté, mais le véhicule ne répond pas en OBD-II standard. La plupart des voitures électriques ne le font pas : elles gardent la batterie, l\'autonomie et le kilométrage dans leurs propres données propres au constructeur. Sur une voiture à moteur thermique, mettez le contact (ou la voiture sur Ready) et elle commencera à répondre.';
+
+  @override
+  String get kEvProfileSignalSoc => 'Batterie';
+
+  @override
+  String get kEvProfileSignalRange => 'Autonomie';
+
+  @override
+  String get kEvProfileSignalOdometer => 'Compteur kilométrique';
+
+  @override
+  String get kEvProfileSignalSoh => 'Santé de la batterie';
+
+  @override
+  String get kEvProfileSignalAuxVoltage => 'Batterie 12 V';
+
+  @override
+  String get kEvProfileSignalCharging => 'En charge';
+
+  @override
+  String get kEvProfileSignalSpeed => 'Vitesse';
+
+  @override
+  String get kEvProfileSignalBatteryTemp => 'Température de la batterie';
+
+  @override
+  String get kEvProfileSignalHvVoltage => 'Batterie haute tension';
+
+  @override
+  String get kEvProfileSignalHvCurrent => 'Courant de la batterie';
+
+  @override
+  String get kEvProfileYes => 'Oui';
+
+  @override
+  String get kEvProfileNo => 'Non';
+
+  @override
+  String get kVehicleInfoIdVin => 'NIV';
+
+  @override
+  String get kVehicleInfoIdCalibrationId => 'ID de calibration';
+
+  @override
+  String get kVehicleInfoIdCvn => 'Numéro de vérification de calibration';
+
+  @override
+  String get kVehicleInfoIdEcuName => 'Nom du calculateur';
+
+  @override
+  String get kVehicleInfoCountryChina => 'Chine';
+
+  @override
+  String get kVehicleInfoCountryFrance => 'France';
+
+  @override
+  String get kVehicleInfoCountryGermany => 'Allemagne';
+
+  @override
+  String get kVehicleInfoCountryIndonesia => 'Indonésie';
+
+  @override
+  String get kVehicleInfoCountryItaly => 'Italie';
+
+  @override
+  String get kVehicleInfoCountryJapan => 'Japon';
+
+  @override
+  String get kVehicleInfoCountryMalaysia => 'Malaisie';
+
+  @override
+  String get kVehicleInfoCountrySouthKorea => 'Corée du Sud';
+
+  @override
+  String get kVehicleInfoCountryThailand => 'Thaïlande';
+
+  @override
+  String get kVehicleInfoCountryUnitedKingdom => 'Royaume-Uni';
+
+  @override
+  String get kVehicleInfoCountryUnitedStates => 'États-Unis';
+
+  @override
+  String get kVehicleInfoDtcStored => 'Codes enregistrés';
+
+  @override
+  String get kVehicleInfoDtcStoredHint =>
+      'Défauts confirmés — ce sont eux qui allument le voyant moteur.';
+
+  @override
+  String get kVehicleInfoDtcPending => 'Codes en attente';
+
+  @override
+  String get kVehicleInfoDtcPendingHint =>
+      'Vus une fois et pas encore confirmés. Ils s\'effacent d\'eux-mêmes si le défaut ne se reproduit pas.';
+
+  @override
+  String get kVehicleInfoDtcPermanent => 'Codes permanents';
+
+  @override
+  String get kVehicleInfoDtcPermanentHint =>
+      'Impossible à effacer avec un outil de diagnostic — le véhicule les efface lui-même une fois la réparation vérifiée.';
+
+  @override
+  String get kVehicleInfoSystemPowertrain => 'Groupe motopropulseur';
+
+  @override
+  String get kVehicleInfoSystemChassis => 'Châssis';
+
+  @override
+  String get kVehicleInfoSystemBody => 'Carrosserie';
+
+  @override
+  String get kVehicleInfoSystemNetwork => 'Réseau';
+
+  @override
+  String get kVehicleInfoSystemUnknown => 'Système inconnu';
+
+  @override
+  String get kVehicleInfoAreaFuelAirAux =>
+      'Dosage air-carburant, contrôles d\'émissions auxiliaires';
+
+  @override
+  String get kVehicleInfoAreaFuelAir => 'Dosage air-carburant';
+
+  @override
+  String get kVehicleInfoAreaFuelAirInjector =>
+      'Dosage air-carburant — circuit d\'injecteur';
+
+  @override
+  String get kVehicleInfoAreaIgnition => 'Système d\'allumage ou ratés';
+
+  @override
+  String get kVehicleInfoAreaAuxEmission =>
+      'Contrôles d\'émissions auxiliaires';
+
+  @override
+  String get kVehicleInfoAreaSpeedIdle =>
+      'Vitesse du véhicule, régulation du ralenti, entrées auxiliaires';
+
+  @override
+  String get kVehicleInfoAreaComputerOutput =>
+      'Circuit de sortie du calculateur';
+
+  @override
+  String get kVehicleInfoAreaTransmission => 'Transmission';
+
+  @override
+  String get kVehicleInfoAreaTransmissionModule =>
+      'Transmission / module de commande';
+
+  @override
+  String get kVehicleInfoScopeGeneric => 'générique (SAE)';
+
+  @override
+  String get kVehicleInfoScopeMaker => 'propre au constructeur';
+
+  @override
+  String get kVehicleInfoMonitorMisfire => 'Ratés d\'allumage';
+
+  @override
+  String get kVehicleInfoMonitorFuelSystem => 'Système de carburant';
+
+  @override
+  String get kVehicleInfoMonitorComponents => 'Composants';
+
+  @override
+  String get kVehicleInfoMonitorCatalyst => 'Catalyseur';
+
+  @override
+  String get kVehicleInfoMonitorHeatedCatalyst => 'Catalyseur chauffé';
+
+  @override
+  String get kVehicleInfoMonitorEvap => 'Système d\'évaporation';
+
+  @override
+  String get kVehicleInfoMonitorSecondaryAir => 'Système d\'air secondaire';
+
+  @override
+  String get kVehicleInfoMonitorAcRefrigerant => 'Réfrigérant de climatisation';
+
+  @override
+  String get kVehicleInfoMonitorOxygenSensor => 'Sonde à oxygène';
+
+  @override
+  String get kVehicleInfoMonitorOxygenSensorHeater =>
+      'Chauffage de sonde à oxygène';
+
+  @override
+  String get kVehicleInfoMonitorEgr => 'Système EGR';
+
+  @override
+  String get kVehicleInfoMonitorNmhcCatalyst => 'Catalyseur NMHC';
+
+  @override
+  String get kVehicleInfoMonitorNoxAftertreatment =>
+      'Post-traitement NOx / SCR';
+
+  @override
+  String get kVehicleInfoMonitorBoostPressure => 'Pression de suralimentation';
+
+  @override
+  String get kVehicleInfoMonitorExhaustGasSensor =>
+      'Capteur de gaz d\'échappement';
+
+  @override
+  String get kVehicleInfoMonitorPmFilter => 'Filtre à particules';
+
+  @override
+  String get kVehicleInfoMonitorEgrVvt => 'EGR et VVT';
+
+  @override
+  String get kVehicleInfoProbeFirmware => 'Micrologiciel de l\'adaptateur';
+
+  @override
+  String get kVehicleInfoProbeDeviceDescription => 'Description de l\'appareil';
+
+  @override
+  String get kVehicleInfoProbeBatteryVoltage =>
+      'Tension de la batterie (adaptateur)';
+
+  @override
+  String get kVehicleInfoProbeProtocol => 'Protocole';
+
+  @override
+  String get kVehicleInfoWriteClearDtcLabel => 'Effacer les codes défaut';
+
+  @override
+  String get kVehicleInfoWriteClearDtcDescription =>
+      'Mode 04 — efface les codes défaut enregistrés et en attente, éteint le voyant moteur et réinitialise les moniteurs de disponibilité.';
+
+  @override
+  String get kVehicleInfoWriteClearDtcWarningTitle =>
+      'Effacer les codes défaut de diagnostic ?';
+
+  @override
+  String get kVehicleInfoWriteClearDtcWarningBody =>
+      'Cette action écrit dans le calculateur de votre véhicule. Elle efface les codes défaut enregistrés et en attente, éteint le voyant moteur et remet chaque moniteur de disponibilité sur « non prêt ».\n\nLe défaut lui-même n\'est pas réparé — s\'il est toujours présent, le code revient. L\'effacement supprime aussi les données de disponibilité des émissions : le véhicule peut donc échouer à un contrôle jusqu\'à ce qu\'il ait effectué un cycle de conduite complet.\n\nNe le faites que moteur éteint et véhicule à l\'arrêt.';
+
+  @override
+  String get kVehicleInfoWriteClearDtcConfirmLabel => 'Effacer les codes';
+
+  @override
+  String get kVehicleInfoWriteSetProtocolLabel => 'Définir le protocole CAN';
+
+  @override
+  String get kVehicleInfoWriteSetProtocolDescription =>
+      'Fixe l\'adaptateur sur un protocole OBD-II précis au lieu de le détecter automatiquement. Utile quand un véhicule négocie le mauvais.';
+
+  @override
+  String get kVehicleInfoWriteSetProtocolWarningTitle =>
+      'Changer le protocole de l\'adaptateur ?';
+
+  @override
+  String get kVehicleInfoWriteSetProtocolWarningBody =>
+      'Ceci reconfigure le lecteur, pas le véhicule. La liaison en direct se coupe pendant la renégociation, et choisir un protocole que votre véhicule ne parle pas signifie aucune donnée tant que vous ne le remettez pas en automatique.';
+
+  @override
+  String get kVehicleInfoWriteSetProtocolConfirmLabel => 'Définir le protocole';
+
+  @override
+  String get kVehicleInfoWriteResetAdapterLabel => 'Réinitialiser le lecteur';
+
+  @override
+  String get kVehicleInfoWriteResetAdapterDescription =>
+      'Envoie ATZ — une réinitialisation complète de l\'adaptateur, comme s\'il avait été débranché puis rebranché. Ne touche pas au véhicule.';
+
+  @override
+  String get kVehicleInfoWriteResetAdapterWarningTitle =>
+      'Réinitialiser le lecteur ?';
+
+  @override
+  String get kVehicleInfoWriteResetAdapterWarningBody =>
+      'L\'adaptateur redémarre et la liaison se coupe. Rien n\'est écrit dans le véhicule. L\'app se reconnecte ensuite, ce qui prend quelques secondes.';
+
+  @override
+  String get kVehicleInfoWriteResetAdapterConfirmLabel =>
+      'Réinitialiser le lecteur';
+
+  @override
+  String get kVehicleInfoWriteRawCommandLabel => 'Envoyer une commande brute';
+
+  @override
+  String get kVehicleInfoWriteRawCommandDescription =>
+      'Envoie une commande via le lecteur : les commandes AT vont au lecteur lui-même, les commandes de service OBD-II aux calculateurs de la voiture. Pour diagnostiquer un lecteur récalcitrant, ou pour des commandes propres au véhicule que vous connaissez déjà.';
+
+  @override
+  String get kVehicleInfoWriteRawCommandWarningTitle =>
+      'Envoyer une commande brute ?';
+
+  @override
+  String get kVehicleInfoWriteRawCommandWarningBody =>
+      'Les commandes brutes sont transmises à l\'adaptateur, et les commandes de service OBD-II aux calculateurs de votre véhicule, sans vérification.\n\nUne commande mal tapée est généralement sans danger — l\'adaptateur répond « ? » — mais les services d\'écriture (04, 08, 2F, 31, 3E et les plages propres au constructeur) peuvent modifier le fonctionnement du véhicule, effacer des données irrécupérables ou laisser un module en mode diagnostic jusqu\'à ce qu\'il soit remis sous tension.\n\nN\'envoyez que des commandes que vous comprenez, véhicule à l\'arrêt.';
+
+  @override
+  String get kVehicleInfoWriteRawCommandConfirmLabel => 'Envoyer la commande';
+
+  @override
+  String get kVehicleInfoWriteNeedReader =>
+      'Connectez d\'abord le lecteur OBD-II.';
+
+  @override
+  String get kVehicleInfoWriteDemo =>
+      'Le mode Démo utilise des données virtuelles — rien ne peut être écrit dans un véhicule.';
+
+  @override
+  String get kVehicleInfoWriteStopFirst =>
+      'Arrêtez le véhicule avant d\'y écrire.';
+
+  @override
+  String get kVehicleInfoWriteNoMode04 =>
+      'Ce véhicule n\'a pas indiqué prendre en charge le mode 04 (effacer les codes).';
+
+  @override
+  String get kVehicleInfoRawEnter => 'Saisissez une commande.';
+
+  @override
+  String get kVehicleInfoRawTooLong =>
+      'Les commandes font au maximum 24 caractères.';
+
+  @override
+  String get kVehicleInfoRawChars =>
+      'Seuls les lettres, les chiffres et @ sont valides dans une commande ELM327.';
+
+  @override
+  String get kVehicleInfoRawWholeBytes =>
+      'Une requête OBD-II se compose d\'octets entiers — utilisez un nombre pair de chiffres hexadécimaux.';
+
+  @override
+  String get kVehicleInfoRawHex =>
+      'Une requête OBD-II est en hexadécimal. Les commandes de l\'adaptateur commencent par AT.';
+
+  @override
+  String get kAiPortraitFaceMessage =>
+      'Votre visage reste tel qu\'il est sur votre photo vérifiée. Demandez plutôt à changer les vêtements, l\'arrière-plan ou le cadrage.';
+
+  @override
+  String kAiPortraitCommentTooLong(String max) {
+    return 'Votre commentaire doit faire moins de $max caractères.';
+  }
+
+  @override
+  String get kAiPortraitBeingMadeHere =>
+      'Votre nouvelle photo est en cours de création. Elle s\'affichera ici quand elle sera prête.';
+
+  @override
+  String get kAiPortraitFaceChanged =>
+      'La nouvelle photo n\'a pas gardé votre visage tel quel, votre photo reste donc la même.';
+
+  @override
+  String get kAiPortraitFailed =>
+      'La nouvelle photo n\'a pas pu être créée. Réessayez plus tard.';
+
+  @override
+  String kAiPortraitAskAgainWhen(String when) {
+    return 'Vous pourrez redemander une nouvelle photo $when.';
+  }
+
+  @override
+  String kAiPortraitInHour(String count) {
+    return 'dans $count heure';
+  }
+
+  @override
+  String kAiPortraitInHours(String count) {
+    return 'dans $count heures';
+  }
+
+  @override
+  String get kAiPortraitInAMinute => 'dans une minute';
+
+  @override
+  String kAiPortraitInMinutes(String count) {
+    return 'dans $count minutes';
+  }
+
+  @override
+  String get kAiPortraitOncePerDay =>
+      'Vous pouvez demander une nouvelle photo une fois toutes les 24 heures.';
+
+  @override
+  String kAiPortraitWaitTryAgain(String when) {
+    return 'Vous pouvez demander une nouvelle photo une fois toutes les 24 heures. Réessayez $when.';
+  }
+
+  @override
+  String get kAiPortraitBusy =>
+      'Votre nouvelle photo est en cours de création. Elle s\'affichera sur votre profil quand elle sera prête.';
+
+  @override
+  String get kAiPortraitNotReady =>
+      'Votre photo est créée une fois votre vérification d\'identité approuvée.';
+
+  @override
+  String get kAiPortraitOff =>
+      'Les nouvelles photos ne sont pas disponibles pour le moment.';
+
+  @override
+  String get kCityToCitySeatsParcelSmall => 'Petit';
+
+  @override
+  String get kCityToCitySeatsParcelMedium => 'Moyen';
+
+  @override
+  String get kCityToCitySeatsParcelLarge => 'Grand';
+
+  @override
+  String get kCityToCitySeatsParcelSmallHint =>
+      'Tient sur les genoux : une enveloppe ou une boîte à chaussures';
+
+  @override
+  String get kCityToCitySeatsParcelMediumHint => 'Un bagage cabine';
+
+  @override
+  String get kCityToCitySeatsParcelLargeHint => 'Une valise';
+
+  @override
+  String kCityToCitySeatsMinutes(String minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String kCityToCitySeatsHours(String hours) {
+    return '$hours h';
+  }
+
+  @override
+  String kCityToCitySeatsHoursMinutes(String hours, String minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String get kCityToCitySeatsFixedPrice =>
+      'Ce trajet a un prix par place fixe.';
+
+  @override
+  String kCityToCitySeatsAtLeast(String amount) {
+    return 'Une place coûte au moins $amount.';
+  }
+
+  @override
+  String kCityToCitySeatsAtMost(String amount) {
+    return 'Une place coûte au plus $amount.';
+  }
+
+  @override
+  String get kCityToCitySeatsHintFixed => 'Fixé par GET.ride pour ce trajet';
+
+  @override
+  String get kCityToCitySeatsHintFree =>
+      'Prix libre ; les passagers le voient avant de réserver';
+
+  @override
+  String kCityToCitySeatsHintRange(String low, String high) {
+    return 'Autorisé de $low à $high par place (fourchette de l\'admin)';
+  }
+
+  @override
+  String kCityToCitySeatsDoorLine(String km, String perKm) {
+    return 'Prise en charge à domicile dans un rayon de $km km (+ $perKm par km)';
+  }
+
+  @override
+  String get kCityToCitySeatsOnce => 'Une fois';
+
+  @override
+  String get kCityToCitySeatsEveryDay => 'Tous les jours';
+
+  @override
+  String get kCityToCitySeatsWeekdays => 'En semaine';
+
+  @override
+  String get kCityToCitySeatsEveryWeek => 'Chaque semaine';
+
+  @override
+  String get kCityToCitySeatsRepeatEveryDay => 'Répéter tous les jours';
+
+  @override
+  String get kCityToCitySeatsRepeatWeekdays => 'Répéter en semaine';
+
+  @override
+  String kCityToCitySeatsRepeatEveryWeekday(String weekday) {
+    return 'Répéter chaque $weekday';
+  }
+
+  @override
+  String kCityToCitySeatsEveryWeekday(String weekday) {
+    return 'Chaque $weekday';
+  }
+
+  @override
+  String get kCityToCitySeatsOnlyApproved =>
+      'Seuls les chauffeurs approuvés peuvent publier un trajet.';
+
+  @override
+  String get kCityToCitySeatsNotOffered =>
+      'Les trajets par place ne sont pas encore proposés depuis ici.';
+
+  @override
+  String get kCityToCitySeatsCantTakeRoute =>
+      'Vous ne pouvez pas encore faire ce trajet.';
+
+  @override
+  String kCityToCitySeatsEarnLine(String seats, String price, String total) {
+    return '$seats x $price = $total';
+  }
+
+  @override
+  String get kCityToCitySeatsCommissionOff =>
+      'La commission City to City est déduite de ce que paient les passagers.';
+
+  @override
+  String kCityToCitySeatsYouKeep(String amount, String pct) {
+    return 'Vous gardez $amount après la commission City to City de $pct %.';
+  }
+
+  @override
+  String kCityToCitySeatsPostOne(String seats) {
+    return 'Publier le trajet avec $seats place';
+  }
+
+  @override
+  String kCityToCitySeatsPostMany(String seats) {
+    return 'Publier le trajet avec $seats places';
+  }
+
+  @override
+  String kCityToCitySeatsPostTrips(String button, String trips) {
+    return '$button ($trips trajets)';
+  }
+
+  @override
+  String get kCityToCitySeatsStatusPosted => 'Publié';
+
+  @override
+  String get kCityToCitySeatsStatusOnTrip => 'En trajet';
+
+  @override
+  String get kCityToCitySeatsStatusDone => 'Terminé';
+
+  @override
+  String get kCityToCitySeatsStatusCancelled => 'Annulé';
+
+  @override
+  String kCityToCitySeatsRoute(String from, String to) {
+    return '$from – $to';
+  }
+
+  @override
+  String kCityToCitySeatsSizeParcel(String size) {
+    return 'colis $size';
+  }
+
+  @override
+  String kCityToCitySeatsSeatsOne(String count) {
+    return '$count place';
+  }
+
+  @override
+  String kCityToCitySeatsSeatsMany(String count) {
+    return '$count places';
+  }
+
+  @override
+  String kCityToCitySeatsDoorPickup(String clock, String place) {
+    return '${clock}Domicile : $place';
+  }
+
+  @override
+  String kCityToCitySeatsDoorPickupKm(String clock, String place, String km) {
+    return '${clock}Domicile : $place, à $km km';
+  }
+
+  @override
+  String kCityToCitySeatsPayCash(String amount) {
+    return '$amount, en espèces';
+  }
+
+  @override
+  String kCityToCitySeatsPayPaidInApp(String amount) {
+    return '$amount, payé dans l\'app';
+  }
+
+  @override
+  String kCityToCitySeatsPayRefunded(String amount) {
+    return '$amount, remboursé';
+  }
+
+  @override
+  String kCityToCitySeatsPayAfterTrip(String amount) {
+    return '$amount, dans l\'app après le trajet';
+  }
+
+  @override
+  String get kCityToCitySeatsNameEach =>
+      'Nommez chaque passager, un par place.';
+
+  @override
+  String get kCityToCitySeatsTagWomenOnly => 'Femmes uniquement';
+
+  @override
+  String get kCityToCitySeatsTagInstant => 'Instantané';
+
+  @override
+  String get kCityToCitySeatsTagDriverApproves => 'Validation du chauffeur';
+
+  @override
+  String get kCityToCitySeatsTagDoorPickup => 'Prise en charge à domicile';
+
+  @override
+  String get kCityToCitySeatsTagTakesParcels => 'Accepte les colis';
+
+  @override
+  String get kCityToCitySeatsFull => 'complet';
+
+  @override
+  String kCityToCitySeatsLeftOne(String count) {
+    return '$count place restante';
+  }
+
+  @override
+  String kCityToCitySeatsLeftMany(String count) {
+    return '$count places restantes';
+  }
+
+  @override
+  String get kCityToCitySeatsJoinInstant =>
+      'Instantané : réservé dès que vous touchez';
+
+  @override
+  String kCityToCitySeatsJoinApproveOne(String hours) {
+    return 'Le chauffeur valide : réponse sous $hours heure';
+  }
+
+  @override
+  String kCityToCitySeatsJoinApproveMany(String hours) {
+    return 'Le chauffeur valide : réponse sous $hours heures';
+  }
+
+  @override
+  String kCityToCitySeatsSendParcel(String total) {
+    return 'Envoyer le colis · $total';
+  }
+
+  @override
+  String kCityToCitySeatsRequestParcel(String total) {
+    return 'Demander de la place pour un colis · $total';
+  }
+
+  @override
+  String kCityToCitySeatsBookOne(String seats, String total) {
+    return 'Réserver $seats place · $total';
+  }
+
+  @override
+  String kCityToCitySeatsBookMany(String seats, String total) {
+    return 'Réserver $seats places · $total';
+  }
+
+  @override
+  String kCityToCitySeatsRequestOne(String seats, String total) {
+    return 'Demander $seats place · $total';
+  }
+
+  @override
+  String kCityToCitySeatsRequestMany(String seats, String total) {
+    return 'Demander $seats places · $total';
+  }
+
+  @override
+  String get kCityToCitySeatsWholeCar => 'voiture entière';
+
+  @override
+  String get kCityToCitySeatsParcel => 'colis';
+
+  @override
+  String get kCityToCitySeatsFareBack => 'Le montant retenu vous a été rendu.';
+
+  @override
+  String get kCityToCitySeatsDeclined => 'Le chauffeur a refusé cette demande.';
+
+  @override
+  String get kCityToCitySeatsExpired =>
+      'Le chauffeur n\'a pas répondu à temps.';
+
+  @override
+  String get kCityToCitySeatsDriverCancelled =>
+      'Le chauffeur a annulé ce trajet.';
+
+  @override
+  String kCityToCitySeatsDoorNote(String km, String extra) {
+    return 'Prise en charge à domicile · à $km km du trajet · + $extra';
+  }
+
+  @override
+  String get kDocAuthenticityIdDocument => 'Pièce d\'identité';
+
+  @override
+  String get kDocAuthenticityDriverPermit => 'Permis de chauffeur';
+
+  @override
+  String get kDocAuthenticityCompanyRegistration =>
+      'Immatriculation de l\'entreprise (SSM)';
+
+  @override
+  String get kDocAuthenticityVehicleGrant =>
+      'Certificat d\'immatriculation (VOC)';
+
+  @override
+  String get kDocAuthenticityAuthorisationLetter => 'Lettre d\'autorisation';
+
+  @override
+  String get kDocAuthenticityHireAgreement => 'Contrat de location';
+
+  @override
+  String get kDocAuthenticityVehiclePhoto => 'Photo du véhicule';
+
+  @override
+  String get kDocAuthenticityDocument => 'Document';
+
+  @override
+  String get kDocDetectPointCamera =>
+      'Visez toute la page avec l\'appareil photo';
+
+  @override
+  String get kDocDetectMoveCloser => 'Rapprochez-vous';
+
+  @override
+  String get kDocDetectMoveBack =>
+      'Reculez pour que toute la page tienne dans le cadre';
+
+  @override
+  String get kDocDetectKeepMiddle => 'Gardez la page au centre du cadre';
+
+  @override
+  String get kDocDetectHoldSteady => 'Ne bougez plus';
+
+  @override
+  String get kDocDetectPageFound => 'Page détectée. Prenez la photo';
+
+  @override
+  String get kDocumentTextPassport => 'Passeport';
+
+  @override
+  String get kDocumentTextLicence => 'Permis';
+
+  @override
+  String get kDocumentTextMykadHint => 'Citoyens malaisiens.';
+
+  @override
+  String get kDocumentTextMyprHint => 'Résidents permanents (carte rouge).';
+
+  @override
+  String get kDocumentTextPassportHint => 'Tous les autres.';
+
+  @override
+  String get kDocumentTextLicenceHint =>
+      'Un permis de conduire avec votre photo.';
+
+  @override
+  String get kDocumentTextPhotoPage => 'Page photo';
+
+  @override
+  String get kDocumentTextVisaPass => 'Visa / permis de travail';
+
+  @override
+  String get kDocumentTextFront => 'Recto';
+
+  @override
+  String get kDocumentTextBack => 'Verso';
+
+  @override
+  String kDocumentTextDriverSt(String n) {
+    return '${n}er chauffeur';
+  }
+
+  @override
+  String kDocumentTextDriverNd(String n) {
+    return '${n}e chauffeur';
+  }
+
+  @override
+  String kDocumentTextDriverRd(String n) {
+    return '${n}e chauffeur';
+  }
+
+  @override
+  String kDocumentTextDriverTh(String n) {
+    return '${n}e chauffeur';
+  }
+
+  @override
+  String get kImageShareSavedDownloads =>
+      'Image enregistrée dans vos téléchargements';
+
+  @override
+  String get kImageShareSaved => 'Image enregistrée';
+
+  @override
+  String kImageShareSavedTo(String path) {
+    return 'Image enregistrée dans $path';
+  }
+
+  @override
+  String get kImageShareFailed =>
+      'Impossible d\'enregistrer l\'image. Essayez plutôt Partager.';
+
+  @override
+  String get kMyRideOnline => 'En ligne';
+
+  @override
+  String get kMyRideSeenLastHour => 'Vu dans l\'heure';
+
+  @override
+  String get kMyRideSeenToday => 'Vu aujourd\'hui';
+
+  @override
+  String get kMyRideAway => 'Absent';
+
+  @override
+  String get kMyRideInvalidCode =>
+      'Ce n\'est pas un code My Ride. Les codes comportent 8 lettres et chiffres.';
+
+  @override
+  String get kMyRideNotFound =>
+      'Aucun chauffeur n\'a ce code. Vérifiez-le avec votre chauffeur.';
+
+  @override
+  String get kMyRideOwnCode => 'C\'est votre propre code.';
+
+  @override
+  String get kMyRideUnavailable =>
+      'Ce chauffeur ne peut pas être ajouté pour le moment.';
+
+  @override
+  String get kMyRideRateLimited =>
+      'Trop de codes essayés. Patientez un moment et réessayez.';
+
+  @override
+  String get kMyRideNoProfile =>
+      'Terminez d\'abord la configuration de votre compte.';
+
+  @override
+  String get kMyRideExpiredCode =>
+      'Ce code GET.me a expiré. Demandez au chauffeur son code actuel.';
+
+  @override
+  String get kMyRideWrongCode =>
+      'Ce n\'est pas le code GET.me d\'un chauffeur.';
+
+  @override
+  String get kMyRideAddFailed =>
+      'Impossible d\'ajouter le chauffeur. Veuillez réessayer.';
+
+  @override
+  String kMyRideLimitReached(String max) {
+    return 'Vous avez déjà $max chauffeurs favoris. Retirez-en un pour en ajouter un autre.';
+  }
+
+  @override
+  String get kMygigDeliverySmall => 'Petit';
+
+  @override
+  String get kMygigDeliveryMedium => 'Moyen';
+
+  @override
+  String get kMygigDeliveryLarge => 'Grand';
+
+  @override
+  String get kMygigDeliveryBulky => 'Volumineux';
+
+  @override
+  String get kMygigDeliverySmallHint =>
+      'Enveloppe ou petite boîte, jusqu\'à 5 kg';
+
+  @override
+  String get kMygigDeliveryMediumHint => 'Boîte à chaussures, jusqu\'à 10 kg';
+
+  @override
+  String get kMygigDeliveryLargeHint => 'Carton, jusqu\'à 30 kg';
+
+  @override
+  String get kMygigDeliveryBulkyHint =>
+      'Meubles, électroménager, jusqu\'à 300 kg';
+
+  @override
+  String get kMygigDeliveryMotorbike => 'Moto';
+
+  @override
+  String get kMygigDeliveryCar => 'Voiture';
+
+  @override
+  String get kMygigDeliveryVan => 'Camionnette';
+
+  @override
+  String get kMygigDeliveryNotOffered => 'non proposé';
+
+  @override
+  String kMygigDeliveryNeedsA(String vehicle) {
+    return 'nécessite : $vehicle';
+  }
+
+  @override
+  String kMygigDeliveryNeedsAOr(String vehicles, String last) {
+    return 'nécessite : $vehicles ou $last';
+  }
+
+  @override
+  String get kMygigDeliveryOr => ' ou ';
+
+  @override
+  String kMygigDeliveryLineDelivery(String vehicle, String km) {
+    return 'Livraison · $vehicle · $km km';
+  }
+
+  @override
+  String kMygigDeliveryLineDeliveryDrops(
+    String vehicle,
+    String km,
+    String drops,
+  ) {
+    return 'Livraison · $vehicle · $km km · $drops dépôts';
+  }
+
+  @override
+  String kMygigDeliveryLineSize(String size) {
+    return 'Taille · $size';
+  }
+
+  @override
+  String kMygigDeliveryLineWeight(String freeKg, String kg) {
+    return 'Poids au-delà de $freeKg kg · $kg kg';
+  }
+
+  @override
+  String get kMygigDeliveryLineFragile => 'Manipulation fragile';
+
+  @override
+  String kMygigDeliveryLineExtraDrops(String count) {
+    return 'Dépôts supplémentaires · $count';
+  }
+
+  @override
+  String get kMygigDeliveryLineCover => 'Protection';
+
+  @override
+  String kMygigDeliveryLineCoverAbove(String pct, String amount) {
+    return 'Protection · $pct % au-delà de $amount';
+  }
+
+  @override
+  String get kMygigDeliveryLineRounded => 'Arrondi';
+
+  @override
+  String get kMygigDeliveryChooseWhat => 'Choisissez ce qui est envoyé.';
+
+  @override
+  String get kMygigDeliveryTakePhoto => 'Prenez une photo de l\'article.';
+
+  @override
+  String get kMygigDeliveryNoProhibited =>
+      'L\'expéditeur doit confirmer qu\'il n\'y a aucun article interdit.';
+
+  @override
+  String get kMygigDeliverySenderPhone =>
+      'Saisissez le téléphone de l\'expéditeur.';
+
+  @override
+  String get kMygigDeliveryFinishSenderPhone =>
+      'Complétez le numéro de l\'expéditeur, ou effacez-le.';
+
+  @override
+  String get kMygigDeliveryBlockedNumber => 'Vous avez bloqué ce numéro.';
+
+  @override
+  String get kMygigDeliveryNoRecipientPays =>
+      'Vous n\'acceptez pas le paiement par le destinataire (Paramètres de livraison).';
+
+  @override
+  String get kMygigDeliveryRecipientPaysOff =>
+      'get.ride a désactivé le paiement par le destinataire.';
+
+  @override
+  String get kMygigDeliveryBusinessPays =>
+      'Un compte entreprise paie lui-même la livraison.';
+
+  @override
+  String get kMygigDeliveryNoCod =>
+      'Vous n\'acceptez pas le paiement à la livraison (Paramètres de livraison).';
+
+  @override
+  String get kMygigDeliveryCodOff =>
+      'get.ride a désactivé le paiement à la livraison ici.';
+
+  @override
+  String get kMygigDeliveryWorkingOut => 'Calcul du prix…';
+
+  @override
+  String get kMygigDeliveryCodAmount =>
+      'Saisissez le montant à encaisser, ou désactivez le paiement à la livraison.';
+
+  @override
+  String get kMygigDeliveryDepositPhone =>
+      'Un expéditeur sans paiement dans l\'app verse un dépôt remboursable par lien : saisissez son téléphone.';
+
+  @override
+  String get kMygigDeliveryChooseWay =>
+      'Choisissez comment l\'expéditeur accepte.';
+
+  @override
+  String get kMygigDeliveryCheckSeal =>
+      'Vérifiez que l\'article correspond et inscrivez-y d\'abord le code du scellé.';
+
+  @override
+  String get kMygigDeliveryCollectFirst => 'Encaissez d\'abord le paiement.';
+
+  @override
+  String get kMygigDeliveryHandoverPhoto => 'Prenez la photo de remise.';
+
+  @override
+  String get kMygigDeliveryCodeOrPhoto =>
+      'Saisissez le code de livraison, ou remettez-le à quelqu\'un d\'autre avec une photo.';
+
+  @override
+  String get kMygigDeliveryEnterCode => 'Saisissez le code de livraison.';
+
+  @override
+  String kMygigDeliveryNoType(String type) {
+    return 'Vous n\'acceptez pas : $type (Paramètres de livraison).';
+  }
+
+  @override
+  String kMygigDeliveryCantCarry(String vehicle) {
+    return 'Votre véhicule ($vehicle) ne peut pas transporter cette taille.';
+  }
+
+  @override
+  String kMygigDeliveryTooHeavy(String vehicle, String kg) {
+    return 'Trop lourd pour votre véhicule ($vehicle) (jusqu\'à $kg kg).';
+  }
+
+  @override
+  String kMygigDeliveryValueOver(String amount) {
+    return 'La valeur déclarée dépasse la limite de $amount.';
+  }
+
+  @override
+  String get kMygigDeliverySenderNameNotRegistered =>
+      'Saisissez le nom de l\'expéditeur : ce numéro n\'est pas enregistré.';
+
+  @override
+  String get kMygigDeliverySenderName => 'Saisissez le nom de l\'expéditeur.';
+
+  @override
+  String kMygigDeliveryChooseDrop(String n) {
+    return 'Choisissez le dépôt$n.';
+  }
+
+  @override
+  String kMygigDeliveryRecipientPhone(String n) {
+    return 'Saisissez le téléphone du destinataire pour le dépôt$n.';
+  }
+
+  @override
+  String kMygigDeliveryBlockedDrop(String n) {
+    return 'Vous avez bloqué le numéro du dépôt$n.';
+  }
+
+  @override
+  String kMygigDeliveryRecipientName(String n) {
+    return 'Saisissez le nom du destinataire pour le dépôt$n.';
+  }
+
+  @override
+  String get kMygigDeliveryCodRegistered =>
+      'Le paiement à la livraison nécessite un expéditeur inscrit : l\'argent va sur son GET.wallet. Rien ne peut être versé à quelqu\'un sans l\'app.';
+
+  @override
+  String kMygigDeliveryCodMax(String amount) {
+    return 'Le paiement à la livraison va jusqu\'à $amount.';
+  }
+
+  @override
+  String kMygigDeliveryDeposit(
+    String total,
+    String ret,
+    String waitMin,
+    String wait,
+    String fee,
+  ) {
+    return 'Pas de compte dans l\'app à débiter plus tard : un dépôt remboursable de $total est payé par lien quand l\'expéditeur accepte : retour jusqu\'à $ret, attente jusqu\'à $waitMin min $wait, et des frais de garantie de $fee non remboursés. Le reste est remboursé dès qu\'il n\'est plus nécessaire.';
+  }
+
+  @override
+  String kMygigDeliveryDepositFare(
+    String total,
+    String ret,
+    String waitMin,
+    String wait,
+    String fare,
+    String fee,
+  ) {
+    return 'Pas de compte dans l\'app à débiter plus tard : une caution remboursable de $total est payé par lien quand l\'expéditeur accepte : retour jusqu\'à $ret, attente jusqu\'à $waitMin min $wait, le tarif de livraison $fare au cas où le destinataire ne paie pas, et des frais de garantie de $fee non remboursés. Le reste est remboursé dès qu\'il n\'est plus nécessaire.';
+  }
+
+  @override
+  String kMygigDeliveryFailed(String most) {
+    return 'Personne sur place ou refus : vous payez $most au maximum.';
+  }
+
+  @override
+  String kMygigDeliveryFailedDeposit(String most, String deposit) {
+    return 'Personne sur place ou refus : vous payez $most au maximum, pris sur le dépôt de $deposit payé maintenant et remboursé à la livraison.';
+  }
+
+  @override
+  String kMygigDeliveryFailedInApp(String most, String payName) {
+    return 'Personne sur place ou refus : vous payez $most au maximum, via $payName seulement si cela arrive.';
+  }
+
+  @override
+  String get kMygigDeliveryAskedRecipientThey =>
+      'Si le destinataire demande le renvoi : il paie d\'abord le tarif du retour. Vous devrez confirmer tout retour.';
+
+  @override
+  String get kMygigDeliveryAskedRecipientYou =>
+      'Si le destinataire demande le renvoi : vous payez d\'abord le tarif du retour. Vous devrez confirmer tout retour.';
+
+  @override
+  String get kMygigDeliveryAskedARecipientThey =>
+      'Si un destinataire demande le renvoi : il paie d\'abord le tarif du retour. Vous devrez confirmer tout retour.';
+
+  @override
+  String get kMygigDeliveryAskedARecipientYou =>
+      'Si un destinataire demande le renvoi : vous payez d\'abord le tarif du retour. Vous devrez confirmer tout retour.';
+
+  @override
+  String kMygigDeliveryAcceptPay(String amount) {
+    return 'Accepter et payer $amount';
+  }
+
+  @override
+  String kMygigDeliveryAccept(String amount) {
+    return 'Accepter · $amount';
+  }
+
+  @override
+  String get kMygigDeliveryCodeGiven => 'Code de livraison donné';
+
+  @override
+  String get kMygigDeliveryHandedRecipient =>
+      'Remis au destinataire, avec une photo';
+
+  @override
+  String kMygigDeliveryHandedTo(String name) {
+    return 'Remis à $name, avec une photo';
+  }
+
+  @override
+  String kMygigDeliveryReturnFee(String amount) {
+    return 'Frais de retour $amount';
+  }
+
+  @override
+  String kMygigDeliveryChargedTo(String payName) {
+    return 'Débité sur $payName au retour';
+  }
+
+  @override
+  String get kMygigDeliveryFromReturnDeposit =>
+      'Sur le dépôt de retour de l\'expéditeur';
+
+  @override
+  String kMygigDeliveryPays(String name, String amount) {
+    return '$name paie $amount';
+  }
+
+  @override
+  String get kMygigDeliveryPaidAcknowledged => 'Payé et confirmé';
+
+  @override
+  String get kMygigDeliveryWaitingAcceptPay =>
+      'En attente d\'acceptation et de paiement';
+
+  @override
+  String kMygigDeliveryPaysByLink(String name, String amount) {
+    return '$name paie $amount par lien';
+  }
+
+  @override
+  String get kMygigDeliveryPaidOnLink => 'Payé via le lien';
+
+  @override
+  String get kMygigDeliveryWaitingPayment => 'En attente du paiement';
+
+  @override
+  String kMygigDeliveryPaysInCash(String name, String amount) {
+    return '$name paie $amount en espèces';
+  }
+
+  @override
+  String get kMygigDeliveryYouConfirmed => 'Vous l\'avez confirmé';
+
+  @override
+  String get kMygigDeliveryConfirmWhenHave => 'Confirmez quand vous l\'avez';
+
+  @override
+  String kMygigDeliveryConfirmedOnLink(String name) {
+    return '$name l\'a confirmé via le lien';
+  }
+
+  @override
+  String kMygigDeliveryWaitingConfirmLink(String name) {
+    return 'en attente de la confirmation de $name via le lien';
+  }
+
+  @override
+  String get kMygigDeliveryPhotoNow => 'Photo de l\'article maintenant';
+
+  @override
+  String get kMygigDeliverySavedWithReturn => 'Enregistrée avec le retour';
+
+  @override
+  String get kMygigDeliveryShowsCondition => 'Montre son état avant le retour';
+
+  @override
+  String kMygigDeliveryAcknowledges(String name) {
+    return '$name confirme';
+  }
+
+  @override
+  String get kMygigDeliveryKnowsComing =>
+      'Il sait qu\'il arrive et a le code de retour';
+
+  @override
+  String get kMygigDeliveryAskedInApp => 'Demandé dans son app';
+
+  @override
+  String get kMygigDeliveryAskedOnLink => 'Demandé via un lien WhatsApp / SMS';
+
+  @override
+  String get kMygigDeliveryTakePhotoFirst =>
+      'Prenez d\'abord une photo de l\'article.';
+
+  @override
+  String kMygigDeliveryTakePhotosFirst(String count) {
+    return 'Prenez d\'abord $count photos de l\'article.';
+  }
+
+  @override
+  String kMygigDeliverySenderPaysLinkFirst(String amount) {
+    return 'L\'expéditeur paie d\'abord $amount par lien.';
+  }
+
+  @override
+  String kMygigDeliveryCollectCashFirst(String amount) {
+    return 'Encaissez d\'abord $amount en espèces auprès de l\'expéditeur.';
+  }
+
+  @override
+  String kMygigDeliveryWaitRecipient(String min, String name) {
+    return 'Attente après $min min : ajoutée à ce que paie $name.';
+  }
+
+  @override
+  String kMygigDeliveryWaitInApp(String min, String payName) {
+    return 'Attente après $min min : débitée sur $payName.';
+  }
+
+  @override
+  String kMygigDeliveryWaitDeposit(String min) {
+    return 'Attente après $min min : payée sur le dépôt de l\'expéditeur. Une fois épuisé, lancez un retour : vous n\'attendez jamais sans être payé.';
+  }
+
+  @override
+  String kMygigDeliveryWaitDepositLeft(String min, String left) {
+    return 'Attente après $min min : payée sur le dépôt de l\'expéditeur ($left restants). Une fois épuisé, lancez un retour : vous n\'attendez jamais sans être payé.';
+  }
+
+  @override
+  String get kPartnerRemoteActionGoOnline =>
+      'L\'assistance vous a demandé de passer en ligne';
+
+  @override
+  String get kPartnerRemoteActionGoOffline =>
+      'L\'assistance vous a demandé de passer hors ligne';
+
+  @override
+  String get kPartnerRemoteActionUseVehicle =>
+      'L\'assistance vous a demandé d\'utiliser un véhicule';
+
+  @override
+  String get kPartnerRemoteActionHandBack =>
+      'L\'assistance vous a demandé de rendre votre véhicule';
+
+  @override
+  String get kPartnerStatusActive => 'Actif';
+
+  @override
+  String get kPartnerStatusBlockedTitle => 'Compte bloqué';
+
+  @override
+  String get kPartnerStatusBlockedMessage =>
+      'Votre compte partenaire a été bloqué, vous ne pouvez donc pas accepter de missions. Contactez l\'assistance si vous pensez qu\'il s\'agit d\'une erreur.';
+
+  @override
+  String get kPartnerStatusRejectedTitle => 'Candidature non approuvée';
+
+  @override
+  String get kPartnerStatusRejectedMessage =>
+      'Un administrateur n\'a pas pu approuver votre candidature. Corrigez ce qu\'il a signalé, puis renvoyez-la pour vérification.';
+
+  @override
+  String get kPartnerStatusChangesTitle => 'Modifications nécessaires';
+
+  @override
+  String get kPartnerStatusChangesMessage =>
+      'Un administrateur a vérifié votre candidature. Touchez une ligne marquée ci-dessous pour voir pourquoi et la corriger.';
+
+  @override
+  String get kPartnerStatusIncompleteTitle =>
+      'Terminez votre candidature de partenaire';
+
+  @override
+  String get kPartnerStatusIncompleteMessage =>
+      'Il manque encore quelques étapes avant qu\'un administrateur puisse vérifier votre compte.';
+
+  @override
+  String get kPartnerStatusDocsTitle => 'Documents requis';
+
+  @override
+  String get kPartnerStatusDocsMessage =>
+      'Un administrateur a besoin que certains de vos documents soient mis à jour avant d\'approuver votre compte. Vérifiez vos documents et téléversez ceux qui sont refusés ou expirés.';
+
+  @override
+  String get kPartnerStatusWaitingTitle => 'En attente d\'approbation';
+
+  @override
+  String get kPartnerStatusWaitingMessage =>
+      'Votre candidature est en cours de vérification par un administrateur. Vous pourrez accepter des missions ici une fois votre compte approuvé.';
+
+  @override
+  String get kPartnerStatusResubmittedMessage =>
+      'Vous avez renvoyé votre candidature pour vérification. Vous pourrez accepter des missions ici une fois qu\'un administrateur l\'aura approuvée.';
+
+  @override
+  String get kPermissionAskLocationOffPhone =>
+      'La localisation est désactivée sur ce téléphone';
+
+  @override
+  String get kPermissionAskLocationOffTitle =>
+      'La localisation est désactivée pour GET.ride';
+
+  @override
+  String get kPermissionAskNotificationsOffTitle =>
+      'Les notifications sont désactivées pour GET.ride';
+
+  @override
+  String get kPermissionAskServiceOff =>
+      'La localisation de votre téléphone est désactivée, GET.ride ne peut donc pas trouver votre point de prise en charge. Ouvrez les paramètres de localisation et activez-la.';
+
+  @override
+  String get kPermissionAskWebLocation =>
+      'Votre navigateur bloque la localisation pour ce site. Touchez l\'icône du cadenas à côté de l\'adresse, réglez Position sur Autoriser, puis rechargez la page.';
+
+  @override
+  String get kPermissionAskWebNotifications =>
+      'Votre navigateur bloque les notifications pour ce site. Touchez l\'icône du cadenas à côté de l\'adresse, réglez Notifications sur Autoriser, puis rechargez la page.';
+
+  @override
+  String get kPermissionAskLocationIos =>
+      'La localisation est désactivée pour GET.ride. Ouvrez Réglages > Position et choisissez « Lorsque l\'app est active ».';
+
+  @override
+  String get kPermissionAskLocationAndroid =>
+      'La localisation est désactivée pour GET.ride. Ouvrez Paramètres > Autorisations > Position et choisissez « Autoriser seulement si l\'appli est en cours d\'utilisation ».';
+
+  @override
+  String get kPermissionAskNotificationsIos =>
+      'Les notifications sont désactivées pour GET.ride. Ouvrez Réglages > Notifications et activez « Autoriser les notifications ».';
+
+  @override
+  String get kPermissionAskNotificationsAndroid =>
+      'Les notifications sont désactivées pour GET.ride. Ouvrez Paramètres > Notifications et activez « Toutes les notifications GET.ride ».';
+
+  @override
+  String get kPermissionAskHintWeb =>
+      'Bloqué par votre navigateur : utilisez l\'icône du cadenas à côté de l\'adresse.';
+
+  @override
+  String get kPermissionAskHintLocation =>
+      'Refusé auparavant, votre téléphone ne demandera plus. Autorisez-la dans Paramètres.';
+
+  @override
+  String get kPermissionAskHintNotifications =>
+      'Refusées auparavant, votre téléphone ne demandera plus. Activez-les dans Paramètres.';
+
+  @override
+  String get kPickupSlotsToday => 'Aujourd\'hui';
+
+  @override
+  String get kPrintersNameTooLong =>
+      'Le nom doit comporter 60 caractères au maximum.';
+
+  @override
+  String get kPrintersEnterIp => 'Saisissez l\'adresse IP de l\'imprimante.';
+
+  @override
+  String get kPrintersValidHost =>
+      'Saisissez une adresse IP ou un nom d\'hôte valide.';
+
+  @override
+  String get kPrintersPort =>
+      'Le port doit être un nombre entier entre 1 et 65535.';
+
+  @override
+  String get kPrintersPickScan => 'Choisissez l\'imprimante dans la recherche.';
+
+  @override
+  String get kPrintersPickPaired =>
+      'Choisissez l\'imprimante parmi les appareils associés.';
+
+  @override
+  String get kPrintersIsReader =>
+      'Cet appareil est votre lecteur OBD-II, pas une imprimante. Choisissez plutôt l\'imprimante.';
+
+  @override
+  String get kPrintersBrowser =>
+      'Un navigateur ne peut pas imprimer sur une imprimante de reçus. Utilisez l\'app sur téléphone.';
+
+  @override
+  String get kPrintersIphoneClassic =>
+      'Un iPhone ne communique qu\'avec les imprimantes Bluetooth classiques certifiées Apple MFi. Utilisez une imprimante Bluetooth LE ou Wi-Fi.';
+
+  @override
+  String get kPrintersClassicAndroidOnly =>
+      'Les imprimantes Bluetooth classiques fonctionnent depuis l\'app sur téléphone Android. Utilisez ici une imprimante Bluetooth LE ou Wi-Fi.';
+
+  @override
+  String kPrintersNotSupported(String label) {
+    return 'Les imprimantes $label ne sont pas prises en charge.';
+  }
+
+  @override
+  String get kPrintersNotBonded =>
+      'Associez d\'abord l\'imprimante dans les paramètres Bluetooth d\'Android, puis choisissez-la à nouveau ici.';
+
+  @override
+  String get kPrintersBluetoothOff =>
+      'Le Bluetooth est désactivé. Activez-le pour imprimer.';
+
+  @override
+  String get kPrintersPermission =>
+      'GET.ride n\'est pas autorisé à utiliser le Bluetooth. Autorisez « Appareils à proximité » dans les paramètres du téléphone pour cette app.';
+
+  @override
+  String get kPrintersNoBluetooth => 'Ce téléphone n\'a pas de Bluetooth.';
+
+  @override
+  String kPrintersOutOfRange(String name) {
+    return '$name est éteinte ou hors de portée. Allumez-la, gardez-la près de ce téléphone et vérifiez qu\'aucun autre téléphone n\'y est connecté.';
+  }
+
+  @override
+  String kPrintersDropped(String name) {
+    return 'La connexion à $name a été interrompue pendant l\'impression. Vérifiez l\'imprimante et réessayez.';
+  }
+
+  @override
+  String kPrintersCouldNotPrint(String name) {
+    return 'Impossible d\'imprimer sur $name.';
+  }
+
+  @override
+  String kPrintersCouldNotPrintWhy(String name, String message) {
+    return 'Impossible d\'imprimer sur $name : $message.';
+  }
+
+  @override
+  String get kServerTimeoutMessage =>
+      'Le serveur met trop de temps à répondre. Veuillez réessayer.';
+
+  @override
+  String get kServerTimeoutUnconfirmed =>
+      'Le serveur n\'a pas confirmé à temps. L\'opération a peut-être abouti : vérifiez l\'historique de votre portefeuille avant de réessayer.';
+
+  @override
+  String get kRideShareLooking => 'Recherche d\'un chauffeur';
+
+  @override
+  String get kRideShareDriverOnWay =>
+      'Le chauffeur est en route vers le point de prise en charge';
+
+  @override
+  String kRideShareNamedDriverOnWay(String driver) {
+    return '$driver est en route vers le point de prise en charge';
+  }
+
+  @override
+  String get kRideShareDriverArrived =>
+      'Le chauffeur est arrivé au point de prise en charge';
+
+  @override
+  String kRideShareNamedDriverArrived(String driver) {
+    return '$driver est arrivé au point de prise en charge';
+  }
+
+  @override
+  String kRideShareOnTrip(String passenger, String drop) {
+    return '$passenger est en route vers $drop';
+  }
+
+  @override
+  String kRideShareArrived(String passenger, String drop) {
+    return '$passenger est arrivé à $drop';
+  }
+
+  @override
+  String get kRideShareCancelled => 'Cette course a été annulée';
+
+  @override
+  String get kRideShareExpired =>
+      'Aucun chauffeur n\'a été trouvé pour cette course';
+
+  @override
+  String get kAccountRepositoryNotSignedIn => 'Non connecté';
+
+  @override
+  String get kAccountRepositorySendPhotoVideo =>
+      'Envoyez une photo ou une vidéo.';
+
+  @override
+  String get kAccountRepositoryNothingRecorded => 'Rien n\'a été enregistré.';
+
+  @override
+  String kVehicleScanSupported(String base) {
+    return 'Paramètres pris en charge $base';
+  }
+
+  @override
+  String get kVehicleScanReading => 'Lecture des paramètres';
+
+  @override
+  String get kVehicleScanMonitors => 'Moniteurs de disponibilité';
+
+  @override
+  String get kVehicleScanIdentity => 'Identité du véhicule';
+
+  @override
+  String kAppBuildsBuild(String build) {
+    return 'Build $build';
+  }
+
+  @override
+  String get kAppBuildsLatestBuild => 'Dernier build';
+
+  @override
+  String kAppBuildsShareText(String build, String platform, String url) {
+    return 'Installez GET.ride $build pour $platform : $url';
+  }
+
+  @override
+  String kAppBuildsNoBuild(String platform) {
+    return 'Aucun build n\'a encore été publié pour $platform.';
+  }
+
+  @override
+  String get kAppBuildsIosStoreSigned =>
+      'Ce build iPhone est signé pour l\'App Store : il peut être téléchargé (pour Transporter), mais pas installé directement. Utilisez TestFlight, ou ajoutez un profil Ad Hoc au workflow de publication.';
+
+  @override
+  String get kAppBuildsIosHint =>
+      'Ouvrez cette page dans Safari sur l\'iPhone et touchez Installer. L\'installation ne fonctionne que sur les iPhone enregistrés dans le profil Ad Hoc.';
+
+  @override
+  String get kAppBuildsAndroidHint =>
+      'Ouvrez cette page sur le téléphone Android et touchez Installer, puis autorisez les installations depuis votre navigateur si on vous le demande. Si GET.ride de Google Play est installée, supprimez-la d\'abord : ce build est signé différemment.';
+
+  @override
+  String get kBusinessAccountsRoleAdmin => 'Admin';
+
+  @override
+  String get kBusinessAccountsRoleBooker => 'Réservateur';
+
+  @override
+  String get kBusinessAccountsRoleRider => 'Passager';
+
+  @override
+  String get kBusinessAccountsRoleAdminHelp =>
+      'Gère les membres, les règles et les factures ; réserve tout ce qui est autorisé';
+
+  @override
+  String get kBusinessAccountsRoleBookerHelp =>
+      'Réserve pour lui-même et pour d\'autres';
+
+  @override
+  String get kBusinessAccountsRoleRiderHelp =>
+      'Réserve des courses pour lui-même';
+
+  @override
+  String get kBusinessAccountsPickDifferentHours =>
+      'Choisissez des heures différentes pour le début et la fin.';
+
+  @override
+  String get kBusinessAccountsNoLimit => 'Aucune limite';
+
+  @override
+  String kBusinessAccountsPerMonth(String amount) {
+    return '$amount / mois';
+  }
+
+  @override
+  String kBusinessAccountsDefaultLimit(String limit) {
+    return 'Par défaut ($limit)';
+  }
+
+  @override
+  String kBusinessAccountsAmountSoFar(String amount) {
+    return '$amount (à ce jour)';
+  }
+
+  @override
+  String kBusinessAccountsTripsOne(String count) {
+    return '$count course';
+  }
+
+  @override
+  String kBusinessAccountsTripsMany(String count) {
+    return '$count courses';
+  }
+
+  @override
+  String kBusinessAccountsDeliveriesOne(String count) {
+    return '$count livraison';
+  }
+
+  @override
+  String kBusinessAccountsDeliveriesMany(String count) {
+    return '$count livraisons';
+  }
+
+  @override
+  String kBusinessAccountsPrepaidWallet(String balance) {
+    return 'Portefeuille prépayé $balance';
+  }
+
+  @override
+  String kBusinessAccountsDueInDays(String days) {
+    return 'À régler sous $days jours';
+  }
+
+  @override
+  String get kCityRideExtrasYourDriver => 'votre chauffeur';
+
+  @override
+  String get kCityRideExtrasAllToYourDriver => 'Tout va à votre chauffeur.';
+
+  @override
+  String kCityRideExtrasAllToName(String name) {
+    return 'Tout va à $name.';
+  }
+
+  @override
+  String kCityRideExtrasYourDriverGetsPct(String percent) {
+    return 'Votre chauffeur en reçoit $percent %.';
+  }
+
+  @override
+  String kCityRideExtrasNameGetsPct(String name, String percent) {
+    return '$name en reçoit $percent %.';
+  }
+
+  @override
+  String kCityRideExtrasTipLaterOne(String days) {
+    return 'Vous pouvez aussi laisser un pourboire depuis le reçu pendant $days jour.';
+  }
+
+  @override
+  String kCityRideExtrasTipLaterMany(String days) {
+    return 'Vous pouvez aussi laisser un pourboire depuis le reçu pendant $days jours.';
+  }
+
+  @override
+  String get kCityRideExtrasTipNoBalance =>
+      'Solde insuffisant pour ce pourboire. Rechargez, ou choisissez l\'autre solde.';
+
+  @override
+  String get kCityRideExtrasTipExpired =>
+      'Le délai pour laisser un pourboire sur cette course est passé.';
+
+  @override
+  String get kCityRideExtrasTipAmount =>
+      'Ce montant ne peut pas être donné en pourboire ici.';
+
+  @override
+  String get kCityRideExtrasTipOff =>
+      'Les pourboires ne sont pas acceptés ici.';
+
+  @override
+  String get kCityRideExtrasTipOwnTrip =>
+      'Vous ne pouvez pas laisser de pourboire sur votre propre course.';
+
+  @override
+  String get kCityRideExtrasCoinUnavailable =>
+      'GET.coin ne peut pas être utilisé pour le moment.';
+
+  @override
+  String get kCityRideExtrasTipFailed =>
+      'Le pourboire n\'est pas passé. Veuillez réessayer.';
+
+  @override
+  String kCityRideExtrasWaitingRuleOne(
+    String free,
+    String perMinute,
+    String cap,
+  ) {
+    return 'Attente : la première $free minute après l\'arrivée de votre chauffeur est gratuite, puis $perMinute la minute (jusqu\'à $cap). Les courses programmées comptent à partir de l\'heure réservée.';
+  }
+
+  @override
+  String kCityRideExtrasWaitingRuleMany(
+    String free,
+    String perMinute,
+    String cap,
+  ) {
+    return 'Attente : les $free premières minutes après l\'arrivée de votre chauffeur sont gratuites, puis $perMinute la minute (jusqu\'à $cap). Les courses programmées comptent à partir de l\'heure réservée.';
+  }
+
+  @override
+  String get kCityRideExtrasWaitingStartsAtBooked =>
+      'L\'attente commence à l\'heure réservée';
+
+  @override
+  String get kCityRideExtrasWaitingCapped => 'Frais d\'attente (au maximum)';
+
+  @override
+  String get kCityRideExtrasWaitingRunning => 'Frais d\'attente en cours';
+
+  @override
+  String get kCityRideExtrasFreeWaiting => 'Attente gratuite';
+
+  @override
+  String kCityRideExtrasFreeLeft(String time) {
+    return 'Encore $time gratuites';
+  }
+
+  @override
+  String kCityRideExtrasWaitedNote(
+    String minutes,
+    String free,
+    String perMinute,
+    String cap,
+  ) {
+    return 'Attente de $minutes min. $free min gratuites, puis $perMinute la minute, jusqu\'à $cap.';
+  }
+
+  @override
+  String get kCityRideExtrasTooFarToArrive =>
+      'Vous êtes trop loin du point de prise en charge pour toucher Arrivé. Rapprochez-vous d\'abord.';
+
+  @override
+  String get kCityRideExtrasLuggageFree => 'Gratuit';
+
+  @override
+  String kCityRideExtrasLuggageFreeThen(String free, String price) {
+    return '$free gratuits, puis $price par bagage';
+  }
+
+  @override
+  String kCityRideExtrasLuggagePerBag(String price) {
+    return '$price par bagage';
+  }
+
+  @override
+  String kCityRideExtrasBagsOne(String count) {
+    return '$count bagage';
+  }
+
+  @override
+  String kCityRideExtrasBagsMany(String count) {
+    return '$count bagages';
+  }
+
+  @override
+  String get kDateOrderBoxDay => 'JJ';
+
+  @override
+  String get kDateOrderBoxMonth => 'MM';
+
+  @override
+  String get kDateOrderBoxYear => 'AAAA';
+
+  @override
+  String get kDateOrderPartDay => 'jour';
+
+  @override
+  String get kDateOrderPartMonth => 'mois';
+
+  @override
+  String get kDateOrderPartYear => 'année';
+
+  @override
+  String get kDateOrderJan => 'janv.';
+
+  @override
+  String get kDateOrderFeb => 'févr.';
+
+  @override
+  String get kDateOrderMar => 'mars';
+
+  @override
+  String get kDateOrderApr => 'avr.';
+
+  @override
+  String get kDateOrderMayShort => 'mai';
+
+  @override
+  String get kDateOrderJun => 'juin';
+
+  @override
+  String get kDateOrderJul => 'juil.';
+
+  @override
+  String get kDateOrderAug => 'août';
+
+  @override
+  String get kDateOrderSep => 'sept.';
+
+  @override
+  String get kDateOrderOct => 'oct.';
+
+  @override
+  String get kDateOrderNov => 'nov.';
+
+  @override
+  String get kDateOrderDec => 'déc.';
+
+  @override
+  String get kDateOrderJanuary => 'janvier';
+
+  @override
+  String get kDateOrderFebruary => 'février';
+
+  @override
+  String get kDateOrderMarch => 'mars';
+
+  @override
+  String get kDateOrderApril => 'avril';
+
+  @override
+  String get kDateOrderMay => 'mai';
+
+  @override
+  String get kDateOrderJune => 'juin';
+
+  @override
+  String get kDateOrderJuly => 'juillet';
+
+  @override
+  String get kDateOrderAugust => 'août';
+
+  @override
+  String get kDateOrderSeptember => 'septembre';
+
+  @override
+  String get kDateOrderOctober => 'octobre';
+
+  @override
+  String get kDateOrderNovember => 'novembre';
+
+  @override
+  String get kDateOrderDecember => 'décembre';
+
+  @override
+  String get kDateOrderMon => 'lun.';
+
+  @override
+  String get kDateOrderTue => 'mar.';
+
+  @override
+  String get kDateOrderWed => 'mer.';
+
+  @override
+  String get kDateOrderThu => 'jeu.';
+
+  @override
+  String get kDateOrderFri => 'ven.';
+
+  @override
+  String get kDateOrderSat => 'sam.';
+
+  @override
+  String get kDateOrderSun => 'dim.';
+
+  @override
+  String get kDateOrderEnterDate => 'Saisissez la date';
+
+  @override
+  String get kDateOrderEnterDayMonthYear =>
+      'Saisissez le jour, le mois et l\'année';
+
+  @override
+  String get kDateOrderEnterDayMonth => 'Saisissez le jour et le mois';
+
+  @override
+  String get kDateOrderEnterDayYear => 'Saisissez le jour et l\'année';
+
+  @override
+  String get kDateOrderEnterMonthYear => 'Saisissez le mois et l\'année';
+
+  @override
+  String get kDateOrderEnterDay => 'Saisissez le jour';
+
+  @override
+  String get kDateOrderEnterMonth => 'Saisissez le mois';
+
+  @override
+  String get kDateOrderEnterYear => 'Saisissez l\'année';
+
+  @override
+  String get kDateOrderYearFourDigits =>
+      'Saisissez l\'année sur 4 chiffres, par ex. 2027';
+
+  @override
+  String get kDateOrderMonthRange => 'Le mois doit être entre 01 et 12';
+
+  @override
+  String get kDateOrderDayRange => 'Le jour doit être entre 01 et 31';
+
+  @override
+  String kDateOrderNotRealDate(String day, String month, String year) {
+    return 'Le $day $month $year n\'existe pas';
+  }
+
+  @override
+  String kDateOrderNotRealDateLeap(String day, String month, String year) {
+    return 'Le $day $month $year n\'existe pas ($year n\'est pas une année bissextile)';
+  }
+
+  @override
+  String get kDateOrderNotInPast => 'La date ne peut pas être dans le passé';
+
+  @override
+  String kDateOrderNotBefore(String date) {
+    return 'La date ne peut pas être avant le $date';
+  }
+
+  @override
+  String get kDateOrderNotInFuture => 'La date ne peut pas être dans le futur';
+
+  @override
+  String kDateOrderNotAfter(String date) {
+    return 'La date ne peut pas être après le $date';
+  }
+
+  @override
+  String kFareInfoPerKm(String amount) {
+    return 'Tarif au km : $amount';
+  }
+
+  @override
+  String kFareInfoPerMinute(String amount) {
+    return 'Tarif à la minute : $amount';
+  }
+
+  @override
+  String kFareInfoMinimumFare(String amount) {
+    return 'Tarif minimum : $amount';
+  }
+
+  @override
+  String kFareInfoBaseFare(String amount) {
+    return 'Tarif de base : $amount';
+  }
+
+  @override
+  String kFareInfoBookingFee(String amount) {
+    return 'Frais de réservation : $amount';
+  }
+
+  @override
+  String kFareInfoFlagFall(String amount) {
+    return 'Prise en charge (premier km) : $amount';
+  }
+
+  @override
+  String kFareInfoTaxiThen(String amount) {
+    return 'Ensuite : $amount par 200 m ou 36 s';
+  }
+
+  @override
+  String get kFareInfoMeteredNote =>
+      'Le tarif dans l\'app est une estimation. Le tarif final est basé sur le taximètre. Le tarif du taximètre peut être plus élevé en raison du trafic et d\'autres facteurs.';
+
+  @override
+  String get kFareInfoNotesTitle => 'Les tarifs dans l\'app :';
+
+  @override
+  String get kFareInfoNoteTraffic => 'tiennent compte du trafic';
+
+  @override
+  String get kFareInfoNoteBeforeRide =>
+      'sont calculés avant le début de votre course';
+
+  @override
+  String get kFareInfoNoteNoTolls =>
+      'n\'incluent pas les péages ni les frais d\'attente';
+
+  @override
+  String get kFareInfoHighDemand => 'Forte demande — tarif plus élevé';
+
+  @override
+  String get kFareInfoLowDemand => 'Faible demande — tarif plus bas';
+
+  @override
+  String get kFareInfoHighDemandDetail =>
+      'Forte demande — tarif temporairement plus élevé';
+
+  @override
+  String get kFareInfoLowDemandDetail =>
+      'Faible demande — tarif temporairement plus bas';
+
+  @override
+  String kFareInfoIncludesHighDemand(String amount) {
+    return 'Inclut forte demande +$amount';
+  }
+
+  @override
+  String kFareInfoHigherByPct(String percent) {
+    return 'Les tarifs sont $percent % plus élevés en ce moment à cause de la demande et du trafic sur ce trajet. Ils redescendent quand la situation s\'apaise.';
+  }
+
+  @override
+  String get kFareInfoHigher =>
+      'Les tarifs sont plus élevés en ce moment à cause de la demande et du trafic sur ce trajet. Ils redescendent quand la situation s\'apaise.';
+
+  @override
+  String get kFareOfferEnterFare => 'Saisissez votre tarif';
+
+  @override
+  String kFareOfferMinimum(String amount) {
+    return 'Le tarif minimum est de $amount';
+  }
+
+  @override
+  String kFareOfferMaximum(String amount) {
+    return 'Le tarif maximum est de $amount';
+  }
+
+  @override
+  String get kLivenessTurnLeft => 'Tournez la tête vers la gauche';
+
+  @override
+  String get kLivenessTurnRight => 'Tournez la tête vers la droite';
+
+  @override
+  String get kLivenessLookUp => 'Regardez vers le haut';
+
+  @override
+  String get kLivenessLookDown => 'Regardez vers le bas';
+
+  @override
+  String get kLivenessBlink => 'Clignez lentement des yeux';
+
+  @override
+  String get kLivenessFaceInFrame => 'Placez votre visage dans le cadre';
+
+  @override
+  String get kLivenessOnlyYou => 'Vous seul sur la photo, s\'il vous plaît';
+
+  @override
+  String get kLivenessCloser => 'Approchez-vous un peu';
+
+  @override
+  String get kLivenessLookStraight => 'Regardez droit vers l\'appareil photo';
+
+  @override
+  String get kLivenessBackToMiddle => 'Ramenez la tête au centre';
+
+  @override
+  String get kLivenessChinUp => 'Levez un peu le menton';
+
+  @override
+  String get kLivenessChinDown => 'Baissez un peu le menton';
+
+  @override
+  String get kLivenessOpenEyes => 'Ouvrez les yeux';
+
+  @override
+  String get kLivenessHoldStill => 'Ne bougez plus';
+
+  @override
+  String get kMeterConsoleUnknownDriver => 'CHAUFFEUR';
+
+  @override
+  String get kMeterConsoleGpsReady => 'GPS prêt';
+
+  @override
+  String get kMeterConsoleGpsReadyMessage =>
+      'Le compteur mesure la course à partir de la position du téléphone.';
+
+  @override
+  String get kMeterConsoleLocationOff => 'La localisation est désactivée';
+
+  @override
+  String kMeterConsoleLocationOffMessage(String problem) {
+    return '$problem Autorisez l\'accès à la localisation pour cette app, puis démarrez la course.';
+  }
+
+  @override
+  String get kMeterConsoleAcquiringGps => 'Acquisition du GPS…';
+
+  @override
+  String get kMeterConsoleAcquiringGpsMessage =>
+      'Aucune position reçue pour l\'instant. La course démarre d\'elle-même dès que le téléphone a une position.';
+
+  @override
+  String get kMeterConsoleVehicleLinked => 'Véhicule connecté';
+
+  @override
+  String get kMeterConsoleVehicleLinkedMessage =>
+      'Le lecteur OBD-II répond. Le compteur mesure la course à partir de la vitesse du véhicule.';
+
+  @override
+  String get kMeterConsoleConnecting => 'Connexion au véhicule…';
+
+  @override
+  String get kMeterConsoleConnectingMessage =>
+      'Connexion du lecteur OBD-II. La course démarre d\'elle-même dès que le véhicule répond.';
+
+  @override
+  String get kMeterConsoleNoReaderSaved =>
+      'Aucun lecteur OBD-II n\'est enregistré sur ce téléphone';
+
+  @override
+  String kMeterConsoleReaderUnreachable(String error) {
+    return 'Le lecteur est injoignable : $error';
+  }
+
+  @override
+  String get kMeterConsoleNoReaderConnected =>
+      'Aucun lecteur OBD-II n\'est connecté';
+
+  @override
+  String get kMeterConsoleNoVehicleLink => 'Aucune liaison avec le véhicule';
+
+  @override
+  String kMeterConsoleNoLinkUseGps(String reason) {
+    return '$reason. Réessayez le lecteur, ou démarrez cette course au GPS.';
+  }
+
+  @override
+  String kMeterConsoleNoLinkObdRetry(String reason) {
+    return '$reason. Ce barème facture uniquement via le lecteur OBD-II du véhicule : réessayez le lecteur, ou vérifiez-le dans les paramètres du lecteur.';
+  }
+
+  @override
+  String kMeterConsoleNoLinkObdAdd(String reason) {
+    return '$reason. Ce barème facture uniquement via le lecteur OBD-II du véhicule : ajoutez-en un dans les paramètres du lecteur.';
+  }
+
+  @override
+  String get kMyQrReferralDescription =>
+      'Les amis qui le scannent s\'inscrivent avec votre code de parrainage.';
+
+  @override
+  String get kMyQrMeDescription =>
+      'Les passagers qui le scannent vous ajoutent à leurs chauffeurs My Ride.';
+
+  @override
+  String get kMyQrNowDescription =>
+      'Les passagers qui le scannent vous réservent directement. La demande n\'arrive qu\'à vous.';
+
+  @override
+  String get kMyQrActive => 'Actif';
+
+  @override
+  String get kMyQrExpired => 'Expiré';
+
+  @override
+  String get kMyQrTurnedOff => 'Désactivé';
+
+  @override
+  String get kMyQrTtlHour => '1 heure';
+
+  @override
+  String get kMyQrTtlDay => '24 heures';
+
+  @override
+  String get kMyQrTtlWeek => '7 jours';
+
+  @override
+  String get kMyQrTtlNever => 'Jamais';
+
+  @override
+  String get kMyQrNeverExpires => 'N\'expire jamais';
+
+  @override
+  String kMyQrExpiresInMin(String minutes) {
+    return 'Expire dans $minutes min';
+  }
+
+  @override
+  String kMyQrExpiresInHours(String hours) {
+    return 'Expire dans $hours h';
+  }
+
+  @override
+  String kMyQrExpiresInDays(String days) {
+    return 'Expire dans $days jours';
+  }
+
+  @override
+  String get kMyQrSignInToBook => 'Connectez-vous pour réserver ce chauffeur.';
+
+  @override
+  String get kMyQrSignInToAdd =>
+      'Connectez-vous pour ajouter ce chauffeur à My Ride.';
+
+  @override
+  String get kMyQrCodeExpired => 'Ce code a expiré. Demandez-en un nouveau.';
+
+  @override
+  String get kMyQrNotGetRideCode => 'Ce code n\'est pas un code GET.ride.';
+
+  @override
+  String get kMyQrTooManyTried =>
+      'Trop de codes essayés. Patientez un moment et réessayez.';
+
+  @override
+  String get kMyQrCantReadYet =>
+      'Ce code ne peut pas encore être lu. Veuillez réessayer plus tard.';
+
+  @override
+  String get kMyQrCouldntUpdate =>
+      'Impossible de mettre à jour le code. Veuillez réessayer.';
+
+  @override
+  String get kMyQrPickExpiry => 'Choisissez quand le code doit expirer.';
+
+  @override
+  String get kMyQrForDrivers =>
+      'Les codes GET.me et GET.now sont réservés aux chauffeurs.';
+
+  @override
+  String get kMyQrDriverCantUse =>
+      'Votre compte chauffeur ne peut pas utiliser ce code pour le moment.';
+
+  @override
+  String get kMyQrFinishSetup =>
+      'Terminez d\'abord la configuration de votre compte.';
+
+  @override
+  String get kMyQrNotFound => 'Ce code est introuvable.';
+
+  @override
+  String get kMyQrOnlyLast10 =>
+      'Seuls vos 10 derniers codes peuvent être réutilisés. Créez-en plutôt un nouveau.';
+
+  @override
+  String get kMyQrTooManyChanges =>
+      'Trop de modifications. Patientez un moment et réessayez.';
+
+  @override
+  String get kMyQrNowExpired =>
+      'Ce code GET.now a expiré. Demandez au chauffeur son code actuel.';
+
+  @override
+  String get kMyQrSelfBooking =>
+      'Vous ne pouvez pas vous réserver vous-même avec votre propre code GET.now.';
+
+  @override
+  String get kMyQrDriverUnavailable =>
+      'Ce chauffeur ne peut pas accepter de courses pour le moment.';
+
+  @override
+  String get kMyQrBookingNotAvailable =>
+      'La réservation d\'un chauffeur par QR n\'est pas encore disponible. Veuillez réessayer plus tard.';
+
+  @override
+  String get kMyQrServiceTooLow =>
+      'Le véhicule de ce chauffeur ne peut pas assurer ce service. Choisissez un autre service, ou réservez sans le code.';
+
+  @override
+  String get kMyQrReferralCode => 'Code de parrainage';
+
+  @override
+  String get kMyQrMyRideCode => 'Code My Ride';
+
+  @override
+  String kMyQrKindCode(String kind) {
+    return 'Code $kind';
+  }
+
+  @override
+  String get kOnlineSelfieNewPhone =>
+      'Vous utilisez un nouveau téléphone. Prenez un selfie rapide pour que nous sachions que c\'est vous.';
+
+  @override
+  String get kOnlineSelfieRandomCheck =>
+      'Contrôle de sécurité aléatoire. Prenez un selfie rapide avant de passer en ligne.';
+
+  @override
+  String get kOnlineSelfieMatch =>
+      'Merci, c\'est bien vous. Vous êtes en ligne.';
+
+  @override
+  String get kOnlineSelfieLow =>
+      'Enregistré pour vérification par l\'administrateur. Vous êtes en ligne.';
+
+  @override
+  String get kOnlineSelfieNotChecked =>
+      'Enregistré pour comparaison par l\'administrateur. Vous êtes en ligne.';
+
+  @override
+  String get kPermitsStatusWith => 'Avec permis';
+
+  @override
+  String get kPermitsStatusWithout => 'Sans';
+
+  @override
+  String get kPermitsStatusBypass => 'Dérogation';
+
+  @override
+  String get kPermitsStatusExpired => 'Expiré';
+
+  @override
+  String get kPermitsStatusNone => 'Non requis';
+
+  @override
+  String get kPermitsPermits => 'Permis';
+
+  @override
+  String get kPermitsExpiresToday => 'Expire aujourd\'hui';
+
+  @override
+  String kPermitsExpiresInDayOne(String days) {
+    return 'Expire dans $days jour';
+  }
+
+  @override
+  String kPermitsExpiresInDaysMany(String days) {
+    return 'Expire dans $days jours';
+  }
+
+  @override
+  String get kPermitsPermitValid => 'Permis valide';
+
+  @override
+  String kPermitsBypassUntil(String date) {
+    return 'Dérogation jusqu\'au $date';
+  }
+
+  @override
+  String get kPermitsPermitExpired => 'Permis expiré';
+
+  @override
+  String get kPermitsWaitingForReview => 'En attente de vérification';
+
+  @override
+  String get kPermitsNoPermitYet => 'Pas encore de permis';
+
+  @override
+  String kPermitsYourPermitExpiresOn(String permit, String date) {
+    return 'Votre $permit expire le $date.';
+  }
+
+  @override
+  String get kPermitsNewWillAppear => 'Le nouveau permis apparaîtra ici.';
+
+  @override
+  String get kPermitsUploadRenewed =>
+      'Téléversez le permis renouvelé dans Documents.';
+
+  @override
+  String kPermitsExpiredCantGoOnline(String permit) {
+    return '$permit expiré : vous ne pouvez pas passer en ligne pour des courses.';
+  }
+
+  @override
+  String kPermitsExpiredCantGoOnlineWith(String permit, String plate) {
+    return '$permit expiré : vous ne pouvez pas passer en ligne pour des courses avec $plate.';
+  }
+
+  @override
+  String kPermitsMissingCantGoOnline(String permit) {
+    return 'Pas de $permit : vous ne pouvez pas passer en ligne pour des courses.';
+  }
+
+  @override
+  String kPermitsMissingCantGoOnlineWith(String permit, String plate) {
+    return 'Pas de $permit : vous ne pouvez pas passer en ligne pour des courses avec $plate.';
+  }
+
+  @override
+  String get kPermitsNotifiedWhenUploaded =>
+      'Vous serez averti lorsqu\'il sera téléversé.';
+
+  @override
+  String get kPermitsUploadInDocuments => 'Téléversez-le dans Documents.';
+
+  @override
+  String get kRaiseNudgeFewDrivers => 'Peu de chauffeurs à proximité';
+
+  @override
+  String kRaiseNudgeNearestDriver(String minutes) {
+    return 'Chauffeur le plus proche à environ $minutes min';
+  }
+
+  @override
+  String get kRouteEstimateToll => 'Péage';
+
+  @override
+  String get kRouteEstimateTollRoad => 'Route à péage';
+
+  @override
+  String get kRouteEstimateAi => 'IA';
+
+  @override
+  String get kRouteEstimateRoad => 'Route';
+
+  @override
+  String get kRouteEstimateWazeExplainer =>
+      'Distance, durée et péages selon le trafic en direct de Waze';
+
+  @override
+  String get kRouteEstimateGmapExplainer =>
+      'Distance et durée selon le trafic en direct de Google Maps';
+
+  @override
+  String get kRouteEstimateAppleExplainer =>
+      'Distance et durée selon Apple Plans';
+
+  @override
+  String get kRouteEstimateAiExplainer =>
+      'Tarif et durée calculés par l\'IA selon le trafic et la demande actuels';
+
+  @override
+  String get kRouteEstimateRoadExplainer =>
+      'Distance routière et durée habituelle. Le trafic en direct n\'était pas disponible pour ce trajet';
+
+  @override
+  String get kRouteEstimateWazeSpoken =>
+      'Estimation selon le trafic en direct de Waze';
+
+  @override
+  String get kRouteEstimateGmapSpoken =>
+      'Estimation selon le trafic en direct de Google Maps';
+
+  @override
+  String get kRouteEstimateAppleSpoken => 'Estimation Apple Plans';
+
+  @override
+  String get kRouteEstimateAiSpoken => 'Estimation par IA';
+
+  @override
+  String get kRouteEstimateRoadSpoken =>
+      'Estimation routière sans trafic en direct';
+
+  @override
+  String kRouteEstimateHeavyTraffic(String minutes) {
+    return 'Trafic dense en ce moment : le trajet prend environ $minutes min de plus que sur route dégagée.';
+  }
+
+  @override
+  String kRouteEstimateLightTraffic(String minutes) {
+    return 'Trafic fluide en ce moment : le trajet prend environ $minutes min de moins que d\'habitude.';
+  }
+
+  @override
+  String get kRouteEstimateHeavierThanUsual =>
+      'Trafic plus dense que d\'habitude sur ce trajet en ce moment.';
+
+  @override
+  String get kRouteEstimateLighterThanUsual =>
+      'Trafic plus fluide que d\'habitude sur ce trajet en ce moment.';
+
+  @override
+  String get kRouteEstimateTrafficUnavailableTitle =>
+      'Impossible d\'obtenir l\'état actuel du trafic';
+
+  @override
+  String get kRouteEstimateTrafficUnavailableMessage =>
+      'La durée et la distance réelles peuvent varier';
+
+  @override
+  String get kTaxiMeterNoSignal => 'Pas de signal';
+
+  @override
+  String get kTaxiMeterObdOnly =>
+      'Ce barème facture uniquement via le lecteur OBD-II du véhicule. Connectez le lecteur (lecteur OBD-II, en haut à droite) avant de commencer.';
+
+  @override
+  String get kTaxiMeterNoSignalCaps => 'PAS DE SIGNAL';
+
+  @override
+  String get kBleOffTurnOn =>
+      'Le Bluetooth est désactivé. Activez-le pour utiliser un appareil Bluetooth.';
+
+  @override
+  String get kBleNotAllowed =>
+      'GET.ride n\'est pas autorisé à utiliser le Bluetooth. Autorisez-le dans les paramètres du téléphone pour cette app.';
+
+  @override
+  String get kBleNoLe => 'Cet appareil n\'a pas de Bluetooth LE.';
+
+  @override
+  String get kBleNotReadyYet =>
+      'Le Bluetooth n\'est pas encore prêt. Réessayez dans un instant.';
+
+  @override
+  String get kBleBrowser =>
+      'Un navigateur ne peut pas se connecter aux appareils Bluetooth. Utilisez l\'app sur téléphone.';
+
+  @override
+  String get kBleOff => 'Le Bluetooth est désactivé';
+
+  @override
+  String get kBleCantBeFound =>
+      'Ce téléphone n\'est pas détectable en Bluetooth';
+
+  @override
+  String get kBleNotReady => 'Le Bluetooth n\'est pas prêt';
+
+  @override
+  String get kPaymentsRepositoryInvalidAmount =>
+      'Ce montant ne peut pas être payé. Vérifiez le minimum et le maximum.';
+
+  @override
+  String get kPaymentsRepositoryTooMany =>
+      'Trop de paiements au cours de la dernière heure. Réessayez plus tard.';
+
+  @override
+  String get kPaymentsRepositoryTopUpUnavailable =>
+      'La recharge n\'est pas disponible pour le moment.';
+
+  @override
+  String get kPaymentsRepositorySignIn => 'Reconnectez-vous pour payer.';
+
+  @override
+  String get kPaymentsRepositoryProviderFailed =>
+      'Le prestataire de paiement n\'a pas pu lancer le paiement. Réessayez plus tard.';
+
+  @override
+  String get kPaymentsRepositoryNotStarted =>
+      'Le paiement n\'a pas pu être lancé. Vérifiez votre connexion et réessayez.';
+
+  @override
+  String kRidePaymentBalance(String amount) {
+    return 'Solde $amount';
+  }
+
+  @override
+  String get kRidePaymentNotEnoughBalance => 'Solde insuffisant';
+
+  @override
+  String get kRidePaymentNotAvailableNow => 'Indisponible pour le moment';
+
+  @override
+  String kRidePaymentCoinsNeeded(String needed, String balance) {
+    return '$needed nécessaires · solde $balance';
+  }
+
+  @override
+  String get kRidePaymentNotEnoughCoin => 'Pas assez de GET.coin';
+
+  @override
+  String get kRidePaymentNotAvailableYet => 'Pas encore disponible';
+
+  @override
+  String get kRidePaymentTimeout =>
+      'Le paiement n\'a pas été confirmé à temps. Réessayer ne vous débitera pas deux fois.';
+
+  @override
+  String get kRidePaymentInsufficient =>
+      'Solde insuffisant pour payer cette course.';
+
+  @override
+  String get kRidePaymentAmountChanged =>
+      'Le montant à payer a changé. Vérifiez-le et payez à nouveau.';
+
+  @override
+  String get kRidePaymentCoinUnavailable =>
+      'GET.coin ne peut pas être utilisé pour le moment.';
+
+  @override
+  String get kRidePaymentNotComplete => 'La course n\'est pas encore terminée.';
+
+  @override
+  String get kRidePaymentSignIn => 'Reconnectez-vous pour payer cette course.';
+
+  @override
+  String get kRidePaymentNoDriver =>
+      'Cette course n\'a pas de chauffeur à payer.';
+
+  @override
+  String get kRidePaymentFailed =>
+      'Le paiement n\'est pas passé. Veuillez réessayer.';
+
+  @override
+  String kRidePaymentPaidCash(String amount) {
+    return '$amount payé en espèces';
+  }
+
+  @override
+  String kRidePaymentPaidWallet(String amount) {
+    return '$amount payé avec GET.wallet';
+  }
+
+  @override
+  String kRidePaymentPaidCoin(String amount) {
+    return '$amount payé avec GET.coin';
+  }
+
+  @override
+  String kRidePaymentChargedBusiness(String amount) {
+    return '$amount débité sur le compte entreprise';
+  }
+
+  @override
+  String kRidePaymentPaid(String amount) {
+    return '$amount payé';
+  }
+
+  @override
+  String get kDemoAccountWrongCode => 'Ce n\'est pas le code de démo.';
+
+  @override
+  String get kDemoAccountOff =>
+      'Le compte de démo est désactivé pour le moment. Revenez en arrière et connectez-vous avec votre propre numéro.';
+
+  @override
+  String get kDemoAccountTooManyTriesMinute =>
+      'Trop de tentatives. Réessayez dans une minute.';
+
+  @override
+  String kDemoAccountTooManyTriesMinutes(String minutes) {
+    return 'Trop de tentatives. Réessayez dans $minutes minutes.';
+  }
+
+  @override
+  String get kDemoAccountEnterCode => 'Saisissez le code de démo à 6 chiffres.';
+
+  @override
+  String get kDemoAccountUnreachable =>
+      'Impossible de joindre la connexion. Vérifiez votre connexion et réessayez.';
+
+  @override
+  String get kDemoAccountGone =>
+      'Ce compte a été réinitialisé ou supprimé, vous avez donc été déconnecté. Reconnectez-vous pour continuer.';
+
+  @override
+  String kRideStopsStopN(String number) {
+    return 'Arrêt $number';
+  }
+
+  @override
+  String get kStreetHailNoRoute => 'Aucun itinéraire trouvé';
+
+  @override
+  String kStreetHailRoute(String km, String minutes) {
+    return '$km km · ~$minutes min';
+  }
+
+  @override
+  String get kTripChargesTollsNotAmount =>
+      'Saisissez les péages sous forme de montant, par ex. 5.50.';
+
+  @override
+  String get kTripChargesOtherNotAmount =>
+      'Saisissez les autres frais sous forme de montant, par ex. 3.00.';
+
+  @override
+  String kTripChargesTooBig(String max) {
+    return 'Un frais ne peut pas dépasser $max.';
+  }
+
+  @override
+  String get kTripChargesSayWhatFor =>
+      'Indiquez à quoi correspondent les autres frais.';
+
+  @override
+  String kTripChargesNoteTooLong(String max) {
+    return 'La note doit faire moins de $max caractères.';
+  }
+
+  @override
+  String get kTripProgressPassengerAgreedCancel =>
+      'Le passager a accepté d\'annuler cette course.';
+
+  @override
+  String get kTripProgressRideCancelled => 'Cette course a été annulée.';
+
+  @override
+  String kTripProgressPassengerCancelledWhy(String reason) {
+    return 'Le passager a annulé cette course : $reason';
+  }
+
+  @override
+  String get kPaymentTypesCash => 'Espèces';
+
+  @override
+  String get kProvidedPermitsWaiting =>
+      'En attente du téléversement par GET.ride';
+
+  @override
+  String get kProvidedPermitsUploaded => 'Téléversé par GET.ride';
+
+  @override
+  String get kProvidedPermitsVehiclePermit => 'Permis du véhicule';
+
+  @override
+  String kDriverPermitIcMismatch(String permitIc, String profileIc) {
+    return 'Le numéro IC de votre permis de chauffeur de taxi ($permitIc) ne correspond pas à votre profil ($profileIc). Mettez à jour vos documents pour qu\'ils correspondent.';
+  }
+
+  @override
+  String get kDriverPermitExpired =>
+      'Votre permis de chauffeur de taxi a expiré. Renouvelez-le et téléversez le nouveau permis.';
+
+  @override
+  String kDriverPermitPlateMismatch(String plate, String permitPlate) {
+    return 'Le véhicule que vous conduisez ($plate) n\'est pas celui de votre permis ($permitPlate). Choisissez le véhicule correspondant.';
+  }
+
+  @override
+  String get kDocumentAiDocumentNumberMultiple =>
+      'Numéro du document (plusieurs trouvés)';
+
+  @override
+  String get kDocumentAiDocumentNumber => 'Numéro du document';
+
+  @override
+  String get kDocumentAiStartDate => 'Date de début';
+
+  @override
+  String get kDocumentAiExpiryDate => 'Date d\'expiration';
+
+  @override
+  String get kDocumentAiInsuranceProvider => 'Assureur';
+
+  @override
+  String get kDocumentAiPwdFlag => 'Mention PMR';
+
+  @override
+  String get kDocumentAiNotSetUp =>
+      'Les vérifications par IA ne sont pas configurées. Un administrateur le vérifiera.';
+
+  @override
+  String get kDocumentAiOff => 'Un administrateur le vérifiera.';
+
+  @override
+  String get kDocumentAiTooLarge =>
+      'La photo est trop lourde pour être vérifiée automatiquement. Un administrateur la vérifiera.';
+
+  @override
+  String get kDocumentAiNotDeployed =>
+      'Les vérifications par IA ne sont pas encore disponibles. Un administrateur le vérifiera.';
+
+  @override
+  String get kDocumentAiSignedOut =>
+      'Reconnectez-vous pour vérifier les documents automatiquement. Un administrateur le vérifiera.';
+
+  @override
+  String get kDocumentAiFailed =>
+      'Impossible de le vérifier automatiquement. Un administrateur le vérifiera.';
+
+  @override
+  String get kHomeLayoutSearchDefault => 'Où et pour combien ?';
+
+  @override
+  String get kRideSafetySosReminder =>
+      'Les signalements de sécurité vont d\'abord à l\'équipe sécurité, à toute heure. En danger maintenant ? Utilisez SOS.';
+
+  @override
+  String kRideSafetyCoverLine(String insurer, String policy, String amount) {
+    return 'Assurance accident individuelle passager par $insurer, police $policy, jusqu\'à $amount.';
+  }
+
+  @override
+  String get kRideSafetyClaim =>
+      'Pour réclamer : signalez la course ci-dessous. Les détails de la couverture sont fixés par l\'administrateur selon la région.';
+
+  @override
+  String kRideSafetyClaimCall(String hotline) {
+    return 'Pour réclamer : signalez la course ci-dessous ou appelez le $hotline. Les détails de la couverture sont fixés par l\'administrateur selon la région.';
+  }
+
+  @override
+  String kRideSafetyClaimWithinOne(String days) {
+    return 'Pour réclamer : signalez la course ci-dessous sous $days jour. Les détails de la couverture sont fixés par l\'administrateur selon la région.';
+  }
+
+  @override
+  String kRideSafetyClaimWithinMany(String days) {
+    return 'Pour réclamer : signalez la course ci-dessous sous $days jours. Les détails de la couverture sont fixés par l\'administrateur selon la région.';
+  }
+
+  @override
+  String kRideSafetyClaimCallWithinOne(String hotline, String days) {
+    return 'Pour réclamer : signalez la course ci-dessous ou appelez le $hotline sous $days jour. Les détails de la couverture sont fixés par l\'administrateur selon la région.';
+  }
+
+  @override
+  String kRideSafetyClaimCallWithinMany(String hotline, String days) {
+    return 'Pour réclamer : signalez la course ci-dessous ou appelez le $hotline sous $days jours. Les détails de la couverture sont fixés par l\'administrateur selon la région.';
+  }
+
+  @override
+  String get kRideSafetyPermit => 'Permis';
+
+  @override
+  String kRideSafetyPermitLine(String permit) {
+    return 'Chauffeur autorisé : $permit.';
+  }
+
+  @override
+  String kRideSafetyPermitLineBy(String issuer, String permit) {
+    return 'Chauffeur autorisé par $issuer : $permit.';
+  }
+
+  @override
+  String kRideSafetyPermitLineUntil(String permit, String date) {
+    return 'Chauffeur autorisé : $permit valable jusqu\'au $date.';
+  }
+
+  @override
+  String kRideSafetyPermitLineByUntil(
+    String issuer,
+    String permit,
+    String date,
+  ) {
+    return 'Chauffeur autorisé par $issuer : $permit valable jusqu\'au $date.';
+  }
+
+  @override
+  String get kRideSafetyThisDriver => 'ce chauffeur';
+
+  @override
+  String get kRideSafetyCoveredTitle =>
+      'Vous étiez assuré pendant cette course';
+
+  @override
+  String get kRideSafetyPermitTitle => 'Le permis de votre chauffeur';
+
+  @override
+  String get kRideSafetyReportSent =>
+      'Signalement envoyé : ticket. L\'assistance répond dans Aide › Mes tickets.';
+
+  @override
+  String kRideSafetyReportSentNumber(String number) {
+    return 'Signalement envoyé : ticket n° $number. L\'assistance répond dans Aide › Mes tickets.';
+  }
+
+  @override
+  String kRideSafetyReportSentCategory(String category) {
+    return 'Signalement envoyé : ticket ($category). L\'assistance répond dans Aide › Mes tickets.';
+  }
+
+  @override
+  String kRideSafetyReportSentNumberCategory(String number, String category) {
+    return 'Signalement envoyé : ticket n° $number ($category). L\'assistance répond dans Aide › Mes tickets.';
+  }
+
+  @override
+  String kRideSafetyDriverBlocked(String driver) {
+    return '$driver est bloqué.';
+  }
+
+  @override
+  String kRideSafetyCouldNotBlock(String driver, String error) {
+    return 'Impossible de bloquer $driver : $error';
+  }
+
+  @override
+  String kRideSafetyBlockSheet(String driver) {
+    return 'Vous ne serez plus associé à $driver : il ne verra plus vos demandes et vous ne recevrez plus ses offres. Il n\'en est pas informé. Vous pouvez le débloquer dans Paramètres › Chauffeurs bloqués.';
+  }
+
+  @override
+  String get kRideSafetyDriver => 'Chauffeur';
+
+  @override
+  String kRideSafetyBlockedOn(String date) {
+    return 'bloqué le $date';
+  }
+
+  @override
+  String get kRideSafetySortNewest => 'Plus récentes';
+
+  @override
+  String get kRideSafetySortPrice => 'Prix';
+
+  @override
+  String get kRideSafetySortDistance => 'Distance';
+
+  @override
+  String get kRideSafetyAllRequests =>
+      'Toutes les demandes près de vous, les plus proches d\'abord';
+
+  @override
+  String kRideSafetyFromFare(String fare) {
+    return 'À partir de $fare';
+  }
+
+  @override
+  String kRideSafetyWithinKm(String km) {
+    return 'dans un rayon de $km km';
+  }
+
+  @override
+  String get kRideSafetyNewestFirst => 'plus récentes d\'abord';
+
+  @override
+  String get kRideSafetyHighestFareFirst => 'tarif le plus élevé d\'abord';
+
+  @override
+  String get kRideSafetyNearestFirst => 'plus proches d\'abord';
+
+  @override
+  String kRideSafetyHiddenOne(String count) {
+    return '$count demande masquée par vos filtres';
+  }
+
+  @override
+  String kRideSafetyHiddenMany(String count) {
+    return '$count demandes masquées par vos filtres';
+  }
+
+  @override
+  String get kTelematicsMon => 'lun.';
+
+  @override
+  String get kTelematicsTue => 'mar.';
+
+  @override
+  String get kTelematicsWed => 'mer.';
+
+  @override
+  String get kTelematicsThu => 'jeu.';
+
+  @override
+  String get kTelematicsFri => 'ven.';
+
+  @override
+  String get kTelematicsSat => 'sam.';
+
+  @override
+  String get kTelematicsSun => 'dim.';
+
+  @override
+  String get kTelematicsJan => 'janv.';
+
+  @override
+  String get kTelematicsFeb => 'févr.';
+
+  @override
+  String get kTelematicsMar => 'mars';
+
+  @override
+  String get kTelematicsApr => 'avr.';
+
+  @override
+  String get kTelematicsMay => 'mai';
+
+  @override
+  String get kTelematicsJun => 'juin';
+
+  @override
+  String get kTelematicsJul => 'juil.';
+
+  @override
+  String get kTelematicsAug => 'août';
+
+  @override
+  String get kTelematicsSep => 'sept.';
+
+  @override
+  String get kTelematicsOct => 'oct.';
+
+  @override
+  String get kTelematicsNov => 'nov.';
+
+  @override
+  String get kTelematicsDec => 'déc.';
+
+  @override
+  String kTelematicsWeekOf(String date) {
+    return 'Semaine du $date';
+  }
+
+  @override
+  String get kTelematicsRide => 'Course';
+
+  @override
+  String get kTelematicsTaxiMeter => 'Taxi (compteur)';
+
+  @override
+  String get kTelematicsStandOrder => 'Commande de station';
+
+  @override
+  String get kTelematicsAirportQueue => 'File d\'attente de l\'aéroport';
+
+  @override
+  String get kTelematicsScheduled => 'Programmée';
+
+  @override
+  String get kTelematicsCallCentre => 'Centre d\'appels';
+
+  @override
+  String get kTelematicsDriver => 'Chauffeur';
+
+  @override
+  String get kTelematicsDriverNotRecorded => 'Chauffeur non enregistré';
+
+  @override
+  String get kTelematicsVehicleNotRecorded => 'Véhicule non enregistré';
+
+  @override
+  String get kTelematicsNoPlate => 'Sans plaque';
+
+  @override
+  String get kMygigExtrasHandOver => 'Transférer à un autre chauffeur';
+
+  @override
+  String get kMygigExtrasReassign => 'Réattribuer à un autre chauffeur';
+
+  @override
+  String get kMygigExtrasFirstDriverKeeps =>
+      'le premier chauffeur garde la course';
+
+  @override
+  String get kMygigExtrasCancelledNoCharge =>
+      'la course est annulée sans frais';
+
+  @override
+  String get kMygigExtrasDriver => 'Chauffeur';
+
+  @override
+  String get kMygigExtrasNewRating => 'Nouveau';
+
+  @override
+  String get kMygigExtrasOther => 'Autre';
+
+  @override
+  String get kMygigExtrasRide => 'Course myGiG';
+
+  @override
+  String get kMygigExtrasThePickup => 'le point de prise en charge';
+
+  @override
+  String get kMygigExtrasAsDirected => 'Selon les indications';
+
+  @override
+  String get kMygigExtrasTheDropOff => 'la destination';
+
+  @override
+  String get kMygigExtrasStop => 'Arrêt';
+
+  @override
+  String get kMygigExtrasNow => 'Maintenant';
+
+  @override
+  String kMygigExtrasNowMeet(String driver) {
+    return 'Maintenant : retrouvez $driver en route pour changer de voiture';
+  }
+
+  @override
+  String kMygigExtrasPassengerOne(String count) {
+    return '$count passager';
+  }
+
+  @override
+  String kMygigExtrasPassengerMany(String count) {
+    return '$count passagers';
+  }
+
+  @override
+  String get kMygigExtrasNoLuggage => 'sans bagage';
+
+  @override
+  String kMygigExtrasBagOne(String count) {
+    return '$count bagage';
+  }
+
+  @override
+  String kMygigExtrasBagMany(String count) {
+    return '$count bagages';
+  }
+
+  @override
+  String get kMygigExtrasBusinessAccount => 'Compte entreprise';
+
+  @override
+  String get kMygigExtrasPayByLink => 'Paiement par lien';
+
+  @override
+  String get kMygigExtrasCash => 'Espèces';
+
+  @override
+  String kMygigExtrasMoneyLineMoves(String pay, String amount) {
+    return 'Paiement : $pay ; les $amount déjà payés vous sont transférés.';
+  }
+
+  @override
+  String kMygigExtrasMoneyLine(String pay) {
+    return 'Paiement : $pay.';
+  }
+
+  @override
+  String kMygigExtrasPassengerMoneyMoves(
+    String pay,
+    String amount,
+    String driver,
+  ) {
+    return '$pay. Les $amount que vous avez payés sont transférés à $driver. Rien d\'autre ne change.';
+  }
+
+  @override
+  String kMygigExtrasPassengerMoney(String pay) {
+    return '$pay. Rien d\'autre ne change.';
+  }
+
+  @override
+  String kMygigExtrasStatusDriver(String driver, String amount) {
+    return 'Envoyé à $driver. Il voit la course et le même prix, $amount, et doit cocher qu\'il l\'accepte au prix convenu.';
+  }
+
+  @override
+  String kMygigExtrasStatusPassenger(String driver, String where) {
+    return '$driver a accepté. En attente du passager : $where. Il confirme $driver, vous garde, ou annule sans frais.';
+  }
+
+  @override
+  String kMygigExtrasStatusDone(String driver) {
+    return 'Transféré à $driver.';
+  }
+
+  @override
+  String kMygigExtrasStatusDoneKept(String driver, String amount) {
+    return 'Transféré à $driver. Vous gardez $amount pour être venu au point de prise en charge.';
+  }
+
+  @override
+  String kMygigExtrasStatusDeclined(String driver) {
+    return '$driver ne peut pas la prendre. La course reste à vous.';
+  }
+
+  @override
+  String get kMygigExtrasStatusKept =>
+      'Le passager vous garde. Rien n\'a changé.';
+
+  @override
+  String get kMygigExtrasStatusCancelled =>
+      'Annulée sans frais pour le passager.';
+
+  @override
+  String get kMygigExtrasStatusExpired =>
+      'Pas de réponse à temps. La course reste à vous.';
+
+  @override
+  String get kMygigExtrasStatusStopped =>
+      'Vous avez arrêté la réattribution. La course reste à vous.';
+
+  @override
+  String get kMygigExtrasReachApp => 'dans son app get.ride';
+
+  @override
+  String get kMygigExtrasReachSms => 'sur le lien envoyé par SMS';
+
+  @override
+  String get kMygigExtrasReachWhatsapp =>
+      'sur le lien WhatsApp que vous envoyez';
+
+  @override
+  String get kMygigExtrasReachHere => 'sur votre téléphone (montrez-le-lui)';
+
+  @override
+  String get kMygigExtrasAreaNearYou => 'Zone près de vous';
+
+  @override
+  String kMygigExtrasHourAm(String hour) {
+    return '$hour h du matin';
+  }
+
+  @override
+  String kMygigExtrasHourPm(String hour) {
+    return '$hour h du soir';
+  }
+
+  @override
+  String get kMygigExtrasNotEnoughRides =>
+      'Pas encore assez de courses myGiG ici ce jour-là.';
+
+  @override
+  String kMygigExtrasBusiestAt(String hours) {
+    return 'Plus d\'affluence à $hours.';
+  }
+
+  @override
+  String kMygigExtrasListAnd(String items, String last) {
+    return '$items et $last';
+  }
+
+  @override
+  String get kMygigExtrasYourDriver => 'votre chauffeur';
+
+  @override
+  String get kMygigExtrasAppTitle => 'Téléchargez l\'app get.ride';
+
+  @override
+  String kMygigExtrasAppBody(String driver) {
+    return 'Réservez $driver ou n\'importe quel chauffeur, suivez vos courses et gardez vos reçus.';
+  }
+
+  @override
+  String kMygigExtrasAppBodyCode(String driver, String code) {
+    return 'Inscrivez-vous avec le code de $driver, $code. Réservez $driver ou n\'importe quel chauffeur, suivez vos courses et gardez vos reçus.';
+  }
+
+  @override
+  String kMygigExtrasAppBodyCoins(String driver, String code, String coins) {
+    return 'Inscrivez-vous avec le code de $driver, $code, et recevez $coins GET.coin. Réservez $driver ou n\'importe quel chauffeur, suivez vos courses et gardez vos reçus.';
+  }
+
+  @override
+  String get kMygigExtrasEnterTip => 'Saisissez un pourboire.';
+
+  @override
+  String kMygigExtrasTipMax(String amount) {
+    return 'Le pourboire maximum est de $amount.';
+  }
+
+  @override
+  String get kMygigExtrasIdPassport => 'Passeport';
+
+  @override
+  String get kMygigExtrasIdBrn => 'Immatriculation d\'entreprise';
+
+  @override
+  String get kMygigExtrasIdArmy => 'Carte militaire ou de police';
+
+  @override
+  String get kMygigExtrasEinvoiceName =>
+      'Saisissez le nom figurant sur la facture.';
+
+  @override
+  String get kMygigExtrasEinvoiceEmail =>
+      'Saisissez une adresse e-mail pour la facture électronique.';
+
+  @override
+  String get kMygigExtrasEinvoiceTinOrId =>
+      'Saisissez votre TIN, ou votre numéro d\'identité ou de passeport.';
+
+  @override
+  String get kMygigExtrasEinvoiceTinShape =>
+      'Un TIN comporte 6 à 20 lettres et chiffres.';
+
+  @override
+  String get kMygigExtrasEinvoiceWholeId =>
+      'Saisissez le numéro d\'identité complet.';
+
+  @override
+  String get kMygigExtrasEinvoiceSaved =>
+      'Enregistré. get.ride l\'envoie à LHDN MyInvois et vous envoie la facture électronique par e-mail une fois validée.';
+
+  @override
+  String kMygigExtrasUsuallyGoesTo(String place) {
+    return 'Va généralement à $place';
+  }
+
+  @override
+  String kMygigExtrasRidesWithYouOne(String count) {
+    return '$count course myGiG avec vous';
+  }
+
+  @override
+  String kMygigExtrasRidesWithYouMany(String count) {
+    return '$count courses myGiG avec vous';
+  }
+
+  @override
+  String kFreightUpToKg(String kg) {
+    return 'jusqu\'à $kg kg';
+  }
+
+  @override
+  String kFreightSizeCm(String length, String width, String height) {
+    return '$length x $width x $height cm';
+  }
+
+  @override
+  String kFreightSizeM(String length, String width, String height) {
+    return 'L/l/h $length/$width/$height m';
+  }
+
+  @override
+  String get kFreightHelperOne =>
+      'Le chauffeur charge et porte, jusqu\'à 30 kg par article';
+
+  @override
+  String get kFreightHelperTwo =>
+      'Le chauffeur plus un aide, pour les articles plus lourds';
+
+  @override
+  String get kFreightClosedBody =>
+      'Uniquement des camionnettes et camions fermés, contre la pluie et la poussière';
+
+  @override
+  String get kFreightRideAlong => 'Une place pour voyager avec la marchandise';
+
+  @override
+  String get kFreightFree => 'Gratuit';
+
+  @override
+  String get kFreightPickupSoon => '10-20 min';
+
+  @override
+  String get kFreightPickupWithinHour => 'Jusqu\'à 1 heure';
+
+  @override
+  String get kFreightPickupSchedule => 'Programmer';
+
+  @override
+  String kFreightSuggested(String low, String high) {
+    return 'Suggéré : $low à $high pour ce trajet et ce véhicule.';
+  }
+
+  @override
+  String get kFreightEnterFare => 'Saisissez votre tarif';
+
+  @override
+  String get kFreightAddPickup => 'Ajoutez le lieu de prise en charge.';
+
+  @override
+  String get kFreightAddDestination => 'Ajoutez la destination.';
+
+  @override
+  String get kFreightDescribeCargo => 'Décrivez votre marchandise.';
+
+  @override
+  String get kFreightChooseSize => 'Choisissez une taille de véhicule.';
+
+  @override
+  String get kFreightEnterValue => 'Saisissez la valeur de vos articles.';
+
+  @override
+  String get kFreightValueOverLimit =>
+      'La valeur de vos articles dépasse la limite ici.';
+
+  @override
+  String get kFreightConfirmProhibited =>
+      'Confirmez que votre marchandise ne contient aucun article interdit.';
+
+  @override
+  String get kFreightOfferFare => 'Proposez votre tarif.';
+
+  @override
+  String get kFreightWaitPhoto =>
+      'Attendez la fin du téléversement de la photo.';
+
+  @override
+  String get kFreightStatusOpen => 'Recherche de chauffeurs';
+
+  @override
+  String get kFreightStatusAccepted => 'Chauffeur en route';
+
+  @override
+  String get kFreightStatusArrived => 'Le chauffeur est arrivé';
+
+  @override
+  String get kFreightStatusOnTrip => 'En route vers la destination';
+
+  @override
+  String get kFreightStatusCompleted => 'Livré';
+
+  @override
+  String get kFreightStatusCancelled => 'Annulé';
+
+  @override
+  String get kFreightStatusExpired => 'Aucun chauffeur trouvé';
+
+  @override
+  String kFreightMinFree(String minutes) {
+    return '$minutes min gratuites';
+  }
+
+  @override
+  String kFreightMinFreeThen(String minutes, String amount) {
+    return '$minutes min gratuites, puis $amount la minute';
+  }
+
+  @override
+  String kFreightValueAtMost(String amount) {
+    return 'La valeur de vos articles peut être au maximum de $amount ici.';
+  }
+
+  @override
+  String get kPartnerReviewGroupDetails => 'Vos informations';
+
+  @override
+  String get kPartnerReviewGroupNationalId => 'Pièce d\'identité nationale';
+
+  @override
+  String get kPartnerReviewGroupCompany => 'Votre entreprise';
+
+  @override
+  String get kPartnerReviewGroupDriverPermit => 'Permis de chauffeur';
+
+  @override
+  String get kPartnerReviewGroupServices => 'Type de Partner Service';
+
+  @override
+  String get kPartnerReviewGroupVehicle => 'Véhicule';
+
+  @override
+  String get kPartnerReviewGroupVehicleDocs => 'Documents du véhicule';
+
+  @override
+  String get kPartnerReviewGroupServiceDocs => 'Documents de service';
+
+  @override
+  String get kPartnerReviewGroupVehiclePermits => 'Permis du véhicule';
+
+  @override
+  String kPartnerReviewFilesAdded(String added, String total) {
+    return '$added sur $total ajoutés';
+  }
+
+  @override
+  String kPartnerReviewValidUntil(String date) {
+    return 'valable jusqu\'au $date';
+  }
+
+  @override
+  String get kPartnerReviewNotUploaded => 'Non téléversé';
+
+  @override
+  String get kPartnerReviewUploaded => 'Téléversé';
+
+  @override
+  String get kPartnerReviewFixed =>
+      'Corrigé · sera envoyé avec votre candidature';
+
+  @override
+  String get kPartnerReviewApproved => 'Approuvé';
+
+  @override
+  String kPartnerReviewRejected(String note) {
+    return 'Refusé : $note';
+  }
+
+  @override
+  String kPartnerReviewChangedByAdmin(String note) {
+    return 'Modifié par l\'administrateur : $note';
+  }
+
+  @override
+  String get kPartnerReviewRetakePhoto => 'Reprendre la photo';
+
+  @override
+  String get kPartnerReviewEdit => 'Modifier';
+
+  @override
+  String get kPartnerReviewUploadAgain => 'Téléverser à nouveau';
+
+  @override
+  String get kPartnerReviewChangeServices => 'Changer de services';
+
+  @override
+  String get kPartnerReviewView => 'Voir';
+
+  @override
+  String kPartnerReviewFixAgain(String action) {
+    return '$action (à nouveau)';
+  }
+
+  @override
+  String get kFamilyRuleNever => 'Jamais';
+
+  @override
+  String get kFamilyRuleRide => 'Pendant une course';
+
+  @override
+  String get kFamilyRuleAlways => 'Toujours, si le membre l\'autorise';
+
+  @override
+  String get kFamilyMemberLineNever =>
+      'Personne dans la famille ne voit où vous êtes.';
+
+  @override
+  String get kFamilyMemberLineRide =>
+      'Votre hôte voit votre position pendant vos courses. Une pastille « Partagé avec la famille » s\'affiche chaque fois que c\'est activé.';
+
+  @override
+  String get kFamilyMemberLineAlways =>
+      'Votre hôte peut voir votre position à tout moment, mais seulement après que vous avez activé « Partager avec la famille ». Une pastille « Partagé avec la famille » s\'affiche chaque fois que c\'est activé.';
+
+  @override
+  String kFamilyListAnd(String items, String last) {
+    return '$items et $last';
+  }
+
+  @override
+  String get kFamilyMember => 'Membre';
+
+  @override
+  String get kFamilySomeone => 'Quelqu\'un';
+
+  @override
+  String get kFamilyNoServicesYet => 'aucun service pour l\'instant';
+
+  @override
+  String kFamilyPayWith(String host, String services) {
+    return 'Vous pouvez payer avec le GET.wallet de $host, pour $services.';
+  }
+
+  @override
+  String kFamilyPayWithS(String host, String services) {
+    return 'Vous pouvez payer avec le GET.wallet de $host, pour $services.';
+  }
+
+  @override
+  String kFamilyPayWithMonth(String host, String month, String services) {
+    return 'Vous pouvez payer avec le GET.wallet de $host, jusqu\'à $month par mois, pour $services.';
+  }
+
+  @override
+  String kFamilyPayWithMonthS(String host, String month, String services) {
+    return 'Vous pouvez payer avec le GET.wallet de $host, jusqu\'à $month par mois, pour $services.';
+  }
+
+  @override
+  String kFamilyPayWithTrip(String host, String trip, String services) {
+    return 'Vous pouvez payer avec le GET.wallet de $host et $trip par course, pour $services.';
+  }
+
+  @override
+  String kFamilyPayWithTripS(String host, String trip, String services) {
+    return 'Vous pouvez payer avec le GET.wallet de $host et $trip par course, pour $services.';
+  }
+
+  @override
+  String kFamilyPayWithMonthTrip(
+    String host,
+    String month,
+    String trip,
+    String services,
+  ) {
+    return 'Vous pouvez payer avec le GET.wallet de $host, jusqu\'à $month par mois et $trip par course, pour $services.';
+  }
+
+  @override
+  String kFamilyPayWithMonthTripS(
+    String host,
+    String month,
+    String trip,
+    String services,
+  ) {
+    return 'Vous pouvez payer avec le GET.wallet de $host, jusqu\'à $month par mois et $trip par course, pour $services.';
+  }
+
+  @override
+  String kFamilyTermsNever(String host) {
+    return '$host ne voit pas votre position. $host voit les courses que la famille paie.';
+  }
+
+  @override
+  String kFamilyTermsRide(String host) {
+    return '$host voit votre position pendant les courses couvertes par la famille, ainsi que ces courses. Une pastille « Partagé avec la famille » s\'affiche chaque fois que c\'est activé.';
+  }
+
+  @override
+  String kFamilyTermsAlways(String host) {
+    return '$host voit votre position pendant une course, et à d\'autres moments seulement si vous activez « Partager avec la famille ». Une pastille « Partagé avec la famille » s\'affiche chaque fois que c\'est activé.';
+  }
+
+  @override
+  String kFamilyTermsPlus(String host) {
+    return 'Le GET.Plus de $host vous couvre aussi tant que $host est membre : prix membres, mise en relation prioritaire et les annulations gratuites de la famille chaque mois.';
+  }
+
+  @override
+  String kFamilyTermsPlusS(String host) {
+    return 'Le GET.Plus de $host vous couvre aussi tant que $host est membre : prix membres, mise en relation prioritaire et les annulations gratuites de la famille chaque mois.';
+  }
+
+  @override
+  String get kFamilyTermsVisibility =>
+      'Vous pouvez toujours voir qui peut vous voir. Personne ne peut vous suivre à votre insu.';
+
+  @override
+  String get kFamilyTermsLeave =>
+      'Vous pouvez partir à tout moment ; le partage s\'arrête aussitôt.';
+
+  @override
+  String kFamilyPayLabel(String host) {
+    return 'Family · GET.wallet de $host';
+  }
+
+  @override
+  String kFamilyPayLabelS(String host) {
+    return 'Family · GET.wallet de $host';
+  }
+
+  @override
+  String get kFamilyHost => 'Hôte Family';
+
+  @override
+  String kFamilyLeftThisMonth(String amount) {
+    return '$amount restants ce mois-ci pour vous';
+  }
+
+  @override
+  String get kFamilyNotAllowedService => 'Non autorisé pour ce service';
+
+  @override
+  String kFamilyChildChip(String name) {
+    return '$name (enfant)';
+  }
+
+  @override
+  String kFamilyViewerHost(String name, String what) {
+    return '$name (hôte Family) : $what.';
+  }
+
+  @override
+  String kFamilyViewer(String name, String what) {
+    return '$name : $what.';
+  }
+
+  @override
+  String get kFamilyLiveLocation => 'position en direct';
+
+  @override
+  String get kFamilySafetyTeamSees =>
+      'Équipe sécurité GET.ride : uniquement lorsqu\'elle l\'ouvre pour un signalement ou un SOS ; chaque consultation est enregistrée et vous pouvez demander à voir le journal.';
+
+  @override
+  String get kFamilyOnARide => 'En course';
+
+  @override
+  String kFamilyOnARideRoute(String route) {
+    return 'En course · $route';
+  }
+
+  @override
+  String kFamilyFromTo(String from, String to) {
+    return '$from – $to';
+  }
+
+  @override
+  String get kFamilySharingLocation => 'Partage sa position';
+
+  @override
+  String kFamilyNear(String area) {
+    return 'Près de $area';
+  }
+
+  @override
+  String get kFamilyParent => 'Parent';
+
+  @override
+  String get kFamilyChild => 'Enfant';
+
+  @override
+  String kFamilyChildIntro(String name, String bookedBy) {
+    return '$name, réservé par $bookedBy. Vérifiez la photo et demandez le code à 4 chiffres avant qu\'il monte.';
+  }
+
+  @override
+  String kFamilyChildIntroAge(String name, String age, String bookedBy) {
+    return '$name, $age, réservé par $bookedBy. Vérifiez la photo et demandez le code à 4 chiffres avant qu\'il monte.';
+  }
+
+  @override
+  String kFamilyChildIntroAdult(String name, String bookedBy) {
+    return '$name, réservé par $bookedBy. Vérifiez la photo et demandez le code à 4 chiffres avant qu\'il monte (un adulte l\'accompagne).';
+  }
+
+  @override
+  String kFamilyChildIntroAgeAdult(String name, String age, String bookedBy) {
+    return '$name, $age, réservé par $bookedBy. Vérifiez la photo et demandez le code à 4 chiffres avant qu\'il monte (un adulte l\'accompagne).';
+  }
+
+  @override
+  String get kFamilySignInAgain => 'Reconnectez-vous pour faire cela.';
+
+  @override
+  String get kFamilyDidntWork =>
+      'Cela n\'a pas fonctionné. Veuillez réessayer.';
+
+  @override
+  String get kFamilyErrNotMember =>
+      'Vous ne faites pas partie d\'une famille qui paie pour vous.';
+
+  @override
+  String get kFamilyErrOff => 'Family n\'est pas disponible dans votre région.';
+
+  @override
+  String get kFamilyErrModuleOff =>
+      'Le paiement Family n\'est pas disponible pour ce service.';
+
+  @override
+  String get kFamilyErrServiceNotAllowed =>
+      'Votre Family ne couvre pas ce service.';
+
+  @override
+  String get kFamilyErrRideLimit =>
+      'Cela dépasse la limite Family pour une course.';
+
+  @override
+  String get kFamilyErrLimitReached =>
+      'La limite Family de ce mois ne couvre pas cela.';
+
+  @override
+  String get kFamilyErrNotHost =>
+      'Seul l’hôte Family réserve pour les membres de la famille.';
+
+  @override
+  String get kFamilyErrBookForOff =>
+      'La réservation pour un membre de la famille n’est pas disponible pour ce service.';
+
+  @override
+  String get kFamilyErrChildNotAllowed =>
+      'Les enfants ne peuvent pas être réservés sur ce service.';
+
+  @override
+  String get kFamilyErrChildTooYoung => 'Cet enfant voyage avec un adulte.';
+
+  @override
+  String get kFamilyErrChildrenOff =>
+      'Les courses pour enfants ne sont pas disponibles dans votre zone.';
+
+  @override
+  String get kFamilyErrOnlyForMember =>
+      'Le paiement Family est réservé à la propre course d’un membre.';
+
+  @override
+  String get kFamilyErrWomenDriversOnly =>
+      'C’est la course d’un enfant : seules des femmes chauffeurs peuvent la prendre.';
+
+  @override
+  String get kFamilyErrPickupCodeNeeded =>
+      'Saisissez le code de prise en charge de l’enfant pour démarrer la course.';
+
+  @override
+  String get kFamilyErrFull =>
+      'Votre Family est complète. Demandez plus de membres.';
+
+  @override
+  String get kFamilyErrAlreadyInvited =>
+      'Ce numéro est déjà dans votre Family.';
+
+  @override
+  String get kFamilyErrAlreadyMember =>
+      'Vous êtes déjà dans une Family. Quittez-la d’abord.';
+
+  @override
+  String get kFamilyErrCantInvite => 'Ce numéro ne peut pas être invité.';
+
+  @override
+  String get kFamilyErrInviteGone => 'Cette invitation est terminée.';
+
+  @override
+  String get kFamilyErrMonthCap =>
+      'Cette limite mensuelle dépasse ce que votre zone autorise.';
+
+  @override
+  String get kFamilyErrPerRideChoice =>
+      'Choisissez l’une des limites par course proposées.';
+
+  @override
+  String get kFamilyErrLocationNotAllowed =>
+      'Votre zone n’autorise pas autant de partage de position.';
+
+  @override
+  String get kFamilyErrBadPhone => 'Saisissez son numéro de téléphone.';
+
+  @override
+  String get kFamilyErrNameNeeded => 'Saisissez un nom.';
+
+  @override
+  String get kFamilyErrChildAge =>
+      'Un enfant a moins de 18 ans. Invitez un adulte par téléphone.';
+
+  @override
+  String get kFamilyErrCapWanted =>
+      'Demandez plus de membres que vous n’en avez actuellement.';
+
+  @override
+  String get kFamilyErrReasonNeeded =>
+      'Indiquez la raison, en au moins 10 caractères.';
+
+  @override
+  String get kFamilyErrCodeUsed => 'L’enfant a déjà été pris en charge.';
+
+  @override
+  String get kFamilyErrNotFamilyTrip => 'La Family ne paie pas cette course.';
+
+  @override
+  String get kFamilyErrGone => 'Cette Family n’existe plus.';
+
+  @override
+  String get kFamilyErrRequestGone => 'Cette demande a déjà été traitée.';
+
+  @override
+  String get kFamilyErrUnknownService =>
+      'Choisissez des services dans la liste.';
+
+  @override
+  String get kFamilyErrFixed =>
+      'La personne pour qui est la course ne peut pas être modifiée.';
+
+  @override
+  String get kFamilyErrBusiness =>
+      'Une course professionnelle est payée par l’entreprise, pas par la Family.';
+
+  @override
+  String get kFamilyInvited => 'Invité';
+
+  @override
+  String get kFamilyInviteExpired => 'Invitation expirée';
+
+  @override
+  String get kFamilyInvitedToday => 'Invité · expire aujourd’hui';
+
+  @override
+  String kFamilyInvitedDaysOne(String days) {
+    return 'Invité · expire dans $days jour';
+  }
+
+  @override
+  String kFamilyInvitedDaysMany(String days) {
+    return 'Invité · expire dans $days jours';
+  }
+
+  @override
+  String get kFamilyOnARideNow => 'En course actuellement';
+
+  @override
+  String get kFamilyChildProfile => 'Profil enfant · vous réservez ses courses';
+
+  @override
+  String get kFamilyOnARideShared => 'En course · partagé avec vous';
+
+  @override
+  String kFamilySpentOfLimit(String spent, String limit) {
+    return '$spent sur $limit ce mois-ci';
+  }
+
+  @override
+  String get kFamilyReasonReport => 'Un signalement';
+
+  @override
+  String get kFamilyReasonSos => 'Un SOS';
+
+  @override
+  String get kFamilyReasonLegal => 'Une demande légale';
+
+  @override
+  String get kFamilyReasonSupport => 'Assistance';
+
+  @override
+  String kFamilyYoureIn(String host) {
+    return 'Vous êtes dans la Family de $host';
+  }
+
+  @override
+  String kFamilyYoureInS(String host) {
+    return 'Vous êtes dans la Family de $host';
+  }
+
+  @override
+  String kFamilyJoined(String host) {
+    return 'Vous avez rejoint la Family de $host. Vous pouvez la quitter à tout moment.';
+  }
+
+  @override
+  String kFamilyJoinedS(String host) {
+    return 'Vous avez rejoint la Family de $host. Vous pouvez la quitter à tout moment.';
+  }
+
+  @override
+  String kFamilyOwnerGetWallet(String owner) {
+    return 'GET wallet de $owner';
+  }
+
+  @override
+  String kFamilyOwnerGetWalletS(String owner) {
+    return 'GET wallet de $owner';
+  }
+
+  @override
+  String get kModelsStatusOpen => 'Recherche d’un chauffeur';
+
+  @override
+  String get kModelsStatusAccepted => 'Chauffeur en route';
+
+  @override
+  String get kModelsStatusArrived => 'Le chauffeur est arrivé';
+
+  @override
+  String get kModelsStatusOnTrip => 'En course';
+
+  @override
+  String get kModelsStatusCompleted => 'Terminée';
+
+  @override
+  String get kModelsStatusCancelled => 'Annulée';
+
+  @override
+  String get kModelsStatusExpired => 'Aucun chauffeur trouvé';
+
+  @override
+  String get kModelsPassenger => 'Passager';
+
+  @override
+  String get kModelsNewDropOff => 'nouvelle destination';
+
+  @override
+  String get kModelsSupport => 'Assistance';
+
+  @override
+  String get kDispatchRepositoryCantGiveRole =>
+      'Vous ne pouvez pas attribuer ce rôle.';
+
+  @override
+  String get kDispatchRepositoryAlreadyAdmin =>
+      'Cette personne est déjà l’admin de la station.';
+
+  @override
+  String get kDispatchRepositorySelf =>
+      'Vous ne pouvez pas vous ajouter comme personnel.';
+
+  @override
+  String get kDispatchRepositoryCheckNamePhone =>
+      'Vérifiez le nom et le numéro de téléphone.';
+
+  @override
+  String kDispatchRepositoryCouldntCreateId(String code) {
+    return 'Impossible de créer l’identifiant ($code). Réessayez.';
+  }
+
+  @override
+  String get kDispatchRepositoryNoGateway =>
+      'Aucune passerelle de paiement définie pour le dispatch : encaissez au comptoir.';
+
+  @override
+  String get kDispatchRepositoryFareUnknown =>
+      'Le lien est créé dès que le tarif est connu.';
+
+  @override
+  String get kDispatchRepositoryAlreadyPaid => 'Cette commande est déjà payée.';
+
+  @override
+  String get kDispatchRepositoryOrderClosed => 'Cette commande est clôturée.';
+
+  @override
+  String get kDispatchRepositoryGatewayNeedsForm =>
+      'Cette passerelle de paiement ne peut pas envoyer de lien. Choisissez-en une autre pour les liens de paiement du dispatch.';
+
+  @override
+  String get kDispatchRepositoryNotAuthorized =>
+      'Seules les personnes de cette station peuvent envoyer son lien de paiement.';
+
+  @override
+  String get kDispatchRepositoryLinkFailed =>
+      'Le lien de paiement n’a pas pu être créé. Réessayez.';
+
+  @override
+  String get kApproverInboxRepositoryRegistrationDate =>
+      'Date d’immatriculation';
+
+  @override
+  String get kApproverInboxRepositoryStartDate => 'Date de début';
+
+  @override
+  String get kApproverInboxRepositoryUser => 'Utilisateur';
+
+  @override
+  String get kApproverInboxRepositoryDocument => 'Document';
+
+  @override
+  String get kApproverInboxRepositoryFront => 'Avant';
+
+  @override
+  String get kApproverInboxRepositoryBack => 'Arrière';
+
+  @override
+  String get kApproverInboxRepositoryLeft => 'Gauche';
+
+  @override
+  String get kApproverInboxRepositoryRight => 'Droite';
+
+  @override
+  String get kConnectionCheckTooSlow =>
+      'GET.ride a mis trop de temps à répondre. Réessayez dans un instant.';
+
+  @override
+  String get kConnectionCheckServerError =>
+      'GET.ride a répondu par une erreur. Réessayez dans un instant.';
+
+  @override
+  String get kConnectionCheckUnreachable =>
+      'Impossible de joindre GET.ride. Vérifiez votre connexion et réessayez.';
+
+  @override
+  String get kDocCapturedAtUpload => 'Au téléversement';
+
+  @override
+  String get kDocCapturedTypedByPartner => 'Saisi par le partenaire';
+
+  @override
+  String get kDocCapturedServerReading => 'Lecture du serveur';
+
+  @override
+  String get kDocCapturedYourScan => 'Votre scan';
+
+  @override
+  String kDocCapturedSummary(String captured, String required) {
+    return '$captured sur $required champs obligatoires relevés';
+  }
+
+  @override
+  String kDocCapturedMismatches(String count) {
+    return '$count ne correspond pas';
+  }
+
+  @override
+  String kDocCapturedToCheck(String count) {
+    return '$count à vérifier';
+  }
+
+  @override
+  String get kDocCapturedNotReadYet => 'Pas encore lu sur le serveur.';
+
+  @override
+  String kDocCapturedLastReadBy(String engine) {
+    return 'Dernière lecture sur le serveur par $engine';
+  }
+
+  @override
+  String get kDocCapturedTheServer => 'le serveur';
+
+  @override
+  String get kProfileIdentityInvalidEmail =>
+      'Saisissez une adresse e-mail valide';
+
+  @override
+  String get kProfileIdentityIdLetters =>
+      'Utilisez les lettres et chiffres tels qu’imprimés sur votre pièce d’identité';
+
+  @override
+  String get kProfileIdentityIdTooShort =>
+      'Trop court pour un numéro de passeport ou d’identité';
+
+  @override
+  String get kProfileIdentityIdTooLong =>
+      'Trop long pour un numéro de passeport ou d’identité';
+
+  @override
+  String get kOptionChargeNoCharge => 'Gratuit';
+
+  @override
+  String kOptionChargePercentOfFare(String percent) {
+    return '$percent % du tarif';
+  }
+
+  @override
+  String get kTripHistoryAll => 'Tous';
+
+  @override
+  String get kTripHistoryOngoing => 'En cours';
+
+  @override
+  String get kTripHistoryCompleted => 'Terminés';
+
+  @override
+  String get kTripHistoryCancelled => 'Annulés';
+
+  @override
+  String get kIdAutoCheckSelfieMatches =>
+      'Votre selfie correspond à la photo de votre pièce d’identité';
+
+  @override
+  String get kIdAutoCheckComparing =>
+      'Comparaison de votre selfie avec la photo de votre pièce d’identité';
+
+  @override
+  String get kIdAutoCheckWeakMatch =>
+      'Votre selfie ne correspond pas assez à la photo de votre pièce d’identité';
+
+  @override
+  String get kIdAutoCheckNoMatch =>
+      'Votre selfie n’a pas pu être associé à la photo de votre pièce d’identité';
+
+  @override
+  String get kIdAutoCheckIdMatches =>
+      'Le numéro d’identité correspond à votre carte';
+
+  @override
+  String get kIdAutoCheckIdUnreadable =>
+      'Votre pièce d’identité n’a pas pu être lue clairement';
+
+  @override
+  String get kIdAutoCheckIdMismatch =>
+      'Le numéro d’identité saisi ne correspond pas à votre carte';
+
+  @override
+  String get kIdAutoCheckLivePassed => 'Selfie en direct (clignement) réussi';
+
+  @override
+  String get kIdAutoCheckTakeLiveSelfie =>
+      'Prenez un selfie en direct (clignement) dans votre profil';
+
+  @override
+  String get kIdAutoCheckVerified => 'Vous êtes vérifié';
+
+  @override
+  String get kIdAutoCheckTeamWillCheck =>
+      'Merci. Notre équipe vérifiera bientôt votre pièce d’identité.';
+
+  @override
+  String get kHelpAnswerUnknown =>
+      'Désolé, je ne connais pas encore la réponse. Notre équipe d’assistance peut vous aider par chat.';
+
+  @override
+  String get kHelpAnswerNoted =>
+      'J’ai transmis votre question pour que nous puissions ajouter une réponse.';
+
+  @override
+  String get kHelpAnswerSuggestions =>
+      'J’ai trouvé quelques éléments qui pourraient vous aider :';
+
+  @override
+  String get kHelpAnswerTentative => 'Ceci pourrait vous aider :';
+
+  @override
+  String get kRideRatingPoor => 'Mauvais';
+
+  @override
+  String get kRideRatingFair => 'Passable';
+
+  @override
+  String get kRideRatingGood => 'Bien';
+
+  @override
+  String get kRideRatingVeryGood => 'Très bien';
+
+  @override
+  String get kRideRatingExcellent => 'Excellent';
+
+  @override
+  String get kRideRatingTapStar => 'Touchez une étoile pour noter';
+
+  @override
+  String get kRideRatingWhatWentWrong => 'Qu’est-ce qui n’a pas été ?';
+
+  @override
+  String get kRideRatingWhatWentWell => 'Qu’est-ce qui s’est bien passé ?';
+
+  @override
+  String get kRideRatingNotRated => 'Non noté.';
+
+  @override
+  String get kRideRatingRatedOne => 'Vous avez donné 1 étoile.';
+
+  @override
+  String kRideRatingRatedMany(String stars) {
+    return 'Vous avez donné $stars étoiles.';
+  }
+
+  @override
+  String get kRideRatingTooLate => 'Il est trop tard pour noter cette course.';
+
+  @override
+  String get kRideRatingNotFinished =>
+      'Vous pourrez noter la course une fois terminée.';
+
+  @override
+  String get kRideRatingChooseStars => 'Choisissez de 1 à 5 étoiles.';
+
+  @override
+  String get kRideRatingOnlyPassenger =>
+      'Seul le passager peut noter cette course.';
+
+  @override
+  String get kRideRatingSaveFailed =>
+      'Impossible d’enregistrer votre note. Vérifiez votre connexion et réessayez.';
+
+  @override
+  String get kSmsCodeExpired =>
+      'Ce code a expiré. Renvoyez le mot-clé par SMS pour en recevoir un nouveau.';
+
+  @override
+  String get kSmsCodeAlreadyUsed =>
+      'Ce code a déjà été utilisé. Renvoyez le mot-clé par SMS pour en recevoir un nouveau.';
+
+  @override
+  String get kSmsCodeTooManyWrong =>
+      'Trop de codes erronés. Renvoyez le mot-clé par SMS pour en recevoir un nouveau.';
+
+  @override
+  String get kSmsCodeNotFound =>
+      'Aucun code n’a été envoyé à ce numéro. Envoyez d’abord le mot-clé par SMS depuis ce téléphone.';
+
+  @override
+  String get kSmsCodeWrongOneLeft => 'Ce code est incorrect. 1 essai restant.';
+
+  @override
+  String kSmsCodeWrongTriesLeft(String count) {
+    return 'Ce code est incorrect. $count essais restants.';
+  }
+
+  @override
+  String get kSmsCodeWrong => 'Ce code est incorrect.';
+
+  @override
+  String get kSmsCodeLockedMinute =>
+      'Trop d’essais. Réessayez dans une minute, ou utilisez « PIN oublié ? Vérifier par SMS ».';
+
+  @override
+  String kSmsCodeLockedMinutes(String minutes) {
+    return 'Trop d’essais. Réessayez dans $minutes minutes, ou utilisez « PIN oublié ? Vérifier par SMS ».';
+  }
+
+  @override
+  String get kSmsCodeOff =>
+      'L’envoi d’un code par SMS est désactivé pour le moment. Utilisez plutôt le code SMS.';
+
+  @override
+  String get kSmsCodeNeedsOtp =>
+      'Ce compte nécessite un code envoyé par SMS. Utilisez « PIN oublié ? Vérifier par SMS ».';
+
+  @override
+  String get kSmsCodeEnterCode => 'Saisissez le code reçu par SMS.';
+
+  @override
+  String get kSmsCodeCheckFailed =>
+      'Impossible de vérifier le code pour le moment. Réessayez, ou utilisez le code SMS que nous vous envoyons.';
+
+  @override
+  String kMeterTripStillToDeclare(String items) {
+    return 'Reste à déclarer : $items';
+  }
+
+  @override
+  String get kMeterTripPassengers => 'passagers';
+
+  @override
+  String get kMeterTripLuggage => 'bagages';
+
+  @override
+  String get kMeterTripAirport => 'aéroport';
+
+  @override
+  String get kPlaceFeesPickup => 'prise en charge';
+
+  @override
+  String get kPlaceFeesDropOff => 'destination';
+
+  @override
+  String get kPlaceFeesStop => 'arrêt';
+
+  @override
+  String get kEvWizardChooseModel => 'Choisir le modèle';
+
+  @override
+  String get kEvWizardSpecification => 'Caractéristiques';
+
+  @override
+  String get kEvWizardOrderFee => 'Frais de commande';
+
+  @override
+  String get kEvWizardOwnership => 'Propriété';
+
+  @override
+  String get kEvWizardLicencePlate => 'Plaque d’immatriculation';
+
+  @override
+  String get kEvWizardFinancing => 'Financement';
+
+  @override
+  String get kEvWizardDeliveryAdvisor => 'Conseiller livraison';
+
+  @override
+  String get kEvWizardScheduleDelivery => 'Planifier la livraison';
+
+  @override
+  String get kEvWizardDeliveryChecklist => 'Liste de contrôle de livraison';
+
+  @override
+  String get kEvWizardCash => 'Comptant';
+
+  @override
+  String get kEvWizardHirePurchase => 'Location-vente';
+
+  @override
+  String get kEvWizardLeasing => 'Leasing';
+
+  @override
+  String get kEvWizardRental => 'Location';
+
+  @override
+  String get kEvWizardFullBalance => 'Solde intégral';
+
+  @override
+  String kEvWizardFillIn(String fields) {
+    return 'Veuillez renseigner : $fields.';
+  }
+
+  @override
+  String get kEvWizardFullName => 'nom complet';
+
+  @override
+  String get kEvWizardIdNumber => 'numéro d’identité';
+
+  @override
+  String get kEvWizardAddress => 'adresse';
+
+  @override
+  String get kEvWizardRelationship => 'lien de parenté';
+
+  @override
+  String get kEvWizardCompanyName => 'nom de l’entreprise';
+
+  @override
+  String get kEvWizardRegistrationNumber => 'numéro d’immatriculation';
+
+  @override
+  String get kEvWizardCompanyAddress => 'adresse de l’entreprise';
+
+  @override
+  String get kEvWizardCashBalance => 'Solde comptant';
+
+  @override
+  String get kEvWizardLeasingAddon => 'Option leasing';
+
+  @override
+  String get kPartnerOnboardingVerifyIdentity => 'Vérifiez votre identité';
+
+  @override
+  String get kPartnerOnboardingProfilePhoto => 'Photo de profil';
+
+  @override
+  String get kPartnerOnboardingServiceArea => 'Zone de service';
+
+  @override
+  String get kPartnerOnboardingPartnerType => 'Type de Partner Service';
+
+  @override
+  String get kPartnerOnboardingNationalId => 'Pièce d’identité nationale';
+
+  @override
+  String get kPartnerOnboardingCheckDetails => 'Vérifiez vos informations';
+
+  @override
+  String get kPartnerOnboardingYourCompany => 'Votre entreprise';
+
+  @override
+  String get kPartnerOnboardingDriverPermit => 'Permis de chauffeur';
+
+  @override
+  String get kPartnerOnboardingRegisterVehicle => 'Enregistrer le véhicule';
+
+  @override
+  String get kPartnerOnboardingVehicleDocuments => 'Documents du véhicule';
+
+  @override
+  String get kPartnerOnboardingServiceDocuments => 'Documents du service';
+
+  @override
+  String get kPartnerOnboardingPendingApproval =>
+      'En attente de validation par l’admin';
+
+  @override
+  String get kPartnerOnboardingTypesLocked =>
+      'Votre compte est approuvé, vos types de Partner Service ne peuvent donc pas être modifiés ici. Contactez l’assistance pour en ajouter ou en changer un : un admin l’examine d’abord.';
+
+  @override
+  String kPartnerOnboardingRequiredFor(String type) {
+    return 'Requis pour $type';
+  }
+
+  @override
+  String kPartnerOnboardingRequiredForIn(String type, String region) {
+    return 'Requis pour $type à $region';
+  }
+
+  @override
+  String kRideAssistanceMore(String names, String count) {
+    return '$names +$count autres';
+  }
+
+  @override
+  String get kRideAssistancePickOne => 'Choisissez-en au moins un.';
+
+  @override
+  String kRideAssistanceChooseOption(String names) {
+    return 'Choisissez une option pour $names.';
+  }
+
+  @override
+  String get kRegistrationRulesThisService => 'Ce service';
+
+  @override
+  String get kRegistrationRulesYourArea => 'votre zone';
+
+  @override
+  String get kRegistrationRulesMalaysianCitizens => 'citoyens malaisiens';
+
+  @override
+  String kRegistrationRulesCitizensOf(String country) {
+    return 'citoyens de $country';
+  }
+
+  @override
+  String kRegistrationRulesIdPassport(String number) {
+    return 'Votre pièce d’identité est un passeport$number.';
+  }
+
+  @override
+  String kRegistrationRulesIdMypr(String number) {
+    return 'Votre pièce d’identité est une MyPR$number : les résidents permanents ne sont pas citoyens.';
+  }
+
+  @override
+  String kRegistrationRulesIdLicence(String number) {
+    return 'Votre pièce d’identité est un permis de conduire$number : un permis n’indique pas la nationalité.';
+  }
+
+  @override
+  String get kRegistrationRulesIdNotCitizen =>
+      'Votre pièce d’identité indique que vous n’êtes pas citoyen.';
+
+  @override
+  String get kRegistrationRulesAddIdFirst =>
+      'Ajoutez d’abord votre pièce d’identité nationale.';
+
+  @override
+  String kRegistrationRulesForCitizensTitle(String type, String citizens) {
+    return '$type est réservé aux $citizens';
+  }
+
+  @override
+  String kRegistrationRulesMyKadOnlyBody(
+    String type,
+    String place,
+    String idSays,
+  ) {
+    return '$type à $place n’accepte que les partenaires avec une MyKad. $idSays Choisissez un autre type de Partner Service, ou inscrivez-vous avec une MyKad.';
+  }
+
+  @override
+  String kRegistrationRulesCitizensOnlyBody(
+    String type,
+    String place,
+    String idSays,
+  ) {
+    return '$type à $place n’accepte que les citoyens. $idSays Choisissez un autre type de Partner Service, ou inscrivez-vous avec une pièce d’identité de citoyen.';
+  }
+
+  @override
+  String get kRegistrationRulesServerNote =>
+      'Renvoyé par le serveur, donc valable pour toutes les versions de l’appli. Vos réponses sont conservées.';
+
+  @override
+  String get kRegistrationRulesChangeType => 'Changer de type';
+
+  @override
+  String get kRegistrationRulesRetakeSelfieTitle => 'Reprenez votre selfie';
+
+  @override
+  String kRegistrationRulesLiveSelfieBody(String type, String place) {
+    return '$type à $place nécessite un selfie pris avec la vérification en direct (deux mouvements, puis une photo de face). Reprenez votre photo de profil, puis renvoyez.';
+  }
+
+  @override
+  String get kRegistrationRulesRetakeSelfie => 'Reprendre le selfie';
+
+  @override
+  String get kRegistrationRulesCompanyNumber => 'numéro d’entreprise';
+
+  @override
+  String get kRegistrationRulesRegistrationDocument =>
+      'document d’immatriculation';
+
+  @override
+  String get kRegistrationRulesAddCompanyTitle =>
+      'Ajoutez l’immatriculation de votre entreprise';
+
+  @override
+  String kRegistrationRulesCompanyBodySsm(String type, String place) {
+    return '$type à $place nécessite un numéro d’entreprise et le document d’immatriculation (SSM). Ajoutez-les, puis renvoyez.';
+  }
+
+  @override
+  String kRegistrationRulesCompanyBody(String type, String place) {
+    return '$type à $place nécessite un numéro d’entreprise et le document d’immatriculation. Ajoutez-les, puis renvoyez.';
+  }
+
+  @override
+  String kRegistrationRulesMissing(String items) {
+    return 'Manquant : $items.';
+  }
+
+  @override
+  String get kRegistrationRulesAddCompany => 'Ajouter l’entreprise';
+
+  @override
+  String get kRegistrationRulesDriverPermitLower => 'permis de chauffeur';
+
+  @override
+  String get kRegistrationRulesUploadPermitTitle =>
+      'Téléversez votre permis de chauffeur';
+
+  @override
+  String kRegistrationRulesUploadPermitTitleNamed(String permit) {
+    return 'Téléversez votre permis de chauffeur ($permit)';
+  }
+
+  @override
+  String kRegistrationRulesPermitExpiredOn(String permit, String date) {
+    return 'Votre $permit a expiré le $date : un permis expiré compte comme manquant. Téléversez le nouveau, avec la date d’expiration visible, puis renvoyez.';
+  }
+
+  @override
+  String kRegistrationRulesPermitExpired(String permit) {
+    return 'Votre $permit a expiré : un permis expiré compte comme manquant. Téléversez le nouveau, avec la date d’expiration visible, puis renvoyez.';
+  }
+
+  @override
+  String kRegistrationRulesPermitNoExpiry(String permit) {
+    return 'Saisissez la date d’expiration de votre $permit telle qu’indiquée sur la carte, puis renvoyez.';
+  }
+
+  @override
+  String kRegistrationRulesPermitNeeded(
+    String type,
+    String place,
+    String permit,
+  ) {
+    return '$type à $place nécessite un $permit. Téléversez une photo du recto, avec la date d’expiration visible, puis renvoyez.';
+  }
+
+  @override
+  String get kRegistrationRulesSignUpSaved =>
+      'Le reste de votre inscription est enregistré.';
+
+  @override
+  String get kRegistrationRulesUpload => 'Téléverser';
+
+  @override
+  String get kRegistrationRulesStateDone => 'Fait';
+
+  @override
+  String get kRegistrationRulesStateNeeded => 'Requis';
+
+  @override
+  String get kRegistrationRulesStateLater => 'Plus tard';
+
+  @override
+  String get kRegistrationRulesStateNotNeeded => 'Non requis';
+
+  @override
+  String get kRegistrationRulesCitizensOnly => 'Citoyens uniquement';
+
+  @override
+  String get kRegistrationRulesNotNeededForTypes => 'Non requis pour ces types';
+
+  @override
+  String get kRegistrationRulesYourId => 'votre pièce d’identité';
+
+  @override
+  String kRegistrationRulesNotCitizenId(String types, String id) {
+    return '$types : $id n’est pas une pièce d’identité de citoyen';
+  }
+
+  @override
+  String get kRegistrationRulesId => 'Pièce d’identité';
+
+  @override
+  String get kRegistrationRulesLiveSelfie => 'Selfie en direct';
+
+  @override
+  String kRegistrationRulesSelfieTaken(String types) {
+    return '$types : pris avec la vérification en direct';
+  }
+
+  @override
+  String kRegistrationRulesSelfieRetake(String types) {
+    return '$types : reprenez votre selfie avec la vérification en direct';
+  }
+
+  @override
+  String get kRegistrationRulesCompanyRegistration =>
+      'Immatriculation de l’entreprise';
+
+  @override
+  String kRegistrationRulesAddThe(String types, String items) {
+    return '$types : ajoutez $items';
+  }
+
+  @override
+  String kRegistrationRulesAnd(String first, String second) {
+    return '$first et $second';
+  }
+
+  @override
+  String get kRegistrationRulesDriverPermit => 'Permis de chauffeur';
+
+  @override
+  String kRegistrationRulesDriverPermitNamed(String permit) {
+    return 'Permis de chauffeur ($permit)';
+  }
+
+  @override
+  String kRegistrationRulesUploadNamed(String type, String permit) {
+    return '$type : téléversez $permit';
+  }
+
+  @override
+  String get kRegistrationRulesPermitExpiry =>
+      'Expiration du permis de chauffeur';
+
+  @override
+  String get kRegistrationRulesTypeExpiry => 'Saisissez la date d’expiration';
+
+  @override
+  String kRegistrationRulesExpiredUploadNew(String date) {
+    return 'Expiré le $date : téléversez le nouveau';
+  }
+
+  @override
+  String kRegistrationRulesValidUntil(String date) {
+    return 'Valable jusqu’au $date';
+  }
+
+  @override
+  String get kRegistrationRulesVehiclePermit => 'Permis du véhicule';
+
+  @override
+  String kRegistrationRulesVehiclePermitNamed(String permit) {
+    return 'Permis du véhicule ($permit)';
+  }
+
+  @override
+  String kRegistrationRulesAlso(String type, String others) {
+    return '$type, ainsi que $others';
+  }
+
+  @override
+  String kRegistrationRulesPausedUntilUploaded(String types) {
+    return '$types : suspendu jusqu’au téléversement';
+  }
+
+  @override
+  String get kRegistrationRulesVehicleAge => 'Âge du véhicule';
+
+  @override
+  String get kRegistrationRulesNoAgeLimit =>
+      'Pas de limite d’âge pour ces types';
+
+  @override
+  String get kRegistrationRulesRegisterVehicleFirst =>
+      'Enregistrez d’abord votre véhicule';
+
+  @override
+  String kRegistrationRulesYearsFor(String years, String service) {
+    return '$years ans pour $service';
+  }
+
+  @override
+  String kRegistrationRulesOverPaused(String vehicle, String limits) {
+    return '$vehicle : dépasse $limits : suspendu';
+  }
+
+  @override
+  String kRegistrationRulesCovers(String by, String service) {
+    return ' ($by couvre $service)';
+  }
+
+  @override
+  String kRegistrationRulesWithin(String vehicle, String years, String covers) {
+    return '$vehicle : moins de $years ans$covers';
+  }
+
+  @override
+  String kRegistrationRulesLead(String names) {
+    return 'Vous avez choisi $names. Voici les règles que le serveur vérifie lors de l’envoi.';
+  }
+
+  @override
+  String kRegistrationRulesIn(String names, String countries) {
+    return '$names en $countries';
+  }
+
+  @override
+  String get kUserGuideSectionGettingStarted => 'Premiers pas';
+
+  @override
+  String get kUserGuideSigningInTitle => 'Connexion';
+
+  @override
+  String get kUserGuideSigningInBody =>
+      'Saisissez votre numéro de mobile. Si vous avez déjà un compte, connectez-vous avec votre PIN à 6 chiffres ; sinon, nous envoyons un code à usage unique par SMS et vous choisissez un PIN. Après 5 PIN erronés, la connexion est bloquée pendant 15 minutes.';
+
+  @override
+  String get kUserGuideForgotYourPINTitle => 'PIN oublié';
+
+  @override
+  String get kUserGuideForgotYourPINBody =>
+      'Sur l’écran du PIN, choisissez plutôt de vérifier par SMS, puis définissez un nouveau PIN.';
+
+  @override
+  String get kUserGuideTheTabsTitle => 'Les onglets';
+
+  @override
+  String get kUserGuideTheTabsBody =>
+      'Course réserve une course, Courses liste votre historique, Portefeuille contient vos soldes, Conduire est pour les partenaires, et Compte réunit votre profil, la sécurité et les paramètres.';
+
+  @override
+  String get kUserGuideSectionRiding => 'Voyager';
+
+  @override
+  String get kUserGuideBookingARideTitle => 'Réserver une course';
+
+  @override
+  String get kUserGuideBookingARideBody =>
+      'Dans Course, définissez la prise en charge (votre position actuelle par défaut) et votre destination. Recherchez un lieu, choisissez l’une de vos destinations récentes ou choisissez sur la carte. Choisissez un service, espèces ou portefeuille, ajoutez une note pour le chauffeur si vous le souhaitez, et réservez.';
+
+  @override
+  String get kUserGuideFaresTitle => 'Tarifs';
+
+  @override
+  String get kUserGuideFaresBody =>
+      'Le tarif est estimé d’après l’itinéraire et, si disponible, le trafic en temps réel. Les péages estimés sont affichés à part et ne sont pas inclus dans le tarif.';
+
+  @override
+  String get kUserGuideOffersFromDriversTitle => 'Offres des chauffeurs';
+
+  @override
+  String get kUserGuideOffersFromDriversBody =>
+      'Lorsque les offres sont autorisées, un chauffeur peut proposer un autre prix. Acceptez-le, refusez-le, ou augmentez votre tarif pour trouver un chauffeur plus vite.';
+
+  @override
+  String get kUserGuideDuringTheTripTitle => 'Pendant la course';
+
+  @override
+  String get kUserGuideDuringTheTripBody =>
+      'L’écran de course affiche votre chauffeur, sa voiture et sa position sur la carte. Donnez votre code de course au chauffeur à son arrivée. Utilisez SOS · Urgence pour appeler le 999 ou alerter vos contacts d’urgence avec votre position.';
+
+  @override
+  String get kUserGuideCancellingTitle => 'Annulation';
+
+  @override
+  String get kUserGuideCancellingBody =>
+      'Tant qu’aucun chauffeur n’a accepté, vous pouvez annuler immédiatement. Ensuite, l’annulation doit être approuvée par le chauffeur.';
+
+  @override
+  String get kUserGuideRewardsTitle => 'Récompenses';
+
+  @override
+  String get kUserGuideRewardsBody =>
+      'Les courses terminées peuvent rapporter des GET.coin. Récupérez-les depuis l’écran de la course ou le reçu.';
+
+  @override
+  String get kUserGuideSectionTrips => 'Courses';
+
+  @override
+  String get kUserGuideHistoryAndReceiptsTitle => 'Historique et reçus';
+
+  @override
+  String get kUserGuideHistoryAndReceiptsBody =>
+      'Courses liste chaque course que vous avez réservée ou conduite. Ouvrez-en une pour voir son reçu, que vous pouvez partager ou imprimer.';
+
+  @override
+  String get kUserGuideSectionWallet => 'Portefeuille';
+
+  @override
+  String get kUserGuideYourBalancesTitle => 'Vos soldes';
+
+  @override
+  String get kUserGuideYourBalancesBody =>
+      'GET.wallet est votre solde principal. GET.credit paie les commissions des partenaires et les services dans l’appli, et se recharge depuis GET.wallet. GET.coin est une pièce de récompense que vous pouvez utiliser, échanger ou envoyer.';
+
+  @override
+  String get kUserGuidePayingAndReceivingTitle => 'Payer et recevoir';
+
+  @override
+  String get kUserGuidePayingAndReceivingBody =>
+      'Scannez le QR d’un commerçant ou d’un ami pour payer avec GET.wallet. Montrez votre propre QR pour recevoir de l’argent ou des pièces.';
+
+  @override
+  String get kUserGuideSendingGETCoinTitle => 'Envoyer des GET.coin';
+
+  @override
+  String get kUserGuideSendingGETCoinBody =>
+      'Envoyez des pièces par identifiant de compte ou numéro de téléphone. Le destinataire a 15 minutes pour accepter ; rien n’est transféré avant.';
+
+  @override
+  String get kUserGuideAddingFundsTitle => 'Ajouter des fonds';
+
+  @override
+  String get kUserGuideAddingFundsBody =>
+      'La recharge dans l’appli n’est pas encore disponible. Contactez l’assistance pour ajouter des fonds à GET.wallet.';
+
+  @override
+  String get kUserGuideSectionDriving => 'Conduire';
+
+  @override
+  String get kUserGuideBecomingAPartnerTitle => 'Devenir partenaire';
+
+  @override
+  String get kUserGuideBecomingAPartnerBody =>
+      'Dans Conduire, touchez Commencer et ajoutez vos informations, documents et véhicule. Vous pourrez prendre des courses une fois votre compte approuvé par un admin.';
+
+  @override
+  String get kUserGuideTakingRequestsTitle => 'Accepter des demandes';
+
+  @override
+  String get kUserGuideTakingRequestsBody =>
+      'Passez en ligne pour voir les demandes ouvertes, les plus proches d’abord. Acceptez-en une, ou proposez votre propre prix si le passager l’autorise. L’acceptation auto prend les nouvelles demandes pour vous.';
+
+  @override
+  String get kUserGuideDestinationModeTitle => 'Mode destination';
+
+  @override
+  String get kUserGuideDestinationModeBody =>
+      'Indiquez où vous allez et activez-le : les courses qui vous rapprochent d’au moins 2 km sont listées en premier, et l’acceptation auto ne prend que celles-là.';
+
+  @override
+  String get kUserGuideOnATripTitle => 'En course';
+
+  @override
+  String get kUserGuideOnATripBody =>
+      'Naviguer ouvre l’appli de navigation choisie (Paramètres > Appli de navigation). Marquez l’arrivée, vérifiez le code de course du passager, démarrez et terminez la course. La commission est prélevée sur GET.credit à la fin de la course.';
+
+  @override
+  String get kUserGuideSharedVehiclesTitle => 'Véhicules partagés';
+
+  @override
+  String get kUserGuideSharedVehiclesBody =>
+      'Si vous conduisez une voiture partagée avec d’autres chauffeurs, choisissez-la dans Conduire et rendez-la à la fin pour que le chauffeur suivant puisse l’utiliser.';
+
+  @override
+  String get kUserGuideSectionTEKSIMeter => 'Compteur TEKSI';
+
+  @override
+  String get kUserGuideMeterDigitalTitle => 'Meter Digital';
+
+  @override
+  String get kUserGuideMeterDigitalBody =>
+      'Les chauffeurs TEKSI facturent les courses hélées dans la rue avec le compteur de l’appli. Il utilise le lecteur OBD-II de la voiture s’il est connecté et passe au GPS lorsque la grille tarifaire l’autorise.';
+
+  @override
+  String get kUserGuideEndingAHireTitle => 'Terminer une course';
+
+  @override
+  String get kUserGuideEndingAHireBody =>
+      'TERMINER arrête le compteur. Indiquez ensuite les passagers, les bagages, les péages et s’il y a eu un aéroport, puis imprimez ou partagez le reçu.';
+
+  @override
+  String get kUserGuideReadersAndPrintersTitle => 'Lecteurs et imprimantes';
+
+  @override
+  String get kUserGuideReadersAndPrintersBody =>
+      'Ajoutez un lecteur OBD-II Wi-Fi ou Bluetooth et une imprimante thermique de reçus depuis les boutons du compteur. Infos véhicule montre ce que le lecteur peut dire de la voiture.';
+
+  @override
+  String get kUserGuideSectionSafety => 'Sécurité';
+
+  @override
+  String get kUserGuideEmergencyContactsAndSOSTitle =>
+      'Contacts d’urgence et SOS';
+
+  @override
+  String get kUserGuideEmergencyContactsAndSOSBody =>
+      'Ajoutez jusqu’à 5 contacts de confiance. Le SOS d’urgence ouvre un message à tous, avec un lien de carte vers votre position.';
+
+  @override
+  String get kUserGuideVoiceProtectionTitle => 'VoiceProtection';
+
+  @override
+  String get kUserGuideVoiceProtectionBody =>
+      'Une fois activé, l’audio de la course est enregistré sur votre téléphone dès le début de la course et y est conservé 24 heures. Il n’est envoyé à notre équipe que si une course est signalée et qu’un agent le demande. Pendant l’enregistrement, votre passager voit un avis sur son écran de course.';
+
+  @override
+  String get kUserGuideSectionAccountAndSettings => 'Compte et paramètres';
+
+  @override
+  String get kUserGuideProfileTitle => 'Profil';
+
+  @override
+  String get kUserGuideProfileBody =>
+      'Modifiez votre nom, votre photo et vos informations depuis Compte. Changez votre numéro de téléphone ou votre PIN depuis Paramètres.';
+
+  @override
+  String get kUserGuideInviteFriendsTitle => 'Inviter des amis';
+
+  @override
+  String get kUserGuideInviteFriendsBody =>
+      'Partagez votre code de parrainage. Un ami qui s’inscrit avec, en tant que nouveau compte, vous fait gagner des GET.coin à tous les deux.';
+
+  @override
+  String get kUserGuideAppearanceTitle => 'Apparence';
+
+  @override
+  String get kUserGuideAppearanceBody =>
+      'Choisissez le thème clair, sombre ou celui du système dans Paramètres.';
+
+  @override
+  String get kUserGuideHelpTitle => 'Aide';
+
+  @override
+  String get kUserGuideHelpBody =>
+      'L’assistant d’aide répond tout de suite aux questions courantes. Aide et assistance ouvre un chat avec notre équipe. Les conditions, la confidentialité et les licences se trouvent dans Paramètres > Règles et conditions.';
+
+  @override
+  String get kDispatchNoFee => 'Sans frais';
+
+  @override
+  String kDispatchPerOrder(String amount) {
+    return 'RM $amount par commande';
+  }
+
+  @override
+  String kDispatchPercentOfFare(String percent) {
+    return '$percent % du tarif';
+  }
+
+  @override
+  String kDispatchPaidByCustomer(String amount) {
+    return '$amount, payé par le client';
+  }
+
+  @override
+  String kDispatchPaidByDriver(String amount) {
+    return '$amount, payé par le chauffeur';
+  }
+
+  @override
+  String get kDispatchNoPlatformFee => 'Pas de frais de plateforme';
+
+  @override
+  String kDispatchPercentOfStandFee(String percent) {
+    return '$percent % des frais de station';
+  }
+
+  @override
+  String get kDispatchEnterLimit => 'Saisissez la limite.';
+
+  @override
+  String kDispatchLimitRange(String max) {
+    return 'La limite va de RM 0 à RM $max.';
+  }
+
+  @override
+  String get kDispatchCreditTopUp =>
+      'Rechargez pour envoyer des commandes payées au comptoir';
+
+  @override
+  String kDispatchCredit(String balance) {
+    return 'GET.credit : RM $balance';
+  }
+
+  @override
+  String kDispatchCreditOfLimit(String balance, String limit) {
+    return 'GET.credit : RM $balance sur une limite de $limit';
+  }
+
+  @override
+  String get kDispatchPhoneCall => 'Appel téléphonique';
+
+  @override
+  String get kDispatchPhoneCallLower => 'appel téléphonique';
+
+  @override
+  String get kDispatchClosedGroup => 'Groupe fermé';
+
+  @override
+  String get kDispatchClosedGroupHow =>
+      'Seuls ses membres reçoivent la commande.';
+
+  @override
+  String get kDispatchOpenGroup => 'Groupe ouvert';
+
+  @override
+  String get kDispatchOpenGroupHow =>
+      'Ses membres la reçoivent en premier pendant quelques secondes, puis tout chauffeur proche peut la prendre.';
+
+  @override
+  String get kDispatchFleet => 'Flotte';
+
+  @override
+  String get kDispatchFleetHow =>
+      'Chaque chauffeur de la flotte la reçoit, où qu’il soit.';
+
+  @override
+  String kDispatchMembersFirst(String description, String seconds) {
+    return '$description Membres en premier pendant $seconds s.';
+  }
+
+  @override
+  String get kDispatchMall => 'Centre commercial';
+
+  @override
+  String get kDispatchHotel => 'Hôtel';
+
+  @override
+  String get kDispatchBusTerminal => 'Gare routière';
+
+  @override
+  String get kDispatchTrainStation => 'Gare ferroviaire';
+
+  @override
+  String get kDispatchAirport => 'Aéroport';
+
+  @override
+  String get kDispatchHospital => 'Hôpital';
+
+  @override
+  String get kDispatchEventVenue => 'Lieu d’événement';
+
+  @override
+  String get kDispatchOther => 'Autre';
+
+  @override
+  String get kDispatchCallCentre => 'Centre d’appels';
+
+  @override
+  String get kDispatchAssign => 'Attribuer';
+
+  @override
+  String get kDispatchBroadcast => 'Diffuser';
+
+  @override
+  String get kDispatchFixedFare => 'Tarif fixe';
+
+  @override
+  String get kDispatchCancel => 'Annuler';
+
+  @override
+  String get kDispatchReassign => 'Réattribuer';
+
+  @override
+  String get kDispatchSeeReports => 'Voir les rapports';
+
+  @override
+  String get kDispatchGiveName => 'Donnez un nom à la station.';
+
+  @override
+  String get kDispatchCodeRule =>
+      'Le code court comporte 2 à 6 lettres ou chiffres.';
+
+  @override
+  String get kDispatchPickOnMap => 'Choisissez la station sur la carte.';
+
+  @override
+  String get kDispatchPercentRange => 'Un pourcentage va de 0 à 100.';
+
+  @override
+  String get kDispatchMeter => 'Compteur';
+
+  @override
+  String get kDispatchAppFare => 'Tarif de l’appli';
+
+  @override
+  String get kDispatchFixed => 'Fixe';
+
+  @override
+  String kDispatchMeterFare(String fare) {
+    return 'Compteur RM $fare';
+  }
+
+  @override
+  String kDispatchAppFareAmount(String fare) {
+    return 'Tarif appli RM $fare';
+  }
+
+  @override
+  String kDispatchFixedFareAmount(String fare) {
+    return 'Fixe RM $fare';
+  }
+
+  @override
+  String get kDispatchPaidAtCounter => 'Payé au comptoir';
+
+  @override
+  String get kDispatchCashToDriver => 'Espèces au chauffeur';
+
+  @override
+  String get kDispatchCardEwallet => 'Carte / portefeuille électronique';
+
+  @override
+  String get kDispatchScheduled => 'Programmé';
+
+  @override
+  String get kDispatchWaitingForDriver => 'En attente d’un chauffeur';
+
+  @override
+  String get kDispatchDriverComing => 'Chauffeur en approche';
+
+  @override
+  String get kDispatchOnTheWay => 'En route';
+
+  @override
+  String get kDispatchDone => 'Terminé';
+
+  @override
+  String get kDispatchSystem => 'Système';
+
+  @override
+  String kDispatchDriverLine(String name) {
+    return 'Chauffeur : $name';
+  }
+
+  @override
+  String get kDispatchDriverOnTheWay => 'en route';
+
+  @override
+  String kDispatchCarLine(String car) {
+    return 'Voiture : $car';
+  }
+
+  @override
+  String kDispatchPlateLine(String plate) {
+    return 'Plaque : $plate';
+  }
+
+  @override
+  String kDispatchRoute(String pickup, String drop) {
+    return '$pickup – $drop';
+  }
+
+  @override
+  String get kDispatchDriverConfirmed => 'Chauffeur confirmé';
+
+  @override
+  String kDispatchWaitingToConfirm(String driver) {
+    return 'En attente de la confirmation de $driver';
+  }
+
+  @override
+  String get kDispatchTheDriver => 'le chauffeur';
+
+  @override
+  String kDispatchGoesOut(String minutes) {
+    return 'Envoyé $minutes min avant';
+  }
+
+  @override
+  String get kDispatchADriver => 'un chauffeur';
+
+  @override
+  String get kDispatchNearbyDrivers => 'chauffeurs proches';
+
+  @override
+  String get kDispatchAnyNearbyDriver => 'tout chauffeur proche';
+
+  @override
+  String get kDispatchTheGroup => 'le groupe';
+
+  @override
+  String kDispatchThenAnyone(String group) {
+    return '$group, puis tout chauffeur proche';
+  }
+
+  @override
+  String get kDispatchNoGateway =>
+      'Aucune passerelle de paiement définie · encaissez au comptoir';
+
+  @override
+  String get kDispatchPayLinkPaid => 'Lien de paiement · Payé';
+
+  @override
+  String get kDispatchPayLinkTest =>
+      'Lien de paiement · Paiement test (non versé)';
+
+  @override
+  String get kDispatchPayLinkPending => 'Lien de paiement · En attente';
+
+  @override
+  String get kDispatchPayLinkAfterMeter =>
+      'Lien de paiement · après le tarif du compteur';
+
+  @override
+  String get kDispatchPayLinkNotSent => 'Lien de paiement · non envoyé';
+
+  @override
+  String get kDispatchNoAnswer => 'Pas de réponse · retour à vous';
+
+  @override
+  String kDispatchSentAgo(String seconds) {
+    return 'Envoyé il y a $seconds s';
+  }
+
+  @override
+  String get kDispatchComing => 'En approche';
+
+  @override
+  String get kDispatchAtStand => 'À la station';
+
+  @override
+  String get kDispatchNobodyTookIt => 'Personne ne l’a prise';
+
+  @override
+  String get kDispatchCancelled => 'Annulée';
+
+  @override
+  String get kDispatchFree => 'Libre';
+
+  @override
+  String get kDispatchOnATrip => 'En course';
+
+  @override
+  String get kDispatchOffline => 'Hors ligne';
+
+  @override
+  String get kDispatchSayHowBooked => 'Indiquez comment le client a réservé.';
+
+  @override
+  String get kDispatchFindPickup => 'Trouvez l’adresse de prise en charge.';
+
+  @override
+  String get kDispatchPhoneNeedsName =>
+      'Une réservation par téléphone nécessite le nom et le téléphone du client.';
+
+  @override
+  String kDispatchPickTime(String minutes) {
+    return 'Choisissez une heure au moins $minutes minutes à partir de maintenant.';
+  }
+
+  @override
+  String get kDispatchSayWhere => 'Indiquez où va le client.';
+
+  @override
+  String get kDispatchPassengersRange => 'De 1 à 20 passagers.';
+
+  @override
+  String get kDispatchPhoneWrong => 'Le numéro de téléphone semble incorrect.';
+
+  @override
+  String get kDispatchNoFixedFare =>
+      'Vous ne pouvez pas définir de tarif fixe ici.';
+
+  @override
+  String get kDispatchEnterFare => 'Saisissez le tarif.';
+
+  @override
+  String get kDispatchNoAssign =>
+      'Vous ne pouvez pas attribuer de chauffeurs ici.';
+
+  @override
+  String get kDispatchPickDriver => 'Choisissez un chauffeur.';
+
+  @override
+  String get kDispatchPickGroup => 'Choisissez un groupe.';
+
+  @override
+  String get kDispatchNoBroadcast => 'Vous ne pouvez pas diffuser ici.';
+
+  @override
+  String get kDispatchAssignedToYou => 'Attribuée à vous';
+
+  @override
+  String kDispatchStandOrder(String group) {
+    return 'Commande de station · $group';
+  }
+
+  @override
+  String kDispatchTicket(String number) {
+    return 'Ticket $number';
+  }
+
+  @override
+  String get kDispatchAskToJoin => 'Demander à rejoindre';
+
+  @override
+  String get kDispatchWaitingApproval => 'En attente d’approbation';
+
+  @override
+  String get kDispatchMember => 'Membre';
+
+  @override
+  String get kDispatchNotApproved => 'Non approuvé';
+
+  @override
+  String get kDispatchFleetOwner => 'le propriétaire de la flotte';
+
+  @override
+  String get kDispatchAnAdmin => 'un admin';
+
+  @override
+  String get wCommonCancel => 'Annuler';
+
+  @override
+  String get wCommonTryAgain => 'Réessayer';
+
+  @override
+  String get wCommonOk => 'OK';
+
+  @override
+  String get wCommonShowDetails => 'Afficher les détails';
+
+  @override
+  String get wCommonHideDetails => 'Masquer les détails';
+
+  @override
+  String get wCommonSend => 'Envoyer';
+
+  @override
+  String wCommonCouldNotOpen(String url) {
+    return 'Impossible d’ouvrir $url';
+  }
+
+  @override
+  String get wRouteTitleSignIn => 'Connexion';
+
+  @override
+  String get wRouteTitleProfilePhoto => 'Photo de profil';
+
+  @override
+  String get wRouteTitleTrips => 'Courses';
+
+  @override
+  String get wRouteTitleTrip => 'Trajet';
+
+  @override
+  String get wRouteTitleScheduledRides => 'Courses programmées';
+
+  @override
+  String get wRouteTitleYourRide => 'Votre course';
+
+  @override
+  String get wRouteTitleWallet => 'Portefeuille';
+
+  @override
+  String get wRouteTitleTransactionHistory => 'Historique des transactions';
+
+  @override
+  String get wRouteTitleReceive => 'Recevoir';
+
+  @override
+  String get wRouteTitleScanToPay => 'Scanner pour payer';
+
+  @override
+  String get wRouteTitleAccount => 'Compte';
+
+  @override
+  String get wRouteTitleProfile => 'Profil';
+
+  @override
+  String get wRouteTitleEditProfile => 'Modifier le profil';
+
+  @override
+  String get wRouteTitleSettings => 'Paramètres';
+
+  @override
+  String get wRouteTitleNotifications => 'Notifications';
+
+  @override
+  String get wRouteTitleSafety => 'Sécurité';
+
+  @override
+  String get wRouteTitleEmergencyContacts => 'Contacts d’urgence';
+
+  @override
+  String get wRouteTitleSupport => 'Assistance';
+
+  @override
+  String get wRouteTitleHelpAssistant => 'Assistant d’aide';
+
+  @override
+  String get wRouteTitleUserGuide => 'Guide d’utilisation';
+
+  @override
+  String get wRouteTitleInviteFriends => 'Inviter des amis';
+
+  @override
+  String get wRouteTitleMyQR => 'My QR';
+
+  @override
+  String get wRouteTitleDrive => 'Conduire';
+
+  @override
+  String get wRouteTitleEarnings => 'Gains';
+
+  @override
+  String get wRouteTitleTripHistory => 'Historique des trajets';
+
+  @override
+  String get wRouteTitleMyPermit => 'Mon permis';
+
+  @override
+  String get wRouteTitleServices => 'Services';
+
+  @override
+  String get wRouteTitleMyRideCode => 'Code My Ride';
+
+  @override
+  String get wRouteTitleMyGiGSettings => 'Paramètres myGiG';
+
+  @override
+  String get wRouteTitleMyGiGPass => 'Pass myGiG';
+
+  @override
+  String get wRouteTitleScheduledMyGiG => 'myGiG programmé';
+
+  @override
+  String get wRouteTitleReassignTheRide => 'Réattribuer la course';
+
+  @override
+  String get wRouteTitleTakeOverThisRide => 'Reprendre cette course ?';
+
+  @override
+  String get wRouteTitleMyGiGHotspots => 'Zones animées myGiG';
+
+  @override
+  String get wRouteTitleMyGiGDelivery => 'Livraison myGiG';
+
+  @override
+  String get wRouteTitleDeliverySettings => 'Paramètres de livraison';
+
+  @override
+  String get wRouteTitleYourDelivery => 'Votre livraison';
+
+  @override
+  String get wRouteTitleYourDriverIsChanging => 'Votre chauffeur change';
+
+  @override
+  String get wRouteTitleAcceptYourRide => 'Acceptez votre course';
+
+  @override
+  String get wRouteTitleBecomeAPartner => 'Devenir partenaire';
+
+  @override
+  String get wRouteTitleTaxiPermit => 'Permis de taxi';
+
+  @override
+  String get wRouteTitleStatements => 'Relevés';
+
+  @override
+  String get wRouteTitleMyRatings => 'Mes notes';
+
+  @override
+  String get wRouteTitleCurrentTrip => 'Course en cours';
+
+  @override
+  String get wRouteTitleMyVehicles => 'Mes véhicules';
+
+  @override
+  String get wRouteTitleAddVehicle => 'Ajouter un véhicule';
+
+  @override
+  String get wRouteTitleMeter => 'Compteur';
+
+  @override
+  String get wRouteTitlePrinter => 'Imprimante';
+
+  @override
+  String get wRouteTitleOBDReader => 'Lecteur OBD';
+
+  @override
+  String get wRouteTitleVehicleInfo => 'Infos véhicule';
+
+  @override
+  String get wRouteTitleDestination => 'Destination';
+
+  @override
+  String get wRouteTitleSharedRide => 'Course partagée';
+
+  @override
+  String get wRouteTitleYourTrip => 'Votre course';
+
+  @override
+  String get wRouteTitleVerifyStatement => 'Vérifier le relevé';
+
+  @override
+  String get wRouteTitleDiagnostics => 'Diagnostic';
+
+  @override
+  String get wRouteTitleDeleteYourAccount => 'Supprimer votre compte';
+
+  @override
+  String wCommonDigitCode(String count) {
+    return 'Code à $count chiffres';
+  }
+
+  @override
+  String get wCommonNoConnection =>
+      'Impossible de joindre GET.ride. Vérifiez votre connexion et réessayez.';
+
+  @override
+  String get wCommonTimedOut =>
+      'GET.ride a mis trop de temps à répondre. Réessayez dans un instant.';
+
+  @override
+  String get wCommonGenericError => 'Une erreur s’est produite. Réessayez.';
+
+  @override
+  String get wCommonServerError =>
+      'GET.ride a répondu par une erreur. Réessayez dans un instant.';
+
+  @override
+  String get wCommonIdNumberTakenTitle =>
+      'Ce numéro d’identité est déjà enregistré';
+
+  @override
+  String get wCommonIdNumberTakenMessage =>
+      'Un autre compte GET.ride utilise ce numéro d’identité. Connectez-vous à ce compte, ou contactez l’assistance s’il ne vous appartient pas.\n\nLes numéros d’identité sont comparés uniquement sur les lettres et les chiffres : 900101-14-5678 et 900101145678 sont identiques.';
+
+  @override
+  String get wCommonContactSupport => 'Contacter l’assistance';
+
+  @override
+  String get wCommonYoureOnline => 'Vous êtes en ligne';
+
+  @override
+  String get wCommonGoOfflineToBook =>
+      'Passez hors ligne pour réserver une course.';
+
+  @override
+  String get wCommonSomethingWentWrong => 'Une erreur s’est produite';
+
+  @override
+  String get wCommonRetry => 'Réessayer';
+
+  @override
+  String get wSideMenuStyleNew => 'Nouveau';
+
+  @override
+  String wSideMenuStyleOn(String name) {
+    return 'GET.ride sur $name';
+  }
+
+  @override
+  String wSearchSelectSearchIn(String title) {
+    return 'Rechercher : $title';
+  }
+
+  @override
+  String get wSearchSelectSearch => 'Rechercher';
+
+  @override
+  String get wSearchSelectClear => 'Effacer';
+
+  @override
+  String wSearchSelectChoices(String count) {
+    return '$count choix';
+  }
+
+  @override
+  String wSearchSelectOf(String shown, String total) {
+    return '$shown sur $total';
+  }
+
+  @override
+  String wSearchSelectNothingMatches(String query) {
+    return 'Aucun résultat pour « $query ».';
+  }
+
+  @override
+  String get wImageShareCopiedForSharing => 'Copié — collez-le où vous voulez';
+
+  @override
+  String get wImageShareNotReady =>
+      'Impossible de créer l’image. Veuillez réessayer.';
+
+  @override
+  String get wImageShareCopiedForPasting =>
+      'Copié. Collez-le dans WhatsApp ou une autre appli.';
+
+  @override
+  String get wImageShareCouldNotCopy =>
+      'Impossible de le copier. Veuillez réessayer.';
+
+  @override
+  String get wImageShareSaved => 'Image enregistrée';
+
+  @override
+  String wImageShareSavedAnd(String copied) {
+    return 'Image enregistrée. $copied';
+  }
+
+  @override
+  String get wImageShareCouldNotShare =>
+      'Impossible de partager l’image. Veuillez réessayer.';
+
+  @override
+  String get wImageShareShare => 'Partager';
+
+  @override
+  String get wImageShareDownload => 'Télécharger';
+
+  @override
+  String get wImageShareSaveImage => 'Enregistrer l’image';
+
+  @override
+  String get wInAppPageNotStored =>
+      'Ce fichier n’est pas stocké par GET.ride, il n’a donc pas été ouvert.';
+
+  @override
+  String get wInAppPagePayment => 'Paiement';
+
+  @override
+  String get wInAppPagePhoneApp =>
+      'Ce moyen de paiement s’ouvre dans l’appli mobile GET.ride.';
+
+  @override
+  String get wInAppPageOpeningPayment => 'Ouverture de la page de paiement…';
+
+  @override
+  String get wInAppPagePictureFailed => 'Cette image n’a pas pu être chargée.';
+
+  @override
+  String get wInAppPageDocumentFailed => 'Ce document n’a pas pu être chargé.';
+
+  @override
+  String get wVoiceNoteCouldNotPlay => 'Impossible de lire ce message vocal.';
+
+  @override
+  String get wVoiceNotePause => 'Pause';
+
+  @override
+  String get wVoiceNotePlay => 'Lire le message vocal';
+
+  @override
+  String get wVoiceNoteVoiceNote => 'Message vocal';
+
+  @override
+  String get wVoiceNoteDelete => 'Supprimer l’enregistrement';
+
+  @override
+  String wVoiceNoteRecordingUpTo(String duration) {
+    return 'Enregistrement… jusqu’à $duration';
+  }
+
+  @override
+  String get wVoiceNoteSend => 'Envoyer le message vocal';
+
+  @override
+  String get wDocCameraOpening => 'Ouverture de l’appareil photo';
+
+  @override
+  String get wDocCameraHoldStill => 'Ne bougez pas';
+
+  @override
+  String get wDocCameraFitPage => 'Cadrez toute la page, puis prenez la photo';
+
+  @override
+  String get wDocCameraNoCamera =>
+      'Cet appareil n’a pas d’appareil photo utilisable. Choisissez plutôt une photo dans la galerie.';
+
+  @override
+  String get wDocCameraTakeFailed =>
+      'Impossible de prendre la photo. Réessayez.';
+
+  @override
+  String get wDocCameraTip =>
+      'Posez la page à plat sous une bonne lumière, sans reflet, et tenez le téléphone bien droit au-dessus.';
+
+  @override
+  String get wDocCameraTakePhoto => 'Prendre la photo';
+
+  @override
+  String get wDocCameraNoBrowserCheck =>
+      'La vérification de page n’est pas disponible dans un navigateur.';
+
+  @override
+  String get wConnectionStatusDialogConnected => 'Connecté';
+
+  @override
+  String get wConnectionStatusDialogNotConnected => 'Non connecté au serveur';
+
+  @override
+  String get wConnectionStatusDialogConnectedBody =>
+      'Connexion au serveur réussie.';
+
+  @override
+  String get wConnectionStatusDialogNotConnectedBody =>
+      'Certaines fonctions peuvent ne pas marcher jusqu’à son retour.';
+
+  @override
+  String get wConnectionStatusDialogRebuild =>
+      'Recompilation requise : l’adresse ou la clé du serveur manque dans cette version.';
+
+  @override
+  String get wConnectionStatusDialogWhatHappened => 'Ce qui s’est passé';
+
+  @override
+  String get wConnectionStatusDialogDiagnose => 'Diagnostiquer';
+
+  @override
+  String get wConnectionStatusDialogContinue => 'Continuer';
+
+  @override
+  String get wVehicleColourFieldBodyColour => 'Couleur de la carrosserie';
+
+  @override
+  String get wVehicleColourFieldMoreThanOne =>
+      'La carrosserie du véhicule a-t-elle plus d’une couleur ?';
+
+  @override
+  String get wVehicleColourFieldTwo => 'Oui, deux couleurs';
+
+  @override
+  String get wVehicleColourFieldOne => 'Non, une couleur';
+
+  @override
+  String get wVehicleColourFieldPickMain => 'Choisissez la couleur principale';
+
+  @override
+  String get wVehicleColourFieldPickColour => 'Choisissez la couleur';
+
+  @override
+  String get wVehicleColourFieldPickSecond => 'Choisissez la deuxième couleur';
+
+  @override
+  String get wVehicleColourFieldColour => 'Couleur';
+
+  @override
+  String wVehicleColourFieldWas(String colour) {
+    return 'Avant : $colour. Choisissez-la dans la liste.';
+  }
+
+  @override
+  String wVehicleColourFieldNotOnList(String colour) {
+    return '« $colour » n’est pas dans la liste. Choisissez-la à nouveau.';
+  }
+
+  @override
+  String get wVehicleColourFieldPickA => 'Choisissez une couleur';
+
+  @override
+  String get wDropChangePromptChangeQ => 'Changer de destination ?';
+
+  @override
+  String get wDropChangePromptWantsTo =>
+      'Le passager veut changer la destination pour :';
+
+  @override
+  String get wDropChangePromptReject => 'Refuser';
+
+  @override
+  String get wDropChangePromptAccept => 'Accepter';
+
+  @override
+  String get wDropChangePromptChange => 'Changer de destination';
+
+  @override
+  String wDropChangePromptWas(String place) {
+    return 'était $place';
+  }
+
+  @override
+  String get wDropChangePromptSameFareNow =>
+      'Le tarif reste le même. Cela s’applique immédiatement.';
+
+  @override
+  String get wDropChangePromptSameFareWait =>
+      'Le tarif reste le même. Votre chauffeur doit d’abord accepter la nouvelle destination.';
+
+  @override
+  String get wDropChangePromptNow => 'Cela s’applique immédiatement.';
+
+  @override
+  String get wDropChangePromptWait =>
+      'Votre chauffeur doit d’abord accepter la nouvelle destination et le nouveau tarif.';
+
+  @override
+  String get wDropChangePromptKeep => 'Garder l’originale';
+
+  @override
+  String get wDropChangePromptRequest => 'Demander le changement';
+
+  @override
+  String get wLiveSelfieCheckFailedTitle =>
+      'La vérification du visage n’a pas pu démarrer';
+
+  @override
+  String get wLiveSelfieCheckFailedBody =>
+      'Le selfie est pris une fois que vous suivez les mouvements à l’écran, vérifiés sur ce téléphone. Fermez les autres applis utilisant l’appareil photo, autorisez l’accès à l’appareil photo pour GET.ride, puis réessayez.';
+
+  @override
+  String get wLiveSelfieLookAtCamera =>
+      'Regardez l’appareil photo, puis prenez la photo';
+
+  @override
+  String get wLiveSelfieNoCamera =>
+      'Cet appareil n’a pas d’appareil photo utilisable. Choisissez une photo nette de votre visage.';
+
+  @override
+  String get wLiveSelfieCheckFailedHint =>
+      'La vérification du visage n’a pas pu démarrer.';
+
+  @override
+  String get wLiveSelfieTitle => 'Prendre un selfie';
+
+  @override
+  String wLiveSelfieStepLine(String step) {
+    return '$step · Vérifié sur ce téléphone, pour montrer que c’est bien vous.';
+  }
+
+  @override
+  String get wLiveSelfieTakePhoto => 'Prendre la photo';
+
+  @override
+  String get wLiveSelfieTip =>
+      'Mettez-vous face à la lumière, tenez le téléphone à hauteur des yeux et gardez tout votre visage dans le cadre.';
+
+  @override
+  String get wLiveSelfieChoosePhoto => 'Choisir une photo';
+
+  @override
+  String get wLiveSelfieNoBrowserCheck =>
+      'La vérification en direct n’est pas disponible dans un navigateur. La photo est marquée comme non vérifiée.';
+
+  @override
+  String get wLiveSelfiePhoto => 'Photo';
+
+  @override
+  String wLiveSelfieMoveOf(String n, String total) {
+    return 'Mouvement $n sur $total';
+  }
+
+  @override
+  String get wRideRatingCardUnavailable =>
+      'Les notes ne sont pas encore disponibles.';
+
+  @override
+  String get wRideRatingCardRateDriver => 'Notez votre chauffeur';
+
+  @override
+  String wRideRatingCardRateName(String name) {
+    return 'Noter $name';
+  }
+
+  @override
+  String get wRideRatingCardYourRating => 'Votre note ';
+
+  @override
+  String get wRideRatingCardEdit => 'Modifier';
+
+  @override
+  String get wRideRatingCardHowWas => 'Comment s’est passée votre course ?';
+
+  @override
+  String get wRideRatingCardOneStar => '1 étoile';
+
+  @override
+  String wRideRatingCardStars(String count) {
+    return '$count étoiles';
+  }
+
+  @override
+  String get wRideRatingCardTapStar =>
+      'Touchez une étoile. C’est enregistré immédiatement.';
+
+  @override
+  String get wRideRatingCardSkip => 'Passer';
+
+  @override
+  String get wRideRatingCardTagsNote =>
+      'Les tags sont enregistrés peu après votre choix. Votre chauffeur ne voit que les totaux, jamais qui.';
+
+  @override
+  String get wRideRatingCardComment => 'Commentaire (facultatif)';
+
+  @override
+  String get wRideRatingCardCommentHint =>
+      'Quelque chose que votre chauffeur devrait savoir ?';
+
+  @override
+  String get wRideRatingCardSavedAsYouWrite =>
+      'Enregistré au fil de la saisie.';
+
+  @override
+  String get wRideRatingCardSaving => 'Enregistrement…';
+
+  @override
+  String get wRideRatingCardSaved => 'Note enregistrée';
+
+  @override
+  String get wTripSafetyGetHelp => 'Obtenir de l’aide';
+
+  @override
+  String get wTripSafetyDriverTold =>
+      'Votre chauffeur a été prévenu. Vous aurez une réponse ici.';
+
+  @override
+  String get wTripSafetyLeftSomething => 'Vous avez oublié quelque chose ?';
+
+  @override
+  String get wTripSafetyTellDriver =>
+      'Dites à votre chauffeur ce que vous avez laissé dans la voiture.';
+
+  @override
+  String get wTripSafetyReport => 'Signaler';
+
+  @override
+  String wTripSafetyDriverNote(String note) {
+    return 'Chauffeur : $note';
+  }
+
+  @override
+  String get wTripSafetyWhatLeft => 'Qu’avez-vous oublié ?';
+
+  @override
+  String get wTripSafetyLostHint => 'ex. parapluie noir, siège arrière';
+
+  @override
+  String get wTripSafetyOnePassengerLeft =>
+      'Un passager a oublié quelque chose';
+
+  @override
+  String wTripSafetyPassengersLeft(String count) {
+    return '$count passagers ont oublié quelque chose';
+  }
+
+  @override
+  String get wTripSafetyCheckCar => 'Vérifiez votre voiture et répondez.';
+
+  @override
+  String get wTripSafetyNotFound => 'Introuvable';
+
+  @override
+  String get wTripSafetyFoundIt => 'Trouvé';
+
+  @override
+  String get wTripSafetyReturned => 'Rendu';
+
+  @override
+  String get wTripSafetyHowGetBack =>
+      'Comment le passager peut-il le récupérer ? (facultatif)';
+
+  @override
+  String get wTripSafetyHowReturned =>
+      'Comment a-t-il été rendu ? (facultatif)';
+
+  @override
+  String get wAppBuildWidgetsTagline => 'Votre course, à votre façon.';
+
+  @override
+  String get wAppBuildWidgetsForIphone => 'Pour iPhone';
+
+  @override
+  String get wAppBuildWidgetsForAndroid => 'Pour Android';
+
+  @override
+  String wAppBuildWidgetsInstall(String version) {
+    return 'Installer $version';
+  }
+
+  @override
+  String get wAppBuildWidgetsOlderPhone =>
+      'Téléphone ancien, ou l’installation échoue ? Téléchargez la version 32 bits';
+
+  @override
+  String get wAppBuildWidgetsNewerPhone =>
+      'Téléphone récent ? Téléchargez la version 64 bits';
+
+  @override
+  String wAppBuildWidgetsDownload(String file) {
+    return 'Télécharger $file';
+  }
+
+  @override
+  String get wPermitBoardViewCouldNotLoad => 'Impossible de charger les permis';
+
+  @override
+  String get wPermitBoardViewPending => 'En attente';
+
+  @override
+  String get wPermitBoardViewTemporary => 'Temporaires';
+
+  @override
+  String get wPermitBoardViewApproved => 'Approuvés';
+
+  @override
+  String get wPermitBoardViewSearchHint =>
+      'Rechercher une plaque, un chauffeur ou un permis';
+
+  @override
+  String get wPermitBoardViewNothingMatches => 'Aucun résultat.';
+
+  @override
+  String get wPermitBoardViewNoRequests => 'Aucune demande de permis';
+
+  @override
+  String get wPermitBoardViewNoRequestsBody =>
+      'Les chauffeurs demandent un permis de véhicule manquant depuis Mon permis. Les véhicules dont la dérogation temporaire a pris fin sans permis apparaissent aussi ici.';
+
+  @override
+  String get wPermitBoardViewNoTemporary => 'Aucune dérogation temporaire';
+
+  @override
+  String get wPermitBoardViewNoTemporaryBody =>
+      'Les véhicules autorisés en ligne sans leur permis pendant un temps apparaissent ici.';
+
+  @override
+  String get wPermitBoardViewNoApproved => 'Aucun permis approuvé';
+
+  @override
+  String get wPermitBoardViewNoApprovedBody =>
+      'Les permis de véhicule enregistrés apparaissent ici.';
+
+  @override
+  String get wPermitBoardViewTheVehicle => 'le véhicule';
+
+  @override
+  String wPermitBoardViewSaved(String permit) {
+    return '$permit enregistré. Le chauffeur a été prévenu.';
+  }
+
+  @override
+  String get wPermitBoardViewPermit => 'Permis';
+
+  @override
+  String wPermitBoardViewExemptGiven(String vehicle) {
+    return 'Dérogation temporaire accordée à $vehicle. Le chauffeur a été prévenu.';
+  }
+
+  @override
+  String wPermitBoardViewExemptGivenUntil(String vehicle, String date) {
+    return 'Dérogation temporaire accordée à $vehicle jusqu’au $date. Le chauffeur a été prévenu.';
+  }
+
+  @override
+  String get wPermitBoardViewEndQ => 'Mettre fin à la dérogation ?';
+
+  @override
+  String wPermitBoardViewEndBody(String vehicle) {
+    return '$vehicle aura besoin de son permis pour repasser en ligne. Le chauffeur sera prévenu.';
+  }
+
+  @override
+  String get wPermitBoardViewTheVehicleCap => 'Le véhicule';
+
+  @override
+  String get wPermitBoardViewEndExemption => 'Mettre fin à la dérogation';
+
+  @override
+  String get wPermitBoardViewEnded =>
+      'Dérogation terminée. Le chauffeur a été prévenu.';
+
+  @override
+  String get wPermitBoardViewPermitLower => 'permis';
+
+  @override
+  String wPermitBoardViewRevokeQ(String permit) {
+    return 'Révoquer le $permit ?';
+  }
+
+  @override
+  String wPermitBoardViewRevokeBody(String vehicle) {
+    return 'Il est retiré de $vehicle. Là où le permis est requis, le chauffeur ne peut pas passer en ligne tant qu’un nouveau n’est pas téléversé ou qu’une dérogation n’est pas accordée. Le chauffeur sera prévenu.';
+  }
+
+  @override
+  String get wPermitBoardViewRevoke => 'Révoquer';
+
+  @override
+  String wPermitBoardViewRevokedExempt(String date) {
+    return 'Permis révoqué. Dérogation temporaire jusqu’au $date. Le chauffeur a été prévenu.';
+  }
+
+  @override
+  String get wPermitBoardViewRevoked =>
+      'Permis révoqué. Le chauffeur a été prévenu.';
+
+  @override
+  String get wPermitBoardViewErrSettled => 'Cette demande a déjà été traitée.';
+
+  @override
+  String get wPermitBoardViewErrNotExempt =>
+      'Ce véhicule n’est plus sous dérogation.';
+
+  @override
+  String get wPermitBoardViewErrNotFound => 'Ce permis n’est plus enregistré.';
+
+  @override
+  String get wPermitBoardViewErrBadDays => 'Choisissez entre 1 et 365 jours.';
+
+  @override
+  String get wPermitBoardViewErrScope =>
+      'Ce véhicule n’est pas dans votre périmètre.';
+
+  @override
+  String get wPermitBoardViewErrNotAllowed =>
+      'Vous ne pouvez pas faire cela pour ce véhicule.';
+
+  @override
+  String get wPermitBoardViewErrOther => 'Impossible de faire cela. Réessayez.';
+
+  @override
+  String get wPermitBoardViewAsked => 'demandé';
+
+  @override
+  String wPermitBoardViewAskedBy(String name) {
+    return 'demandé par $name';
+  }
+
+  @override
+  String wPermitBoardViewAskedOn(String date) {
+    return 'demandé le $date';
+  }
+
+  @override
+  String wPermitBoardViewAskedByOn(String name, String date) {
+    return 'demandé par $name le $date';
+  }
+
+  @override
+  String wPermitBoardViewExemptionEnded(String name, String date) {
+    return '$name · dérogation terminée le $date';
+  }
+
+  @override
+  String get wPermitBoardViewDriver => 'Chauffeur';
+
+  @override
+  String wPermitBoardViewExemptUntil(String name, String date) {
+    return '$name · dérogation jusqu’au $date';
+  }
+
+  @override
+  String wPermitBoardViewBy(String name) {
+    return 'par $name';
+  }
+
+  @override
+  String wPermitBoardViewNo(String number) {
+    return 'N° $number';
+  }
+
+  @override
+  String wPermitBoardViewExpired(String date) {
+    return 'expiré le $date';
+  }
+
+  @override
+  String wPermitBoardViewValidUntil(String date) {
+    return 'valable jusqu’au $date';
+  }
+
+  @override
+  String get wPermitBoardViewTemporaryExemption => 'Dérogation temporaire';
+
+  @override
+  String get wPermitBoardViewVehiclePermit => 'Permis du véhicule';
+
+  @override
+  String get wPermitBoardViewUpload => 'Téléverser le permis (image ou PDF)';
+
+  @override
+  String get wPermitBoardViewChangeDays => 'Modifier les jours de dérogation';
+
+  @override
+  String get wPermitBoardViewGiveTemporary =>
+      'Accorder une dérogation temporaire';
+
+  @override
+  String get wPermitBoardViewCantExempt =>
+      'Vous ne pouvez pas accorder de dérogation pour ce véhicule.';
+
+  @override
+  String get wPermitBoardViewViewPermit => 'Voir le permis';
+
+  @override
+  String get wPermitBoardViewRevokeAndExempt =>
+      'Révoquer et accorder une dérogation';
+
+  @override
+  String get wPermitBoardViewCantRevoke =>
+      'Vous ne pouvez pas révoquer les permis de ce véhicule.';
+
+  @override
+  String wPermitBoardViewRevokeDaysBody(String permit, String vehicle) {
+    return 'Le $permit est retiré et $vehicle peut passer en ligne sans lui pendant :';
+  }
+
+  @override
+  String wPermitBoardViewExemptDaysBody(String vehicle) {
+    return '$vehicle peut passer en ligne sans son permis pendant :';
+  }
+
+  @override
+  String get wPermitBoardViewCountryDays => 'Les jours du pays';
+
+  @override
+  String wPermitBoardViewCountryDay(String count) {
+    return 'Le $count jour du pays';
+  }
+
+  @override
+  String wPermitBoardViewCountryDaysN(String count) {
+    return 'Les $count jours du pays';
+  }
+
+  @override
+  String get wPermitBoardViewCustom => 'Personnalisé';
+
+  @override
+  String get wPermitBoardViewDays => 'Jours';
+
+  @override
+  String get wPermitBoardViewOneTo365 => '1 à 365';
+
+  @override
+  String get wPermitBoardViewBetween => 'Entre 1 et 365';
+
+  @override
+  String get wPermitBoardViewRevokeAndExemptShort => 'Révoquer et exempter';
+
+  @override
+  String get wPermitBoardViewGiveExemption => 'Accorder une dérogation';
+
+  @override
+  String get authPasskeyFailureDomainNotAssociated =>
+      'Cette appli n’est pas encore configurée pour les clés d’accès sur ce système. C’est un réglage du site, pas quelque chose que vous avez fait. Prévenez l’assistance GET.ride et connectez-vous avec votre PIN pour l’instant.';
+
+  @override
+  String get authPasskeyFailureSiteMismatch =>
+      'Votre navigateur a refusé la clé d’accès : le réglage des clés d’accès de ce site ne correspond pas à son adresse. C’est un réglage du site, pas quelque chose que vous avez fait. Prévenez l’assistance GET.ride et connectez-vous avec votre PIN pour l’instant.';
+
+  @override
+  String get authPasskeyFailureAlreadySaved =>
+      'Une clé d’accès pour ce compte est déjà enregistrée sur cet appareil.';
+
+  @override
+  String get authPasskeyFailureBrowserCantSave =>
+      'Ce navigateur ne peut pas enregistrer de clé d’accès. Essayez un autre navigateur, ou connectez-vous avec votre PIN.';
+
+  @override
+  String get authPasskeyFailureBrowserCantUse =>
+      'Ce navigateur ne peut pas utiliser de clé d’accès. Essayez un autre navigateur, ou connectez-vous avec votre PIN.';
+
+  @override
+  String get authPasskeyFailureNoScreenLockSave =>
+      'Cet appareil ne peut pas enregistrer de clé d’accès sans verrouillage d’écran. Activez un verrouillage d’écran ou une empreinte, puis réessayez.';
+
+  @override
+  String get authPasskeyFailureNoScreenLockUse =>
+      'Cet appareil ne peut pas utiliser de clé d’accès sans verrouillage d’écran. Activez un verrouillage d’écran ou une empreinte, puis réessayez.';
+
+  @override
+  String authPasskeyFailureBrowserRefusedCreating(String name) {
+    return 'Votre navigateur a refusé la clé d’accès ($name). Réessayez, ou connectez-vous avec votre PIN.';
+  }
+
+  @override
+  String authPasskeyFailureBrowserRefusedSignIn(String name) {
+    return 'Votre navigateur a refusé la clé d’accès ($name). Connectez-vous plutôt avec votre PIN.';
+  }
+
+  @override
+  String get authPasskeyNotSwitchedOn =>
+      'Les clés d’accès ne sont pas encore activées sur ce système.';
+
+  @override
+  String get authPasskeyNativeNoneSaved =>
+      'Aucune clé d’accès n’est enregistrée sur cet appareil pour ce compte. Connectez-vous avec votre PIN, puis enregistrez-en une depuis Paramètres. Ce bouton fonctionnera ensuite ici.';
+
+  @override
+  String get authPasskeyNativeNoGoogleAccount =>
+      'Android enregistre les clés d’accès dans votre compte Google, et aucun n’est connecté sur cet appareil. Ajoutez-en un dans Paramètres, ou connectez-vous avec votre PIN.';
+
+  @override
+  String get authPasskeyNativeSyncUnavailable =>
+      'Android ne parvient pas à joindre le compte où il enregistre les clés d’accès. Vérifiez que le Gestionnaire de mots de passe Google est activé sur cet appareil, ou connectez-vous avec votre PIN.';
+
+  @override
+  String get authPasskeyNativeUnsupported =>
+      'Cet appareil ne peut pas utiliser de clés d’accès. Connectez-vous avec votre PIN.';
+
+  @override
+  String get authPasskeyNativeTimedOut =>
+      'La demande de clé d’accès a expiré. Réessayez, ou connectez-vous avec votre PIN.';
+
+  @override
+  String get authPasskeyNativeAlreadyHasOne =>
+      'Cet appareil a déjà une clé d’accès pour ce compte. Utilisez-la pour vous connecter, ou enregistrez-en une ailleurs, comme sur un autre téléphone ou une clé de sécurité.';
+
+  @override
+  String get authPasskeyNativeDetailChallenge =>
+      'le défi de connexion n’était pas au format attendu';
+
+  @override
+  String get authPasskeyNativeDetailCredentialId =>
+      'une clé d’accès enregistrée portait un nom dans un format illisible pour cette appli';
+
+  @override
+  String get authPasskeyNativeDetailUserId =>
+      'l’identifiant du compte n’était pas au format attendu';
+
+  @override
+  String get authPasskeyNativeDetailOptions =>
+      'les options de connexion n’ont pas pu être lues';
+
+  @override
+  String get authPasskeyNativeCouldNotUse =>
+      'La clé d’accès n’a pas pu être utilisée sur cet appareil. Connectez-vous plutôt avec votre PIN.';
+
+  @override
+  String authPasskeyNativeUnreadable(String detail) {
+    return 'La vérification de sécurité n’a pas pu être mise en place, car ce système a envoyé quelque chose que cette appli ne peut pas lire ($detail). C’est une erreur du site, pas quelque chose que vous avez fait : prévenez l’assistance GET.ride et connectez-vous avec votre PIN pour l’instant.';
+  }
+
+  @override
+  String get setMapSettingsCardTitle => 'Carte';
+
+  @override
+  String get setMapSettingsCardShowCars =>
+      'Afficher les voitures proches sur la carte';
+
+  @override
+  String get setMapSettingsCardShowCarsHint =>
+      'Votre région affiche les voitures libres autour de vous. Désactivez pour les masquer.';
+
+  @override
+  String get setMapSettingsCardRememberOverlays =>
+      'Les calques de la carte retiennent mon dernier choix';
+
+  @override
+  String get setMapSettingsCardRememberOverlaysHint =>
+      'Zones animées, Mes proches et Équipe restent comme vous les avez laissés.';
+
+  @override
+  String get setRulesTermsCardTitle => 'Règles et conditions';
+
+  @override
+  String get setRulesTermsCardTerms => 'Conditions générales';
+
+  @override
+  String get setRulesTermsCardPrivacy => 'Politique de confidentialité';
+
+  @override
+  String get setRulesTermsCardLicenses => 'Licences';
+
+  @override
+  String get setNewsOffersCardTurnedOn => 'Actualités et offres activées.';
+
+  @override
+  String get setNewsOffersCardTurnedOff => 'Actualités et offres désactivées.';
+
+  @override
+  String get setNewsOffersCardNotifications => 'Notifications';
+
+  @override
+  String get setNewsOffersCardTitle => 'Actualités et offres';
+
+  @override
+  String get setNewsOffersCardText =>
+      'Annonces et promotions de GET.ride, par notification et par SMS. Désactivé sauf si vous l’activez. Répondez STOP à un SMS promotionnel pour le désactiver. Les messages de course, sécurité, paiement et compte arrivent toujours.';
+
+  @override
+  String get setNavigationAppCardTitle => 'Appli de navigation';
+
+  @override
+  String get setNavigationAppCardSubtitle =>
+      'Ouverte par Naviguer pendant une course.';
+
+  @override
+  String get setNavigationAppCardWazeNotInstalled => 'Non installée';
+
+  @override
+  String get setNavigationAppCardWazeHint =>
+      'Ouvre Waze s’il est installé, sinon le site web de Waze.';
+
+  @override
+  String get setShowLocationScreenWhen =>
+      'dès qu’un chauffeur accepte et jusqu’à la prise en charge, tant que GET.ride est ouvert';
+
+  @override
+  String setShowLocationScreenExplanation(String when) {
+    return 'Votre chauffeur peut voir où vous attendez $when. Cela l’aide à vous trouver et à vous prendre en charge plus vite.';
+  }
+
+  @override
+  String get setShowLocationScreenWhoTitle => 'Qui la voit';
+
+  @override
+  String get setShowLocationScreenWhoBody =>
+      'Seul le chauffeur qui a accepté votre course, sur sa carte en venant vers vous. Les autres chauffeurs et passagers ne la voient jamais.';
+
+  @override
+  String get setShowLocationScreenWhenTitle =>
+      'Quand cela commence et s’arrête';
+
+  @override
+  String get setShowLocationScreenWhenBody =>
+      'Cela commence quand un chauffeur accepte et s’arrête à la prise en charge. La position n’est envoyée que lorsque GET.ride est ouvert ; une position de plus d’une minute n’est pas affichée.';
+
+  @override
+  String get setShowLocationScreenTripTitle => 'Pendant la course';
+
+  @override
+  String get setShowLocationScreenTripBody =>
+      'Votre position reste utilisée pour les vérifications de sécurité (détecter si vous et la voiture êtes séparés), mais le chauffeur ne la voit pas.';
+
+  @override
+  String get setShowLocationScreenKeptTitle => 'Ce qui est conservé';
+
+  @override
+  String get setShowLocationScreenKeptBody =>
+      'La dernière position envoyée reste avec la course, comme sa prise en charge et sa destination. Désactiver ceci avant la prise en charge la retire immédiatement de la course.';
+
+  @override
+  String get setShowLocationScreenHowItsShared => 'Comment elle est partagée';
+
+  @override
+  String get setShowLocationScreenGotIt => 'Compris';
+
+  @override
+  String get setShowLocationScreenTileTitle =>
+      'Montrer ma position à mon chauffeur';
+
+  @override
+  String get setShowLocationScreenOn => 'Activé';
+
+  @override
+  String get setShowLocationScreenOff => 'Désactivé';
+
+  @override
+  String get setShowLocationScreenTitle => 'Montrer la position';
+
+  @override
+  String setShowLocationScreenShared(String when) {
+    return 'Partagée $when.';
+  }
+
+  @override
+  String get setShowLocationScreenOffNote =>
+      'Votre chauffeur se rend uniquement au point de prise en charge. Pendant la course, votre position reste utilisée pour les vérifications de sécurité, sans être montrée au chauffeur.';
+
+  @override
+  String get setBlockedDriversScreenTitle => 'Chauffeurs bloqués';
+
+  @override
+  String get setBlockedDriversScreenTileSubtitle =>
+      'Ils ne voient pas vos demandes';
+
+  @override
+  String setBlockedDriversScreenUnblocked(String name) {
+    return '$name est débloqué.';
+  }
+
+  @override
+  String setBlockedDriversScreenIntro(String count) {
+    return 'Un chauffeur que vous bloquez ne verra pas vos demandes et ne pourra pas vous envoyer d’offres. Il n’est pas prévenu. Vous pouvez bloquer jusqu’à $count chauffeurs, depuis le reçu d’une course.';
+  }
+
+  @override
+  String get setBlockedDriversScreenEmptyTitle => 'Aucun chauffeur bloqué';
+
+  @override
+  String get setBlockedDriversScreenEmptyMessage =>
+      'Bloquez un chauffeur depuis le reçu d’une course effectuée avec lui.';
+
+  @override
+  String get setBlockedDriversScreenSearch =>
+      'Rechercher des chauffeurs bloqués';
+
+  @override
+  String get setBlockedDriversScreenUnblock => 'Débloquer';
+
+  @override
+  String setBlockedDriversScreenBlockedOn(String date) {
+    return 'bloqué le $date';
+  }
+
+  @override
+  String get setLocationCheckinsCardDisclosureTitle => 'Position en permanence';
+
+  @override
+  String get setLocationCheckinsCardNotNow => 'Pas maintenant';
+
+  @override
+  String get setLocationCheckinsCardContinue => 'Continuer';
+
+  @override
+  String get setLocationCheckinsCardTurnedOn =>
+      'Votre dernière position sera partagée avec la sécurité GET.ride.';
+
+  @override
+  String get setLocationCheckinsCardTurnedOff =>
+      'Arrêté. Rien n’est partagé quand l’appli est fermée.';
+
+  @override
+  String get setLocationCheckinsCardTitle =>
+      'Partager ma dernière position avec la sécurité GET.ride quand l’appli est fermée';
+
+  @override
+  String get setLocationCheckinsCardSubtitle =>
+      'Désactivé sauf si vous l’activez. Votre position approximative environ toutes les 15 minutes, pour que notre équipe sécurité sache où vous étiez en dernier si vous avez besoin d’aide. Désactivez-le à tout moment.';
+
+  @override
+  String get setPermissionsCardTitle => 'Autorisations';
+
+  @override
+  String get setPermissionsCardIntro =>
+      'Ce dont GET.ride a besoin pour fonctionner pleinement. Touchez-en une pour la modifier.';
+
+  @override
+  String get setPermissionsCardWhy => 'À quoi sert chacune, en détail';
+
+  @override
+  String get setPermissionsCardReadFailed =>
+      'Impossible de lire les autorisations';
+
+  @override
+  String get setPermissionsCardTryAgain => 'Réessayer';
+
+  @override
+  String get setPermissionsCardOpenSettings => 'Ouvrir les Réglages';
+
+  @override
+  String get permPermissionActionsOpenLocationSettings =>
+      'Ouvrir les réglages de localisation';
+
+  @override
+  String get permPermissionActionsAllowLocation => 'Autoriser la localisation';
+
+  @override
+  String get permPermissionActionsContinue => 'Continuer';
+
+  @override
+  String get permPermissionActionsOpenSettings => 'Ouvrir les réglages';
+
+  @override
+  String get permPermissionActionsAllowPrecise =>
+      'Autoriser la position précise';
+
+  @override
+  String get permPermissionActionsAllowNotifications =>
+      'Autoriser les notifications';
+
+  @override
+  String get permPermissionActionsHowToAllow => 'Comment autoriser';
+
+  @override
+  String get permPermissionActionsOk => 'OK';
+
+  @override
+  String get permPermissionActionsNotNow => 'Pas maintenant';
+
+  @override
+  String get setAppIconScreenTitle => 'Icône de l’appli';
+
+  @override
+  String get setAppIconScreenAutomatic => 'Automatique';
+
+  @override
+  String get setAppIconScreenLocked =>
+      'GET.ride choisit l’icône de l’appli pour le moment.';
+
+  @override
+  String setAppIconScreenAutomaticNow(String icon) {
+    return 'Change avec les fêtes, les saisons et les soldes. Actuellement : $icon';
+  }
+
+  @override
+  String setAppIconScreenChosenByUs(String icon) {
+    return 'L’icône choisie par GET.ride : $icon';
+  }
+
+  @override
+  String get setAppIconScreenFestivals => 'Fêtes et saisons';
+
+  @override
+  String get setAppIconScreenSales => 'Soldes et jour de paie';
+
+  @override
+  String get setAppIconScreenIosNote =>
+      'Votre iPhone vous prévient quand l’icône change. En mode sombre, l’icône devient sombre aussi.';
+
+  @override
+  String get setAppIconScreenAndroidNote =>
+      'La nouvelle icône apparaît sur votre écran d’accueil dès que vous quittez l’appli. En mode sombre, l’icône devient sombre aussi.';
+
+  @override
+  String get setConfirmNumberScreenTheNewNumber => 'le nouveau numéro';
+
+  @override
+  String get setConfirmNumberScreenWaitingTitle =>
+      'Confirmez votre nouveau numéro';
+
+  @override
+  String setConfirmNumberScreenWaitingBody(String phone) {
+    return 'L’assistance transfère votre compte get.ride vers $phone. Une fois confirmé, vous vous connectez avec celui-ci et l’ancien numéro ne fonctionne plus. Votre PIN reste le même.';
+  }
+
+  @override
+  String get setConfirmNumberScreenConfirmedTitle => 'Numéro confirmé';
+
+  @override
+  String setConfirmNumberScreenConfirmedBody(String phone) {
+    return 'Votre compte get.ride se connecte désormais avec $phone.';
+  }
+
+  @override
+  String get setConfirmNumberScreenExpiredTitle => 'Ce lien a expiré';
+
+  @override
+  String get setConfirmNumberScreenExpiredBody =>
+      'Demandez-en un nouveau à l’assistance.';
+
+  @override
+  String get setConfirmNumberScreenInvalidTitle => 'Ce lien n’est pas valide';
+
+  @override
+  String get setConfirmNumberScreenInvalidBody =>
+      'Vérifiez le SMS reçu, ou demandez-en un nouveau à l’assistance.';
+
+  @override
+  String get setConfirmNumberScreenTitle => 'Nouveau numéro de téléphone';
+
+  @override
+  String get setConfirmNumberScreenConfirm => 'Confirmer le nouveau numéro';
+
+  @override
+  String get setConfirmNumberScreenOpenApp => 'Ouvrir get.ride';
+
+  @override
+  String setChangePhoneScreenChanged(String phone) {
+    return 'Votre numéro de téléphone est désormais $phone.';
+  }
+
+  @override
+  String get setChangePhoneScreenTitle => 'Changer de numéro de téléphone';
+
+  @override
+  String setChangePhoneScreenCurrent(String phone) {
+    return 'Numéro actuel : $phone';
+  }
+
+  @override
+  String get setChangePhoneScreenEnterNew =>
+      'Saisissez votre nouveau numéro. Nous y enverrons un code par SMS pour confirmer.';
+
+  @override
+  String get setChangePhoneScreenNewNumber => 'Nouveau numéro de téléphone';
+
+  @override
+  String setChangePhoneScreenEnterCode(String phone) {
+    return 'Saisissez le code à 6 chiffres envoyé au $phone.';
+  }
+
+  @override
+  String get setChangePhoneScreenCode => 'Code';
+
+  @override
+  String get setChangePhoneScreenDifferentNumber => 'Utiliser un autre numéro';
+
+  @override
+  String get setChangePhoneScreenSendCode => 'Envoyer le code';
+
+  @override
+  String get setChangePhoneScreenConfirm => 'Confirmer le nouveau numéro';
+
+  @override
+  String get setChangePhoneScreenPinSame =>
+      'Votre PIN de connexion reste le même.';
+
+  @override
+  String get setChangePinScreenSignInAgain =>
+      'Reconnectez-vous pour réinitialiser votre PIN.';
+
+  @override
+  String get setChangePinScreenCodeSent => 'Code envoyé';
+
+  @override
+  String get setChangePinScreenUpdated => 'Le nouveau PIN a été mis à jour';
+
+  @override
+  String get setChangePinScreenSet => 'Votre PIN a été défini';
+
+  @override
+  String get setChangePinScreenUseNextTime =>
+      'Utilisez-le lors de votre prochaine connexion.';
+
+  @override
+  String get setChangePinScreenUseNextTimeMayText =>
+      'Utilisez-le lors de votre prochaine connexion. Nous pourrons vous envoyer un code par SMS une fois pour confirmer que c’est bien vous.';
+
+  @override
+  String get setChangePinScreenClose => 'Fermer';
+
+  @override
+  String get setChangePinScreenChangeTitle => 'Changer de PIN';
+
+  @override
+  String get setChangePinScreenSetTitle => 'Définir le PIN';
+
+  @override
+  String get setChangePinScreenForgot => 'PIN oublié ? Vérifier par SMS';
+
+  @override
+  String get setChangePinScreenResend => 'Renvoyer le code';
+
+  @override
+  String get setPasskeysScreenTitle => 'Clés d’accès';
+
+  @override
+  String get setPasskeysScreenTileSubtitle =>
+      'Connectez-vous avec votre visage ou votre empreinte';
+
+  @override
+  String get setPasskeysScreenSaved =>
+      'Clé d’accès enregistrée. La prochaine fois, connectez-vous avec elle.';
+
+  @override
+  String get setPasskeysScreenCouldNotSave =>
+      'La clé d’accès n’a pas pu être enregistrée sur cet appareil.';
+
+  @override
+  String get setPasskeysScreenRemoveTitle => 'Supprimer cette clé d’accès ?';
+
+  @override
+  String get setPasskeysScreenRemoveBodyThis =>
+      'Cette clé d’accès ne permettra plus de vous connecter à votre compte. Vous pourrez toujours vous connecter avec votre numéro et votre PIN.';
+
+  @override
+  String setPasskeysScreenRemoveBody(String name) {
+    return '$name ne permettra plus de vous connecter à votre compte. Vous pourrez toujours vous connecter avec votre numéro et votre PIN.';
+  }
+
+  @override
+  String get setPasskeysScreenCancel => 'Annuler';
+
+  @override
+  String get setPasskeysScreenRemove => 'Supprimer';
+
+  @override
+  String get setPasskeysScreenIntro =>
+      'Une clé d’accès vous permet de vous connecter avec votre visage, votre empreinte ou le verrouillage d’écran au lieu de votre numéro et de votre PIN. Elle reste sur votre appareil (ou votre compte Apple ou Google) et ne fonctionne que pour GET.ride.';
+
+  @override
+  String setPasskeysScreenOpenHost(String host) {
+    return 'Ouvrir $host';
+  }
+
+  @override
+  String get setPasskeysScreenSaveOnDevice =>
+      'Enregistrer une clé d’accès sur cet appareil';
+
+  @override
+  String get setPasskeysScreenSavedList => 'Clés d’accès enregistrées';
+
+  @override
+  String get setPasskeysScreenNoneYet => 'Aucune pour l’instant.';
+
+  @override
+  String get setPasskeysScreenPasskey => 'Clé d’accès';
+
+  @override
+  String setPasskeysScreenSavedOn(String date) {
+    return 'Enregistrée le $date';
+  }
+
+  @override
+  String setPasskeysScreenSavedOnLastUsed(String saved, String used) {
+    return 'Enregistrée le $saved · utilisée le $used';
+  }
+
+  @override
+  String get setPasskeysScreenOfferTitle =>
+      'Connexion plus rapide la prochaine fois ?';
+
+  @override
+  String get setPasskeysScreenOfferBody =>
+      'Enregistrez une clé d’accès et connectez-vous avec votre visage ou votre empreinte, sans numéro, PIN ni SMS.';
+
+  @override
+  String get setPasskeysScreenOfferSave => 'Enregistrer une clé d’accès';
+
+  @override
+  String get setPasskeysScreenNotNow => 'Pas maintenant';
+
+  @override
+  String get setDeleteAccountScreenSignInAgain =>
+      'Reconnectez-vous pour supprimer votre compte.';
+
+  @override
+  String get setDeleteAccountScreenDeletedTitle =>
+      'Votre compte a été supprimé';
+
+  @override
+  String get setDeleteAccountScreenDeletedBody =>
+      'Merci d’avoir voyagé avec GET.ride. Vous pouvez vous réinscrire avec votre numéro à tout moment.';
+
+  @override
+  String get setDeleteAccountScreenClose => 'Fermer';
+
+  @override
+  String get setDeleteAccountScreenTitle => 'Supprimer le compte';
+
+  @override
+  String get setDeleteAccountScreenTryAgain => 'Réessayer';
+
+  @override
+  String get setDeleteAccountScreenQuestion =>
+      'Supprimer votre compte GET.ride ?';
+
+  @override
+  String get setDeleteAccountScreenReason =>
+      'Pourquoi partez-vous ? (facultatif)';
+
+  @override
+  String get setDeleteAccountScreenActiveRide =>
+      'Vous avez une course en cours. Vous pourrez supprimer votre compte une fois terminée.';
+
+  @override
+  String get setDeleteAccountScreenDeleteMine => 'Supprimer mon compte';
+
+  @override
+  String get setDeleteAccountScreenKeepMine => 'Garder mon compte';
+
+  @override
+  String get setDeleteAccountScreenEnterPin => 'Saisissez votre PIN';
+
+  @override
+  String get setDeleteAccountScreenEnterCode => 'Saisissez le code envoyé';
+
+  @override
+  String get setDeleteAccountScreenPinBody =>
+      'Confirmez que c’est bien vous pour supprimer votre compte. Cette action est irréversible.';
+
+  @override
+  String get setDeleteAccountScreenCodeBodyYourNumber =>
+      'Nous avons envoyé un code à 6 chiffres par SMS à votre numéro. Saisissez-le pour supprimer votre compte.';
+
+  @override
+  String setDeleteAccountScreenCodeBody(String phone) {
+    return 'Nous avons envoyé un code à 6 chiffres par SMS au $phone. Saisissez-le pour supprimer votre compte.';
+  }
+
+  @override
+  String get setDeleteAccountScreenUseSms => 'Utiliser plutôt un code SMS';
+
+  @override
+  String get setDeleteAccountScreenResend => 'Renvoyer le code';
+
+  @override
+  String get setAuthDiagnosticsScreenFullNumber =>
+      'Saisissez le numéro complet avec l’indicatif du pays, ex. +60123456789.';
+
+  @override
+  String get setAuthDiagnosticsScreenSendTitle => 'Envoyer un vrai SMS ?';
+
+  @override
+  String setAuthDiagnosticsScreenSendBody(String phone) {
+    return 'Un code de connexion sera envoyé par SMS au $phone.';
+  }
+
+  @override
+  String get setAuthDiagnosticsScreenCancel => 'Annuler';
+
+  @override
+  String get setAuthDiagnosticsScreenSend => 'Envoyer';
+
+  @override
+  String get setAuthDiagnosticsScreenCopied => 'Rapport copié';
+
+  @override
+  String get setAuthDiagnosticsScreenTitle => 'Diagnostic de connexion';
+
+  @override
+  String get setAuthDiagnosticsScreenCopy => 'Copier le rapport';
+
+  @override
+  String get setAuthDiagnosticsScreenIntro =>
+      'Vérifie chaque étape entre cet appareil et le serveur GET.ride. Copiez le rapport et envoyez-le à l’assistance si quelque chose échoue.';
+
+  @override
+  String get setAuthDiagnosticsScreenRunAgain => 'Relancer';
+
+  @override
+  String get setAuthDiagnosticsScreenCodeNotArriving =>
+      'Le code de connexion n’arrive pas ?';
+
+  @override
+  String get setAuthDiagnosticsScreenSendsOne =>
+      'Envoie un vrai SMS au numéro saisi.';
+
+  @override
+  String get setAuthDiagnosticsScreenPhoneLabel =>
+      'Numéro de téléphone avec indicatif du pays';
+
+  @override
+  String get setAuthDiagnosticsScreenSendTest => 'Envoyer un code de test';
+
+  @override
+  String get setDeleteAccountWebScreenEnterNumber =>
+      'Saisissez votre numéro de mobile.';
+
+  @override
+  String get setDeleteAccountWebScreenKept =>
+      'Votre compte est conservé. Vous avez été déconnecté de cette page.';
+
+  @override
+  String get setDeleteAccountWebScreenTitle => 'Supprimer votre compte';
+
+  @override
+  String get setDeleteAccountWebScreenHeading =>
+      'Supprimer votre compte GET.ride';
+
+  @override
+  String setDeleteAccountWebScreenDeveloper(String developer) {
+    return 'GET.ride est une appli de VTC créée par $developer. Sur cette page, vous pouvez nous demander de supprimer votre compte GET.ride et les données associées, sans l’appli.';
+  }
+
+  @override
+  String get setDeleteAccountWebScreenChooseHow => 'Choisissez comment';
+
+  @override
+  String get setDeleteAccountWebScreenInApp =>
+      'Déjà connecté à GET.ride ici ? Supprimez-le dans les paramètres de votre compte';
+
+  @override
+  String get setDeleteAccountWebScreenQuestions => 'Questions';
+
+  @override
+  String setDeleteAccountWebScreenWriteTo(String contact) {
+    return 'Écrivez à $contact. Si vous ne pouvez plus recevoir de SMS sur votre numéro, écrivez-nous depuis l’e-mail de votre compte, ou indiquez-nous le numéro et la date de votre dernière utilisation de GET.ride.';
+  }
+
+  @override
+  String get setDeleteAccountWebScreenRetentionTitle =>
+      'Durée de conservation de vos données, et pourquoi';
+
+  @override
+  String get setDeleteAccountWebScreenSignInWay => 'Se connecter et supprimer';
+
+  @override
+  String get setDeleteAccountWebScreenSignInWayText =>
+      'Connectez-vous avec votre numéro et un code reçu par SMS. Votre compte est supprimé immédiatement.';
+
+  @override
+  String get setDeleteAccountWebScreenPhoneWay => 'Demander par téléphone';
+
+  @override
+  String get setDeleteAccountWebScreenPhoneWayText =>
+      'Impossible de vous connecter ? Confirmez votre numéro avec un code reçu par SMS et nous supprimons le compte pour vous.';
+
+  @override
+  String get setDeleteAccountWebScreenSteps => 'Étapes';
+
+  @override
+  String get setDeleteAccountWebScreenMobileNumber => 'Numéro de mobile';
+
+  @override
+  String get setDeleteAccountWebScreenTextMeCode => 'M’envoyer un code par SMS';
+
+  @override
+  String get setDeleteAccountWebScreenReason =>
+      'Pourquoi partez-vous ? (facultatif)';
+
+  @override
+  String get setDeleteAccountWebScreenNewCode => 'Envoyer un nouveau code';
+
+  @override
+  String get setDeleteAccountWebScreenChangeNumber => 'Changer de numéro';
+
+  @override
+  String setDeleteAccountWebScreenSignedInAs(String phone) {
+    return 'Vous êtes connecté en tant que $phone.';
+  }
+
+  @override
+  String get setDeleteAccountWebScreenActiveRide =>
+      'Vous avez une course en cours. Vous pourrez supprimer votre compte une fois terminée.';
+
+  @override
+  String get setDeleteAccountWebScreenDeleteMine => 'Supprimer mon compte';
+
+  @override
+  String get setDeleteAccountWebScreenKeepMine => 'Garder mon compte';
+
+  @override
+  String get setDeleteAccountWebScreenReceived => 'Demande reçue';
+
+  @override
+  String get setDeleteAccountWebScreenDeleted => 'Votre compte a été supprimé';
+
+  @override
+  String setDeleteAccountWebScreenDeletedOn(String date) {
+    return 'Votre compte GET.ride sera supprimé le $date. Nous l’avons déconnecté sur tous les appareils. Vous avez changé d’avis ? Reconnectez-vous à GET.ride avant cette date et la demande sera annulée.';
+  }
+
+  @override
+  String setDeleteAccountWebScreenThankYou(String days) {
+    return 'Merci d’avoir voyagé avec GET.ride. Vos données personnelles sont effacées après $days, comme indiqué ci-dessous.';
+  }
+
+  @override
+  String get mTripsScreenTitle => 'Courses';
+
+  @override
+  String get mTripsScreenScheduledTab => 'Programmées';
+
+  @override
+  String get mCancelledCountdownClosing => 'Fermeture';
+
+  @override
+  String mCancelledCountdownIn(String label, String seconds) {
+    return '$label dans $seconds s';
+  }
+
+  @override
+  String mPickupGuideCardTitle(String door) {
+    return 'Comment trouver votre chauffeur à $door';
+  }
+
+  @override
+  String mPickupGuideCardStep(String n) {
+    return '$n étape avec photos';
+  }
+
+  @override
+  String mPickupGuideCardSteps(String n) {
+    return '$n étapes avec photos';
+  }
+
+  @override
+  String get mPickupGuideCardClose => 'Fermer';
+
+  @override
+  String get mPickupGuideCardDone => 'Terminé';
+
+  @override
+  String get mDriverCodeSheetLabel => 'Code du chauffeur';
+
+  @override
+  String get mDriverCodeSheetHelper =>
+      'Son code My Ride (8 caractères), ou son lien GET.me';
+
+  @override
+  String get mDriverCodeSheetScan => 'Scanner son QR';
+
+  @override
+  String mCityCancelPartsFeeNoteCourier(String fee) {
+    return 'Votre coursier est au point de prise en charge : annuler maintenant coûte $fee, ajouté à votre prochaine demande.';
+  }
+
+  @override
+  String mCityCancelPartsFeeNoteDriver(String fee) {
+    return 'Votre chauffeur est au point de prise en charge : annuler maintenant coûte $fee, ajouté à votre prochaine demande.';
+  }
+
+  @override
+  String mCityCancelPartsFeeNote(String fee) {
+    return 'Annuler maintenant coûte $fee, versé à votre chauffeur depuis GET.wallet (ou ajouté à votre prochaine course). « Le chauffeur ne bouge pas » et « La voiture ne correspond pas » sont toujours gratuits.';
+  }
+
+  @override
+  String get mCityCancelPartsNoShowTitle => 'Le passager n’est pas venu ?';
+
+  @override
+  String get mCityCancelPartsNoShowBody => 'La course se termine en absence.';
+
+  @override
+  String mCityCancelPartsNoShowBodyFee(String fee) {
+    return 'La course se termine en absence. Le passager paie des frais d’absence de $fee, qui vous sont versés moins la commission.';
+  }
+
+  @override
+  String get mCityCancelPartsKeepWaiting => 'Continuer d’attendre';
+
+  @override
+  String get mCityCancelPartsEndNoShow => 'Terminer en absence';
+
+  @override
+  String mCityCancelPartsWaitingFor(String name) {
+    return 'En attente de $name';
+  }
+
+  @override
+  String mCityCancelPartsUnlocksIn(String time) {
+    return '« Passager absent » se débloque dans $time';
+  }
+
+  @override
+  String get mCityCancelPartsCanEnd => 'Vous pouvez la terminer en absence';
+
+  @override
+  String get mCityCancelPartsRiderDidntCome => 'Passager absent';
+
+  @override
+  String mCityCancelPartsPausedUntil(String rate, String time) {
+    return '$rate Les offres sont suspendues jusqu’à $time.';
+  }
+
+  @override
+  String mWelcomeBackSheetFor(String name) {
+    return 'pour $name';
+  }
+
+  @override
+  String get mWelcomeBackSheetContinue => 'Continuer la réservation';
+
+  @override
+  String get mWelcomeBackSheetStartOver => 'Recommencer';
+
+  @override
+  String get mWelcomeBackSheetFareNote =>
+      'Le tarif est revérifié quand vous continuez.';
+
+  @override
+  String get mWelcomeBackSheetVehicleNote =>
+      'Il reste dans Mes véhicules dans tous les cas.';
+
+  @override
+  String get mWelcomeBackSheetPricesNote =>
+      'Les prix sont revérifiés quand vous continuez.';
+
+  @override
+  String get mWelcomeBackSheetTitle => 'Bon retour';
+
+  @override
+  String get mWelcomeBackSheetPickup => 'Prise en charge';
+
+  @override
+  String get mWelcomeBackSheetOneStop => '1 arrêt en chemin';
+
+  @override
+  String mWelcomeBackSheetStops(String n) {
+    return '$n arrêts en chemin';
+  }
+
+  @override
+  String get mWelcomeBackSheetDestination => 'Destination';
+
+  @override
+  String mUnavailableSheetPickUpWhereIn(String region) {
+    return 'GET.ride ne prend pas en charge dans $region pour le moment.';
+  }
+
+  @override
+  String get mUnavailableSheetPickUpThere =>
+      'GET.ride ne prend pas en charge à cet endroit pour le moment.';
+
+  @override
+  String mUnavailableSheetDropOffIn(String region) {
+    return 'GET.ride ne dépose pas dans $region pour le moment.';
+  }
+
+  @override
+  String get mUnavailableSheetDropOffThere =>
+      'GET.ride ne dépose pas à cet endroit pour le moment.';
+
+  @override
+  String mUnavailableSheetPausedIn(String region) {
+    return 'GET.ride est en pause dans $region pour le moment.';
+  }
+
+  @override
+  String get mUnavailableSheetPausedThere =>
+      'GET.ride est en pause à cet endroit pour le moment.';
+
+  @override
+  String mUnavailableSheetOutsideIn(String region) {
+    return 'GET.ride ne circule pas encore dans cette partie de $region.';
+  }
+
+  @override
+  String get mUnavailableSheetNoPickupYet =>
+      'Nous ne prenons pas encore en charge à cet endroit.';
+
+  @override
+  String get mUnavailableSheetNoGoYet =>
+      'Nous n’allons pas encore à cet endroit.';
+
+  @override
+  String get mUnavailableSheetTryStop =>
+      'Essayez de retirer ou de modifier l’arrêt.';
+
+  @override
+  String get mUnavailableSheetTryPickup =>
+      'Essayez de modifier votre prise en charge.';
+
+  @override
+  String get mUnavailableSheetTryDestination =>
+      'Essayez de modifier votre destination.';
+
+  @override
+  String mUnavailableSheetMessage(String why, String next) {
+    return '$why $next';
+  }
+
+  @override
+  String get mUnavailableSheetChangePickup => 'Modifier la prise en charge';
+
+  @override
+  String get mUnavailableSheetRemoveStop => 'Retirer l’arrêt';
+
+  @override
+  String get mUnavailableSheetChangeDestination => 'Modifier la destination';
+
+  @override
+  String get mUnavailableSheetClose => 'Fermer';
+
+  @override
+  String get mUnavailableSheetTitle =>
+      'Malheureusement, GET.ride n’est pas disponible actuellement';
+
+  @override
+  String get mTripHistoryViewRateRider => 'Noter le passager';
+
+  @override
+  String get mTripHistoryViewLoadError => 'Impossible de charger vos courses';
+
+  @override
+  String get mTripHistoryViewTryAgain => 'Réessayer';
+
+  @override
+  String get mTripHistoryViewNoTrips => 'Aucune course pour l’instant';
+
+  @override
+  String mTripHistoryViewNoFilteredTrips(String filter) {
+    return 'Aucune course ($filter)';
+  }
+
+  @override
+  String get mTripHistoryViewDriverEmpty =>
+      'Les courses que vous effectuez apparaîtront ici.';
+
+  @override
+  String get mTripHistoryViewRiderEmpty =>
+      'Les courses que vous réservez apparaîtront ici.';
+
+  @override
+  String get mTripHistoryViewLoadMore => 'Charger plus';
+
+  @override
+  String mTripHistoryViewTo(String place) {
+    return 'vers $place';
+  }
+
+  @override
+  String get mTripHistoryViewNotCharged => 'Non facturé';
+
+  @override
+  String mTripHistoryViewPromo(String code, String amount) {
+    return 'Promo $code −$amount';
+  }
+
+  @override
+  String get mBookForSheetTitle => 'Qui voyage ?';
+
+  @override
+  String get mBookForSheetIntro =>
+      'Le chauffeur l’accueillera et l’appellera. Vous pouvez suivre la course ici.';
+
+  @override
+  String get mBookForSheetFamily => 'Votre famille';
+
+  @override
+  String get mBookForSheetAdult => 'Un adulte l’accompagne';
+
+  @override
+  String mBookForSheetTooYoung(String name) {
+    return '$name est trop jeune pour voyager seul.';
+  }
+
+  @override
+  String get mBookForSheetPickupCode =>
+      'Le chauffeur vérifie un code de prise en charge à 4 chiffres que vous recevez dans l’appli.';
+
+  @override
+  String get mBookForSheetContacts => 'Choisir dans les contacts';
+
+  @override
+  String get mBookForSheetNoPhone =>
+      'Ce contact n’a pas de numéro de téléphone.';
+
+  @override
+  String get mBookForSheetContactsError =>
+      'Impossible d’ouvrir vos contacts. Veuillez réessayer.';
+
+  @override
+  String get mBookForSheetName => 'Nom du passager';
+
+  @override
+  String get mBookForSheetPhone => 'Téléphone du passager';
+
+  @override
+  String get mBookForSheetDone => 'Terminé';
+
+  @override
+  String get mRiderLivenessFlowPending =>
+      'Votre selfie en direct est en cours d’examen. Vous pourrez continuer une fois approuvé.';
+
+  @override
+  String get mRiderLivenessFlowTitle => 'Prenez un selfie en direct';
+
+  @override
+  String get mRiderLivenessFlowBody =>
+      'Votre profil a besoin d’un nouveau selfie en direct avant de continuer. Cela prend quelques secondes et il est vérifié par un approbateur.';
+
+  @override
+  String get mRiderLivenessFlowNotNow => 'Pas maintenant';
+
+  @override
+  String get mRiderLivenessFlowTake => 'Prendre un selfie';
+
+  @override
+  String get mRiderLivenessFlowSendError =>
+      'Impossible d’envoyer votre selfie. Veuillez réessayer.';
+
+  @override
+  String get mRiderLivenessFlowThanks =>
+      'Merci — votre selfie est en cours d’examen. Vous pourrez continuer une fois approuvé.';
+
+  @override
+  String mDriverCardPlate(String plate) {
+    return 'Plaque d’immatriculation $plate';
+  }
+
+  @override
+  String get mDriverCardYourDriver => 'Votre chauffeur';
+
+  @override
+  String mDriverCardRated(String rating) {
+    return 'Noté $rating sur 5';
+  }
+
+  @override
+  String get mRouteCheckAlerted =>
+      'Nous avons prévenu vos contacts d’urgence et l’assistance GET.ride.';
+
+  @override
+  String get mRouteCheckOk => 'Tout va bien';
+
+  @override
+  String get mRouteCheckSos => 'SOS';
+
+  @override
+  String mRouteCheckNoAnswer(String seconds) {
+    return 'Sans réponse dans $seconds s : nous prévenons vos contacts d’urgence et l’assistance.';
+  }
+
+  @override
+  String get mVoiceProtectionControllerMicOff =>
+      'L’accès au micro est désactivé, cette course n’est donc pas enregistré.';
+
+  @override
+  String get mVoiceProtectionControllerStartFailed =>
+      'L’enregistrement du trajet n’a pas pu démarrer.';
+
+  @override
+  String get mWebBuildGateUpdated => 'GET.ride a été mis à jour';
+
+  @override
+  String get mWebBuildGateReloadHint =>
+      'Rechargez cette page pour obtenir la dernière version.';
+
+  @override
+  String get mWebBuildGateLater => 'Plus tard';
+
+  @override
+  String get mWebBuildGateReload => 'Recharger';
+
+  @override
+  String get mMapPlacePickerFinding => 'Recherche de l’adresse…';
+
+  @override
+  String get mMapPlacePickerNoFix =>
+      'Impossible de trouver votre position. Activez la localisation et réessayez.';
+
+  @override
+  String get mMapPlacePickerBack => 'Retour';
+
+  @override
+  String get mMapPlacePickerThisPlace => 'Ce lieu';
+
+  @override
+  String get mMapPlacePickerChooseEntrance => 'Choisissez une entrée';
+
+  @override
+  String get mMapPlacePickerDone => 'Terminé';
+
+  @override
+  String get mMapPlacePickerUseMyLocation => 'Utiliser ma position';
+
+  @override
+  String get mLiveRideMapRecenter => 'Recentrer';
+
+  @override
+  String get mLiveRideMapFollowCar => 'Suivre la voiture';
+
+  @override
+  String get mLiveRideMapPassengerHere => 'Le passager est ici';
+
+  @override
+  String get mLiveRideMapPassenger => 'Passager';
+
+  @override
+  String get mHirePartsAskMoreTime => 'Demander plus de temps au passager';
+
+  @override
+  String mHirePartsLonger(String time) {
+    return 'La location dure $time de plus.';
+  }
+
+  @override
+  String get mHirePartsAsked =>
+      'Demande envoyée. Le passager est prévenu et répond dans l’appli.';
+
+  @override
+  String mHirePartsTimeUsed(String time) {
+    return 'Temps utilisé : $time';
+  }
+
+  @override
+  String mHirePartsEndsAt(String time) {
+    return 'Se termine à $time';
+  }
+
+  @override
+  String get mHirePartsTimeUp => 'Le temps réservé est écoulé.';
+
+  @override
+  String get mHirePartsNearlyUp => 'Le temps de location est presque écoulé.';
+
+  @override
+  String get mHirePartsClockStarts =>
+      'Le chrono démarre quand vous démarrez la course.';
+
+  @override
+  String mHirePartsKmIncluded(String km, String rate) {
+    return '$km km inclus, puis $rate / km';
+  }
+
+  @override
+  String mHirePartsWaitingRider(String time) {
+    return 'En attente de la réponse du passager pour $time de plus.';
+  }
+
+  @override
+  String mHirePartsRiderAsked(String time) {
+    return 'Le passager a demandé $time de plus.';
+  }
+
+  @override
+  String get mHirePartsAskExtend => 'Demander une prolongation';
+
+  @override
+  String get mHirePartsEndHire => 'Terminer la location';
+
+  @override
+  String get mHirePartsEndTitle => 'Terminer la location';
+
+  @override
+  String mHirePartsKmAreIncluded(String km) {
+    return '$km km sont inclus. Les km au-delà sont ajoutés au prix.';
+  }
+
+  @override
+  String get mHirePartsKmDriven => 'Km parcourus pendant cette location';
+
+  @override
+  String get mHirePartsMeasured => 'Mesuré par l’appli';
+
+  @override
+  String get mHirePartsKm => 'km';
+
+  @override
+  String get mHirePartsCancel => 'Annuler';
+
+  @override
+  String get mHirePartsTakeHire => 'Accepter la location à l’heure';
+
+  @override
+  String get mHirePartsTakeHireHint =>
+      'Les passagers vous louent, vous et votre voiture, à l’heure, à prix fixe. Vous restez avec eux jusqu’à la fin du temps.';
+
+  @override
+  String get mMultiHirePartsOneDay => '1 jour';
+
+  @override
+  String mMultiHirePartsDays(String n) {
+    return '$n jours';
+  }
+
+  @override
+  String mMultiHirePartsOneWeekDays(String days) {
+    return '1 semaine, $days jours';
+  }
+
+  @override
+  String mMultiHirePartsWeeksDays(String n, String days) {
+    return '$n semaines, $days jours';
+  }
+
+  @override
+  String mMultiHirePartsOneMonthDays(String days) {
+    return '1 mois, $days jours';
+  }
+
+  @override
+  String mMultiHirePartsMonthsDays(String n, String days) {
+    return '$n mois, $days jours';
+  }
+
+  @override
+  String mMultiHirePartsHoursADay(String hours) {
+    return '$hours par jour';
+  }
+
+  @override
+  String mMultiHirePartsKmADay(String km) {
+    return '$km km par jour';
+  }
+
+  @override
+  String get mMultiHirePartsOvernight => 'avec nuitées';
+
+  @override
+  String mMultiHirePartsKmAWeek(String km) {
+    return '$km km par semaine';
+  }
+
+  @override
+  String mMultiHirePartsKmAMonth(String km) {
+    return '$km km par mois';
+  }
+
+  @override
+  String mMultiHirePartsMoreDays(String n, String date) {
+    return 'et $n jours de plus, jusqu’au $date';
+  }
+
+  @override
+  String mMultiHirePartsFrom(String place) {
+    return 'Depuis $place';
+  }
+
+  @override
+  String get mMultiHirePartsFromPickup => 'Depuis la prise en charge';
+
+  @override
+  String mMultiHirePartsTo(String place) {
+    return 'Vers $place';
+  }
+
+  @override
+  String mMultiHirePartsTaken(String date) {
+    return 'Chaque jour est à vous, à partir du $date. Le passager est prévenu.';
+  }
+
+  @override
+  String get mMultiHirePartsTakeEveryDay => 'Prendre tous les jours';
+
+  @override
+  String mCourierPartsParcel(String size) {
+    return 'Colis $size';
+  }
+
+  @override
+  String get mCourierPartsEnterCode => 'Saisissez le code de confirmation';
+
+  @override
+  String get mCourierPartsAskRecipient =>
+      'Demandez le code à 4 chiffres au destinataire. Remettez le colis une fois le code correct.';
+
+  @override
+  String get mCourierPartsCancel => 'Annuler';
+
+  @override
+  String get mCourierPartsConfirm => 'Confirmer';
+
+  @override
+  String get mFreightPartsClosedBody => 'caisse fermée';
+
+  @override
+  String mFreightPartsDeclaredValue(String amount) {
+    return 'Valeur déclarée $amount';
+  }
+
+  @override
+  String get mFreightPartsPhotoLocked =>
+      'La photo s’affiche une fois que vous acceptez.';
+
+  @override
+  String get mFreightPartsPhotoTap => 'Touchez la photo pour l’agrandir.';
+
+  @override
+  String mFreightPartsWaiting(String time) {
+    return 'Attente $time';
+  }
+
+  @override
+  String mFreightPartsSoFar(String rule, String fee) {
+    return '$rule · $fee pour l’instant';
+  }
+
+  @override
+  String get mFreightPartsCameraError =>
+      'Impossible d’ouvrir l’appareil photo. Vérifiez que GET.ride peut l’utiliser dans Réglages.';
+
+  @override
+  String get mFreightPartsPhotoAdded => 'Photo ajoutée.';
+
+  @override
+  String get mFreightPartsAskCancelTitle =>
+      'Demander à l’expéditeur d’annuler ?';
+
+  @override
+  String mFreightPartsAskCancelParcel(String minutes) {
+    return 'Le colis est à bord, c’est donc l’expéditeur qui décide. S’il ne répond pas dans $minutes min, la demande est annulée.';
+  }
+
+  @override
+  String mFreightPartsAskCancelGoods(String minutes) {
+    return 'La marchandise est à bord, c’est donc l’expéditeur qui décide. S’il ne répond pas dans $minutes min, la demande est annulée.';
+  }
+
+  @override
+  String get mFreightPartsKeepTrip => 'Garder la course';
+
+  @override
+  String get mFreightPartsAskToCancel => 'Demander l’annulation';
+
+  @override
+  String get mFreightPartsSenderAsked => 'L’expéditeur a été sollicité.';
+
+  @override
+  String mFreightPartsAgain(String label) {
+    return '$label (à nouveau)';
+  }
+
+  @override
+  String mFreightPartsWaitingFee(String minutes, String fee) {
+    return 'Attente $minutes min : + $fee sur le tarif';
+  }
+
+  @override
+  String get mFreightPartsPickupPhoto => 'Prendre la photo de prise en charge';
+
+  @override
+  String get mFreightPartsDropoffPhoto => 'Prendre la photo de dépôt';
+
+  @override
+  String get mFreightPartsCancelAsked =>
+      'En attente de la réponse de l’expéditeur à votre demande d’annulation.';
+
+  @override
+  String get mFreightPartsAskSenderCancel =>
+      'Demander à l’expéditeur d’annuler';
+
+  @override
+  String mCityExtrasPartsTippedAll(String name, String amount) {
+    return '$name a donné un pourboire de $amount (tout pour vous).';
+  }
+
+  @override
+  String mCityExtrasPartsTippedNet(String name, String amount, String net) {
+    return '$name a donné un pourboire de $amount ($net après commission).';
+  }
+
+  @override
+  String mCityExtrasPartsRiderTippedAll(String amount) {
+    return 'Votre passager a donné un pourboire de $amount (tout pour vous).';
+  }
+
+  @override
+  String mCityExtrasPartsRiderTippedNet(String amount, String net) {
+    return 'Votre passager a donné un pourboire de $amount ($net après commission).';
+  }
+
+  @override
+  String get mCityExtrasPartsCashTip =>
+      'Pourboire en espèces reçu (pour vos gains uniquement)';
+
+  @override
+  String get mCityExtrasPartsHowMuch => 'Combien (facultatif)';
+
+  @override
+  String get mCityExtrasPartsOnlyYou => 'Vous seul voyez ceci';
+
+  @override
+  String get mCityExtrasPartsSave => 'Enregistrer';
+
+  @override
+  String get wPdfActionsShare => 'Partager';
+
+  @override
+  String get wPdfActionsShareSubtitle =>
+      'Envoyez-le par WhatsApp, e-mail ou une autre appli';
+
+  @override
+  String get wPdfActionsDownload => 'Télécharger';
+
+  @override
+  String get wPdfActionsDownloadSubtitle => 'Enregistrez-le sur cet appareil';
+
+  @override
+  String wPdfActionsSaved(String filename) {
+    return '$filename enregistré';
+  }
+
+  @override
+  String get wChatPhotoTakePhoto => 'Prendre une photo';
+
+  @override
+  String get wChatPhotoChooseFromGallery => 'Choisir dans la galerie';
+
+  @override
+  String get wChatPhotoAddCaption => 'Ajouter une légende';
+
+  @override
+  String get wChatPhotoSendPhoto => 'Envoyer la photo';
+
+  @override
+  String get wChatPhotoTitle => 'Photo';
+
+  @override
+  String get wTollBoothsTitle => 'Péages sur l’itinéraire';
+
+  @override
+  String get wTollBoothsBadge => 'PÉAGE';
+
+  @override
+  String wTollBoothsPlaza(String number) {
+    return 'Péage $number';
+  }
+
+  @override
+  String wTollBoothsEst(String amount) {
+    return 'Env. $amount';
+  }
+
+  @override
+  String get wTollBoothsTotal => 'Total estimé des péages';
+
+  @override
+  String get wPermissionsNoticeTitle =>
+      'Ce que GET.ride demande à votre téléphone';
+
+  @override
+  String get wPermissionsNoticeIntro =>
+      'Votre téléphone vous demande chacune de ces autorisations lorsque l’appli en a besoin pour la première fois. Vous pouvez les modifier à tout moment dans les Réglages du téléphone. Touchez-en une pour savoir à quoi elle sert, qui la voit et quand elle s’exécute.';
+
+  @override
+  String get wPermissionsNoticeDriverMode => 'Mode chauffeur';
+
+  @override
+  String get wPermissionsNoticeNewsOffers =>
+      'M’envoyer des actualités et offres';
+
+  @override
+  String get wPermissionsNoticeNewsOffersSubtitle =>
+      'Annonces et promotions occasionnelles, par notification et par SMS. Modifiez-le à tout moment dans Paramètres > Notifications > Actualités et offres, ou répondez STOP à un SMS promotionnel.';
+
+  @override
+  String get wPermissionsNoticeOk => 'OK';
+
+  @override
+  String get wLiveSelfieGateTitle => 'Prenez d’abord un selfie en direct';
+
+  @override
+  String get wLiveSelfieGateBody =>
+      'Ce document porte votre photo, nous la comparons donc à un selfie en direct. Tenez le téléphone à hauteur des yeux ; la photo est prise après deux mouvements, quand vous regardez droit vers l’appareil photo.';
+
+  @override
+  String get wLiveSelfieGateCancel => 'Annuler';
+
+  @override
+  String get wLiveSelfieGateTake => 'Prendre un selfie';
+
+  @override
+  String get wMapRecenterMyLocation => 'Ma position';
+
+  @override
+  String get wMapRecenterPointNorth => 'Orienter vers le nord';
+
+  @override
+  String get wMapRecenterShowWholeRoute => 'Afficher tout l’itinéraire';
+
+  @override
+  String get wMapTrafficHide => 'Masquer le trafic';
+
+  @override
+  String get wMapTrafficShow => 'Afficher le trafic';
+
+  @override
+  String get wMapCreditOpen => 'Crédits de la carte';
+
+  @override
+  String get wMapCreditClose => 'Fermer les crédits de la carte';
+
+  @override
+  String get wIdAutoCheckPanelChecking =>
+      'Vérification de votre pièce d’identité';
+
+  @override
+  String get wIdAutoCheckPanelFilledFromId =>
+      'Votre nom, votre date de naissance, votre genre et votre adresse ont été remplis depuis votre pièce d’identité.';
+
+  @override
+  String get wIdAutoCheckPanelPassed => 'Réussi';
+
+  @override
+  String get wIdAutoCheckPanelNotPassed => 'Non réussi';
+
+  @override
+  String wDialCountryPickerSemantics(String dialCode, String country) {
+    return 'Indicatif $dialCode, $country';
+  }
+
+  @override
+  String get wDialCountryPickerSearch => 'Rechercher un pays ou un indicatif';
+
+  @override
+  String get wDialCountryPickerNoneFound => 'Aucun pays trouvé';
+
+  @override
+  String get wCancelRequestPromptTitle => 'Annuler cette course ?';
+
+  @override
+  String get wCancelRequestPromptDecline => 'Refuser';
+
+  @override
+  String get wCancelRequestPromptApprove => 'Approuver';
+
+  @override
+  String get wAppNoticeClose => 'Fermer';
+
+  @override
+  String get wAppNoticeOk => 'OK';
+
+  @override
+  String get wAppNoticeClosesByItself => 'Se ferme tout seul';
+
+  @override
+  String get wAppIconChangedTitle => 'Icône de l’appli mise à jour';
+
+  @override
+  String get wAppIconChangedBody =>
+      'L’icône de l’appli a été renouvelée par l’équipe. Profitez du nouveau look !';
+
+  @override
+  String get wAppIconChangedContinue => 'Continuer';
+
+  @override
+  String get wPermitViewsViewPermit => 'Voir le permis';
+
+  @override
+  String get wPermitViewsClose => 'Fermer';
+
+  @override
+  String wPlateChipSemantics(String plate) {
+    return 'Plaque d’immatriculation $plate';
+  }
+
+  @override
+  String wPlateChipRatedStars(String rating) {
+    return 'Noté $rating étoiles';
+  }
+
+  @override
+  String get wNotificationsOffBannerTitle =>
+      'Les notifications sont désactivées';
+
+  @override
+  String get wNotificationsOffBannerText =>
+      'Les notifications sont désactivées. Vous n’entendrez ni appels ni nouvelles courses tant que GET.ride est fermé.';
+
+  @override
+  String get wNotificationsOffBannerOpenSettings => 'Ouvrir les Réglages';
+
+  @override
+  String get wSideMenuHostCloseMenu => 'Fermer le menu';
+
+  @override
+  String get wSideMenuHostMenu => 'Menu';
+
+  @override
+  String get wSideMenuTilesComingSoonTitle => 'Bientôt disponible';
+
+  @override
+  String get wSideMenuTilesComingSoonBody =>
+      'Cette fonction n’est pas encore disponible.';
+
+  @override
+  String get wSideMenuTilesOk => 'OK';
+
+  @override
+  String get wSideMenuTilesNeedsVehicle => 'Nécessite un véhicule actif';
+
+  @override
+  String get wSideMenuTilesSoon => 'Bientôt';
+
+  @override
+  String get wSideMenuTilesNew => 'NOUVEAU';
+
+  @override
+  String get wSideMenuTeksiEv => 'Réserver TEKSI EV';
+
+  @override
+  String get wSideMenuCity => 'Ville';
+
+  @override
+  String get wSideMenuRequestHistory => 'Historique des demandes';
+
+  @override
+  String get wSideMenuScheduledRides => 'Course plus tard';
+
+  @override
+  String get wSideMenuMyRide => 'My Ride';
+
+  @override
+  String get wSideMenuMyQr => 'My QR';
+
+  @override
+  String get wSideMenuFamily => 'Family';
+
+  @override
+  String get wSideMenuFreight => 'Transport de marchandises';
+
+  @override
+  String get wSideMenuCourier => 'Coursier';
+
+  @override
+  String get wSideMenuBuySell => 'Achat et vente';
+
+  @override
+  String get wSideMenuGrocery => 'Courses alimentaires';
+
+  @override
+  String get wSideMenuCityToCity => 'City to City';
+
+  @override
+  String get wSideMenuFood => 'Repas';
+
+  @override
+  String get wSideMenuPharmacy => 'Pharmacie';
+
+  @override
+  String get wSideMenuShopping => 'Shopping';
+
+  @override
+  String get wSideMenuMall => 'Centre commercial';
+
+  @override
+  String get wSideMenuFinance => 'Finance';
+
+  @override
+  String get wSideMenuBillsPrepaid => 'Factures et prépayé';
+
+  @override
+  String get wSideMenuDineOut => 'Restaurants';
+
+  @override
+  String get wSideMenuMart => 'Supérette';
+
+  @override
+  String get wSideMenuExpress => 'Express';
+
+  @override
+  String get wSideMenuHotel => 'Hôtel';
+
+  @override
+  String get wSideMenuGift => 'Cadeaux';
+
+  @override
+  String get wSideMenuLoan => 'Prêt';
+
+  @override
+  String get wSideMenuPayLater => 'Payer plus tard';
+
+  @override
+  String get wSideMenuInsurance => 'Assurance';
+
+  @override
+  String get wSideMenuWallet => 'Portefeuille';
+
+  @override
+  String get wSideMenuApprover => 'Approbations';
+
+  @override
+  String get wSideMenuMyTeam => 'Mon équipe';
+
+  @override
+  String get wSideMenuTeamLocation => 'Position de l’équipe';
+
+  @override
+  String get wSideMenuNotifications => 'Notifications';
+
+  @override
+  String get wSideMenuSafety => 'Sécurité';
+
+  @override
+  String get wSideMenuSettings => 'Paramètres';
+
+  @override
+  String get wSideMenuUserGuide => 'Guide d’utilisation';
+
+  @override
+  String get wSideMenuHelpAssistant => 'Assistant d’aide';
+
+  @override
+  String get wSideMenuSupport => 'Assistance';
+
+  @override
+  String get wSideMenuEmergencyContacts => 'Contacts d’urgence';
+
+  @override
+  String get wSideMenuInviteFriends => 'Inviter des amis';
+
+  @override
+  String get wSideMenuLogout => 'Déconnexion';
+
+  @override
+  String get wSideMenuDashboard => 'Tableau de bord';
+
+  @override
+  String get wSideMenuMygig => 'myGiG';
+
+  @override
+  String get wSideMenuMygigScheduled => 'myGiG programmé';
+
+  @override
+  String get wSideMenuMygigHotspots => 'Zones animées myGiG';
+
+  @override
+  String get wSideMenuMyRideCode => 'Code My Ride';
+
+  @override
+  String get wSideMenuEarnings => 'Gains';
+
+  @override
+  String get wSideMenuTelematics => 'Télématique';
+
+  @override
+  String get wSideMenuTripHistory => 'Historique des trajets';
+
+  @override
+  String get wSideMenuScheduledRidesPartner => 'Courses programmées';
+
+  @override
+  String get wSideMenuVehicle => 'Véhicule';
+
+  @override
+  String get wSideMenuServices => 'Services';
+
+  @override
+  String get wSideMenuMyPermit => 'Mon permis';
+
+  @override
+  String get wSideMenuStandGroups => 'Groupes de stations';
+
+  @override
+  String get wSideMenuVehicleInformation => 'Informations du véhicule';
+
+  @override
+  String get wSideMenuDocuments => 'Documents';
+
+  @override
+  String get wSideMenuSignOut => 'Se déconnecter';
+
+  @override
+  String get wSideMenuRide => 'Course';
+
+  @override
+  String get wSideMenuTrips => 'Courses';
+
+  @override
+  String get wSideMenuDrive => 'Conduire';
+
+  @override
+  String get wSideMenuAccount => 'Compte';
+
+  @override
+  String get wSideMenuPartnerModeButton => 'Mode partenaire';
+
+  @override
+  String get wSideMenuPassengerModeButton => 'Mode passager';
+
+  @override
+  String get kGateSnapOther => 'Autres';
+
+  @override
+  String get kRideCallYourDriver => 'Votre chauffeur';
+
+  @override
+  String get kRideCallYourPassenger => 'Votre passager';
+
+  @override
+  String kRideCallRideTo(String place) {
+    return 'Course vers $place';
+  }
+
+  @override
+  String get kRideCallAlreadyOnCall =>
+      'Un appel est déjà en cours pour cette course.';
+
+  @override
+  String get kRideCallOnlyDuringRide =>
+      'Les appels ne sont possibles que pendant la course.';
+
+  @override
+  String get kRideCallCouldNotPlace =>
+      'Impossible de passer l’appel. Vérifiez votre connexion et réessayez.';
+
+  @override
+  String get kRiderRatingTripOne => '1 course';
+
+  @override
+  String kRiderRatingTripsMany(String count) {
+    return '$count courses';
+  }
+
+  @override
+  String get kRiderRatingNoRatings => 'Pas encore de note';
+
+  @override
+  String kRiderRatingFromOne(String rating) {
+    return '$rating sur 1 note';
+  }
+
+  @override
+  String kRiderRatingFromMany(String rating, String count) {
+    return '$rating sur $count notes';
+  }
+
+  @override
+  String get kRiderRatingTooLate => 'Il est trop tard pour noter cette course.';
+
+  @override
+  String get kRiderRatingNotFinished =>
+      'Vous pourrez noter le passager une fois la course terminée.';
+
+  @override
+  String get kRiderRatingSendFailed =>
+      'Impossible d’envoyer la note. Vérifiez votre connexion et réessayez.';
+
+  @override
+  String get kSearchStageSearchingTitle => 'Recherche de chauffeurs';
+
+  @override
+  String get kSearchStageSearchingSubtitle =>
+      'Tous les chauffeurs sont vérifiés';
+
+  @override
+  String get kSearchStageOfferingTitle => 'Proposition de votre tarif';
+
+  @override
+  String get kSearchStageOfferingSubtitle =>
+      'Les chauffeurs à proximité voient votre prix';
+
+  @override
+  String get kSearchStageWaitingTitle => 'En attente de réponses';
+
+  @override
+  String get kSearchStageWaitingSubtitle => 'Vous choisissez votre chauffeur';
+
+  @override
+  String get kSearchStageFurtherTitle => 'Recherche plus loin';
+
+  @override
+  String get kSearchStageFurtherSubtitle => 'Zone de recherche élargie';
+
+  @override
+  String get kSearchStageSendingTitle => 'Envoi de votre demande';
+
+  @override
+  String get kSearchStageSendingSubtitle =>
+      'Les chauffeurs à proximité voient votre course';
+
+  @override
+  String get kTripStartWrongCode =>
+      'Ce code n’est pas correct. Demandez au passager de le vérifier dans son application.';
+
+  @override
+  String kTripStartTooManyTries(String minutes) {
+    return 'Trop de codes erronés. Réessayez dans $minutes min, ou demandez au passager de contacter l’assistance.';
+  }
+
+  @override
+  String get kPartnerDocCheckNotUploaded => 'non envoyé';
+
+  @override
+  String get kPartnerDocCheckRejected => 'refusé';
+
+  @override
+  String get kPartnerDocCheckExpired => 'expiré';
+
+  @override
+  String kPartnerDocCheckMore(String count) {
+    return '• +$count autres';
+  }
+
+  @override
+  String kReferralMessage(String code, String link) {
+    return 'Rejoignez-moi sur GET.ride !\n\nInscrivez-vous avec mon code de parrainage $code et nous gagnons tous les deux des GET.coin bonus à utiliser pour des courses.\n\n$link';
+  }
+
+  @override
+  String get kReferralInvitedToRide => 'Vous êtes invité à rouler avec nous';
+
+  @override
+  String kReferralNameInviting(String name) {
+    return '$name vous invite à rouler avec GET.ride';
+  }
+
+  @override
+  String kReferralAppliedBonus(String coins) {
+    return 'Parrainage appliqué. Bonus de bienvenue : $coins ajoutés à vos GET.coin.';
+  }
+
+  @override
+  String get kReferralApplied => 'Parrainage appliqué.';
+
+  @override
+  String get kReferralNotFound => 'Ce code de parrainage est introuvable.';
+
+  @override
+  String get kReferralOwnCode =>
+      'Vous ne pouvez pas utiliser votre propre code de parrainage.';
+
+  @override
+  String get kReferralAlreadyApplied =>
+      'Un code de parrainage a déjà été appliqué à ce compte.';
+
+  @override
+  String get kReferralOff =>
+      'Les récompenses de parrainage sont désactivées pour le moment.';
+
+  @override
+  String get kReferralNewOnly =>
+      'Les codes de parrainage ne s’utilisent que sur un nouveau compte.';
+
+  @override
+  String get kReferralSignInAgain =>
+      'Reconnectez-vous pour appliquer le code de parrainage.';
+
+  @override
+  String get kReferralCouldNotApply =>
+      'Le code de parrainage n’a pas pu être appliqué.';
+
+  @override
+  String kReferralBonusBoth(String friendCoins, String yourCoins) {
+    return 'Invitez un ami : il reçoit $friendCoins et vous recevez $yourCoins quand il s’inscrit avec votre code.';
+  }
+
+  @override
+  String kReferralBonusFriend(String coins) {
+    return 'Invitez un ami : il reçoit $coins quand il s’inscrit avec votre code.';
+  }
+
+  @override
+  String kReferralBonusYou(String coins) {
+    return 'Invitez un ami : vous recevez $coins quand il s’inscrit avec votre code.';
+  }
+
+  @override
+  String kReferralSignupHint(String coins) {
+    return 'Invité par un ami ? Vous recevez $coins.';
+  }
+
+  @override
+  String kHourlyHireHours(String hours) {
+    return '$hours h';
+  }
+
+  @override
+  String kHourlyHireMinutes(String minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String kHourlyHireHoursMinutes(String hours, String minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String kHourlyHireTitle(String hours) {
+    return 'Location à l’heure · $hours';
+  }
+
+  @override
+  String kHourlyHireRateLine(String rate, String km) {
+    return '$rate / h · $km km inclus';
+  }
+
+  @override
+  String kHourlyHireTermsLine(String overtime, String extraKm) {
+    return 'Heure supplémentaire $overtime / h, km supplémentaire $extraKm / km, carburant inclus';
+  }
+
+  @override
+  String get kHourlyHireHire => 'Location';
+
+  @override
+  String kHourlyHireDayHeading(String title, String day, String days) {
+    return '$title · jour $day sur $days';
+  }
+
+  @override
+  String kHourlyHireUsedOf(String used, String total) {
+    return '$used sur $total';
+  }
+
+  @override
+  String kHourlyHireLine(String hours) {
+    return 'Location à l’heure $hours';
+  }
+
+  @override
+  String kHourlyHireSpan(String title, String start, String end) {
+    return '$title, de $start à $end';
+  }
+
+  @override
+  String get kHourlyHireErrOff =>
+      'La location d’un chauffeur à l’heure n’est pas disponible.';
+
+  @override
+  String get kHourlyHireErrServiceOff =>
+      'Ce véhicule ne peut pas être loué à l’heure ici. Choisissez-en un autre.';
+
+  @override
+  String get kHourlyHireErrNoRate =>
+      'Ce véhicule n’a pas encore de tarif horaire ici. Choisissez-en un autre.';
+
+  @override
+  String get kHourlyHireErrHours =>
+      'Choisissez un nombre d’heures dans la plage indiquée.';
+
+  @override
+  String get kHourlyHireErrCash =>
+      'La location à l’heure se paie dans l’application. Choisissez GET.wallet.';
+
+  @override
+  String get kHourlyHireErrNowOff =>
+      'La location à l’heure ne peut être réservée que pour plus tard.';
+
+  @override
+  String get kHourlyHireErrLaterOff =>
+      'La location à l’heure ne peut pas être réservée pour plus tard.';
+
+  @override
+  String get kHourlyHireErrBusiness =>
+      'Cette location ne peut pas être facturée à un compte professionnel.';
+
+  @override
+  String get kHourlyHireErrBalance =>
+      'Rechargez votre GET.wallet : le prix de la location est bloqué jusqu’à la fin de la location.';
+
+  @override
+  String get kHourlyHireErrExtendPending =>
+      'Une prolongation attend déjà une réponse.';
+
+  @override
+  String get kHourlyHireErrExtendGone =>
+      'Cette prolongation a déjà reçu une réponse.';
+
+  @override
+  String get kHourlyHireErrExtendChoice =>
+      'Choisissez l’une des durées proposées.';
+
+  @override
+  String get kHourlyHireErrNotOn => 'Cette location n’est pas en cours.';
+
+  @override
+  String get kHourlyHireErrKm => 'Saisissez les km parcourus (0 à 5000).';
+
+  @override
+  String get kHourlyHireErrDriverOff =>
+      'Activez « Accepter la location à l’heure » dans vos préférences pour accepter des locations à l’heure.';
+
+  @override
+  String get kHourlyHireErrFixedFare =>
+      'La location à l’heure est à prix fixe.';
+
+  @override
+  String get kHourlyHireErrEndUse =>
+      'Utilisez Terminer la location pour finir une location à l’heure.';
+
+  @override
+  String get kHourlyHireEarlyEndBooked =>
+      'Terminer plus tôt fait quand même payer les heures réservées.';
+
+  @override
+  String kHourlyHireEarlyEndMinimum(String hours) {
+    return 'Terminer plus tôt fait payer les heures utilisées, avec un minimum de $hours.';
+  }
+
+  @override
+  String get kHourlyHireEarlyEndUsed =>
+      'Terminer plus tôt fait payer les heures utilisées.';
+
+  @override
+  String get kMultiDayHireMon => 'lun.';
+
+  @override
+  String get kMultiDayHireTue => 'mar.';
+
+  @override
+  String get kMultiDayHireWed => 'mer.';
+
+  @override
+  String get kMultiDayHireThu => 'jeu.';
+
+  @override
+  String get kMultiDayHireFri => 'ven.';
+
+  @override
+  String get kMultiDayHireSat => 'sam.';
+
+  @override
+  String get kMultiDayHireSun => 'dim.';
+
+  @override
+  String get kMultiDayHireDayOne => '1 jour';
+
+  @override
+  String kMultiDayHireDaysMany(String count) {
+    return '$count jours';
+  }
+
+  @override
+  String get kMultiDayHireWeekOne => '1 semaine';
+
+  @override
+  String kMultiDayHireWeeksMany(String count) {
+    return '$count semaines';
+  }
+
+  @override
+  String get kMultiDayHireMonthOne => '1 mois';
+
+  @override
+  String kMultiDayHireMonthsMany(String count) {
+    return '$count mois';
+  }
+
+  @override
+  String kMultiDayHireLeadHours(String hours) {
+    return 'Réservez au moins $hours heures à l’avance.';
+  }
+
+  @override
+  String kMultiDayHireAheadDays(String days) {
+    return 'Réservez jusqu’à $days jours à l’avance.';
+  }
+
+  @override
+  String get kMultiDayHireMealAllowance => 'Indemnité de repas';
+
+  @override
+  String get kMultiDayHireOvernightAllowance => 'Indemnité de nuit';
+
+  @override
+  String get kMultiDayHireStatusEachDay =>
+      'Recherche d’un chauffeur pour chaque jour';
+
+  @override
+  String get kMultiDayHireStatusEndingEarly => 'Fin anticipée, avec préavis';
+
+  @override
+  String get kMultiDayHireStatusEveryDay =>
+      'Recherche d’un chauffeur pour tous les jours';
+
+  @override
+  String get kMultiDayHireStatusConfirmed => 'Chauffeur confirmé';
+
+  @override
+  String get kMultiDayHireStatusOnTheGo => 'En cours';
+
+  @override
+  String get kMultiDayHireStatusCompleted => 'Terminée';
+
+  @override
+  String get kMultiDayHireStatusCancelled => 'Annulée';
+
+  @override
+  String get kMultiDayHireStatusNoDriver => 'Aucun chauffeur trouvé';
+
+  @override
+  String get kMultiDayHirePayBusiness =>
+      'Facturé au compte professionnel, jour par jour';
+
+  @override
+  String kMultiDayHirePaid(String amount) {
+    return 'Payé $amount';
+  }
+
+  @override
+  String kMultiDayHireDepositPaidBalance(String deposit, String balance) {
+    return 'Acompte de $deposit payé, $balance le jour 1';
+  }
+
+  @override
+  String kMultiDayHireDepositPaidDaily(String deposit) {
+    return 'Acompte de $deposit payé ; le reste est payé à la fin de chaque jour';
+  }
+
+  @override
+  String kMultiDayHireDayOf(String day, String days) {
+    return 'Jour $day sur $days';
+  }
+
+  @override
+  String kMultiDayHireSpan(
+    String length,
+    String date,
+    String time,
+    String hours,
+  ) {
+    return '$length à partir du $date, $time · $hours par jour';
+  }
+
+  @override
+  String kMultiDayHirePeriodSpan(
+    String length,
+    String date,
+    String time,
+    String weekdays,
+    String hours,
+  ) {
+    return '$length à partir du $date, $time · $weekdays · $hours par jour';
+  }
+
+  @override
+  String get kMultiDayHireNoDay => 'Aucun jour';
+
+  @override
+  String get kMultiDayHireEveryDay => 'Tous les jours';
+
+  @override
+  String kMultiDayHireDayRange(String first, String last) {
+    return '$first à $last';
+  }
+
+  @override
+  String get kMultiDayHireLateDeposit =>
+      'Passé ce délai, l’acompte est conservé.';
+
+  @override
+  String kMultiDayHireLatePercent(String percent) {
+    return 'Passé ce délai, $percent % du prix est conservé.';
+  }
+
+  @override
+  String get kMultiDayHireLateFirstDay =>
+      'Passé ce délai, le premier jour est facturé.';
+
+  @override
+  String get kMultiDayHireErrDays =>
+      'Choisissez un nombre de jours dans la plage indiquée.';
+
+  @override
+  String get kMultiDayHireErrPeriods =>
+      'Choisissez un nombre de semaines ou de mois dans la plage indiquée.';
+
+  @override
+  String get kMultiDayHireErrWeekdays =>
+      'Choisissez les jours de la semaine, avec au moins un jour travaillé.';
+
+  @override
+  String get kMultiDayHireErrDepositOff =>
+      'Cette location se paie en totalité à la réservation.';
+
+  @override
+  String get kMultiDayHireErrLead => 'Choisissez un premier jour plus tardif.';
+
+  @override
+  String get kMultiDayHireErrAhead => 'Choisissez un premier jour plus proche.';
+
+  @override
+  String get kMultiDayHireErrPay =>
+      'Cette location se paie avec GET.wallet, ou est facturée à un compte professionnel.';
+
+  @override
+  String get kMultiDayHireErrPrepayOff =>
+      'Le paiement de toute la location maintenant n’est pas proposé. Payez l’acompte.';
+
+  @override
+  String get kMultiDayHireErrBookingLimit =>
+      'Vous avez déjà le nombre maximum de locations réservées.';
+
+  @override
+  String get kMultiDayHireErrWholeBooking =>
+      'Cette location est prise pour tous ses jours : acceptez-la depuis la carte de la location.';
+
+  @override
+  String get kMultiDayHireErrBookingCancel =>
+      'Annulez la location depuis sa réservation : ses jours sont annulés ensemble.';
+
+  @override
+  String kPartnerTypeRulesEnterYear(String type, String years) {
+    return 'Saisissez l’année du véhicule : les véhicules pour $type doivent avoir au plus $years ans.';
+  }
+
+  @override
+  String kPartnerTypeRulesEnterYearIn(String type, String place, String years) {
+    return 'Saisissez l’année du véhicule : les véhicules pour $type à $place doivent avoir au plus $years ans.';
+  }
+
+  @override
+  String kPartnerTypeRulesTooOld(String type, String years, String age) {
+    return 'Les véhicules pour $type doivent avoir au plus $years ans (celui-ci a $age ans).';
+  }
+
+  @override
+  String kPartnerTypeRulesTooOldIn(
+    String type,
+    String place,
+    String years,
+    String age,
+  ) {
+    return 'Les véhicules pour $type à $place doivent avoir au plus $years ans (celui-ci a $age ans).';
+  }
+
+  @override
+  String get kPartnerTypeRulesHailNotOffered =>
+      'La prise en charge dans la rue n’est pas proposée ici pour votre type de Partner Service. Utilisez plutôt l’application pour les courses e-hailing.';
+
+  @override
+  String kPromoCodesPercentOff(String percent) {
+    return '-$percent %';
+  }
+
+  @override
+  String kPromoCodesPercentOffUpTo(String percent, String max) {
+    return '-$percent % (jusqu’à $max)';
+  }
+
+  @override
+  String kPromoCodesAmountOff(String amount) {
+    return '-$amount';
+  }
+
+  @override
+  String get kPromoCodesNotValid => 'Ce code n’est pas valide.';
+
+  @override
+  String get kPromoCodesNotActiveYet => 'Ce code n’est pas encore actif.';
+
+  @override
+  String get kPromoCodesExpired => 'Ce code a expiré.';
+
+  @override
+  String get kPromoCodesRideType =>
+      'Ce code ne peut pas être utilisé pour ce type de course.';
+
+  @override
+  String get kPromoCodesNotForYou =>
+      'Ce code n’est pas disponible sur votre compte.';
+
+  @override
+  String get kPromoCodesFirstRideOnly =>
+      'Ce code est valable uniquement pour votre première course.';
+
+  @override
+  String get kPromoCodesNotNow =>
+      'Ce code ne peut pas être utilisé à cette heure-ci.';
+
+  @override
+  String get kPromoCodesOutsideArea =>
+      'Ce code ne s’applique pas à cette prise en charge ou à cette destination.';
+
+  @override
+  String get kPromoCodesService => 'Ce code ne s’applique pas à ce service.';
+
+  @override
+  String get kPromoCodesMinFare =>
+      'Le tarif est inférieur au minimum de ce code.';
+
+  @override
+  String get kPromoCodesUsedUp => 'Ce code a été entièrement utilisé.';
+
+  @override
+  String get kPromoCodesUsedByYou => 'Vous avez déjà utilisé ce code.';
+
+  @override
+  String get kPromoCodesRateLimited =>
+      'Trop de tentatives. Patientez quelques minutes et réessayez.';
+
+  @override
+  String get kPromoCodesEndedEarly =>
+      'La course s’est terminée plus tôt, la promo n’a donc pas été appliquée.';
+
+  @override
+  String get kPromoCodesCantUse =>
+      'Ce code ne peut pas être utilisé pour cette course.';
+
+  @override
+  String kPromoCodesPayAbout(String amount) {
+    return 'Vous payez environ $amount après la promo';
+  }
+
+  @override
+  String get kRiderAudioDriverLine => 'Protection audio activée (passager)';
+
+  @override
+  String kRiderAudioDays(String days) {
+    return '$days jours';
+  }
+
+  @override
+  String kRiderAudioHours(String hours) {
+    return '$hours h';
+  }
+
+  @override
+  String kRiderAudioSummary(String keep) {
+    return 'Enregistre sur votre téléphone pendant la course ; conservé $keep, jamais lu dans l’application ; l’assistance peut le demander si vous signalez la course';
+  }
+
+  @override
+  String get kRiderAudioNotOffered => 'Non proposé ici';
+
+  @override
+  String kRiderAudioConsent(String keep) {
+    return 'Lorsqu’elle est activée, votre course est enregistrée avec le micro de votre téléphone dès que votre chauffeur démarre la course et jusqu’à la fin. L’enregistrement est chiffré et reste sur votre téléphone pendant $keep, puis il est supprimé. Vous ne pouvez pas l’écouter dans l’application. Il n’est envoyé à notre équipe que si une course est signalée à l’assistance et qu’un agent le demande. Votre chauffeur voit que la protection audio est activée.';
+  }
+
+  @override
+  String get kRiderAudioPrivacyLine =>
+      'En l’activant, vous acceptez le traitement de données personnelles pour la protection audio et vous informez votre chauffeur que la course est enregistrée, conformément à l’Avis de confidentialité.';
+
+  @override
+  String get kTripHandoverAnotherDriverNearby =>
+      'un autre chauffeur à proximité';
+
+  @override
+  String get kTripHandoverAnotherDriver => 'un autre chauffeur';
+
+  @override
+  String get kTripHandoverWaitingPassenger =>
+      'En attente de l’accord du passager';
+
+  @override
+  String get kTripHandoverAskingNearby =>
+      'Demande aux partenaires à proximité : le premier qui accepte la prend';
+
+  @override
+  String get kTripHandoverWaitingPartner =>
+      'En attente de l’acceptation du partenaire';
+
+  @override
+  String kTripHandoverWaitingFor(String name) {
+    return 'En attente de l’acceptation de $name';
+  }
+
+  @override
+  String get kTripHandoverAnotherTakingOver =>
+      'Un autre partenaire reprend la course';
+
+  @override
+  String kTripHandoverNameTakingOver(String name) {
+    return '$name reprend la course';
+  }
+
+  @override
+  String get kTripHandoverDeclinedRider =>
+      'Le passager préfère que vous terminiez la course';
+
+  @override
+  String get kTripHandoverDeclinedDriver =>
+      'Aucun partenaire ne l’a prise. Veuillez continuer.';
+
+  @override
+  String get kTripHandoverWithdrew => 'Vous l’avez retirée';
+
+  @override
+  String get kTripHandoverExpired =>
+      'Pas de réponse à temps. Veuillez continuer.';
+
+  @override
+  String kTripHandoverShareAdded(String amount) {
+    return '$amount ajouté à votre GET credit';
+  }
+
+  @override
+  String get kTripHandoverShareSome =>
+      'Vous recevrez une part des gains nets de la course';
+
+  @override
+  String kTripHandoverSharePercent(String percent) {
+    return 'Vous recevrez $percent % des gains nets de la course';
+  }
+
+  @override
+  String get kTripHandoverOfferTitle =>
+      'Un chauffeur a besoin que vous repreniez une course';
+
+  @override
+  String kTripHandoverOfferTitleName(String name) {
+    return '$name a besoin que vous repreniez une course';
+  }
+
+  @override
+  String kTripHandoverTerms(String fare, String percent) {
+    return 'Tarif $fare · vous l’encaissez et lui reversez $percent % du net';
+  }
+
+  @override
+  String kTripHandoverTermsName(String fare, String percent, String name) {
+    return 'Tarif $fare · vous l’encaissez et reversez $percent % du net à $name';
+  }
+
+  @override
+  String get kTripSafetyInCarTitle => 'Êtes-vous dans la voiture ?';
+
+  @override
+  String get kTripSafetyInCarBody =>
+      'Votre course a commencé, mais votre téléphone ne semblait pas être avec votre chauffeur.';
+
+  @override
+  String get kTripSafetyInCarOk => 'Oui, je suis dans la voiture';
+
+  @override
+  String get kTripSafetyApartTitle => 'Êtes-vous toujours en course ?';
+
+  @override
+  String get kTripSafetyApartBody =>
+      'Votre téléphone et celui de votre chauffeur semblent éloignés.';
+
+  @override
+  String get kTripSafetyApartOk => 'Tout va bien';
+
+  @override
+  String get kTripSafetyLostWaiting => 'En attente de votre chauffeur';
+
+  @override
+  String get kTripSafetyLostFound => 'Trouvé';
+
+  @override
+  String get kTripSafetyLostNotFound => 'Introuvable';
+
+  @override
+  String get kTripSafetyLostReturned => 'Rendu';
+
+  @override
+  String get kTripSafetyLostTooLate =>
+      'Il est trop tard pour signaler cette course — contactez plutôt l’assistance.';
+
+  @override
+  String get kTripSafetyLostTooMany =>
+      'Vous avez signalé cette course plusieurs fois aujourd’hui. Contactez l’assistance pour plus d’aide.';
+
+  @override
+  String get kTripSafetyLostOff =>
+      'Les signalements d’objets perdus ne sont pas disponibles pour le moment.';
+
+  @override
+  String get kTripSafetyLostDescribe => 'Dites ce que vous avez oublié.';
+
+  @override
+  String get kTripSafetyLostSendFailed =>
+      'Impossible d’envoyer le signalement. Vérifiez votre connexion et réessayez.';
+
+  @override
+  String get kTripSafetyOffRouteTitle =>
+      'Votre voiture a quitté l’itinéraire prévu';
+
+  @override
+  String kTripSafetyOffRouteBodyOne(String metres) {
+    return 'Elle est à $metres m de l’itinéraire depuis 1 minute. Tout va bien ?';
+  }
+
+  @override
+  String kTripSafetyOffRouteBodyMany(String metres, String minutes) {
+    return 'Elle est à $metres m de l’itinéraire depuis $minutes minutes. Tout va bien ?';
+  }
+
+  @override
+  String get kTripSafetyStoppedTitle => 'Votre voiture s’est arrêtée';
+
+  @override
+  String get kTripSafetyStoppedBodyOne =>
+      'Elle n’a pas bougé depuis 1 minute. Tout va bien ?';
+
+  @override
+  String kTripSafetyStoppedBodyMany(String minutes) {
+    return 'Elle n’a pas bougé depuis $minutes minutes. Tout va bien ?';
+  }
+
+  @override
+  String get kTripSafetyShareAlways => 'Chaque course';
+
+  @override
+  String get kTripSafetyShareNight => 'La nuit uniquement (22 h à 6 h)';
+
+  @override
+  String get kTripSafetyShareNever => 'Jamais';
+
+  @override
+  String get kTripReceiptCommission => 'Commission';
+
+  @override
+  String kTripReceiptCommissionRate(String rate) {
+    return 'Commission ($rate %)';
+  }
+
+  @override
+  String get kTripReceiptBalancePaid => 'Solde payé';
+
+  @override
+  String get kTripReceiptTotal => 'Total';
+
+  @override
+  String get kTripReceiptEndedEarly => 'Terminée plus tôt';
+
+  @override
+  String get kTripReceiptCompleted => 'Terminée';
+
+  @override
+  String get kTripReceiptCancelled => 'Annulée';
+
+  @override
+  String get kTripReceiptExpired => 'Expirée';
+
+  @override
+  String get kTripReceiptTolls => 'Péages';
+
+  @override
+  String get kTripReceiptOtherCharges => 'Autres frais';
+
+  @override
+  String kTripReceiptOtherChargesNote(String note) {
+    return 'Autres frais ($note)';
+  }
+
+  @override
+  String get kTripReceiptPaidWithCoin => 'Payé avec GET.coin';
+
+  @override
+  String get kTripReceiptPromo => 'Promo';
+
+  @override
+  String kTripReceiptPromoCode(String code) {
+    return 'Promo $code';
+  }
+
+  @override
+  String get kTripReceiptPromoToWallet => 'Promo (vers votre GET.wallet)';
+
+  @override
+  String kTripReceiptPromoCodeToWallet(String code) {
+    return 'Promo $code (vers votre GET.wallet)';
+  }
+
+  @override
+  String get kTripReceiptPlusDiscount => 'Remise membre GET.Plus';
+
+  @override
+  String get kTripReceiptPlusDiscountToWallet =>
+      'Remise membre GET.Plus (vers votre GET.wallet)';
+
+  @override
+  String get kTripReceiptPassenger => 'Passager';
+
+  @override
+  String get kTripReceiptDriver => 'Chauffeur';
+
+  @override
+  String get kTripReceiptBookingNo => 'N° de réservation';
+
+  @override
+  String get kTripReceiptStatus => 'Statut';
+
+  @override
+  String get kTripReceiptDate => 'Date';
+
+  @override
+  String get kTripReceiptService => 'Service';
+
+  @override
+  String get kTripReceiptPickedUp => 'Prise en charge';
+
+  @override
+  String get kTripReceiptDroppedOff => 'Arrivée';
+
+  @override
+  String get kTripReceiptTripTime => 'Durée de la course';
+
+  @override
+  String get kTripReceiptDistance => 'Distance';
+
+  @override
+  String get kTripReceiptPlannedDistance => 'Distance prévue';
+
+  @override
+  String get kTripReceiptVehicle => 'Véhicule';
+
+  @override
+  String get kTripReceiptPayment => 'Paiement';
+
+  @override
+  String get kTripReceiptReason => 'Raison';
+
+  @override
+  String get kTripReceiptTripFare => 'Tarif de la course';
+
+  @override
+  String get kTripReceiptWaitingCharge => 'Frais d’attente';
+
+  @override
+  String kTripReceiptWaitingLine(String minutes, String free, String rate) {
+    return 'Attente $minutes min ($free gratuites), $rate la min';
+  }
+
+  @override
+  String get kCityToCityStatusOpen => 'En attente d’offres';
+
+  @override
+  String get kCityToCityStatusOffered => 'Offres reçues';
+
+  @override
+  String get kCityToCityStatusRequested => 'En attente du chauffeur';
+
+  @override
+  String get kCityToCityStatusBooked => 'Réservé';
+
+  @override
+  String get kCityToCityStatusDriverArriving => 'Chauffeur en route';
+
+  @override
+  String get kCityToCityStatusOnTrip => 'En trajet';
+
+  @override
+  String get kCityToCityStatusCompleted => 'Terminé';
+
+  @override
+  String get kCityToCityStatusCancelled => 'Annulé';
+
+  @override
+  String get kCityToCityStatusExpired => 'Expiré';
+
+  @override
+  String get kCityToCityStatusDeclined => 'Refusé';
+
+  @override
+  String get kCityToCityLuggageNone => 'Pas de bagages';
+
+  @override
+  String get kCityToCityLuggageSmall => 'Petits sacs';
+
+  @override
+  String get kCityToCityLuggageSuitcases => '1 à 2 valises';
+
+  @override
+  String get kCityToCityLuggageMany => '3 valises ou plus';
+
+  @override
+  String get kCityToCityPayInApp => 'Dans l’application';
+
+  @override
+  String get kCityToCityPayCash => 'Espèces';
+
+  @override
+  String get kCityToCityPayWayMix => 'GET.coin d’abord, puis GET.wallet';
+
+  @override
+  String kCityToCityCancelFreeOneHour(String fee) {
+    return 'Annulation gratuite jusqu’à 1 heure avant, puis $fee.';
+  }
+
+  @override
+  String kCityToCityCancelFreeHours(String hours, String fee) {
+    return 'Annulation gratuite jusqu’à $hours heures avant, puis $fee.';
+  }
+
+  @override
+  String get kCityToCityCancelFreeAnyTime =>
+      'Annulation gratuite à tout moment.';
+
+  @override
+  String kCityToCityRoute(String from, String to) {
+    return '$from à $to';
+  }
+
+  @override
+  String get kCityToCityDriver => 'Chauffeur';
+
+  @override
+  String get kCityToCityNewDriver => 'Nouveau chauffeur';
+
+  @override
+  String get kCityToCityTripOne => '1 trajet';
+
+  @override
+  String kCityToCityTripsMany(String count) {
+    return '$count trajets';
+  }
+
+  @override
+  String kCityToCityRatingTripOne(String rating) {
+    return '$rating (1 trajet)';
+  }
+
+  @override
+  String kCityToCityRatingTripsMany(String rating, String count) {
+    return '$rating ($count trajets)';
+  }
+
+  @override
+  String get kCityToCityYourFare => 'Votre tarif';
+
+  @override
+  String kCityToCityCancelUntilOneHour(String time, String fee) {
+    return 'Annulation gratuite jusqu’à 1 heure avant ($time), puis $fee. Les frais reviennent au chauffeur.';
+  }
+
+  @override
+  String kCityToCityCancelUntilHours(String hours, String time, String fee) {
+    return 'Annulation gratuite jusqu’à $hours heures avant ($time), puis $fee. Les frais reviennent au chauffeur.';
+  }
+
+  @override
+  String kCityToCityFixedFareOf(String fare) {
+    return 'Ce trajet a un tarif fixe de $fare.';
+  }
+
+  @override
+  String kCityToCityFareBetween(String low, String high) {
+    return 'Votre tarif doit être compris entre $low et $high.';
+  }
+
+  @override
+  String get kCityToCityLeaveOneHour =>
+      'Partez au moins 1 heure à partir de maintenant.';
+
+  @override
+  String get kCityToCityBookAheadOneDay =>
+      'Réservez jusqu’à 1 jour à l’avance sur ce trajet.';
+
+  @override
+  String kCityToCityBookAheadDays(String days) {
+    return 'Réservez jusqu’à $days jours à l’avance sur ce trajet.';
+  }
+
+  @override
+  String kCityToCityQuoteFixed(String fare) {
+    return 'Tarif fixe de $fare sur ce trajet';
+  }
+
+  @override
+  String kCityToCityQuoteCard(String fare) {
+    return 'Grille tarifaire : $fare suggéré';
+  }
+
+  @override
+  String kCityToCityQuoteCardAddOn(String fare, String addOn, String total) {
+    return 'Grille tarifaire $fare + City to City $addOn = $total suggéré';
+  }
+
+  @override
+  String kCityToCityDriversTake(String fare, String route) {
+    return 'Les chauffeurs acceptent $fare pour $route.';
+  }
+
+  @override
+  String kCityToCityMostDriversAccept(String low, String high, String route) {
+    return 'La plupart des chauffeurs acceptent de $low à $high pour $route.';
+  }
+
+  @override
+  String kCityToCityLeaveAt(String date, String time) {
+    return 'Départ le $date à $time';
+  }
+
+  @override
+  String kCityToCityFlexible(String from, String to) {
+    return 'Flexible, de $from à $to';
+  }
+
+  @override
+  String get kCityToCityExactTime => 'Heure exacte';
+
+  @override
+  String get kCityToCityCarLineOne => 'Voiture entière, 1 passager';
+
+  @override
+  String kCityToCityCarLineMany(String count) {
+    return 'Voiture entière, $count passagers';
+  }
+
+  @override
+  String get kCityToCityPassengerHintMpv =>
+      'Qui voyage. 5 ou 6 : un monospace est attribué';
+
+  @override
+  String get kCityToCityPassengerHint => 'Qui voyage, vous compris';
+
+  @override
+  String kCityToCityTripLineOne(String luggage) {
+    return 'Voiture entière · 1 passager · $luggage';
+  }
+
+  @override
+  String kCityToCityTripLineMany(String count, String luggage) {
+    return 'Voiture entière · $count passagers · $luggage';
+  }
+
+  @override
+  String get kCityToCityLessThanMinute => 'moins d’une minute';
+
+  @override
+  String kCityToCityMinutes(String minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String kCityToCityHoursMinutes(String hours, String minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String kCityToCityDaysHours(String days, String hours) {
+    return '$days j $hours h';
+  }
+
+  @override
+  String get kCityToCityNoOffers =>
+      'Pas encore d’offre. Les chauffeurs qui peuvent faire le trajet le voient maintenant.';
+
+  @override
+  String kCityToCityNoOffersOpen(String left) {
+    return 'Pas encore d’offre. Les chauffeurs qui peuvent faire le trajet le voient maintenant. Demande ouverte encore $left.';
+  }
+
+  @override
+  String get kCityToCityOfferOne => '1 offre.';
+
+  @override
+  String kCityToCityOfferOneOpen(String left) {
+    return '1 offre. Demande ouverte encore $left.';
+  }
+
+  @override
+  String kCityToCityOffersMany(String count) {
+    return '$count offres.';
+  }
+
+  @override
+  String kCityToCityOffersManyOpen(String count, String left) {
+    return '$count offres. Demande ouverte encore $left.';
+  }
+
+  @override
+  String kCityToCityArriveAbout(String time) {
+    return 'Arrivée vers $time';
+  }
+
+  @override
+  String kCityToCityHours(String hours) {
+    return '$hours h';
+  }
+
+  @override
+  String kCityToCityTripSize(String km, String time) {
+    return '$km km, environ $time.';
+  }
+
+  @override
+  String get kCityToCityErrNotAvailable =>
+      'City to City n’est pas encore disponible depuis ce lieu de prise en charge.';
+
+  @override
+  String get kCityToCityErrBadTrip =>
+      'La distance ne correspond pas aux adresses. Choisissez-les à nouveau.';
+
+  @override
+  String get kCityToCityErrTooSoon =>
+      'Partez au moins 1 heure à partir de maintenant.';
+
+  @override
+  String get kCityToCityErrTooFarAhead =>
+      'C’est trop loin à l’avance pour ce trajet.';
+
+  @override
+  String get kCityToCityErrFareOutOfRange =>
+      'Votre tarif est en dehors de la fourchette de ce trajet.';
+
+  @override
+  String get kCityToCityErrPaymentNotAllowed =>
+      'Ce moyen de paiement n’est pas proposé pour City to City.';
+
+  @override
+  String get kCityToCityErrTooMany =>
+      'Vous avez 3 trajets City to City en cours. Terminez-en ou annulez-en un d’abord.';
+
+  @override
+  String get kCityToCityErrOfferGone => 'Cette offre n’est plus disponible.';
+
+  @override
+  String get kCityToCityErrNotOpen =>
+      'Ce trajet a déjà un chauffeur, ou il a été annulé.';
+
+  @override
+  String get kCityToCityErrExpired =>
+      'Cette demande a expiré. Planifiez à nouveau le trajet.';
+
+  @override
+  String get kCityToCityErrDriverBusy =>
+      'Ce chauffeur vient d’être réservé pour un autre trajet à cette heure-là.';
+
+  @override
+  String get kCityToCityErrOnTrip =>
+      'Le trajet a commencé. Parlez à votre chauffeur ou contactez l’assistance.';
+
+  @override
+  String get kCityToCityErrRated => 'Vous avez déjà noté ce trajet.';
+
+  @override
+  String get kCityToCityErrOwnTrip =>
+      'Vous ne pouvez pas faire d’offre sur votre propre trajet.';
+
+  @override
+  String get kCityToCityErrNotForYou =>
+      'Ce trajet commence en dehors de votre zone de service.';
+
+  @override
+  String get kCityToCityErrDriverNotEligible =>
+      'Vous ne pouvez pas encore prendre ce trajet.';
+
+  @override
+  String get kCityToCityErrLeaveOutOfWindow =>
+      'Cette heure est en dehors du créneau du passager.';
+
+  @override
+  String get kCityToCityErrBadStep =>
+      'Ce trajet ne peut pas passer à cette étape maintenant.';
+
+  @override
+  String get kCityToCityErrTooLate =>
+      'L’heure de départ est passée. Contactez l’assistance pour annuler ce trajet.';
+
+  @override
+  String get kCityToCityErrDrivingSinceSet =>
+      'Votre date de début de conduite est déjà enregistrée. Demandez à l’assistance de la modifier.';
+
+  @override
+  String get kCityToCityErrBadDate =>
+      'Saisissez la date de première délivrance de votre permis de conduire.';
+
+  @override
+  String get kCityToCityErrWalletShort =>
+      'Votre GET wallet n’a pas assez de fonds. Rechargez-le, ou passez ce trajet en espèces.';
+
+  @override
+  String get kCityToCityErrAmountChanged =>
+      'Le montant a changé. Vérifiez-le et réessayez.';
+
+  @override
+  String get kCityToCityErrPayWay =>
+      'Ce mode de paiement n’est pas proposé ici. Choisissez-en un autre.';
+
+  @override
+  String get kCityToCityErrFeesOwed =>
+      'Payez d’abord les frais d’annulation que vous devez. Ouvrez Portefeuille pour les payer.';
+
+  @override
+  String get kCityToCityErrNothingToPay =>
+      'Il n’y a rien à payer dans l’application pour ce trajet.';
+
+  @override
+  String get kCityToCityErrNotDone => 'Payez une fois le trajet terminé.';
+
+  @override
+  String get kCityToCityErrDefaultRule =>
+      'La règle par défaut ne peut pas être supprimée.';
+
+  @override
+  String get kCityToCityErrSeatsOff =>
+      'Les trajets à la place ne sont pas encore proposés ici.';
+
+  @override
+  String get kCityToCityErrNotADriver =>
+      'Seuls les chauffeurs approuvés peuvent publier un trajet.';
+
+  @override
+  String get kCityToCityErrBookingClosed =>
+      'Les réservations pour ce trajet sont closes.';
+
+  @override
+  String get kCityToCityErrNoSeats =>
+      'Il ne reste pas assez de places sur ce trajet.';
+
+  @override
+  String get kCityToCityErrTooManySeats =>
+      'C’est plus de places qu’une réservation ne peut en prendre.';
+
+  @override
+  String get kCityToCityErrWomenOnly => 'Ce trajet est réservé aux femmes.';
+
+  @override
+  String get kCityToCityErrDoorOff =>
+      'Ce trajet n’a pas de prise en charge à domicile. Choisissez un point de rendez-vous.';
+
+  @override
+  String get kCityToCityErrDoorTooFar =>
+      'Votre adresse est trop éloignée de l’itinéraire. Choisissez un point de rendez-vous.';
+
+  @override
+  String get kCityToCityErrNoParcels =>
+      'Ce trajet ne peut pas prendre ce colis.';
+
+  @override
+  String get kCityToCityErrNoRepeat =>
+      'Cette répétition n’est pas proposée ici.';
+
+  @override
+  String get kCityToCityErrNames => 'Nommez chaque passager, un par place.';
+
+  @override
+  String get kCityToCityErrAlreadyBooked =>
+      'Vous avez déjà des places sur ce trajet.';
+
+  @override
+  String get kCityToCityErrSeatTrip =>
+      'Annulez le trajet publié, ou refusez la demande.';
+
+  @override
+  String get kCityToCityErrDriverBlocked =>
+      'Vous avez bloqué ce chauffeur. Débloquez-le dans Paramètres › Chauffeurs bloqués pour le réserver.';
+
+  @override
+  String get kCityToCityYearDrivingOne => '1 an de conduite';
+
+  @override
+  String kCityToCityYearsDriving(String years) {
+    return '$years ans de conduite';
+  }
+
+  @override
+  String get kCityToCityCantTakeYet =>
+      'Vous ne pouvez pas encore prendre ce trajet';
+
+  @override
+  String kCityToCityNeeds(String needs) {
+    return 'Requis : $needs';
+  }
+
+  @override
+  String get kCityToCityAddLicenceDate =>
+      'Ajoutez la date de première délivrance de votre permis.';
+
+  @override
+  String get kCityToCityYouHaveOneYear => 'Vous avez 1 an de conduite.';
+
+  @override
+  String kCityToCityYouHaveYears(String years) {
+    return 'Vous avez $years ans de conduite.';
+  }
+
+  @override
+  String get kCityToCityRider => 'Passager';
+
+  @override
+  String get kCityToCityOpensWhenApproved =>
+      'City to City s’ouvre une fois votre compte partenaire approuvé.';
+
+  @override
+  String get kCityToCityNoServiceArea =>
+      'Votre zone de service n’est pas définie. Demandez à l’assistance d’ajouter les États où vous conduisez.';
+
+  @override
+  String get kCityToCityPersonOne => '1 personne';
+
+  @override
+  String kCityToCityPeopleMany(String count) {
+    return '$count personnes';
+  }
+
+  @override
+  String kCityToCityNewRider(String name) {
+    return '$name, nouveau passager';
+  }
+
+  @override
+  String kCityToCityRequestWhenFlexible(String time, String people) {
+    return '$time (± 30 min), $people';
+  }
+
+  @override
+  String kCityToCityBookedWhen(String time, String people) {
+    return '$time, voiture entière, $people';
+  }
+
+  @override
+  String kCityToCityCommission(String percent) {
+    return 'Commission $percent %';
+  }
+
+  @override
+  String kCityToCityCommissionRange(String low, String high) {
+    return 'Commission de $low % à $high %';
+  }
+
+  @override
+  String kCityToCityKeepLine(String price, String keep, String percent) {
+    return '$price, vous gardez $keep après $percent %';
+  }
+
+  @override
+  String kCityToCityOfferBetween(String low, String high) {
+    return 'Proposez entre $low et $high.';
+  }
+
+  @override
+  String kCityToCityOfferSent(String price) {
+    return 'Offre de $price envoyée. En attente du passager.';
+  }
+
+  @override
+  String get kCityToCityOnMyWay => 'J’arrive';
+
+  @override
+  String get kCityToCityRiderPickedUp => 'Passager pris en charge';
+
+  @override
+  String get kCityToCityCompleteTrip => 'Terminer le trajet';
+
+  @override
+  String get kCityToCityTagOffered => 'Offre faite';
+
+  @override
+  String get kCityToCityTagRequest => 'Demande';
+
+  @override
+  String get kCityToCityTagOnTheWay => 'En route';
+
+  @override
+  String get kCityToCityTagDone => 'Terminé';
+
+  @override
+  String get kCityToCityMyTrips => 'Mes trajets';
+
+  @override
+  String kCityToCityMyTripsCount(String count) {
+    return 'Mes trajets ($count)';
+  }
+
+  @override
+  String get kCityToCityDriverDropped =>
+      'Votre demande est de nouveau ouverte aux chauffeurs, sans frais.';
+
+  @override
+  String get kCityToCityGiveUpFree => 'Abandonner ce trajet est gratuit.';
+
+  @override
+  String kCityToCityGiveUpCosts(String fee) {
+    return 'Abandonner ce trajet coûte $fee.';
+  }
+
+  @override
+  String kCityToCityGiveUpFreeOneHour(String fee) {
+    return 'Gratuit jusqu’à 1 heure avant le départ, puis $fee.';
+  }
+
+  @override
+  String kCityToCityGiveUpFreeHours(String hours, String fee) {
+    return 'Gratuit jusqu’à $hours heures avant le départ, puis $fee.';
+  }
+
+  @override
+  String kCityToCityWayMix(String coins, String value, String wallet) {
+    return '$coins pièces ($value) + $wallet du portefeuille';
+  }
+
+  @override
+  String kCityToCityWayNoCoins(String wallet) {
+    return 'Pas de pièces : $wallet du portefeuille';
+  }
+
+  @override
+  String kCityToCityWayBalance(String balance) {
+    return 'Solde $balance';
+  }
+
+  @override
+  String kCityToCityWayCoinsShort(String coins, String value) {
+    return '$coins coins = $value : insuffisant';
+  }
+
+  @override
+  String kCityToCityWayCoins(String coins) {
+    return '$coins pièces';
+  }
+
+  @override
+  String get kCityToCityPayTripFare => 'Tarif du trajet';
+
+  @override
+  String get kCityToCityPayCancelFeeOwed => 'Frais d’annulation dus';
+
+  @override
+  String get kCityToCityPayFromCoins => 'Depuis les coins';
+
+  @override
+  String get kCityToCityPayShortBy => 'Il manque';
+
+  @override
+  String get kCityToCityPayPaidInCoins => 'Payé en coins';
+
+  @override
+  String get kCityToCityPayHeldInCoins => 'Bloqué en coins';
+
+  @override
+  String get kCityToCityPayYouPayNow => 'Vous payez maintenant';
+
+  @override
+  String get kCityToCityPayHeldFromWallet => 'Bloqué sur GET.wallet';
+
+  @override
+  String kCityToCityTopUp(String amount) {
+    return 'Recharger $amount';
+  }
+
+  @override
+  String kCityToCityPayAmount(String amount) {
+    return 'Payer $amount';
+  }
+
+  @override
+  String kCityToCityAcceptAndHold(String amount) {
+    return 'Accepter et bloquer $amount';
+  }
+
+  @override
+  String kCityToCityDuesOne(String amount, String trips) {
+    return 'Inclut $amount de frais d’annulation que vous devez pour $trips.';
+  }
+
+  @override
+  String kCityToCityDuesMany(String amount, String trips) {
+    return 'Inclut $amount de frais d’annulation que vous devez pour $trips.';
+  }
+
+  @override
+  String kCityToCityCollectInCash(String amount) {
+    return 'encaisser $amount en espèces';
+  }
+
+  @override
+  String get kCityToCityDriverPaidHeld => 'Payé dans l’application, bloqué';
+
+  @override
+  String get kCityToCityDriverPaid => 'Payé dans l’application';
+
+  @override
+  String get kCityToCityDriverPaidRefunded =>
+      'Payé dans l’application, remboursé';
+
+  @override
+  String get kCityToCityDriverPaidAfter =>
+      'Dans l’application, payé après le trajet';
+
+  @override
+  String get kCityToCityDriverRiderPaysInApp =>
+      'le passager paie dans l’application';
+
+  @override
+  String get kCityToCityRiderInAppHeld => 'Dans l’application, bloqué';
+
+  @override
+  String get kCityToCityRiderInAppPaid => 'Dans l’application, payé';
+
+  @override
+  String get kCityToCityRiderInAppAfter =>
+      'Dans l’application, après le trajet';
+
+  @override
+  String kCityToCityAlsoCollect(String amount) {
+    return 'Encaissez aussi $amount que le passager doit pour un trajet annulé.';
+  }
+
+  @override
+  String get kCityToCityOwedFromTopup =>
+      'prélevés sur votre prochaine recharge';
+
+  @override
+  String get kCityToCityOwedNextInApp =>
+      'ajoutés à votre prochain paiement dans l’application';
+
+  @override
+  String get kCityToCityOwedNextCash =>
+      'encaissés par le chauffeur de votre prochain trajet en espèces';
+
+  @override
+  String kCityToCityOwedOtherwise(String ways) {
+    return 'Sinon, ils sont $ways.';
+  }
+
+  @override
+  String kCityToCityOwedOr(String first, String second) {
+    return '$first, ou $second';
+  }
+
+  @override
+  String get kCityToCityOwedBlock =>
+      'Vous pourrez réserver de nouveaux trajets City to City une fois les frais payés.';
+
+  @override
+  String get kDelPageRetention1 =>
+      'Lorsque votre compte est supprimé, il est fermé et masqué immédiatement : vous êtes déconnecté sur tous les appareils, personne ne peut s’y connecter ni le trouver par votre numéro de téléphone, les demandes de course en cours et les réservations à venir sont annulées, et votre numéro peut servir à un nouveau compte.';
+
+  @override
+  String kDelPageRetention2(String days) {
+    return 'Nous conservons ensuite le compte fermé pendant $days. Pendant cette période, nous conservons vos courses, reçus et paiements, vos historiques GET.wallet, GET.credit et GET.coin, les signalements de sécurité et les échanges avec l’assistance, avec les données personnelles qui s’y rattachent.';
+  }
+
+  @override
+  String get kDelPageRetention3 =>
+      'Nous les conservons parce que la loi nous oblige à garder les registres fiscaux et financiers, parce que nous devons pouvoir examiner les signalements de sécurité et les fraudes, et pour pouvoir régler les litiges sur les courses et les paiements.';
+
+  @override
+  String kDelPageRetention4(String days) {
+    return 'Après $days, vos données personnelles sont effacées de votre compte. Les historiques de courses et de paiements sont alors conservés uniquement sans votre nom ni votre numéro de téléphone. Les copies dans les dossiers d’assistance et les sauvegardes sont conservées en sécurité et ne servent à rien d’autre.';
+  }
+
+  @override
+  String get kDelPageOneDay => '1 jour';
+
+  @override
+  String kDelPageDays(int count) {
+    return '$count jours';
+  }
+
+  @override
+  String get kDelPageSignInStep1 =>
+      'Saisissez votre numéro de mobile et appuyez sur M’envoyer un code par SMS.';
+
+  @override
+  String get kDelPageSignInStep2 =>
+      'Saisissez le code à 6 chiffres que nous vous envoyons par SMS. Cela vous connecte.';
+
+  @override
+  String get kDelPageSignInStep3 =>
+      'Lisez ce qui se passe, puis appuyez sur Supprimer mon compte. Il est supprimé immédiatement.';
+
+  @override
+  String get kDelPagePhoneStep1 =>
+      'Saisissez le numéro de mobile de votre compte et appuyez sur M’envoyer un code par SMS.';
+
+  @override
+  String kDelPagePhoneStep2(int minutes) {
+    return 'Saisissez le code à 6 chiffres que nous vous envoyons par SMS (il est valable $minutes minutes).';
+  }
+
+  @override
+  String get kDelPagePhoneStepNow => 'Votre compte est supprimé immédiatement.';
+
+  @override
+  String kDelPagePhoneStepLater(String days) {
+    return 'Nous vous déconnectons sur tous les appareils et supprimons votre compte après $days. Si vous changez d’avis, il suffit de vous reconnecter à GET.ride avant cette date.';
+  }
+
+  @override
+  String get kDelPageDeleted1 =>
+      'Vous êtes déconnecté sur tous les appareils et ne pouvez plus vous connecter à ce compte.';
+
+  @override
+  String get kDelPageDeleted2 =>
+      'Votre numéro de téléphone est libéré. Une nouvelle inscription avec ce numéro crée un nouveau compte.';
+
+  @override
+  String get kDelPageDeleted3 =>
+      'Une demande de course qui cherche encore un chauffeur et vos courses programmées à venir sont annulées sans frais.';
+
+  @override
+  String get kDelPageDeleted4 =>
+      'Chauffeurs : vous êtes retiré de la carte, votre profil partenaire est fermé et les réservations que vous aviez acceptées passent à un autre chauffeur.';
+
+  @override
+  String get kDelPageDeleted5 =>
+      'Les jetons de notification de vos appareils sont supprimés.';
+
+  @override
+  String get kDelPageWiped1 =>
+      'Vos nom, e-mail, numéro d’identité, adresse, date de naissance, genre et nationalité.';
+
+  @override
+  String get kDelPageWiped2 =>
+      'Votre photo de profil, vos photos de pièce d’identité et votre PIN.';
+
+  @override
+  String get kDelPageWiped3 =>
+      'Les documents de partenaire (permis de conduire, permis, assurance, papiers du véhicule) et leurs fichiers.';
+
+  @override
+  String get kDelPageWiped4 =>
+      'Les contacts d’urgence, lieux enregistrés, chauffeurs favoris, codes QR personnels et notifications.';
+
+  @override
+  String get kDelPageWiped5 =>
+      'Votre historique de localisation et les enregistrements VoiceProtection.';
+
+  @override
+  String get kDelPageWiped6 =>
+      'Votre nom et votre numéro sur les courses passées et les signalements de sécurité. Ils affichent ensuite « Utilisateur supprimé ».';
+
+  @override
+  String get kDelPageKept1 =>
+      'Les courses et reçus (heures, lieux, tarifs) et les paiements : la loi sur la tenue des registres fiscaux et financiers l’exige. Votre nom et votre numéro sont retirés.';
+
+  @override
+  String get kDelPageKept2 =>
+      'Le registre GET.wallet, GET.credit et GET.coin, et toute somme qu’un partenaire doit encore : pour la même raison. Les soldes sont gelés lors de la suppression, alors utilisez-les ou réglez-les avant.';
+
+  @override
+  String get kDelPageKept3 =>
+      'Les notes et les échanges avec l’assistance, sans votre nom : pour régler les litiges et assurer la sécurité des passagers et des chauffeurs.';
+
+  @override
+  String get kDelPageKept4 =>
+      'Une trace de la suppression du compte, et de sa date : pour montrer que nous avons fait ce que vous avez demandé.';
+
+  @override
+  String get kDelPageDeletedTitle => 'Ce qui est supprimé immédiatement';
+
+  @override
+  String get kDelPageDeletedIntro => 'Lorsque votre compte est supprimé :';
+
+  @override
+  String kDelPageWipedTitle(String days) {
+    return 'Ce qui est effacé après $days';
+  }
+
+  @override
+  String kDelPageWipedIntro(String days) {
+    return 'D’ici là, le compte supprimé est conservé, gelé, afin que nous puissions répondre aux litiges et, si vous le demandez, transférer votre historique vers un nouveau compte. Après $days, notre équipe efface :';
+  }
+
+  @override
+  String get kDelPageKeptTitle => 'Ce que nous conservons et pourquoi';
+
+  @override
+  String get kDelPageHowLongTitle => 'Combien de temps';
+
+  @override
+  String kDelPageHowLongPhone(String wait) {
+    return 'Une demande par téléphone : $wait.';
+  }
+
+  @override
+  String get kDelPageNoWaiting => 'sans attente';
+
+  @override
+  String kDelPageToChangeMind(String days) {
+    return '$days pour changer d’avis';
+  }
+
+  @override
+  String kDelPageHowLongFrozen(String days) {
+    return 'Le compte supprimé, gelé : $days, puis les données personnelles sont effacées.';
+  }
+
+  @override
+  String get kDelPageHowLongLocation =>
+      'Historique de localisation : 90 jours maximum, que le compte soit supprimé ou non.';
+
+  @override
+  String get kDelPageHowLongNotifications =>
+      'Notifications : 90 jours maximum.';
+
+  @override
+  String kDelPageHowLongFinancial(String period) {
+    return 'Courses, paiements et registre du portefeuille anonymisés : $period.';
+  }
+
+  @override
+  String kDelPageHowLongSupport(String period) {
+    return 'Échanges avec l’assistance et enregistrements d’appels : $period.';
+  }
+
+  @override
+  String kDelPageHowLongBackups(String period) {
+    return 'Copies de sauvegarde : $period. Elles ne servent pas à restaurer le compte.';
+  }
+
+  @override
+  String get kDelPageFinancialPeriod =>
+      'conservés sans date de fin, sans votre nom ni votre numéro de téléphone';
+
+  @override
+  String get kDelPageNoEndDate => 'conservés sans date de fin';
+
+  @override
+  String get kDelPageWrongCode =>
+      'Ce code est erroné ou a expiré. Vérifiez-le, ou demandez-en un nouveau.';
+
+  @override
+  String get kDelPageSendFailed =>
+      'Impossible d’envoyer votre demande. Veuillez réessayer.';
+
+  @override
+  String kDelPageCodeSent(String phone) {
+    return 'Si $phone a un compte GET.ride, nous lui avons envoyé un code à 6 chiffres par SMS. Pas de SMS après une minute ? Vérifiez le numéro, ou demandez un nouveau code.';
+  }
+
+  @override
+  String kRemoteActionTapToConfirm(String prompt) {
+    return '$prompt. Appuyez pour confirmer';
+  }
+
+  @override
+  String get kRemoteActionConfirm => 'Confirmer';
+
+  @override
+  String get kSavedPlaceHome => 'Domicile';
+
+  @override
+  String get kSavedPlaceWork => 'Travail';
 }

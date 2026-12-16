@@ -122,7 +122,7 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get gigDelWaitingSec => 'በመነሻ ወይም በማውረጃ ቦታ መጠበቅ';
+  String get gigDelWaitingSec => 'በመቀበያ ወይም በማውረጃ ቦታ መጠበቅ';
 
   @override
   String get gigDelOwnWait => 'የራሴ የመጠበቂያ ክፍያ';
@@ -341,7 +341,7 @@ class AppLocalizationsAm extends AppLocalizations {
       'ስሙን ያስገቡ። በWhatsApp ወይም በSMS ሊንክ ይደርሰዋል።';
 
   @override
-  String get gigDelPickup => 'መነሻ';
+  String get gigDelPickup => 'መቀበያ';
 
   @override
   String get gigDelWhereNow => 'አሁን ያሉበት';
@@ -350,7 +350,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get gigDelAnotherPlace => 'ሌላ ቦታ';
 
   @override
-  String get gigDelPickupLocation => 'የመነሻ ቦታ';
+  String get gigDelPickupLocation => 'የመቀበያ ቦታ';
 
   @override
   String get gigDelChange => 'ቀይር';
@@ -413,7 +413,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String gigDelWaitNote(String free, String perMin) {
-    return 'በመነሻ ወይም በማውረጃ ከ$free ደቂቃ በላይ መጠበቅ በደቂቃ $perMin ነው።';
+    return 'በመቀበያ ወይም በማውረጃ ከ$free ደቂቃ በላይ መጠበቅ በደቂቃ $perMin ነው።';
   }
 
   @override
@@ -442,7 +442,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get gigDelSenderDeposit => 'የላኪው ተቀማጭ';
 
   @override
-  String get gigDelCollectCash => 'ከመሄድዎ በፊት በመነሻ ጥሬ ገንዘቡን ይሰብስቡ።';
+  String get gigDelCollectCash => 'ከመሄድዎ በፊት በመቀበያ ጥሬ ገንዘቡን ይሰብስቡ።';
 
   @override
   String get gigDelLinkNote => 'ከመውሰድዎ በፊት ላኪው በካርድ፣ FPX ወይም DuitNow ይከፍላል።';
@@ -520,7 +520,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get gigDelYouDeclined => 'ይህን ማድረስ ውድቅ አድርገዋል። ምንም አልተከፈለም።';
 
   @override
-  String get gigDelRequestEnded => 'ይህ ጥያቄ አብቅቷል። አሽከርካሪው እንደገና እንዲልከው ይጠይቁ።';
+  String get gigDelRequestEnded => 'ይህ ጥያቄ አብቅቷል። ሹፌሩ እንደገና እንዲልከው ይጠይቁ።';
 
   @override
   String get gigDelReadChoose => 'ያንብቡት እና ይምረጡ።';
@@ -531,10 +531,10 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get gigDelYourDriverLower => 'አሽከርካሪዎ';
+  String get gigDelYourDriverLower => 'ሹፌርዎ';
 
   @override
-  String get gigDelYourDriver => 'አሽከርካሪዎ';
+  String get gigDelYourDriver => 'ሹፌርዎ';
 
   @override
   String gigDelToRecipient(String name) {
@@ -555,11 +555,11 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String gigDelFamilyLabel(String module) {
-    return '$module · ቤተሰብ';
+    return '$module · Family';
   }
 
   @override
-  String get gigDelPaidByFamilyHost => 'በቤተሰብ አስተናጋጅዎ የተከፈለ';
+  String get gigDelPaidByFamilyHost => 'በFamily አስተናጋጅዎ የተከፈለ';
 
   @override
   String gigDelCodTitle(String amount) {
@@ -578,7 +578,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String gigDelCoveredBody(String value) {
-    return 'እቃው በአሽከርካሪው እጅ እያለ ከጠፋ ወይም ከተበላሸ። የተገለጸ ዋጋ $value።';
+    return 'እቃው በሹፌሩ እጅ እያለ ከጠፋ ወይም ከተበላሸ። የተገለጸ ዋጋ $value።';
   }
 
   @override
@@ -604,7 +604,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get gigDelYourDelivery => 'የእርስዎ ማድረስ';
 
   @override
-  String get gigDelShownOnDriverPhone => 'በአሽከርካሪው ስልክ ላይ ለላኪው የታየ';
+  String get gigDelShownOnDriverPhone => 'በሹፌሩ ስልክ ላይ ለላኪው የታየ';
 
   @override
   String get gigDelDeclined => 'ውድቅ ተደርጓል';
@@ -622,7 +622,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get gigDelDeliveryDone => 'ማድረስ ተጠናቋል';
 
   @override
-  String get gigDelDriverDidntTake => 'አሽከርካሪው እቃውን አልወሰደም';
+  String get gigDelDriverDidntTake => 'ሹፌሩ እቃውን አልወሰደም';
 
   @override
   String get gigDelCancelled => 'ማድረስ ተሰርዟል';
@@ -631,7 +631,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get gigDelBeingPickedUp => 'ጥቅልዎ እየተወሰደ ነው';
 
   @override
-  String get gigDelWaitingPickup => 'መነሻውን በመጠበቅ ላይ';
+  String get gigDelWaitingPickup => 'መቀበያውን በመጠበቅ ላይ';
 
   @override
   String get gigDelOnTheWay => 'ጥቅልዎ በመንገድ ላይ ነው';
@@ -656,7 +656,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String gigDelPayBeforePickup(String amount) {
-    return 'ከመነሻው በፊት $amount ይክፈሉ';
+    return 'ከመቀበያው በፊት $amount ይክፈሉ';
   }
 
   @override
@@ -669,7 +669,7 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get gigDelYourCode => 'የማድረሻ ኮድዎ። ጥቅሉ እጅዎ ሲገባ ብቻ ለአሽከርካሪው ይስጡት።';
+  String get gigDelYourCode => 'የማድረሻ ኮድዎ። ጥቅሉ እጅዎ ሲገባ ብቻ ለሹፌሩ ይስጡት።';
 
   @override
   String gigDelPayOnDelivery(String amount) {
@@ -693,7 +693,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String gigDelPayDoorBody(String parts) {
-    return '$parts። ለአሽከርካሪው በጥሬ ገንዘብ፣ ወይም በርዎ ላይ ሲደርሱ እዚህ ይክፈሉ።';
+    return '$parts። ለሹፌሩ በጥሬ ገንዘብ፣ ወይም በርዎ ላይ ሲደርሱ እዚህ ይክፈሉ።';
   }
 
   @override
@@ -705,7 +705,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get gigDelPhotoSavedTail => '። ፎቶ ከማድረሱ ጋር ተቀምጧል።';
 
   @override
-  String get gigDelAtDoor => 'አሽከርካሪው በበሩ ላይ ነው';
+  String get gigDelAtDoor => 'ሹፌሩ በበሩ ላይ ነው';
 
   @override
   String get gigDelComingBack => 'ወደ ላኪው በመመለስ ላይ';
@@ -750,14 +750,14 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get gigDelDriverConfirmedToo => 'አሽከርካሪውም አረጋግጧል።';
+  String get gigDelDriverConfirmedToo => 'ሹፌሩም አረጋግጧል።';
 
   @override
-  String get gigDelWaitingDriverConfirm => 'አሽከርካሪው እንዲያረጋግጥ በመጠበቅ ላይ።';
+  String get gigDelWaitingDriverConfirm => 'ሹፌሩ እንዲያረጋግጥ በመጠበቅ ላይ።';
 
   @override
   String gigDelIPaidCash(String amount) {
-    return 'ለአሽከርካሪው $amount በጥሬ ገንዘብ ከፍያለሁ';
+    return 'ለሹፌሩ $amount በጥሬ ገንዘብ ከፍያለሁ';
   }
 
   @override
@@ -797,8 +797,7 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get gigDelYourReturnCode =>
-      'የመመለሻ ኮድዎ። ጥቅሉ ወደ እጅዎ ሲመለስ ብቻ ለአሽከርካሪው ይስጡት።';
+  String get gigDelYourReturnCode => 'የመመለሻ ኮድዎ። ጥቅሉ ወደ እጅዎ ሲመለስ ብቻ ለሹፌሩ ይስጡት።';
 
   @override
   String gigDelIllBeAt(String place) {
@@ -806,7 +805,7 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get gigDelIllBeAtSub => 'አሽከርካሪው በቀጥታ ይመልሰዋል። ከመነሻ ፎቶዎቹ ጋር አመሳክረዋለሁ።';
+  String get gigDelIllBeAtSub => 'ሹፌሩ በቀጥታ ይመልሰዋል። ከመቀበያ ፎቶዎቹ ጋር አመሳክረዋለሁ።';
 
   @override
   String gigDelAckPay(String amount) {
@@ -823,7 +822,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get gigDelAcknowledged => 'ተረጋግጧል';
 
   @override
-  String get gigDelDriverBringsBack => 'አሽከርካሪው ወደ እርስዎ ይመልሰዋል።';
+  String get gigDelDriverBringsBack => 'ሹፌሩ ወደ እርስዎ ይመልሰዋል።';
 
   @override
   String get gigDelCouldntLoad => 'ማድረሱን መጫን አልተቻለም';
@@ -910,11 +909,11 @@ class AppLocalizationsAm extends AppLocalizations {
   String get gigDelPickUpParcel => 'ጥቅሉን ይውሰዱ';
 
   @override
-  String get gigDelArrivedPickup => 'መነሻው ደርሻለሁ';
+  String get gigDelArrivedPickup => 'መቀበያው ደርሻለሁ';
 
   @override
   String gigDelPickupPhotos(String n, String need) {
-    return 'በመነሻ ፎቶዎች · $n ከ$need';
+    return 'በመቀበያ ፎቶዎች · $n ከ$need';
   }
 
   @override
@@ -954,7 +953,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get gigDelChargedBusiness => 'ወደ የንግድ መለያው ተከፍሏል';
 
   @override
-  String get gigDelPaidByFamily => 'በቤተሰብ ተከፍሏል';
+  String get gigDelPaidByFamily => 'በFamily ተከፍሏል';
 
   @override
   String get gigDelPaidWallet => 'በGET.wallet ተከፍሏል';
@@ -1191,11 +1190,11 @@ class AppLocalizationsAm extends AppLocalizations {
   String get gigDelPayNowLink => 'አሁን በሊንክ ይክፈሉ';
 
   @override
-  String get gigDelCashToDriver => 'ለአሽከርካሪው በጥሬ ገንዘብ';
+  String get gigDelCashToDriver => 'ለሹፌሩ በጥሬ ገንዘብ';
 
   @override
   String get gigDelCashNote =>
-      'ጥሬ ገንዘቡን ለአሽከርካሪው ይስጡ። አሽከርካሪው በመተግበሪያው ያረጋግጣል፣ እርስዎም በሊንክዎ ያረጋግጣሉ፤ በዚህም በሁለቱም በኩል መዝገብ ይኖራል።';
+      'ጥሬ ገንዘቡን ለሹፌሩ ይስጡ። ሹፌሩ በመተግበሪያው ያረጋግጣል፣ እርስዎም በሊንክዎ ያረጋግጣሉ፤ በዚህም በሁለቱም በኩል መዝገብ ይኖራል።';
 
   @override
   String gigDelImSendingBack(String sender) {
@@ -1297,7 +1296,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get gigSetBusyWeekend => 'ቅዳሜና እሁድ (%)';
 
   @override
-  String get gigSetWaitFree => 'በመነሻ ነፃ (ደቂቃ)';
+  String get gigSetWaitFree => 'በመሳፈሪያ ነፃ (ደቂቃ)';
 
   @override
   String get gigSetWaitPerMin => 'ከዚያ በደቂቃ (RM)';
@@ -1348,26 +1347,26 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get gigSetApproach => 'ወደ መነሻው መምጣት';
+  String get gigSetApproach => 'ወደ መሳፈሪያው መምጣት';
 
   @override
-  String get gigSetApproachOff => 'get.ride እዚህ ወደ መነሻው ለመምጣት ክፍያ አይፈቅድም።';
+  String get gigSetApproachOff => 'get.ride እዚህ ወደ መሳፈሪያው ለመምጣት ክፍያ አይፈቅድም።';
 
   @override
   String get gigSetApproachIntro =>
-      'መነሻው እርስዎ ባሉበት ካልሆነ ወደዚያ ለመንዳት ማስከፈል ይችላሉ።';
+      'መሳፈሪያው እርስዎ ባሉበት ካልሆነ ወደዚያ ለመንዳት ማስከፈል ይችላሉ።';
 
   @override
   String get gigSetApproachNone => 'ክፍያ የለም';
 
   @override
-  String get gigSetApproachNoneSub => 'ወደ መነሻው በነፃ ይንዱ';
+  String get gigSetApproachNoneSub => 'ወደ መሳፈሪያው በነፃ ይንዱ';
 
   @override
   String get gigSetApproachPerKm => 'በኪሜ';
 
   @override
-  String get gigSetApproachPerKmSub => 'ወደ መነሻው ለሚነዱት እያንዳንዱ ኪሜ ዋጋ';
+  String get gigSetApproachPerKmSub => 'ወደ መሳፈሪያው ለሚነዱት እያንዳንዱ ኪሜ ዋጋ';
 
   @override
   String get gigSetApproachFixed => 'ቋሚ መጠን';
@@ -1459,7 +1458,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get gigSetFeesWhoBody =>
-      'በመተግበሪያው የሚከፍሉ የተመዘገቡ ተሳፋሪዎች ብቻ (GET.wallet፣ ቤተሰብ ወይም ንግድ)። መተግበሪያው የሌላቸው ወይም በጥሬ ገንዘብ ወይም በሊንክ የሚከፍሉ ተሳፋሪዎች ከኋላ ሊከፍሉ አይችሉም፤ ስለዚህ የስረዛ ወይም ያለመገኘት ክፍያ አይጣልባቸውም።';
+      'በመተግበሪያው የሚከፍሉ የተመዘገቡ ተሳፋሪዎች ብቻ (GET.wallet፣ Family ወይም ንግድ)። መተግበሪያው የሌላቸው ወይም በጥሬ ገንዘብ ወይም በሊንክ የሚከፍሉ ተሳፋሪዎች ከኋላ ሊከፍሉ አይችሉም፤ ስለዚህ የስረዛ ወይም ያለመገኘት ክፍያ አይጣልባቸውም።';
 
   @override
   String get gigSetBlocked => 'የታገዱ ቁጥሮች';
@@ -1576,7 +1575,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get gigSetSearchPlaceSub => 'ለምሳሌ፣ ተሳፋሪውን በገበያ አዳራሽ መግቢያ ላይ መገናኘት';
 
   @override
-  String get gigSetPickupLocation => 'የመነሻ ቦታ';
+  String get gigSetPickupLocation => 'የመሳፈሪያ ቦታ';
 
   @override
   String get gigSetWhereTo => 'ወዴት?';
@@ -1585,7 +1584,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get gigSetAddAStop => 'ማቆሚያ አክል';
 
   @override
-  String get gigSetAsDirected => 'ማውረጃ የለም · እንደታዘዘው';
+  String get gigSetAsDirected => 'መውረጃ የለም · እንደታዘዘው';
 
   @override
   String get gigSetDemoPassenger => 'የmyGiG ተሳፋሪ';
@@ -1608,22 +1607,22 @@ class AppLocalizationsAm extends AppLocalizations {
   String get gigSetFindingYou => 'ያሉበትን በመፈለግ ላይ…';
 
   @override
-  String get gigSetPickupHere => 'መነሻ · የአሁኑ አካባቢዎ';
+  String get gigSetPickupHere => 'መሳፈሪያ · የአሁኑ አካባቢዎ';
 
   @override
-  String get gigSetPickup => 'መነሻ';
+  String get gigSetPickup => 'መሳፈሪያ';
 
   @override
-  String get gigSetChangePickup => 'መነሻውን ቀይር';
+  String get gigSetChangePickup => 'መሳፈሪያውን ቀይር';
 
   @override
   String gigSetNoPickupsAt(String place) {
-    return 'በ$place የmyGiG መነሻዎች የሉም';
+    return 'በ$place የmyGiG መሳፈሪያዎች የሉም';
   }
 
   @override
   String gigSetNoDropsAt(String place) {
-    return 'በ$place የmyGiG ማውረጃዎች የሉም';
+    return 'በ$place የmyGiG መውረጃዎች የሉም';
   }
 
   @override
@@ -1645,10 +1644,10 @@ class AppLocalizationsAm extends AppLocalizations {
   String get gigSetDirectedSub => 'ተሳፋሪው የት እንደሚሄዱ ይነግርዎታል';
 
   @override
-  String get gigSetDropOff => 'ማውረጃ';
+  String get gigSetDropOff => 'መውረጃ';
 
   @override
-  String get gigSetChangeDrop => 'ማውረጃውን ቀይር';
+  String get gigSetChangeDrop => 'መውረጃውን ቀይር';
 
   @override
   String get gigSetAddStop => 'ማቆሚያ አክል';
@@ -1662,7 +1661,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get gigSetRoundTrip => 'ደርሶ መልስ';
 
   @override
-  String get gigSetRoundTripSub => 'መጨረሻ ላይ ወደ መነሻው ይመለሱ';
+  String get gigSetRoundTripSub => 'መጨረሻ ላይ ወደ መሳፈሪያው ይመለሱ';
 
   @override
   String gigSetLongRound(String min) {
@@ -1708,7 +1707,7 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get gigSetChargeApproach => 'ወደ መነሻው ለመምጣት ያስከፍሉ';
+  String get gigSetChargeApproach => 'ወደ መሳፈሪያው ለመምጣት ያስከፍሉ';
 
   @override
   String gigSetApproachLine(String km, String amount) {
@@ -1773,7 +1772,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String gigSetFamilyBody(String name, String left) {
-    return 'ከ$name GET.wallet፣ በተሳፋሪው የቤተሰብ ገደብ ውስጥ$left። በመተግበሪያው ይቀበላሉ።';
+    return 'ከ$name GET.wallet፣ በተሳፋሪው የFamily ገደብ ውስጥ$left። በመተግበሪያው ይቀበላሉ።';
   }
 
   @override
@@ -1970,7 +1969,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String gigSetTermsStart(String amount) {
-    return 'አሽከርካሪዎ ሲጀምር $amount ይከፈላል።';
+    return 'ሹፌርዎ ሲጀምር $amount ይከፈላል።';
   }
 
   @override
@@ -1988,7 +1987,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get gigSetNotOfferedTitle => 'myGiG እዚህ አይቀርብም';
 
   @override
-  String get gigSetNotOfferedBody => 'myGiG እዚህ ለአጋር አገልግሎት አይነትዎ አይቀርብም።';
+  String get gigSetNotOfferedBody => 'myGiG እዚህ ለPartner Service አይነትዎ አይቀርብም።';
 
   @override
   String get gigSetSheetIntro => 'ተሳፋሪ አስቁሞዎታል። የget.ride መተግበሪያ ይዘዋል?';
@@ -2190,7 +2189,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get gigSetNotNow => 'አሁን አይደለም';
 
   @override
-  String get gigTripYourDriver => 'አሽከርካሪዎ';
+  String get gigTripYourDriver => 'ሹፌርዎ';
 
   @override
   String gigTripFrom(String place) {
@@ -2208,10 +2207,10 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get gigTripThePickup => 'መነሻው';
+  String get gigTripThePickup => 'መሳፈሪያው';
 
   @override
-  String get gigTripTheDropOff => 'ማውረጃው';
+  String get gigTripTheDropOff => 'መውረጃው';
 
   @override
   String get gigTripDecline => 'ውድቅ አድርግ';
@@ -2247,7 +2246,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String gigTripKeptForDriver(String amount) {
-    return 'የከፈሉት $amount ለአሽከርካሪው ይያዛል፤ ቀሪው ይመለሳል።';
+    return 'የከፈሉት $amount ለሹፌሩ ይያዛል፤ ቀሪው ይመለሳል።';
   }
 
   @override
@@ -2255,27 +2254,26 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get gigTripRequestEndedAskAgain =>
-      'ይህ ጥያቄ አብቅቷል። አሽከርካሪው እንደገና እንዲልከው ይጠይቁ።';
+      'ይህ ጥያቄ አብቅቷል። ሹፌሩ እንደገና እንዲልከው ይጠይቁ።';
 
   @override
   String get gigTripYourTrip => 'ጉዞዎ';
 
   @override
-  String get gigTripDriverChanged => 'አሽከርካሪ ተቀይሯል';
+  String get gigTripDriverChanged => 'ሹፌር ተቀይሯል';
 
   @override
-  String get gigTripDriverKept => 'አሽከርካሪው ቀርቷል';
+  String get gigTripDriverKept => 'ሹፌሩ ቀርቷል';
 
   @override
   String get gigTripRideCancelled => 'ጉዞ ተሰርዟል';
 
   @override
   String get gigTripNewDriverOnWay =>
-      'አዲሱ አሽከርካሪዎ በመንገድ ላይ ነው። ከመግባትዎ በፊት ሰሌዳውን ያረጋግጡ።';
+      'አዲሱ ሹፌርዎ በመንገድ ላይ ነው። ከመግባትዎ በፊት ሰሌዳውን ያረጋግጡ።';
 
   @override
-  String get gigTripFirstDriverKeeps =>
-      'የመጀመሪያው አሽከርካሪዎ ጉዞዎን ይቀጥላል። ምንም አልተቀየረም።';
+  String get gigTripFirstDriverKeeps => 'የመጀመሪያው ሹፌርዎ ጉዞዎን ይቀጥላል። ምንም አልተቀየረም።';
 
   @override
   String get gigTripCancelledNoCharge =>
@@ -2347,7 +2345,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get gigTripDeclined => 'ውድቅ ተደርጓል';
 
   @override
-  String get gigTripDriverCarriesOn => 'አሽከርካሪዎ በተቀበሉት መንገድ ይቀጥላል።';
+  String get gigTripDriverCarriesOn => 'ሹፌርዎ በተቀበሉት መንገድ ይቀጥላል።';
 
   @override
   String get gigTripRideNotBooked => 'ጉዞው አልተያዘም። ምንም አልተከፈለም።';
@@ -2369,15 +2367,15 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get gigTripPriceHigherDecline =>
-      'የዚህ አሽከርካሪ ዋጋ ከፍ ያለ ነው። ውድቅ አድርገው በመተግበሪያው መያዝ ይችላሉ።';
+      'የዚህ ሹፌር ዋጋ ከፍ ያለ ነው። ውድቅ አድርገው በመተግበሪያው መያዝ ይችላሉ።';
 
   @override
   String gigTripModuleFamily(String module) {
-    return '$module · ቤተሰብ';
+    return '$module · Family';
   }
 
   @override
-  String get gigTripPaidByFamilyHost => 'በቤተሰብ አስተናጋጅዎ የተከፈለ';
+  String get gigTripPaidByFamilyHost => 'በFamily አስተናጋጅዎ የተከፈለ';
 
   @override
   String gigTripOfferTerms(String passengers, String bags, String pay) {
@@ -2412,7 +2410,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String gigTripCancelFeeCharged(String min, String amount, String pay) {
-    return 'ከ$min ደቂቃ በፊት ተቀብለዋል፣ አሽከርካሪዎም በመንገድ ላይ ነው፤ ስለዚህ $amount የስረዛ ክፍያ ከ$pay ይከፈላል።';
+    return 'ከ$min ደቂቃ በፊት ተቀብለዋል፣ ሹፌርዎም በመንገድ ላይ ነው፤ ስለዚህ $amount የስረዛ ክፍያ ከ$pay ይከፈላል።';
   }
 
   @override
@@ -2436,7 +2434,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String gigTripDriverComing(String name) {
-    return '$name ወደ መነሻው እየመጣ ነው';
+    return '$name ወደ መሳፈሪያው እየመጣ ነው';
   }
 
   @override
@@ -2449,7 +2447,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String gigTripUsualPriceLink(String amount) {
-    return 'የተለመደው የመተግበሪያ ዋጋ ወደ $amount ገደማ። የዚህ አሽከርካሪ ዋጋ ከፍ ያለ ነው። ውድቅ አድርገው በget.ride መተግበሪያ መያዝ ይችላሉ።';
+    return 'የተለመደው የመተግበሪያ ዋጋ ወደ $amount ገደማ። የዚህ ሹፌር ዋጋ ከፍ ያለ ነው። ውድቅ አድርገው በget.ride መተግበሪያ መያዝ ይችላሉ።';
   }
 
   @override
@@ -2466,7 +2464,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get gigTripYouDeclinedTrip => 'ይህን ጉዞ ውድቅ አድርገዋል። ምንም አልተያዘም።';
 
   @override
-  String get gigTripDriverCancelledRequest => 'አሽከርካሪው ይህን ጥያቄ ሰርዟል።';
+  String get gigTripDriverCancelledRequest => 'ሹፌሩ ይህን ጥያቄ ሰርዟል።';
 
   @override
   String get gigTripSeeTrip => 'ጉዞውን ይመልከቱ';
@@ -2476,7 +2474,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String gigTripDriverSendsLinkBefore(String amount) {
-    return 'አሽከርካሪዎ ከጉዞው በፊት $amount ለመክፈል ሊንክ ይልክልዎታል። ወይም በጥሬ ገንዘብ ይክፈሏቸው።';
+    return 'ሹፌርዎ ከጉዞው በፊት $amount ለመክፈል ሊንክ ይልክልዎታል። ወይም በጥሬ ገንዘብ ይክፈሏቸው።';
   }
 
   @override
@@ -2510,7 +2508,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String gigTripDriverSendsLink(String amount) {
-    return 'አሽከርካሪዎ $amount ለመክፈል ሊንክ ይልክልዎታል።';
+    return 'ሹፌርዎ $amount ለመክፈል ሊንክ ይልክልዎታል።';
   }
 
   @override
@@ -2524,17 +2522,17 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get gigTripReassignIntro =>
-      'ዋጋው፣ ጉዞው እና ክፍያው እንዳሉ ይቆያሉ። አዲሱ አሽከርካሪ መጀመሪያ ይቀበላል፣ ከዚያ ምንም ከመቀየሩ በፊት ተሳፋሪው አዲሱን አሽከርካሪ ማረጋገጥ አለበት።';
+      'ዋጋው፣ ጉዞው እና ክፍያው እንዳሉ ይቆያሉ። አዲሱ ሹፌር መጀመሪያ ይቀበላል፣ ከዚያ ምንም ከመቀየሩ በፊት ተሳፋሪው አዲሱን ሹፌር ማረጋገጥ አለበት።';
 
   @override
   String get gigTripWhy => 'ምክንያት';
 
   @override
-  String get gigTripNearbyDrivers => 'በአቅራቢያ myGiG ያላቸው አሽከርካሪዎች';
+  String get gigTripNearbyDrivers => 'በአቅራቢያ myGiG ያላቸው ሹፌሮች';
 
   @override
   String gigTripNoDriversNear(String km) {
-    return 'አሁን በ$km ኪሜ ውስጥ የmyGiG አሽከርካሪዎች የሉም። ከታች የአሽከርካሪ ኮድ ያስገቡ።';
+    return 'አሁን በ$km ኪሜ ውስጥ የmyGiG ሹፌሮች የሉም። ከታች የሹፌር ኮድ ያስገቡ።';
   }
 
   @override
@@ -2543,14 +2541,14 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get gigTripEnterDriverCode => 'ወይም የአሽከርካሪ ኮድ ያስገቡ';
+  String get gigTripEnterDriverCode => 'ወይም የሹፌር ኮድ ያስገቡ';
 
   @override
   String get gigTripCodeHint => 'የMy Ride ኮድ ወይም GET.me QR';
 
   @override
   String get gigTripNoPhoneConfirmHere =>
-      'ይህ ተሳፋሪ ስልክ አልሰጠም፤ ስለዚህ አዲሱን አሽከርካሪ በእርስዎ ስልክ ያረጋግጣሉ።';
+      'ይህ ተሳፋሪ ስልክ አልሰጠም፤ ስለዚህ አዲሱን ሹፌር በእርስዎ ስልክ ያረጋግጣሉ።';
 
   @override
   String gigTripAnswerWithin(String min, String outcome) {
@@ -2570,7 +2568,7 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get gigTripSendToNewDriver => 'ወደ አዲሱ አሽከርካሪ ላክ';
+  String get gigTripSendToNewDriver => 'ወደ አዲሱ ሹፌር ላክ';
 
   @override
   String get gigTripPassengerTextedLink => 'ለተሳፋሪው አዲስ ሊንክ በጽሑፍ መልእክት ተልኳል።';
@@ -2688,7 +2686,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get gigTripAcceptRide => 'ጉዞውን ተቀበል';
 
   @override
-  String get gigTripDriverChanging => 'አሽከርካሪዎ እየተቀየረ ነው';
+  String get gigTripDriverChanging => 'ሹፌርዎ እየተቀየረ ነው';
 
   @override
   String gigTripCantTake(String from, String reason, String to) {
@@ -2699,7 +2697,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get gigTripMeetsToSwap => 'መኪና ለመቀየር በመንገድ ላይ ያገኝዎታል';
 
   @override
-  String get gigTripComingToPickup => 'ወደ መነሻዎ እየመጣ ነው';
+  String get gigTripComingToPickup => 'ወደ መሳፈሪያዎ እየመጣ ነው';
 
   @override
   String gigTripPicksYouUp(String when) {
@@ -2713,7 +2711,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String gigTripUnderstandDriver(String name) {
-    return 'አሽከርካሪዬ አሁን $name መሆኑን ተረድቻለሁ';
+    return 'ሹፌሬ አሁን $name መሆኑን ተረድቻለሁ';
   }
 
   @override
@@ -2736,7 +2734,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String gigTripConfirmAsDriver(String name) {
-    return '$nameን አሽከርካሪዬ አድርጌ አረጋግጣለሁ';
+    return '$nameን ሹፌሬ አድርጌ አረጋግጣለሁ';
   }
 
   @override
@@ -2752,23 +2750,23 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String gigTripDriverIsNow(String name) {
-    return 'አሽከርካሪዎ አሁን $name ነው።';
+    return 'ሹፌርዎ አሁን $name ነው።';
   }
 
   @override
   String get gigTripRideCancelledNoCharge => 'ጉዞዎ ያለክፍያ ተሰርዟል።';
 
   @override
-  String get gigTripDriverKeepsRide => 'አሽከርካሪዎ ጉዞዎን ይቀጥላል። ምንም አልተቀየረም።';
+  String get gigTripDriverKeepsRide => 'ሹፌርዎ ጉዞዎን ይቀጥላል። ምንም አልተቀየረም።';
 
   @override
   String gigTripDriverChangingTo(String name) {
-    return 'አሽከርካሪዎ ወደ $name እየተቀየረ ነው';
+    return 'ሹፌርዎ ወደ $name እየተቀየረ ነው';
   }
 
   @override
   String gigTripConfirmKeepOrCancel(String name) {
-    return 'አዲሱን አሽከርካሪ ያረጋግጡ፣ $nameን ያቆዩ፣ ወይም በነፃ ይሰርዙ።';
+    return 'አዲሱን ሹፌር ያረጋግጡ፣ $nameን ያቆዩ፣ ወይም በነፃ ይሰርዙ።';
   }
 
   @override
@@ -2802,7 +2800,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String gigTripInFavourites(String name) {
-    return '$name በተወዳጅ አሽከርካሪዎችዎ ውስጥ አለ። ከMy Ride እንደገና ይያዙት።';
+    return '$name በተወዳጅ ሹፌሮችዎ ውስጥ አለ። ከMy Ride እንደገና ይያዙት።';
   }
 
   @override
@@ -2838,7 +2836,7 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get gigTripPaidFamily => 'ከቤተሰብዎ GET.wallet ተከፍሏል።';
+  String get gigTripPaidFamily => 'ከFamilyዎ GET.wallet ተከፍሏል።';
 
   @override
   String get gigTripChargedBusinessDot => 'ወደ የንግድ መለያው ተከፍሏል።';
@@ -3089,7 +3087,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String gigTripPastFreeCancel(String amount) {
-    return 'የነፃ ስረዛ ጊዜው አልፏል፤ ስለዚህ ለአሽከርካሪው $amount የስረዛ ክፍያ ከGET.walletዎ ይከፈላል።';
+    return 'የነፃ ስረዛ ጊዜው አልፏል፤ ስለዚህ ለሹፌሩ $amount የስረዛ ክፍያ ከGET.walletዎ ይከፈላል።';
   }
 
   @override
@@ -3250,16 +3248,17 @@ class AppLocalizationsAm extends AppLocalizations {
   String get gigTripPaidCashBefore => 'ከመጨረሻው በፊት በጥሬ ገንዘብ ተከፍሏል';
 
   @override
-  String get gigTripPaidByFamilyWallet => 'በቤተሰብ አስተናጋጁ GET.wallet ተከፍሏል';
+  String get gigTripPaidByFamilyWallet => 'በFamily አስተናጋጁ GET.wallet ተከፍሏል';
 
   @override
-  String get gigTripFamilyPays => 'ቤተሰብ ይህን ጉዞ ይከፍላል';
+  String get gigTripFamilyPays => 'Family ይህን ጉዞ ይከፍላል';
 
   @override
-  String get gigTripFamilyNothing => 'ቤተሰብ · የሚሰበሰብ የለም';
+  String get gigTripFamilyNothing => 'Family · የሚሰበሰብ የለም';
 
   @override
-  String get gigTripFamilyCantCover => 'ቤተሰብ መሸፈን ካልቻለ ተሳፋሪው በመተግበሪያቸው ይከፍላሉ።';
+  String get gigTripFamilyCantCover =>
+      'Family መሸፈን ካልቻለ ተሳፋሪው በመተግበሪያቸው ይከፍላሉ።';
 
   @override
   String get gigTripChargedBusiness => 'ወደ የንግድ መለያው ተከፍሏል';
@@ -3302,7 +3301,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String gigTripReceivedApproach(String amount) {
-    return 'ወደ መነሻው ለመምጣት $amount ተቀብያለሁ';
+    return 'ወደ መሳፈሪያው ለመምጣት $amount ተቀብያለሁ';
   }
 
   @override
@@ -3349,10 +3348,10 @@ class AppLocalizationsAm extends AppLocalizations {
   String get gigTripTheyOpenLink => 'ሊንኩን ይከፍታሉ፣ ጉዞውን ያያሉ፣ ዋጋውንም ይቀበላሉ።';
 
   @override
-  String get gigTripPickup => 'መነሻ';
+  String get gigTripPickup => 'መሳፈሪያ';
 
   @override
-  String get gigTripDropOff => 'ማውረጃ';
+  String get gigTripDropOff => 'መውረጃ';
 
   @override
   String get gigTripNotAcceptedInTime =>
@@ -3385,7 +3384,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String gigTripUsualPriceHere(String amount) {
-    return 'የተለመደው የመተግበሪያ ዋጋ ወደ $amount ገደማ። የዚህ አሽከርካሪ ዋጋ ከፍ ያለ ነው። ውድቅ አድርገው በመተግበሪያው መያዝ ይችላሉ።';
+    return 'የተለመደው የመተግበሪያ ዋጋ ወደ $amount ገደማ። የዚህ ሹፌር ዋጋ ከፍ ያለ ነው። ውድቅ አድርገው በመተግበሪያው መያዝ ይችላሉ።';
   }
 
   @override
@@ -3702,7 +3701,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get apprNoPartnersPendingUpload => 'መጫን የሚጠበቅበት ሰነድ ያለው አጋር የለም።';
 
   @override
-  String get apprPuPartnersHeader => 'አቅራቢዎች · አጋሮች · አሽከርካሪዎች';
+  String get apprPuPartnersHeader => 'አቅራቢዎች · አጋሮች · ሹፌሮች';
 
   @override
   String get apprPuUsersHeader => 'ተጠቃሚዎች';
@@ -4305,7 +4304,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get apprEnableCourier => 'ኩሪየርን አንቃ';
 
   @override
-  String get apprDriverNo => 'የአሽከርካሪ ቁ.';
+  String get apprDriverNo => 'የሹፌር ቁ.';
 
   @override
   String get apprMobile => 'ሞባይል';
@@ -4411,7 +4410,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get apprAllTime => 'ሁሉም ጊዜ';
 
   @override
-  String get apprDriverStatistics => 'የአሽከርካሪ ስታቲስቲክስ';
+  String get apprDriverStatistics => 'የሹፌር ስታቲስቲክስ';
 
   @override
   String apprCouldNotLoadStats(String error) {
@@ -4443,7 +4442,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get apprStatTotalKm => 'ጠቅላላ በሥራ የተሠሩ ኪሜ';
 
   @override
-  String get apprStatCancelledByDriver => 'በአሽከርካሪው የተሰረዙ';
+  String get apprStatCancelledByDriver => 'በሹፌሩ የተሰረዙ';
 
   @override
   String get apprStatCancelledByUser => 'በተጠቃሚው የተሰረዙ';
@@ -4511,14 +4510,14 @@ class AppLocalizationsAm extends AppLocalizations {
   String get apprNoDocumentsBody => 'ይህ ሰው በወሰንዎ ውስጥ በመዝገብ ያለ ሰነድ የለውም።';
 
   @override
-  String get apprDriverDocumentsHeader => 'የአሽከርካሪ ሰነዶች';
+  String get apprDriverDocumentsHeader => 'የሹፌር ሰነዶች';
 
   @override
   String get apprVehicleDocumentsHeader => 'የተሽከርካሪ ሰነዶች';
 
   @override
   String get apprDocsTabFootnote =>
-      'አጽድቅ / ውድቅ አድርግ ሰነዱን ይገመግማሉ፤ እንደገና ቃኝ የተቀመጠውን ምስል እንደገና አንብቦ ያነበበውን ያሳያል፣ ሰነዱን ሳይቀይር፤ ጫን በአሽከርካሪው ስም አዲስ ምስል በመጠባበቅ ላይ ያለ ምትክ አድርጎ ያክላል፣ ቀድሞ የጸደቀው ምስልም አዲሱ እስኪጸድቅ ድረስ በሥራ ላይ ይቆያል። እያንዳንዱ ተግባር ከማንኛውም ለውጥ በፊት የፈቃድዎን ወሰን እና ፍቃድ በአገልጋዩ ላይ እንደገና ያረጋግጣል።';
+      'አጽድቅ / ውድቅ አድርግ ሰነዱን ይገመግማሉ፤ እንደገና ቃኝ የተቀመጠውን ምስል እንደገና አንብቦ ያነበበውን ያሳያል፣ ሰነዱን ሳይቀይር፤ ጫን በሹፌሩ ስም አዲስ ምስል በመጠባበቅ ላይ ያለ ምትክ አድርጎ ያክላል፣ ቀድሞ የጸደቀው ምስልም አዲሱ እስኪጸድቅ ድረስ በሥራ ላይ ይቆያል። እያንዳንዱ ተግባር ከማንኛውም ለውጥ በፊት የፈቃድዎን ወሰን እና ፍቃድ በአገልጋዩ ላይ እንደገና ያረጋግጣል።';
 
   @override
   String get apprCantAddDocs => 'ለዚህ አባል ሰነዶችን ማከል አይችሉም።';
@@ -4912,7 +4911,7 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get apprNoDriversAssigned => 'የተመደቡ አሽከርካሪዎች የሉም።';
+  String get apprNoDriversAssigned => 'የተመደቡ ሹፌሮች የሉም።';
 
   @override
   String get apprNoDocumentsOnFile => 'በመዝገብ ያሉ ሰነዶች የሉም።';
@@ -4921,7 +4920,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get apprEditVehicle => 'ተሽከርካሪ አርትዕ';
 
   @override
-  String get apprAssignDriver => 'አሽከርካሪ መድብ';
+  String get apprAssignDriver => 'ሹፌር መድብ';
 
   @override
   String apprRevokeNameAccess(String name) {
@@ -4969,23 +4968,23 @@ class AppLocalizationsAm extends AppLocalizations {
   String get apprNoOneToAssign => 'በቡድንዎ ውስጥ የሚመደብ ገና ማንም የለም።';
 
   @override
-  String get apprAssignADriver => 'አሽከርካሪ ይመድቡ';
+  String get apprAssignADriver => 'ሹፌር ይመድቡ';
 
   @override
   String get apprDriverRequestSent =>
       'ጥያቄ ተልኳል — ለተሽከርካሪው ባለቤት ተነግሯል፣ ማጽደቅም አለባቸው።';
 
   @override
-  String get apprDriverAssigned => 'አሽከርካሪ ተመድቧል።';
+  String get apprDriverAssigned => 'ሹፌር ተመድቧል።';
 
   @override
-  String get apprCantManageDrivers => 'የዚህን ተሽከርካሪ አሽከርካሪዎች ማስተዳደር አይችሉም።';
+  String get apprCantManageDrivers => 'የዚህን ተሽከርካሪ ሹፌሮች ማስተዳደር አይችሉም።';
 
   @override
   String get apprPersonNotInTeam => 'ያ ሰው በቡድንዎ ውስጥ አይደለም።';
 
   @override
-  String get apprCouldNotAssignDriver => 'አሽከርካሪውን መመደብ አልተቻለም። እንደገና ይሞክሩ።';
+  String get apprCouldNotAssignDriver => 'ሹፌሩን መመደብ አልተቻለም። እንደገና ይሞክሩ።';
 
   @override
   String get apprVehicleUpdated => 'ተሽከርካሪ ተዘምኗል።';
@@ -5041,7 +5040,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get apprSpecStatus => 'ሁኔታ';
 
   @override
-  String get apprSpecVin => 'VIN';
+  String get apprSpecVin => 'የሻሲ ቁጥር (VIN)';
 
   @override
   String get apprSpecEngineNo => 'የሞተር ቁ.';
@@ -5290,7 +5289,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get apprSeatsHelper => 'ከተሽከርካሪው የባለቤትነት ሰርተፍኬት';
 
   @override
-  String get apprVin => 'VIN';
+  String get apprVin => 'የሻሲ ቁጥር';
 
   @override
   String get apprEngineNo => 'የሞተር ቁ.';
@@ -5617,7 +5616,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get meterTurnOnBody =>
-      'ሜትሩ ሲበራ፣ መተግበሪያው ለዚህ መግቢያ በሜትር ኮንሶሉ ላይ ይከፈታል። «አሁን አይደለም» እንደተለመደው ወደ መተግበሪያው ይወስድዎታል፣ ሜትሩንም በኋላ ከአሽከርካሪ ምናሌው ማብራት ይችላሉ።';
+      'ሜትሩ ሲበራ፣ መተግበሪያው ለዚህ መግቢያ በሜትር ኮንሶሉ ላይ ይከፈታል። «አሁን አይደለም» እንደተለመደው ወደ መተግበሪያው ይወስድዎታል፣ ሜትሩንም በኋላ ከሹፌር ምናሌው ማብራት ይችላሉ።';
 
   @override
   String get meterNotNow => 'አሁን አይደለም';
@@ -5743,7 +5742,7 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get meterOdoNone => 'ODO —';
+  String get meterOdoNone => 'ኦዶሜትር —';
 
   @override
   String get meterLocating => 'አካባቢን በመፈለግ ላይ…';
@@ -6004,7 +6003,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String meterReceiptDriver(String name) {
-    return 'አሽከርካሪ $name';
+    return 'ሹፌር $name';
   }
 
   @override
@@ -6186,7 +6185,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get meterBlePrinter => 'Bluetooth LE አታሚ';
 
   @override
-  String get meterBlePrinterHint => 'ከአሽከርካሪው አጠገብ ያለ ትንሽ አታሚ፤ በፍለጋ ይገኛል';
+  String get meterBlePrinterHint => 'ከሹፌሩ አጠገብ ያለ ትንሽ አታሚ፤ በፍለጋ ይገኛል';
 
   @override
   String get meterClassicPrinter => 'ብሉቱዝ (ክላሲክ / የተጣመረ)';
@@ -6542,22 +6541,22 @@ class AppLocalizationsAm extends AppLocalizations {
   String get teleCustom => 'ብጁ';
 
   @override
-  String get teleGroupDriver => 'አሽከርካሪ';
+  String get teleGroupDriver => 'ሹፌር';
 
   @override
   String get teleGroupVehicle => 'ተሽከርካሪ';
 
   @override
-  String get teleGroupPair => 'አሽከርካሪ + ተሽከርካሪ';
+  String get teleGroupPair => 'ሹፌር + ተሽከርካሪ';
 
   @override
-  String get teleGroupDrivers => 'አሽከርካሪዎች';
+  String get teleGroupDrivers => 'ሹፌሮች';
 
   @override
   String get teleGroupVehicles => 'ተሽከርካሪዎች';
 
   @override
-  String get teleGroupPairs => 'የአሽከርካሪ + ተሽከርካሪ ጥንዶች';
+  String get teleGroupPairs => 'የሹፌር + ተሽከርካሪ ጥንዶች';
 
   @override
   String get teleFrom => 'ከ';
@@ -6687,8 +6686,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get teleKmPerMonth => 'ኪሎሜትሮች በወር';
 
   @override
-  String get teleStandNote =>
-      'የእርስዎ መቆሚያ ትዕዛዞች ብቻ፦ አሽከርካሪዎች በመካከላቸው የሚነዱት አይታይም።';
+  String get teleStandNote => 'የእርስዎ መቆሚያ ትዕዛዞች ብቻ፦ ሹፌሮች በመካከላቸው የሚነዱት አይታይም።';
 
   @override
   String teleListEmpty(String group) {
@@ -6751,13 +6749,13 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get telePickDriver => 'አሽከርካሪ ይምረጡ';
+  String get telePickDriver => 'ሹፌር ይምረጡ';
 
   @override
   String get telePickVehicle => 'ተሽከርካሪ ይምረጡ';
 
   @override
-  String get telePickPair => 'አሽከርካሪ + ተሽከርካሪ ይምረጡ';
+  String get telePickPair => 'ሹፌር + ተሽከርካሪ ይምረጡ';
 
   @override
   String teleDownloaded(String file) {
@@ -6829,7 +6827,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get dispTime => 'ሰዓት';
 
   @override
-  String get dispSendToDrivers => 'ወደ አሽከርካሪዎች ላክ';
+  String get dispSendToDrivers => 'ወደ ሹፌሮች ላክ';
 
   @override
   String dispMinBefore(String minutes) {
@@ -6838,7 +6836,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get dispScheduledHelp =>
-      'በመተግበሪያው ውስጥ እንዳሉ የቀጠሮ ጉዞዎች፦ የተመደበ አሽከርካሪ አሁን እንዲያረጋግጥ ይጠየቃል እና ከመሳፈሪያው በፊት ይታወሳል፤ ስርጭት ከላይ በተመረጠው ሰዓት ይላካል።';
+      'በመተግበሪያው ውስጥ እንዳሉ የታቀዱ ጉዞዎች፦ የተመደበ ሹፌር አሁን እንዲያረጋግጥ ይጠየቃል እና ከመሳፈሪያው በፊት ይታወሳል፤ ስርጭት ከላይ በተመረጠው ሰዓት ይላካል።';
 
   @override
   String get dispWhereTo => 'ወዴት?';
@@ -6873,7 +6871,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get dispNoAccount =>
-      'ለዚህ ቁጥር የGET.ride መለያ የለም። ጉዞው እንደ እንግዳ ይያዛል፤ የአሽከርካሪውን ዝርዝር እና የክትትል ማስፈንጠሪያ በSMS ያገኛሉ።';
+      'ለዚህ ቁጥር የGET.ride መለያ የለም። ጉዞው እንደ እንግዳ ይያዛል፤ የሹፌሩን ዝርዝር እና የክትትል ማስፈንጠሪያ በSMS ያገኛሉ።';
 
   @override
   String get dispService => 'አገልግሎት';
@@ -6906,7 +6904,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String dispCreditOrdersStillGo(String topUp) {
-    return '$topUp። በጥሬ ገንዘብ ለአሽከርካሪ የሚከፈሉ ትዕዛዞች አሁንም ይላካሉ።';
+    return '$topUp። በጥሬ ገንዘብ ለሹፌር የሚከፈሉ ትዕዛዞች አሁንም ይላካሉ።';
   }
 
   @override
@@ -6917,16 +6915,16 @@ class AppLocalizationsAm extends AppLocalizations {
   String get dispNoGateway => 'የክፍያ መግቢያ አልተዘጋጀም፦ ካርድ / ኢ-ዋሌት በቆጣሪው ላይ ይወሰዳል።';
 
   @override
-  String get dispNoteForDriver => 'ለአሽከርካሪው ማስታወሻ';
+  String get dispNoteForDriver => 'ለሹፌሩ ማስታወሻ';
 
   @override
   String get dispBroadcast => 'ስርጭት';
 
   @override
-  String get dispAssignDriver => 'አሽከርካሪ መድብ';
+  String get dispAssignDriver => 'ሹፌር መድብ';
 
   @override
-  String get dispAccessAssignOnly => 'የእርስዎ ፈቃድ፦ አሽከርካሪ መመደብ ብቻ';
+  String get dispAccessAssignOnly => 'የእርስዎ ፈቃድ፦ ሹፌር መመደብ ብቻ';
 
   @override
   String get dispAccessBroadcastOnly => 'የእርስዎ ፈቃድ፦ ስርጭት ብቻ';
@@ -6954,40 +6952,40 @@ class AppLocalizationsAm extends AppLocalizations {
   String get dispSearchGroups => 'ቡድኖችን ፈልግ';
 
   @override
-  String get dispNearbyDriversNormal => 'በአቅራቢያ ያሉ አሽከርካሪዎች · መደበኛ ቦታ ማስያዝ';
+  String get dispNearbyDriversNormal => 'በአቅራቢያ ያሉ ሹፌሮች · መደበኛ ቦታ ማስያዝ';
 
   @override
   String get dispNearbyHelp =>
-      'በመተግበሪያው እንደተደረገ ቦታ ማስያዝ በትክክል ወደ አቅራቢያ አሽከርካሪዎች ይሄዳል (ተመሳሳይ ዋጋ፣ ተመሳሳይ የስምሪት ደንቦች)።';
+      'በመተግበሪያው እንደተደረገ ቦታ ማስያዝ በትክክል ወደ አቅራቢያ ሹፌሮች ይሄዳል (ተመሳሳይ ዋጋ፣ ተመሳሳይ የስምሪት ደንቦች)።';
 
   @override
   String dispGroupOneDriver(String howItWorks) {
-    return '$howItWorks በውስጡ 1 አሽከርካሪ አለ።';
+    return '$howItWorks በውስጡ 1 ሹፌር አለ።';
   }
 
   @override
   String dispGroupDrivers(String howItWorks, String count) {
-    return '$howItWorks በውስጡ $count አሽከርካሪዎች አሉ።';
+    return '$howItWorks በውስጡ $count ሹፌሮች አሉ።';
   }
 
   @override
-  String get dispDriverNearestFirst => 'አሽከርካሪ (ቅርብ ያለው መጀመሪያ)';
+  String get dispDriverNearestFirst => 'ሹፌር (ቅርብ ያለው መጀመሪያ)';
 
   @override
   String get dispRefresh => 'አድስ';
 
   @override
-  String get dispCouldNotLoadDrivers => 'አሽከርካሪዎችን መጫን አልተቻለም።';
+  String get dispCouldNotLoadDrivers => 'ሹፌሮችን መጫን አልተቻለም።';
 
   @override
-  String get dispNoDriverNearby => 'በአቅራቢያ በመስመር ላይ ያለ አሽከርካሪ የለም።';
+  String get dispNoDriverNearby => 'በአቅራቢያ በመስመር ላይ ያለ ሹፌር የለም።';
 
   @override
-  String get dispSearchDrivers => 'አሽከርካሪዎችን ፈልግ';
+  String get dispSearchDrivers => 'ሹፌሮችን ፈልግ';
 
   @override
   String dispAssignHelp(String seconds) {
-    return 'አሽከርካሪው ትዕዛዙን ወዲያውኑ ያገኛል እና መቀበል አለበት። ካልተቀበለ ወይም በ$seconds ሰከንድ ውስጥ ምላሽ ካልሰጠ፣ ወደ እርስዎ ይመለሳል።';
+    return 'ሹፌሩ ትዕዛዙን ወዲያውኑ ያገኛል እና መቀበል አለበት። ካልተቀበለ ወይም በ$seconds ሰከንድ ውስጥ ምላሽ ካልሰጠ፣ ወደ እርስዎ ይመለሳል።';
   }
 
   @override
@@ -7008,7 +7006,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get dispBoardHelp =>
-      'በመጠባበቅ ላይ ያሉ ትዕዛዞች ለማን እንደተላኩና ለምን ያህል ጊዜ እንደቆዩ ያሳያሉ። «እንደገና ላክ» ስርጭቱን ያሰፋል ወይም ሌላ አሽከርካሪ ይመርጣል። እያንዳንዱ ተግባር በሰውየው ስም ይመዘገባል።';
+      'በመጠባበቅ ላይ ያሉ ትዕዛዞች ለማን እንደተላኩና ለምን ያህል ጊዜ እንደቆዩ ያሳያሉ። «እንደገና ላክ» ስርጭቱን ያሰፋል ወይም ሌላ ሹፌር ይመርጣል። እያንዳንዱ ተግባር በሰውየው ስም ይመዘገባል።';
 
   @override
   String dispReportToday(
@@ -7040,10 +7038,10 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get dispTheDriver => 'አሽከርካሪው';
+  String get dispTheDriver => 'ሹፌሩ';
 
   @override
-  String get dispDriversStopSeeing => 'አሽከርካሪዎቹ ከዚህ በኋላ አያዩትም።';
+  String get dispDriversStopSeeing => 'ሹፌሮቹ ከዚህ በኋላ አያዩትም።';
 
   @override
   String get dispKeepIt => 'ይቆይ';
@@ -7112,13 +7110,13 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get dispAnyNearbyDriver => 'በአቅራቢያ ያለ ማንኛውም አሽከርካሪ';
+  String get dispAnyNearbyDriver => 'በአቅራቢያ ያለ ማንኛውም ሹፌር';
 
   @override
   String get dispWidenBeyondGroup => 'እንደ መደበኛ ቦታ ማስያዝ ከቡድኑ ባሻገር አስፋው';
 
   @override
-  String get dispPickADriver => 'አሽከርካሪ ይምረጡ';
+  String get dispPickADriver => 'ሹፌር ይምረጡ';
 
   @override
   String get dispNearestFirst => 'ቅርብ ያለው መጀመሪያ';
@@ -7160,11 +7158,11 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String dispFleetDrivers(String fleet) {
-    return '$fleet · አሽከርካሪዎች';
+    return '$fleet · ሹፌሮች';
   }
 
   @override
-  String get dispNoDriversYet => 'እስካሁን አሽከርካሪዎች የሉም።';
+  String get dispNoDriversYet => 'እስካሁን ሹፌሮች የሉም።';
 
   @override
   String get dispRemoved => 'ተወግዷል';
@@ -7173,13 +7171,13 @@ class AppLocalizationsAm extends AppLocalizations {
   String get dispRemove => 'አስወግድ';
 
   @override
-  String get dispAddDriverByPhonePlate => 'አሽከርካሪን በስልክ ወይም በሰሌዳ ጨምር';
+  String get dispAddDriverByPhonePlate => 'ሹፌርን በስልክ ወይም በሰሌዳ ጨምር';
 
   @override
   String get dispPlateExample => 'ለምሳሌ WRR 1180';
 
   @override
-  String get dispDriverAdded => 'አሽከርካሪ ተጨምሯል';
+  String get dispDriverAdded => 'ሹፌር ተጨምሯል';
 
   @override
   String get dispAdd => 'ጨምር';
@@ -7195,7 +7193,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get dispFleetVehicleHelp =>
-      'ሰሌዳውን፣ አምራቹንና ሞዴሉን ያክሉ፣ ከዚያ የተሽከርካሪውን ሰነዶች ይስቀሉ — አሽከርካሪ ተሽከርካሪ ሲጨምር ያሉት ተመሳሳይ ደረጃዎች። አዳዲስ ተሽከርካሪዎችና እያንዳንዱ የአሽከርካሪ–ተሽከርካሪ ምደባ ወደ አስተዳዳሪው የተለመደ ማጽደቅ ይሄዳሉ። እስኪጸድቅ ድረስ ተሽከርካሪው ሊነዳ አይችልም።';
+      'ሰሌዳውን፣ አምራቹንና ሞዴሉን ያክሉ፣ ከዚያ የተሽከርካሪውን ሰነዶች ይስቀሉ — ሹፌር ተሽከርካሪ ሲጨምር ያሉት ተመሳሳይ ደረጃዎች። አዳዲስ ተሽከርካሪዎችና እያንዳንዱ የሹፌር–ተሽከርካሪ ምደባ ወደ አስተዳዳሪው የተለመደ ማጽደቅ ይሄዳሉ። እስኪጸድቅ ድረስ ተሽከርካሪው ሊነዳ አይችልም።';
 
   @override
   String get dispAskingToJoin => 'ለመቀላቀል የሚጠይቁ';
@@ -7204,10 +7202,10 @@ class AppLocalizationsAm extends AppLocalizations {
   String get dispNobodyWaiting => 'የሚጠብቅ የለም።';
 
   @override
-  String get dispDriver => 'አሽከርካሪ';
+  String get dispDriver => 'ሹፌር';
 
   @override
-  String get dispAskedFromDriverApp => 'ከአሽከርካሪ መተግበሪያው የተጠየቀ';
+  String get dispAskedFromDriverApp => 'ከሹፌር መተግበሪያው የተጠየቀ';
 
   @override
   String get dispApprove => 'አጽድቅ';
@@ -7281,14 +7279,14 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String dispTripCodeLine(String code) {
-    return 'የጉዞ ኮድ፦ $code (ለአሽከርካሪው ይስጡት)';
+    return 'የጉዞ ኮድ፦ $code (ለሹፌሩ ይስጡት)';
   }
 
   @override
   String get dispTripCode => 'የጉዞ ኮድ';
 
   @override
-  String get dispFindingDriver => 'አሽከርካሪዎን በመፈለግ ላይ… እባክዎ በመቆሚያው ላይ ይጠብቁ።';
+  String get dispFindingDriver => 'ሹፌርዎን በመፈለግ ላይ… እባክዎ በመቆሚያው ላይ ይጠብቁ።';
 
   @override
   String dispTrack(String url) {
@@ -7516,7 +7514,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get dispCustomerAddedToFare => 'ደንበኛ (በዋጋው ላይ ይጨመራል)';
 
   @override
-  String get dispDriverFromEarnings => 'አሽከርካሪ (ከገቢው ይቀነሳል)';
+  String get dispDriverFromEarnings => 'ሹፌር (ከገቢው ይቀነሳል)';
 
   @override
   String get dispPlatformFeeFromStand => 'ከመቆሚያው የሚወሰድ የመድረክ ክፍያ';
@@ -7542,7 +7540,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String dispCustomerPays(String customer, String driver) {
-    return 'ደንበኛ $customer ይከፍላል · አሽከርካሪ $driver ያገኛል';
+    return 'ደንበኛ $customer ይከፍላል · ሹፌር $driver ያገኛል';
   }
 
   @override
@@ -7552,14 +7550,14 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get dispEarningsHelp =>
-      'የመቆሚያ ገቢና የመድረክ ክፍያዎች በመቆሚያው መግለጫ ላይ ይታያሉ፤ የአሽከርካሪው ኮሚሽን እንደተለመደው ተግባራዊ ይሆናል።';
+      'የመቆሚያ ገቢና የመድረክ ክፍያዎች በመቆሚያው መግለጫ ላይ ይታያሉ፤ የሹፌሩ ኮሚሽን እንደተለመደው ተግባራዊ ይሆናል።';
 
   @override
   String get dispCreditLimit => 'የብድር ገደብ';
 
   @override
   String get dispCreditLimitHelp =>
-      'በቆጣሪው በተከፈሉ ትዕዛዞች የመቆሚያው GET.credit ከዜሮ በታች ምን ያህል መውረድ እንደሚችል። ካለፈ፣ መቆሚያው እስኪሞላ ድረስ ኮንሶሉ በጥሬ ገንዘብ ለአሽከርካሪ የሚከፈሉ ትዕዛዞችን ብቻ ይልካል።';
+      'በቆጣሪው በተከፈሉ ትዕዛዞች የመቆሚያው GET.credit ከዜሮ በታች ምን ያህል መውረድ እንደሚችል። ካለፈ፣ መቆሚያው እስኪሞላ ድረስ ኮንሶሉ በጥሬ ገንዘብ ለሹፌር የሚከፈሉ ትዕዛዞችን ብቻ ይልካል።';
 
   @override
   String get dispLimit => 'ገደብ';
@@ -7728,7 +7726,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String evVin(String vin) {
-    return 'VIN $vin';
+    return 'የሻሲ ቁጥር $vin';
   }
 
   @override
@@ -7791,7 +7789,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get evLocation => 'አካባቢ';
 
   @override
-  String get evVinLabel => 'VIN';
+  String get evVinLabel => 'የሻሲ ቁጥር';
 
   @override
   String get evWheels => 'ጎማዎች';
@@ -8297,7 +8295,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get bizIntro =>
-      'ድርጅትዎ ሰዎቹ ለሚያስይዟቸው ጉዞዎች ይከፍላል፦ የከተማ ጉዞዎች፣ የቀጠሮ ጉዞዎች፣ Freight እና Courier። እንደተለመደው ያስይዙና \"Business: (ድርጅትዎ)\"ን እንደ ክፍያ ይምረጡ።';
+      'ድርጅትዎ ሰዎቹ ለሚያስይዟቸው ጉዞዎች ይከፍላል፦ የከተማ ጉዞዎች፣ የታቀዱ ጉዞዎች፣ ጭነት እና ኩሪየር። እንደተለመደው ያስይዙና \"Business: (ድርጅትዎ)\"ን እንደ ክፍያ ይምረጡ።';
 
   @override
   String bizInvitedAs(String role) {
@@ -8469,7 +8467,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get bizCap => 'ጣሪያ';
 
   @override
-  String get bizRuleFreight => 'አስያዦች Freight እና Courier ማስያዝ ይችላሉ';
+  String get bizRuleFreight => 'አስያዦች ጭነት እና ኩሪየር ማስያዝ ይችላሉ';
 
   @override
   String get bizSaveRules => 'ደንቦችን አስቀምጥ';
@@ -8491,7 +8489,7 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get myQrThisDriver => 'ይህ አሽከርካሪ';
+  String get myQrThisDriver => 'ይህ ሹፌር';
 
   @override
   String myQrBookingDirectly(String driver) {
@@ -8499,10 +8497,10 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get myQrOnlyThisDriver => 'ጥያቄዎን የሚያገኘው ይህ አሽከርካሪ ብቻ ነው';
+  String get myQrOnlyThisDriver => 'ጥያቄዎን የሚያገኘው ይህ ሹፌር ብቻ ነው';
 
   @override
-  String get myQrBookAnyDriver => 'በምትኩ ማንኛውንም አሽከርካሪ ያስይዙ';
+  String get myQrBookAnyDriver => 'በምትኩ ማንኛውንም ሹፌር ያስይዙ';
 
   @override
   String get myQrUnavailable => 'My QR እስካሁን አይገኝም። እባክዎ ቆይተው ይመልከቱ።';
@@ -8753,7 +8751,7 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get myQrThisDriverCap => 'ይህ አሽከርካሪ';
+  String get myQrThisDriverCap => 'ይህ ሹፌር';
 
   @override
   String myQrOwnKind(String kind) {
@@ -8776,16 +8774,16 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get myQrBookDirectly => 'ይህን አሽከርካሪ በቀጥታ ያስይዙ';
+  String get myQrBookDirectly => 'ይህን ሹፌር በቀጥታ ያስይዙ';
 
   @override
-  String get myQrAddToMyRideDriver => 'ይህን አሽከርካሪ ወደ My Ride ጨምር';
+  String get myQrAddToMyRideDriver => 'ይህን ሹፌር ወደ My Ride ጨምር';
 
   @override
-  String get myQrGetrideDriver => 'የGET.ride አሽከርካሪ';
+  String get myQrGetrideDriver => 'የGET.ride ሹፌር';
 
   @override
-  String get myQrBookThisDriver => 'ይህን አሽከርካሪ ያስይዙ';
+  String get myQrBookThisDriver => 'ይህን ሹፌር ያስይዙ';
 
   @override
   String myQrAddedToMyRide(String name) {
@@ -9079,7 +9077,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get reviewCall => 'ጥሪ';
 
   @override
-  String get reviewRoleDriver => 'አሽከርካሪ';
+  String get reviewRoleDriver => 'ሹፌር';
 
   @override
   String get reviewRolePassenger => 'ተሳፋሪ';
@@ -9163,7 +9161,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get reviewAlertContacts => 'የአደጋ ጊዜ እውቂያዎቼን አሳውቅ';
 
   @override
-  String get reviewAlertContactsSub => 'አካባቢዎን፣ አሽከርካሪውንና መኪናውን የያዘ SMS';
+  String get reviewAlertContactsSub => 'አካባቢዎን፣ ሹፌሩንና መኪናውን የያዘ SMS';
 
   @override
   String get reviewRealCalls999 => 'በእውነተኛ አደጋ ጊዜ ይህ ከስልክዎ ወደ 999 ይደውላል።';
@@ -9224,7 +9222,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get reviewAsPassenger => 'እንደ ተሳፋሪ';
 
   @override
-  String get reviewAsDriver => 'እንደ አሽከርካሪ';
+  String get reviewAsDriver => 'እንደ ሹፌር';
 
   @override
   String get reviewTopUp => 'GET.wallet ሙላ';
@@ -9274,7 +9272,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String reviewDriverRated(String driver, String stars) {
-    return 'አሽከርካሪ፦ $driver · ከ5 $stars ደረጃ ተሰጥቷል';
+    return 'ሹፌር፦ $driver · ከ5 $stars ደረጃ ተሰጥቷል';
   }
 
   @override
@@ -9290,20 +9288,20 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get reviewDemoIntro =>
-      'ይህ የመደብር ግምገማ ማሳያ መለያ ነው። ሁሉም ነገር ለእውነተኛ ተጠቃሚ እንደሚሠራው ይሠራል፣ በተመሰሉ ተሳፋሪዎች፣ አሽከርካሪዎች፣ ጉዞዎችና ገንዘብ ላይ፦ ምንም ነገር እውነተኛ ሰዎችን ወይም እውነተኛ ክፍያዎችን አይደርስም። በማንኛውም ጊዜ ከምናሌው፣ በ«እንዴት ይሠራል» ስር መቀየር ይችላሉ።';
+      'ይህ የመደብር ግምገማ ማሳያ መለያ ነው። ሁሉም ነገር ለእውነተኛ ተጠቃሚ እንደሚሠራው ይሠራል፣ በተመሰሉ ተሳፋሪዎች፣ ሹፌሮች፣ ጉዞዎችና ገንዘብ ላይ፦ ምንም ነገር እውነተኛ ሰዎችን ወይም እውነተኛ ክፍያዎችን አይደርስም። በማንኛውም ጊዜ ከምናሌው፣ በ«እንዴት ይሠራል» ስር መቀየር ይችላሉ።';
 
   @override
   String get reviewUsePassenger => 'እንደ ተሳፋሪ ተጠቀም';
 
   @override
-  String get reviewUseDriver => 'እንደ አሽከርካሪ ተጠቀም';
+  String get reviewUseDriver => 'እንደ ሹፌር ተጠቀም';
 
   @override
   String get reviewShowAroundQ => 'ላስጎብኝዎት?';
 
   @override
   String get reviewTourDriverHelp =>
-      'ጥቂት አጫጭር የደረጃ ካርዶች ሲጠቀሙበት የአሽከርካሪው ወገን እንዴት እንደሚሠራ ያሳያሉ። በማንኛውም ጊዜ ይዝለሏቸው፤ ከምናሌው፣ በ«እንዴት ይሠራል» ስር እንደገና ያስጀምሯቸው።';
+      'ጥቂት አጫጭር የደረጃ ካርዶች ሲጠቀሙበት የሹፌሩ ወገን እንዴት እንደሚሠራ ያሳያሉ። በማንኛውም ጊዜ ይዝለሏቸው፤ ከምናሌው፣ በ«እንዴት ይሠራል» ስር እንደገና ያስጀምሯቸው።';
 
   @override
   String get reviewTourPassengerHelp =>
@@ -9328,10 +9326,10 @@ class AppLocalizationsAm extends AppLocalizations {
   String get reviewPassengerTour => 'የተሳፋሪ ጉብኝት';
 
   @override
-  String get reviewDriverTour => 'የአሽከርካሪ ጉብኝት';
+  String get reviewDriverTour => 'የሹፌር ጉብኝት';
 
   @override
-  String get reviewSwitchMode => 'ተሳፋሪ / አሽከርካሪ ቀይር';
+  String get reviewSwitchMode => 'ተሳፋሪ / ሹፌር ቀይር';
 
   @override
   String get reviewPermissions => 'መተግበሪያው ከስልክዎ የሚጠይቀው';
@@ -9375,7 +9373,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String dispCashStillWorks(String topUp) {
-    return '$topUp። በጥሬ ገንዘብ ለአሽከርካሪ መክፈል አሁንም ይሠራል።';
+    return '$topUp። በጥሬ ገንዘብ ለሹፌር መክፈል አሁንም ይሠራል።';
   }
 
   @override
@@ -10645,7 +10643,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get drvHomeFilterRequests => 'ጥያቄዎችን አጣራ';
 
   @override
-  String get drvHomeMinimumFare => 'ዝቅተኛ ታሪፍ';
+  String get drvHomeMinimumFare => 'ዝቅተኛ ዋጋ';
 
   @override
   String drvHomeAdminAllowsUpTo(String amount) {
@@ -10712,7 +10710,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get drvHomeRiderRaisedFare =>
-      'ተሳፋሪው ታሪፉን ጨምሯል። መቀበል ወይም እንደገና ዋጋ ማቅረብ ይችላሉ።';
+      'ተሳፋሪው ዋጋውን ጨምሯል። መቀበል ወይም እንደገና ዋጋ ማቅረብ ይችላሉ።';
 
   @override
   String get drvHomeRiderDeclinedOffer => 'ተሳፋሪው ያቀረቡትን ዋጋ አልተቀበለም።';
@@ -10722,7 +10720,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String drvHomeRiderRaisedFareTo(String fare) {
-    return 'ተሳፋሪው ታሪፉን ወደ $fare ጨምሯል። መቀበል ወይም እንደገና ዋጋ ማቅረብ ይችላሉ።';
+    return 'ተሳፋሪው ዋጋውን ወደ $fare ጨምሯል። መቀበል ወይም እንደገና ዋጋ ማቅረብ ይችላሉ።';
   }
 
   @override
@@ -10732,7 +10730,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get drvHomeOfferSent => 'ዋጋው ቀርቧል';
 
   @override
-  String get drvHomeOfferClosed => 'ቅናሹ ተዘግቷል';
+  String get drvHomeOfferClosed => 'አቅርቦቱ ተዘግቷል';
 
   @override
   String drvHomeYouAcceptedWaiting(String fare) {
@@ -10755,13 +10753,13 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get drvHomeWithdrawOffer => 'ቅናሹን አንሳ';
+  String get drvHomeWithdrawOffer => 'አቅርቦቱን አንሳ';
 
   @override
   String get drvHomeOk => 'እሺ';
 
   @override
-  String get drvHomeOfferYourFare => 'ታሪፍዎን ያቅርቡ';
+  String get drvHomeOfferYourFare => 'ዋጋዎን ያቅርቡ';
 
   @override
   String drvHomeDemoAskedNothingSent(String name, String fare) {
@@ -10795,7 +10793,7 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get drvHomeOfferAFare => 'ታሪፍ አቅርብ';
+  String get drvHomeOfferAFare => 'ዋጋ አቅርብ';
 
   @override
   String get drvHomeDecline => 'አትቀበል';
@@ -10931,7 +10929,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String drvHomePassengerRaisedFare(String from, String to) {
-    return 'ተሳፋሪው ታሪፉን ከ$from ወደ $to ጨምሯል።';
+    return 'ተሳፋሪው ዋጋውን ከ$from ወደ $to ጨምሯል።';
   }
 
   @override
@@ -10981,7 +10979,7 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get drvHomeOfferAnotherFare => 'ሌላ ታሪፍ አቅርብ';
+  String get drvHomeOfferAnotherFare => 'ሌላ ዋጋ አቅርብ';
 
   @override
   String get drvHomeSkip => 'ዝለል';
@@ -11254,7 +11252,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get drvHomeRide => 'ጉዞ';
 
   @override
-  String get drvHomePlusMemberFullFare => 'የGET.Plus አባል: ሙሉ ታሪፉ ይከፈልዎታል';
+  String get drvHomePlusMemberFullFare => 'የGET.Plus አባል: ሙሉ ዋጋው ይከፈልዎታል';
 
   @override
   String drvHomeDistanceAway(String distance) {
@@ -11285,7 +11283,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get drvHomeOfferPrice => 'ዋጋ አቅርብ';
 
   @override
-  String get drvHomeFareRaised => 'ታሪፉ ጨምሯል';
+  String get drvHomeFareRaised => 'ዋጋው ጨምሯል';
 
   @override
   String get drvHomeNewRequest => 'አዲስ ጥያቄ';
@@ -11512,7 +11510,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get drvTripAccept => 'ተቀበል';
 
   @override
-  String get drvTripOfferFare => 'ታሪፍ አቅርብ';
+  String get drvTripOfferFare => 'ዋጋ አቅርብ';
 
   @override
   String get drvTripExtrasDialogTitle => 'ተሳፋሪው ያከላቸው ተጨማሪዎች';
@@ -11535,7 +11533,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String drvTripCodSettledBody(String amount, String fee) {
-    return '$amount ከGET.wallet ዎ ወደ ላኪው ተላልፏል፣ የ$fee COD ክፍያ ተቀንሶ። ጥሬ ገንዘቡን ያቆዩ፤ ከቦርሳዎ የወጣውን ይተካል።';
+    return '$amount ከGET.wallet ዎ ወደ ላኪው ተላልፏል፣ የ$fee COD ክፍያ ተቀንሶ። ጥሬ ገንዘቡን ያቆዩ፤ ከዋሌትዎ የወጣውን ይተካል።';
   }
 
   @override
@@ -11553,7 +11551,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String drvTripWaitAdded(String amount) {
-    return 'በመውረጃው ላይ የነበረው ቆይታ ታሪፉ ላይ $amount ጨምሯል።';
+    return 'በመውረጃው ላይ የነበረው ቆይታ ዋጋው ላይ $amount ጨምሯል።';
   }
 
   @override
@@ -11595,10 +11593,10 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get drvTripCoverPhotos =>
-      'በመሳፈሪያና በርክክብ ጊዜ ፎቶ ያንሱ፤ ለማንኛውም የካሳ ጥያቄ ከጉዞው ጋር ይቀመጣሉ።';
+      'በመቀበያና በርክክብ ጊዜ ፎቶ ያንሱ፤ ለማንኛውም የካሳ ጥያቄ ከጉዞው ጋር ይቀመጣሉ።';
 
   @override
-  String get drvTripPickupPhoto => 'የመሳፈሪያ ፎቶ';
+  String get drvTripPickupPhoto => 'የመቀበያ ፎቶ';
 
   @override
   String get drvTripHandoverPhoto => 'የርክክብ ፎቶ';
@@ -11675,7 +11673,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get drvTripHandoverExplain =>
-      'ተሳፋሪው መጀመሪያ ያጸድቃል። ጉዞውን የሚረከበው አጋር መኪናው ባለበት ያገኝዎታል፣ ታሪፉን ይቀበላል፣ ኮሚሽኑን ይከፍላል፣ ጉዞው ሲያበቃም ከተጣራ ገቢው ድርሻ እንደ GET credit ያስተላልፍልዎታል።';
+      'ተሳፋሪው መጀመሪያ ያጸድቃል። ጉዞውን የሚረከበው አጋር መኪናው ባለበት ያገኝዎታል፣ ዋጋውን ይቀበላል፣ ኮሚሽኑን ይከፍላል፣ ጉዞው ሲያበቃም ከተጣራ ገቢው ድርሻ እንደ GET credit ያስተላልፍልዎታል።';
 
   @override
   String get drvTripReasonOptional => 'ምክንያት (አማራጭ)';
@@ -11716,12 +11714,12 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String drvTripMeetShareSome(String name) {
-    return 'ታሪፉን ይቀበላሉ፣ ኮሚሽኑንም ይከፍላሉ። ጉዞው ሲያበቃ ከተጣራው ድርሻ ለ$name እንደ GET credit ይሄዳል።';
+    return 'ዋጋውን ይቀበላሉ፣ ኮሚሽኑንም ይከፍላሉ። ጉዞው ሲያበቃ ከተጣራው ድርሻ ለ$name እንደ GET credit ይሄዳል።';
   }
 
   @override
   String drvTripMeetSharePct(String percent, String name) {
-    return 'ታሪፉን ይቀበላሉ፣ ኮሚሽኑንም ይከፍላሉ። ጉዞው ሲያበቃ ከተጣራው $percent% ለ$name እንደ GET credit ይሄዳል።';
+    return 'ዋጋውን ይቀበላሉ፣ ኮሚሽኑንም ይከፍላሉ። ጉዞው ሲያበቃ ከተጣራው $percent% ለ$name እንደ GET credit ይሄዳል።';
   }
 
   @override
@@ -11783,7 +11781,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get drvTripSelectTariff => 'ታሪፍ ምረጥ';
 
   @override
-  String get drvTripTariffHint => 'ለዚህ መሳፈሪያ የታሪፍ አወቃቀሩን ይምረጡ።';
+  String get drvTripTariffHint => 'ለዚህ መሳፈሪያ የዋጋ አወቃቀሩን ይምረጡ።';
 
   @override
   String get drvTripServices => 'አገልግሎቶች';
@@ -11815,7 +11813,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get drvTripStartDriving => 'ማሽከርከር ጀምር';
 
   @override
-  String get drvTripEstimatedFare => 'የሚገመት ታሪፍ';
+  String get drvTripEstimatedFare => 'የሚገመት ዋጋ';
 
   @override
   String get drvTripReadyToRoll => 'ለመነሳት ዝግጁ';
@@ -11831,7 +11829,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get drvTripDriveSafely =>
-      'በጥንቃቄ ያሽከርክሩ። ታሪፉ ግምት ነው፤ ሜትሩ ትክክለኛውን መንገድና ትራፊክ ያስከፍላል።';
+      'በጥንቃቄ ያሽከርክሩ። ዋጋው ግምት ነው፤ ሜትሩ ትክክለኛውን መንገድና ትራፊክ ያስከፍላል።';
 
   @override
   String get drvTripStart => 'ጀምር';
@@ -12019,16 +12017,16 @@ class AppLocalizationsAm extends AppLocalizations {
   String get drvTripRideCancelled => 'ጉዞው ተሰርዟል';
 
   @override
-  String get drvTripPhotoParcelPickup => 'መጀመሪያ በመሳፈሪያው የጥቅሉን ፎቶ ያንሱ።';
+  String get drvTripPhotoParcelPickup => 'መጀመሪያ በመቀበያው የጥቅሉን ፎቶ ያንሱ።';
 
   @override
-  String get drvTripPhotoCargoPickup => 'መጀመሪያ በመሳፈሪያው የጭነቱን ፎቶ ያንሱ።';
+  String get drvTripPhotoCargoPickup => 'መጀመሪያ በመቀበያው የጭነቱን ፎቶ ያንሱ።';
 
   @override
-  String get drvTripPhotoParcelDrop => 'መጀመሪያ በመውረጃው የጥቅሉን ፎቶ ያንሱ።';
+  String get drvTripPhotoParcelDrop => 'መጀመሪያ በማውረጃው የጥቅሉን ፎቶ ያንሱ።';
 
   @override
-  String get drvTripPhotoCargoDrop => 'መጀመሪያ በመውረጃው የጭነቱን ፎቶ ያንሱ።';
+  String get drvTripPhotoCargoDrop => 'መጀመሪያ በማውረጃው የጭነቱን ፎቶ ያንሱ።';
 
   @override
   String drvTripCheckChild(String name) {
@@ -12062,12 +12060,12 @@ class AppLocalizationsAm extends AppLocalizations {
     String fare,
     String agreed,
   ) {
-    return 'ታሪፉ ከተያዘው $planned ኪ.ሜ ውስጥ ለተነዳው $driven ኪ.ሜ እንደገና ይሰላል: በ$agreed ፋንታ $fare።';
+    return 'ዋጋው ከተያዘው $planned ኪ.ሜ ውስጥ ለተነዳው $driven ኪ.ሜ እንደገና ይሰላል: በ$agreed ፋንታ $fare።';
   }
 
   @override
   String drvTripEarlyNoDistance(String fare) {
-    return 'የተነዳው ርቀት ሊለካ አይችልም፣ ስለዚህ የተያዘው $fare ታሪፍ ይጸናል።';
+    return 'የተነዳው ርቀት ሊለካ አይችልም፣ ስለዚህ የተያዘው $fare ዋጋ ይጸናል።';
   }
 
   @override
@@ -12191,7 +12189,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get drvTripAddCharges =>
-      'ተሳፋሪው ከታሪፉ በተጨማሪ ያለበትን የመንገድ ክፍያ ወይም ሌሎች ክፍያዎች ያክሉ።';
+      'ተሳፋሪው ከዋጋው በተጨማሪ ያለበትን የመንገድ ክፍያ ወይም ሌሎች ክፍያዎች ያክሉ።';
 
   @override
   String get drvTripTolls => 'የመንገድ ክፍያዎች';
@@ -12214,7 +12212,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get drvTripComplete => 'አጠናቅ';
 
   @override
-  String get drvTripTripFare => 'የጉዞ ታሪፍ';
+  String get drvTripTripFare => 'የጉዞ ዋጋ';
 
   @override
   String drvTripOtherChargesNote(String note) {
@@ -12835,7 +12833,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get drvVehViewPermit => 'የተሰቀለውን ፈቃድ ይመልከቱ';
 
   @override
-  String get drvVehMeterDigital => 'ዲጂታል ሜትር';
+  String get drvVehMeterDigital => 'Meter Digital';
 
   @override
   String get drvVehIcMismatch => 'የመታወቂያ ቁጥር አይዛመድም';
@@ -13219,7 +13217,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String drvCitySeatDeclineBody(String rider) {
-    return 'ለ$rider ይነገረዋል፣ የተያዘ ማንኛውም ታሪፍም ይመለስለታል።';
+    return 'ለ$rider ይነገረዋል፣ የተያዘ ማንኛውም ዋጋም ይመለስለታል።';
   }
 
   @override
@@ -13230,7 +13228,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get drvCitySeatTripFinished =>
-      'ጉዞው አብቅቷል። በመተግበሪያ የተከፈሉ ታሪፎች ኮሚሽን ተቀንሶ ይከፈሉዎታል።';
+      'ጉዞው አብቅቷል። በመተግበሪያ የተከፈሉ ዋጋዎች ኮሚሽን ተቀንሶ ይከፈሉዎታል።';
 
   @override
   String get drvCityCancelTitle => 'ይህን ጉዞ ይሰርዙ?';
@@ -13347,7 +13345,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String drvCityFixedFareLine(String amount) {
-    return 'በዚህ መንገድ ላይ ቋሚ ታሪፍ $amount።';
+    return 'በዚህ መንገድ ላይ ቋሚ ዋጋ $amount።';
   }
 
   @override
@@ -13356,7 +13354,7 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get drvCityRidersFare => 'የተሳፋሪው ታሪፍ';
+  String get drvCityRidersFare => 'የተሳፋሪው ዋጋ';
 
   @override
   String get drvCityUploadPermit => 'ፈቃድ ስቀል';
@@ -13375,10 +13373,10 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get drvCityWithdrawOffer => 'ቅናሹን አንሳ';
+  String get drvCityWithdrawOffer => 'አቅርቦቱን አንሳ';
 
   @override
-  String get drvCityChangeOffer => 'ቅናሹን ቀይር';
+  String get drvCityChangeOffer => 'አቅርቦቱን ቀይር';
 
   @override
   String get drvCityMakeOffer => 'ዋጋ አቅርብ';
@@ -13389,7 +13387,7 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get drvCityYourOffer => 'የእርስዎ ቅናሽ';
+  String get drvCityYourOffer => 'የእርስዎ አቅርቦት';
 
   @override
   String drvCityLowerBy(String amount) {
@@ -13402,7 +13400,7 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get drvCityFixedFareRoute => 'ይህ መንገድ ቋሚ ታሪፍ አለው።';
+  String get drvCityFixedFareRoute => 'ይህ መንገድ ቋሚ ዋጋ አለው።';
 
   @override
   String drvCityDiffOnRiders(String diff, String fare) {
@@ -13420,7 +13418,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String drvCitySendOffer(String amount) {
-    return 'ቅናሽ ላክ $amount';
+    return 'አቅርቦት ላክ $amount';
   }
 
   @override
@@ -13473,7 +13471,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String drvCityGiveUpFee(String amount) {
-    return 'አሁን ስለተውት ከGET ቦርሳዎ $amount ይከፍላሉ።';
+    return 'አሁን ስለተውት ከGET walletዎ $amount ይከፍላሉ።';
   }
 
   @override
@@ -13556,16 +13554,16 @@ class AppLocalizationsAm extends AppLocalizations {
   String get drvCityRiderRated => 'ተሳፋሪው ደረጃ ሰጥቶዎታል';
 
   @override
-  String get drvCityTitle => 'ከከተማ ወደ ከተማ';
+  String get drvCityTitle => 'City to City';
 
   @override
-  String get drvCityBlockedTitle => 'ገና የከተማ ወደ ከተማ ጉዞዎችን መውሰድ አይችሉም';
+  String get drvCityBlockedTitle => 'ገና የCity to City ጉዞዎችን መውሰድ አይችሉም';
 
   @override
   String get drvCitySkipNoPenalty => 'ማንኛውንም ጥያቄ ይዝለሉ: ቅጣት የለም';
 
   @override
-  String get drvCityNoRequestsTitle => 'አሁን የከተማ ወደ ከተማ ጥያቄዎች የሉም';
+  String get drvCityNoRequestsTitle => 'አሁን የCity to City ጥያቄዎች የሉም';
 
   @override
   String get drvCityNoRequestsBody =>
@@ -13600,7 +13598,7 @@ class AppLocalizationsAm extends AppLocalizations {
       'አብዛኞቹ መንገዶች ጥቂት ዓመታት የማሽከርከር ልምድ ይፈልጋሉ። ፈቃድዎ መጀመሪያ የተሰጠበትን ያክሉ።';
 
   @override
-  String get drvCityNoTripsTitle => 'እስካሁን የከተማ ወደ ከተማ ጉዞዎች የሉም';
+  String get drvCityNoTripsTitle => 'እስካሁን የCity to City ጉዞዎች የሉም';
 
   @override
   String get drvCityNoTripsBody =>
@@ -13730,7 +13728,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get drvMoneyMeterTrips => 'ከእነሱ በሜትር / TEKSI';
 
   @override
-  String get drvMoneyFares => 'ታሪፎች';
+  String get drvMoneyFares => 'ዋጋዎች';
 
   @override
   String get drvMoneySurcharges => 'ተጨማሪ ክፍያዎች';
@@ -13902,7 +13900,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get drvMoneyBank => 'ባንክ';
 
   @override
-  String get drvMoneyEwallet => 'ኢ-ቦርሳ';
+  String get drvMoneyEwallet => 'ኢ-ዋሌት';
 
   @override
   String get drvMoneyAccountNumber => 'የመለያ ቁጥር';
@@ -14420,7 +14418,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String homeAutoAcceptOffer(String amount) {
-    return 'የ$amount ቅናሽን በራስ-ሰር ተቀበል';
+    return 'የ$amount አቅርቦትን በራስ-ሰር ተቀበል';
   }
 
   @override
@@ -14936,7 +14934,7 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get confirmFamilyHost => 'የቤተሰብ አስተናጋጅ';
+  String get confirmFamilyHost => 'የFamily አስተናጋጅ';
 
   @override
   String confirmFamilyLeftThisMonth(String amount) {
@@ -15166,7 +15164,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get trackYouRaisedFare => 'ዋጋውን ከፍ አድርገዋል';
 
   @override
-  String get trackOfferChanged => 'ከመቀበልዎ በፊት ያ ቅናሽ ተቀይሯል።';
+  String get trackOfferChanged => 'ከመቀበልዎ በፊት ያ አቅርቦት ተቀይሯል።';
 
   @override
   String get trackRequestCancelled => 'ጥያቄው ተሰርዟል';
@@ -15181,7 +15179,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String trackAutoAccept(String amount) {
-    return 'የ$amount ቅናሽን በራስ-ሰር ተቀበል';
+    return 'የ$amount አቅርቦትን በራስ-ሰር ተቀበል';
   }
 
   @override
@@ -15345,18 +15343,18 @@ class AppLocalizationsAm extends AppLocalizations {
   String get trackAllDriversVerified => 'ሁሉም ሹፌሮች የተረጋገጡ ናቸው';
 
   @override
-  String get trackOneOffer => '1 ቅናሽ — ሹፌር ይምረጡ';
+  String get trackOneOffer => '1 አቅርቦት — ሹፌር ይምረጡ';
 
   @override
   String trackNOffers(String n) {
-    return '$n ቅናሾች — ሹፌር ይምረጡ';
+    return '$n አቅርቦቶች — ሹፌር ይምረጡ';
   }
 
   @override
   String get trackAcceptOneThatSuits => 'የሚስማማዎትን ይቀበሉ';
 
   @override
-  String get trackNoOffersYet => 'እስካሁን ቅናሽ የለም';
+  String get trackNoOffersYet => 'እስካሁን አቅርቦት የለም';
 
   @override
   String get trackRaiseAndSearch => 'ዋጋዎን ከፍ አድርገው እንደገና ይፈልጉ';
@@ -15477,10 +15475,10 @@ class AppLocalizationsAm extends AppLocalizations {
       'እዚህ መወያየት የሚችሉት የዚህ ጉዞ ተሳፋሪና ሹፌር ብቻ ናቸው።';
 
   @override
-  String get tripChatYourDriverC2c => 'ሹፌርዎ · ከከተማ ወደ ከተማ';
+  String get tripChatYourDriverC2c => 'ሹፌርዎ · City to City';
 
   @override
-  String get tripChatYourPassengerC2c => 'ተሳፋሪዎ · ከከተማ ወደ ከተማ';
+  String get tripChatYourPassengerC2c => 'ተሳፋሪዎ · City to City';
 
   @override
   String tripCallPeer(String name) {
@@ -16194,7 +16192,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get placesChat => 'ውይይት';
 
   @override
-  String get placesCourier => 'መልዕክተኛ';
+  String get placesCourier => 'ኩሪየር';
 
   @override
   String get placesDriver => 'ሹፌር';
@@ -16298,7 +16296,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String walletC2cYouOwe(String amount) {
-    return 'ከከተማ ወደ ከተማ: $amount ዕዳ አለብዎት';
+    return 'City to City: $amount ዕዳ አለብዎት';
   }
 
   @override
@@ -18344,7 +18342,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get courierAddonMoreFloors => 'ተጨማሪ ፎቆች';
 
   @override
-  String get courierAddonStairsDrop => 'በማድረሻው ደረጃዎች';
+  String get courierAddonStairsDrop => 'በማውረጃው ደረጃዎች';
 
   @override
   String get courierAddonFloorsNoLift => 'ሊፍት የሌላቸው ፎቆች';
@@ -18366,7 +18364,7 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get courierAddonParcelCover => 'የእሽግ ሽፋን';
+  String get courierAddonParcelCover => 'የጥቅል ሽፋን';
 
   @override
   String get courierAddonDeclaredValue => 'የተገለጸ ዋጋ';
@@ -18393,7 +18391,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String courierClaimStatus(String amount, String status) {
-    return 'የእሽግ ሽፋን ጥያቄ ለ$amount፦ $status';
+    return 'የጥቅል ሽፋን ጥያቄ ለ$amount፦ $status';
   }
 
   @override
@@ -18402,14 +18400,14 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get courierClaimReport => 'በእሽጉ ላይ ያለ ችግር ሪፖርት ያድርጉ';
+  String get courierClaimReport => 'በጥቅሉ ላይ ያለ ችግር ሪፖርት ያድርጉ';
 
   @override
   String get courierClaimSent => 'ጥያቄው ተልኳል። ውሳኔውን እናሳውቅዎታለን።';
 
   @override
   String courierClaimCoveredUpTo(String amount) {
-    return 'እሽግዎ እስከ $amount ድረስ ሽፋን ነበረው። በመቀበያና በርክክብ ጊዜ የተነሱት ፎቶዎች ከጉዞው ጋር ተቀምጠዋል።';
+    return 'ጥቅልዎ እስከ $amount ድረስ ሽፋን ነበረው። በመቀበያና በርክክብ ጊዜ የተነሱት ፎቶዎች ከጉዞው ጋር ተቀምጠዋል።';
   }
 
   @override
@@ -18436,11 +18434,11 @@ class AppLocalizationsAm extends AppLocalizations {
   String get courierWhereToDeliver => 'የት ይድረስ';
 
   @override
-  String get courierRecipientCallNote => 'መልእክተኛው በማድረሻው ላይ ወደዚህ ቁጥር ይደውላል።';
+  String get courierRecipientCallNote => 'መልእክተኛው በማውረጃው ላይ ወደዚህ ቁጥር ይደውላል።';
 
   @override
   String get courierRecipientSendNote =>
-      'መልእክተኛው እሽጉን ሲወስድ የመከታተያ ሊንኩንና የማረጋገጫ ኮዱን እንልክላቸዋለን።';
+      'መልእክተኛው ጥቅሉን ሲወስድ የመከታተያ ሊንኩንና የማረጋገጫ ኮዱን እንልክላቸዋለን።';
 
   @override
   String get courierOfferYourPrice => 'ዋጋዎን ያቅርቡ';
@@ -18471,10 +18469,10 @@ class AppLocalizationsAm extends AppLocalizations {
   String get courierMyDeliveries => 'የእኔ ማድረሻዎች';
 
   @override
-  String get courierTitle => 'መልእክተኛ';
+  String get courierTitle => 'ኩሪየር';
 
   @override
-  String get courierTabSend => 'እሽግ ይላኩ';
+  String get courierTabSend => 'ጥቅል ይላኩ';
 
   @override
   String get courierAddressDetails => 'የአድራሻ ዝርዝር (ፎቅ፣ ክፍል)';
@@ -18486,7 +18484,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get courierPickup => 'መቀበያ';
 
   @override
-  String get courierDropOff => 'ማድረሻ';
+  String get courierDropOff => 'ማውረጃ';
 
   @override
   String get courierRecipient => 'ተቀባይ';
@@ -18508,7 +18506,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String courierNoVehicle(String size) {
-    return 'የ$size መጠን እሽግ የሚወስድ ተሽከርካሪ እስካሁን የለም።';
+    return 'የ$size መጠን ጥቅል የሚወስድ ተሽከርካሪ እስካሁን የለም።';
   }
 
   @override
@@ -18522,7 +18520,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get courierAddons => 'ተጨማሪዎች';
 
   @override
-  String get courierProhibitedAck => 'እሽጌ ከተከለከሉ ዕቃዎች አንዱንም አልያዘም';
+  String get courierProhibitedAck => 'ጥቅሌ ከተከለከሉ ዕቃዎች አንዱንም አልያዘም';
 
   @override
   String get courierSeeProhibited => 'የተከለከሉ ዕቃዎችን ይመልከቱ';
@@ -18532,7 +18530,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get courierRecipientPaysNote =>
-      'እሽጉ ሲደርስ ለመልእክተኛው በጥሬ ገንዘብ። አሁን ምንም አይከፍሉም።';
+      'ጥቅሉ ሲደርስ ለመልእክተኛው በጥሬ ገንዘብ። አሁን ምንም አይከፍሉም።';
 
   @override
   String get courierYourPrice => 'የእርስዎ ዋጋ';
@@ -18566,7 +18564,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get freightAtPickup => 'በመቀበያው';
 
   @override
-  String get freightAtDropOff => 'በማድረሻው';
+  String get freightAtDropOff => 'በማውረጃው';
 
   @override
   String get freightSignature => 'ፊርማ';
@@ -18740,13 +18738,13 @@ class AppLocalizationsAm extends AppLocalizations {
   String get freightPickupAddress => 'የመቀበያ አድራሻ';
 
   @override
-  String get freightDropAddress => 'የማድረሻ አድራሻ';
+  String get freightDropAddress => 'የማውረጃ አድራሻ';
 
   @override
   String get freightLoadingPoint => 'ጭነት የሚጫንበት ቦታ';
 
   @override
-  String get freightDropPoint => 'ጭነት የሚራገፍበት ቦታ';
+  String get freightDropPoint => 'የጭነት ማውረጃ ቦታ';
 
   @override
   String get freightAddress => 'አድራሻ';
@@ -18822,7 +18820,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get freightNoDeliveries =>
-      'እስካሁን ማድረሻዎች የሉም። እሽግ ይላኩ፣ መልእክተኞችም አቅርቦታቸውን ይልኩልዎታል።';
+      'እስካሁን ማድረሻዎች የሉም። ጥቅል ይላኩ፣ መልእክተኞችም አቅርቦታቸውን ይልኩልዎታል።';
 
   @override
   String get freightNoRequests =>
@@ -18858,7 +18856,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get freightOfferGone => 'ያ አቅርቦት ከአሁን በኋላ የለም።';
 
   @override
-  String get cityToCity => 'ከከተማ ወደ ከተማ';
+  String get cityToCity => 'City to City';
 
   @override
   String get cityHeroTitle => 'ራቅ ብለው ይሄዳሉ? ወደ ሌላ ከተማ ሙሉ መኪና ይያዙ፣ ከበር እስከ በር።';
@@ -18877,7 +18875,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get cityYourTrips => 'ጉዞዎችዎ';
 
   @override
-  String get cityNoTrips => 'እስካሁን የከተማ ወደ ከተማ ጉዞዎች የሉም። ከላይ አንዱን ያቅዱ።';
+  String get cityNoTrips => 'እስካሁን የCity to City ጉዞዎች የሉም። ከላይ አንዱን ያቅዱ።';
 
   @override
   String get cityOffersFromDrivers => 'ከሹፌሮች የቀረቡ አቅርቦቶች';
@@ -19260,11 +19258,11 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get cityFamilyHost => 'የቤተሰብ አስተናጋጅ';
+  String get cityFamilyHost => 'የFamily አስተናጋጅ';
 
   @override
   String cityOwnerGetWallet(String owner) {
-    return '$owner GET wallet';
+    return '$owner GET.wallet';
   }
 
   @override
@@ -19274,7 +19272,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get cityYourGetWallet => 'GET wallet ዎ';
 
   @override
-  String get citySendAParcel => 'እሽግ ይላኩ';
+  String get citySendAParcel => 'ጥቅል ይላኩ';
 
   @override
   String citySeatsLeftOf(String left, String total) {
@@ -19294,11 +19292,11 @@ class AppLocalizationsAm extends AppLocalizations {
   String get cityASeat => 'አንድ መቀመጫ';
 
   @override
-  String get cityAParcel => 'አንድ እሽግ';
+  String get cityAParcel => 'አንድ ጥቅል';
 
   @override
   String cityParcelUpTo(String size, String price) {
-    return 'እስከ $size መጠን ያለ እሽግ፣ $price';
+    return 'እስከ $size መጠን ያለ ጥቅል፣ $price';
   }
 
   @override
@@ -19526,7 +19524,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String citySuggested(String suggested, String card, String addOn) {
-    return 'የተጠቆመ $suggested፦ የዋጋ ሰንጠረዥ $card + ከከተማ ወደ ከተማ $addOn';
+    return 'የተጠቆመ $suggested፦ የዋጋ ሰንጠረዥ $card + City to City $addOn';
   }
 
   @override
@@ -19537,7 +19535,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String cityNotAvailableFrom(String place) {
-    return 'ከከተማ ወደ ከተማ ከ$place እስካሁን አይገኝም።';
+    return 'City to City ከ$place እስካሁን አይገኝም።';
   }
 
   @override
@@ -20540,10 +20538,10 @@ class AppLocalizationsAm extends AppLocalizations {
   String get familyRemove => 'አስወግድ';
 
   @override
-  String get familyTitle => 'ቤተሰብ';
+  String get familyTitle => 'Family';
 
   @override
-  String get familyNotAvailable => 'ቤተሰብ በአካባቢዎ እስካሁን አይገኝም';
+  String get familyNotAvailable => 'Family በአካባቢዎ እስካሁን አይገኝም';
 
   @override
   String get familyRideAsFamily => 'እንደ ቤተሰብ ይጓዙ';
@@ -20912,4 +20910,14853 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get familyCheckCode => 'ኮዱን አረጋግጥ';
+
+  @override
+  String get kHelpKb1Title => 'እንዴት እመዘገባለሁ?';
+
+  @override
+  String get kHelpKb1Answer =>
+      'በመጀመሪያው ገጽ ላይ የሞባይል ቁጥርዎን ያስገቡና «ተመዝገብና ኮድ ላክ» የሚለውን ይንኩ። ባለ 6 አሃዝ ኮድ በኤስኤምኤስ እንልክልዎታለን፤ ያስገቡት፣ ከዚያም ለመግቢያ ባለ 6 አሃዝ PIN ይምረጡ። በዚሁ ደረጃ የጓደኛዎን የሪፈራል ኮድ ማከል ይችላሉ።\n\nኦፕሬተሩ አዲስ ምዝገባዎችን ለጊዜው ካቆመ፣ መለያ የሌለው ቁጥር ይህ ይነገረዋል እና ገና መመዝገብ አይችልም፤ ያሉ መለያዎች ግን አሁንም መግባት ይችላሉ።';
+
+  @override
+  String get kHelpKb2Title => 'እንዴት እገባለሁ?';
+
+  @override
+  String get kHelpKb2Answer =>
+      'የሞባይል ቁጥርዎን ያስገቡ። መለያ ካለዎት ባለ 6 አሃዝ PINዎን ያስገቡ፤ ኤስኤምኤስ አያስፈልግም፣ እና ያው PIN በማንኛውም መሣሪያ ላይ ይሰራል። 5 የተሳሳቱ PIN ከገቡ በኋላ መግባት ለ15 ደቂቃ ይቆለፋል።';
+
+  @override
+  String get kHelpKb3Title => 'PINዬን ረሳሁ';
+
+  @override
+  String get kHelpKb3Answer =>
+      'በPIN ገጹ ላይ «PIN ረሱ? በኤስኤምኤስ ያረጋግጡ» የሚለውን ይንኩ። ወደ ቁጥርዎ ኮድ እንልካለን፤ ያስገቡትና አዲስ PIN ይምረጡ።\n\nአስቀድመው ገብተዋል? ወደ ቅንብሮች > የመግቢያ PIN ቀይር ይሂዱና እዚያ «PIN ረሱ?» የሚለውን ይምረጡ፤ ኮዱ ወደ መለያዎ የራሱ ቁጥር ይላካል።';
+
+  @override
+  String get kHelpKb3Action => 'የመግቢያ PIN ቀይር';
+
+  @override
+  String get kHelpKb4Title => 'PINዬን እንዴት እቀይራለሁ?';
+
+  @override
+  String get kHelpKb4Answer =>
+      'ወደ ቅንብሮች > የመግቢያ PIN ቀይር ይሂዱ። የአሁኑን PINዎን ያስገቡ፣ አዲስ ባለ 6 አሃዝ PIN ይምረጡና እንደገና ያስገቡት። አዲሱ PIN በሁለቱም የGET.ride መተግበሪያዎች ወዲያውኑ ይሰራል።';
+
+  @override
+  String get kHelpKb4Action => 'የመግቢያ PIN ቀይር';
+
+  @override
+  String get kHelpKb5Title => 'የኤስኤምኤስ ኮዱ እየደረሰኝ አይደለም';
+
+  @override
+  String get kHelpKb5Answer =>
+      'ቁጥሩና የአገር ኮዱ ትክክል መሆናቸውን ያረጋግጡ፣ አንድ ደቂቃ ይጠብቁ፣ ከዚያም «ኮድ እንደገና ላክ» የሚለውን ይንኩ። ስልክዎ ኔትወርክ እንዳለውና ከማይታወቁ ላኪዎች የሚመጡ መልእክቶችን እንደማያግድ ያረጋግጡ። አሁንም ካልደረሰ፣ በስልክ ቁጥር ገጹ ላይ ያለው «የግንኙነት ምርመራ» አዝራር ግንኙነቱን ይፈትሻል እና የሙከራ ኮድ መላክ ይችላል።';
+
+  @override
+  String get kHelpKb6Title => 'ስልክ ቁጥሬን እንዴት እቀይራለሁ?';
+
+  @override
+  String get kHelpKb6Answer =>
+      'ወደ ቅንብሮች > ስልክ ቁጥር ቀይር ይሂዱና አዲሱን ቁጥር ያስገቡ። ወደ እሱ ኮድ እንልካለን፤ ኮዱን ሲያስገቡ ለውጡ ተግባራዊ ይሆናል። የመግቢያ PINዎ እንዳለ ይቆያል። የሌላ መለያ የሆነ ቁጥር መጠቀም አይቻልም።';
+
+  @override
+  String get kHelpKb6Action => 'ስልክ ቁጥር ቀይር';
+
+  @override
+  String get kHelpKb7Title => 'ስሜን ወይም የመገለጫ ፎቶዬን እንዴት እቀይራለሁ?';
+
+  @override
+  String get kHelpKb7Answer =>
+      'መለያ > መገለጫ ያርትዑ የሚለውን ይክፈቱ (ወይም በምናሌው ላይኛው ክፍል ያለውን ስምዎን ይንኩ)። ስምዎንና ኢሜይልዎን መቀየር እና የመገለጫ ፎቶ ማንሳት ወይም መምረጥ ይችላሉ። ሹፌሮች ሊያሳፍሩዎት ሲመጡ ፎቶዎን ያያሉ።';
+
+  @override
+  String get kHelpKb7Action => 'መገለጫ ያርትዑ';
+
+  @override
+  String get kHelpKb8Title => 'ወደ ጨለማ ሁነታ እንዴት እቀይራለሁ?';
+
+  @override
+  String get kHelpKb8Answer =>
+      'ወደ ቅንብሮች > መልክ ይሂዱና ብሩህ፣ ጨለማ ወይም ሲስተም ይምረጡ። ሲስተም የስልክዎን ቅንብር ይከተላል።';
+
+  @override
+  String get kHelpKb8Action => 'ቅንብሮችን ክፈት';
+
+  @override
+  String get kHelpKb9Title => 'ትሮቹ ምን ያደርጋሉ?';
+
+  @override
+  String get kHelpKb9Answer =>
+      '«ጉዞ» ጉዞ ያስይዛል፣ «ጉዞዎች» ታሪክዎን ይዘረዝራል፣ «ዋሌት» ቀሪ ሂሳቦችዎን ይይዛል፣ «መንዳት» ለአጋሮች ነው፣ «መለያ» ደግሞ መገለጫዎን፣ ደህንነትንና ቅንብሮችን ይዟል። የምናሌ አዝራሩ ተመሳሳይ ገጾች ያሉበትን የጎን ምናሌ ይከፍታል። መለያ > የተጠቃሚ መመሪያ እያንዳንዱን የመተግበሪያውን ክፍል ያብራራል።';
+
+  @override
+  String get kHelpKb9Action => 'የተጠቃሚ መመሪያውን ክፈት';
+
+  @override
+  String get kHelpKb10Title => 'ጉዞ እንዴት አስይዛለሁ?';
+
+  @override
+  String get kHelpKb10Answer =>
+      'በ«ጉዞ» ላይ የመሳፈሪያ ቦታው የአሁኑ አካባቢዎ ነው። «ወዴት?» የሚለውን ይንኩ፣ መድረሻዎን ይፈልጉ፣ የቅርብ ጊዜ ወይም የተቀመጠ ቦታ ይምረጡ፣ ወይም በካርታው ላይ ይምረጡ። አገልግሎት ይምረጡ፣ በጥሬ ገንዘብ ወይም በGET.wallet ይክፈሉ፣ ከፈለጉ ለሹፌሩ ማስታወሻ ያክሉ፣ እና «ሹፌር ፈልግ» የሚለውን ይንኩ። በአቅራቢያ ያሉ ሹፌሮች ወዲያውኑ ይጠየቃሉ፤ ማንም ያልተቀበለው ጥያቄ ከ7 ደቂቃ በኋላ ጊዜው ያልፋል።';
+
+  @override
+  String get kHelpKb10Action => 'ጉዞ ያስይዙ';
+
+  @override
+  String get kHelpKb11Title => 'የጉዞ ዋጋው እንዴት ይሰላል?';
+
+  @override
+  String get kHelpKb11Answer =>
+      'የጉዞ ዋጋው ከመንገዱ ርቀትና ጊዜ ይገመታል፣ ባለበት ቦታ የቀጥታ የትራፊክ መረጃን በመጠቀም፣ እና በመረጡት አገልግሎት መሠረት ይሰላል። የተገመቱ የመንገድ ክፍያዎች ለብቻቸው ይታያሉ እና በጉዞ ዋጋው ውስጥ አይካተቱም። አቅርቦቶች በሚፈቀዱበት ቦታ ከማስያዝዎ በፊት የራስዎን ዋጋ ማስቀመጥ ይችላሉ (ከተመከረው ዋጋ ከ70% እስከ 400%)።';
+
+  @override
+  String get kHelpKb12Title => 'የራሴን ዋጋ ማቅረብ እችላለሁ?';
+
+  @override
+  String get kHelpKb12Answer =>
+      'በአካባቢዎ አቅርቦቶች በሚፈቀዱበት ቦታ፣ የማስያዣ ገጹ የተመከረውን ዋጋ ከ − እና + አዝራሮች ጋር ያሳያል፣ እና ከእሱ ከ70% እስከ 400% የራስዎን መጠን ማስገባት ይችላሉ። በሚጠብቁበት ጊዜ ሹፌሮችም የመልስ አቅርቦት ሊልኩልዎት ይችላሉ፤ ይቀበሉት፣ ውድቅ ያድርጉት ወይም ዋጋዎን ከፍ ያድርጉ። በአንድ ጊዜ የአንድ ሹፌር አቅርቦት ብቻ ይቆማል።';
+
+  @override
+  String get kHelpKb12Action => 'ጉዞ ያስይዙ';
+
+  @override
+  String get kHelpKb13Title => 'እየጠበቅሁ ዋጋዬን እንዴት ከፍ አደርጋለሁ?';
+
+  @override
+  String get kHelpKb13Answer =>
+      'ጥያቄዎ አሁንም ሹፌር እየፈለገ ሳለ፣ በጉዞ ገጹ ላይ ያሉትን የመጨመሪያ አዝራሮች (+RM1፣ +RM5 ወይም +RM10) ይጠቀሙ። ጭማሪ ዋጋውን እስከ መጀመሪያው ግምት 4 እጥፍ ሊያደርስ ይችላል፤ ያለውን የሹፌር አቅርቦት ያስወግዳል እና ሹፌሮችን እንደገና ያሳውቃል። ከተወሰነ ጊዜ በኋላ ማንም ካልተቀበለ መተግበሪያው ዋጋውን እንዲጨምርልዎ ያቀርባል።';
+
+  @override
+  String get kHelpKb14Title => 'አንድ ሹፌር የተለየ ዋጋ አቀረበ';
+
+  @override
+  String get kHelpKb14Answer =>
+      'የሹፌሩ የመልስ አቅርቦት በጉዞ ገጹ ላይ ከመኪናውና ደረጃው ጋር እንደ ካርድ ይታያል። ያንን ሹፌር በዋጋው ለማስያዝ «ተቀበል»፣ በዋጋዎ መጠበቅ ለመቀጠል «አትቀበል» ይንኩ። አቅርቦት ለ45 ሰከንድ ይቆያል፤ አዲስ አቅርቦት ቢተካው፣ መቀበል የሚቻለው የሚታየውን ብቻ ነው።';
+
+  @override
+  String get kHelpKb15Title => 'በመንገድ ላይ ማቆሚያዎችን ማከል እችላለሁ?';
+
+  @override
+  String get kHelpKb15Answer =>
+      'አዎ። በማስያዣ ገጹ ላይ «ሌላ ማቆሚያ ያክሉ» የሚለውን ይንኩ። በመሳፈሪያ ቦታውና በመድረሻው መካከል እስከ 4 ማቆሚያዎች ማከል ይችላሉ፤ በቅደም ተከተል ይጎበኛሉ፣ መንገዱና ዋጋውም በእነሱ በኩል ያልፋሉ። ሹፌሩ እያንዳንዱን ማቆሚያ ያያል።';
+
+  @override
+  String get kHelpKb15Action => 'ጉዞ ያስይዙ';
+
+  @override
+  String get kHelpKb16Title => 'ለሌላ ሰው ጉዞ እንዴት አስይዛለሁ?';
+
+  @override
+  String get kHelpKb16Answer =>
+      'በማስያዣ ገጹ ላይ «ለሌላ ሰው ያዙ» የሚለውን ይምረጡና የተሳፋሪውን ስምና ስልክ ቁጥር ያስገቡ፣ ወይም «ከዕውቂያዎች ይምረጡ»። ከራስዎ ጉዞ በተጨማሪ ለሌሎች ሰዎች ማንኛውንም ያህል ጉዞዎችን፣ ለእያንዳንዱ ተሳፋሪ አንድ፣ ማስያዝ ይችላሉ። መኪናውን እንዲከታተሉና የጉዞ ኮዱን እንዲያዩ የጉዞውን ሊንክ ያጋሩዋቸው።';
+
+  @override
+  String get kHelpKb16Action => 'ጉዞ ያስይዙ';
+
+  @override
+  String get kHelpKb17Title => 'ቤትና ሥራን እንዴት አስቀምጣለሁ?';
+
+  @override
+  String get kHelpKb17Answer =>
+      'በ«ወዴት?» ላይ «የተቀመጡ» የሚለውን ትር ይክፈቱ። ቤትና ሥራን ያዘጋጁ፣ እና ብዙ ጊዜ የሚሄዱባቸውን ሌሎች ቦታዎች ያክሉ፣ እያንዳንዳቸው የሚጠብቁበት መግቢያ ያላቸው። የተቀመጡ ቦታዎች በመለያዎ ላይ ይቀመጣሉ፣ እርስዎ ብቻ ያዩዋቸዋል። መግባት ያስፈልግዎታል።';
+
+  @override
+  String get kHelpKb17Action => 'ጉዞ ያስይዙ';
+
+  @override
+  String get kHelpKb18Title => 'በጥሬ ገንዘብ ወይም በዋሌት መክፈል እችላለሁ?';
+
+  @override
+  String get kHelpKb18Answer =>
+      'ከማስያዝዎ በፊት በማስያዣ ገጹ ላይ ጥሬ ገንዘብ ወይም GET.wallet ይምረጡ። GET.coin ካለዎት፣ በመውረጃ ቦታ ላይ ከዋጋው ከፊሉን ለመቀነስ GET.coinን ማብራት ይችላሉ፤ ቀሪውን እንደተለመደው ይከፍላሉ።';
+
+  @override
+  String get kHelpKb19Title => 'የማስተዋወቂያ ኮዶች ይሰራሉ?';
+
+  @override
+  String get kHelpKb19Answer =>
+      'የማስያዣ ገጹ የማስተዋወቂያ ኮድ ሳጥን አለው፣ ነገር ግን በአሁኑ ጊዜ ምንም ማስተዋወቂያ ስለሌለ ኮዶች አይቀበሉም። በGET.coin የሚሰጡ የጉዞ ሽልማቶችና የሪፈራል ጉርሻዎች አሁን ያሉት የመቆጠቢያ መንገዶች ናቸው።';
+
+  @override
+  String get kHelpKb20Title => 'GET.ride እዚህ አይገኝም';
+
+  @override
+  String get kHelpKb20Answer =>
+      'GET.ride የሚሰራው ኦፕሬተሩ ባዘጋጃቸው ክልሎች ውስጥ ብቻ ነው፣ እና አንድ ክልል ለጊዜው ሊቆም ይችላል። የመሳፈሪያ ቦታዎ፣ አንድ ማቆሚያ ወይም መድረሻው ከእነሱ ውጭ ከሆነ፣ መተግበሪያው ይህን ይነግርዎታል እና ያንን ነጥብ ለመቀየር ያቀርባል። በአቅራቢያ ያለ ዋና መንገድ ይሞክሩ ወይም ማቆሚያውን ያስወግዱ። በመግቢያ ላይ «አገልግሎቱ አይገኝም» ካዩ፣ ኔትወርክዎ ታግዷል፤ ሌላ ግንኙነት ይሞክሩ ወይም ድጋፍን ያግኙ።';
+
+  @override
+  String get kHelpKb21Title => 'የልጅ መቀመጫ መጠየቅ ወይም የቤት እንስሳ ማምጣት እችላለሁ?';
+
+  @override
+  String get kHelpKb21Answer =>
+      'የልጅ ደህንነት መቀመጫ ለመጠየቅ፣ ከቤት እንስሳ ጋር እንደሚጓዙ ለመግለጽ፣ ወይም ከመደበኛ መኪና መቀመጫዎች በላይ ተሳፋሪዎች እንደሆናችሁ ለማሳወቅ በማስያዣ ገጹ ላይ «አማራጮች»ን ይክፈቱ። ሌላ ማንኛውንም ነገር ለሹፌርዎ በሚጻፈው ማስታወሻ ውስጥ ያክሉ።';
+
+  @override
+  String get kHelpKb22Title => 'ሹፌሬን እንዴት እከታተላለሁ?';
+
+  @override
+  String get kHelpKb22Answer =>
+      'አንድ ሹፌር እንደተቀበለ፣ የጉዞ ገጹ ስሙን፣ ፎቶውን፣ መኪናውን፣ ታርጋውንና ደረጃውን ያሳያል፣ ወደ እርስዎ ሲነዳም መኪናውን በካርታው ላይ ያንቀሳቅሳል። በቀጥታ ይዘምናል፤ መተግበሪያውን ቢዘጉ እንደገና ሲከፍቱት ወደ ጉዞው ይመልስዎታል።';
+
+  @override
+  String get kHelpKb23Title => 'የጉዞ ኮድ ምንድን ነው?';
+
+  @override
+  String get kHelpKb23Answer =>
+      'የጉዞ ኮዱ ጉዞው እስኪጀመር ድረስ በጉዞ ገጽዎ ላይ ይታያል። ሹፌሩ ሲደርስ ይንገሩት፤ ጉዞውን ከመጀመሩ በፊት ትክክለኛው ተሳፋሪ መሆኑን ለማረጋገጥ ያስገባዋል። መኪናው ከመድረሱ በፊት በፍጹም አያጋሩት።';
+
+  @override
+  String get kHelpKb24Title => 'ሹፌሬን እንዴት አገኛለሁ?';
+
+  @override
+  String get kHelpKb24Answer =>
+      'ሹፌር ከተቀበለ በኋላ በጉዞ ገጹ ላይ «ደውል» ወይም «መልእክት» ይጠቀሙ። «ደውል» የሁለታችሁንም ስልክ ቁጥር ሳያሳይ በሞባይል ዳታ ወይም በWi-Fi በመተግበሪያው ውስጥ ሹፌርዎን ይደውላል፤ ቁጥሩ ሲገኝ ለመደበኛ የስልክ ጥሪ «ደውል»ን ተጭነው ይያዙ። «መልእክት» ለዚህ ጉዞ በመተግበሪያው ውስጥ ያለውን ውይይት ይከፍታል።';
+
+  @override
+  String get kHelpKb25Title => 'ጉዞን እንዴት እሰርዛለሁ?';
+
+  @override
+  String get kHelpKb25Answer =>
+      'ጉዞው ከመጀመሩ በፊት በጉዞ ገጹ ላይ «ጉዞውን ሰርዝ» የሚለውን ይንኩና ምክንያት ይምረጡ፤ ወዲያውኑ ይሰረዛል። ጉዞው ላይ ከሆኑ በኋላ አዝራሩ «መሰረዝን ጠይቅ» ይሆናል፤ ሹፌሩ እንዲያረጋግጥ ይጠየቃል፣ እስኪያረጋግጥም ገጹ «መሰረዝ ተጠይቋል» ያሳያል።';
+
+  @override
+  String get kHelpKb26Title => 'ሹፌሬ ሰረዘ';
+
+  @override
+  String get kHelpKb26Answer =>
+      'ሹፌር መሰረዝ የሚችለው እርስዎ ከመሳፈርዎ በፊት ብቻ ነው፣ እና ምክንያት ይሰጣል፤ የጉዞ ገጹ ያሳየዋል። ለተሰረዘ ጉዞ አይከፍሉም። ወዲያውኑ ከካርታው ሌላ ጉዞ ማስያዝ ይችላሉ።';
+
+  @override
+  String get kHelpKb26Action => 'ጉዞ ያስይዙ';
+
+  @override
+  String get kHelpKb27Title => 'ጉዞዬን ከቤተሰብ ጋር እንዴት አጋራለሁ?';
+
+  @override
+  String get kHelpKb27Answer =>
+      'በጉዞ ገጹ ላይ የማጋሪያ አዝራሩን ይንኩ። ማንም ሰው፣ መለያ ኖረውም አልኖረውም፣ መኪናውን በካርታ ላይ ለመከታተል የሚከፍተው የgetride.my ሊንክ ይልካል። ሊንኩ ሹፌሩን፣ መኪናውንና መንገዱን ያሳያል፣ ነገር ግን ስልክ ቁጥሮችን በፍጹም አያሳይም።';
+
+  @override
+  String get kHelpKb28Title => 'SOS ምን ያደርጋል?';
+
+  @override
+  String get kHelpKb28Answer =>
+      'በጉዞ ወቅት «SOS · አደጋ ጊዜ» የሚለውን ይንኩ። ወደ 999 (ፖሊስ፣ አምቡላንስና እሳት አደጋ) መደወል ወይም የአደጋ ጊዜ ዕውቂያዎችዎን ከአካባቢዎ፣ ከሹፌሩና ከመኪናው ጋር በኤስኤምኤስ ማሳወቅ ይችላሉ። ከጉዞ ውጭ፣ መለያ > ደህንነት > የአደጋ ጊዜ SOS ያሉበትን የካርታ ሊንክ ለዕውቂያዎችዎ ይልካል።';
+
+  @override
+  String get kHelpKb28Action => 'ደህንነትን ክፈት';
+
+  @override
+  String get kHelpKb29Title => 'የአደጋ ጊዜ ዕውቂያዎችን እንዴት አክላለሁ?';
+
+  @override
+  String get kHelpKb29Answer =>
+      'ወደ መለያ > የአደጋ ጊዜ ዕውቂያዎች ይሂዱና እስከ 5 ሰዎች፣ በመጻፍ ወይም ከዕውቂያዎችዎ በመምረጥ፣ ያክሉ። የአደጋ ጊዜ SOS መልእክት የሚልክላቸው እነሱ ናቸው። SOS ከማስፈለጉ በፊት ቢያንስ አንድ ሰው ያክሉ።';
+
+  @override
+  String get kHelpKb29Action => 'የአደጋ ጊዜ ዕውቂያዎች';
+
+  @override
+  String get kHelpKb30Title => 'VoiceProtection ምንድን ነው?';
+
+  @override
+  String get kHelpKb30Answer =>
+      'VoiceProtection በቅንብሮች እና በደህንነት ውስጥ ያለ ማብሪያ ነው። ሲበራ የሹፌሩ ስልክ ከ«ጉዞ ጀምር» እስከ ጉዞው መጨረሻ የጉዞውን ድምፅ ይቀዳል። ቅጂው በዚያ ስልክ ላይ ይቆያል፣ በመተግበሪያው ውስጥ በፍጹም አይጫወትም፣ ከ24 ሰዓት በኋላም ይሰረዛል። ቡድናችን ጋር የሚደርሰው ጉዞ ሪፖርት ከተደረገና የድጋፍ ሰራተኛ ከጠየቀው ብቻ ነው። እየቀዳ ሳለ ተሳፋሪው በጉዞ ገጹ ላይ «ሹፌርዎ ለደህንነት ሲባል ድምፅ እየቀዳ ነው» ያያል። ለስልኮች ብቻ።';
+
+  @override
+  String get kHelpKb30Action => 'ደህንነትን ክፈት';
+
+  @override
+  String get kHelpKb31Title => 'ያለፉ ጉዞዎቼና ደረሰኞቼ የት ናቸው?';
+
+  @override
+  String get kHelpKb31Answer =>
+      'ያስያዟቸውን ጉዞዎች ለማየት «ጉዞዎች»ን ይክፈቱ፤ እንደ ሹፌር ደግሞ የነዱትን ጉዞዎች ለማየት በሹፌር ምናሌ ውስጥ «የጉዞ ታሪክ»ን ይክፈቱ። ደረሰኙን ለማየት የተጠናቀቀ ጉዞን ይንኩ፤ የማስያዣ ቁጥሩን፣ መንገዱን፣ ሰዓቶቹን፣ ሹፌሩንና መኪናውን፣ የክፍያ ዘዴውን፣ የጉዞ ዋጋውንና ማንኛውንም የመንገድ ክፍያ ወይም ሌሎች ክፍያዎችን ይዟል። ያትሙት፣ ወይም ለማጋራት ወይም ለማውረድ PDF ይንኩ። ለመቅዳት ከላይ ያለውን የማስያዣ መታወቂያ ይንኩ።';
+
+  @override
+  String get kHelpKb31Action => 'ጉዞዎችን ክፈት';
+
+  @override
+  String get kHelpKb32Title => 'ለምን የመንገድ ክፍያ ተከፈለብኝ?';
+
+  @override
+  String get kHelpKb32Answer =>
+      'የመንገድ ክፍያዎችና ሌሎች ክፍያዎች ጉዞው ሲያበቃ በሹፌሩ ይገለጻሉ፣ ከጉዞ ዋጋው ተለይተውም በደረሰኝዎ ላይ በራሳቸው መስመር ይዘረዘራሉ። የተሳሳተ ነገር ካለ፣ ጉዞውን ይክፈቱና በማስያዣ ቁጥሩ ድጋፍን ያግኙ።';
+
+  @override
+  String get kHelpKb32Action => 'ጉዞዎችን ክፈት';
+
+  @override
+  String get kHelpKb33Title => 'ከጉዞዎች GET.coin እንዴት አገኛለሁ?';
+
+  @override
+  String get kHelpKb33Answer =>
+      'የተጠናቀቀ ጉዞ በጉዞው ዋጋ ላይ ተመሥርቶ GET.coin ሊያስገኝ ይችላል። ሽልማቱ ጉዞው ሲያበቃ በጉዞ ገጹ ላይ፣ ወይም መተግበሪያው ተዘግቶ ሳለ ጉዞው ካበቃ ከደረሰኙ ይወሰዳል። እያንዳንዱ ጉዞ ሽልማቱን አንድ ጊዜ ይከፍላል።';
+
+  @override
+  String get kHelpKb33Action => 'ጉዞዎችን ክፈት';
+
+  @override
+  String get kHelpKb34Title => 'GET.wallet፣ GET.credit እና GET.coin ምንድን ናቸው?';
+
+  @override
+  String get kHelpKb34Answer =>
+      'GET.wallet እንደ ተሳፋሪም እንደ ሹፌርም የሚጠቀሙበት ዋና ቀሪ ሂሳብዎ ነው። GET.credit ለአጋሮች ነው፤ የጉዞ ኮሚሽንንና በመተግበሪያ ውስጥ ያሉ አገልግሎቶችን ይከፍላል፣ ከGET.wallet ይሞላል፤ ኮሚሽን ሲኖርበት ከዜሮ በታች ሊወርድ ይችላል። GET.coin ለጉዞ ዋጋዎችና ለQR ክፍያዎች መጠቀም፣ ከGET.wallet ጋር መለዋወጥ ወይም ለሌሎች መላክ የሚችሉት የሽልማት ሳንቲም ነው።';
+
+  @override
+  String get kHelpKb34Action => 'ዋሌትን ክፈት';
+
+  @override
+  String get kHelpKb35Title => 'ዋሌቴን እንዴት እሞላለሁ?';
+
+  @override
+  String get kHelpKb35Answer =>
+      'በመተግበሪያ ውስጥ መሙላት ገና አይገኝም፤ ምንም የክፍያ መግቢያ ስላልተገናኘ GET.wallet ከመተግበሪያው ሊሞላ አይችልም። ገንዘብ እንዲጨመርልዎ ከፈለጉ ድጋፍን ያግኙ። እስከዚያው ከጉዞዎችና ከሪፈራሎች GET.coin ማግኘት ይችላሉ።';
+
+  @override
+  String get kHelpKb35Action => 'ከድጋፍ ጋር ይወያዩ';
+
+  @override
+  String get kHelpKb36Title => 'GET.coin ለሌላ ሰው እንዴት እልካለሁ?';
+
+  @override
+  String get kHelpKb36Answer =>
+      'ዋሌት > GET.coin፦ ግዛ፣ ሽጥ፣ ላክ የሚለውን ይክፈቱ፣ «ላክ»ን ይምረጡና የሌላውን ሰው ስልክ ቁጥር ወይም የዋሌት መታወቂያ እና መጠኑን ያስገቡ። እንዲቀበሉት ጥያቄ ይደርሳቸዋል፤ እስኪቀበሉ ምንም አይንቀሳቀስም፣ ጥያቄውም ከ15 ደቂቃ በኋላ ጊዜው ያልፋል። እየጠበቁ ሳለ መመለስ ይችላሉ። ለግላዊነት ሲባል የስማቸውን አጭር ቅጽ ብቻ ያያሉ።';
+
+  @override
+  String get kHelpKb36Action => 'GET.coin ላክ';
+
+  @override
+  String get kHelpKb37Title => 'አንድ ሰው GET.coin ላከልኝ';
+
+  @override
+  String get kHelpKb37Answer =>
+      'ላኪውንና መጠኑን የሚገልጽ የማጽደቂያ ካርድ ባሉበት ማንኛውም ገጽ ላይ ይታያል። ሳንቲሞቹን ለመቀበል «ተቀበል» ይንኩ፣ ወይም አይቀበሉ። የተዉት ጥያቄ ከ15 ደቂቃ በኋላ ጊዜው ያልፋል።';
+
+  @override
+  String get kHelpKb37Action => 'ዋሌትን ክፈት';
+
+  @override
+  String get kHelpKb38Title => 'GET.coin እንዴት እገዛለሁ ወይም እሸጣለሁ?';
+
+  @override
+  String get kHelpKb38Answer =>
+      'ዋሌት > GET.coin፦ ግዛ፣ ሽጥ፣ ላክ የሚለውን ይክፈቱ። መግዛት RM ከGET.wallet ይወስዳል፣ መሸጥ ደግሞ ይመልሰዋል። የመግዣና የመሸጫ ዋጋዎች ከማረጋገጥዎ በፊት ይታያሉ፣ በኦፕሬተሩም ይወሰናሉ፤ ግብይቱ በሰርቨሩ ዋጋ ይፈጸማል።';
+
+  @override
+  String get kHelpKb38Action => 'GET.coin ይገበያዩ';
+
+  @override
+  String get kHelpKb39Title => 'በQR ኮድ እንዴት እከፍላለሁ?';
+
+  @override
+  String get kHelpKb39Answer =>
+      'ዋሌት > ቃኝና ክፈል የሚለውን ይክፈቱና ካሜራውን ወደ ኮዱ ያቅኑ (ወይም ይለጥፉት)። የነጋዴ ኮድ ከGET.wallet ይከፈላል፣ ከፈለጉ ከፊሉን በGET.coin መክፈል ይችላሉ። የGET.ride መለያ ኮድ ደግሞ ለዚያ መለያ የተዘጋጀ «ላክ»ን ይከፍታል።';
+
+  @override
+  String get kHelpKb39Action => 'ቃኝና ክፈል';
+
+  @override
+  String get kHelpKb40Title => 'በQRዬ ገንዘብ እንዴት እቀበላለሁ?';
+
+  @override
+  String get kHelpKb40Answer =>
+      'ኮድዎን ለማሳየት ዋሌት > ተቀበል የሚለውን ይክፈቱ፣ ከፈለጉ ከቋሚ መጠን ጋር (ለ60 ሰከንድ የሚያገለግል)። GET.coin QR ያንኑ ኮድ ከዋሌት መታወቂያዎ ጋር ያሳያል።';
+
+  @override
+  String get kHelpKb40Action => 'QRዬን አሳይ';
+
+  @override
+  String get kHelpKb41Title => 'የዋሌት ታሪኬ የት ነው?';
+
+  @override
+  String get kHelpKb41Answer =>
+      'ዋሌት > ሁሉንም ይመልከቱ የሚለውን ይክፈቱ። ታሪክ ግብይቶችዎን በወር በወር ያሳያል፣ ለእያንዳንዱ ዋሌት ትር (ለአጋሮች GET.credit)፣ እንደ ጉዞ፣ ሽልማት፣ ሪፈራል እና ማስተላለፍ ያሉ ምድቦች፣ እና የእያንዳንዱ መስመር ዝርዝሮች አሉት።';
+
+  @override
+  String get kHelpKb41Action => 'የዋሌት ታሪክ';
+
+  @override
+  String get kHelpKb42Title => 'ሪፈራሎች እንዴት ይሰራሉ?';
+
+  @override
+  String get kHelpKb42Answer =>
+      'ኮድዎንና የግብዣ ሊንክዎን ለማግኘት መለያ > ጓደኞችን ይጋብዙ የሚለውን ይክፈቱ። እንደ አዲስ መለያ የሚመዘገብና በPIN ማዘጋጃ ደረጃ ኮድዎን የሚያስገባ ጓደኛ ለሁለታችሁም የጉርሻ GET.coin ያስገኛል። ኮድ የሚቀበለው ባለፉት 7 ቀናት ውስጥ በተፈጠረ መለያ ብቻ ነው።';
+
+  @override
+  String get kHelpKb42Action => 'ጓደኞችን ይጋብዙ';
+
+  @override
+  String get kHelpKb43Title => 'ሹፌር እንዴት እሆናለሁ?';
+
+  @override
+  String get kHelpKb43Answer =>
+      'የ«መንዳት» ትርን ይክፈቱና «ይጀምሩ» የሚለውን ይንኩ። ማመልከቻው በቅደም ተከተል ይሄዳል፦ ገና የመገለጫ ፎቶ ከሌለዎት የቀጥታ ሰልፊ፣ የአገልግሎት ክልልዎ፣ የሚሰጧቸው የPartner Service ዓይነቶች፣ ብሔራዊ መታወቂያዎ (MyKad፣ MyPR ወይም ፓስፖርት) እና ከሱ የተነበቡ ዝርዝሮች፣ ከዚያም አገልግሎቶችዎ በሚጠይቁበት ቦታ ድርጅትዎ፣ የሹፌር ፈቃድዎ እና ተሽከርካሪዎ ከሰነዶቹ ጋር፣ በመጨረሻም የአገልግሎት ሰነዶች። ካቆሙበት ይቀጥላል። ከቀረበ በኋላ አስተዳዳሪ ይገመግመዋል፤ መለያዎ ሲጸድቅ ሥራዎችን መቀበል ይችላሉ።';
+
+  @override
+  String get kHelpKb43Action => 'ማመልከቻዎን ይጀምሩ';
+
+  @override
+  String get kHelpKb44Title => 'የአጋር ማመልከቻዬ ውድቅ ተደረገ';
+
+  @override
+  String get kHelpKb44Answer =>
+      'የ«መንዳት» ትር «ማመልከቻው አልጸደቀም» የሚለውን ከአስተዳዳሪው ምክንያት ጋር ያሳያል። የጠቆሙትን (ብዙ ጊዜ ሰነድ) ያስተካክሉ፣ ከዚያም «ለግምገማ ላክ»ን እንደገና ይንኩ። ከዚያው ገጽ ድጋፍን ማግኘትም ይችላሉ።';
+
+  @override
+  String get kHelpKb44Action => 'መንዳትን ክፈት';
+
+  @override
+  String get kHelpKb45Title => 'ማጽደቅ ምን ያህል ጊዜ ይወስዳል?';
+
+  @override
+  String get kHelpKb45Answer =>
+      'ማመልከቻዎ ለግምገማ በአስተዳዳሪ ዘንድ ነው፤ እስኪወስኑ ድረስ የ«መንዳት» ትር «ማጽደቅን በመጠበቅ ላይ» ያሳያል፣ ሲወስኑም ይነገርዎታል። «ሰነዶች ያስፈልጋሉ» ካለ፣ አስተዳዳሪው አንዳንድ ሰነዶች እንዲዘምኑ ይፈልጋል፤ ውድቅ የተደረጉትን ወይም ጊዜያቸው ያለፈባቸውን ይስቀሉ።';
+
+  @override
+  String get kHelpKb45Action => 'መንዳትን ክፈት';
+
+  @override
+  String get kHelpKb46Title => 'ሰነዶቼን እንዴት እሰቅላለሁ ወይም አድሳለሁ?';
+
+  @override
+  String get kHelpKb46Answer =>
+      '«መንዳት»ን (ወይም የሹፌር ምናሌ > ሰነዶች) ይክፈቱ። እያንዳንዱ የሚያስፈልግ ሰነድ ሁኔታውን ያሳያል፤ ውድቅ ለተደረገ ወይም ጊዜው ላለፈበት ማንኛውም ሰነድ አዲስ ፎቶ ይስቀሉ። ፎቶዎች በተቻለ መጠን በራስ-ሰር ይፈተሻሉ ከዚያም በአስተዳዳሪ ይገመገማሉ።';
+
+  @override
+  String get kHelpKb46Action => 'ሰነዶችን ያዘምኑ';
+
+  @override
+  String get kHelpKb47Title => 'ተሽከርካሪዬን እንዴት አስመዘግባለሁ?';
+
+  @override
+  String get kHelpKb47Answer =>
+      'ወደ መንዳት > ተሽከርካሪዎቼ > ተሽከርካሪ አክል ይሂዱ። ታርጋውን፣ አምራቹንና ሞዴሉን፣ ዓመቱንና ቀለሙን ያስገቡ፣ አራት ፎቶዎችንና ባለቤቱን ያክሉ (ወይም «የራሴ ተሽከርካሪ» ይምረጡ)፣ ከዚያም የተሽከርካሪውን ሰነዶች ይስቀሉ። በአስተዳዳሪ ይገመገማል። አስቀድሞ ለሌላ መለያ የተመዘገበ ታርጋ ማከል አይቻልም።';
+
+  @override
+  String get kHelpKb47Action => 'ተሽከርካሪ አክል';
+
+  @override
+  String get kHelpKb48Title => 'እንዴት መስመር ላይ ገብቼ ጥያቄዎችን እቀበላለሁ?';
+
+  @override
+  String get kHelpKb48Answer =>
+      'በ«መንዳት» ትር ላይ ራስዎን ወደ መስመር ላይ ይቀይሩ። ክፍት ጥያቄዎች ቅርብ ያሉት ቀድመው ይዘረዘራሉ፤ አንዱን ለመውሰድ ይቀበሉት። «ራስ-ሰር መቀበል» አዲስ ጥያቄዎችን በእርስዎ ምትክ ይቀበላል፣ «የOfferMe ጥያቄዎችን ፍቀድ» ደግሞ ተሳፋሪው በሚፈቅድበት ቦታ የራስዎን ዋጋ እንዲልኩ ያስችልዎታል። መስመር ላይ ከመግባትዎ በፊት ሰነዶችዎ ይፈተሻሉ።';
+
+  @override
+  String get kHelpKb48Action => 'መንዳትን ክፈት';
+
+  @override
+  String get kHelpKb49Title => 'ለተሳፋሪ ዋጋ እንዴት አቀርባለሁ?';
+
+  @override
+  String get kHelpKb49Answer =>
+      'ለአቅርቦቶች ክፍት በሆነ ጥያቄ ላይ «ዋጋ አቅርብ»ን ይንኩና ቅድመ-ዝግጁ ምርጫ (+20%፣ +30% ወይም +50%) ይምረጡ። ተሳፋሪው ለመመለስ እስከ 45 ሰከንድ አለው፤ እንዳሸነፉ፣ በከፍተኛ ዋጋ እንደተበለጡ፣ ውድቅ እንደተደረጉ፣ ወይም ተሳፋሪው ዋጋውን እንደጨመረ ያያሉ። የተሳፋሪዎችን ዋጋ ብቻ ለመቀበል «የOfferMe ጥያቄዎችን ፍቀድ»ን ያጥፉ።';
+
+  @override
+  String get kHelpKb50Title => 'ጉዞን እንዴት አጠናቅቃለሁ?';
+
+  @override
+  String get kHelpKb50Answer =>
+      'በጉዞ ገጹ ላይ፦ «አቅጣጫ» የአሰሳ መተግበሪያዎን ይከፍታል፣ ከዚያም «ደርሻለሁ» ይበሉ፣ የተሳፋሪውን የጉዞ ኮድ ያስገቡ፣ ጉዞውን ይጀምሩ እና በመውረጃ ቦታው ላይ ያጠናቅቁት፣ ማንኛውንም የመንገድ ክፍያ ወይም ሌላ ክፍያ በመግለጽ። ጉዞው ሲጠናቀቅ ኮሚሽን ከGET.credit ይወሰዳል።';
+
+  @override
+  String get kHelpKb51Title => 'ለምን ኮሚሽን ከGET.credit ተወሰደ?';
+
+  @override
+  String get kHelpKb51Answer =>
+      'የመድረኩ ኮሚሽን ለእያንዳንዱ የተጠናቀቀ ጉዞ አንድ ጊዜ፣ ኦፕሬተሩ ለአካባቢዎ ባስቀመጠው መጠን፣ ከGET.credit ይቆረጣል። ኮሚሽን ሲኖርበት GET.credit ከዜሮ በታች ሊወርድ ይችላል። በዋሌት ገጹ ላይ ከGET.wallet ይሙሉት።';
+
+  @override
+  String get kHelpKb51Action => 'ዋሌትን ክፈት';
+
+  @override
+  String get kHelpKb52Title => 'የመድረሻ ሁነታ ምንድን ነው?';
+
+  @override
+  String get kHelpKb52Answer =>
+      'በ«መንዳት» ትር ላይ መስመር ላይ ሳሉ የሚሄዱበትን ያስቀምጡና የመድረሻ ሁነታን ያብሩ። ቢያንስ 2 ኪ.ሜ የሚያቀርብዎ ጥያቄዎች ቀድመው ይዘረዘራሉ እና «ወደ መድረሻዎ አቅጣጫ» ተብለው ምልክት ይደረግባቸዋል፤ ራስ-ሰር መቀበል እነሱን ብቻ ይወስዳል።';
+
+  @override
+  String get kHelpKb52Action => 'መንዳትን ክፈት';
+
+  @override
+  String get kHelpKb53Title => 'የጋራ ተሽከርካሪዎች እንዴት ይሰራሉ?';
+
+  @override
+  String get kHelpKb53Answer =>
+      'አንድ መኪና በባለቤቱና አስተዳዳሪ በሚጨምራቸው ሹፌሮች ሊነዳ ይችላል። መኪናውን በ«መንዳት» ትር የተሽከርካሪ ካርድ ላይ ይምረጡ፤ በአንድ ጊዜ አንድ ሹፌር ብቻ ሊጠቀምበት ይችላል። ቀጣዩ ሹፌር እንዲወስደው ሲጨርሱ «መልስ» የሚለውን ይንኩ።';
+
+  @override
+  String get kHelpKb53Action => 'መንዳትን ክፈት';
+
+  @override
+  String get kHelpKb54Title => 'የትኛው የአሰሳ መተግበሪያ ይከፈታል?';
+
+  @override
+  String get kHelpKb54Answer =>
+      'ቅንብሮች > የአቅጣጫ መተግበሪያ Google Maps፣ Waze ወይም (በApple መሣሪያዎች ላይ) Apple Maps እንዲመርጡ ያስችልዎታል። በጉዞ ላይ ያለው «አቅጣጫ» አዝራር የመረጡትን ይከፍታል።';
+
+  @override
+  String get kHelpKb54Action => 'ቅንብሮችን ክፈት';
+
+  @override
+  String get kHelpKb55Title => 'የTEKSI ሁነታ ምንድን ነው?';
+
+  @override
+  String get kHelpKb55Answer =>
+      'TEKSI በሜትር የሚሰራ የታክሲ አገልግሎት ነው፤ ኢ-ሄይሊንግ ደግሞ ከመተግበሪያው የጉዞ ጥያቄዎችን ይቀበላል። ሁለቱም ዓይነቶች ያሉት አጋር በምናሌው ውስጥ ካለው «የአጋር ሁነታ» አንዱን ይመርጣል። TEKSI የታክሲ ሹፌር ፈቃድዎን ይከፍታል፤ እዚያም የMeter Digital አዝራር ሜትሩን ያስጀምራል፤ ሰነዶችዎ፣ ተሽከርካሪዎና ፈቃድዎ መጀመሪያ ይፈተሻሉ።';
+
+  @override
+  String get kHelpKb55Action => 'የሹፌር ፈቃድ';
+
+  @override
+  String get kHelpKb56Title => 'Meter Digital እንዴት ይሰራል?';
+
+  @override
+  String get kHelpKb56Answer =>
+      'Meter Digital የመንገድ ላይ ኪራዮችን በኦፕሬተሩ የዋጋ ሰንጠረዥ ያስከፍላል። የመኪናው OBD-II አንባቢ ሲገናኝ ጉዞውን በሱ ይለካል፣ የዋጋ ሰንጠረዡ በሚፈቅድበት ቦታ ወደ GPS ይመለሳል። ተሳፋሪው ሲገባ START፣ እንደአስፈላጊነቱ PAUSE / RESUME፣ በመድረሻው ላይ END ይጫኑ። DAY / NIGHT እና EXTRA ቁልፎች የሌሊት ዋጋንና ተጨማሪ ክፍያዎችን ይተገብራሉ። በሂደት ላይ ያለ ኪራይ እስኪያበቃ ድረስ መተው አይቻልም።';
+
+  @override
+  String get kHelpKb56Action => 'ሜትሩን ክፈት';
+
+  @override
+  String get kHelpKb57Title => 'ኪራይን ሳበቃ ምን ይሆናል?';
+
+  @override
+  String get kHelpKb57Answer =>
+      'END ዋጋውን ወዲያውኑ ያቆማል። ከዚያም ተሳፋሪዎችን፣ ሻንጣዎችን፣ የመንገድ ክፍያዎችንና ሌሎች ክፍያዎችን፣ እንዲሁም አውሮፕላን ማረፊያ መካተቱን (ተጨማሪ ክፍያውን የሚጨምር) ይግለጹ። RESUME HIRE ተሳፋሪውን ይመልሳል እና ከአሁን ጀምሮ እንደገና ይጀምራል። ኪራዩ ሊያትሙት ወይም ሊገለብጡት ከሚችሉት ደረሰኝ ጋር በጉዞ መዝገብ ውስጥ ይቀመጣል።';
+
+  @override
+  String get kHelpKb57Action => 'ሜትሩን ክፈት';
+
+  @override
+  String get kHelpKb58Title => 'ሜትሩን ለምን መክፈት አልችልም?';
+
+  @override
+  String get kHelpKb58Answer =>
+      'ሜትሩ ከመከፈቱ በፊት መተግበሪያው የTEKSI ሰነዶችዎ የተሟሉ መሆናቸውን፣ ተሽከርካሪ እንዳለዎት፣ እና የታክሲ ሹፌር ፈቃድዎ ከመታወቂያዎ ጋር እንደሚዛመድ፣ ጊዜው እንዳላለፈና እየነዱት ያለው ተሽከርካሪ መሆኑን ይፈትሻል። መልእክቱ የትኛው ፍተሻ እንዳልተሳካ ይነግራል፤ ሰነዱን ያዘምኑ ወይም ትክክለኛውን ተሽከርካሪ ይምረጡ።';
+
+  @override
+  String get kHelpKb58Action => 'የሹፌር ፈቃድ';
+
+  @override
+  String get kHelpKb59Title => 'የOBD-II አንባቢ እንዴት አገናኛለሁ?';
+
+  @override
+  String get kHelpKb59Answer =>
+      'ከሜትሩ የአንባቢ አዝራር የOBD-II አንባቢ ገጹን ይክፈቱ። የWi-Fi አንባቢን በአድራሻው ያክሉ ወይም የBluetooth LE አንባቢን ይፈልጉ (በስልክዎ የራሱ የBluetooth ዝርዝር ውስጥ አይታይም)፣ ይምረጡትና ያገናኙ። ግንኙነቱ በራሱ እንደገና ይገናኛል። አሳሽ ከአንባቢ ጋር መገናኘት አይችልም።';
+
+  @override
+  String get kHelpKb59Action => 'የOBD-II አንባቢ';
+
+  @override
+  String get kHelpKb60Title => 'የተሽከርካሪ መረጃ ምን ያሳያል?';
+
+  @override
+  String get kHelpKb60Answer =>
+      'የOBD-II አንባቢ ሲገናኝ፣ የተሽከርካሪ መረጃ ኦዶሜትሩን፣ የነዳጅ መጠንንና የተገመተ ርቀትን፣ VIN እና የECU ማንነትን፣ የተቀመጡና በመጠባበቅ ላይ ያሉ የብልሽት ኮዶችን፣ የዝግጁነት መቆጣጠሪያዎችንና መኪናው የሚያሳውቀውን እያንዳንዱን መለኪያ ያሳያል።';
+
+  @override
+  String get kHelpKb60Action => 'የተሽከርካሪ መረጃ';
+
+  @override
+  String get kHelpKb61Title => 'የደረሰኝ ማተሚያ እንዴት አዘጋጃለሁ?';
+
+  @override
+  String get kHelpKb61Answer =>
+      'ከሜትሩ የማተሚያ አዝራር፣ በመተግበሪያው ፍለጋ የተገኘ የBluetooth LE ማተሚያ፣ ወይም የWi-Fi ማተሚያ በIP አድራሻ (ፖርት 9100) ያክሉ፣ የወረቀቱን ስፋት (58 ወይም 80 ሚሜ) ይምረጡ፣ ይምረጡትና የሙከራ ህትመት ያድርጉ። ከዚያ በኋላ ደረሰኞች በቀጥታ በሱ ይታተማሉ።';
+
+  @override
+  String get kHelpKb61Action => 'የደረሰኝ ማተሚያ';
+
+  @override
+  String get kHelpKb62Title => 'የታክሲ ሹፌር ፈቃዴ የት ነው?';
+
+  @override
+  String get kHelpKb62Answer =>
+      'የTEKSI አጋሮች ፈቃዳቸውን ከመንዳት > የፈቃድ ባጅ ያያሉ፤ የተሰቀለው የታክሲ ሹፌር ፈቃድ፣ የግምገማ ሁኔታውና የሚያበቃበት ቀን (በ30 ቀናት ውስጥ ከሆነ ማስጠንቀቂያ ጋር)። ሲታደስ ከሰነዶችዎ አዲሱን ይስቀሉ።';
+
+  @override
+  String get kHelpKb62Action => 'የሹፌር ፈቃድ';
+
+  @override
+  String get kHelpKb63Title => 'ድጋፍን እንዴት አገኛለሁ?';
+
+  @override
+  String get kHelpKb63Answer =>
+      '«እገዛና ድጋፍ»ን ይክፈቱና «ከእኛ ጋር ይወያዩ» የሚለውን ይንኩ። ቡድናችን በውይይቱ ውስጥ ይመልሳል፣ ፎቶዎችን ወይም ቪዲዮዎችን መላክ ይችላሉ። በመተግበሪያ ውስጥ የድምፅ ጥሪ ለማድረግ በውይይቱ ውስጥ «ድጋፍን ደውል» ይጠቀሙ።';
+
+  @override
+  String get kHelpKb63Action => 'ከድጋፍ ጋር ይወያዩ';
+
+  @override
+  String get kHelpKb64Title => 'በጉዞ ላይ ያለ ችግርን እንዴት ሪፖርት አደርጋለሁ?';
+
+  @override
+  String get kHelpKb64Answer =>
+      'የማስያዣ ቁጥሩን ለማግኘት ጉዞውን ከ«ጉዞዎች» ይክፈቱ፣ ከዚያም በ«እገዛና ድጋፍ» ውይይት ይጀምሩና የሆነውን ይንገሩን። ለጠፋ ዕቃ ምን እንደሆነና የት እንደተቀመጡ ይጥቀሱ። በድንገተኛ ሁኔታ መጀመሪያ SOS ይጠቀሙ።';
+
+  @override
+  String get kHelpKb64Action => 'ከድጋፍ ጋር ይወያዩ';
+
+  @override
+  String get kHelpKb65Title => 'ማሳወቂያዎች ይደርሱኛል?';
+
+  @override
+  String get kHelpKb65Answer =>
+      'በAndroid እና iPhone ላይ መተግበሪያው ለጉዞ ጥያቄዎች (ለአጋሮች)፣ ለGET.coin ማስተላለፎችና ከኦፕሬተሩ ለሚመጡ ዝማኔዎች የፑሽ ማሳወቂያዎችን ይልካል። በስልክዎ ቅንብሮች ውስጥ ለGET.ride ማሳወቂያዎችን ይፍቀዱ። አንዱን መንካት ትክክለኛውን ገጽ ይከፍታል።';
+
+  @override
+  String get kHelpKb66Title => 'TEKSI EV ማዘዝ እችላለሁ?';
+
+  @override
+  String get kHelpKb66Answer =>
+      'መለያ > TEKSI EV ያስይዙ ሞዴልና ዝርዝር መግለጫ፣ የትዕዛዝ ክፍያ፣ ባለቤት፣ ታርጋ፣ ፋይናንስ፣ የማስረከቢያ አማካሪና የማስረከቢያ ቀን በመምረጥ ይመራዎታል። በመተግበሪያው ውስጥ ምንም አይከፈልም፤ ክፍያዎች በጀርባ ቢሮው ይመዘገባሉ። ትተው ትዕዛዙን በኋላ መቀጠል ይችላሉ።';
+
+  @override
+  String get kHelpKb66Action => 'TEKSI EV ያስይዙ';
+
+  @override
+  String get kHelpKb67Title => 'የእገዛ ጽሑፎችን እንዴት አክላለሁ?';
+
+  @override
+  String get kHelpKb67Answer =>
+      'አስተዳዳሪ > ቅንብሮች > የእገዛ ጽሑፎች እያንዳንዱን ጽሑፍ ይዘረዝራል። ይፍጠሩ፣ ያርትዑ፣ ያጥፉ ወይም ይሰርዟቸው፣ ተመልካቾችንና አማራጭ የመተግበሪያ ውስጥ እርምጃ ያዘጋጁ። «ያልተመለሱ ጥያቄዎች» ትር ሰዎች የጠየቁትንና ምንም ያልተዛመደውን፣ ወይም ጠቃሚ አይደለም ብለው ምልክት ያደረጉበትን ያሳያል፤ «ከዚህ ጽሑፍ ፍጠር» ከጥያቄው አዲስ ጽሑፍ ይጀምራል።';
+
+  @override
+  String get kHelpKb67Action => 'የእገዛ ጽሑፎች';
+
+  @override
+  String get kHelpKb68Title => 'የአጋር ሰነዶችን እንዴት እገመግማለሁ?';
+
+  @override
+  String get kHelpKb68Answer =>
+      'አስተዳዳሪ > ሰነዶች የግምገማ ወረፋ ነው፤ የሰነዱን ፋይሎችና ራስ-ሰር ፍተሻውን ይክፈቱ፣ ከዚያም በማስታወሻ ያጽድቁ ወይም ውድቅ ያድርጉ። አስተዳዳሪ > አጋሮች የአጋርን ሁኔታ ያዘጋጃል፤ ውድቅ ማድረግ ወይም ማገድ አጋሩ የሚያየው ምክንያት ይይዛል።';
+
+  @override
+  String get kHelpKb68Action => 'ሰነዶች';
+
+  @override
+  String get kHelpKb69Title => 'ለሁሉም የፑሽ ማሳወቂያ እንዴት እልካለሁ?';
+
+  @override
+  String get kHelpKb69Answer =>
+      'አስተዳዳሪ > የፑሽ ማሳወቂያዎች ለሁሉም፣ ለተሳፋሪዎች ወይም ለአጋሮች መልእክት ይልካል፣ የተላከውንም ታሪክ ይይዛል።';
+
+  @override
+  String get kHelpKb69Action => 'የፑሽ ማሳወቂያዎች';
+
+  @override
+  String get kHelpKb70Title => 'መለያዬን እንዴት እሰርዛለሁ?';
+
+  @override
+  String get kHelpKb70Answer =>
+      'ቅንብሮች > መለያ ሰርዝ። በPINዎ ወይም በኤስኤምኤስ ኮድ ያረጋግጡ። በጉዞ ላይ ሳሉ መሰረዝ አይችሉም፤ የሚመጡ የታቀዱ ጉዞዎች ያለክፍያ ይሰረዛሉ። ጉዞዎችዎ፣ ደረሰኞችዎና ማንኛውም ቀሪ ሂሳብ በመዝገብ ይቀመጣሉ እና ይታገዳሉ፣ ቁጥርዎም እንደ አዲስ መለያ እንደገና ለመመዝገብ ነጻ ይሆናል። ከተመለሱ የቀድሞ ታሪክዎን ከአዲሱ መለያ ጋር እንዲያገናኝ ድጋፍን ይጠይቁ።';
+
+  @override
+  String get kHelpKb70Action => 'መለያ ሰርዝ';
+
+  @override
+  String get kBookForDuplicateForOthers => 'ለዚህ ተሳፋሪ አሁን በሂደት ላይ ያለ ጉዞ አለዎት።';
+
+  @override
+  String get kBookForDuplicateOwn =>
+      'አሁን በሂደት ላይ ያለ የጉዞ ጥያቄ አለዎት። በአንድ ጊዜ አንድ ብቻ መላክ ይቻላል።';
+
+  @override
+  String get kBookForEnterName => 'የተሳፋሪውን ስም ያስገቡ።';
+
+  @override
+  String get kBookForNameTooLong => 'ስሙ በጣም ረጅም ነው።';
+
+  @override
+  String get kBookForEnterPhone => 'የተሳፋሪውን ስልክ ቁጥር ያስገቡ።';
+
+  @override
+  String get kFareTeksiDescription => 'በሜትር የሚሰራ ታክሲ';
+
+  @override
+  String get kFareRideDescription => 'የዕለት ተዕለት ጉዞዎች';
+
+  @override
+  String get kFareComfortDescription => 'አዳዲስና ሰፋፊ መኪኖች';
+
+  @override
+  String get kFareSixSeaterDescription => 'እስከ 6 መቀመጫዎች';
+
+  @override
+  String get kFarePremiumDescription => 'የቅንጦት መኪኖች';
+
+  @override
+  String get kRideReadAloudYourPassenger => 'ተሳፋሪዎ';
+
+  @override
+  String kRideReadAloudSharedLocation(String who) {
+    return '$who አካባቢ አጋርቷል።';
+  }
+
+  @override
+  String kRideReadAloudSentPhoto(String who) {
+    return '$who ፎቶ ልኳል።';
+  }
+
+  @override
+  String kRideReadAloudSentVoiceNote(String who) {
+    return '$who የድምፅ መልእክት ልኳል።';
+  }
+
+  @override
+  String kRideReadAloudSentMessage(String who) {
+    return '$who መልእክት ልኳል።';
+  }
+
+  @override
+  String kRideReadAloudSays(String who, String body) {
+    return '$who እንዲህ ይላል፦ $body';
+  }
+
+  @override
+  String get kSideMenuComingSoonTitle => 'በቅርቡ ይመጣል';
+
+  @override
+  String get kSideMenuComingSoonBody => 'ይህ ባህሪ ገና አይገኝም።';
+
+  @override
+  String kSignInSecurityPasskeyWrongAddress(String host) {
+    return 'የይለፍ ቁልፎች የሚሰሩት በ$host እና በGET.ride የስልክ መተግበሪያ ላይ ነው እንጂ በዚህ ገጽ ላይ አይደለም። አንዱን ለማስቀመጥ ወይም በሱ ለመግባት $hostን ይክፈቱ።';
+  }
+
+  @override
+  String get kSignInSecuritySignedOutElsewhere =>
+      'በሌላ መሣሪያ ስለገቡ እዚህ ወጥተዋል። እርስዎ ካልሆኑ፣ እንደገና ይግቡና PINዎን ይቀይሩ።';
+
+  @override
+  String kSignInSecuritySignedOutAllowedDevices(String allowed) {
+    return 'ይህ መለያ በተፈቀደለት የመሣሪያዎች ብዛት ($allowed) ላይ ገብቷል፣ ስለዚህ ቀድሞ የገባው ይህ መሣሪያ ወጥቷል። እርስዎ ካልሆኑ፣ እንደገና ይግቡና PINዎን ይቀይሩ።';
+  }
+
+  @override
+  String get kSupportMediaSendPhotoOrVideo => 'ፎቶ ወይም ቪዲዮ ይላኩ።';
+
+  @override
+  String get kSupportMediaFileUnreadable => 'ያ ፋይል ሊነበብ አልቻለም።';
+
+  @override
+  String get kSupportMediaFileTooBig => 'ከ50 MB በታች የሆነ ፋይል ይምረጡ።';
+
+  @override
+  String get kCallRingerHandle => 'የጉዞ ጥሪ';
+
+  @override
+  String get kCallRingerMissedSubtitle => 'ስለ ጉዞዎ ያመለጠ ጥሪ';
+
+  @override
+  String get kCallRingerChannel => 'የጉዞ ጥሪዎች';
+
+  @override
+  String get kCallRingerMissedChannel => 'ያመለጡ የጉዞ ጥሪዎች';
+
+  @override
+  String get kCallRingerAccept => 'ተቀበል';
+
+  @override
+  String get kCallRingerDecline => 'አትቀበል';
+
+  @override
+  String get kRideRepositorySignInToBook => 'ጉዞ ለማስያዝ ይግቡ።';
+
+  @override
+  String get kRideRepositoryChooseDestination => 'የሚሄዱበትን ይምረጡ።';
+
+  @override
+  String get kRideRepositoryBookForUnavailable =>
+      'ለሌላ ሰው ማስያዝ ገና አይገኝም። እባክዎ ቆይተው እንደገና ይሞክሩ።';
+
+  @override
+  String get kRideRepositoryCannotShare => 'ይህ ጉዞ ሊጋራ አይችልም።';
+
+  @override
+  String get kAccountDeletionBookingOne => 'የሚመጣው የታቀደ ጉዞዎ ያለ ክፍያ ይሰረዛል።';
+
+  @override
+  String kAccountDeletionBookingMany(String count) {
+    return 'የሚመጡት $count የታቀዱ ጉዞዎችዎ ያለ ክፍያ ይሰረዛሉ።';
+  }
+
+  @override
+  String get kAccountDeletionSignedOut =>
+      'ከሁሉም መሣሪያዎች ይወጣሉ፣ ወደዚህ መለያ እንደገና መግባት አይችሉም።';
+
+  @override
+  String get kAccountDeletionBalancesFrozen =>
+      'የGET.wallet፣ GET.credit እና GET.coin ቀሪ ሂሳቦችዎ ይታገዳሉ። መጀመሪያ ይጠቀሙባቸው ወይም ያወራርዷቸው።';
+
+  @override
+  String get kAccountDeletionRecordsKept =>
+      'ሕጉ እንደሚያዘው ጉዞዎችዎና ደረሰኞችዎ በመዝገብ ይቀመጣሉ።';
+
+  @override
+  String get kAccountDeletionPhoneFree =>
+      'ስልክ ቁጥርዎ ነጻ ይሆናል፤ በሱ እንደገና መመዝገብ አዲስ መለያ ይፈጥራል። ከጠየቁ ድጋፍ የቀድሞ ታሪክዎን ወደሱ ሊያዛውር ይችላል።';
+
+  @override
+  String kAccountDeletionWiped(String days) {
+    return 'ከ$days ቀናት በኋላ የግል ዝርዝሮችዎ ከመለያዎ ይጠፋሉ። በድጋፍ መዝገቦችና በምትኬዎች ውስጥ ያሉ ቅጂዎች በደህንነት ይቀመጣሉ እና ለሌላ ነገር አይውሉም።';
+  }
+
+  @override
+  String get kAccountDeletionWrongPin => 'የተሳሳተ PIN። እባክዎ እንደገና ይሞክሩ።';
+
+  @override
+  String get kAccountDeletionConfirmNeeded =>
+      'መጀመሪያ እርስዎ መሆንዎን በPINዎ ወይም በኤስኤምኤስ ኮድ ያረጋግጡ።';
+
+  @override
+  String get kAccountDeletionActiveRide =>
+      'መጀመሪያ ጉዞዎን ይጨርሱ። ካበቃ በኋላ መለያዎን መሰረዝ ይችላሉ።';
+
+  @override
+  String get kAccountDeletionAlreadyDeleted => 'ይህ መለያ አስቀድሞ ተሰርዟል።';
+
+  @override
+  String get kAccountDeletionFailed => 'መለያዎን መሰረዝ አልተቻለም። እባክዎ እንደገና ይሞክሩ።';
+
+  @override
+  String get kAppDisplayServiceComingSoon =>
+      'ይህ አገልግሎት ገና አይገኝም። እባክዎ ቆይተው ይመለሱ።';
+
+  @override
+  String get kAppDisplayRegistrationClosedTitle => 'አዲስ ምዝገባዎች ተዘግተዋል';
+
+  @override
+  String get kAppDisplayRegistrationClosedMessage =>
+      'ይህ ቁጥር መለያ የለውም። ለአዲስ ምዝገባ እባክዎ አስተዳዳሪን ያግኙ።';
+
+  @override
+  String get kAppDisplayRegistrationClosedNoNumber =>
+      'በአሁኑ ጊዜ አዲስ መለያዎችን መፍጠር አይቻልም። መለያ ካለዎት በቁጥሩ ይግቡ። ለአዲስ መለያ እባክዎ አስተዳዳሪን ያግኙ።';
+
+  @override
+  String get kAppDisplayNoAccountTitle => 'መለያ አልተገኘም';
+
+  @override
+  String get kAppDisplayNoAccountMessage =>
+      'ለዚህ ቁጥር መለያ የለም፣ አዲስ ምዝገባዎችም በአሁኑ ጊዜ ተዘግተዋል።';
+
+  @override
+  String get kAppDisplayPassengerSignUpPaused =>
+      'አዲስ የተሳፋሪ መለያዎች ለጊዜው ቆመዋል። እንደ ሹፌር መመዝገብ ይችላሉ።';
+
+  @override
+  String get kAppDisplayDriverSignUpPaused =>
+      'አዲስ የሹፌር መለያዎች ለጊዜው ቆመዋል። እንደ ተሳፋሪ መመዝገብ ይችላሉ።';
+
+  @override
+  String get kAppDisplayPartnerRegistrationPausedTitle =>
+      'አዲስ የአጋር ምዝገባ ለጊዜው ቆሟል';
+
+  @override
+  String get kAppDisplayPartnerRegistrationPausedMessage =>
+      'በአሁኑ ጊዜ አዲስ የአጋር ማመልከቻዎችን አንቀበልም። እባክዎ ቆይተው ይመለሱ።';
+
+  @override
+  String get kAppDisplayPinDriverPaused =>
+      'አዲስ የሹፌር መለያዎች በአሁኑ ጊዜ ቆመዋል። እባክዎ ቆይተው እንደገና ይሞክሩ።';
+
+  @override
+  String get kAppDisplayPinPassengerPaused =>
+      'አዲስ የተሳፋሪ መለያዎች በአሁኑ ጊዜ ቆመዋል። እባክዎ ቆይተው እንደገና ይሞክሩ።';
+
+  @override
+  String get kAppDisplayPinPaused =>
+      'አዲስ መለያዎች በአሁኑ ጊዜ ቆመዋል። እባክዎ ቆይተው እንደገና ይሞክሩ።';
+
+  @override
+  String get kBleHandshakeBluetoothOff => 'Bluetooth ጠፍቷል — የጉዞ ኮዱን ይጠቀሙ';
+
+  @override
+  String get kBleHandshakeSearchingDriver => 'የተሳፋሪውን ስልክ በመፈለግ ላይ…';
+
+  @override
+  String get kBleHandshakeSearchingRider => 'የሹፌርዎን ስልክ በመፈለግ ላይ…';
+
+  @override
+  String get kBleHandshakeNearbyDriver => 'የተሳፋሪው ስልክ በአቅራቢያ ነው…';
+
+  @override
+  String get kBleHandshakeNearbyRider => 'የሹፌርዎ ስልክ በአቅራቢያ ነው…';
+
+  @override
+  String get kBleHandshakeDetectedDriver => 'ተሳፋሪው በአካባቢዎ ተገኝቷል';
+
+  @override
+  String get kBleHandshakeDetectedRider => 'አገልግሎት ሰጪው በአካባቢዎ ተገኝቷል';
+
+  @override
+  String get kBleHandshakeCountdown => 'ተሳፋሪው ተገኝቷል — ጉዞው እየጀመረ ነው';
+
+  @override
+  String get kBleHandshakeMatchedDriver => '✓ ትክክለኛው ተሳፋሪ';
+
+  @override
+  String get kBleHandshakeMatchedRider => '✓ ትክክለኛው መኪና';
+
+  @override
+  String get kBleHandshakeStarted => 'ጉዞው በBluetooth ተጀመረ';
+
+  @override
+  String get kBleHandshakeUseCode => 'የጉዞ ኮዱን ይጠቀሙ';
+
+  @override
+  String get kBleHandshakeNextToYou => 'ልክ ከጎንዎ';
+
+  @override
+  String kBleHandshakeAboutMetres(String metres) {
+    return '~$metres ሜ';
+  }
+
+  @override
+  String get kBleHandshakeOver30m => 'ከ30 ሜ በላይ ርቀት';
+
+  @override
+  String get kBookingChipsNow => 'አሁን';
+
+  @override
+  String get kBookingChipsLater => 'በኋላ';
+
+  @override
+  String kCityCancelFreeFor(String time) {
+    return 'ለ$time በነጻ መሰረዝ ይቻላል';
+  }
+
+  @override
+  String get kCityCancelFree => 'በነጻ መሰረዝ ይቻላል';
+
+  @override
+  String kCityCancelDriverHereCosts(String amount) {
+    return 'ሹፌርዎ ደርሷል፤ አሁን መሰረዝ $amount ያስከፍላል';
+  }
+
+  @override
+  String kCityCancelCourierHereCosts(String amount) {
+    return 'መልእክተኛዎ ደርሷል፤ አሁን መሰረዝ $amount ያስከፍላል';
+  }
+
+  @override
+  String kCityCancelCostsNow(String amount) {
+    return 'አሁን መሰረዝ $amount ያስከፍላል። የደህንነት ምክንያቶች ሁልጊዜ ነጻ ናቸው።';
+  }
+
+  @override
+  String kCityCancelOwed(String amount) {
+    return '+ ካለፈው ጉዞ ያልተከፈለ $amount';
+  }
+
+  @override
+  String get kCityCancelButton => 'ጉዞውን ሰርዝ';
+
+  @override
+  String kCityCancelButtonFee(String amount) {
+    return 'ጉዞውን ሰርዝ ($amount)';
+  }
+
+  @override
+  String kCityCancelRateThisWeek(
+    String percent,
+    String cancels,
+    String rides,
+    String limit,
+    String minutes,
+  ) {
+    return 'በዚህ ሳምንት የመሰረዝ መጠንዎ፦ $percent% ($cancels ከ$rides)። ከ$limit% በላይ ከሆነ ለ$minutes ደቂቃ አቅርቦቶችን መላክ አይችሉም።';
+  }
+
+  @override
+  String kCityCancelRateDays(
+    String days,
+    String percent,
+    String cancels,
+    String rides,
+    String limit,
+    String minutes,
+  ) {
+    return 'ባለፉት $days ቀናት የመሰረዝ መጠንዎ፦ $percent% ($cancels ከ$rides)። ከ$limit% በላይ ከሆነ ለ$minutes ደቂቃ አቅርቦቶችን መላክ አይችሉም።';
+  }
+
+  @override
+  String get kCourierPayerMe => 'እኔ';
+
+  @override
+  String get kCourierPayerRecipient => 'ተቀባይ';
+
+  @override
+  String kCourierParcelSizeUpTo(String size, String kg) {
+    return '$size · እስከ $kg ኪ.ግ';
+  }
+
+  @override
+  String get kCourierAddPickup => 'የሚወሰድበትን ቦታ ያክሉ።';
+
+  @override
+  String get kCourierAddDrop => 'የሚደርስበትን ቦታ ያክሉ።';
+
+  @override
+  String get kCourierAddRecipientPhone => 'የተቀባዩን ስልክ ቁጥር ያክሉ።';
+
+  @override
+  String get kCourierPhoneExample => 'ስልክ ቁጥር ያስገቡ፣ ለምሳሌ +60 12 345 6789።';
+
+  @override
+  String get kCourierChooseSize => 'የጥቅሉን መጠን ይምረጡ።';
+
+  @override
+  String get kCourierChooseVehicle => 'ተሽከርካሪ ይምረጡ።';
+
+  @override
+  String kCourierTooHeavy(String vehicle) {
+    return 'ይህ ጥቅል ለ$vehicle በጣም ከባድ ነው።';
+  }
+
+  @override
+  String get kCourierEnterValue => 'የዕቃዎችዎን ዋጋ ያስገቡ።';
+
+  @override
+  String get kCourierValueOverLimit => 'የዕቃዎችዎ ዋጋ እዚህ ካለው ገደብ በላይ ነው።';
+
+  @override
+  String get kCourierConfirmProhibited =>
+      'ጥቅልዎ ከተከለከሉ ዕቃዎች አንዱንም እንደማይዝ ያረጋግጡ።';
+
+  @override
+  String get kCourierOfferPrice => 'ዋጋዎን ያቅርቡ።';
+
+  @override
+  String get kCourierStatusOpen => 'መልእክተኞችን በመፈለግ ላይ';
+
+  @override
+  String get kCourierStatusAccepted => 'መልእክተኛው በመንገድ ላይ ነው';
+
+  @override
+  String get kCourierStatusArrived => 'መልእክተኛው መቀበያ ቦታ ላይ ነው';
+
+  @override
+  String get kCourierStatusOnTrip => 'ወደ ተቀባዩ በመንገድ ላይ';
+
+  @override
+  String get kCourierStatusCompleted => 'ደርሷል';
+
+  @override
+  String get kCourierStatusCancelled => 'ተሰርዟል';
+
+  @override
+  String get kCourierStatusExpired => 'መልእክተኛ አልተገኘም';
+
+  @override
+  String get kCourierCodeWrong => 'ያ ኮድ ትክክል አይደለም። ተቀባዩን እንደገና ይጠይቁ።';
+
+  @override
+  String kCourierCodeTooManyTries(String minutes) {
+    return 'በጣም ብዙ ሙከራዎች። ከ$minutes ደቂቃ በኋላ እንደገና ይሞክሩ።';
+  }
+
+  @override
+  String get kCourierCodeCheckFailed => 'ኮዱን ማረጋገጥ አልተቻለም። እንደገና ይሞክሩ።';
+
+  @override
+  String get kCourierCodeGive =>
+      'ይህን ኮድ ለተቀባዩ ይስጡ። መልእክተኛው ማድረሱን ለመጨረስ ያስገባዋል።';
+
+  @override
+  String kCourierCodeAlsoSent(String channels) {
+    return 'ለተቀባዩም በ$channels እንልከዋለን። መልእክተኛው ማድረሱን ለመጨረስ ያስገባዋል።';
+  }
+
+  @override
+  String kCourierCodeSent(String channels) {
+    return 'ለተቀባዩ በ$channels እንልከዋለን። መልእክተኛው ማድረሱን ለመጨረስ ያስገባዋል።';
+  }
+
+  @override
+  String get kCourierSmsAndWhatsApp => 'SMS እና WhatsApp';
+
+  @override
+  String kCourierRecipientPays(String amount) {
+    return 'ተቀባዩ ሲደርሰው $amount በጥሬ ገንዘብ ይከፍላል።';
+  }
+
+  @override
+  String kCourierCollectFromRecipient(String amount) {
+    return 'ከተቀባዩ $amount በጥሬ ገንዘብ ይቀበሉ።';
+  }
+
+  @override
+  String get kDocKindsColourDiffers => 'የገባው ቀለም አይደለም (ሰነዱ በማሌይ ያትመዋል)።';
+
+  @override
+  String get kDocKindsOwnerNotOnFile =>
+      'የተመዘገበው ሰው አይደለም፤ የባለቤት ፈቃድ ደብዳቤ ያስፈልጋል።';
+
+  @override
+  String get kDocKindsExpired => 'ጊዜው አልፏል።';
+
+  @override
+  String kDocKindsEndsInDays(String days) {
+    return 'በ$days ቀናት ውስጥ ያበቃል።';
+  }
+
+  @override
+  String get kDocKindsWithinYear => 'ባለፉት 12 ወራት ውስጥ መሆን አለበት።';
+
+  @override
+  String get kDocKindsOverAge => 'ከ15 ዓመት በላይ ነው፤ የኢ-ሄይሊንግ ገደብ አልፏል።';
+
+  @override
+  String get kDocKindsYearNotOnFile => 'የተመዘገበው ዓመት አይደለም።';
+
+  @override
+  String get kIdCheckReadPassportNumber => 'የፓስፖርት ቁጥር';
+
+  @override
+  String get kIdCheckReadIcNumber => 'የመታወቂያ ካርድ ቁጥር';
+
+  @override
+  String get kIdCheckReadIdNumber => 'የመታወቂያ ቁጥር';
+
+  @override
+  String get kIdCheckReadTryOnceMore => 'አንድ ጊዜ እንደገና መሞከር ይችላሉ።';
+
+  @override
+  String kIdCheckReadTryMoreTimes(String count) {
+    return '$count ጊዜ ተጨማሪ መሞከር ይችላሉ።';
+  }
+
+  @override
+  String get kIdCheckReadLimit =>
+      '3 ጊዜ ሞክረዋል። ቡድናችን መታወቂያዎን ፈትሾ ስምዎንና አድራሻዎን ያክላል።';
+
+  @override
+  String get kIdCheckReadClosed =>
+      'ይህ የመታወቂያ ፍተሻ ከአሁን በኋላ በመጠባበቅ ላይ ስላልሆነ እንደገና የሚነበብ ነገር የለም።';
+
+  @override
+  String get kIdCheckReadBusy =>
+      'የካርድ አንባቢያችን ተይዟል። እባክዎ ከአንድ ደቂቃ በኋላ እንደገና ይሞክሩ።';
+
+  @override
+  String get kIdCheckReadBadPhoto => 'ያንን ፎቶ መጠቀም አልቻልንም። እባክዎ እንደገና ያንሱት።';
+
+  @override
+  String get kIdCheckReadFailed => 'አሁን ካርድዎን ማንበብ አልቻልንም። እባክዎ እንደገና ይሞክሩ።';
+
+  @override
+  String get kIdCheckReadOtherCard =>
+      'ያ የተለየ ካርድ ነው። እባክዎ ለፍተሻው የተጠቀሙበትን ያንኑ MyKad ይጠቀሙ።';
+
+  @override
+  String get kIdCheckReadThanks =>
+      'እናመሰግናለን፣ ስምዎንና አድራሻዎን አንብበናል። ቡድናችን መታወቂያዎን ይፈትሻል እና እናሳውቅዎታለን።';
+
+  @override
+  String get kIdCheckReadStillAddress =>
+      'አሁንም አድራሻዎን ማንበብ አልቻልንም። የMyKadዎን የፊት ገጽ አዲስ ፎቶ ያንሱ፦ በጠረጴዛ ላይ ጠፍጣፋ አድርገው፣ በጥሩ ብርሃን፣ ያለ ነጸብራቅ።';
+
+  @override
+  String get kIdCheckReadStillName =>
+      'አሁንም ስምዎን ማንበብ አልቻልንም። የMyKadዎን የፊት ገጽ አዲስ ፎቶ ያንሱ፦ በጠረጴዛ ላይ ጠፍጣፋ አድርገው፣ በጥሩ ብርሃን፣ ያለ ነጸብራቅ።';
+
+  @override
+  String get kIdCheckReadStillBoth =>
+      'አሁንም ስምዎንና አድራሻዎን ማንበብ አልቻልንም። የMyKadዎን የፊት ገጽ አዲስ ፎቶ ያንሱ፦ በጠረጴዛ ላይ ጠፍጣፋ አድርገው፣ በጥሩ ብርሃን፣ ያለ ነጸብራቅ።';
+
+  @override
+  String get kIdCheckReadMale => 'ወንድ';
+
+  @override
+  String get kIdCheckReadFemale => 'ሴት';
+
+  @override
+  String get kIdCheckReadOther => 'ሌላ';
+
+  @override
+  String get kIdCheckReadMalaysian => 'ማሌዢያዊ';
+
+  @override
+  String get kIdCheckReadSingaporean => 'ሲንጋፖራዊ';
+
+  @override
+  String get kIdCheckReadIndonesian => 'ኢንዶኔዥያዊ';
+
+  @override
+  String get kIdCheckReadThai => 'ታይላንዳዊ';
+
+  @override
+  String get kIdCheckReadFilipino => 'ፊሊፒናዊ';
+
+  @override
+  String get kIdCheckReadBruneian => 'ብሩኔያዊ';
+
+  @override
+  String get kIdCheckReadIndian => 'ህንዳዊ';
+
+  @override
+  String get kIdCheckReadChinese => 'ቻይናዊ';
+
+  @override
+  String get kIdCheckReadBangladeshi => 'ባንግላዲሻዊ';
+
+  @override
+  String get kIdCheckReadNepali => 'ኔፓላዊ';
+
+  @override
+  String get kIdCheckReadPakistani => 'ፓኪስታናዊ';
+
+  @override
+  String get kIdCheckReadMyanmar => 'ምያንማራዊ';
+
+  @override
+  String get kIdCheckReadVietnamese => 'ቬትናማዊ';
+
+  @override
+  String get kIdCheckReadBritish => 'እንግሊዛዊ';
+
+  @override
+  String get kIdCheckReadAmerican => 'አሜሪካዊ';
+
+  @override
+  String get kInboxJustNow => 'አሁን';
+
+  @override
+  String kInboxMinutesAgo(String minutes) {
+    return 'ከ$minutes ደቂቃ በፊት';
+  }
+
+  @override
+  String kInboxHoursAgo(String hours) {
+    return 'ከ$hours ሰዓት በፊት';
+  }
+
+  @override
+  String get kInboxYesterday => 'ትናንት';
+
+  @override
+  String kInboxDaysAgo(String days) {
+    return 'ከ$days ቀናት በፊት';
+  }
+
+  @override
+  String get kInboxMonthJan => 'ጃን';
+
+  @override
+  String get kInboxMonthFeb => 'ፌብ';
+
+  @override
+  String get kInboxMonthMar => 'ማርች';
+
+  @override
+  String get kInboxMonthApr => 'ኤፕሪ';
+
+  @override
+  String get kInboxMonthMay => 'ሜይ';
+
+  @override
+  String get kInboxMonthJun => 'ጁን';
+
+  @override
+  String get kInboxMonthJul => 'ጁላ';
+
+  @override
+  String get kInboxMonthAug => 'ኦገ';
+
+  @override
+  String get kInboxMonthSep => 'ሴፕ';
+
+  @override
+  String get kInboxMonthOct => 'ኦክቶ';
+
+  @override
+  String get kInboxMonthNov => 'ኖቬ';
+
+  @override
+  String get kInboxMonthDec => 'ዲሴ';
+
+  @override
+  String get kObdAdaptersRetryBluetooth =>
+      'በየጥቂት ሰከንዶች እንደገና በመሞከር ላይ። ሞተሩ መብራቱን፣ አንባቢው መሰካቱንና ቅርብ መሆኑን፣ እንዲሁም ሌላ መተግበሪያ ወይም ስልክ ከሱ ጋር አለመገናኘቱን ያረጋግጡ።';
+
+  @override
+  String get kObdAdaptersRetryMfi =>
+      'በየጥቂት ሰከንዶች እንደገና በመሞከር ላይ። ሞተሩ መብራቱንና አንባቢው በSettings > Bluetooth ውስጥ መጣመሩን እንዲሁም በሌላ መተግበሪያ አለመያዙን ያረጋግጡ።';
+
+  @override
+  String get kObdAdaptersRetryUsb =>
+      'በየጥቂት ሰከንዶች እንደገና በመሞከር ላይ። ሞተሩ መብራቱንና ገመዱ መሰካቱን ያረጋግጡ።';
+
+  @override
+  String get kObdAdaptersRetryWifi =>
+      'በየጥቂት ሰከንዶች እንደገና በመሞከር ላይ። ሞተሩ መብራቱንና ስልኩ ከአንባቢው Wi-Fi ጋር መገናኘቱን ያረጋግጡ።';
+
+  @override
+  String get kObdAdaptersNameTooLong => 'ስሙ 60 ቁምፊዎች ወይም ከዚያ ያነሰ መሆን አለበት።';
+
+  @override
+  String get kObdAdaptersInvalidHost => 'ትክክለኛ የIP አድራሻ ወይም የአስተናጋጅ ስም ያስገቡ።';
+
+  @override
+  String get kObdAdaptersInvalidPort => 'ፖርቱ ከ1 እስከ 65535 ያለ ሙሉ ቁጥር መሆን አለበት።';
+
+  @override
+  String get kObdAdaptersPickFromScan => 'ከፍለጋው ውጤት አንባቢውን ይምረጡ።';
+
+  @override
+  String get kObdAdaptersPickFromPaired => 'ከተጣመሩ መለዋወጫዎች አንባቢውን ይምረጡ።';
+
+  @override
+  String kPremiumPlusCarsYearOne(String years) {
+    return '$years ዓመት ወይም ከዚያ በታች ያገለገሉ መኪኖች';
+  }
+
+  @override
+  String kPremiumPlusCarsYearsMany(String years) {
+    return '$years ዓመት ወይም ከዚያ በታች ያገለገሉ መኪኖች';
+  }
+
+  @override
+  String get kPremiumPlusListedModels => 'የተዘረዘሩ ሞዴሎች';
+
+  @override
+  String get kPremiumPlusListedCarModels => 'የተዘረዘሩ የመኪና ሞዴሎች';
+
+  @override
+  String kPremiumPlusRatedAtLeast(String rating) {
+    return 'ደረጃቸው $rating+';
+  }
+
+  @override
+  String kPremiumPlusWithTrips(String trips) {
+    return '$trips+ ጉዞዎች ያላቸው';
+  }
+
+  @override
+  String kPremiumPlusDriversFirst(String rule) {
+    return 'ሹፌሮች፦ $rule';
+  }
+
+  @override
+  String kPremiumPlusDriversAfter(String rule) {
+    return 'ሹፌሮች፦ $rule';
+  }
+
+  @override
+  String kPremiumPlusOff(String percent) {
+    return '$percent% ቅናሽ';
+  }
+
+  @override
+  String kPremiumPlusOffUpTo(String percent, String amount) {
+    return '$percent% ቅናሽ (እስከ $amount)';
+  }
+
+  @override
+  String get kPremiumPlusPriorityMatching => 'ቅድሚያ የሚሰጠው ማዛመድ';
+
+  @override
+  String get kPremiumPlusNoFreeCancelsLeft => 'በዚህ ወር የቀረ ነጻ መሰረዝ የለም';
+
+  @override
+  String kPremiumPlusFreeCancelLeftOne(String count) {
+    return 'በዚህ ወር $count ነጻ መሰረዝ ቀርቷል';
+  }
+
+  @override
+  String kPremiumPlusFreeCancelsLeftMany(String count) {
+    return 'በዚህ ወር $count ነጻ መሰረዞች ቀርተዋል';
+  }
+
+  @override
+  String get kPremiumPlusMember => 'የGET.Plus አባል';
+
+  @override
+  String get kPremiumPlusCoveredByYourFamily => 'በFamily ዕቅድዎ የተሸፈነ';
+
+  @override
+  String kPremiumPlusCoveredByHost(String host) {
+    return 'በ$host Family ዕቅድ የተሸፈነ';
+  }
+
+  @override
+  String kPremiumPlusCoveredByHostS(String host) {
+    return 'በ$host Family ዕቅድ የተሸፈነ';
+  }
+
+  @override
+  String get kPremiumPlusStatusActive => 'ንቁ';
+
+  @override
+  String get kPremiumPlusStatusPaymentDue => 'ክፍያ ደርሷል';
+
+  @override
+  String get kPremiumPlusStatusEnded => 'አብቅቷል';
+
+  @override
+  String get kPremiumPlusStatusExpired => 'ጊዜው አልፏል';
+
+  @override
+  String get kPremiumPlusCantTakePremium =>
+      'ገና የPremium ጥያቄዎችን መቀበል አይችሉም። Premium ምን እንደሚያስፈልገው በ«አገልግሎቶች» ይመልከቱ።';
+
+  @override
+  String get kPremiumPlusTopUpToJoin => 'GET.Plusን ለመቀላቀል GET.walletን ይሙሉ።';
+
+  @override
+  String kPremiumPlusTopUpPrice(String price) {
+    return 'GET.walletን ይሙሉ፦ GET.Plus በወር $price ነው።';
+  }
+
+  @override
+  String get kPremiumPlusPriceChanged =>
+      'የGET.Plus ዋጋ አሁን ተቀይሯል። ይመልከቱትና እንደገና ይሞክሩ።';
+
+  @override
+  String get kPremiumPlusNotOffered => 'GET.Plus እዚህ ገና አይቀርብም።';
+
+  @override
+  String get kPremiumPlusNotMember => 'የGET.Plus አባል አይደሉም።';
+
+  @override
+  String get kPremiumPlusFailed => 'ያንን ማድረግ አልተቻለም። ግንኙነትዎን ይፈትሹና እንደገና ይሞክሩ።';
+
+  @override
+  String kRideExtrasHiddenOne(String count) {
+    return '$count ጥያቄ አልታየም፦ ያጠፉትን ተጨማሪ ይዟል።';
+  }
+
+  @override
+  String kRideExtrasHiddenMany(String count) {
+    return '$count ጥያቄዎች አልታዩም፦ ያጠፉትን ተጨማሪ ይዘዋል።';
+  }
+
+  @override
+  String get kTeksiTariffNewLine => 'RM4 + RM1 / ኪ.ሜ + RM0.30 / ደቂቃ';
+
+  @override
+  String get kTeksiTariffOldLineA => 'ሀ) RM4.00 በኪ.ሜ ወይም በከፊሉ';
+
+  @override
+  String get kTeksiTariffOldLineB => 'ለ) RM0.35 በ200 ሜትር ወይም';
+
+  @override
+  String get kTeksiTariffOldLineC => 'ሐ) RM0.35 በ36 ሰከንድ';
+
+  @override
+  String get kTeksiTariffBaseFare => 'RM4.00 መነሻ ዋጋ';
+
+  @override
+  String get kTeksiTariffPerKm => '+ RM1.00 በኪ.ሜ';
+
+  @override
+  String get kTeksiTariffPerMinute => '+ RM0.30 በደቂቃ';
+
+  @override
+  String get kTeksiTariffNewBlurb => 'ቋሚ የኪ.ሜ እና የደቂቃ ዋጋ። ቀላልና የሚገመት።';
+
+  @override
+  String get kTeksiTariffOldBlurb =>
+      'መደበኛ ቁጥጥር የሚደረግበት ሜትር — በርቀት ወይም በጊዜ ይጨምራል።';
+
+  @override
+  String get kTeksiTariffNewRates => 'አዲስ ዋጋዎች';
+
+  @override
+  String get kTeksiTariffOldRates => 'የድሮ ዋጋዎች';
+
+  @override
+  String kTeksiTariffRateCard(String name) {
+    return 'የዋጋ ሰንጠረዥ፦ $name';
+  }
+
+  @override
+  String get kWalletQrDamaged => 'ይህ የGET ኮድ ሊነበብ አይችልም። አዲስ ይጠይቁ።';
+
+  @override
+  String get kWalletQrNotGetCode =>
+      'ይህ የGET የክፍያ ኮድ አይደለም። ለመክፈል የGET.wallet QR ይቃኙ።';
+
+  @override
+  String get kWalletQrAmountOverZero => 'ከ0 በላይ የሆነ መጠን ያስገቡ።';
+
+  @override
+  String get kWalletQrMaxPayment => 'የአንድ ክፍያ ከፍተኛው መጠን RM100,000 ነው።';
+
+  @override
+  String get kWalletQrNotEnoughBalance => 'በGET.wallet ውስጥ በቂ ቀሪ ሂሳብ የለም።';
+
+  @override
+  String get kWalletQrAmountRange => 'ከRM0.01 እስከ RM100,000 ያለ መጠን ያስገቡ።';
+
+  @override
+  String get kWalletQrSessionNoAccess =>
+      'ክፍለ ጊዜዎ የጋራውን ዋሌት ማግኘት አይችልም። እባክዎ እንደገና ይግቡ።';
+
+  @override
+  String get kWalletQrPaymentFailed => 'ክፍያው አልተሳካም። እባክዎ እንደገና ይሞክሩ።';
+
+  @override
+  String kWalletQrAccountNo(String number) {
+    return 'የሂሳብ ቁ. $number';
+  }
+
+  @override
+  String get kWalletQrShareCoin => 'GET.coin ለመላክ ይህን ኮድ በGET.ride ውስጥ ይቃኙ።';
+
+  @override
+  String kWalletQrShareCoinTo(String name) {
+    return 'ለ$name GET.coin ለመላክ ይህን ኮድ በGET.ride ውስጥ ይቃኙ።';
+  }
+
+  @override
+  String get kWalletQrSharePayMe => 'እኔን ለመክፈል ይህን ኮድ በGET.ride ውስጥ ይቃኙ።';
+
+  @override
+  String kWalletQrSharePayTo(String name) {
+    return 'ለ$name ለመክፈል ይህን ኮድ በGET.ride ውስጥ ይቃኙ።';
+  }
+
+  @override
+  String kWalletQrShareAmount(String amount, String seconds) {
+    return 'መጠን፦ $amount (ኮዱ ከ$seconds ሰከንድ በኋላ ጊዜው ያልፋል)።';
+  }
+
+  @override
+  String get kWalletQrHowToPoint =>
+      'ካሜራውን ወደ ሌላው ሰው የGET.ride QR ኮድ ያቅኑ፣ ሙሉው ኮድ በፍሬሙ ውስጥ እንዲሆን።';
+
+  @override
+  String get kWalletQrHowToDark => 'ለማንበብ በጣም ጨለማ ነው? በባትሪ አዝራሩ መብራቱን ያብሩ።';
+
+  @override
+  String get kWalletQrHowToPaste =>
+      'ካሜራ የለም ወይስ ኮዱ አይነበብም? የኮዱን ጽሑፍ ከካሜራው በታች ባለው ሳጥን ውስጥ ይለጥፉ።';
+
+  @override
+  String get kWalletQrHowToOpens =>
+      'የሱ ኮድ ለዚያ ሰው «GET.coin ላክ»ን ይከፍታል። ከGET.ride ውጭ የሆኑ ኮዶች አይከፈሉም።';
+
+  @override
+  String get kWalletQrHowToConfirm => 'ከመላክዎ በፊት መጠኑን ያስገቡና ማረጋገጫውን ይመልከቱ።';
+
+  @override
+  String get kTeamRepositoryNewTeam => 'አዲሱ ቡድን';
+
+  @override
+  String get kTeamRepositoryUser => 'ተጠቃሚ';
+
+  @override
+  String get kTeamRepositoryCodeTooShort =>
+      'ያ የሪፈራል ኮድ በጣም አጭር ይመስላል። ይፈትሹትና እንደገና ይሞክሩ።';
+
+  @override
+  String get kTeamRepositoryCodeNotFound => 'ያንን የሪፈራል ኮድ የያዘ ማንንም አላገኘንም።';
+
+  @override
+  String get kTeamRepositoryOwnCode => 'ያ የራስዎ ኮድ ነው — የቡድን አባል ኮድ ያስገቡ።';
+
+  @override
+  String get kTeamRepositoryAlreadyOnTeam =>
+      'አስቀድመው በቡድን ውስጥ ነዎት። ለመዛወር «ቡድን ቀይር»ን ይጠቀሙ።';
+
+  @override
+  String get kTeamRepositoryJoinFirst => 'ለውጥ ከመጠየቅዎ በፊት መጀመሪያ ቡድን ይቀላቀሉ።';
+
+  @override
+  String get kTeamRepositorySameTeam => 'አስቀድመው በዚያ ቡድን ውስጥ ነዎት።';
+
+  @override
+  String get kTeamRepositoryRequestPending => 'ግምገማ የሚጠብቅ የለውጥ ጥያቄ አስቀድሞ አለዎት።';
+
+  @override
+  String get kTeamRepositoryReasonRequired => 'እባክዎ ለለውጡ ምክንያት ይስጡ።';
+
+  @override
+  String get kTeamRepositorySignIn => 'ቡድንዎን ለማስተዳደር እባክዎ ይግቡ።';
+
+  @override
+  String get kCreditRechargeEnterAmount => 'ከ0 በላይ የሆነ መጠን ያስገቡ።';
+
+  @override
+  String get kCreditRechargeNotEnough => 'በGET.wallet ውስጥ በቂ ቀሪ ሂሳብ የለም።';
+
+  @override
+  String get kCreditRechargeNoAccess =>
+      'ክፍለ ጊዜዎ የጋራውን ዋሌት ማግኘት አይችልም። እባክዎ እንደገና ይግቡ።';
+
+  @override
+  String get kCreditRechargeFailed => 'መሙላቱ አልተሳካም። እባክዎ እንደገና ይሞክሩ።';
+
+  @override
+  String get kIcInfoMale => 'ወንድ';
+
+  @override
+  String get kIcInfoFemale => 'ሴት';
+
+  @override
+  String get kVehicleExpiryDocument => 'ሰነድ';
+
+  @override
+  String get kVehicleExpiryVehicle => 'ተሽከርካሪ';
+
+  @override
+  String kVehicleExpiryLine(String vehicle, String document) {
+    return '$vehicle፦ $document';
+  }
+
+  @override
+  String kVehicleExpiryLineExpired(
+    String vehicle,
+    String document,
+    String date,
+  ) {
+    return '$vehicle፦ $document (በ$date ጊዜው አልፏል)';
+  }
+
+  @override
+  String get kSavedPlacesChooseAddress => 'መጀመሪያ አድራሻውን ይምረጡ';
+
+  @override
+  String get kSavedPlacesGiveName => 'ለቦታው ስም ይስጡ';
+
+  @override
+  String get kSavedPlacesNameTooLong => 'ስሙ በጣም ረጅም ነው';
+
+  @override
+  String get kSavedDraftsJustNow => 'አሁን';
+
+  @override
+  String kSavedDraftsMinAgo(String mins) {
+    return 'ከ$mins ደቂቃ በፊት';
+  }
+
+  @override
+  String kSavedDraftsFreightLine(String ago) {
+    return '$ago የጭነት ማጓጓዣ እያስያዙ ነበር።';
+  }
+
+  @override
+  String kSavedDraftsFromTo(String pickup, String drop) {
+    return 'ከ$pickup ወደ $drop';
+  }
+
+  @override
+  String get kSavedDraftsContinueBooking => 'ማስያዝን ቀጥል';
+
+  @override
+  String get kSavedDraftsStartOver => 'እንደገና ጀምር';
+
+  @override
+  String kSavedDraftsSize(String size) {
+    return 'መጠን $size';
+  }
+
+  @override
+  String kSavedDraftsTo(String place) {
+    return 'ወደ $place';
+  }
+
+  @override
+  String kSavedDraftsCourierLine(String ago) {
+    return '$ago ጥቅል እየላኩ ነበር።';
+  }
+
+  @override
+  String get kSavedDraftsContinueSending => 'መላክን ቀጥል';
+
+  @override
+  String kSavedDraftsNext(String step) {
+    return 'ቀጣዩ፦ $step';
+  }
+
+  @override
+  String kSavedDraftsVehicleLine(String ago) {
+    return '$ago ተሽከርካሪ እያከሉ ነበር።';
+  }
+
+  @override
+  String get kSavedDraftsContinueAdding => 'ማከልን ቀጥል';
+
+  @override
+  String get kSavedDraftsNotNow => 'አሁን አይደለም';
+
+  @override
+  String get kRideDraftJustNow => 'አሁን';
+
+  @override
+  String kRideDraftMinAgo(String mins) {
+    return 'ከ$mins ደቂቃ በፊት';
+  }
+
+  @override
+  String kRideDraftLine(String when) {
+    return '$when ጉዞ እያስያዙ ነበር።';
+  }
+
+  @override
+  String kRideDraftLineFor(String name, String when) {
+    return '$when ለ$name ጉዞ እያስያዙ ነበር።';
+  }
+
+  @override
+  String get kRoadInfoMotorway => 'የፍጥነት መንገድ';
+
+  @override
+  String get kRoadInfoTrunk => 'ዋና አውራ መንገድ';
+
+  @override
+  String get kRoadInfoPrimary => 'የመጀመሪያ ደረጃ መንገድ';
+
+  @override
+  String get kRoadInfoSecondary => 'የሁለተኛ ደረጃ መንገድ';
+
+  @override
+  String get kRoadInfoTertiary => 'የሦስተኛ ደረጃ መንገድ';
+
+  @override
+  String get kRoadInfoMinor => 'ትንሽ መንገድ';
+
+  @override
+  String get kRoadInfoResidential => 'የመኖሪያ አካባቢ መንገድ';
+
+  @override
+  String get kRoadInfoService => 'የአገልግሎት መንገድ';
+
+  @override
+  String get kRoadInfoLivingStreet => 'የእግረኛ ቅድሚያ መንገድ';
+
+  @override
+  String get kCoinTransferEnterRecipient => 'ስልክ ቁጥር ወይም የዋሌት መታወቂያ ያስገቡ።';
+
+  @override
+  String get kCoinTransferNotSelf => 'ለራስዎ ሳንቲሞችን መላክ አይችሉም።';
+
+  @override
+  String get kCoinTransferEnterAmount => 'ከ0 በላይ የሆነ መጠን ያስገቡ።';
+
+  @override
+  String get kCoinTransferNotEnough => 'ለመላክ በቂ GET.coin የለም።';
+
+  @override
+  String get kCoinTransferRecipientNotFound =>
+      'ተቀባዩ አልተገኘም። ቁጥሩን ይፈትሹና እንደገና ይሞክሩ።';
+
+  @override
+  String get kCoinTransferSignInToSend => 'GET.coin ለመላክ እንደገና ይግቡ።';
+
+  @override
+  String get kCoinTransferNotSetUp => 'GET.coin መላክ በዚህ ሰርቨር ላይ ገና አልተዘጋጀም።';
+
+  @override
+  String get kCoinTransferRequestFailed =>
+      'የማስተላለፍ ጥያቄው አልተሳካም። እባክዎ እንደገና ይሞክሩ።';
+
+  @override
+  String get kCoinTransferAlreadyHandled => 'ይህ የማስተላለፍ ጥያቄ አስቀድሞ ተስተናግዷል።';
+
+  @override
+  String get kCoinTransferNotFound => 'የማስተላለፍ ጥያቄው አልተገኘም።';
+
+  @override
+  String get kCoinTransferNotYours => 'ይህ የማስተላለፍ ጥያቄ ለእርስዎ የተላከ አይደለም።';
+
+  @override
+  String get kCoinTransferSignInToRespond => 'ምላሽ ለመስጠት እንደገና ይግቡ።';
+
+  @override
+  String get kCoinTransferSomethingWrong => 'የሆነ ችግር ተፈጥሯል። እባክዎ እንደገና ይሞክሩ።';
+
+  @override
+  String get kCoinTransferTheRecipient => 'ተቀባዩ';
+
+  @override
+  String kCoinTransferAccepted(String who, String coins) {
+    return '$who ተቀብሏል። $coins ተልኳል።';
+  }
+
+  @override
+  String kCoinTransferDeclined(String who) {
+    return '$who አልተቀበለም። ምንም ሳንቲም አልተላከም።';
+  }
+
+  @override
+  String get kCoinTransferCancelled => 'ጥያቄው ተሰርዟል። ምንም ሳንቲም አልተላከም።';
+
+  @override
+  String kCoinTransferNoAnswer(String who) {
+    return '$who በጊዜው አልመለሰም። ምንም ሳንቲም አልተላከም።';
+  }
+
+  @override
+  String get kCoinTransferFailedLow =>
+      'ማስተላለፉ አልተሳካም፦ ሲቀበሉት በቂ GET.coin አልነበረም።';
+
+  @override
+  String get kCoinTransferTheSender => 'ላኪው';
+
+  @override
+  String kCoinTransferReceived(String coins, String name) {
+    return 'ከ$name $coins ተቀብለዋል።';
+  }
+
+  @override
+  String get kCoinTransferExpired => 'ይህ የማስተላለፍ ጥያቄ ጊዜው አልፏል።';
+
+  @override
+  String get kCoinTransferSenderShort =>
+      'ላኪው ለዚህ ማስተላለፍ በቂ GET.coin ከአሁን በኋላ የለውም።';
+
+  @override
+  String get kRideBiddingUnavailableHere => 'GET.ride በአሁኑ ጊዜ እዚህ አይገኝም።';
+
+  @override
+  String kRideBiddingOfferMore(String fare) {
+    return 'ከተሳፋሪው $fare በላይ ያቅርቡ።';
+  }
+
+  @override
+  String kRideBiddingTooHigh(String times) {
+    return 'ያ ከዋጋው $times× በላይ ነው።';
+  }
+
+  @override
+  String get kRideBiddingNewDriver => 'አዲስ ሹፌር';
+
+  @override
+  String kRideBiddingTrip(String count) {
+    return '$count ጉዞ';
+  }
+
+  @override
+  String kRideBiddingTrips(String count) {
+    return '$count ጉዞዎች';
+  }
+
+  @override
+  String get kRideOffersCheapest => 'ርካሹ';
+
+  @override
+  String get kRideOffersNearest => 'ቅርቡ';
+
+  @override
+  String get kRideOffersTopRated => 'ከፍተኛ ደረጃ';
+
+  @override
+  String kRideOffersMoreWaiting(String count) {
+    return '+$count ተጨማሪ እየጠበቁ ነው';
+  }
+
+  @override
+  String get kRideOffersNeedVehicle =>
+      'ይህ ሥራ ተሽከርካሪ ያስፈልገዋል። በ«አጋር» ውስጥ የሚነዱትን ተሽከርካሪ ይምረጡ፣ ከዚያም ዋጋ ማቅረብ ይችላሉ።';
+
+  @override
+  String get kRideOffersPaused =>
+      'በዚህ ሳምንት በጣም ብዙ ጉዞዎችን ስለሰረዙ አቅርቦቶች ለተወሰነ ጊዜ ቆመዋል።';
+
+  @override
+  String kRideOffersPausedUntil(String time) {
+    return 'በዚህ ሳምንት በጣም ብዙ ጉዞዎችን ሰርዘዋል። በ$time እንደገና አቅርቦቶችን መላክ ይችላሉ።';
+  }
+
+  @override
+  String get kRideOffersDeclined => 'ተሳፋሪው አቅርቦትዎን አልተቀበለም።';
+
+  @override
+  String get kRideOffersAmount => 'የተሳፋሪውን ዋጋ ወይም ከዚያ በላይ፣ እስከ 4 እጥፉ ያቅርቡ።';
+
+  @override
+  String get kRideOffersClosed => 'ይህ ጥያቄ ከአሁን በኋላ ክፍት አይደለም።';
+
+  @override
+  String get kRideOffersGone => 'ያ አቅርቦት ከአሁን በኋላ አይገኝም።';
+
+  @override
+  String get kRideOffersTooMany => 'በዚህ ጥያቄ ላይ በጣም ብዙ አቅርቦቶች አሉ።';
+
+  @override
+  String get kRideOffersCouldNotSend =>
+      'ያንን መላክ አልተቻለም። ግንኙነትዎን ይፈትሹና እንደገና ይሞክሩ።';
+
+  @override
+  String get kRideChatSent => 'ተልኳል';
+
+  @override
+  String get kRideChatDelivered => 'ደርሷል';
+
+  @override
+  String get kRideChatRead => 'ተነቧል';
+
+  @override
+  String get kRideChatSharedLocation => 'አካባቢ አጋርቷል';
+
+  @override
+  String get kRideChatSentVoiceNote => 'የድምፅ መልእክት ልኳል';
+
+  @override
+  String get kRideChatSentPhoto => 'ፎቶ ልኳል';
+
+  @override
+  String kRideChatPhotoCaption(String caption) {
+    return 'ፎቶ፦ $caption';
+  }
+
+  @override
+  String get kRideChatPhotoUnreadable => 'ያ ፎቶ ሊነበብ አልቻለም።';
+
+  @override
+  String get kRideChatPhotoTooBig => 'ከ15 MB በታች የሆነ ፎቶ ይምረጡ።';
+
+  @override
+  String get kRideChatRiderAtPickup => 'መሳፈሪያ ቦታው ላይ ነኝ';
+
+  @override
+  String get kRideChatRiderLate => '2 ደቂቃ እዘገያለሁ';
+
+  @override
+  String get kRideChatRiderCallMe => 'እባክዎ ይደውሉልኝ';
+
+  @override
+  String get kRideChatOk => 'እሺ';
+
+  @override
+  String get kRideChatDriverArrived => 'ደርሻለሁ';
+
+  @override
+  String get kRideChatDriverOnWay => 'በመንገድ ላይ ነኝ';
+
+  @override
+  String get kRideChatDriverTraffic => 'በትራፊክ ተይዣለሁ፣ 5 ደቂቃ';
+
+  @override
+  String get kRideChatToday => 'ዛሬ';
+
+  @override
+  String get kRideChatYesterday => 'ትናንት';
+
+  @override
+  String kScheduledRidesDay(String count) {
+    return '$count ቀን';
+  }
+
+  @override
+  String kScheduledRidesDays(String count) {
+    return '$count ቀናት';
+  }
+
+  @override
+  String kScheduledRidesHours(String count) {
+    return '$count ሰዓታት';
+  }
+
+  @override
+  String kScheduledRidesMinutes(String count) {
+    return '$count ደቂቃዎች';
+  }
+
+  @override
+  String kScheduledRidesTooSoon(String lead) {
+    return 'ከአሁን ቢያንስ ከ$lead በኋላ ያለ ሰዓት ይምረጡ።';
+  }
+
+  @override
+  String kScheduledRidesTooFarDay(String count) {
+    return 'ጉዞዎች እስከ $count ቀን አስቀድመው ሊያዙ ይችላሉ።';
+  }
+
+  @override
+  String kScheduledRidesTooFarDays(String count) {
+    return 'ጉዞዎች እስከ $count ቀናት አስቀድመው ሊያዙ ይችላሉ።';
+  }
+
+  @override
+  String get kScheduledRidesHire => 'ኪራይ';
+
+  @override
+  String kScheduledRidesHireDay(String title, String day) {
+    return '$title · ቀን $day';
+  }
+
+  @override
+  String kScheduledRidesHireDayOf(String title, String day, String days) {
+    return '$title · ቀን $day ከ$days';
+  }
+
+  @override
+  String get kScheduledRidesStatusScheduled => 'ተይዟል · ሰዓቱ ሲቃረብ ሹፌር ይፈለጋል';
+
+  @override
+  String get kScheduledRidesStatusAssigned => 'ሹፌር ተረጋግጧል';
+
+  @override
+  String get kScheduledRidesStatusDriverComing => 'ሹፌርዎ በመንገድ ላይ ነው';
+
+  @override
+  String get kScheduledRidesStatusFinding => 'አሁን ሹፌርዎን በመፈለግ ላይ';
+
+  @override
+  String get kScheduledRidesStatusCompleted => 'ተጠናቅቋል';
+
+  @override
+  String get kScheduledRidesStatusLateCharged => 'ተሰርዟል · የዘገየ መሰረዝ ክፍያ ተከፍሏል';
+
+  @override
+  String get kScheduledRidesStatusLateDue =>
+      'ተሰርዟል · የዘገየ መሰረዝ ክፍያ በቀጣዩ ጉዞዎ ላይ ተጨምሯል';
+
+  @override
+  String get kScheduledRidesStatusLatePaid => 'ተሰርዟል · የዘገየ መሰረዝ ክፍያ ተከፍሏል';
+
+  @override
+  String get kScheduledRidesStatusCancelled => 'ተሰርዟል';
+
+  @override
+  String get kScheduledRidesStatusExpired => 'ሹፌር አልተገኘም · አልተከፈለም';
+
+  @override
+  String get kScheduledRidesErrOff => 'የታቀዱ ጉዞዎች አይገኙም።';
+
+  @override
+  String get kScheduledRidesErrTime => 'ሌላ የመሳፈሪያ ሰዓት ይምረጡ።';
+
+  @override
+  String get kScheduledRidesErrLimit => 'አስቀድመው 5 መጪ ጉዞዎች አሉዎት።';
+
+  @override
+  String get kScheduledRidesErrTaken => 'ሌላ ሹፌር ይህን ጉዞ ወስዶታል።';
+
+  @override
+  String get kScheduledRidesErrClash => 'ከዚህ ጉዞ በአንድ ሰዓት ውስጥ ሌላ ጉዞ አለዎት።';
+
+  @override
+  String get kScheduledRidesErrOnTrip => 'ጉዞው አስቀድሞ ተጀምሯል።';
+
+  @override
+  String get kScheduledRidesErrClosed => 'ይህ ማስያዣ ከአሁን በኋላ ሊሰረዝ አይችልም።';
+
+  @override
+  String get kScheduledRidesErrNotAdvance =>
+      'ፍላጎት እንዳለዎት ምልክት ያድርጉ፤ መቀበል ሲችሉ ይነገርዎታል።';
+
+  @override
+  String get kScheduledRidesErrTooLate => 'ለዚያ የመሳፈሪያ ሰዓቱ በጣም ቀርቧል።';
+
+  @override
+  String get kScheduledRidesErrOfferGone => 'ይህ ጥያቄ ከአሁን በኋላ ክፍት አይደለም።';
+
+  @override
+  String get kScheduledRidesErrCodeSelf => 'ያ የራስዎ ኮድ ነው።';
+
+  @override
+  String get kScheduledRidesErrCodeWait =>
+      'ያልተዛመዱ ኮዶች በጣም ብዙ ናቸው። ቆይተው እንደገና ይሞክሩ።';
+
+  @override
+  String get kScheduledRidesErrCode =>
+      'የሹፌሩን My Ride ኮድ ይፈትሹ፣ ወይም GET.me QRውን ይቃኙ።';
+
+  @override
+  String get kScheduledRidesErrFare => 'የጉዞ ዋጋውን ማስላት አልተቻለም። እባክዎ እንደገና ይሞክሩ።';
+
+  @override
+  String kScheduledRidesHandTo(String name) {
+    return '$name ይህን ጉዞ ለእርስዎ ማስተላለፍ ይፈልጋል';
+  }
+
+  @override
+  String get kScheduledRidesHandToSomeone =>
+      'አንድ ሹፌር ይህን ጉዞ ለእርስዎ ማስተላለፍ ይፈልጋል';
+
+  @override
+  String get kScheduledRidesChosen => 'አንድ ተሳፋሪ ለዚህ ጉዞ እርስዎን መርጧል';
+
+  @override
+  String kScheduledRidesWaitingFor(String name) {
+    return '$name እስኪቀበል በመጠበቅ ላይ';
+  }
+
+  @override
+  String get kScheduledRidesWaitingForDriver => 'ሹፌሩ እስኪቀበል በመጠበቅ ላይ';
+
+  @override
+  String get kScheduledRidesToday => 'ዛሬ';
+
+  @override
+  String get kScheduledRidesTomorrow => 'ነገ';
+
+  @override
+  String get kVehicleAssignmentOwner => 'ባለቤት';
+
+  @override
+  String get kVehicleAssignmentDriver => 'ሹፌር';
+
+  @override
+  String get kVehicleAssignmentCoDriver => 'ረዳት ሹፌር';
+
+  @override
+  String get kVehicleAssignmentDrivingNow => 'አሁን እየተነዳ ነው';
+
+  @override
+  String get kVehicleAssignmentAvailable => 'ይገኛል';
+
+  @override
+  String get kVehicleAssignmentPendingReview => 'ግምገማ በመጠባበቅ ላይ';
+
+  @override
+  String get kVehicleAssignmentSetupNotFinished => 'ማዘጋጀቱ አልተጠናቀቀም';
+
+  @override
+  String get kVehicleAssignmentContactAdmin => 'አስተዳዳሪን ያግኙ';
+
+  @override
+  String get kVehicleAssignmentVehicle => 'ተሽከርካሪ';
+
+  @override
+  String get kVehicleAssignmentLocked => 'ይህ ተሽከርካሪ ተቆልፏል። አስተዳዳሪን ያግኙ።';
+
+  @override
+  String get kVehicleAssignmentReviewing => 'አስተዳዳሪ አሁንም ይህን ተሽከርካሪ እየገመገመ ነው።';
+
+  @override
+  String get kVehicleAssignmentFinishSetup => 'መጀመሪያ ማዘጋጀቱን ይጨርሱ።';
+
+  @override
+  String get kVehicleAssignmentOwnerUnfinished => 'ባለቤቱ ማዘጋጀቱን አልጨረሰም።';
+
+  @override
+  String get kVehicleAssignmentSignInToUse => 'ተሽከርካሪ ለመጠቀም እንደገና ይግቡ።';
+
+  @override
+  String get kVehicleAssignmentInUse =>
+      'ሌላ ሹፌር ይህን ተሽከርካሪ እየተጠቀመ ነው። መጀመሪያ እንዲመልሰው ይጠይቁ።';
+
+  @override
+  String get kVehicleAssignmentBusy =>
+      'አስቀድመው ሌላ ተሽከርካሪ እየነዱ ነው። መጀመሪያ ያንን ይመልሱ።';
+
+  @override
+  String get kVehicleAssignmentNotAssigned => 'ከአሁን በኋላ ለዚህ ተሽከርካሪ አልተመደቡም።';
+
+  @override
+  String get kVehicleAssignmentNotApproved => 'ይህ ተሽከርካሪ ለመንዳት ገና አልጸደቀም።';
+
+  @override
+  String get kVehicleAssignmentTooOld =>
+      'ይህ ተሽከርካሪ እዚህ ላለው የPartner Service ዓይነትዎ በጣም አሮጌ ነው።';
+
+  @override
+  String get kVehicleAssignmentCouldNotSelect =>
+      'ይህን ተሽከርካሪ መምረጥ አልተቻለም። እባክዎ እንደገና ይሞክሩ።';
+
+  @override
+  String get kVehicleAssignmentSignInToRelease => 'ተሽከርካሪውን ለመመለስ እንደገና ይግቡ።';
+
+  @override
+  String get kVehicleAssignmentCouldNotRelease =>
+      'ተሽከርካሪውን መመለስ አልተቻለም። እንደገና ይሞክሩ።';
+
+  @override
+  String kAirportQueueGuideStep(String count) {
+    return 'እንዴት እንደሚደርሱ · $count ደረጃ ›';
+  }
+
+  @override
+  String kAirportQueueGuideSteps(String count) {
+    return 'እንዴት እንደሚደርሱ · $count ደረጃዎች ›';
+  }
+
+  @override
+  String get kAirportQueueNoDriver =>
+      'አሁን ነጻ የአውሮፕላን ማረፊያ ሹፌር የለም። እባክዎ ከጥቂት ደቂቃዎች በኋላ እንደገና ይሞክሩ።';
+
+  @override
+  String get kAirportQueueTheAirport => 'አውሮፕላን ማረፊያው';
+
+  @override
+  String get kAirportQueueThePlace => 'ቦታው';
+
+  @override
+  String get kAirportQueueAirportQueue => 'የአውሮፕላን ማረፊያ ወረፋ';
+
+  @override
+  String get kAirportQueuePlaceQueue => 'የቦታ ወረፋ';
+
+  @override
+  String kAirportQueueServiceQueue(String service) {
+    return 'የ$service ወረፋ';
+  }
+
+  @override
+  String get kAirportQueueOutsideAirport => 'ከአውሮፕላን ማረፊያው ውጭ';
+
+  @override
+  String get kAirportQueueOutsidePlace => 'ከቦታው ውጭ';
+
+  @override
+  String kAirportQueueAt(String where) {
+    return 'በ$where';
+  }
+
+  @override
+  String kAirportQueueDroppedAt(String where) {
+    return 'በ$where አውርደዋል';
+  }
+
+  @override
+  String kAirportQueueInQueue(String queue) {
+    return 'በ$queue ውስጥ';
+  }
+
+  @override
+  String get kAirportQueueQueueOrder => 'የወረፋ ትዕዛዝ';
+
+  @override
+  String get kAirportQueueAirportOrder => 'የአውሮፕላን ማረፊያ ትዕዛዝ';
+
+  @override
+  String get kAirportQueueCantJoin => 'ወረፋውን መቀላቀል አይቻልም';
+
+  @override
+  String get kAirportQueueNormalOrders => 'መደበኛ ትዕዛዞች።';
+
+  @override
+  String get kAirportQueueGoToZoneAirport =>
+      'የአውሮፕላን ማረፊያ ትዕዛዞችን ለመቀበል ወደ መጠበቂያ ዞኑ ይሂዱ።';
+
+  @override
+  String get kAirportQueueGoToZonePlace => 'የቦታ ትዕዛዞችን ለመቀበል ወደ መጠበቂያ ዞኑ ይሂዱ።';
+
+  @override
+  String kAirportQueueGoWithin(String min, String queue) {
+    return '$queueን ለመቀላቀል በ$min ደቂቃ ውስጥ ወደ መጠበቂያ ዞኑ ይሂዱ።';
+  }
+
+  @override
+  String kAirportQueueLeftZone(String min) {
+    return 'ከመጠበቂያ ዞኑ ወጥተዋል። ቦታዎን ለማቆየት በ$min ደቂቃ ውስጥ ይመለሱ።';
+  }
+
+  @override
+  String kAirportQueueOfWaiting(String total) {
+    return 'ከ$total ጠባቂዎች · ቦታዎን ለማቆየት በዞኑ ውስጥ ይቆዩ';
+  }
+
+  @override
+  String get kAirportQueuePickupAtAirport => 'በአውሮፕላን ማረፊያው መሳፈር';
+
+  @override
+  String get kAirportQueuePickupAtPlace => 'በቦታው መሳፈር';
+
+  @override
+  String get kAirportQueueNoServiceAirport =>
+      'ተሽከርካሪዎ ገና የጸደቀ የአገልግሎት ዓይነት ስለሌለው የአውሮፕላን ማረፊያ ወረፋ መቀላቀል አይችልም። በተሽከርካሪዎ ላይ አንዱን ይምረጡ፣ ወይም ድጋፍ እንዲያጸድቀው ይጠይቁ።';
+
+  @override
+  String get kAirportQueueNoServicePlace =>
+      'ተሽከርካሪዎ ገና የጸደቀ የአገልግሎት ዓይነት ስለሌለው የቦታ ወረፋ መቀላቀል አይችልም። በተሽከርካሪዎ ላይ አንዱን ይምረጡ፣ ወይም ድጋፍ እንዲያጸድቀው ይጠይቁ።';
+
+  @override
+  String kAirportQueueDropFirstAirport(String where) {
+    return 'የአውሮፕላን ማረፊያ ትዕዛዞችን መጠበቅ የሚችሉት በ$where ተሳፋሪ ያወረዱ ሹፌሮች ብቻ ናቸው።';
+  }
+
+  @override
+  String kAirportQueueDropFirstPlace(String where) {
+    return 'የቦታ ትዕዛዞችን መጠበቅ የሚችሉት በ$where ተሳፋሪ ያወረዱ ሹፌሮች ብቻ ናቸው።';
+  }
+
+  @override
+  String get kMygigNoCharge => 'ክፍያ የለም';
+
+  @override
+  String kMygigPctOfFare(String pct) {
+    return 'ከእያንዳንዱ ዋጋ $pct%';
+  }
+
+  @override
+  String kMygigPerTrip(String amount) {
+    return 'በጉዞ $amount';
+  }
+
+  @override
+  String kMygigPerDay(String amount) {
+    return 'በቀን $amount';
+  }
+
+  @override
+  String kMygigPerWeek(String amount) {
+    return 'በሳምንት $amount';
+  }
+
+  @override
+  String kMygigPerMonth(String amount) {
+    return 'በወር $amount';
+  }
+
+  @override
+  String kMygigPerHalf(String amount) {
+    return 'በየ6 ወሩ $amount';
+  }
+
+  @override
+  String kMygigPerYear(String amount) {
+    return 'በዓመት $amount';
+  }
+
+  @override
+  String get kMygigADay => 'በቀን';
+
+  @override
+  String get kMygigAWeek => 'በሳምንት';
+
+  @override
+  String get kMygigAMonth => 'በወር';
+
+  @override
+  String get kMygigEveryHalf => 'በየ6 ወሩ';
+
+  @override
+  String get kMygigAYear => 'በዓመት';
+
+  @override
+  String get kMygigLenToday => 'ዛሬ';
+
+  @override
+  String get kMygigLenWeek => '1 ሳምንት';
+
+  @override
+  String get kMygigLenMonth => '1 ወር';
+
+  @override
+  String get kMygigLenHalf => '6 ወራት';
+
+  @override
+  String get kMygigLenYear => '1 ዓመት';
+
+  @override
+  String get kMygigPlanNone => 'ለእርስዎ የmyGiG ክፍያ የለም።';
+
+  @override
+  String kMygigPlanTrip(String fee) {
+    return 'የmyGiG ክፍያ፦ $fee፣ እያንዳንዱ ጉዞ ሲያበቃ ከGET.creditዎ።';
+  }
+
+  @override
+  String kMygigPlanPassUntil(String date) {
+    return 'የmyGiG ፓስ እስከ $date ንቁ ነው።';
+  }
+
+  @override
+  String kMygigPlanPassNeeded(String fee) {
+    return 'የmyGiG ፓስ ያስፈልጋል፦ $fee።';
+  }
+
+  @override
+  String kMygigToday(String today) {
+    return 'myGiG ዛሬ፦ $today';
+  }
+
+  @override
+  String kMygigTodayOf(String today, String limit) {
+    return 'myGiG ዛሬ፦ $today ከ$limit';
+  }
+
+  @override
+  String kMygigNoteLatest(String version) {
+    return 'የተመዘገበ · get.ride $version (የቅርብ ጊዜው)። ስም አያስፈልግም። ዋጋውን ወደ መተግበሪያቸው መላክ ይችላሉ።';
+  }
+
+  @override
+  String kMygigNoteOld(String version) {
+    return 'የተመዘገበ · get.ride $version፣ የቅርብ ጊዜው አይደለም። ስም አያስፈልግም። የጉዞ ሊንኩን በWhatsApp ወይም በSMS ይላኩ።';
+  }
+
+  @override
+  String kMygigNoteOldLatest(String version, String latest) {
+    return 'የተመዘገበ · get.ride $version፣ የቅርብ ጊዜው ($latest) አይደለም። ስም አያስፈልግም። የጉዞ ሊንኩን በWhatsApp ወይም በSMS ይላኩ።';
+  }
+
+  @override
+  String get kMygigOlderVersion => 'የቆየ ስሪት';
+
+  @override
+  String get kMygigNoteNone => 'ስማቸውን ያስገቡ። የጉዞ ሊንኩን በWhatsApp ወይም በSMS ይላኩ።';
+
+  @override
+  String get kMygigNoteBlocked =>
+      'እንደገና ከሱ ጉዞዎችን ለመቀበል በmyGiG ቅንብሮች ውስጥ እገዳውን ያንሱ።';
+
+  @override
+  String get kMygigNoteShort => 'ቁጥሩ ሲሟላ ይፈተሻል…';
+
+  @override
+  String get kMygigWayApp => 'ወደ መተግበሪያቸው ላክ';
+
+  @override
+  String get kMygigWayWhatsapp => 'የWhatsApp ሊንክ ላክ';
+
+  @override
+  String get kMygigWaySms => 'የSMS ሊንክ ላክ';
+
+  @override
+  String get kMygigWayHere => 'በዚህ ስልክ ላይ አሳይ';
+
+  @override
+  String get kMygigWayAppSub => 'በget.ride ውስጥ ይቀበላሉ እና ጉዞውን እዚያ ይከታተላሉ';
+
+  @override
+  String get kMygigWayLinkSub => 'ዋጋውን ለመቀበልና ጉዞውን ለመከታተል የጉዞ ሊንክ';
+
+  @override
+  String get kMygigWayHereSub => 'ስልክዎን ወደ ተሳፋሪው ያዙሩ';
+
+  @override
+  String get kMygigPayCash => 'ጥሬ ገንዘብ';
+
+  @override
+  String get kMygigPayLink => 'በሊንክ ይክፈሉ';
+
+  @override
+  String get kMygigHost => 'አስተናጋጅ';
+
+  @override
+  String kMygigPayFamily(String host) {
+    return 'Family · የ$host GET.wallet';
+  }
+
+  @override
+  String get kMygigAccount => 'መለያ';
+
+  @override
+  String kMygigPayBusiness(String name) {
+    return 'ንግድ · $name';
+  }
+
+  @override
+  String get kMygigFeeNoteNotRegistered =>
+      'ያልተመዘገበ፦ ጥሬ ገንዘብ ወይም በሊንክ ክፍያ። ለዚህ ጉዞ የመሰረዝ ወይም ያለመገኘት ክፍያ የለም፤ በኋላ የሚከፈልበት መለያ የለም።';
+
+  @override
+  String kMygigFeeNoteCash(String more) {
+    return 'በጥሬ ገንዘብ ክፍያ፦ የመሰረዝ ወይም ያለመገኘት ክፍያ የለም። እነሱን ለመሸፈን GET.wallet$more ይምረጡ።';
+  }
+
+  @override
+  String kMygigFeeNoteLink(String more) {
+    return 'በሊንክ ክፍያ፦ የመሰረዝ ወይም ያለመገኘት ክፍያ የለም። እነሱን ለመሸፈን GET.wallet$more ይምረጡ።';
+  }
+
+  @override
+  String get kMygigFeeNoteFamily => '፣ Family';
+
+  @override
+  String get kMygigFeeNoteBusiness => '፣ ንግድ';
+
+  @override
+  String kMygigCancelFee(String amount) {
+    return '$amount የመሰረዝ ክፍያ';
+  }
+
+  @override
+  String get kMygigNoCancelFee => 'የመሰረዝ ክፍያ የለም';
+
+  @override
+  String kMygigNoShowFee(String amount) {
+    return '$amount ያለመገኘት ክፍያ';
+  }
+
+  @override
+  String get kMygigNoNoShowFee => 'ያለመገኘት ክፍያ የለም';
+
+  @override
+  String kMygigFeeNoteTerms(String min, String cancel, String noShow) {
+    return 'ከተቀበሉ በኋላ (ከ$min ደቂቃ በኋላ) ከሰረዙ ወይም ካልመጡ፦ $cancel፣ $noShow።';
+  }
+
+  @override
+  String kMygigLineFare(String what, String km) {
+    return 'ዋጋ · $what · $km ኪ.ሜ';
+  }
+
+  @override
+  String kMygigLineBusy(String label) {
+    return 'የተጨናነቀ ሰዓት · $label';
+  }
+
+  @override
+  String kMygigLineLuggage(String bags) {
+    return 'ሻንጣ · $bags';
+  }
+
+  @override
+  String kMygigLineApproach(String km) {
+    return 'ወደ መሳፈሪያ ቦታ መምጣት · $km ኪ.ሜ';
+  }
+
+  @override
+  String kMygigLineApproachWaived(String km) {
+    return 'ወደ መሳፈሪያ ቦታ መምጣት · $km ኪ.ሜ (ተትቷል)';
+  }
+
+  @override
+  String get kMygigPlaceFee => 'የቦታ ክፍያ';
+
+  @override
+  String kMygigLinePickupFee(String name) {
+    return '$name · መሳፈሪያ';
+  }
+
+  @override
+  String kMygigLineDropFee(String name) {
+    return '$name · መውረጃ';
+  }
+
+  @override
+  String get kMygigServiceTax => 'የአገልግሎት ታክስ';
+
+  @override
+  String get kMygigRoundedUp => 'ወደ ላይ ተጠጋግቷል';
+
+  @override
+  String get kMygigTaxIncluded => 'ዋጋው የአገልግሎት ታክስን ያካትታል';
+
+  @override
+  String kMygigBagsSmall(String count) {
+    return '$count ትንሽ';
+  }
+
+  @override
+  String kMygigBagsMedium(String count) {
+    return '$count መካከለኛ';
+  }
+
+  @override
+  String kMygigBagsLarge(String count) {
+    return '$count ትልቅ';
+  }
+
+  @override
+  String kMygigBagsOne(String list) {
+    return '$list ሻንጣ';
+  }
+
+  @override
+  String kMygigBagsMany(String list) {
+    return '$list ሻንጣዎች';
+  }
+
+  @override
+  String get kMygigNoLuggage => 'ሻንጣ የለም';
+
+  @override
+  String get kMygigSizeSmall => 'ትንሽ';
+
+  @override
+  String get kMygigSizeSmallHint => 'የጀርባ ቦርሳ፣ የእጅ ቦርሳ';
+
+  @override
+  String get kMygigSizeMedium => 'መካከለኛ';
+
+  @override
+  String get kMygigSizeMediumHint => 'እስከ 56 ሴ.ሜ የካቢን ሻንጣ';
+
+  @override
+  String get kMygigSizeLarge => 'ትልቅ';
+
+  @override
+  String get kMygigSizeLargeHint => 'የሚመዘገብ ሻንጣ፣ ሳጥን';
+
+  @override
+  String get kMygigFollowingApp => 'በመተግበሪያቸው እየተከታተሉ ነው';
+
+  @override
+  String get kMygigNotShared => 'አልተጋራም';
+
+  @override
+  String get kMygigTripLinkSent => 'የጉዞ ሊንክ ተልኳል';
+
+  @override
+  String get kMygigFollowingLink => 'በጉዞ ሊንኩ እየተከታተሉ ነው';
+
+  @override
+  String get kMygigRefNobody =>
+      'get.ride myGiGን ለጊዜው አጥፍቶታል። አሁንም እንደተለመደው የጉዞ ጥያቄዎችን መቀበል ይችላሉ።';
+
+  @override
+  String get kMygigRefNotSelected =>
+      'myGiG ለተመረጡ ሹፌሮች ብቻ ክፍት ነው። ለመጠየቅ የget.ride ድጋፍን ያግኙ።';
+
+  @override
+  String get kMygigRefBlocked =>
+      'get.ride ለመለያዎ myGiGን አጥፍቶታል። ምክንያቱን ለማወቅ ድጋፍን ያግኙ።';
+
+  @override
+  String get kMygigRefLimit => 'የዛሬውን የmyGiG ገደብ ደርሰዋል።';
+
+  @override
+  String get kMygigRefPassNeeded => 'የmyGiG ጉዞዎችን ለመቀበል የmyGiG ፓስ ያግኙ።';
+
+  @override
+  String get kMygigRefOffline => 'የmyGiG ጉዞ ለመቀበል መስመር ላይ ይግቡ።';
+
+  @override
+  String get kMygigRefNoVehicle =>
+      'myGiG ንቁ ተሽከርካሪ ያስፈልገዋል። መጀመሪያ የሚነዱትን ተሽከርካሪ ይምረጡ።';
+
+  @override
+  String get kMygigRefEnded => 'ይህ ጥያቄ አብቅቷል። እንደገና ይላኩት።';
+
+  @override
+  String get kMygigRefUnavailable => 'myGiG አሁን አይገኝም።';
+
+  @override
+  String get kMygigOffForYou => 'myGiG ለእርስዎ ጠፍቷል';
+
+  @override
+  String get kMygigLimitReached => 'የዕለቱ የmyGiG ገደብ ደርሷል';
+
+  @override
+  String get kMygigOnARide => 'በጉዞ ላይ ነዎት';
+
+  @override
+  String get kMygigFinishRideFirst => 'መጀመሪያ ያሉበትን ጉዞ ይጨርሱ።';
+
+  @override
+  String get kAppIconsStandard => 'መደበኛ';
+
+  @override
+  String get kAppIconsChineseNewYear => 'የቻይና አዲስ ዓመት';
+
+  @override
+  String get kAppIconsThaipusam => 'ታይፑሳም';
+
+  @override
+  String get kAppIconsRamadan => 'ረመዳን';
+
+  @override
+  String get kAppIconsHariRaya => 'ሃሪ ራያ ኢድ አል-ፈጥር';
+
+  @override
+  String get kAppIconsHarvest => 'ጋዋይ እና ካማታን';
+
+  @override
+  String get kAppIconsMerdeka => 'መርደካ እና የማሌዥያ ቀን';
+
+  @override
+  String get kAppIconsMidAutumn => 'የመኸር አጋማሽ';
+
+  @override
+  String get kAppIconsDeepavali => 'ዲፓቫሊ';
+
+  @override
+  String get kAppIconsChristmas => 'ገና';
+
+  @override
+  String get kAppIconsNewYear => 'አዲስ ዓመት';
+
+  @override
+  String get kAppIconsMonsoon => 'የዝናብ ወቅት';
+
+  @override
+  String get kAppIconsPayday => 'የደመወዝ ቀን';
+
+  @override
+  String get kActiveLocationOnline => 'መስመር ላይ ነዎት';
+
+  @override
+  String get kActiveLocationOnlineText =>
+      'በአቅራቢያ ያሉ ተሳፋሪዎች እንዲያገኙዎ አካባቢዎ እየተጋራ ነው።';
+
+  @override
+  String get kActiveLocationTrip => 'ጉዞ በሂደት ላይ';
+
+  @override
+  String get kActiveLocationTripText => 'አካባቢዎ ከተሳፋሪዎ ጋር እየተጋራ ነው።';
+
+  @override
+  String get kActiveLocationRider => 'ሹፌርዎ በመንገድ ላይ ነው';
+
+  @override
+  String get kActiveLocationRiderText => 'አካባቢዎ ከሹፌርዎ ጋር እየተጋራ ነው።';
+
+  @override
+  String get kActiveLocationMeter => 'Meter Digital እየሰራ ነው';
+
+  @override
+  String get kActiveLocationMeterText => 'ለዋጋው ጉዞውን በመለካት ላይ።';
+
+  @override
+  String get kActiveLocationChannel => 'የቀጥታ አካባቢ';
+
+  @override
+  String get kAuthRepositoryLookupFailed =>
+      'ቁጥሩን ማረጋገጥ አልተቻለም። እባክዎ እንደገና ይሞክሩ።';
+
+  @override
+  String get kAuthRepositoryNoSession => 'ማረጋገጫው አልተሳካም — ምንም ክፍለ ጊዜ አልተመለሰም።';
+
+  @override
+  String get kAuthRepositoryPinUnavailable =>
+      'መግቢያውን ማግኘት አልተቻለም። ግንኙነትዎን ይፈትሹ፣ ወይም በኤስኤምኤስ ኮድ ይግቡ።';
+
+  @override
+  String get kAuthRepositorySignInToChangePin => 'PINዎን ለመቀየር እንደገና ይግቡ።';
+
+  @override
+  String get kAuthRepositoryIncorrectPin => 'የተሳሳተ PIN። እባክዎ እንደገና ይሞክሩ።';
+
+  @override
+  String get kAuthRepositoryCouldNotCheckPin =>
+      'PINዎን ማረጋገጥ አልተቻለም። እባክዎ እንደገና ይሞክሩ።';
+
+  @override
+  String get kAuthRepositoryProofRequired =>
+      'መጀመሪያ እርስዎ መሆንዎን ያረጋግጡ፦ የአሁኑን PINዎን ያስገቡ፣ ወይም «PIN ረሱ?» ይጠቀሙ።';
+
+  @override
+  String get kAuthRepositoryIncorrectCurrentPin =>
+      'የአሁኑ PIN የተሳሳተ ነው። እባክዎ እንደገና ይሞክሩ።';
+
+  @override
+  String get kAvatarUnreadable => 'ያ ፎቶ ሊነበብ አልቻለም።';
+
+  @override
+  String get kAvatarTooBig => 'ከ5 MB በታች የሆነ ፎቶ ይምረጡ።';
+
+  @override
+  String get kPhoneRulesNotAvailable => 'አይገኝም';
+
+  @override
+  String get kPhoneRulesNewAccountsClosed => 'አዲስ መለያዎች ተዘግተዋል';
+
+  @override
+  String get kPhoneRulesTooManySignUps => 'አሁን በጣም ብዙ ምዝገባዎች አሉ';
+
+  @override
+  String get kPhoneRulesCheckNumber => 'ቁጥርዎን ይፈትሹ';
+
+  @override
+  String get kPhoneRulesCantSignIn => 'ይህ ቁጥር ለመግባት ሊያገለግል አይችልም።';
+
+  @override
+  String get kPinChangeVerifyTitle => 'የአሁኑን PINዎን ያስገቡ';
+
+  @override
+  String get kPinChangeVerifySubtitle => 'PINዎን ለመቀየር ማንነትዎን ያረጋግጡ';
+
+  @override
+  String get kPinChangeCodeTitle => 'ኮዱን ያስገቡ';
+
+  @override
+  String kPinChangeCodeSubtitle(String phone) {
+    return 'ወደ $phone ባለ 6 አሃዝ ኮድ ልከናል';
+  }
+
+  @override
+  String get kPinChangeYourPhone => 'ስልክዎ';
+
+  @override
+  String get kPinChangeCreateNewTitle => 'አዲሱን PINዎን ይፍጠሩ';
+
+  @override
+  String get kPinChangeCreateTitle => 'PINዎን ይፍጠሩ';
+
+  @override
+  String get kPinChangeCreateSubtitle => 'ለመግባት ባለ 6 አሃዝ PIN ይምረጡ';
+
+  @override
+  String get kPinChangeConfirmTitle => 'አዲሱን PINዎን ያረጋግጡ';
+
+  @override
+  String get kPinChangeConfirmSubtitle => 'ሊጨርሱ ነው! አንድ ጊዜ እንደገና ያስገቡት';
+
+  @override
+  String get kPinChangeMustBe6 => 'PIN 6 አሃዝ መሆን አለበት።';
+
+  @override
+  String get kPinChangeMismatch => 'PINዎቹ አይዛመዱም። እባክዎ እንደገና ይሞክሩ።';
+
+  @override
+  String get kPinChangeSameAsCurrent => 'አዲሱ PIN ከአሁኑ PIN የተለየ መሆን አለበት።';
+
+  @override
+  String get kAuthUtilsEnterName => 'እባክዎ ስምዎን ያስገቡ።';
+
+  @override
+  String kAuthUtilsNameTooLong(String max) {
+    return 'ስምዎ ቢበዛ $max ቁምፊዎች ሊሆን ይችላል።';
+  }
+
+  @override
+  String get kAuthUtilsStoreReviewOff => 'የስቶር ግምገማ መግቢያው ጠፍቷል። በራስዎ ቁጥር ይግቡ።';
+
+  @override
+  String get kAuthUtilsCantReachSignIn =>
+      'መግቢያውን ማግኘት አልተቻለም። ግንኙነትዎን ይፈትሹና እንደገና ይሞክሩ።';
+
+  @override
+  String get kAuthUtilsIncorrectPin => 'የተሳሳተ PIN። እባክዎ እንደገና ይሞክሩ።';
+
+  @override
+  String get kAuthUtilsPinLockedUseSms =>
+      'በጣም ብዙ የተሳሳቱ PINዎች። PINዎ ለጊዜው ተቆልፏል፣ ስለዚህ በኤስኤምኤስ ኮድ ይግቡ።';
+
+  @override
+  String kAuthUtilsWrongPinTriesOne(String count) {
+    return 'የተሳሳተ PIN። $count ሙከራ ቀርቷል።';
+  }
+
+  @override
+  String kAuthUtilsWrongPinTriesMany(String count) {
+    return 'የተሳሳተ PIN። $count ሙከራዎች ቀርተዋል።';
+  }
+
+  @override
+  String kAuthUtilsSignInLockOne(String minutes) {
+    return 'PIN ለ$minutes ደቂቃ ተቆልፏል፣ ወይም በኤስኤምኤስ ኮድ ይግቡ።';
+  }
+
+  @override
+  String kAuthUtilsSignInLockMany(String minutes) {
+    return 'PIN ለ$minutes ደቂቃዎች ተቆልፏል፣ ወይም በኤስኤምኤስ ኮድ ይግቡ።';
+  }
+
+  @override
+  String kAuthUtilsPinLockOne(String minutes) {
+    return 'በጣም ብዙ የተሳሳቱ ሙከራዎች። ከ$minutes ደቂቃ በኋላ እንደገና ይሞክሩ።';
+  }
+
+  @override
+  String kAuthUtilsPinLockMany(String minutes) {
+    return 'በጣም ብዙ የተሳሳቱ ሙከራዎች። ከ$minutes ደቂቃዎች በኋላ እንደገና ይሞክሩ።';
+  }
+
+  @override
+  String kAuthUtilsRateLimitOne(String minutes) {
+    return 'ከዚህ ኔትወርክ በጣም ብዙ ሙከራዎች። ከ$minutes ደቂቃ በኋላ እንደገና ይሞክሩ።';
+  }
+
+  @override
+  String kAuthUtilsRateLimitMany(String minutes) {
+    return 'ከዚህ ኔትወርክ በጣም ብዙ ሙከራዎች። ከ$minutes ደቂቃዎች በኋላ እንደገና ይሞክሩ።';
+  }
+
+  @override
+  String get kAuthUtilsDeviceEmulator =>
+      'ይህ መሣሪያ መለያ ለመፍጠር አይደገፍም። እባክዎ በእውነተኛ ስልክ ይመዝገቡ፣ ወይም ስህተት ነው ብለው ካሰቡ ድጋፍን ያግኙ።';
+
+  @override
+  String get kAuthUtilsDeviceLimit =>
+      'ይህ መሣሪያ አስቀድሞ ከብዙ መለያዎች ጋር ተገናኝቷል፣ ስለዚህ እዚህ አዲስ መለያ መፍጠር አይቻልም። እባክዎ ወደ ነባሩ መለያዎ ይግቡ፣ ወይም ስህተት ነው ብለው ካሰቡ ድጋፍን ያግኙ።';
+
+  @override
+  String get kAuthUtilsInvalidPhone => 'ትክክለኛ ስልክ ቁጥር ያስገቡ።';
+
+  @override
+  String get kAuthUtilsSameNumber => 'ያ አስቀድሞ የእርስዎ ቁጥር ነው።';
+
+  @override
+  String get kAuthUtilsNumberTaken => 'ይህ ቁጥር አስቀድሞ ከሌላ መለያ ጋር ተገናኝቷል።';
+
+  @override
+  String get kDocAutoCheckNotRead =>
+      'ልናነበው አልቻልንም። አራቱም ማዕዘኖች እንዲታዩ በጥሩ ብርሃን ጥርት ያለ ፎቶ ያንሱ።';
+
+  @override
+  String get kDocAutoCheckNotAPhoto => 'ይህን ፋይል ማንበብ አልቻልንም። የሰነዱን ፎቶ ይስቀሉ።';
+
+  @override
+  String get kDocAutoCheckTooBig => 'ፋይሉ በጣም ትልቅ ነው። ያነሰ ፎቶ ይስቀሉ።';
+
+  @override
+  String get kDocAutoCheckNoFile => 'ፋይሉን መክፈት አልቻልንም። እንደገና ይስቀሉት።';
+
+  @override
+  String get kDocAutoCheckNotADocument => 'ይህ ሰነድ አይመስልም።';
+
+  @override
+  String get kDocAutoCheckWrongDocument => 'ይህ የተጠየቀው ሳይሆን የተለየ ሰነድ ይመስላል።';
+
+  @override
+  String get kDocAutoCheckExpired => 'የዚህ ሰነድ ጊዜ አልፏል። የታደሰውን ይስቀሉ።';
+
+  @override
+  String get kDocAutoCheckNoExpiryRead => 'የሚያበቃበትን ቀን ማንበብ አልቻልንም።';
+
+  @override
+  String get kDocAutoCheckExpiryDiffers => 'የሚያበቃበትን ቀን በግልጽ ማንበብ አልቻልንም።';
+
+  @override
+  String get kDocAutoCheckNoPlateRead => 'የታርጋ ቁጥሩን ማንበብ አልቻልንም።';
+
+  @override
+  String get kDocAutoCheckPlateDiffers =>
+      'በሱ ላይ ያለው የታርጋ ቁጥር የዚህ ተሽከርካሪ አይደለም።';
+
+  @override
+  String get kDocAutoCheckNoOwnerRead =>
+      'የባለቤቱን ስም ወይም የመታወቂያ ቁጥር ማንበብ አልቻልንም።';
+
+  @override
+  String get kDocAutoCheckIdDiffers => 'በሱ ላይ ያለው የመታወቂያ ቁጥር የእርስዎ አይደለም።';
+
+  @override
+  String get kDocAutoCheckNoIdRead => 'በሱ ላይ ያለውን የመታወቂያ ቁጥር ማንበብ አልቻልንም።';
+
+  @override
+  String get kDocAutoCheckNameDiffers => 'በሱ ላይ ያለው ስም የእርስዎ አይደለም።';
+
+  @override
+  String get kDocAutoCheckNoNameRead => 'በሱ ላይ ያለውን ስም ማንበብ አልቻልንም።';
+
+  @override
+  String get kDocAutoCheckFaceSelfie => 'በሱ ላይ ያለው ፎቶ ከሰልፊዎ ጋር አይዛመድም።';
+
+  @override
+  String get kDocAutoCheckFaceId => 'በሱ ላይ ያለው ፎቶ ከመታወቂያ ፎቶዎ ጋር አይዛመድም።';
+
+  @override
+  String get kDocAutoCheckNoPlatePhoto =>
+      'ከተሽከርካሪዎ ፎቶዎች አንዱም ታርጋውን በግልጽ አያሳይም።';
+
+  @override
+  String get kDocAutoCheckPlateNotYours =>
+      'በሱ ላይ ያለው የተሽከርካሪ ቁጥር ከተሽከርካሪዎችዎ አንዱ አይደለም። መጀመሪያ ታክሲውን ያክሉ፣ ወይም ባለቤቱ መዳረሻ እንዲሰጥዎ ይጠይቁ።';
+
+  @override
+  String get kDocAutoCheckOwnerDiffers =>
+      'በሱ ላይ ያለው ባለቤት ከተሽከርካሪው የባለቤትነት ሰነድ ጋር አይዛመድም።';
+
+  @override
+  String get kDocAutoCheckFieldDocumentNumber => 'የሰነድ ቁጥር';
+
+  @override
+  String get kDocAutoCheckFieldStartDate => 'የመጀመሪያ ቀን';
+
+  @override
+  String get kDocAutoCheckFieldExpiryDate => 'የሚያበቃበት ቀን';
+
+  @override
+  String get kDocAutoCheckFieldInsurer => 'ኢንሹራንስ ሰጪ';
+
+  @override
+  String get kDocAutoCheckFieldVehiclePlate => 'የተሽከርካሪ ታርጋ';
+
+  @override
+  String get kDocAutoCheckFieldName => 'ስም';
+
+  @override
+  String get kDocAutoCheckFieldIdNumber => 'የመታወቂያ ቁጥር';
+
+  @override
+  String get kDriverServicesCar => 'መኪና';
+
+  @override
+  String kDriverServicesPausedAge(String service, String years) {
+    return '$service ቆሟል፦ ተሽከርካሪው ከ$years ዓመት ገደብ አልፏል';
+  }
+
+  @override
+  String kDriverServicesWaitingFor(String service, String document) {
+    return '$service $documentን በመጠበቅ ላይ';
+  }
+
+  @override
+  String get kDriverServicesADocument => 'ሰነድ';
+
+  @override
+  String kDriverServicesWaitingPermit(String service) {
+    return '$service የተሽከርካሪ ፈቃዱን በመጠበቅ ላይ';
+  }
+
+  @override
+  String get kDriverServicesTabTransport => 'ትራንስፖርት';
+
+  @override
+  String get kDriverServicesTabDeliveries => 'ማድረሶች';
+
+  @override
+  String get kDriverServicesNotInType => 'በPartner Service ዓይነትዎ ውስጥ የለም';
+
+  @override
+  String get kDriverServicesCarNotApproved => 'የመኪናዎ አገልግሎት ገና አልጸደቀም';
+
+  @override
+  String kDriverServicesCarSeats(String seats) {
+    return 'ይህ መኪና $seats መቀመጫዎች አሉት';
+  }
+
+  @override
+  String kDriverServicesNeedsCar(String service) {
+    return 'የ$service መኪና ያስፈልገዋል';
+  }
+
+  @override
+  String get kDriverServicesPermitMissing => 'ፈቃድ የለም';
+
+  @override
+  String get kDriverServicesNotInArea => 'በአካባቢዎ አይቀርብም';
+
+  @override
+  String get kDriverServicesMainServices => 'ዋና አገልግሎቶች';
+
+  @override
+  String get kDriverServicesStreetHail => 'ከመንገድ የሚጠሩ';
+
+  @override
+  String get kDriverServicesStreetHailHint => 'በመንገድ ላይ የሚያስቆሙዎ ተሳፋሪዎች';
+
+  @override
+  String get kDriverServicesMeterHail => 'ሜትር (ከመንገድ የሚጠሩ)';
+
+  @override
+  String get kDriverServicesMeterHailHint => 'በቀጥታ ለመጣ ተሳፋሪ ሜትሩን ያስጀምሩ';
+
+  @override
+  String get kDriverServicesHailDestination => 'ከመንገድ የሚጠሩ ከመድረሻ ጋር';
+
+  @override
+  String get kDriverServicesHailDestinationHint =>
+      'የሚሄዱበትን ያስቀምጡና መጀመሪያ ዋጋውን ይንገሩ';
+
+  @override
+  String get kDriverServicesAddOns => 'ተጨማሪዎች';
+
+  @override
+  String get kDriverServicesAddOnsHint => 'እነዚህን የሚጠይቁ ጥያቄዎች';
+
+  @override
+  String kDriverServicesToggleOn(String service) {
+    return '$service በርቷል። እነዚህን ጥያቄዎች ያገኛሉ።';
+  }
+
+  @override
+  String kDriverServicesToggleOff(String service) {
+    return '$service ጠፍቷል። እነዚህን ጥያቄዎች አያገኙም።';
+  }
+
+  @override
+  String get kDriverServicesKeptOn => 'በget.ride እንደበራ ተይዟል';
+
+  @override
+  String get kDriverServicesKeptOff => 'በget.ride እንደጠፋ ተይዟል';
+
+  @override
+  String get kDriverServicesLocked => 'በget.ride የተዘጋጀ። ለመቀየር ድጋፍን ያግኙ።';
+
+  @override
+  String get kDriverServicesFooter =>
+      'ጥያቄዎች የሚደርሱዎት ለበሩ አገልግሎቶች ብቻ ነው። ግራጫ የሆኑ አገልግሎቶች ለዚህ መኪና፣ ለPartner Service ዓይነትዎ ወይም ለፈቃዶችዎ አይስማሙም። ለውጦች ወዲያውኑ ይተገበራሉ።';
+
+  @override
+  String get kDriverServicesWhatStartMeter => 'በቀጥታ ለመጣ ተሳፋሪ ሜትሩን ማስጀመር';
+
+  @override
+  String get kDriverServicesWhatSetDestination => 'ከመንገድ ለሚጠራ መድረሻ ማስቀመጥ';
+
+  @override
+  String kDriverServicesIsOff(String service) {
+    return '$service ጠፍቷል';
+  }
+
+  @override
+  String kDriverServicesKeptOffBody(String service, String action) {
+    return 'get.ride $serviceን ለእርስዎ አጥፍቶ ይዞታል፣ ስለዚህ $action አይችሉም። ለመቀየር ድጋፍን ያግኙ።';
+  }
+
+  @override
+  String kDriverServicesTurnedOffBody(String service, String action) {
+    return '$serviceን በ«አገልግሎቶች» ውስጥ አጥፍተዋል፣ ስለዚህ $action አይችሉም። መጀመሪያ በ«አገልግሎቶች» ውስጥ ያብሩት።';
+  }
+
+  @override
+  String kFuelRangeTankCapacity(String min, String max) {
+    return 'የታንክ አቅም ከ$min እስከ $max ሊትር መሆን አለበት።';
+  }
+
+  @override
+  String kFuelRangeConsumption(String min, String max) {
+    return 'አማካይ ፍጆታ ከ$min እስከ $max ሊ/100 ኪ.ሜ መሆን አለበት።';
+  }
+
+  @override
+  String get kFuelRangeSourceMeasured => 'ከዚህ ተሽከርካሪ የራሱ የነዳጅ ፍጆታ የተለካ';
+
+  @override
+  String get kFuelRangeSourceFuelRate => 'ከሞተሩ የቀጥታ የነዳጅ መጠን';
+
+  @override
+  String get kFuelRangeSourceMaf => 'ከቀጥታ የአየር ፍሰት የተገመተ';
+
+  @override
+  String get kFuelRangeSourceConfigured => 'ያስገቡት አማካይ — ገና የቀጥታ ልኬት የለም';
+
+  @override
+  String kGodViewLiveSharedWithSupport(String left) {
+    return 'ከድጋፍ ጋር በቀጥታ እየተጋራ ነው · $left ቀርቷል';
+  }
+
+  @override
+  String kHomeSectionsComingSoon(String service) {
+    return '$service ገና አይገኝም። እባክዎ ቆይተው ይመለሱ።';
+  }
+
+  @override
+  String get kServiceBoxesSoon => 'በቅርቡ';
+
+  @override
+  String get kServiceBoxesNew => 'አዲስ';
+
+  @override
+  String get kMygigHireKindTrip => 'myGiG ጉዞ';
+
+  @override
+  String get kMygigHireKindHourly => 'በሰዓት ኪራይ';
+
+  @override
+  String get kMygigHireKindDaily => 'የቀን ኪራይ';
+
+  @override
+  String get kMygigHireKindWeekly => 'የሳምንት ኪራይ';
+
+  @override
+  String get kMygigHireKindMonthly => 'የወር ኪራይ';
+
+  @override
+  String get kMygigHireChipTrip => 'ጉዞ';
+
+  @override
+  String get kMygigHireChipHourly => 'በሰዓት';
+
+  @override
+  String get kMygigHireChipDaily => 'በቀን';
+
+  @override
+  String get kMygigHireChipWeekly => 'በሳምንት';
+
+  @override
+  String get kMygigHireChipMonthly => 'በወር';
+
+  @override
+  String kMygigHireRatesText(
+    String hour,
+    String day,
+    String week,
+    String month,
+  ) {
+    return 'በሰዓት $hour፣ በቀን $day፣ በሳምንት $week፣ በወር $month';
+  }
+
+  @override
+  String kMygigHireLeadMin(String minutes) {
+    return '$minutes ደቂቃ';
+  }
+
+  @override
+  String get kMygigHireLeadOneHour => '1 ሰዓት';
+
+  @override
+  String kMygigHireLeadHours(String hours) {
+    return '$hours ሰዓታት';
+  }
+
+  @override
+  String get kMygigHireLeadOneDay => '1 ቀን';
+
+  @override
+  String kMygigHireLeadDays(String days) {
+    return '$days ቀናት';
+  }
+
+  @override
+  String get kMygigHireDayMon => 'ሰኞ';
+
+  @override
+  String get kMygigHireDayTue => 'ማክሰ';
+
+  @override
+  String get kMygigHireDayWed => 'ረቡዕ';
+
+  @override
+  String get kMygigHireDayThu => 'ሐሙስ';
+
+  @override
+  String get kMygigHireDayFri => 'ዓርብ';
+
+  @override
+  String get kMygigHireDaySat => 'ቅዳሜ';
+
+  @override
+  String get kMygigHireDaySun => 'እሑድ';
+
+  @override
+  String get kMygigHireMonthJan => 'ጃን';
+
+  @override
+  String get kMygigHireMonthFeb => 'ፌብ';
+
+  @override
+  String get kMygigHireMonthMar => 'ማርች';
+
+  @override
+  String get kMygigHireMonthApr => 'ኤፕሪ';
+
+  @override
+  String get kMygigHireMonthMay => 'ሜይ';
+
+  @override
+  String get kMygigHireMonthJun => 'ጁን';
+
+  @override
+  String get kMygigHireMonthJul => 'ጁላ';
+
+  @override
+  String get kMygigHireMonthAug => 'ኦገ';
+
+  @override
+  String get kMygigHireMonthSep => 'ሴፕ';
+
+  @override
+  String get kMygigHireMonthOct => 'ኦክቶ';
+
+  @override
+  String get kMygigHireMonthNov => 'ኖቬ';
+
+  @override
+  String get kMygigHireMonthDec => 'ዲሴ';
+
+  @override
+  String kMygigHireDayRange(String from, String to) {
+    return 'ከ$from እስከ $to';
+  }
+
+  @override
+  String kMygigHireClockAm(String time) {
+    return '$time ጥዋት';
+  }
+
+  @override
+  String kMygigHireClockPm(String time) {
+    return '$time ከሰዓት';
+  }
+
+  @override
+  String get kMygigHireToday => 'ዛሬ';
+
+  @override
+  String get kMygigHireTomorrow => 'ነገ';
+
+  @override
+  String kMygigHireDayDate(String weekday, String day, String month) {
+    return '$weekday $day $month';
+  }
+
+  @override
+  String kMygigHireWhen(String day, String time) {
+    return '$day፣ $time';
+  }
+
+  @override
+  String kMygigHireWhatHourly(String hours) {
+    return 'በሰዓት ኪራይ · $hours ሰዓታት';
+  }
+
+  @override
+  String kMygigHireWhatHourlyDirected(String hours) {
+    return 'በሰዓት ኪራይ · $hours ሰዓታት፣ በተሳፋሪው መመሪያ';
+  }
+
+  @override
+  String kMygigHireWhatDailyOne(String days, String hours) {
+    return 'የቀን ኪራይ · $days ቀን፣ በቀን $hours ሰዓት';
+  }
+
+  @override
+  String kMygigHireWhatDailyMany(String days, String hours) {
+    return 'የቀን ኪራይ · $days ቀናት፣ በቀን $hours ሰዓት';
+  }
+
+  @override
+  String kMygigHireWhatWeeklyOne(String weeks, String weekdays, String hours) {
+    return 'የሳምንት ኪራይ · $weeks ሳምንት፣ $weekdays፣ በቀን $hours ሰዓት';
+  }
+
+  @override
+  String kMygigHireWhatWeeklyMany(String weeks, String weekdays, String hours) {
+    return 'የሳምንት ኪራይ · $weeks ሳምንታት፣ $weekdays፣ በቀን $hours ሰዓት';
+  }
+
+  @override
+  String kMygigHireWhatMonthlyOne(
+    String months,
+    String weekdays,
+    String hours,
+  ) {
+    return 'የወር ኪራይ · $months ወር፣ $weekdays፣ በቀን $hours ሰዓት';
+  }
+
+  @override
+  String kMygigHireWhatMonthlyMany(
+    String months,
+    String weekdays,
+    String hours,
+  ) {
+    return 'የወር ኪራይ · $months ወራት፣ $weekdays፣ በቀን $hours ሰዓት';
+  }
+
+  @override
+  String get kMygigHireLaterOff => 'ለበኋላ ማስያዝ እዚህ አይቀርብም።';
+
+  @override
+  String get kMygigHireChooseStart => 'የመጀመሪያ ቀንና ሰዓት ይምረጡ።';
+
+  @override
+  String get kMygigHireTimePassed => 'ያ ሰዓት አልፏል። ከዚያ በኋላ ያለ ሰዓት ይምረጡ።';
+
+  @override
+  String get kMygigHireALaterRide => 'የበኋላ ጉዞ';
+
+  @override
+  String kMygigHireMustStartLead(String booking, String lead) {
+    return '$booking ከአሁን ቢያንስ ከ$lead በኋላ መጀመር አለበት።';
+  }
+
+  @override
+  String kMygigHireAheadDays(String days) {
+    return 'ማስያዝ እስከ $days ቀናት አስቀድሞ ይቻላል።';
+  }
+
+  @override
+  String get kMygigHireLaterRides => 'የበኋላ ጉዞዎች';
+
+  @override
+  String kMygigHireLeadNote(String booking, String lead) {
+    return '$booking ቢያንስ $lead አስቀድሞ መያዝ አለበት (በget.ride የተቀመጠ)። በ«የታቀዱ myGiG» ውስጥ ይቀመጣል። ሁለታችሁም አስቀድሞ ማስታወሻ ታገኛላችሁ።';
+  }
+
+  @override
+  String kMygigHireNeedsRegistered(String hire) {
+    return '$hire በመተግበሪያው የሚከፍል የተመዘገበ ተሳፋሪ ያስፈልገዋል (በget.ride የተቀመጠ)።';
+  }
+
+  @override
+  String get kMygigHireCashOrLink => 'በጥሬ ገንዘብ ወይም በሊንክ';
+
+  @override
+  String kMygigHireCancelDeposit(String hours) {
+    return 'ከመጀመሩ $hours ሰዓት በፊት ድረስ በነጻ መሰረዝ ይቻላል፤ ከዚያ በኋላ ቅድመ ክፍያው ይያዛል።';
+  }
+
+  @override
+  String kMygigHireCancelPayment(String hours) {
+    return 'ከመጀመሩ $hours ሰዓት በፊት ድረስ በነጻ መሰረዝ ይቻላል፤ ከዚያ በኋላ ክፍያው ይያዛል።';
+  }
+
+  @override
+  String get kMygigHirePaidAsRideTitle => 'እንደ myGiG ጉዞ ይከፈላል';
+
+  @override
+  String get kMygigHirePlanNowBody =>
+      'ተጨማሪ ሰዓትና ተጨማሪ ኪ.ሜ በመጨረሻ ከመንገድ ክፍያዎችና ከመኪና ማቆሚያ ጋር ይጨመራሉ። በመተግበሪያ ክፍያ የሌለውን ተሳፋሪ በኋላ ማስከፈል ስለማይቻል ጉዞው ከማለቁ በፊት ይከፍላሉ።';
+
+  @override
+  String kMygigHirePlanBusinessTitle(String business) {
+    return 'በ$business ወርሃዊ ደረሰኝ ላይ';
+  }
+
+  @override
+  String get kMygigHireTheBusinessAccount => 'የንግድ መለያው';
+
+  @override
+  String kMygigHirePlanBusinessBody(String cancel) {
+    return 'አሁን የሚከፈል የለም። $cancel';
+  }
+
+  @override
+  String get kMygigHirePlanStartTitle => 'ሲጀምሩ ይከፈላል';
+
+  @override
+  String kMygigHirePlanStartBodyRide(String payment, String cancel) {
+    return 'ጉዞውን ሲጀምሩ ከ$payment። $cancel';
+  }
+
+  @override
+  String kMygigHirePlanStartBodyHire(String payment, String cancel) {
+    return 'ኪራዩን ሲጀምሩ ከ$payment። $cancel';
+  }
+
+  @override
+  String kMygigHirePlanLinkTitle(String amount) {
+    return 'ለማረጋገጥ $amount በሊንክ';
+  }
+
+  @override
+  String kMygigHirePlanLinkBody(String cancel) {
+    return 'በመተግበሪያ ክፍያ ካልሆነ በኋላ ማስከፈል አይቻልም፣ ስለዚህ ይህ ሲከፈል ማስያዣው ይረጋገጣል (ካርድ፣ FPX ወይም DuitNow)። $cancel';
+  }
+
+  @override
+  String kMygigHirePlanDepositLinkTitle(String amount) {
+    return 'ለማረጋገጥ ቅድመ ክፍያ $amount በሊንክ';
+  }
+
+  @override
+  String kMygigHirePlanDepositLinkBody(
+    String balance,
+    String how,
+    String cancel,
+  ) {
+    return 'በኋላ ማስከፈል አይቻልም፣ ስለዚህ ቅድመ ክፍያው ሲከፈል ማስያዣው ይረጋገጣል (ካርድ፣ FPX ወይም DuitNow)። ቀሪው $balance ቀን 1 ከመጀመሩ በፊት $how ይከፈላል። $cancel';
+  }
+
+  @override
+  String kMygigHirePlanDepositAppTitle(String amount, String percent) {
+    return 'ሲቀበሉ ቅድመ ክፍያ $amount ($percent%)';
+  }
+
+  @override
+  String kMygigHirePlanDepositAppBody(
+    String payment,
+    String balance,
+    String cancel,
+  ) {
+    return 'ከ$payment። ቀሪው $balance ቀን 1 ከመጀመሩ በፊት ይከፈላል። $cancel';
+  }
+
+  @override
+  String kMygigHirePlanFullLinkTitle(String amount) {
+    return 'ለማረጋገጥ $amount ሙሉ በሙሉ በሊንክ';
+  }
+
+  @override
+  String kMygigHirePlanFullLinkBody(String cancel) {
+    return 'በኋላ ማስከፈል አይቻልም፣ ስለዚህ ይህ ሲከፈል ማስያዣው ይረጋገጣል (ካርድ፣ FPX ወይም DuitNow)። $cancel';
+  }
+
+  @override
+  String kMygigHirePlanFullAppTitle(String amount) {
+    return 'ሲቀበሉ $amount ሙሉ በሙሉ';
+  }
+
+  @override
+  String kMygigHirePlanFromBody(String payment, String cancel) {
+    return 'ከ$payment። $cancel';
+  }
+
+  @override
+  String get kMygigHireThePickup => 'መሳፈሪያ ቦታው';
+
+  @override
+  String get kMygigHireTheDropOff => 'መውረጃ ቦታው';
+
+  @override
+  String get kMygigHirePassenger => 'የmyGiG ተሳፋሪ';
+
+  @override
+  String kMygigHireTo(String place) {
+    return 'ወደ $place';
+  }
+
+  @override
+  String kMygigHireWhatPeriodic(String hire, String weekdays, String hours) {
+    return '$hire · $weekdays፣ በቀን $hours ሰዓት';
+  }
+
+  @override
+  String get kMygigHirePayInvoice => 'ወርሃዊ ደረሰኝ';
+
+  @override
+  String kMygigHirePayWaitingLink(String amount) {
+    return '$amount በሊንክ በመጠበቅ ላይ';
+  }
+
+  @override
+  String kMygigHirePayPaid(String amount) {
+    return '$amount ተከፍሏል';
+  }
+
+  @override
+  String kMygigHirePayPaidDue(String paid, String due) {
+    return '$paid ተከፍሏል፣ $due ከቀን 1 በፊት';
+  }
+
+  @override
+  String get kMygigHirePayAtStart => 'ጉዞው ሲጀምር ይከፈላል';
+
+  @override
+  String kMygigHirePayBeforeStart(String amount) {
+    return 'ከመጀመሩ በፊት $amount ይከፍላል';
+  }
+
+  @override
+  String kMygigHireFreeCancelUntil(String when) {
+    return 'እስከ $when በነጻ መሰረዝ ይቻላል';
+  }
+
+  @override
+  String kMygigHireCancelKeeps(String amount) {
+    return 'አሁን መሰረዝ $amount ለሹፌሩ ያስቀራል';
+  }
+
+  @override
+  String kMygigHireCancelFee(String amount) {
+    return 'አሁን መሰረዝ $amount የመሰረዝ ክፍያ ያስከፍላል';
+  }
+
+  @override
+  String get kMygigHireCancelFree => 'አሁን መሰረዝ ነጻ ነው';
+
+  @override
+  String get kMygigHireStatusAwaitingPayment => 'ክፍያን በመጠበቅ ላይ';
+
+  @override
+  String get kMygigHireStatusBooked => 'ተይዟል';
+
+  @override
+  String get kMygigHireStatusInProgress => 'በሂደት ላይ';
+
+  @override
+  String get kMygigHireStatusCompleted => 'ተጠናቋል';
+
+  @override
+  String get kMygigHireStatusCancelled => 'ተሰርዟል';
+
+  @override
+  String get kMygigHireStatusExpired => 'አብቅቷል';
+
+  @override
+  String kMygigHireUsedHours(String hours) {
+    return '$hours ሰዓት';
+  }
+
+  @override
+  String kMygigHireUsedHoursMin(String hours, String minutes) {
+    return '$hours ሰዓት $minutes ደቂቃ';
+  }
+
+  @override
+  String kMygigHireBookedPaidLink(String amount) {
+    return '$amount በሊንክ (ወደ ስልካቸው የተላከ) ሲከፍሉ ይረጋገጣል።';
+  }
+
+  @override
+  String kMygigHireBookedPaidDeposit(String amount) {
+    return '$amount አሁን እንደ ቅድመ ክፍያ ተከፍሏል።';
+  }
+
+  @override
+  String kMygigHireBookedPaidFull(String amount) {
+    return '$amount አሁን ተከፍሏል።';
+  }
+
+  @override
+  String get kMygigHireBookedPaidBusiness => 'በንግድ መለያው ወርሃዊ ደረሰኝ ላይ።';
+
+  @override
+  String get kMygigHireBookedPaidStart => 'ሲጀምሩ በመተግበሪያው ይከፈላል።';
+
+  @override
+  String get kMygigHireBookedPaidRide => 'እንደ myGiG ጉዞ ይከፈላል።';
+
+  @override
+  String kMygigHireBookedText(
+    String name,
+    String booking,
+    String total,
+    String paid,
+  ) {
+    return '$name · $booking፣ $total። $paid በ«የታቀዱ myGiG» ውስጥ ነው፣ ሁለታችሁም አስቀድሞ ማስታወሻ ታገኛላችሁ።';
+  }
+
+  @override
+  String kMygigHireBookedTextFrom(
+    String name,
+    String booking,
+    String when,
+    String total,
+    String paid,
+  ) {
+    return '$name · $booking ከ$when፣ $total። $paid በ«የታቀዱ myGiG» ውስጥ ነው፣ ሁለታችሁም አስቀድሞ ማስታወሻ ታገኛላችሁ።';
+  }
+
+  @override
+  String get kPartnerRegistrationVehicleService => 'የተሽከርካሪ አገልግሎት';
+
+  @override
+  String kPartnerRegistrationVehicleAge(String years) {
+    return 'እስከ $years ዓመት ያገለገለ ተሽከርካሪ';
+  }
+
+  @override
+  String get kPartnerRegistrationNoDocs => 'ገና የአገልግሎት ሰነዶች አልተዘጋጁም';
+
+  @override
+  String kPartnerRegistrationNeeds(String documents) {
+    return 'የሚያስፈልገው፦ $documents';
+  }
+
+  @override
+  String get kPartnerRegistrationLeadPassport => 'በፓስፖርት እየተመዘገቡ ነው።';
+
+  @override
+  String get kPartnerRegistrationLeadPr => 'እንደ ቋሚ ነዋሪ እየተመዘገቡ ነው።';
+
+  @override
+  String get kPartnerRegistrationLeadNotCitizen => 'መታወቂያዎ ዜጋ እንዳልሆኑ ያሳያል።';
+
+  @override
+  String get kPartnerRegistrationEnterIdNumber => 'የመታወቂያ ቁጥርዎን ያስገቡ።';
+
+  @override
+  String get kPartnerRegistrationEnterName => 'ሙሉ ስምዎን በመታወቂያዎ ላይ እንዳለው ያስገቡ።';
+
+  @override
+  String get kPartnerRegistrationEnterDob => 'የትውልድ ቀንዎን ያስገቡ።';
+
+  @override
+  String get kPartnerRegistrationEnterAddress =>
+      'አድራሻዎን በመታወቂያዎ ላይ እንዳለው ያስገቡ።';
+
+  @override
+  String kPartnerRegistrationDobMismatch(String idType) {
+    return 'ለ$idType፣ የትውልድ ቀኑ ከቁጥሩ የመጀመሪያዎቹ ስድስት አሃዞች ጋር መዛመድ አለበት።';
+  }
+
+  @override
+  String get kPartnerRegistrationYouOrCompany => 'እርስዎን ወይም ድርጅትዎን';
+
+  @override
+  String get kPartnerRegistrationYourId => 'መታወቂያዎን';
+
+  @override
+  String kPartnerRegistrationOwnerNameIdDiffer(String you) {
+    return 'በባለቤትነት ሰነዱ ላይ ያለው የባለቤቱ ስምና የመታወቂያ ቁጥር $you አይዛመዱም';
+  }
+
+  @override
+  String kPartnerRegistrationOwnerIdDiffers(String you) {
+    return 'በባለቤትነት ሰነዱ ላይ ያለው የባለቤቱ የመታወቂያ ቁጥር $you አይዛመድም';
+  }
+
+  @override
+  String kPartnerRegistrationOwnerDiffers(String you) {
+    return 'በባለቤትነት ሰነዱ ላይ ያለው ባለቤት $you አይዛመድም';
+  }
+
+  @override
+  String kPartnerRegistrationOwnerConsent(String problem) {
+    return '$problem። ካስቀመጡ በኋላ ይህን ተሽከርካሪ ለመንዳት የባለቤቱን የፈቃድ (የውክልና) ደብዳቤ ያክሉ።';
+  }
+
+  @override
+  String get kPartnerRegistrationNameIdMatch =>
+      'ስምና የመታወቂያ ቁጥር ከመታወቂያዎ ጋር ይዛመዳሉ';
+
+  @override
+  String get kPartnerRegistrationNameIdDiffer =>
+      'በፈቃዱ ላይ ያለው ስምና የመታወቂያ ቁጥር ከመታወቂያዎ ጋር አይዛመዱም';
+
+  @override
+  String get kPartnerRegistrationNameDiffers =>
+      'በፈቃዱ ላይ ያለው ስም ከመታወቂያዎ ጋር አይዛመድም';
+
+  @override
+  String get kPartnerRegistrationIdDiffers =>
+      'በፈቃዱ ላይ ያለው የመታወቂያ ቁጥር ከመታወቂያዎ ጋር አይዛመድም';
+
+  @override
+  String get kPartnerRegistrationOperatorMatches => 'ኦፕሬተሩ ከድርጅትዎ ጋር ይዛመዳል';
+
+  @override
+  String kPartnerRegistrationOperatorMatchesSsm(String ssm) {
+    return 'ኦፕሬተሩ ከድርጅትዎ ጋር ይዛመዳል (SSM $ssm)';
+  }
+
+  @override
+  String get kPartnerRegistrationOperatorNotYours =>
+      'በፈቃዱ ላይ ያለው ኦፕሬተር የእርስዎ ድርጅት አይደለም';
+
+  @override
+  String kPartnerRegistrationOperatorNotYoursSsm(String ssm) {
+    return 'በፈቃዱ ላይ ያለው ኦፕሬተር የእርስዎ ድርጅት አይደለም (SSM $ssm)';
+  }
+
+  @override
+  String kPartnerRegistrationPlateLater(String plate) {
+    return 'ታርጋ $plate በቀጣይ ከሚያስመዘግቡት ተሽከርካሪ ጋር ይፈተሻል';
+  }
+
+  @override
+  String get kPartnerRegistrationPlateMatches => 'ታርጋው ከተሽከርካሪዎ ጋር ይዛመዳል';
+
+  @override
+  String kPartnerRegistrationPlateDiffers(String plate, String vehicle) {
+    return 'በፈቃዱ ላይ ያለው ታርጋ ($plate) የተሽከርካሪዎ ($vehicle) አይደለም';
+  }
+
+  @override
+  String kPartnerRegistrationFirstDriver(String plate) {
+    return 'ለ$plate የመጀመሪያው ሹፌር ነዎት።';
+  }
+
+  @override
+  String kPartnerRegistrationNthDriver(String position, String plate) {
+    return 'ለ$plate $position ነዎት። ታክሲው የጋራ ነው እንጂ አልተላለፈም።';
+  }
+
+  @override
+  String get kPartnerRegistrationEnterValidUntil =>
+      'ፈቃዱ የሚያገለግልበትን የመጨረሻ ቀን ያስገቡ።';
+
+  @override
+  String get kPartnerRegistrationPermitExpired =>
+      'የዚህ ፈቃድ ጊዜ አልፏል። ያድሱት፣ ከዚያም አዲሱን ይስቀሉ፤ ጊዜው ያለፈበት ፈቃድ ሊቀርብ አይችልም።';
+
+  @override
+  String kPartnerRegistrationValidDaysSoonOne(String days) {
+    return 'ለተጨማሪ $days ቀን ያገለግላል። በቅርቡ ያድሱት፤ ከማብቃቱ በፊት እናስታውስዎታለን።';
+  }
+
+  @override
+  String kPartnerRegistrationValidDaysSoonMany(String days) {
+    return 'ለተጨማሪ $days ቀናት ያገለግላል። በቅርቡ ያድሱት፤ ከማብቃቱ በፊት እናስታውስዎታለን።';
+  }
+
+  @override
+  String kPartnerRegistrationValidMonthsOne(String months, String remind) {
+    return 'ለተጨማሪ $months ወር ያገለግላል። ከማብቃቱ $remind ቀናት በፊት እናስታውስዎታለን።';
+  }
+
+  @override
+  String kPartnerRegistrationValidMonthsMany(String months, String remind) {
+    return 'ለተጨማሪ $months ወራት ያገለግላል። ከማብቃቱ $remind ቀናት በፊት እናስታውስዎታለን።';
+  }
+
+  @override
+  String kPartnerRegistrationValidDays(String days, String remind) {
+    return 'ለተጨማሪ $days ቀናት ያገለግላል። ከማብቃቱ $remind ቀናት በፊት እናስታውስዎታለን።';
+  }
+
+  @override
+  String kPartnerRegistrationNoAgeLimit(String service) {
+    return '$service፦ የዕድሜ ገደብ የለም።';
+  }
+
+  @override
+  String kPartnerRegistrationLimitYears(String years) {
+    return 'ገደብ $years ዓመት';
+  }
+
+  @override
+  String kPartnerRegistrationLimitCovered(String type, String years) {
+    return 'ይህ ተሽከርካሪ ለ$type የተመዘገበ ስለሆነ የ$years ዓመት ገደቡ ይሰራል';
+  }
+
+  @override
+  String kPartnerRegistrationAgePaused(String service, String limit) {
+    return '$service፦ $limit። አዲስ ተሽከርካሪ እስኪያክሉ ንቁ አይደለም።';
+  }
+
+  @override
+  String kPartnerRegistrationAge(String service, String limit) {
+    return '$service፦ $limit።';
+  }
+
+  @override
+  String kPartnerRegistrationAgeUntil(
+    String service,
+    String limit,
+    String month,
+  ) {
+    return '$service፦ $limit። እስከ $month ንቁ ነው።';
+  }
+
+  @override
+  String kPartnerRegistrationNoPermit(String service) {
+    return '$service፦ እዚህ የተሽከርካሪ ፈቃድ አያስፈልግም።';
+  }
+
+  @override
+  String get kPartnerRegistrationAVehiclePermit => 'የተሽከርካሪ ፈቃድ';
+
+  @override
+  String kPartnerRegistrationNeedsPermit(String service, String permit) {
+    return '$service፦ $permit ያስፈልገዋል። GET.ride ከጸደቀ በኋላ ለዚህ ተሽከርካሪ አመልክቶ ይሰቅለዋል። ሲሰቀል $service ይበራል።';
+  }
+
+  @override
+  String kPartnerRegistrationNeedsPermitBy(
+    String service,
+    String permit,
+    String issuer,
+  ) {
+    return '$service፦ $permit ($issuer) ያስፈልገዋል። GET.ride ከጸደቀ በኋላ ለዚህ ተሽከርካሪ አመልክቶ ይሰቅለዋል። ሲሰቀል $service ይበራል።';
+  }
+
+  @override
+  String get kPartnerStatementMonthJan => 'ጃን';
+
+  @override
+  String get kPartnerStatementMonthFeb => 'ፌብ';
+
+  @override
+  String get kPartnerStatementMonthMar => 'ማርች';
+
+  @override
+  String get kPartnerStatementMonthApr => 'ኤፕሪ';
+
+  @override
+  String get kPartnerStatementMonthMay => 'ሜይ';
+
+  @override
+  String get kPartnerStatementMonthJun => 'ጁን';
+
+  @override
+  String get kPartnerStatementMonthJul => 'ጁላ';
+
+  @override
+  String get kPartnerStatementMonthAug => 'ኦገ';
+
+  @override
+  String get kPartnerStatementMonthSep => 'ሴፕ';
+
+  @override
+  String get kPartnerStatementMonthOct => 'ኦክቶ';
+
+  @override
+  String get kPartnerStatementMonthNov => 'ኖቬ';
+
+  @override
+  String get kPartnerStatementMonthDec => 'ዲሴ';
+
+  @override
+  String kPartnerStatementMonthYear(String month, String year) {
+    return '$month $year';
+  }
+
+  @override
+  String kPartnerStatementWeekSameMonth(
+    String startDay,
+    String endDay,
+    String month,
+    String year,
+  ) {
+    return '$startDay – $endDay $month $year';
+  }
+
+  @override
+  String kPartnerStatementWeekTwoMonths(
+    String startDay,
+    String startMonth,
+    String endDay,
+    String endMonth,
+    String year,
+  ) {
+    return '$startDay $startMonth – $endDay $endMonth $year';
+  }
+
+  @override
+  String get kPartnerStatementTooMany =>
+      'በዚህ ሰዓት ብዙ መግለጫዎችን አውርደዋል። ቆይተው እንደገና ይሞክሩ።';
+
+  @override
+  String get kPartnerStatementApprovedOnly => 'መግለጫዎች ለጸደቁ ሹፌሮች ናቸው።';
+
+  @override
+  String get kPartnerStatementCantGet =>
+      'መግለጫውን ማግኘት አልተቻለም። ግንኙነትዎን ይፈትሹና እንደገና ይሞክሩ።';
+
+  @override
+  String get kPartnerStatementAccountNumber =>
+      'ከ6 እስከ 20 አሃዝ ያለውን የሂሳብ ቁጥር ያስገቡ።';
+
+  @override
+  String kRideConfirmDurationMin(String minutes) {
+    return '~$minutes ደቂቃ';
+  }
+
+  @override
+  String kRideConfirmDurationHour(String hours) {
+    return '~$hours ሰዓት';
+  }
+
+  @override
+  String kRideConfirmDurationHours(String hours) {
+    return '~$hours ሰዓታት';
+  }
+
+  @override
+  String kRideConfirmDurationHourMin(String hours, String minutes) {
+    return '~$hours ሰዓት፣ $minutes ደቂቃ';
+  }
+
+  @override
+  String kRideConfirmDurationHoursMin(String hours, String minutes) {
+    return '~$hours ሰዓታት፣ $minutes ደቂቃ';
+  }
+
+  @override
+  String get kRidePetsPickOne => 'ቢያንስ አንድ የቤት እንስሳ ዓይነት ይምረጡ።';
+
+  @override
+  String kRidePetsSizeOne(String count) {
+    return '$count መጠን';
+  }
+
+  @override
+  String kRidePetsSizeMany(String count) {
+    return '$count መጠኖች';
+  }
+
+  @override
+  String kRidePetsPhotoOne(String count) {
+    return '$count ፎቶ';
+  }
+
+  @override
+  String kRidePetsPhotoMany(String count) {
+    return '$count ፎቶዎች';
+  }
+
+  @override
+  String kRidePetsAnd(String first, String second) {
+    return '$first እና $second';
+  }
+
+  @override
+  String kRidePetsStillNeeded(String items) {
+    return 'አሁንም የሚያስፈልገው፦ $items።';
+  }
+
+  @override
+  String get kRiderLiveMapBusyTitle => 'የተጨናነቁ አካባቢዎች';
+
+  @override
+  String get kRiderLiveMapBusyHint => 'አሁን ማስያዣዎች የበዙባቸው';
+
+  @override
+  String get kRiderLiveMapPeopleTitle => 'የእኔ ሰዎች';
+
+  @override
+  String get kRiderLiveMapPeopleHint => 'በጉዞ ላይ ያሉ የFamily አባላት';
+
+  @override
+  String get kRiderLiveMapTeamTitle => 'ቡድን';
+
+  @override
+  String get kRiderLiveMapTeamHint => 'በድርጅት ጉዞ ላይ ያሉ ሰራተኞች';
+
+  @override
+  String get kRiderLiveMapLevelALittle => 'ትንሽ የተጨናነቀ';
+
+  @override
+  String get kRiderLiveMapLevelBusy => 'የተጨናነቀ';
+
+  @override
+  String get kRiderLiveMapLevelQuite => 'በጣም የተጨናነቀ';
+
+  @override
+  String get kRiderLiveMapLevelVery => 'እጅግ የተጨናነቀ';
+
+  @override
+  String get kRiderLiveMapLevelExtremely => 'ከመጠን በላይ የተጨናነቀ';
+
+  @override
+  String kRiderLiveMapQuieter(String distance, String direction) {
+    return 'ጸጥ ያለ $distance $direction';
+  }
+
+  @override
+  String kRiderLiveMapQuieterFare(
+    String distance,
+    String direction,
+    String factor,
+  ) {
+    return 'ጸጥ ያለ $distance $direction፦ በግምት $factor';
+  }
+
+  @override
+  String get kRiderLiveMapThisArea => 'ይህ አካባቢ';
+
+  @override
+  String kRiderLiveMapAreaName(String area) {
+    return '$area አካባቢ';
+  }
+
+  @override
+  String get kRiderLiveMapUsualFares => 'የተለመዱ ዋጋዎች';
+
+  @override
+  String kRiderLiveMapFareTimes(String factor) {
+    return 'ከተለመደው በግምት $factor';
+  }
+
+  @override
+  String kRiderLiveMapAboutMin(String minutes) {
+    return 'በግምት $minutes ደቂቃ';
+  }
+
+  @override
+  String get kRiderLiveMapGettingBusier => 'እየተጨናነቀ ነው';
+
+  @override
+  String get kRiderLiveMapGettingQuieter => 'እየቀለለ ነው';
+
+  @override
+  String get kRiderLiveMapAboutSame => 'በግምት ተመሳሳይ';
+
+  @override
+  String get kRiderLiveMapUpdatedNow => 'አሁን ተዘምኗል';
+
+  @override
+  String kRiderLiveMapUpdatedSeconds(String seconds) {
+    return 'ከ$seconds ሰከንድ በፊት ተዘምኗል';
+  }
+
+  @override
+  String kRiderLiveMapUpdatedMinutes(String minutes) {
+    return 'ከ$minutes ደቂቃ በፊት ተዘምኗል';
+  }
+
+  @override
+  String kRiderLiveMapOnARide(String name) {
+    return '$name · በጉዞ ላይ';
+  }
+
+  @override
+  String kRiderLiveMapOnATrip(String name) {
+    return '$name · በጉዞ ላይ';
+  }
+
+  @override
+  String kRiderLiveMapToPlace(String name, String place) {
+    return '$name · ወደ $place';
+  }
+
+  @override
+  String kRiderLiveMapDriverComing(String name) {
+    return '$name · ሹፌር እየመጣ ነው';
+  }
+
+  @override
+  String kRiderLiveMapWaiting(String name) {
+    return '$name · እየጠበቀ ነው';
+  }
+
+  @override
+  String kRiderLiveMapArrived(String name) {
+    return '$name · ደርሷል';
+  }
+
+  @override
+  String get kRiderLiveMapTripOnARide => 'በጉዞ ላይ';
+
+  @override
+  String kRiderLiveMapTripRideTo(String place) {
+    return 'ወደ $place ጉዞ';
+  }
+
+  @override
+  String get kRiderLiveMapTripDriverOnWay => 'ሹፌሩ በመንገድ ላይ ነው';
+
+  @override
+  String get kRiderLiveMapTripLooking => 'ሹፌር በመፈለግ ላይ';
+
+  @override
+  String get kRiderLiveMapTripArrived => 'ደርሷል';
+
+  @override
+  String kRiderLiveMapTripArrivedAt(String place) {
+    return '$place ደርሷል';
+  }
+
+  @override
+  String get kRiderLiveMapTripLastSeen => 'ለመጨረሻ ጊዜ እዚህ ታይቷል';
+
+  @override
+  String get kRiderLiveMapTripOnMap => 'በካርታው ላይ';
+
+  @override
+  String kRiderLiveMapPickupIn(String minutes) {
+    return 'በ$minutes ደቂቃ ውስጥ መሳፈር';
+  }
+
+  @override
+  String kRiderLiveMapEta(String minutes) {
+    return 'በ$minutes ደቂቃ ይደርሳል';
+  }
+
+  @override
+  String get kRiderLiveMapYourCompany => 'ድርጅትዎ';
+
+  @override
+  String kRiderLiveMapPaidByHidden(String company) {
+    return 'በ$company የተከፈለ። በ$company ውስጥ ማንም በካርታ ላይ አያየውም።';
+  }
+
+  @override
+  String kRiderLiveMapEveryoneSees(String company) {
+    return 'በ$company ያሉ ሁሉም እስከ መውረጃ ድረስ ይህን ጉዞ በካርታቸው ላይ ማየት ይችላሉ።';
+  }
+
+  @override
+  String kRiderLiveMapAdminsSee(String company) {
+    return 'በ$company ያሉ የጉዞ አስተዳዳሪዎች እስከ መውረጃ ድረስ ይህን ጉዞ በካርታቸው ላይ ማየት ይችላሉ።';
+  }
+
+  @override
+  String get kStoreReviewRefusal =>
+      'ይህ የስቶር ግምገማ ማሳያ መለያ ነው። የሚሰራው በምናባዊ ተሳፋሪዎች፣ ሹፌሮችና ጉዞዎች ብቻ ስለሆነ ይህ እውነተኛ ተግባር ጠፍቷል።';
+
+  @override
+  String get kStoreReviewNewsOffers => 'ዜናዎችንና ቅናሾችን ላኩልኝ';
+
+  @override
+  String get kStoreReviewPermLocationTitle => 'መተግበሪያውን ሲጠቀሙ አካባቢ';
+
+  @override
+  String get kStoreReviewPermLocationWhy =>
+      'GET.ride መተግበሪያው በስክሪንዎ ላይ ክፍት ሲሆን አካባቢዎን ይጠቀማል።\n\nለምን ይውላል፦\n• መጻፍ እንዳያስፈልግዎ የመሳፈሪያ ቦታዎን ለእርስዎ ለማዘጋጀት።\n• በአቅራቢያዎ ያሉ መኪኖችንና እርስዎ ጋር ለመድረስ የሚወስድባቸውን ጊዜ ለማሳየት።\n• ባሉበት ያሉ ዋጋዎችንና አገልግሎቶችን ለማሳየት (እንደ አውሮፕላን ማረፊያ ያሉ አንዳንድ ቦታዎች የራሳቸው ክፍያዎችና የመሳፈሪያ ቦታዎች አሏቸው)።\n• ሹፌርዎ የት እንደሚያሳፍርዎ፣ እና በጉዞው ወቅት የት እንዳሉ ለማሳየት።\n• ሲመርጡ ጉዞዎን ከቤተሰብ ወይም ከጓደኞች ጋር ለማጋራት።\n• ደህንነት፦ SOS የደህንነት ቡድናችንን ትክክለኛ ቦታዎን ይዞ ያሳውቃል፣ ለአደጋ ጊዜ ዕውቂያዎችዎም በኤስኤምኤስ ለመላክ መምረጥ ይችላሉ።\n• መተግበሪያው ክፍት ሳለ፣ የድጋፍ ቡድናችን በቀጥታ ካርታው ላይ እንዲያይዎ እና ዜናና ቅናሾችን ካበሩ ለአካባቢዎ የሚሆኑ ማስታወቂያዎች እንዲደርሱዎ በየጥቂት ደቂቃዎች የሚደረግ ምዝገባ።\n\nማን ሊያየው ይችላል፦ ሹፌርዎ ወይም ተሳፋሪዎ፣ በጉዞዎ ወቅት ብቻ፤ ጉዞዎን የሚያጋሯቸው ሰዎች፤ የሚያጋሯቸው የFamily አባላት፤ እና የGET.ride ድጋፍና ደህንነት ቡድን። በፍጹም አይሸጥም።\n\nመቼ ይቆማል፦ GET.ride በስክሪንዎ ላይ ሳይኖር፣ ጉዞ በሂደት ላይ ካልሆነ፣ እንደ ሹፌር መስመር ላይ ካልሆኑ ወይም Meter Digital ካልሰራ በስተቀር (ሁልጊዜ አካባቢን ይመልከቱ)።\n\nምርጫዎ፦ እምቢ ካሉ፣ የመሳፈሪያ አድራሻዎን በመጻፍ አሁንም ማስያዝ ይችላሉ።';
+
+  @override
+  String get kStoreReviewPermLocationBackgroundTitle => 'ሁልጊዜ አካባቢ';
+
+  @override
+  String get kStoreReviewPermCameraTitle => 'ካሜራ';
+
+  @override
+  String get kStoreReviewPermCameraWhy =>
+      'ካሜራው የሚከፈተው የካሜራ ወይም የመቃኛ አዝራር ሲነኩ ብቻ ነው።\n\nለምን ይውላል፦\n• እንደ መታወቂያዎ፣ መንጃ ፈቃድዎ፣ የተሽከርካሪ ባለቤትነት ሰነድና ፈቃዶች (ሹፌሮች) ያሉ የሰነዶችዎ ፎቶዎች።\n• በእርግጥ እርስዎ መሆንዎን የሚያረጋግጠው የቀጥታ ሰልፊ ፍተሻ።\n• በመቀበያና በማድረሻ ጊዜ የጥቅል፣ የቤት እንስሳ ወይም በመኪና ውስጥ የተረሳ ነገር ፎቶዎች።\n• በውይይት የሚልኳቸው ፎቶዎች።\n• እንደ የዋሌት ክፍያዎች፣ የሹፌር ኮድና የሪፈራል ኮዶች ያሉ QR ኮዶችን መቃኘት።\n\nፎቶዎቹን ማን ሊያይ ይችላል፦ ሰነዶችና ሰልፊዎች፦ የGET.ride ገምጋሚ ቡድን ብቻ፣ በግል ማከማቻ። የውይይት ፎቶዎች፦ የሚወያዩት ሰው፣ እና ችግር ሪፖርት ካደረጉ የድጋፍ ቡድናችን። የጥቅል ፎቶዎች፦ በዚያ ማድረስ ላይ ያሉ ሰዎችና የድጋፍ ቡድናችን።\n\nምርጫዎ፦ እምቢ ካሉ፣ በምትኩ ያለ ፎቶ መምረጥና የቀረውን መተግበሪያ መጠቀም ይችላሉ።';
+
+  @override
+  String get kStoreReviewPermMicrophoneTitle => 'ማይክሮፎን';
+
+  @override
+  String get kStoreReviewPermMicrophoneWhy =>
+      'ማይክሮፎኑ የሚውለው ከታች ላሉት ባህሪያት ብቻ ነው፣ እና እርስዎ ሲጀምሯቸው ወይም ሲያበሯቸው ብቻ።\n\nበመተግበሪያ ውስጥ ጥሪዎች፦ ስልክ ቁጥርዎን ሳያጋሩ ስለ መሳፈሪያው ከሹፌርዎ ወይም ከተሳፋሪዎ ጋር፣ ወይም ከድጋፍ ቡድናችን ጋር ይነጋገሩ። ማይክሮፎኑ የሚበራው በጥሪው ጊዜ ብቻ ነው። ጥሪዎች አይቀዱም።\n\nበውይይት ውስጥ የድምፅ መልእክቶች፦ አጭር መልእክት ለመቅዳት የማይክሮፎን አዝራሩን ተጭነው ይያዙ፣ ከዚያም ይላኩት። ሊያጫውተው የሚችለው የላኩለት ሰው ብቻ ነው፣ እና ችግር ሪፖርት ካደረጉ የድጋፍ ቡድናችን።\n\nየድምፅ ጥበቃ (አማራጭ፣ እስኪያበሩት ጠፍቷል)፦ ለደህንነትዎ ሲባል፣ ተሳፋሪ (የድምፅ ጥበቃ) ወይም ሹፌር (VoiceProtection) በጉዞ ወቅት ከ«ጉዞ ጀምር» እስከ መጨረሻው በመኪናው ውስጥ ያለውን ድምፅ ለመቅዳት መምረጥ ይችላሉ። ቅጂው በዚያ ስልክ ላይ ተመስጥሮ ይቆያል፤ በስልኩ ላይ ሊጫወት አይችልም እና አይሰቀልም። ከ24 ሰዓት በኋላ በራስ-ሰር ይሰረዛል (ለተሳፋሪዎች፣ መተግበሪያው እንደሚያሳየው ለአካባቢዎ የተቀመጠው ጊዜ፣ እስከ 7 ቀናት)። በዚያ ጉዞ ላይ ችግር ሪፖርት ከተደረገ፣ የድጋፍ ቡድናችን ስልኩ እንዲልከው ሊጠይቅ ይችላል፣ እና ሊያዳምጡት የሚችሉት የተፈቀደላቸው የድጋፍ ሰራተኞች ብቻ ናቸው። ተሳፋሪ ሲቀዳ ሹፌሩ ይነገረዋል። የሹፌር ስልክ እየቀዳ ሳለ የሹፌሩ የጉዞ ገጽ ያሳያል፣ ተሳፋሪውም በጉዞ ገጹ ላይ «ሹፌርዎ ለደህንነት ሲባል ድምፅ እየቀዳ ነው» ከግላዊነት ፖሊሲያችን ሊንክ ጋር ያያል።\n\nመቼ ይቆማል፦ ጥሪው ሲያበቃ፣ የድምፅ መልእክቱን ሲልኩ ወይም ሲሰርዙ፣ ወይም ጉዞው ሲያበቃ።\n\nምርጫዎ፦ እምቢ ካሉ፣ አሁንም በጽሑፍ መወያየትና መተግበሪያውን መጠቀም ይችላሉ፣ ነገር ግን በመተግበሪያ ውስጥ መደወል፣ የድምፅ መልእክት መላክ ወይም የድምፅ ጥበቃን መጠቀም አይችሉም።';
+
+  @override
+  String get kStoreReviewPermNotificationsTitle => 'ማሳወቂያዎች';
+
+  @override
+  String get kStoreReviewPermNotificationsWhy =>
+      'ማሳወቂያዎች GET.ride በስክሪንዎ ላይ ክፍት ባልሆነ ጊዜ ምን እየሆነ እንዳለ ይነግሩዎታል። የሚደርሱዎት እየተጠቀሙበት ላለው ሁነታ የሆኑት ናቸው፦ ተሳፋሪ ወይም ሹፌር።\n\nጉዞዎችዎ (ተሳፋሪዎች)፦ የሹፌር አቅርቦቶች፣ እና ሹፌርዎ መቀበሉ፤ ሹፌርዎ መድረሱ፣ ጉዞውን መጀመሩና መጨረሱ፤ ለበኋላ ላስያዟቸው ጉዞዎች፣ ለኪራይ ማስያዣዎችና ለCity to City ጉዞዎች ማስታወሻዎች፤ Family ስለሚያስይዛቸው ወይም ስለሚከፍልባቸው ጉዞዎች ዝማኔዎች።\n\nሥራዎ (ሹፌሮች)፦ በአቅራቢያዎ ያሉ አዲስ የጉዞ፣ የማድረስና የኪራይ ጥያቄዎች፣ እንዳያመልጡዎ ከድምፅ ጋር፤ ተሳፋሪ መሰረዙ፤ ለበኋላ ለተቀበሏቸው ማስያዣዎች ማስታወሻዎች፤ መለያዎ፦ ማጽደቆች፣ ጊዜያቸው ሊያልፍ የተቃረቡ ሰነዶች፣ GET.credit እና መግለጫዎች።\n\nመልእክቶችና ጥሪዎች፦ ከሹፌርዎ፣ ከተሳፋሪዎ ወይም ከድጋፍ ቡድናችን የሚመጡ የውይይት መልእክቶችና በመተግበሪያ ውስጥ ጥሪዎች። ከሹፌርዎ ወይም ከተሳፋሪዎ የሚመጣ ጥሪ እንደ መደበኛ ጥሪ በመቆለፊያ ስክሪኑ ላይ ሊጮህ ይችላል።\n\nገንዘብ፦ ክፍያዎች፣ ጉርሻዎች፣ የዋሌት ማስተላለፎች፣ ደረሰኞችና መግለጫዎች።\n\nደህንነት፦ የጉዞ ደህንነት ፍተሻዎችና ከደህንነት ቡድናችን የሚመጡ ዝማኔዎች።\n\nከGET.ride ዜናዎችና ቅናሾች፦ አልፎ አልፎ የሚወጡ ማስታወቂያዎችና ማስተዋወቂያዎች፣ አንዳንድ ጊዜ ለአካባቢዎ ብቻ፣ እንደ ማሳወቂያና ወደ ቁጥርዎ እንደ ኤስኤምኤስ። ከታች «ዜናዎችንና ቅናሾችን ላኩልኝ»ን ካልመረጡ በስተቀር ጠፍተዋል፤ በማንኛውም ጊዜ በቅንብሮች > ማሳወቂያዎች > ዜናና ቅናሾች ውስጥ ያብሩ ወይም ያጥፉ፣ ወይም ለማስተዋወቂያ ኤስኤምኤስ STOP ብለው ይመልሱ። የጉዞ፣ የደህንነት፣ የክፍያና የመለያ መልእክቶች ሁልጊዜ ይደርሳሉ።\n\nምርጫዎ፦ በማንኛውም ጊዜ በስልክዎ ቅንብሮች ውስጥ ማሳወቂያዎችን ማጥፋት ይችላሉ። ካጠፉ፣ የሹፌር አቅርቦቶች፣ የሹፌርዎ መድረስ እና እንደ ሹፌር አዲስ ጥያቄዎች ሊያመልጡዎ ይችላሉ።';
+
+  @override
+  String get kStoreReviewPermBluetoothTitle => 'በአቅራቢያ ያሉ መሣሪያዎች (Bluetooth)';
+
+  @override
+  String get kStoreReviewPermBluetoothWhy =>
+      'Bluetooth ስልክዎን በአቅራቢያ ካሉ መሣሪያዎች ጋር ያገናኛል። የት እንዳሉ ለማወቅ በፍጹም አይውልም።\n\nየመሳፈሪያና የጉዞ ፍተሻ (ተሳፋሪዎችና ሹፌሮች፣ GET.ride ባበራበት)፦ ስልክዎና የሹፌርዎ ስልክ ጎን ለጎን መሆናቸውን ይፈትሻሉ፣ ትክክለኛው መኪና ውስጥ እየገቡ መሆኑን፣ በጉዞው ወቅት አሁንም አብራችሁ መሆናችሁን ለማረጋገጥ፣ እና በአንዳንድ ቦታዎች ኮዱን ሳይጽፉ ጉዞውን ለመጀመር። እያንዳንዱ ስልክ በየጉዞው የሚቀየር እና ስምዎን ወይም ስልክ ቁጥርዎን በፍጹም የማይይዝ አጭር ኮድ ይልካል። ኔትወርኩ ቢቋረጥ ከሹፌርዎ ወይም ከተሳፋሪዎ ጋር ያሉ የውይይት መልእክቶች ከስልክ ወደ ስልክ ሊሄዱ ይችላሉ።\n\nየሹፌር መሣሪያዎች (ሹፌሮች)፦ ለመኪናው ፍጥነትና ርቀት (Meter Digital) የOBD-II አንባቢ፣ እና የደረሰኝ ማተሚያ።\n\nመቼ ይሰራል፦ በጉዞዎ አካባቢ ብቻ፣ ወይም መሣሪያ ተገናኝቶ ሳለ።\n\nምርጫዎ፦ እምቢ ካሉ፣ በምትኩ የጉዞ ኮዱን ይጽፋሉ፣ ሹፌሮችም ያለ አንባቢ ወይም ማተሚያ መተግበሪያውን መጠቀም ይችላሉ።';
+
+  @override
+  String get kStoreReviewPermCallsTitle => 'ከበስተጀርባ የሚሰሩ ጥሪዎች';
+
+  @override
+  String get kStoreReviewPermCallsWhy =>
+      'GET.ride የራሱ የመተግበሪያ ውስጥ ጥሪዎች ስላሉት ስልክ ቁጥርዎ በግል ይቆያል። ስለ መሳፈሪያው ሹፌርዎን ወይም ተሳፋሪዎን፣ እንዲሁም የድጋፍ ቡድናችንን መደወል ይችላሉ።\n\nለምን ይውላል፦\n• እንደ ካርታ ወይም መልእክቶች ወዳለ ሌላ መተግበሪያ ሲቀይሩ፣ ወይም ስክሪኑ ሲጠፋ ጥሪው እንዳይቋረጥ።\n• GET.ride ከበስተጀርባ ቢሆንም ከሹፌርዎ ወይም ከተሳፋሪዎ የሚመጣ ጥሪ እንደ መደበኛ የስልክ ጥሪ እንዲጮህልዎ።\n• ማይክሮፎኑና ድምጽ ማጉያው ለዚያ ጥሪ ብቻ እንዲሰሩ።\n\nምን ያያሉ፦ ስልክዎ የGET.ride ጥሪ በሂደት ላይ መሆኑን እስከሚቆይ ድረስ ያሳያል።\n\nመቼ ይቆማል፦ ጥሪው እንዳበቃ ወዲያውኑ። ጥሪ ከሌለ ለጥሪዎች ምንም አይሰራም።\n\nማን ሊሰማው ይችላል፦ እርስዎና በጥሪው ላይ ያለው ሰው ብቻ። ጥሪዎች አይቀዱም (የድምፅ ጥበቃ፣ እርስዎ ወይም ሹፌርዎ ካበራችሁት፣ በጉዞ ወቅት በመኪናው ውስጥ ያለውን ድምፅ ይቀዳል፦ ማይክሮፎንን ይመልከቱ)።';
+
+  @override
+  String get kStoreReviewPermPhotosTitle => 'ፎቶዎችና ፋይሎች';
+
+  @override
+  String get kStoreReviewPermPhotosWhy =>
+      'GET.ride ፎቶዎችዎን ወይም ፋይሎችዎን የሚከፍተው አንድ ነገር ለማያያዝ፣ ለመስቀል ወይም ለማስቀመጥ አዝራር ሲነኩ ብቻ ነው። ለተመረጡ ፎቶዎች ብቻ መዳረሻ መስጠት ይችላሉ። የሚያየው የሚመርጡትን ብቻ ነው፣ የቀረውን የፎቶ ማዕከለ-ስዕላትዎን ወይም አቃፊዎችዎን በፍጹም አያይም።\n\nያለዎትን ፎቶ ወይም ፋይል መምረጥ፦\n• የመገለጫ ፎቶዎ።\n• ለሹፌር መለያዎ የሰነዶችዎና የተሽከርካሪዎ ፎቶዎች።\n• ከሹፌርዎ፣ ከተሳፋሪዎ ወይም ከድጋፍ ቡድናችን ጋር በውይይት ውስጥ ያለ ፎቶ ወይም ፋይል።\n• የጥቅል፣ የቤት እንስሳ ወይም የጠፋ ዕቃ ፎቶ።\n• እንደ ምስል የተቀመጠ የሹፌር QR ኮድ።\n• የንግድ መለያዎች፦ ደረሰኞችና የድርጅት ሰነዶች።\n\nወደ ስልክዎ ማስቀመጥ፦ ለማውረድ የሚመርጧቸው ደረሰኞች፣ የሜትር ደረሰኞች፣ ደረሰኞችና የሹፌር መግለጫዎች፣ በPDF።\n\nማን ሊያያቸው ይችላል፦ ሰነዶች፦ የGET.ride ገምጋሚ ቡድን ብቻ፣ በግል ማከማቻ። የውይይት ፎቶዎችና ፋይሎች፦ የላኩለት ሰው፣ እና ችግር ሪፖርት ካደረጉ የድጋፍ ቡድናችን። የመገለጫ ፎቶዎ፦ በጉዞ ወቅት ሹፌርዎ ወይም ተሳፋሪዎ።\n\nምርጫዎ፦ እምቢ ካሉ፣ በምትኩ በካሜራው አዲስ ፎቶ ማንሳትና የቀረውን መተግበሪያ መጠቀም ይችላሉ።';
+
+  @override
+  String get kStoreReviewPermLocalNetworkTitle => 'የአካባቢ ኔትወርክ';
+
+  @override
+  String get kStoreReviewPermLocalNetworkWhy =>
+      'ለiPhone ብቻ፣ ለሹፌሮች፦ ለMeter Digital በተሽከርካሪው ውስጥ ያለ የWi-Fi OBD-II አንባቢ ወይም የWi-Fi ደረሰኝ ማተሚያ ለማግኘት።\n\nመቼ ይሰራል፦ እንዲህ ካለ መሣሪያ ጋር ሲገናኙ ወይም ሲጠቀሙ ብቻ። በኔትወርክዎ ላይ ሌላ ምንም አይነበብም።\n\nምርጫዎ፦ እምቢ ካሉ፣ የBluetooth አንባቢ ወይም ማተሚያ ይጠቀሙ፣ ወይም ምንም።';
+
+  @override
+  String get kStoreReviewTourRiderHomeTitle => 'መነሻ ገጽ';
+
+  @override
+  String get kStoreReviewTourRiderHomeBody =>
+      'ይህ የተሳፋሪ መነሻ ገጽ ነው፦ በዙሪያዎ ያለው ካርታ፣ እና የማስያዣ ፓነሉ። በዚህ መለያ ውስጥ ያለው ሁሉ ምናባዊ ነው፤ ምንም እውነተኛ ሹፌር፣ ተሳፋሪ ወይም ክፍያ የለም።';
+
+  @override
+  String get kStoreReviewTourRiderPickADestinationTitle => 'መድረሻ ይምረጡ';
+
+  @override
+  String get kStoreReviewTourRiderPickADestinationBody =>
+      '«ወዴት?» የሚለውን ይንኩና ቦታ ይምረጡ። የመሳፈሪያ ቦታው ያሉበት ነው፤ ሊያንቀሳቅሱት ይችላሉ።';
+
+  @override
+  String get kStoreReviewTourRiderFareAndVehiclesTitle => 'ዋጋና ተሽከርካሪዎች';
+
+  @override
+  String get kStoreReviewTourRiderFareAndVehiclesBody =>
+      'እያንዳንዱ የተሽከርካሪ ዓይነት ለጉዞው ዋጋውን ያሳያል። አንዱን ይምረጡ፣ እና እንዴት እንደሚከፍሉ።';
+
+  @override
+  String get kStoreReviewTourRiderRequestARideTitle => 'ጉዞ ይጠይቁ';
+
+  @override
+  String get kStoreReviewTourRiderRequestARideBody =>
+      '«ሹፌር ፈልግ»ን ይንኩ። በዚህ ማሳያ ጥያቄው በዚህ ስልክ ላይ ይቆያል፤ ምንም እውነተኛ ሹፌር አያገኘውም።';
+
+  @override
+  String get kStoreReviewTourRiderDriverOffersTitle => 'የሹፌር አቅርቦቶች';
+
+  @override
+  String get kStoreReviewTourRiderDriverOffersBody =>
+      'ምናባዊ ሹፌሮች ይመልሳሉ፦ እያንዳንዱ አቅርቦት ከሹፌሩ፣ ከመኪናው፣ እርስዎ ጋር ለመድረስ ከሚወስደው ጊዜና ከዋጋው ጋር ተንሸራቶ ይገባል። አንዱን ይቀበሉ። የተዉዋቸው አቅርቦቶች ተንሸራተው ይሄዳሉ።';
+
+  @override
+  String get kStoreReviewTourRiderDriverOnTheWayTitle => 'ሹፌሩ በመንገድ ላይ ነው';
+
+  @override
+  String get kStoreReviewTourRiderDriverOnTheWayBody =>
+      'የጉዞ ገጹ መኪናው ወደ መሳፈሪያ ቦታዎ ሲነዳና መቼ እንደሚደርስ ያሳያል።';
+
+  @override
+  String get kStoreReviewTourRiderTripInProgressAndArrivalTitle =>
+      'በሂደት ላይ ያለ ጉዞና መድረስ';
+
+  @override
+  String get kStoreReviewTourRiderTripInProgressAndArrivalBody =>
+      'ከተሳፈሩ በኋላ መኪናው ወደ መድረሻዎ መንገዱን ይከተላል፣ ሲደርሱም ይነገርዎታል።';
+
+  @override
+  String get kStoreReviewTourRiderPayRateAndReceiptTitle => 'ክፍያ፣ ደረጃና ደረሰኝ';
+
+  @override
+  String get kStoreReviewTourRiderPayRateAndReceiptBody =>
+      'በመጨረሻ ይከፍላሉ (እዚህ ምናባዊ)፣ ለሹፌሩ ደረጃ ይሰጣሉ፣ ደረሰኙም በ«ጉዞዎች» ስር ይቀመጣል።';
+
+  @override
+  String get kStoreReviewTourRiderScheduledRidesTitle => 'የታቀዱ ጉዞዎች';
+
+  @override
+  String get kStoreReviewTourRiderScheduledRidesBody =>
+      'ለበኋላ ጉዞ ያስይዙ፦ በማስያዣ ፓነሉ ላይ ቀንና ሰዓት ይምረጡ። ማስያዣዎችዎ እዚህ ይዘረዘራሉ።';
+
+  @override
+  String get kStoreReviewTourRiderHireByTimeAndCityToCityTitle =>
+      'በጊዜ መከራየትና City to City';
+
+  @override
+  String get kStoreReviewTourRiderHireByTimeAndCityToCityBody =>
+      'በማስያዣ ፓነሉ ላይ «በጊዜ መከራየት» ሹፌርና መኪና በሰዓት፣ በቀን፣ በሳምንት ወይም በወር ያስይዛል፣ City to City ደግሞ በከተሞች መካከል ረጅም ጉዞ ያስይዛል። የማሳያ ሹፌሮች ለሁለቱም ይመልሳሉ።';
+
+  @override
+  String get kStoreReviewTourRiderCourierAndFreightTitle => 'መልእክተኛና ጭነት';
+
+  @override
+  String get kStoreReviewTourRiderCourierAndFreightBody =>
+      'በመነሻ ገጹ ላይ «መልእክተኛ» ጥቅል ይልካል፣ «ጭነት» ደግሞ ዕቃዎችን በቫን ወይም በከባድ መኪና ያጓጉዛል። የማሳያ መልእክተኞችና ሹፌሮች አቅርቦቶችን ይልካሉ እና ያደርሳሉ።';
+
+  @override
+  String get kStoreReviewTourRiderChatAndCallTitle => 'ውይይትና ጥሪ';
+
+  @override
+  String get kStoreReviewTourRiderChatAndCallBody =>
+      'በማሳያ ጉዞ ላይ «ውይይት» እና «ደውል» የማሳያ ሹፌሩን ያገኛሉ፦ ውይይቱ ይመልሳል ጥሪውም ይገናኛል፣ ያለ ምንም እውነተኛ መልእክት ወይም ጥሪ።';
+
+  @override
+  String get kStoreReviewTourRiderFamilyTitle => 'Family';
+
+  @override
+  String get kStoreReviewTourRiderFamilyBody =>
+      'Family አስተናጋጁ ለቤተሰብ አባላት ጉዞዎችን እንዲያስይዝና እንዲከፍል ያስችላል፣ ከገደቦች፣ ለልጆች የመሳፈሪያ ኮድ እና እያንዳንዱ አባል ሊያየው ከሚችል የጉዞ ማጋራት ጋር። እዚህ ሁለት አባላት ያሉት የማሳያ ቤተሰብ ያስተናግዳሉ።';
+
+  @override
+  String get kStoreReviewTourRiderWalletTitle => 'ዋሌት';
+
+  @override
+  String get kStoreReviewTourRiderWalletBody =>
+      'GET.wallet ለጉዞዎችና ለጉርሻዎች ይከፍላል። ከማሳያ ቀሪ ሂሳቡ ይሙሉና ይክፈሉ፣ እና ከእንዴት ይሠራል > እያንዳንዱን ባህሪ ይሞክሩ ለሱቅ በQR ይክፈሉ። ምንም እውነተኛ ገንዘብ አይንቀሳቀስም።';
+
+  @override
+  String get kStoreReviewTourRiderSafetyAndSOSTitle => 'ደህንነትና SOS';
+
+  @override
+  String get kStoreReviewTourRiderSafetyAndSOSBody =>
+      'የአደጋ ጊዜ ዕውቂያዎች፣ የጉዞ ማጋራትና የSOS አዝራር እዚህ ይገኛሉ። በእውነተኛ ጉዞ SOS የደህንነት ቡድናችንን ያሳውቃል። እያንዳንዱን ደረጃ ለማየት «የአደጋ ጊዜ SOS»ን ይንኩ፤ በዚህ ማሳያ ለማንም ምንም አይላክም።';
+
+  @override
+  String get kStoreReviewTourRiderHelpAndSupportTitle => 'እገዛና ድጋፍ';
+
+  @override
+  String get kStoreReviewTourRiderHelpAndSupportBody =>
+      '«ከእኛ ጋር ይወያዩ» የሚመልስ የማሳያ የድጋፍ ውይይት ይከፍታል። ለቡድናችን ምንም አይላክም።';
+
+  @override
+  String get kStoreReviewTourRiderTryEveryFeatureTitle => 'እያንዳንዱን ባህሪ ይሞክሩ';
+
+  @override
+  String get kStoreReviewTourRiderTryEveryFeatureBody =>
+      'ምናሌ > እንዴት ይሠራል > እያንዳንዱን ባህሪ ይሞክሩ እያንዳንዱን ባህሪ እንዴት እንደሚሞከርና የሚከፍተው አዝራር ጋር ይዘረዝራል።';
+
+  @override
+  String get kStoreReviewTourDriverGoOnlineTitle => 'መስመር ላይ ይግቡ';
+
+  @override
+  String get kStoreReviewTourDriverGoOnlineBody =>
+      'ይህ የሹፌር ሁነታ ነው። መስመር ላይ ለመግባት ማብሪያውን ያብሩ። መተግበሪያው መጀመሪያ ሁልጊዜ አካባቢዎን ለምን እንደሚፈልግ ያብራራል፣ ከዚያም ይጠይቃል። ይህ የማሳያ ሹፌር እውነተኛ ተሳፋሪዎችን በፍጹም አያገኝም።';
+
+  @override
+  String get kStoreReviewTourDriverARequestArrivesTitle => 'ጥያቄ ደረሰ';
+
+  @override
+  String get kStoreReviewTourDriverARequestArrivesBody =>
+      'መስመር ላይ ሳሉ ምናባዊ የጉዞ ጥያቄዎች ከመሳፈሪያ፣ ከመውረጃ፣ ከርቀትና ከዋጋ ጋር ይመጣሉ። አንዱን ይቀበሉ።';
+
+  @override
+  String get kStoreReviewTourDriverOfferYourOwnFareTitle => 'የራስዎን ዋጋ ያቅርቡ';
+
+  @override
+  String get kStoreReviewTourDriverOfferYourOwnFareBody =>
+      'በጥያቄ ላይ «ዋጋ አቅርብ» የራስዎን ዋጋ ይልካል። የማሳያ ተሳፋሪው ይቀበለዋል (እስከ 30% ተጨማሪ) ወይም እምቢ ይላል።';
+
+  @override
+  String get kStoreReviewTourDriverNavigateToThePickupTitle =>
+      'ወደ መሳፈሪያ ቦታ ይሂዱ';
+
+  @override
+  String get kStoreReviewTourDriverNavigateToThePickupBody =>
+      'የጉዞ ገጹ ወደ ተሳፋሪው ይመራዎታል (ምናባዊ) እና ከፈለጉ የአሰሳ መተግበሪያዎን ይከፍታል።';
+
+  @override
+  String get kStoreReviewTourDriverStartTheTripTitle => 'ጉዞውን ይጀምሩ';
+
+  @override
+  String get kStoreReviewTourDriverStartTheTripBody =>
+      'በመሳፈሪያ ቦታው ላይ ተሳፋሪው ከገባ በኋላ «ጉዞ ጀምር»ን ይንኩ።';
+
+  @override
+  String get kStoreReviewTourDriverCompleteTheTripTitle => 'ጉዞውን ያጠናቅቁ';
+
+  @override
+  String get kStoreReviewTourDriverCompleteTheTripBody =>
+      'በመውረጃ ቦታው ላይ ጉዞውን ያጠናቅቁና ዋጋውን ይቀበሉ።';
+
+  @override
+  String get kStoreReviewTourDriverEarningsTitle => 'ገቢዎች';
+
+  @override
+  String get kStoreReviewTourDriverEarningsBody =>
+      '«ገቢዎች» በቀንና በሳምንት ያገኙትን ያሳያል (ለዚህ የማሳያ መለያ ባዶ ነው፤ የማሳያ ዋጋዎች በዋሌት ውስጥ ወዳለው የማሳያ GET.credit ይሄዳሉ)።';
+
+  @override
+  String get kStoreReviewTourDriverStatementsTitle => 'መግለጫዎች';
+
+  @override
+  String get kStoreReviewTourDriverStatementsBody =>
+      'ወርሃዊ መግለጫዎች እያንዳንዱን ጉዞ፣ ክፍያና ክፍፍል ይዘረዝራሉ።';
+
+  @override
+  String get kStoreReviewTourDriverGETCreditTitle => 'GET.credit';
+
+  @override
+  String get kStoreReviewTourDriverGETCreditBody =>
+      'GET.credit ኮሚሽንና ክፍያዎች የሚቆረጡበት የሹፌሩ ቀሪ ሂሳብ ነው። በ«ሙላ» የማሳያ GET.wallet ገንዘብ ወደሱ ያዛውሩ፤ የማሳያ ዋጋዎችም እዚህ ይደርሳሉ።';
+
+  @override
+  String get kStoreReviewTourDriverDocumentsAndPermitsTitle => 'ሰነዶችና ፈቃዶች';
+
+  @override
+  String get kStoreReviewTourDriverDocumentsAndPermitsBody =>
+      'የሹፌር መንጃ ፈቃድ፣ የተሽከርካሪ ሰነዶችና ፈቃዶች ከሚያበቁበት ቀን ጋር እዚህ ይቀመጣሉ።';
+
+  @override
+  String get kStoreReviewTourDriverMyGiGTitle => 'myGiG';
+
+  @override
+  String get kStoreReviewTourDriverMyGiGBody =>
+      'myGiG ሹፌር በመንገድ ላይ የሚያስቆመውን ተሳፋሪ፣ በመተግበሪያው በሚወሰን ዋጋ፣ እንዲወስድ ያስችላል። የሚሄዱበትን ያስገቡና ይላኩ፦ የማሳያ ተሳፋሪው ይቀበላል እና ጉዞው ይጀምራል።';
+
+  @override
+  String get kStoreReviewTourDriverScheduledJobsTitle => 'የታቀዱ ሥራዎች';
+
+  @override
+  String get kStoreReviewTourDriverScheduledJobsBody =>
+      'ሹፌር ሊወስዳቸው የሚችላቸው ለበኋላ የተያዙ ማስያዣዎች፦ የማሳያ ማስያዣ ይቀበሉ፣ ወይም ይመልሱት።';
+
+  @override
+  String get kStoreReviewTourDriverPreferencesTitle => 'ምርጫዎች';
+
+  @override
+  String get kStoreReviewTourDriverPreferencesBody =>
+      'የሚቀበሏቸውን አገልግሎቶችና የጥያቄ ምርጫዎችዎን ይምረጡ።';
+
+  @override
+  String kStoreReviewStep(String step, String count) {
+    return 'ደረጃ $step ከ$count';
+  }
+
+  @override
+  String get kVehicleOnboardingStepPlate => 'የባለቤትነት ሰነድ';
+
+  @override
+  String get kVehicleOnboardingStepMakeModel => 'አምራችና ሞዴል';
+
+  @override
+  String get kVehicleOnboardingStepYearColor => 'ዓመትና ቀለም';
+
+  @override
+  String get kVehicleOnboardingStepPhotos => 'ፎቶዎች';
+
+  @override
+  String get kVehicleOnboardingStepOwner => 'ባለቤት';
+
+  @override
+  String get kVehicleOnboardingStepDocuments => 'ሰነዶች';
+
+  @override
+  String get kVehicleOnboardingStepDone => 'ቀርቧል';
+
+  @override
+  String get kVehicleOnboardingYearColor => 'እባክዎ ዓመቱንና ቀለሙን ሁለቱንም ያስገቡ።';
+
+  @override
+  String kVehicleOnboardingYearDigits(String min, String max) {
+    return 'ዓመቱን በ4 አሃዝ፣ ከ$min እስከ $max ያስገቡ።';
+  }
+
+  @override
+  String get kVehicleOnboardingOwnVehicle => 'እባክዎ ይህ የራስዎ ተሽከርካሪ መሆኑን ይንገሩን።';
+
+  @override
+  String get kVehicleOnboardingOwnerFields =>
+      'እባክዎ የባለቤቱን ስም፣ ስልክና የመታወቂያ ቁጥር ያስገቡ።';
+
+  @override
+  String get kVehicleOnboardingBlocked => 'ታግዷል';
+
+  @override
+  String get kVehicleOnboardingBlockedBody => 'ይህ ተሽከርካሪ ታግዷል። እባክዎ ድጋፍን ያግኙ።';
+
+  @override
+  String get kVehicleOnboardingRejected => 'ውድቅ ተደርጓል';
+
+  @override
+  String get kVehicleOnboardingRejectedBody =>
+      'ይህ ተሽከርካሪ ውድቅ ተደርጓል። ከታች ያሉትን ሰነዶች ይመልከቱና ውድቅ የተደረጉትን እንደገና ይስቀሉ።';
+
+  @override
+  String get kVehicleOnboardingApproved => 'ጸድቋል';
+
+  @override
+  String get kVehicleOnboardingApprovedBody =>
+      'ይህ ተሽከርካሪ ጸድቋል እና ለአገልግሎት ዝግጁ ነው።';
+
+  @override
+  String get kVehicleOnboardingPending => 'ግምገማ በመጠባበቅ ላይ';
+
+  @override
+  String get kVehicleOnboardingPendingBody =>
+      'አስተዳዳሪ የተሽከርካሪውን ዝርዝሮችና ሰነዶች እየገመገመ ነው።';
+
+  @override
+  String get kVehicleOnboardingServiceMissing => 'የተሽከርካሪውን አገልግሎት ይምረጡ።';
+
+  @override
+  String kVehicleOnboardingNeededFor(String services) {
+    return 'ለ$services ያስፈልጋል፦ በኋላ ማከል ይችላሉ';
+  }
+
+  @override
+  String kVehicleOnboardingAnd(String first, String second) {
+    return '$first እና $second';
+  }
+
+  @override
+  String get kAppPermissionsNotificationsTitle => 'ማሳወቂያዎች';
+
+  @override
+  String get kAppPermissionsNotificationsWhy =>
+      'GET.ride ዝግ ሳለ የጉዞ ጥያቄዎች፣ ጥሪዎችና የጉዞ ዝማኔዎች።';
+
+  @override
+  String get kAppPermissionsLocationTitle => 'አካባቢ';
+
+  @override
+  String get kAppPermissionsLocationWhy =>
+      'የመሳፈሪያ ቦታዎችን ለማግኘት፣ እና መስመር ላይ ወይም በጉዞ ላይ ሳሉ ያሉበትን ለማጋራት።';
+
+  @override
+  String get kAppPermissionsMicrophoneTitle => 'ማይክሮፎን';
+
+  @override
+  String get kAppPermissionsMicrophoneWhy =>
+      'ከሹፌርዎ፣ ከተሳፋሪ ወይም ከድጋፍ ጋር ጥሪዎች፣ የድምፅ መልዕክቶች፣ እና ካበሩት የጉዞ ድምፅ ቀረጻ።';
+
+  @override
+  String get kAppPermissionsCameraTitle => 'ካሜራ';
+
+  @override
+  String get kAppPermissionsCameraWhy => 'QR ኮዶችን ለመቃኘት እና ሰነዶችዎን ፎቶ ለማንሳት።';
+
+  @override
+  String get kAppPermissionsBluetoothTitle => 'ብሉቱዝ';
+
+  @override
+  String get kAppPermissionsBluetoothWhy =>
+      'ለMeter Digital የOBD-II አንባቢዎች እና የደረሰኝ አታሚዎች።';
+
+  @override
+  String get kAppPermissionsFullScreenCallsTitle => 'ሙሉ ማያ ገጽ ጥሪዎች';
+
+  @override
+  String get kAppPermissionsFullScreenCallsWhy => 'ጥሪዎች በመቆለፊያ ማያ ገጽ ላይ እንዲጮኹ።';
+
+  @override
+  String get kAppPermissionsStateAlways => 'ሁልጊዜ';
+
+  @override
+  String get kAppPermissionsStateAllowed => 'ተፈቅዷል';
+
+  @override
+  String get kAppPermissionsStateWhileUsing => 'መተግበሪያውን ሲጠቀሙ';
+
+  @override
+  String get kAppPermissionsStateOff => 'ጠፍቷል';
+
+  @override
+  String get kAppPermissionsStateNotAsked => 'ገና አልተጠየቀም';
+
+  @override
+  String get kAppPermissionsStateUnknown => 'ያልታወቀ';
+
+  @override
+  String get kAppPermissionsBackgroundDisclosure =>
+      'GET.ride የጉዞ ክትትልን፣ ደህንነትን እና የጉዞ ጥያቄዎችን ለማስቻል የአካባቢ መረጃ ይሰበስባል፣ መተግበሪያው ተዘግቶ ወይም ጥቅም ላይ ሳይውል እንኳ።\n\nበጀርባ የሚሰበሰበው መቼ ነው፦\n• በጉዞ ወቅት፣ ለተሳፋሪዎች እና ለሹፌሮች፦ ሹፌርዎ ወይም ተሳፋሪዎ እና የደህንነት ቡድናችን መኪናው የት እንዳለ እንዲያዩ፣ እና SOS ትክክለኛ ቦታዎን እንዲያጋራ።\n• እንደ ሹፌር መስመር ላይ ሲሆኑ፦ በአቅራቢያዎ ያሉ የጉዞ ጥያቄዎችን ለመላክ፣ ከቅርብ ተሳፋሪ ጋር ለማገናኘት፣ እና የጉዞውን መስመርና ርቀት ለዋጋው፣ ለደረሰኙ እና ለሂሳብ መግለጫዎችዎ ለመመዝገብ።\n• Meter Digital በሚሰራበት ጊዜ (የታክሲ ሹፌሮች)፦ ጉዞውን ለሜትር ዋጋ ለመለካት።\n• «ሁልጊዜ ፍቀድ» የመረጡ ሹፌሮች (በiPhone ላይ ሁልጊዜ)፦ መተግበሪያው ተዘግቶ እንኳ በግምት በየ15 ደቂቃው ወይም 200 ሜ ገደማ ሲንቀሳቀሱ ግምታዊ ቦታ፣ እርዳታ ቢያስፈልግዎ የደህንነትና የድጋፍ ቡድናችን ለመጨረሻ ጊዜ የት እንደነበሩ እንዲያይ።\n• ተሳፋሪዎች፦ በራስዎ ጉዞ ወቅት ብቻ፣ ከመሳፈሪያ እስከ መውረጃ። GET.ride ባቀረበበት ቦታ፣ በቅንብሮች ውስጥ «መተግበሪያው ሲዘጋ የመጨረሻ ቦታዬን ለGET.ride ደህንነት አጋራ»ን ማብራት ይችላሉ፦ ከዚያ እስኪያጠፉት ድረስ ተመሳሳይ ምልከታዎች ለእርስዎም ይሰራሉ። ካላበሩት ጠፍቷል።\n\nማን ሊያየው ይችላል፦ ሹፌርዎ ወይም ተሳፋሪዎ፣ በጉዞዎ ወቅት ብቻ፣ እና የGET.ride የደህንነትና የድጋፍ ቡድን (በቀጥታ ካርታው ላይ)። በፍጹም አይሸጥም።\n\nምርጫው የእርስዎ ነው፦ በስልክዎ ቅንብሮች ውስጥ በማንኛውም ጊዜ መቀየር ይችላሉ። በ«መተግበሪያውን ሲጠቀሙ»፣ የ15 ደቂቃ ምልከታዎቹ በፍጹም አይሰሩም፣ ቦታም የሚሰበሰበው GET.ride ክፍት ሲሆን ወይም መስመር ላይ፣ በጉዞ ላይ ወይም ሜትሩን እያስኬዱ መሆንዎን ሲያሳይ ብቻ ነው። በአንዳንድ ስልኮች ሹፌሮች መስመር ላይ ለመግባት «ሁልጊዜ» ሊያስፈልጋቸው ይችላል።';
+
+  @override
+  String get kAppPermissionsBlockServiceOffTitle => 'አካባቢን ያብሩ';
+
+  @override
+  String get kAppPermissionsBlockServiceOffMessage => 'በዚህ ስልክ ላይ አካባቢ ጠፍቷል።';
+
+  @override
+  String get kAppPermissionsBlockLocationNotAskedTitle => 'አካባቢን ፍቀድ';
+
+  @override
+  String get kAppPermissionsBlockLocationNotAskedMessage =>
+      'GET.ride የመሳፈሪያ ቦታዎን እና በአቅራቢያዎ ያሉ ሹፌሮችን ለማግኘት አካባቢዎን ይፈልጋል።';
+
+  @override
+  String get kAppPermissionsBlockLocationOffTitle => 'በቅንብሮች ውስጥ አካባቢን ፍቀድ';
+
+  @override
+  String get kAppPermissionsBlockLocationOffMessage =>
+      'ለGET.ride አካባቢ ጠፍቷል። በቅንብሮች ውስጥ ያብሩት።';
+
+  @override
+  String get kAppPermissionsBlockAllTheTimeTitle => 'አካባቢ ሁልጊዜ';
+
+  @override
+  String get kAppPermissionsBlockNotPreciseTitle => 'ትክክለኛ አካባቢ';
+
+  @override
+  String get kAppPermissionsBlockNotPreciseMessage =>
+      'GET.ride የተፈቀደለት ግምታዊ አካባቢዎን ብቻ ነው፤ ይህም ካሉበት ጥቂት ኪሎሜትሮች ሊርቅ ይችላል። ይህ የመሳፈሪያ ቦታዎን ለማግኘት፣ በአቅራቢያዎ ያሉ መኪኖችን ለማሳየት ወይም ጉዞን ለመከታተል በጣም ግምታዊ ነው። ትክክለኛ አካባቢዎን ይፍቀዱ።';
+
+  @override
+  String get kAppPermissionsBlockNotificationsNotAskedTitle => 'ማሳወቂያዎችን ፍቀድ';
+
+  @override
+  String get kAppPermissionsBlockNotificationsNotAskedMessage =>
+      'GET.ride በማያ ገጽ ላይ ባይሆንም የጉዞ ጥያቄዎችን፣ ጥሪዎችን እና የጉዞ ዝማኔዎችን እንዲሰሙ።';
+
+  @override
+  String get kAppPermissionsBlockNotificationsOffTitle => 'ማሳወቂያዎችን ያብሩ';
+
+  @override
+  String get kAppPermissionsBlockNotificationsOffMessage =>
+      'ለGET.ride ማሳወቂያዎች ጠፍተዋል፣ ስለዚህ የጉዞ ጥያቄዎችን፣ ጥሪዎችን ወይም የጉዞ ዝማኔዎችን አይሰሙም። በቅንብሮች ውስጥ ያብሯቸው።';
+
+  @override
+  String get kAppPermissionsPathIosAlways => 'ቅንብሮች > GET.ride > አካባቢ > ሁልጊዜ';
+
+  @override
+  String get kAppPermissionsPathAndroidAllTheTime =>
+      'ቅንብሮች > መተግበሪያዎች > GET.ride > ፈቃዶች > አካባቢ > ሁልጊዜ ፍቀድ';
+
+  @override
+  String get kAppPermissionsPathIosPrecise =>
+      'ቅንብሮች > GET.ride > አካባቢ > ትክክለኛ አካባቢ';
+
+  @override
+  String get kAppPermissionsPathAndroidPrecise =>
+      'ቅንብሮች > መተግበሪያዎች > GET.ride > ፈቃዶች > አካባቢ > ትክክለኛ አካባቢ ተጠቀም';
+
+  @override
+  String get kAppPermissionsPathIosNotifications =>
+      'ቅንብሮች > GET.ride > ማሳወቂያዎች > ፍቀድ';
+
+  @override
+  String get kCoinTradeEnterAmount => 'ከ0 የሚበልጥ መጠን ያስገቡ።';
+
+  @override
+  String get kCoinTradeRateUnavailable => 'የሳንቲም ዋጋ አይገኝም። እንደገና ይሞክሩ።';
+
+  @override
+  String get kCoinTradeTooSmall => 'መጠኑ ለመገበያየት በጣም ትንሽ ነው።';
+
+  @override
+  String get kCoinTradeSupplyCapReached =>
+      'የአቅርቦት ገደቡ ደርሷል — ተጨማሪ GC ሊፈጠር አይችልም።';
+
+  @override
+  String kCoinTradeOnlyLeft(String coins) {
+    return 'ከአቅርቦት ገደቡ በፊት $coins ብቻ ቀርቷል።';
+  }
+
+  @override
+  String get kCoinTradeNotEnoughWallet => 'በGET.wallet ውስጥ በቂ ቀሪ ሂሳብ የለም።';
+
+  @override
+  String get kCoinTradeNotEnoughCoin => 'ለመሸጥ በቂ GET.coin የለም።';
+
+  @override
+  String get kCoinTradeSignInAgain => 'GET.coin ለመገበያየት እንደገና ይግቡ።';
+
+  @override
+  String get kCoinTradeNotSetUp => 'የሳንቲም ግብይት በዚህ ሰርቨር ላይ ገና አልተዘጋጀም።';
+
+  @override
+  String get kCoinTradeFailed => 'ግብይቱ አልተሳካም። እባክዎ እንደገና ይሞክሩ።';
+
+  @override
+  String get kEkycStartOff => 'የማንነት ማረጋገጫ አሁን አይገኝም። እባክዎ ቆይተው ይሞክሩ።';
+
+  @override
+  String get kEkycSignInAgain => 'እባክዎ እንደገና ይግቡ።';
+
+  @override
+  String get kEkycStartFailed =>
+      'የማንነት ማረጋገጫውን መጀመር አልቻልንም። ግንኙነትዎን ያረጋግጡና እንደገና ይሞክሩ።';
+
+  @override
+  String get kEkycVerified => 'ማንነት ተረጋግጧል።';
+
+  @override
+  String get kEkycBeingReviewed =>
+      'እናመሰግናለን። መታወቂያዎ እየተገመገመ ነው፤ በቅርቡ እናሳውቅዎታለን።';
+
+  @override
+  String get kEkycTimedOut => 'የማንነት ማረጋገጫው ጊዜው አልፏል። እባክዎ እንደገና ይጀምሩ።';
+
+  @override
+  String get kEkycNotFinished => 'የማንነት ማረጋገጫው አልተጠናቀቀም። እባክዎ እንደገና ይሞክሩ።';
+
+  @override
+  String get kRideCancelDriverTooLong => 'አሽከርካሪው በጣም እየዘገየ ነው';
+
+  @override
+  String get kRideCancelDriverNotMoving => 'አሽከርካሪው አይንቀሳቀስም';
+
+  @override
+  String get kRideCancelWrongCar => 'መኪናው አይዛመድም';
+
+  @override
+  String get kRideCancelChangedPlans => 'እቅዴን ቀየርኩ';
+
+  @override
+  String get kRideCancelBookedByMistake => 'በስህተት ያዝኩ';
+
+  @override
+  String get kRideCancelDriverAskedCancel => 'ሹፌሩ እንድሰርዝ ጠየቀኝ';
+
+  @override
+  String get kRideCancelOther => 'ሌላ';
+
+  @override
+  String get kRideCancelDriversTooFar => 'አሽከርካሪዎች በጣም ሩቅ ናቸው';
+
+  @override
+  String get kRideCancelHighFares => 'ከፍተኛ ዋጋ';
+
+  @override
+  String get kRideCancelAccidentalRequest => 'በድንገት የተላከ ጥያቄ';
+
+  @override
+  String get kRideCancelWrongPoints => 'የተሳሳተ የመሳፈሪያ ቦታ ወይም መድረሻ';
+
+  @override
+  String get kRideCancelNoOffers => 'ከሹፌሮች ምንም አቅርቦት የለም';
+
+  @override
+  String get kRideCancelBetterAlternative => 'የተሻለ አማራጭ ተገኝቷል';
+
+  @override
+  String get kRideCancelPassengerNoShow => 'ተሳፋሪው አልመጣም';
+
+  @override
+  String get kRideCancelWrongAddress => 'የተሳሳተ የመሳፈሪያ አድራሻ';
+
+  @override
+  String get kRideCancelPassengerCancelled => 'ተሳፋሪው እንድሰርዝ ጠየቀ';
+
+  @override
+  String get kRideCancelTrafficTooFar => 'በጣም ሩቅ / ከባድ የትራፊክ መጨናነቅ';
+
+  @override
+  String get kRideCancelVehicleIssue => 'የተሽከርካሪ ችግር';
+
+  @override
+  String get kRideCancelDriverCancelled => 'ሹፌርዎ ይህን ጉዞ ሰርዟል።';
+
+  @override
+  String kRideCancelDriverCancelledWhy(String reason) {
+    return 'ሹፌርዎ ይህን ጉዞ ሰርዟል፦ $reason';
+  }
+
+  @override
+  String get kRideCancelByYou => 'በእርስዎ ተሰርዟል';
+
+  @override
+  String get kRideCancelByPassenger => 'በተሳፋሪው ተሰርዟል';
+
+  @override
+  String get kRideCancelByDriver => 'በሹፌሩ ተሰርዟል';
+
+  @override
+  String get kRideCancelCancelled => 'ተሰርዟል';
+
+  @override
+  String get kRegionServiceSwitchesThisService => 'ይህ አገልግሎት';
+
+  @override
+  String kRegionServiceSwitchesNotOfferedTitle(String service) {
+    return '$service እዚህ አይሰጥም';
+  }
+
+  @override
+  String kRegionServiceSwitchesNotOfferedMessage(String service) {
+    return '$service ከዚህ ለመሳፈሪያ አይሰጥም። ለዚህ ጉዞ ሌላ አገልግሎት ይምረጡ።';
+  }
+
+  @override
+  String get kSupportCallSupport => 'ድጋፍ';
+
+  @override
+  String get kSupportCallCalling => 'በመደወል ላይ…';
+
+  @override
+  String get kSupportCallIncoming => 'ገቢ ጥሪ';
+
+  @override
+  String get kSupportCallConnecting => 'በማገናኘት ላይ…';
+
+  @override
+  String get kSupportCallDeclined => 'ጥሪው ተቀባይነት አላገኘም';
+
+  @override
+  String get kSupportCallEnded => 'ጥሪው አብቅቷል';
+
+  @override
+  String get kSupportCallNoAnswer => 'መልስ የለም';
+
+  @override
+  String get kSupportCallMissed => 'ያመለጠ ጥሪ';
+
+  @override
+  String get kSupportCallCancelled => 'ጥሪው ተሰርዟል';
+
+  @override
+  String get kWalletHistoryCatRide => 'ጉዞ';
+
+  @override
+  String get kWalletHistoryCatReward => 'ሽልማት';
+
+  @override
+  String get kWalletHistoryCatReferral => 'ሪፈራል';
+
+  @override
+  String get kWalletHistoryCatTransfer => 'ዝውውር';
+
+  @override
+  String get kWalletHistoryCatReload => 'መሙላት';
+
+  @override
+  String get kWalletHistoryCatRefund => 'ተመላሽ';
+
+  @override
+  String get kWalletHistoryCatOther => 'ሌላ';
+
+  @override
+  String get kWalletHistoryTopup => 'የዋሌት መሙላት';
+
+  @override
+  String get kWalletHistoryRechargeIn => 'መሙላት ተቀብሏል';
+
+  @override
+  String get kWalletHistoryRechargeOut => 'ወደ GET.credit መሙላት';
+
+  @override
+  String get kWalletHistoryPayment => 'ክፍያ';
+
+  @override
+  String get kWalletHistoryCommission => 'ኮሚሽን';
+
+  @override
+  String get kWalletHistoryRefund => 'ተመላሽ';
+
+  @override
+  String get kWalletHistoryReward => 'የጉዞ ሽልማት';
+
+  @override
+  String get kWalletHistoryRedeem => 'በGET.coin ተከፍሏል';
+
+  @override
+  String get kWalletHistoryTransferOut => 'የተላከ ዝውውር';
+
+  @override
+  String get kWalletHistoryTransferIn => 'የተቀበሉት ዝውውር';
+
+  @override
+  String get kWalletHistoryReferral => 'የሪፈራል ጉርሻ';
+
+  @override
+  String get kWalletHistoryAdjustment => 'ማስተካከያ';
+
+  @override
+  String get kWalletHistoryMethodWallet => 'የዋሌት ቀሪ ሂሳብ';
+
+  @override
+  String get kWalletHistoryMethodQr => 'የQR ክፍያ';
+
+  @override
+  String get kWalletHistoryMethodCoinTrade => 'የGET.coin ግብይት';
+
+  @override
+  String get kWalletHistoryMethodRideFare => 'የጉዞ ዋጋ';
+
+  @override
+  String get kWalletHistoryThisMonth => 'በዚህ ወር';
+
+  @override
+  String get kWalletHistoryLastMonth => 'ያለፈው ወር';
+
+  @override
+  String get kDeliveryAddonsCoverNotOffered => 'የጥቅል ዋስትና እዚህ አይሰጥም።';
+
+  @override
+  String get kDeliveryAddonsCoverEnterValue => 'ዋስትና ለመስጠት የዕቃዎችዎን ዋጋ ያስገቡ።';
+
+  @override
+  String kDeliveryAddonsCoverMax(String amount) {
+    return 'የጥቅል ዋስትና እዚህ እስከ $amount ይደርሳል።';
+  }
+
+  @override
+  String get kDeliveryAddonsRoundTripNotOffered => 'ደርሶ መልስ ጉዞ እዚህ አይሰጥም።';
+
+  @override
+  String get kDeliveryAddonsStairsFreightOnly => 'ደረጃዎች ለጭነት ብቻ ናቸው።';
+
+  @override
+  String get kDeliveryAddonsStairsNotOffered => 'ደረጃዎች እዚህ አይሰጡም።';
+
+  @override
+  String kDeliveryAddonsStairsMaxFloors(String floors) {
+    return 'እዚህ በእያንዳንዱ ጫፍ ያለ ሊፍት ቢበዛ $floors ፎቆች።';
+  }
+
+  @override
+  String kDeliveryAddonsStairsNeedHelper(String floors) {
+    return 'ከ$floors ፎቆች ያለ ሊፍት ከሆነ፣ ረዳት ያክሉ።';
+  }
+
+  @override
+  String get kDeliveryAddonsColdFreightOnly => 'የቀዝቃዛ መኪናው ለጭነት ብቻ ነው።';
+
+  @override
+  String get kDeliveryAddonsColdNotOffered => 'የቀዝቃዛ መኪናው እዚህ አይሰጥም።';
+
+  @override
+  String get kDeliveryAddonsColdLevelNotOffered => 'ያ የሙቀት መጠን እዚህ አይሰጥም።';
+
+  @override
+  String get kDeliveryAddonsColdNeedsVehicle =>
+      'ለቀዝቃዛ መኪናው የማቀዝቀዣ ተሽከርካሪ ይምረጡ።';
+
+  @override
+  String get kDeliveryAddonsCodCourierOnly =>
+      'ለዕቃው በማድረስ ጊዜ ክፍያ ለመልእክተኛ ብቻ ነው።';
+
+  @override
+  String get kDeliveryAddonsCodNotOffered => 'በማድረስ ጊዜ ክፍያ እዚህ አይሰጥም።';
+
+  @override
+  String get kDeliveryAddonsCodEnterCash =>
+      'መልእክተኛው ለዕቃው የሚሰበስበውን ጥሬ ገንዘብ ያስገቡ።';
+
+  @override
+  String kDeliveryAddonsCodMax(String amount) {
+    return 'በማድረስ ጊዜ ክፍያ እዚህ በአንድ ጥቅል እስከ $amount ይደርሳል።';
+  }
+
+  @override
+  String kDeliveryAddonsCoverNote(String pct, String min, String max) {
+    return 'ከተገለጸው ዋጋ $pct%፣ ቢያንስ $min፣ እስከ $max';
+  }
+
+  @override
+  String kDeliveryAddonsCodNote(String pct, String min) {
+    return 'ተቀባዩ ለሹፌሩ ይከፍላል፤ $pct% (ቢያንስ $min) ተቀንሶ ወደ GET.walletዎ ይደርሳል';
+  }
+
+  @override
+  String kDeliveryAddonsRoundTripOff(String pct) {
+    return 'ከመሄጃው $pct% ቅናሽ';
+  }
+
+  @override
+  String get kDeliveryAddonsRoundTripFullFare => 'በመሄጃው ዋጋ';
+
+  @override
+  String kDeliveryAddonsRoundTripNote(String price) {
+    return 'ከማውረጃው በኋላ ወደ መቀበያው መመለስ፣ $price። ለምሳሌ፣ ባዶ ሳጥኖችን ወይም የተፈረሙ ወረቀቶችን ለመመለስ';
+  }
+
+  @override
+  String kDeliveryAddonsReturnWait(String minutes) {
+    return 'በማውረጃ ቦታ መጠበቅ፣ የመጀመሪያዎቹ $minutes ደቂቃዎች ነፃ';
+  }
+
+  @override
+  String kDeliveryAddonsReturnWaitRule(String amount, String minutes) {
+    return 'ከዚያ በደቂቃ $amount፣ እስከ $minutes ደቂቃ';
+  }
+
+  @override
+  String get kDeliveryAddonsReturnWaitFree => 'ከዚያ በኋላ ክፍያ የለም';
+
+  @override
+  String kDeliveryAddonsReturnLegOff(String pct) {
+    return 'የመመለሻ ጉዞ ($pct% ቅናሽ)';
+  }
+
+  @override
+  String get kDeliveryAddonsReturnLeg => 'የመመለሻ ጉዞ';
+
+  @override
+  String kDeliveryAddonsCodPays(String amount) {
+    return 'COD፦ ተቀባዩ $amount ይከፍላል';
+  }
+
+  @override
+  String kDeliveryAddonsCodToYou(String amount) {
+    return 'ለእርስዎ፣ $amount ተቀንሶ';
+  }
+
+  @override
+  String get kDeliveryAddonsClaimEnterAmount => 'የሚጠይቁትን መጠን ያስገቡ።';
+
+  @override
+  String kDeliveryAddonsClaimUpTo(String amount) {
+    return 'እስከ ተገለጸው ዋጋ፣ $amount፣ ይጠይቁ።';
+  }
+
+  @override
+  String get kDeliveryAddonsClaimSayWhat => 'ምን እንደተፈጠረ ይግለጹ።';
+
+  @override
+  String get kDeliveryAddonsClaimApproved => 'ጸድቋል';
+
+  @override
+  String get kDeliveryAddonsClaimRejected => 'አልጸደቀም';
+
+  @override
+  String get kDeliveryAddonsClaimWaiting => 'ውሳኔ በመጠበቅ ላይ';
+
+  @override
+  String get kTripCardActionCall => 'ደውል';
+
+  @override
+  String get kTripCardActionChat => 'ቻት';
+
+  @override
+  String get kTripCardActionShare => 'ጉዞ አጋራ';
+
+  @override
+  String get kTripCardActionSos => 'SOS';
+
+  @override
+  String get kTripCardActionCancel => 'ሰርዝ';
+
+  @override
+  String get kTripCardActionRate => 'ደረጃ ስጥ';
+
+  @override
+  String get kTripCardParcel => 'ጥቅል';
+
+  @override
+  String get kTripCardParcelSmall => 'ትንሽ ጥቅል';
+
+  @override
+  String get kTripCardParcelMedium => 'መካከለኛ ጥቅል';
+
+  @override
+  String get kTripCardParcelLarge => 'ትልቅ ጥቅል';
+
+  @override
+  String kTripCardMinutes(String minutes) {
+    return '$minutes ደቂቃ';
+  }
+
+  @override
+  String kTripCardKmLeft(String distance) {
+    return '$distance ቀርቷል';
+  }
+
+  @override
+  String get kTripCardYourDriver => 'ሹፌርዎ';
+
+  @override
+  String get kTripCardPassenger => 'ተሳፋሪ';
+
+  @override
+  String kTripCardRoute(String pickup, String drop) {
+    return '$pickup ወደ $drop';
+  }
+
+  @override
+  String get kTripCardOnTheWay => 'በመንገድ ላይ';
+
+  @override
+  String kTripCardDrvPickUp(String rider) {
+    return '$riderን ይውሰዱ';
+  }
+
+  @override
+  String kTripCardDrvPickUpIn(String rider, String minutes) {
+    return '$riderን በ$minutes ደቂቃ ይውሰዱ';
+  }
+
+  @override
+  String get kTripCardDrvCollectParcel => 'ጥቅሉን ይውሰዱ';
+
+  @override
+  String kTripCardDrvCollectParcelIn(String minutes) {
+    return 'ጥቅሉን በ$minutes ደቂቃ ይውሰዱ';
+  }
+
+  @override
+  String get kTripCardDrvGoToLoading => 'ወደ መጫኛ ቦታ ይሂዱ';
+
+  @override
+  String kTripCardDrvLoadingIn(String minutes) {
+    return 'መጫኛ ቦታ በ$minutes ደቂቃ';
+  }
+
+  @override
+  String get kTripCardWaiting => 'በመጠበቅ ላይ';
+
+  @override
+  String kTripCardDrvWaitingFor(String rider) {
+    return '$riderን በመጠበቅ ላይ';
+  }
+
+  @override
+  String kTripCardDrvCollectFrom(String rider) {
+    return 'ጥቅሉን ከ$rider ይውሰዱ';
+  }
+
+  @override
+  String get kTripCardDrvLoadingCargo => 'ጭነቱን በመጫን ላይ';
+
+  @override
+  String kTripCardDrvAt(String place) {
+    return 'በ$place';
+  }
+
+  @override
+  String get kTripCardOnTrip => 'በጉዞ ላይ';
+
+  @override
+  String get kTripCardDrvToDropOff => 'ወደ መውረጃው በመንገድ ላይ';
+
+  @override
+  String get kTripCardDrvToDeliver => 'ለማድረስ በመንገድ ላይ';
+
+  @override
+  String kTripCardDrvDropOffAt(String time) {
+    return 'ማውረጃ በ$time';
+  }
+
+  @override
+  String kTripCardDrvDeliveryAt(String time) {
+    return 'ማድረስ በ$time';
+  }
+
+  @override
+  String get kTripCardDone => 'ተጠናቋል';
+
+  @override
+  String get kTripCardDrvTripComplete => 'ጉዞው ተጠናቋል';
+
+  @override
+  String get kTripCardParcelDelivered => 'ጥቅሉ ደርሷል';
+
+  @override
+  String get kTripCardCargoDelivered => 'ጭነቱ ደርሷል';
+
+  @override
+  String get kTripCardFinding => 'በመፈለግ ላይ';
+
+  @override
+  String get kTripCardLookingDriver => 'ሹፌር በመፈለግ ላይ';
+
+  @override
+  String get kTripCardLookingCourier => 'መልእክተኛ በመፈለግ ላይ';
+
+  @override
+  String get kTripCardLookingVan => 'ቫን ወይም የጭነት መኪና በመፈለግ ላይ';
+
+  @override
+  String get kTripCardFreight => 'ጭነት';
+
+  @override
+  String get kTripCardRide => 'ጉዞ';
+
+  @override
+  String get kTripCardOffersHere => 'ቅናሾች እዚህ ይታያሉ';
+
+  @override
+  String kTripCardDriverOnTheWay(String driver) {
+    return '$driver በመንገድ ላይ ነው';
+  }
+
+  @override
+  String kTripCardDriverMinAway(String driver, String minutes) {
+    return '$driver $minutes ደቂቃ ቀርቶታል';
+  }
+
+  @override
+  String kTripCardDriverComingParcel(String driver) {
+    return '$driver ጥቅሉን ለመውሰድ እየመጣ ነው';
+  }
+
+  @override
+  String kTripCardDriverPicksUpIn(String driver, String minutes) {
+    return '$driver በ$minutes ደቂቃ ይወስድዎታል';
+  }
+
+  @override
+  String kTripCardDriverComingLoad(String driver) {
+    return '$driver ለመጫን እየመጣ ነው';
+  }
+
+  @override
+  String kTripCardDriverLoadsIn(String driver, String minutes) {
+    return '$driver በ$minutes ደቂቃ ይጭናል';
+  }
+
+  @override
+  String get kTripCardArrived => 'ደርሷል';
+
+  @override
+  String get kTripCardHere => 'እዚህ';
+
+  @override
+  String kTripCardDriverArrived(String driver) {
+    return '$driver ደርሷል';
+  }
+
+  @override
+  String get kTripCardArrivedEmphasis => 'ደርሷል';
+
+  @override
+  String kTripCardMeetAt(String place) {
+    return 'በ$place ይገናኙ';
+  }
+
+  @override
+  String kTripCardDriverAtPickup(String driver) {
+    return '$driver መሳፈሪያ ቦታው ላይ ነው';
+  }
+
+  @override
+  String get kTripCardAtPickupEmphasis => 'መሳፈሪያ ቦታው ላይ';
+
+  @override
+  String get kTripCardHandOver => 'ጥቅሉን ያስረክቡ';
+
+  @override
+  String get kTripCardLoading => 'በመጫን ላይ';
+
+  @override
+  String get kTripCardLoad => 'መጫን';
+
+  @override
+  String get kTripCardLoadingYourCargo => 'ጭነትዎ እየተጫነ ነው';
+
+  @override
+  String kTripCardDriverAtLoading(String driver) {
+    return '$driver መጫኛ ቦታው ላይ ነው';
+  }
+
+  @override
+  String get kTripCardYouOnYourWay => 'በመንገድ ላይ ነዎት';
+
+  @override
+  String kTripCardYouArriveAt(String time) {
+    return 'በ$time ይደርሳሉ';
+  }
+
+  @override
+  String get kTripCardShareTrip => 'ጉዞዎን ያጋሩ';
+
+  @override
+  String get kTripCardFamilyFollow => 'ቤተሰብ በቀጥታ ሊከተልዎ ይችላል';
+
+  @override
+  String get kTripCardOnWay => 'በመንገድ';
+
+  @override
+  String get kTripCardParcelOnTheWay => 'ጥቅሉ በመንገድ ላይ ነው';
+
+  @override
+  String kTripCardDeliversAt(String time) {
+    return 'በ$time ይደርሳል';
+  }
+
+  @override
+  String get kTripCardParcelPickedUp => 'ጥቅሉ ተወስዷል';
+
+  @override
+  String kTripCardParcelPickedUpAt(String time) {
+    return 'ጥቅሉ በ$time ተወስዷል';
+  }
+
+  @override
+  String get kTripCardCargoOnTheWay => 'ጭነቱ በመንገድ ላይ ነው';
+
+  @override
+  String kTripCardArrivesAt(String time) {
+    return 'በ$time ይደርሳል';
+  }
+
+  @override
+  String get kTripCardYouArrived => 'ደርሰዋል';
+
+  @override
+  String get kTripCardHowWasRide => 'ጉዞዎ እንዴት ነበር?';
+
+  @override
+  String kTripCardTapToRate(String driver) {
+    return 'ለ$driver ደረጃ ለመስጠት ይንኩ';
+  }
+
+  @override
+  String get kTripCardDelivered => 'ደርሷል';
+
+  @override
+  String kTripCardReceivedBy(String name) {
+    return 'በ$name ተቀብሏል';
+  }
+
+  @override
+  String get kTripCardHowWasDelivery => 'ማድረሱ እንዴት ነበር?';
+
+  @override
+  String get kTripCardHowWasMove => 'ዕቃ ማጓጓዙ እንዴት ነበር?';
+
+  @override
+  String kLiveEtaArrivingNarrow(String minutes, String distance) {
+    return 'በ$minutes ደቂቃ ይደርሳል · $distance';
+  }
+
+  @override
+  String kLiveEtaTripNarrow(String minutes, String distance) {
+    return '$minutes ደቂቃ · $distance';
+  }
+
+  @override
+  String kLiveEtaArriving(String minutes, String time, String distance) {
+    return 'በ$minutes ደቂቃ ይደርሳል · $time · $distance';
+  }
+
+  @override
+  String kLiveEtaTrip(String time, String minutes, String distance) {
+    return 'በ$time መድረስ · $minutes ደቂቃ · $distance';
+  }
+
+  @override
+  String get kSigninChecksRoleStandAdmin => 'የመቆሚያ አስተዳዳሪ';
+
+  @override
+  String get kSigninChecksRoleFleetOwner => 'የመርከብ ባለቤት';
+
+  @override
+  String get kSigninChecksRoleStandStaff => 'የመቆሚያ ሰራተኛ';
+
+  @override
+  String get kSigninChecksRoleDispatch => 'ዲስፓች';
+
+  @override
+  String get kSigninChecksLineId => 'መታወቂያ';
+
+  @override
+  String get kSigninChecksLinePhoto => 'ፎቶ';
+
+  @override
+  String get kSigninChecksStateApproved => 'ጸድቋል';
+
+  @override
+  String get kSigninChecksStateWaiting => 'ግምገማ በመጠበቅ ላይ';
+
+  @override
+  String get kSigninChecksStateNotSent => 'አልተላከም';
+
+  @override
+  String get kSigninChecksStateReceived => 'ደርሷል';
+
+  @override
+  String get kSigninChecksStateNotAccepted => 'ተቀባይነት አላገኘም';
+
+  @override
+  String get kSigninChecksRejectBlurry => 'ፎቶው ደብዛዛ ነው';
+
+  @override
+  String get kSigninChecksRejectFaceUnclear => 'ፊቱ ግልጽ አይደለም';
+
+  @override
+  String get kSigninChecksRejectNameMismatch => 'ስሙ አይዛመድም';
+
+  @override
+  String get kSigninChecksRejectExpired => 'ጊዜው አልፏል';
+
+  @override
+  String get kSigninChecksRejectWrongDocument => 'የተሳሳተ ሰነድ';
+
+  @override
+  String get kSigninChecksRejectOther => 'ሌላ';
+
+  @override
+  String get kSigninChecksRejectDuplicateId => 'መታወቂያው በሌላ መለያ ላይ አለ';
+
+  @override
+  String get kSigninChecksRejectDuplicateFace => 'ፊቱ በሌላ መለያ ላይ አለ';
+
+  @override
+  String get kObdPidRpm => 'የሞተር RPM';
+
+  @override
+  String get kObdPidSpeed => 'የተሽከርካሪ ፍጥነት';
+
+  @override
+  String get kObdPidCoolantTemp => 'የማቀዝቀዣ ሙቀት';
+
+  @override
+  String get kObdPidEngineLoad => 'የሞተር ጭነት';
+
+  @override
+  String get kObdPidThrottle => 'ነዳጅ መስጫ';
+
+  @override
+  String get kObdPidFuelLevel => 'የነዳጅ መጠን';
+
+  @override
+  String get kObdPidModuleVoltage => 'የባትሪ / ECU ቮልቴጅ';
+
+  @override
+  String get kObdPidIntakeTemp => 'የመግቢያ አየር ሙቀት';
+
+  @override
+  String get kObdPidOdometer => 'ኦዶሜትር';
+
+  @override
+  String get kObdVehicleSilent =>
+      'አንባቢው ተገናኝቷል፣ ነገር ግን ተሽከርካሪው ለመደበኛ OBD-II ምላሽ አይሰጥም። አብዛኞቹ የኤሌክትሪክ መኪኖች አይሰጡም፦ ባትሪን፣ ርቀትን እና ኦዶሜትርን በአምራቹ የራሱ መረጃ ውስጥ ያስቀምጣሉ። ሞተር ባለው መኪና ላይ ማስነሻውን ያብሩ (ወይም መኪናውን ወደ Ready ያድርጉ) እና ምላሽ መስጠት ይጀምራል።';
+
+  @override
+  String get kEvProfileSignalSoc => 'ባትሪ';
+
+  @override
+  String get kEvProfileSignalRange => 'ርቀት';
+
+  @override
+  String get kEvProfileSignalOdometer => 'ኦዶሜትር';
+
+  @override
+  String get kEvProfileSignalSoh => 'የባትሪ ጤና';
+
+  @override
+  String get kEvProfileSignalAuxVoltage => '12 V ባትሪ';
+
+  @override
+  String get kEvProfileSignalCharging => 'በመሙላት ላይ';
+
+  @override
+  String get kEvProfileSignalSpeed => 'ፍጥነት';
+
+  @override
+  String get kEvProfileSignalBatteryTemp => 'የባትሪ ሙቀት';
+
+  @override
+  String get kEvProfileSignalHvVoltage => 'ከፍተኛ ቮልቴጅ ባትሪ';
+
+  @override
+  String get kEvProfileSignalHvCurrent => 'የባትሪ ጅረት';
+
+  @override
+  String get kEvProfileYes => 'አዎ';
+
+  @override
+  String get kEvProfileNo => 'አይ';
+
+  @override
+  String get kVehicleInfoIdVin => 'የሻሲ ቁጥር (VIN)';
+
+  @override
+  String get kVehicleInfoIdCalibrationId => 'የካሊብሬሽን መለያ';
+
+  @override
+  String get kVehicleInfoIdCvn => 'የካሊብሬሽን ማረጋገጫ ቁጥር';
+
+  @override
+  String get kVehicleInfoIdEcuName => 'የECU ስም';
+
+  @override
+  String get kVehicleInfoCountryChina => 'ቻይና';
+
+  @override
+  String get kVehicleInfoCountryFrance => 'ፈረንሳይ';
+
+  @override
+  String get kVehicleInfoCountryGermany => 'ጀርመን';
+
+  @override
+  String get kVehicleInfoCountryIndonesia => 'ኢንዶኔዥያ';
+
+  @override
+  String get kVehicleInfoCountryItaly => 'ጣሊያን';
+
+  @override
+  String get kVehicleInfoCountryJapan => 'ጃፓን';
+
+  @override
+  String get kVehicleInfoCountryMalaysia => 'ማሌዢያ';
+
+  @override
+  String get kVehicleInfoCountrySouthKorea => 'ደቡብ ኮሪያ';
+
+  @override
+  String get kVehicleInfoCountryThailand => 'ታይላንድ';
+
+  @override
+  String get kVehicleInfoCountryUnitedKingdom => 'ዩናይትድ ኪንግደም';
+
+  @override
+  String get kVehicleInfoCountryUnitedStates => 'ዩናይትድ ስቴትስ';
+
+  @override
+  String get kVehicleInfoDtcStored => 'የተቀመጡ ኮዶች';
+
+  @override
+  String get kVehicleInfoDtcStoredHint =>
+      'የተረጋገጡ ብልሽቶች — የሞተር ማስጠንቀቂያ መብራቱን የሚያበሩት እነዚህ ናቸው።';
+
+  @override
+  String get kVehicleInfoDtcPending => 'በመጠባበቅ ላይ ያሉ ኮዶች';
+
+  @override
+  String get kVehicleInfoDtcPendingHint =>
+      'አንድ ጊዜ የታዩ እና ገና ያልተረጋገጡ። ብልሽቱ ካልተደገመ በራሳቸው ይጠፋሉ።';
+
+  @override
+  String get kVehicleInfoDtcPermanent => 'ቋሚ ኮዶች';
+
+  @override
+  String get kVehicleInfoDtcPermanentHint =>
+      'በመመርመሪያ መሣሪያ ሊጠፉ አይችሉም — ጥገናው ሲረጋገጥ ተሽከርካሪው ራሱ ያጠፋቸዋል።';
+
+  @override
+  String get kVehicleInfoSystemPowertrain => 'ፓወርትሬን';
+
+  @override
+  String get kVehicleInfoSystemChassis => 'ሻሲ';
+
+  @override
+  String get kVehicleInfoSystemBody => 'አካል';
+
+  @override
+  String get kVehicleInfoSystemNetwork => 'ኔትወርክ';
+
+  @override
+  String get kVehicleInfoSystemUnknown => 'ያልታወቀ ሲስተም';
+
+  @override
+  String get kVehicleInfoAreaFuelAirAux => 'የነዳጅና የአየር መለኪያ፣ ረዳት የልቀት መቆጣጠሪያዎች';
+
+  @override
+  String get kVehicleInfoAreaFuelAir => 'የነዳጅና የአየር መለኪያ';
+
+  @override
+  String get kVehicleInfoAreaFuelAirInjector =>
+      'የነዳጅና የአየር መለኪያ — የኢንጀክተር ሰርኪት';
+
+  @override
+  String get kVehicleInfoAreaIgnition => 'የማስነሻ ሲስተም ወይም የእሳት አለመያዝ';
+
+  @override
+  String get kVehicleInfoAreaAuxEmission => 'ረዳት የልቀት መቆጣጠሪያዎች';
+
+  @override
+  String get kVehicleInfoAreaSpeedIdle =>
+      'የተሽከርካሪ ፍጥነት፣ የስራ ፈት መቆጣጠሪያ፣ ረዳት ግብዓቶች';
+
+  @override
+  String get kVehicleInfoAreaComputerOutput => 'የኮምፒውተር ውጤት ሰርኪት';
+
+  @override
+  String get kVehicleInfoAreaTransmission => 'ማርሽ ሳጥን';
+
+  @override
+  String get kVehicleInfoAreaTransmissionModule => 'ማርሽ ሳጥን / መቆጣጠሪያ ሞጁል';
+
+  @override
+  String get kVehicleInfoScopeGeneric => 'አጠቃላይ (SAE)';
+
+  @override
+  String get kVehicleInfoScopeMaker => 'የአምራች የራሱ';
+
+  @override
+  String get kVehicleInfoMonitorMisfire => 'የእሳት አለመያዝ';
+
+  @override
+  String get kVehicleInfoMonitorFuelSystem => 'የነዳጅ ሲስተም';
+
+  @override
+  String get kVehicleInfoMonitorComponents => 'ክፍሎች';
+
+  @override
+  String get kVehicleInfoMonitorCatalyst => 'ካታላይስት';
+
+  @override
+  String get kVehicleInfoMonitorHeatedCatalyst => 'የሚሞቅ ካታላይስት';
+
+  @override
+  String get kVehicleInfoMonitorEvap => 'የትነት ሲስተም';
+
+  @override
+  String get kVehicleInfoMonitorSecondaryAir => 'ሁለተኛ የአየር ሲስተም';
+
+  @override
+  String get kVehicleInfoMonitorAcRefrigerant => 'የA/C ማቀዝቀዣ ጋዝ';
+
+  @override
+  String get kVehicleInfoMonitorOxygenSensor => 'የኦክሲጅን ዳሳሽ';
+
+  @override
+  String get kVehicleInfoMonitorOxygenSensorHeater => 'የኦክሲጅን ዳሳሽ ማሞቂያ';
+
+  @override
+  String get kVehicleInfoMonitorEgr => 'የEGR ሲስተም';
+
+  @override
+  String get kVehicleInfoMonitorNmhcCatalyst => 'የNMHC ካታላይስት';
+
+  @override
+  String get kVehicleInfoMonitorNoxAftertreatment => 'የNOx / SCR ድህረ-ህክምና';
+
+  @override
+  String get kVehicleInfoMonitorBoostPressure => 'የቡስት ግፊት';
+
+  @override
+  String get kVehicleInfoMonitorExhaustGasSensor => 'የጭስ ጋዝ ዳሳሽ';
+
+  @override
+  String get kVehicleInfoMonitorPmFilter => 'የቅንጣት ማጣሪያ';
+
+  @override
+  String get kVehicleInfoMonitorEgrVvt => 'EGR እና VVT';
+
+  @override
+  String get kVehicleInfoProbeFirmware => 'የአዳፕተር ፈርምዌር';
+
+  @override
+  String get kVehicleInfoProbeDeviceDescription => 'የመሣሪያ መግለጫ';
+
+  @override
+  String get kVehicleInfoProbeBatteryVoltage => 'የባትሪ ቮልቴጅ (አዳፕተር)';
+
+  @override
+  String get kVehicleInfoProbeProtocol => 'ፕሮቶኮል';
+
+  @override
+  String get kVehicleInfoWriteClearDtcLabel => 'የብልሽት ኮዶችን አጽዳ';
+
+  @override
+  String get kVehicleInfoWriteClearDtcDescription =>
+      'ሞድ 04 — የተቀመጡና በመጠባበቅ ላይ ያሉ የብልሽት ኮዶችን ያጠፋል፣ የሞተር ማስጠንቀቂያ መብራቱን ያጠፋል እና የዝግጁነት መከታተያዎችን ዳግም ያስጀምራል።';
+
+  @override
+  String get kVehicleInfoWriteClearDtcWarningTitle => 'የምርመራ ብልሽት ኮዶች ይጽዱ?';
+
+  @override
+  String get kVehicleInfoWriteClearDtcWarningBody =>
+      'ይህ ወደ ተሽከርካሪዎ ECU ይጽፋል። የተቀመጡና በመጠባበቅ ላይ ያሉ የብልሽት ኮዶችን ያጠፋል፣ የሞተር ማስጠንቀቂያ መብራቱን ያጠፋል እና ሁሉንም የዝግጁነት መከታተያዎች ወደ «ዝግጁ አይደለም» ይመልሳል።\n\nዋናው ብልሽት አይጠገንም — አሁንም ካለ ኮዱ ይመለሳል። ማጽዳቱ የልቀት ዝግጁነት መረጃንም ያጠፋል፣ ስለዚህ ተሽከርካሪው ሙሉ የማሽከርከር ዑደት እስኪያጠናቅቅ ድረስ ምርመራ ሊወድቅ ይችላል።\n\nይህን የሚያደርጉት ሞተሩ ጠፍቶ ተሽከርካሪው ቆሞ ሲሆን ብቻ ነው።';
+
+  @override
+  String get kVehicleInfoWriteClearDtcConfirmLabel => 'ኮዶችን አጽዳ';
+
+  @override
+  String get kVehicleInfoWriteSetProtocolLabel => 'የCAN ፕሮቶኮል አዘጋጅ';
+
+  @override
+  String get kVehicleInfoWriteSetProtocolDescription =>
+      'አዳፕተሩን በራሱ ከማግኘት ይልቅ በአንድ የተወሰነ OBD-II ፕሮቶኮል ላይ ያቆየዋል። ተሽከርካሪው የተሳሳተውን ሲመርጥ ይጠቅማል።';
+
+  @override
+  String get kVehicleInfoWriteSetProtocolWarningTitle => 'የአዳፕተሩ ፕሮቶኮል ይቀየር?';
+
+  @override
+  String get kVehicleInfoWriteSetProtocolWarningBody =>
+      'ይህ አንባቢውን እንጂ ተሽከርካሪውን አያዋቅርም። እንደገና ሲደራደር የቀጥታ ግንኙነቱ ይቋረጣል፣ እና ተሽከርካሪዎ የማይናገረውን ፕሮቶኮል መምረጥ ወደ አውቶማቲክ እስኪመልሱት ድረስ ምንም መረጃ አይኖርም ማለት ነው።';
+
+  @override
+  String get kVehicleInfoWriteSetProtocolConfirmLabel => 'ፕሮቶኮል አዘጋጅ';
+
+  @override
+  String get kVehicleInfoWriteResetAdapterLabel => 'አንባቢውን ዳግም አስጀምር';
+
+  @override
+  String get kVehicleInfoWriteResetAdapterDescription =>
+      'ATZ ይልካል — ተነቅሎ እንደገና እንደተሰካ ሙሉ የአዳፕተር ዳግም ማስጀመር። ተሽከርካሪውን አይነካም።';
+
+  @override
+  String get kVehicleInfoWriteResetAdapterWarningTitle => 'አንባቢው ዳግም ይጀመር?';
+
+  @override
+  String get kVehicleInfoWriteResetAdapterWarningBody =>
+      'አዳፕተሩ እንደገና ይጀምራል እና ግንኙነቱ ይቋረጣል። ወደ ተሽከርካሪው ምንም አይጻፍም። መተግበሪያው ከዚያ በኋላ እንደገና ይገናኛል፣ ይህም ጥቂት ሰከንዶችን ይወስዳል።';
+
+  @override
+  String get kVehicleInfoWriteResetAdapterConfirmLabel => 'አንባቢውን ዳግም አስጀምር';
+
+  @override
+  String get kVehicleInfoWriteRawCommandLabel => 'ጥሬ ትዕዛዝ ላክ';
+
+  @override
+  String get kVehicleInfoWriteRawCommandDescription =>
+      'በአንባቢው በኩል ትዕዛዝ ይልካል፦ የAT ትዕዛዞች ወደ አንባቢው ራሱ፣ የOBD-II አገልግሎት ትዕዛዞች ወደ መኪናው ECUዎች ይሄዳሉ። የማይተባበር አንባቢን ለመመርመር ወይም አስቀድመው ለሚያውቋቸው የተሽከርካሪ ልዩ ትዕዛዞች።';
+
+  @override
+  String get kVehicleInfoWriteRawCommandWarningTitle => 'ጥሬ ትዕዛዝ ይላክ?';
+
+  @override
+  String get kVehicleInfoWriteRawCommandWarningBody =>
+      'ጥሬ ትዕዛዞች ወደ አዳፕተሩ ይተላለፋሉ፣ የOBD-II አገልግሎት ትዕዛዞችም ሳይፈተሹ ወደ ተሽከርካሪዎ ECUዎች ይተላለፋሉ።\n\nበስህተት የተጻፈ ትዕዛዝ ብዙውን ጊዜ ጉዳት የለውም — አዳፕተሩ «?» ብሎ ይመልሳል — ነገር ግን የመጻፊያ አገልግሎቶች (04፣ 08፣ 2F፣ 31፣ 3E እና የአምራች ልዩ ክልሎች) ተሽከርካሪው እንዴት እንደሚሰራ ሊቀይሩ፣ መመለስ የማይችሉትን መረጃ ሊያጠፉ፣ ወይም ኃይሉ ተቋርጦ እስኪመለስ ድረስ ሞጁልን በምርመራ ሁኔታ ሊተዉ ይችላሉ።\n\nየሚረዷቸውን ትዕዛዞች ብቻ ይላኩ፣ ተሽከርካሪው ቆሞ።';
+
+  @override
+  String get kVehicleInfoWriteRawCommandConfirmLabel => 'ትዕዛዝ ላክ';
+
+  @override
+  String get kVehicleInfoWriteNeedReader => 'መጀመሪያ የOBD-II አንባቢውን ያገናኙ።';
+
+  @override
+  String get kVehicleInfoWriteDemo =>
+      'የማሳያ ሁነታ ምናባዊ መረጃ ነው — ወደ ተሽከርካሪ ምንም ሊጻፍ አይችልም።';
+
+  @override
+  String get kVehicleInfoWriteStopFirst => 'ከመጻፍዎ በፊት ተሽከርካሪውን ያቁሙ።';
+
+  @override
+  String get kVehicleInfoWriteNoMode04 =>
+      'ይህ ተሽከርካሪ ሞድ 04 (ኮዶችን ማጽዳት) እንደሚደገፍ አላሳወቀም።';
+
+  @override
+  String get kVehicleInfoRawEnter => 'ትዕዛዝ ያስገቡ።';
+
+  @override
+  String get kVehicleInfoRawTooLong => 'ትዕዛዞች ቢበዛ 24 ቁምፊዎች ናቸው።';
+
+  @override
+  String get kVehicleInfoRawChars =>
+      'በELM327 ትዕዛዝ ውስጥ ፊደላት፣ አሃዞች እና @ ብቻ ይፈቀዳሉ።';
+
+  @override
+  String get kVehicleInfoRawWholeBytes =>
+      'የOBD-II ጥያቄ ሙሉ ባይቶች ነው — ጥንድ ቁጥር ያላቸው hex አሃዞችን ይጠቀሙ።';
+
+  @override
+  String get kVehicleInfoRawHex =>
+      'የOBD-II ጥያቄ hex ነው። የአዳፕተር ትዕዛዞች በAT ይጀምራሉ።';
+
+  @override
+  String get kAiPortraitFaceMessage =>
+      'ፊትዎ በተረጋገጠው ፎቶዎ ላይ እንዳለ ይቆያል። በምትኩ ስለ ልብስ፣ ዳራ ወይም አቀማመጥ ይጠይቁ።';
+
+  @override
+  String kAiPortraitCommentTooLong(String max) {
+    return 'አስተያየትዎ ከ$max ቁምፊዎች በታች ይሁን።';
+  }
+
+  @override
+  String get kAiPortraitBeingMadeHere => 'አዲሱ ምስልዎ እየተሰራ ነው። ዝግጁ ሲሆን እዚህ ይታያል።';
+
+  @override
+  String get kAiPortraitFaceChanged =>
+      'አዲሱ ምስል ፊትዎን እንዳለ አላቆየም፣ ስለዚህ ምስልዎ እንዳለ ይቆያል።';
+
+  @override
+  String get kAiPortraitFailed => 'አዲሱን ምስል መስራት አልተቻለም። ቆይተው እንደገና ይሞክሩ።';
+
+  @override
+  String kAiPortraitAskAgainWhen(String when) {
+    return 'አዲስ ምስል እንደገና $when መጠየቅ ይችላሉ።';
+  }
+
+  @override
+  String kAiPortraitInHour(String count) {
+    return 'በ$count ሰዓት ውስጥ';
+  }
+
+  @override
+  String kAiPortraitInHours(String count) {
+    return 'በ$count ሰዓታት ውስጥ';
+  }
+
+  @override
+  String get kAiPortraitInAMinute => 'በአንድ ደቂቃ ውስጥ';
+
+  @override
+  String kAiPortraitInMinutes(String count) {
+    return 'በ$count ደቂቃዎች ውስጥ';
+  }
+
+  @override
+  String get kAiPortraitOncePerDay => 'አዲስ ምስል በየ24 ሰዓቱ አንድ ጊዜ መጠየቅ ይችላሉ።';
+
+  @override
+  String kAiPortraitWaitTryAgain(String when) {
+    return 'አዲስ ምስል በየ24 ሰዓቱ አንድ ጊዜ መጠየቅ ይችላሉ። $when እንደገና ይሞክሩ።';
+  }
+
+  @override
+  String get kAiPortraitBusy => 'አዲሱ ምስልዎ እየተሰራ ነው። ዝግጁ ሲሆን በመገለጫዎ ላይ ይታያል።';
+
+  @override
+  String get kAiPortraitNotReady => 'ምስልዎ የሚሰራው የማንነት ማረጋገጫዎ ሲጸድቅ ነው።';
+
+  @override
+  String get kAiPortraitOff => 'አዲስ ምስሎች አሁን አይገኙም።';
+
+  @override
+  String get kCityToCitySeatsParcelSmall => 'ትንሽ';
+
+  @override
+  String get kCityToCitySeatsParcelMedium => 'መካከለኛ';
+
+  @override
+  String get kCityToCitySeatsParcelLarge => 'ትልቅ';
+
+  @override
+  String get kCityToCitySeatsParcelSmallHint => 'ጭን ላይ የሚይዝ፦ ፖስታ ወይም የጫማ ሳጥን';
+
+  @override
+  String get kCityToCitySeatsParcelMediumHint => 'የካቢን ቦርሳ';
+
+  @override
+  String get kCityToCitySeatsParcelLargeHint => 'ሻንጣ';
+
+  @override
+  String kCityToCitySeatsMinutes(String minutes) {
+    return '$minutes ደቂቃ';
+  }
+
+  @override
+  String kCityToCitySeatsHours(String hours) {
+    return '$hours ሰ';
+  }
+
+  @override
+  String kCityToCitySeatsHoursMinutes(String hours, String minutes) {
+    return '$hours ሰ $minutes ደቂቃ';
+  }
+
+  @override
+  String get kCityToCitySeatsFixedPrice => 'ይህ መስመር ቋሚ የመቀመጫ ዋጋ አለው።';
+
+  @override
+  String kCityToCitySeatsAtLeast(String amount) {
+    return 'አንድ መቀመጫ ቢያንስ $amount ነው።';
+  }
+
+  @override
+  String kCityToCitySeatsAtMost(String amount) {
+    return 'አንድ መቀመጫ ቢበዛ $amount ነው።';
+  }
+
+  @override
+  String get kCityToCitySeatsHintFixed => 'ለዚህ መስመር በGET.ride የተወሰነ';
+
+  @override
+  String get kCityToCitySeatsHintFree => 'ማንኛውም ዋጋ፤ ተሳፋሪዎች ከማስያዛቸው በፊት ያዩታል';
+
+  @override
+  String kCityToCitySeatsHintRange(String low, String high) {
+    return 'በአንድ መቀመጫ ከ$low እስከ $high ይፈቀዳል (የአስተዳዳሪው ክልል)';
+  }
+
+  @override
+  String kCityToCitySeatsDoorLine(String km, String perKm) {
+    return 'በ$km ኪሜ ውስጥ የበር መሳፈሪያ (+ በኪሜ $perKm)';
+  }
+
+  @override
+  String get kCityToCitySeatsOnce => 'አንድ ጊዜ';
+
+  @override
+  String get kCityToCitySeatsEveryDay => 'በየቀኑ';
+
+  @override
+  String get kCityToCitySeatsWeekdays => 'የሥራ ቀናት';
+
+  @override
+  String get kCityToCitySeatsEveryWeek => 'በየሳምንቱ';
+
+  @override
+  String get kCityToCitySeatsRepeatEveryDay => 'በየቀኑ ድገም';
+
+  @override
+  String get kCityToCitySeatsRepeatWeekdays => 'በሥራ ቀናት ድገም';
+
+  @override
+  String kCityToCitySeatsRepeatEveryWeekday(String weekday) {
+    return 'በየ$weekday ድገም';
+  }
+
+  @override
+  String kCityToCitySeatsEveryWeekday(String weekday) {
+    return 'በየ$weekday';
+  }
+
+  @override
+  String get kCityToCitySeatsOnlyApproved => 'ጉዞ መለጠፍ የሚችሉት የጸደቁ ሹፌሮች ብቻ ናቸው።';
+
+  @override
+  String get kCityToCitySeatsNotOffered => 'በመቀመጫ የሚደረጉ ጉዞዎች ከዚህ ገና አይሰጡም።';
+
+  @override
+  String get kCityToCitySeatsCantTakeRoute => 'ይህን መስመር ገና መውሰድ አይችሉም።';
+
+  @override
+  String kCityToCitySeatsEarnLine(String seats, String price, String total) {
+    return '$seats x $price = $total';
+  }
+
+  @override
+  String get kCityToCitySeatsCommissionOff =>
+      'የCity to City ኮሚሽን ተሳፋሪዎች ከሚከፍሉት ላይ ይቀነሳል።';
+
+  @override
+  String kCityToCitySeatsYouKeep(String amount, String pct) {
+    return 'ከ$pct% የCity to City ኮሚሽን በኋላ $amount ይቀርልዎታል።';
+  }
+
+  @override
+  String kCityToCitySeatsPostOne(String seats) {
+    return 'ጉዞ በ$seats መቀመጫ ለጥፍ';
+  }
+
+  @override
+  String kCityToCitySeatsPostMany(String seats) {
+    return 'ጉዞ በ$seats መቀመጫዎች ለጥፍ';
+  }
+
+  @override
+  String kCityToCitySeatsPostTrips(String button, String trips) {
+    return '$button ($trips ጉዞዎች)';
+  }
+
+  @override
+  String get kCityToCitySeatsStatusPosted => 'ተለጥፏል';
+
+  @override
+  String get kCityToCitySeatsStatusOnTrip => 'በጉዞ ላይ';
+
+  @override
+  String get kCityToCitySeatsStatusDone => 'ተጠናቋል';
+
+  @override
+  String get kCityToCitySeatsStatusCancelled => 'ተሰርዟል';
+
+  @override
+  String kCityToCitySeatsRoute(String from, String to) {
+    return '$from ወደ $to';
+  }
+
+  @override
+  String kCityToCitySeatsSizeParcel(String size) {
+    return '$size ጥቅል';
+  }
+
+  @override
+  String kCityToCitySeatsSeatsOne(String count) {
+    return '$count መቀመጫ';
+  }
+
+  @override
+  String kCityToCitySeatsSeatsMany(String count) {
+    return '$count መቀመጫዎች';
+  }
+
+  @override
+  String kCityToCitySeatsDoorPickup(String clock, String place) {
+    return '$clockበር፦ $place';
+  }
+
+  @override
+  String kCityToCitySeatsDoorPickupKm(String clock, String place, String km) {
+    return '$clockበር፦ $place፣ $km ኪሜ ርቀት';
+  }
+
+  @override
+  String kCityToCitySeatsPayCash(String amount) {
+    return '$amount፣ በጥሬ ገንዘብ';
+  }
+
+  @override
+  String kCityToCitySeatsPayPaidInApp(String amount) {
+    return '$amount፣ በመተግበሪያ ተከፍሏል';
+  }
+
+  @override
+  String kCityToCitySeatsPayRefunded(String amount) {
+    return '$amount፣ ተመላሽ ሆኗል';
+  }
+
+  @override
+  String kCityToCitySeatsPayAfterTrip(String amount) {
+    return '$amount፣ ከጉዞው በኋላ በመተግበሪያ';
+  }
+
+  @override
+  String get kCityToCitySeatsNameEach => 'እያንዳንዱን ተሳፋሪ ይሰይሙ፣ በአንድ መቀመጫ አንድ።';
+
+  @override
+  String get kCityToCitySeatsTagWomenOnly => 'ለሴቶች ብቻ';
+
+  @override
+  String get kCityToCitySeatsTagInstant => 'ፈጣን';
+
+  @override
+  String get kCityToCitySeatsTagDriverApproves => 'አሽከርካሪው ያጸድቃል';
+
+  @override
+  String get kCityToCitySeatsTagDoorPickup => 'የበር መሳፈሪያ';
+
+  @override
+  String get kCityToCitySeatsTagTakesParcels => 'ጥቅሎችን ይወስዳል';
+
+  @override
+  String get kCityToCitySeatsFull => 'ሞልቷል';
+
+  @override
+  String kCityToCitySeatsLeftOne(String count) {
+    return '$count መቀመጫ ቀርቷል';
+  }
+
+  @override
+  String kCityToCitySeatsLeftMany(String count) {
+    return '$count መቀመጫዎች ቀርተዋል';
+  }
+
+  @override
+  String get kCityToCitySeatsJoinInstant => 'ፈጣን፦ ሲነኩ ይያዛል';
+
+  @override
+  String kCityToCitySeatsJoinApproveOne(String hours) {
+    return 'ሹፌሩ ያጸድቃል፦ በ$hours ሰዓት ውስጥ ምላሽ ያገኛሉ';
+  }
+
+  @override
+  String kCityToCitySeatsJoinApproveMany(String hours) {
+    return 'ሹፌሩ ያጸድቃል፦ በ$hours ሰዓታት ውስጥ ምላሽ ያገኛሉ';
+  }
+
+  @override
+  String kCityToCitySeatsSendParcel(String total) {
+    return 'ጥቅል ላክ · $total';
+  }
+
+  @override
+  String kCityToCitySeatsRequestParcel(String total) {
+    return 'የጥቅል ቦታ ጠይቅ · $total';
+  }
+
+  @override
+  String kCityToCitySeatsBookOne(String seats, String total) {
+    return '$seats መቀመጫ ያዝ · $total';
+  }
+
+  @override
+  String kCityToCitySeatsBookMany(String seats, String total) {
+    return '$seats መቀመጫዎች ያዝ · $total';
+  }
+
+  @override
+  String kCityToCitySeatsRequestOne(String seats, String total) {
+    return '$seats መቀመጫ ጠይቅ · $total';
+  }
+
+  @override
+  String kCityToCitySeatsRequestMany(String seats, String total) {
+    return '$seats መቀመጫዎች ጠይቅ · $total';
+  }
+
+  @override
+  String get kCityToCitySeatsWholeCar => 'ሙሉ መኪና';
+
+  @override
+  String get kCityToCitySeatsParcel => 'ጥቅል';
+
+  @override
+  String get kCityToCitySeatsFareBack => 'የተያዘው ዋጋ ወደ እርስዎ ተመልሷል።';
+
+  @override
+  String get kCityToCitySeatsDeclined => 'ሹፌሩ ይህን ጥያቄ አልተቀበለም።';
+
+  @override
+  String get kCityToCitySeatsExpired => 'ሹፌሩ በጊዜው አልመለሰም።';
+
+  @override
+  String get kCityToCitySeatsDriverCancelled => 'ሹፌሩ ይህን ጉዞ ሰርዟል።';
+
+  @override
+  String kCityToCitySeatsDoorNote(String km, String extra) {
+    return 'የበር መሳፈሪያ · ከመስመር $km ኪሜ ርቀት · + $extra';
+  }
+
+  @override
+  String get kDocAuthenticityIdDocument => 'የመታወቂያ ሰነድ';
+
+  @override
+  String get kDocAuthenticityDriverPermit => 'የሹፌር ፈቃድ';
+
+  @override
+  String get kDocAuthenticityCompanyRegistration => 'የኩባንያ ምዝገባ (SSM)';
+
+  @override
+  String get kDocAuthenticityVehicleGrant => 'የተሽከርካሪ ባለቤትነት ሰነድ (VOC)';
+
+  @override
+  String get kDocAuthenticityAuthorisationLetter => 'የፈቃድ ደብዳቤ';
+
+  @override
+  String get kDocAuthenticityHireAgreement => 'የኪራይ ስምምነት';
+
+  @override
+  String get kDocAuthenticityVehiclePhoto => 'የተሽከርካሪ ፎቶ';
+
+  @override
+  String get kDocAuthenticityDocument => 'ሰነድ';
+
+  @override
+  String get kDocDetectPointCamera => 'ካሜራውን ወደ ሙሉ ገጹ ያዙሩ';
+
+  @override
+  String get kDocDetectMoveCloser => 'ይቅረቡ';
+
+  @override
+  String get kDocDetectMoveBack => 'ሙሉ ገጹ በክፈፉ ውስጥ እንዲገባ ወደኋላ ይሂዱ';
+
+  @override
+  String get kDocDetectKeepMiddle => 'ገጹን በክፈፉ መሃል ያቆዩ';
+
+  @override
+  String get kDocDetectHoldSteady => 'ሳይንቀሳቀሱ ይያዙ';
+
+  @override
+  String get kDocDetectPageFound => 'ገጹ ተገኝቷል። ፎቶውን ያንሱ';
+
+  @override
+  String get kDocumentTextPassport => 'ፓስፖርት';
+
+  @override
+  String get kDocumentTextLicence => 'መንጃ ፈቃድ';
+
+  @override
+  String get kDocumentTextMykadHint => 'የማሌዢያ ዜጎች።';
+
+  @override
+  String get kDocumentTextMyprHint => 'ቋሚ ነዋሪዎች (ቀይ ካርድ)።';
+
+  @override
+  String get kDocumentTextPassportHint => 'ሌሎች ሁሉ።';
+
+  @override
+  String get kDocumentTextLicenceHint => 'ፎቶዎ ያለበት መንጃ ፈቃድ።';
+
+  @override
+  String get kDocumentTextPhotoPage => 'የፎቶ ገጽ';
+
+  @override
+  String get kDocumentTextVisaPass => 'ቪዛ / የሥራ ፈቃድ';
+
+  @override
+  String get kDocumentTextFront => 'የፊት ገጽ';
+
+  @override
+  String get kDocumentTextBack => 'የኋላ ገጽ';
+
+  @override
+  String kDocumentTextDriverSt(String n) {
+    return '$nኛ ሹፌር';
+  }
+
+  @override
+  String kDocumentTextDriverNd(String n) {
+    return '$nኛ ሹፌር';
+  }
+
+  @override
+  String kDocumentTextDriverRd(String n) {
+    return '$nኛ ሹፌር';
+  }
+
+  @override
+  String kDocumentTextDriverTh(String n) {
+    return '$nኛ ሹፌር';
+  }
+
+  @override
+  String get kImageShareSavedDownloads => 'ምስሉ ወደ ማውረጃዎችዎ ተቀምጧል';
+
+  @override
+  String get kImageShareSaved => 'ምስሉ ተቀምጧል';
+
+  @override
+  String kImageShareSavedTo(String path) {
+    return 'ምስሉ በ$path ተቀምጧል';
+  }
+
+  @override
+  String get kImageShareFailed => 'ምስሉን ማስቀመጥ አልተቻለም። በምትኩ አጋራን ይሞክሩ።';
+
+  @override
+  String get kMyRideOnline => 'መስመር ላይ';
+
+  @override
+  String get kMyRideSeenLastHour => 'ባለፈው ሰዓት ታይቷል';
+
+  @override
+  String get kMyRideSeenToday => 'ዛሬ ታይቷል';
+
+  @override
+  String get kMyRideAway => 'የለም';
+
+  @override
+  String get kMyRideInvalidCode =>
+      'ያ የMy Ride ኮድ አይመስልም። ኮዶች 8 ፊደላትና ቁጥሮች ናቸው።';
+
+  @override
+  String get kMyRideNotFound => 'ያ ኮድ ያለው ሹፌር የለም። ከሹፌርዎ ጋር ያረጋግጡ።';
+
+  @override
+  String get kMyRideOwnCode => 'ያ የራስዎ ኮድ ነው።';
+
+  @override
+  String get kMyRideUnavailable => 'ይህ ሹፌር አሁን ሊታከል አይችልም።';
+
+  @override
+  String get kMyRideRateLimited =>
+      'በጣም ብዙ ኮዶች ተሞክረዋል። እባክዎ ትንሽ ቆይተው እንደገና ይሞክሩ።';
+
+  @override
+  String get kMyRideNoProfile => 'መጀመሪያ መለያዎን አዘጋጅተው ይጨርሱ።';
+
+  @override
+  String get kMyRideExpiredCode =>
+      'ይህ የGET.me ኮድ ጊዜው አልፏል። ሹፌሩን የአሁኑን ኮድ ይጠይቁ።';
+
+  @override
+  String get kMyRideWrongCode => 'ያ የሹፌር GET.me ኮድ አይደለም።';
+
+  @override
+  String get kMyRideAddFailed => 'ሹፌሩን ማከል አልተቻለም። እባክዎ እንደገና ይሞክሩ።';
+
+  @override
+  String kMyRideLimitReached(String max) {
+    return 'አስቀድመው $max ተወዳጅ ሹፌሮች አሉዎት። ሌላ ለማከል አንዱን ያስወግዱ።';
+  }
+
+  @override
+  String get kMygigDeliverySmall => 'ትንሽ';
+
+  @override
+  String get kMygigDeliveryMedium => 'መካከለኛ';
+
+  @override
+  String get kMygigDeliveryLarge => 'ትልቅ';
+
+  @override
+  String get kMygigDeliveryBulky => 'ግዙፍ';
+
+  @override
+  String get kMygigDeliverySmallHint => 'ፖስታ ወይም ትንሽ ሳጥን፣ እስከ 5 ኪ.ግ';
+
+  @override
+  String get kMygigDeliveryMediumHint => 'የጫማ ሳጥን፣ እስከ 10 ኪ.ግ';
+
+  @override
+  String get kMygigDeliveryLargeHint => 'ካርቶን፣ እስከ 30 ኪ.ግ';
+
+  @override
+  String get kMygigDeliveryBulkyHint => 'የቤት ዕቃዎች፣ መሣሪያዎች፣ እስከ 300 ኪ.ግ';
+
+  @override
+  String get kMygigDeliveryMotorbike => 'ሞተር ሳይክል';
+
+  @override
+  String get kMygigDeliveryCar => 'መኪና';
+
+  @override
+  String get kMygigDeliveryVan => 'ቫን';
+
+  @override
+  String get kMygigDeliveryNotOffered => 'አይሰጥም';
+
+  @override
+  String kMygigDeliveryNeedsA(String vehicle) {
+    return '$vehicle ያስፈልገዋል';
+  }
+
+  @override
+  String kMygigDeliveryNeedsAOr(String vehicles, String last) {
+    return '$vehicles ወይም $last ያስፈልገዋል';
+  }
+
+  @override
+  String get kMygigDeliveryOr => ' ወይም ';
+
+  @override
+  String kMygigDeliveryLineDelivery(String vehicle, String km) {
+    return 'ማድረስ · $vehicle · $km ኪሜ';
+  }
+
+  @override
+  String kMygigDeliveryLineDeliveryDrops(
+    String vehicle,
+    String km,
+    String drops,
+  ) {
+    return 'ማድረስ · $vehicle · $km ኪሜ · $drops ማውረጃዎች';
+  }
+
+  @override
+  String kMygigDeliveryLineSize(String size) {
+    return 'መጠን · $size';
+  }
+
+  @override
+  String kMygigDeliveryLineWeight(String freeKg, String kg) {
+    return 'ከ$freeKg ኪ.ግ በላይ ክብደት · $kg ኪ.ግ';
+  }
+
+  @override
+  String get kMygigDeliveryLineFragile => 'ተሰባሪ ዕቃ አያያዝ';
+
+  @override
+  String kMygigDeliveryLineExtraDrops(String count) {
+    return 'ተጨማሪ ማውረጃዎች · $count';
+  }
+
+  @override
+  String get kMygigDeliveryLineCover => 'ዋስትና';
+
+  @override
+  String kMygigDeliveryLineCoverAbove(String pct, String amount) {
+    return 'ዋስትና · ከ$amount በላይ $pct%';
+  }
+
+  @override
+  String get kMygigDeliveryLineRounded => 'ወደ ላይ ተጠጋግቷል';
+
+  @override
+  String get kMygigDeliveryChooseWhat => 'የሚላከውን ይምረጡ።';
+
+  @override
+  String get kMygigDeliveryTakePhoto => 'የዕቃውን ፎቶ ያንሱ።';
+
+  @override
+  String get kMygigDeliveryNoProhibited =>
+      'ላኪው የተከለከሉ ዕቃዎች አለመኖራቸውን ማረጋገጥ አለበት።';
+
+  @override
+  String get kMygigDeliverySenderPhone => 'የላኪውን ስልክ ያስገቡ።';
+
+  @override
+  String get kMygigDeliveryFinishSenderPhone => 'የላኪውን ስልክ ቁጥር ያጠናቅቁ ወይም ያጽዱት።';
+
+  @override
+  String get kMygigDeliveryBlockedNumber => 'ይህን ቁጥር አግደዋል።';
+
+  @override
+  String get kMygigDeliveryNoRecipientPays =>
+      'ተቀባይ የሚከፍልበትን አይቀበሉም (የማድረስ ቅንብሮች)።';
+
+  @override
+  String get kMygigDeliveryRecipientPaysOff => 'get.ride ተቀባይ የሚከፍልበትን አጥፍቷል።';
+
+  @override
+  String get kMygigDeliveryBusinessPays => 'የንግድ መለያ ለማድረሱ ራሱ ይከፍላል።';
+
+  @override
+  String get kMygigDeliveryNoCod => 'በማድረስ ጊዜ ክፍያ አይቀበሉም (የማድረስ ቅንብሮች)።';
+
+  @override
+  String get kMygigDeliveryCodOff => 'get.ride እዚህ በማድረስ ጊዜ ክፍያን አጥፍቷል።';
+
+  @override
+  String get kMygigDeliveryWorkingOut => 'ዋጋውን በማስላት ላይ…';
+
+  @override
+  String get kMygigDeliveryCodAmount =>
+      'የሚሰበሰበውን መጠን ያስገቡ፣ ወይም በማድረስ ጊዜ ክፍያን ያጥፉ።';
+
+  @override
+  String get kMygigDeliveryDepositPhone =>
+      'በመተግበሪያ ክፍያ የሌለው ላኪ በሊንክ ተመላሽ የሚሆን ማስያዣ ይከፍላል፦ ስልካቸውን ያስገቡ።';
+
+  @override
+  String get kMygigDeliveryChooseWay => 'ላኪው እንዴት እንደሚቀበል ይምረጡ።';
+
+  @override
+  String get kMygigDeliveryCheckSeal =>
+      'ዕቃው እንደሚዛመድ ያረጋግጡ እና መጀመሪያ የማኅተም ኮዱን በላዩ ላይ ይጻፉ።';
+
+  @override
+  String get kMygigDeliveryCollectFirst => 'መጀመሪያ ክፍያውን ይሰብስቡ።';
+
+  @override
+  String get kMygigDeliveryHandoverPhoto => 'የርክክብ ፎቶውን ያንሱ።';
+
+  @override
+  String get kMygigDeliveryCodeOrPhoto =>
+      'የማድረሻ ኮዱን ያስገቡ፣ ወይም በፎቶ ለሌላ ሰው ያስረክቡ።';
+
+  @override
+  String get kMygigDeliveryEnterCode => 'የማድረሻ ኮዱን ያስገቡ።';
+
+  @override
+  String kMygigDeliveryNoType(String type) {
+    return '$type አይቀበሉም (የማድረስ ቅንብሮች)።';
+  }
+
+  @override
+  String kMygigDeliveryCantCarry(String vehicle) {
+    return 'የእርስዎ $vehicle ይህን መጠን መሸከም አይችልም።';
+  }
+
+  @override
+  String kMygigDeliveryTooHeavy(String vehicle, String kg) {
+    return 'ለእርስዎ $vehicle በጣም ከባድ ነው (እስከ $kg ኪ.ግ)።';
+  }
+
+  @override
+  String kMygigDeliveryValueOver(String amount) {
+    return 'የተገለጸው ዋጋ ከ$amount ገደብ በላይ ነው።';
+  }
+
+  @override
+  String get kMygigDeliverySenderNameNotRegistered =>
+      'የላኪውን ስም ያስገቡ፦ ይህ ቁጥር አልተመዘገበም።';
+
+  @override
+  String get kMygigDeliverySenderName => 'የላኪውን ስም ያስገቡ።';
+
+  @override
+  String kMygigDeliveryChooseDrop(String n) {
+    return 'ማውረጃ$n ይምረጡ።';
+  }
+
+  @override
+  String kMygigDeliveryRecipientPhone(String n) {
+    return 'ለማውረጃ$n የተቀባዩን ስልክ ያስገቡ።';
+  }
+
+  @override
+  String kMygigDeliveryBlockedDrop(String n) {
+    return 'የማውረጃ$nን ቁጥር አግደዋል።';
+  }
+
+  @override
+  String kMygigDeliveryRecipientName(String n) {
+    return 'ለማውረጃ$n የተቀባዩን ስም ያስገቡ።';
+  }
+
+  @override
+  String get kMygigDeliveryCodRegistered =>
+      'በማድረስ ጊዜ ክፍያ የተመዘገበ ላኪ ይፈልጋል፦ ገንዘቡ ወደ GET.walletቸው ይሄዳል። መተግበሪያው ለሌለው ሰው ምንም ሊከፈል አይችልም።';
+
+  @override
+  String kMygigDeliveryCodMax(String amount) {
+    return 'በማድረስ ጊዜ ክፍያ እስከ $amount ነው።';
+  }
+
+  @override
+  String kMygigDeliveryDeposit(
+    String total,
+    String ret,
+    String waitMin,
+    String wait,
+    String fee,
+  ) {
+    return 'በኋላ የሚከፈልበት የመተግበሪያ መለያ ስለሌለ፣ ላኪው ሲቀበል $total ተመላሽ የሚሆን ማስያዣ በሊንክ ይከፈላል፦ መመለስ እስከ $ret፣ እስከ $waitMin ደቂቃ መጠበቅ $wait፣ እና ተመላሽ የማይሆን የ$fee የዋስትና ክፍያ። ቀሪው ሳያስፈልግ ሲቀር ተመላሽ ይደረጋል።';
+  }
+
+  @override
+  String kMygigDeliveryDepositFare(
+    String total,
+    String ret,
+    String waitMin,
+    String wait,
+    String fare,
+    String fee,
+  ) {
+    return 'በኋላ የሚከፈልበት የመተግበሪያ መለያ ስለሌለ፣ ላኪው ሲቀበል $total ተመላሽ የሚሆን ማስያዣ በሊንክ ይከፈላል፦ መመለስ እስከ $ret፣ እስከ $waitMin ደቂቃ መጠበቅ $wait፣ ተቀባዩ ካልከፈለ የማድረሻ ዋጋ $fare፣ እና ተመላሽ የማይሆን የ$fee የዋስትና ክፍያ። ቀሪው ሳያስፈልግ ሲቀር ተመላሽ ይደረጋል።';
+  }
+
+  @override
+  String kMygigDeliveryFailed(String most) {
+    return 'ማንም ከሌለ ወይም ካልተቀበለ፦ ቢበዛ $most ይከፍላሉ።';
+  }
+
+  @override
+  String kMygigDeliveryFailedDeposit(String most, String deposit) {
+    return 'ማንም ከሌለ ወይም ካልተቀበለ፦ ቢበዛ $most ይከፍላሉ፣ አሁን ከሚከፈለውና ሲደርስ ተመላሽ ከሚሆነው የ$deposit ማስያዣ።';
+  }
+
+  @override
+  String kMygigDeliveryFailedInApp(String most, String payName) {
+    return 'ማንም ከሌለ ወይም ካልተቀበለ፦ ቢበዛ $most ይከፍላሉ፣ ከ$payName ይህ ከተከሰተ ብቻ።';
+  }
+
+  @override
+  String get kMygigDeliveryAskedRecipientThey =>
+      'ተቀባዩ እንዲመለስ ከጠየቀ፦ የመመለሻ ዋጋውን መጀመሪያ እነሱ ይከፍላሉ። ማንኛውንም መመለስ እንዲያረጋግጡ ይጠየቃሉ።';
+
+  @override
+  String get kMygigDeliveryAskedRecipientYou =>
+      'ተቀባዩ እንዲመለስ ከጠየቀ፦ የመመለሻ ዋጋውን መጀመሪያ እርስዎ ይከፍላሉ። ማንኛውንም መመለስ እንዲያረጋግጡ ይጠየቃሉ።';
+
+  @override
+  String get kMygigDeliveryAskedARecipientThey =>
+      'አንድ ተቀባይ እንዲመለስ ከጠየቀ፦ የመመለሻ ዋጋውን መጀመሪያ እነሱ ይከፍላሉ። ማንኛውንም መመለስ እንዲያረጋግጡ ይጠየቃሉ።';
+
+  @override
+  String get kMygigDeliveryAskedARecipientYou =>
+      'አንድ ተቀባይ እንዲመለስ ከጠየቀ፦ የመመለሻ ዋጋውን መጀመሪያ እርስዎ ይከፍላሉ። ማንኛውንም መመለስ እንዲያረጋግጡ ይጠየቃሉ።';
+
+  @override
+  String kMygigDeliveryAcceptPay(String amount) {
+    return 'ተቀበል እና $amount ክፈል';
+  }
+
+  @override
+  String kMygigDeliveryAccept(String amount) {
+    return 'ተቀበል · $amount';
+  }
+
+  @override
+  String get kMygigDeliveryCodeGiven => 'የማድረሻ ኮድ ተሰጥቷል';
+
+  @override
+  String get kMygigDeliveryHandedRecipient => 'ለተቀባዩ በፎቶ ተሰጥቷል';
+
+  @override
+  String kMygigDeliveryHandedTo(String name) {
+    return 'ለ$name በፎቶ ተሰጥቷል';
+  }
+
+  @override
+  String kMygigDeliveryReturnFee(String amount) {
+    return 'የመመለሻ ክፍያ $amount';
+  }
+
+  @override
+  String kMygigDeliveryChargedTo(String payName) {
+    return 'ሲመለስ ከ$payName ይከፈላል';
+  }
+
+  @override
+  String get kMygigDeliveryFromReturnDeposit => 'ከላኪው የመመለሻ ማስያዣ';
+
+  @override
+  String kMygigDeliveryPays(String name, String amount) {
+    return '$name $amount ይከፍላል';
+  }
+
+  @override
+  String get kMygigDeliveryPaidAcknowledged => 'ተከፍሏል እና ተረጋግጧል';
+
+  @override
+  String get kMygigDeliveryWaitingAcceptPay => 'እንዲቀበሉና እንዲከፍሉ በመጠበቅ ላይ';
+
+  @override
+  String kMygigDeliveryPaysByLink(String name, String amount) {
+    return '$name $amount በሊንክ ይከፍላል';
+  }
+
+  @override
+  String get kMygigDeliveryPaidOnLink => 'በሊንኩ ተከፍሏል';
+
+  @override
+  String get kMygigDeliveryWaitingPayment => 'ክፍያውን በመጠበቅ ላይ';
+
+  @override
+  String kMygigDeliveryPaysInCash(String name, String amount) {
+    return '$name $amount በጥሬ ገንዘብ ይከፍላል';
+  }
+
+  @override
+  String get kMygigDeliveryYouConfirmed => 'አረጋግጠዋል';
+
+  @override
+  String get kMygigDeliveryConfirmWhenHave => 'ሲደርስዎ ያረጋግጡ';
+
+  @override
+  String kMygigDeliveryConfirmedOnLink(String name) {
+    return '$name በሊንኩ አረጋግጧል';
+  }
+
+  @override
+  String kMygigDeliveryWaitingConfirmLink(String name) {
+    return '$name በሊንኩ እስኪያረጋግጥ በመጠበቅ ላይ';
+  }
+
+  @override
+  String get kMygigDeliveryPhotoNow => 'አሁን የዕቃው ፎቶ';
+
+  @override
+  String get kMygigDeliverySavedWithReturn => 'ከመመለሻው ጋር ተቀምጧል';
+
+  @override
+  String get kMygigDeliveryShowsCondition => 'ከመመለሱ በፊት ያለበትን ሁኔታ ያሳያል';
+
+  @override
+  String kMygigDeliveryAcknowledges(String name) {
+    return '$name ያረጋግጣል';
+  }
+
+  @override
+  String get kMygigDeliveryKnowsComing => 'እንደሚመጣ ያውቃሉ እና የመመለሻ ኮዱ አላቸው';
+
+  @override
+  String get kMygigDeliveryAskedInApp => 'በመተግበሪያቸው ተጠይቋል';
+
+  @override
+  String get kMygigDeliveryAskedOnLink => 'በWhatsApp / SMS ሊንክ ተጠይቋል';
+
+  @override
+  String get kMygigDeliveryTakePhotoFirst => 'መጀመሪያ የዕቃውን ፎቶ ያንሱ።';
+
+  @override
+  String kMygigDeliveryTakePhotosFirst(String count) {
+    return 'መጀመሪያ የዕቃውን $count ፎቶዎች ያንሱ።';
+  }
+
+  @override
+  String kMygigDeliverySenderPaysLinkFirst(String amount) {
+    return 'ላኪው መጀመሪያ $amount በሊንክ ይከፍላል።';
+  }
+
+  @override
+  String kMygigDeliveryCollectCashFirst(String amount) {
+    return 'መጀመሪያ ከላኪው $amount በጥሬ ገንዘብ ይሰብስቡ።';
+  }
+
+  @override
+  String kMygigDeliveryWaitRecipient(String min, String name) {
+    return 'ከ$min ደቂቃ በኋላ መጠበቅ፦ $name በሚከፍለው ላይ ይጨመራል።';
+  }
+
+  @override
+  String kMygigDeliveryWaitInApp(String min, String payName) {
+    return 'ከ$min ደቂቃ በኋላ መጠበቅ፦ ከ$payName ይከፈላል።';
+  }
+
+  @override
+  String kMygigDeliveryWaitDeposit(String min) {
+    return 'ከ$min ደቂቃ በኋላ መጠበቅ፦ ከላኪው ማስያዣ ይከፈላል። ሲያልቅ መመለስ ይጀምሩ፦ ያለክፍያ በመጠበቅ በፍጹም አይቀሩም።';
+  }
+
+  @override
+  String kMygigDeliveryWaitDepositLeft(String min, String left) {
+    return 'ከ$min ደቂቃ በኋላ መጠበቅ፦ ከላኪው ማስያዣ ይከፈላል ($left ቀርቷል)። ሲያልቅ መመለስ ይጀምሩ፦ ያለክፍያ በመጠበቅ በፍጹም አይቀሩም።';
+  }
+
+  @override
+  String get kPartnerRemoteActionGoOnline => 'ድጋፍ መስመር ላይ እንዲገቡ ጠይቋል';
+
+  @override
+  String get kPartnerRemoteActionGoOffline => 'ድጋፍ ከመስመር እንዲወጡ ጠይቋል';
+
+  @override
+  String get kPartnerRemoteActionUseVehicle => 'ድጋፍ ተሽከርካሪ እንዲጠቀሙ ጠይቋል';
+
+  @override
+  String get kPartnerRemoteActionHandBack => 'ድጋፍ ተሽከርካሪዎን እንዲመልሱ ጠይቋል';
+
+  @override
+  String get kPartnerStatusActive => 'ንቁ';
+
+  @override
+  String get kPartnerStatusBlockedTitle => 'መለያው ታግዷል';
+
+  @override
+  String get kPartnerStatusBlockedMessage =>
+      'የአጋር መለያዎ ታግዷል፣ ስለዚህ ሥራዎችን መውሰድ አይችሉም። ስህተት ነው ብለው ካሰቡ ድጋፍን ያግኙ።';
+
+  @override
+  String get kPartnerStatusRejectedTitle => 'ማመልከቻው አልጸደቀም';
+
+  @override
+  String get kPartnerStatusRejectedMessage =>
+      'አስተዳዳሪ ማመልከቻዎን ማጽደቅ አልቻለም። የጠቆሙትን ያስተካክሉ፣ ከዚያ ለግምገማ መልሰው ይላኩ።';
+
+  @override
+  String get kPartnerStatusChangesTitle => 'ማስተካከያዎች ያስፈልጋሉ';
+
+  @override
+  String get kPartnerStatusChangesMessage =>
+      'አስተዳዳሪ ማመልከቻዎን ፈትሿል። ምክንያቱን ለማየትና ለማስተካከል ከታች ምልክት የተደረገበትን መስመር ይንኩ።';
+
+  @override
+  String get kPartnerStatusIncompleteTitle => 'የአጋር ማመልከቻዎን ያጠናቅቁ';
+
+  @override
+  String get kPartnerStatusIncompleteMessage =>
+      'አስተዳዳሪ መለያዎን ከመገምገሙ በፊት ጥቂት ደረጃዎች አሁንም ይቀራሉ።';
+
+  @override
+  String get kPartnerStatusDocsTitle => 'ሰነዶች ያስፈልጋሉ';
+
+  @override
+  String get kPartnerStatusDocsMessage =>
+      'አስተዳዳሪ መለያዎን ከማጽደቁ በፊት አንዳንድ ሰነዶችዎ እንዲዘመኑ ይፈልጋል። ሰነዶችዎን ይፈትሹ እና ውድቅ የተደረጉትን ወይም ጊዜያቸው ያለፈባቸውን ይስቀሉ።';
+
+  @override
+  String get kPartnerStatusWaitingTitle => 'ማጽደቅን በመጠበቅ ላይ';
+
+  @override
+  String get kPartnerStatusWaitingMessage =>
+      'ማመልከቻዎ ለግምገማ ከአስተዳዳሪ ጋር ነው። መለያዎ ሲጸድቅ እዚህ ሥራዎችን መውሰድ ይችላሉ።';
+
+  @override
+  String get kPartnerStatusResubmittedMessage =>
+      'ማመልከቻዎን ለግምገማ መልሰው ልከዋል። አስተዳዳሪ ሲያጸድቀው እዚህ ሥራዎችን መውሰድ ይችላሉ።';
+
+  @override
+  String get kPermissionAskLocationOffPhone => 'በዚህ ስልክ ላይ አካባቢ ጠፍቷል';
+
+  @override
+  String get kPermissionAskLocationOffTitle => 'ለGET.ride አካባቢ ጠፍቷል';
+
+  @override
+  String get kPermissionAskNotificationsOffTitle => 'ለGET.ride ማሳወቂያዎች ጠፍተዋል';
+
+  @override
+  String get kPermissionAskServiceOff =>
+      'የስልክዎ አካባቢ ጠፍቷል፣ ስለዚህ GET.ride የመሳፈሪያ ቦታዎን ማግኘት አይችልም። የአካባቢ ቅንብሮችን ከፍተው ያብሩት።';
+
+  @override
+  String get kPermissionAskWebLocation =>
+      'አሳሽዎ ለዚህ ጣቢያ አካባቢን እያገደ ነው። ከአድራሻው አጠገብ ያለውን የመቆለፊያ ምልክት ይንኩ፣ አካባቢን ወደ ፍቀድ ያድርጉ፣ ከዚያ ገጹን እንደገና ይጫኑ።';
+
+  @override
+  String get kPermissionAskWebNotifications =>
+      'አሳሽዎ ለዚህ ጣቢያ ማሳወቂያዎችን እያገደ ነው። ከአድራሻው አጠገብ ያለውን የመቆለፊያ ምልክት ይንኩ፣ ማሳወቂያዎችን ወደ ፍቀድ ያድርጉ፣ ከዚያ ገጹን እንደገና ይጫኑ።';
+
+  @override
+  String get kPermissionAskLocationIos =>
+      'ለGET.ride አካባቢ ጠፍቷል። ቅንብሮች > አካባቢ ይክፈቱ እና መተግበሪያውን ሲጠቀሙ ይምረጡ።';
+
+  @override
+  String get kPermissionAskLocationAndroid =>
+      'ለGET.ride አካባቢ ጠፍቷል። ቅንብሮች > ፈቃዶች > አካባቢ ይክፈቱ እና መተግበሪያውን ሲጠቀሙ ብቻ ፍቀድ ይምረጡ።';
+
+  @override
+  String get kPermissionAskNotificationsIos =>
+      'ለGET.ride ማሳወቂያዎች ጠፍተዋል። ቅንብሮች > ማሳወቂያዎች ይክፈቱ እና ማሳወቂያዎችን ፍቀድ ያብሩ።';
+
+  @override
+  String get kPermissionAskNotificationsAndroid =>
+      'ለGET.ride ማሳወቂያዎች ጠፍተዋል። ቅንብሮች > ማሳወቂያዎች ይክፈቱ እና ሁሉም የGET.ride ማሳወቂያዎች ያብሩ።';
+
+  @override
+  String get kPermissionAskHintWeb =>
+      'በአሳሽዎ ታግዷል፦ ከአድራሻው አጠገብ ያለውን የመቆለፊያ ምልክት ይጠቀሙ።';
+
+  @override
+  String get kPermissionAskHintLocation =>
+      'ቀደም ብሎ ውድቅ ተደርጓል፣ ስለዚህ ስልክዎ እንደገና አይጠይቅም። በቅንብሮች ውስጥ ይፍቀዱት።';
+
+  @override
+  String get kPermissionAskHintNotifications =>
+      'ቀደም ብሎ ውድቅ ተደርጓል፣ ስለዚህ ስልክዎ እንደገና አይጠይቅም። በቅንብሮች ውስጥ ያብሯቸው።';
+
+  @override
+  String get kPickupSlotsToday => 'ዛሬ';
+
+  @override
+  String get kPrintersNameTooLong => 'ስሙ 60 ቁምፊዎች ወይም ከዚያ በታች መሆን አለበት።';
+
+  @override
+  String get kPrintersEnterIp => 'የአታሚውን IP አድራሻ ያስገቡ።';
+
+  @override
+  String get kPrintersValidHost => 'ትክክለኛ IP አድራሻ ወይም የአስተናጋጅ ስም ያስገቡ።';
+
+  @override
+  String get kPrintersPort => 'ፖርቱ ከ1 እስከ 65535 ያለ ሙሉ ቁጥር መሆን አለበት።';
+
+  @override
+  String get kPrintersPickScan => 'አታሚውን ከፍለጋው ይምረጡ።';
+
+  @override
+  String get kPrintersPickPaired => 'አታሚውን ከተጣመሩ መሣሪያዎች ይምረጡ።';
+
+  @override
+  String get kPrintersIsReader =>
+      'ያ መሣሪያ የOBD-II አንባቢዎ ነው እንጂ አታሚ አይደለም። በምትኩ አታሚውን ይምረጡ።';
+
+  @override
+  String get kPrintersBrowser => 'አሳሽ በደረሰኝ አታሚ ማተም አይችልም። የስልክ መተግበሪያውን ይጠቀሙ።';
+
+  @override
+  String get kPrintersIphoneClassic =>
+      'iPhone የሚነጋገረው በApple MFi ከተረጋገጡ ክላሲክ የብሉቱዝ አታሚዎች ጋር ብቻ ነው። Bluetooth LE ወይም Wi-Fi አታሚ ይጠቀሙ።';
+
+  @override
+  String get kPrintersClassicAndroidOnly =>
+      'ክላሲክ የብሉቱዝ አታሚዎች ከAndroid የስልክ መተግበሪያ ይሰራሉ። እዚህ Bluetooth LE ወይም Wi-Fi አታሚ ይጠቀሙ።';
+
+  @override
+  String kPrintersNotSupported(String label) {
+    return '$label አታሚዎች አይደገፉም።';
+  }
+
+  @override
+  String get kPrintersNotBonded =>
+      'መጀመሪያ አታሚውን በAndroid የብሉቱዝ ቅንብሮች ውስጥ ያጣምሩ፣ ከዚያ እዚህ እንደገና ይምረጡት።';
+
+  @override
+  String get kPrintersBluetoothOff => 'ብሉቱዝ ጠፍቷል። ለማተም ያብሩት።';
+
+  @override
+  String get kPrintersPermission =>
+      'GET.ride ብሉቱዝ እንዲጠቀም አልተፈቀደለትም። ለዚህ መተግበሪያ በስልኩ ቅንብሮች ውስጥ «በአቅራቢያ ያሉ መሣሪያዎች»ን ይፍቀዱ።';
+
+  @override
+  String get kPrintersNoBluetooth => 'ይህ ስልክ ብሉቱዝ የለውም።';
+
+  @override
+  String kPrintersOutOfRange(String name) {
+    return '$name ጠፍቷል ወይም ከክልል ውጭ ነው። ያብሩት፣ ከዚህ ስልክ አጠገብ ያቆዩት እና ሌላ ስልክ እንዳልተገናኘ ያረጋግጡ።';
+  }
+
+  @override
+  String kPrintersDropped(String name) {
+    return 'በማተም ላይ ሳለ ከ$name ጋር ያለው ግንኙነት ተቋርጧል። አታሚውን ፈትሸው እንደገና ይሞክሩ።';
+  }
+
+  @override
+  String kPrintersCouldNotPrint(String name) {
+    return 'በ$name ማተም አልተቻለም።';
+  }
+
+  @override
+  String kPrintersCouldNotPrintWhy(String name, String message) {
+    return 'በ$name ማተም አልተቻለም፦ $message።';
+  }
+
+  @override
+  String get kServerTimeoutMessage =>
+      'ሰርቨሩ ለመመለስ በጣም እየዘገየ ነው። እባክዎ እንደገና ይሞክሩ።';
+
+  @override
+  String get kServerTimeoutUnconfirmed =>
+      'ሰርቨሩ ይህን በጊዜው አላረጋገጠም። አሁንም ተፈጽሞ ሊሆን ይችላል፣ ስለዚህ እንደገና ከመሞከርዎ በፊት የዋሌት ታሪክዎን ይፈትሹ።';
+
+  @override
+  String get kRideShareLooking => 'ሹፌር በመፈለግ ላይ';
+
+  @override
+  String get kRideShareDriverOnWay => 'ሹፌሩ ወደ መሳፈሪያ ቦታው በመንገድ ላይ ነው';
+
+  @override
+  String kRideShareNamedDriverOnWay(String driver) {
+    return '$driver ወደ መሳፈሪያ ቦታው በመንገድ ላይ ነው';
+  }
+
+  @override
+  String get kRideShareDriverArrived => 'ሹፌሩ መሳፈሪያ ቦታው ላይ ደርሷል';
+
+  @override
+  String kRideShareNamedDriverArrived(String driver) {
+    return '$driver መሳፈሪያ ቦታው ላይ ደርሷል';
+  }
+
+  @override
+  String kRideShareOnTrip(String passenger, String drop) {
+    return '$passenger ወደ $drop በመንገድ ላይ ነው';
+  }
+
+  @override
+  String kRideShareArrived(String passenger, String drop) {
+    return '$passenger $drop ደርሷል';
+  }
+
+  @override
+  String get kRideShareCancelled => 'ይህ ጉዞ ተሰርዟል';
+
+  @override
+  String get kRideShareExpired => 'ለዚህ ጉዞ ሹፌር አልተገኘም';
+
+  @override
+  String get kAccountRepositoryNotSignedIn => 'አልገቡም';
+
+  @override
+  String get kAccountRepositorySendPhotoVideo => 'ፎቶ ወይም ቪዲዮ ይላኩ።';
+
+  @override
+  String get kAccountRepositoryNothingRecorded => 'ምንም አልተቀረጸም።';
+
+  @override
+  String kVehicleScanSupported(String base) {
+    return 'የሚደገፉ መለኪያዎች $base';
+  }
+
+  @override
+  String get kVehicleScanReading => 'መለኪያዎችን በማንበብ ላይ';
+
+  @override
+  String get kVehicleScanMonitors => 'የዝግጁነት መከታተያዎች';
+
+  @override
+  String get kVehicleScanIdentity => 'የተሽከርካሪ ማንነት';
+
+  @override
+  String kAppBuildsBuild(String build) {
+    return 'ግንባታ $build';
+  }
+
+  @override
+  String get kAppBuildsLatestBuild => 'የቅርብ ጊዜ ግንባታ';
+
+  @override
+  String kAppBuildsShareText(String build, String platform, String url) {
+    return 'GET.ride $buildን ለ$platform ይጫኑ፦ $url';
+  }
+
+  @override
+  String kAppBuildsNoBuild(String platform) {
+    return 'ለ$platform ገና ምንም ግንባታ አልታተመም።';
+  }
+
+  @override
+  String get kAppBuildsIosStoreSigned =>
+      'ይህ የiPhone ግንባታ በApp Store የተፈረመ ነው፦ ሊወርድ ይችላል (ለTransporter)፣ ግን በቀጥታ ሊጫን አይችልም። TestFlight ይጠቀሙ፣ ወይም የAd Hoc ፕሮፋይል ወደ የመልቀቂያ ሂደቱ ያክሉ።';
+
+  @override
+  String get kAppBuildsIosHint =>
+      'ይህን ገጽ በiPhone ላይ በSafari ይክፈቱ እና ጫን ይንኩ። የሚጫነው በAd Hoc ፕሮፋይል በተመዘገቡ iPhoneዎች ላይ ብቻ ነው።';
+
+  @override
+  String get kAppBuildsAndroidHint =>
+      'ይህን ገጽ በAndroid ስልክ ላይ ይክፈቱ እና ጫን ይንኩ፣ ከዚያ ሲጠየቁ ከአሳሽዎ መጫንን ይፍቀዱ። ከGoogle Play የተጫነ GET.ride ካለ መጀመሪያ ያስወግዱት፦ ይህ ግንባታ በተለየ መንገድ ተፈርሟል።';
+
+  @override
+  String get kBusinessAccountsRoleAdmin => 'አስተዳዳሪ';
+
+  @override
+  String get kBusinessAccountsRoleBooker => 'ቦታ አስያዥ';
+
+  @override
+  String get kBusinessAccountsRoleRider => 'ተሳፋሪ';
+
+  @override
+  String get kBusinessAccountsRoleAdminHelp =>
+      'አባላትን፣ ደንቦችን እና ደረሰኞችን ያስተዳድራል፤ የተፈቀደውን ሁሉ ያስይዛል';
+
+  @override
+  String get kBusinessAccountsRoleBookerHelp => 'ለራሳቸው እና ለሌሎች ያስይዛሉ';
+
+  @override
+  String get kBusinessAccountsRoleRiderHelp => 'ለራሳቸው ጉዞዎችን ያስይዛሉ';
+
+  @override
+  String get kBusinessAccountsPickDifferentHours =>
+      'ለ«ከ» እና ለ«እስከ» የተለያዩ ሰዓቶችን ይምረጡ።';
+
+  @override
+  String get kBusinessAccountsNoLimit => 'ገደብ የለም';
+
+  @override
+  String kBusinessAccountsPerMonth(String amount) {
+    return '$amount / በወር';
+  }
+
+  @override
+  String kBusinessAccountsDefaultLimit(String limit) {
+    return 'ነባሪ ($limit)';
+  }
+
+  @override
+  String kBusinessAccountsAmountSoFar(String amount) {
+    return '$amount (እስካሁን)';
+  }
+
+  @override
+  String kBusinessAccountsTripsOne(String count) {
+    return '$count ጉዞ';
+  }
+
+  @override
+  String kBusinessAccountsTripsMany(String count) {
+    return '$count ጉዞዎች';
+  }
+
+  @override
+  String kBusinessAccountsDeliveriesOne(String count) {
+    return '$count ማድረስ';
+  }
+
+  @override
+  String kBusinessAccountsDeliveriesMany(String count) {
+    return '$count ማድረሶች';
+  }
+
+  @override
+  String kBusinessAccountsPrepaidWallet(String balance) {
+    return 'ቅድመ ክፍያ ዋሌት $balance';
+  }
+
+  @override
+  String kBusinessAccountsDueInDays(String days) {
+    return 'በ$days ቀናት ውስጥ የሚከፈል';
+  }
+
+  @override
+  String get kCityRideExtrasYourDriver => 'ሹፌርዎ';
+
+  @override
+  String get kCityRideExtrasAllToYourDriver => 'ሁሉም ለሹፌርዎ ይሄዳል።';
+
+  @override
+  String kCityRideExtrasAllToName(String name) {
+    return 'ሁሉም ለ$name ይሄዳል።';
+  }
+
+  @override
+  String kCityRideExtrasYourDriverGetsPct(String percent) {
+    return 'ሹፌርዎ ከዚህ $percent% ያገኛል።';
+  }
+
+  @override
+  String kCityRideExtrasNameGetsPct(String name, String percent) {
+    return '$name ከዚህ $percent% ያገኛል።';
+  }
+
+  @override
+  String kCityRideExtrasTipLaterOne(String days) {
+    return 'ለ$days ቀን ከደረሰኙ ላይ ቲፕ መስጠትም ይችላሉ።';
+  }
+
+  @override
+  String kCityRideExtrasTipLaterMany(String days) {
+    return 'ለ$days ቀናት ከደረሰኙ ላይ ቲፕ መስጠትም ይችላሉ።';
+  }
+
+  @override
+  String get kCityRideExtrasTipNoBalance =>
+      'ለዚህ ቲፕ በቂ ቀሪ ሂሳብ የለም። ይሙሉ፣ ወይም ሌላውን ቀሪ ሂሳብ ይምረጡ።';
+
+  @override
+  String get kCityRideExtrasTipExpired => 'ለዚህ ጉዞ ቲፕ የመስጫው ጊዜ አልፏል።';
+
+  @override
+  String get kCityRideExtrasTipAmount => 'ያ መጠን እዚህ እንደ ቲፕ ሊሰጥ አይችልም።';
+
+  @override
+  String get kCityRideExtrasTipOff => 'እዚህ ቲፕ አይቀበልም።';
+
+  @override
+  String get kCityRideExtrasTipOwnTrip => 'ለራስዎ ጉዞ ቲፕ መስጠት አይችሉም።';
+
+  @override
+  String get kCityRideExtrasCoinUnavailable => 'GET.coin አሁን ጥቅም ላይ ሊውል አይችልም።';
+
+  @override
+  String get kCityRideExtrasTipFailed => 'ቲፑ አልተሳካም። እባክዎ እንደገና ይሞክሩ።';
+
+  @override
+  String kCityRideExtrasWaitingRuleOne(
+    String free,
+    String perMinute,
+    String cap,
+  ) {
+    return 'መጠበቅ፦ ሹፌርዎ ከደረሰ በኋላ የመጀመሪያው $free ደቂቃ ነፃ ነው፣ ከዚያ በደቂቃ $perMinute (እስከ $cap)። የታቀዱ ጉዞዎች ከተያዘው ሰዓት ጀምሮ ይቆጠራሉ።';
+  }
+
+  @override
+  String kCityRideExtrasWaitingRuleMany(
+    String free,
+    String perMinute,
+    String cap,
+  ) {
+    return 'መጠበቅ፦ ሹፌርዎ ከደረሰ በኋላ የመጀመሪያዎቹ $free ደቂቃዎች ነፃ ናቸው፣ ከዚያ በደቂቃ $perMinute (እስከ $cap)። የታቀዱ ጉዞዎች ከተያዘው ሰዓት ጀምሮ ይቆጠራሉ።';
+  }
+
+  @override
+  String get kCityRideExtrasWaitingStartsAtBooked => 'መጠበቅ የሚጀምረው በተያዘው ሰዓት ነው';
+
+  @override
+  String get kCityRideExtrasWaitingCapped => 'የመጠበቂያ ክፍያ (ከፍተኛው)';
+
+  @override
+  String get kCityRideExtrasWaitingRunning => 'የመጠበቂያ ክፍያ እየተቆጠረ ነው';
+
+  @override
+  String get kCityRideExtrasFreeWaiting => 'ነፃ መጠበቅ';
+
+  @override
+  String kCityRideExtrasFreeLeft(String time) {
+    return '$time ነፃ ቀርቷል';
+  }
+
+  @override
+  String kCityRideExtrasWaitedNote(
+    String minutes,
+    String free,
+    String perMinute,
+    String cap,
+  ) {
+    return '$minutes ደቂቃ ጠብቀዋል። $free ደቂቃ ነፃ፣ ከዚያ በደቂቃ $perMinute፣ እስከ $cap።';
+  }
+
+  @override
+  String get kCityRideExtrasTooFarToArrive =>
+      '«ደርሻለሁ»ን ለመንካት ከመሳፈሪያ ቦታው በጣም ሩቅ ነዎት። መጀመሪያ ይቅረቡ።';
+
+  @override
+  String get kCityRideExtrasLuggageFree => 'ነፃ';
+
+  @override
+  String kCityRideExtrasLuggageFreeThen(String free, String price) {
+    return '$free ነፃ፣ ከዚያ በሻንጣ $price';
+  }
+
+  @override
+  String kCityRideExtrasLuggagePerBag(String price) {
+    return 'በሻንጣ $price';
+  }
+
+  @override
+  String kCityRideExtrasBagsOne(String count) {
+    return '$count ሻንጣ';
+  }
+
+  @override
+  String kCityRideExtrasBagsMany(String count) {
+    return '$count ሻንጣዎች';
+  }
+
+  @override
+  String get kDateOrderBoxDay => 'ቀን';
+
+  @override
+  String get kDateOrderBoxMonth => 'ወር';
+
+  @override
+  String get kDateOrderBoxYear => 'ዓመት';
+
+  @override
+  String get kDateOrderPartDay => 'ቀን';
+
+  @override
+  String get kDateOrderPartMonth => 'ወር';
+
+  @override
+  String get kDateOrderPartYear => 'ዓመት';
+
+  @override
+  String get kDateOrderJan => 'ጃንዩ';
+
+  @override
+  String get kDateOrderFeb => 'ፌብሩ';
+
+  @override
+  String get kDateOrderMar => 'ማርች';
+
+  @override
+  String get kDateOrderApr => 'ኤፕሪ';
+
+  @override
+  String get kDateOrderMayShort => 'ሜይ';
+
+  @override
+  String get kDateOrderJun => 'ጁን';
+
+  @override
+  String get kDateOrderJul => 'ጁላይ';
+
+  @override
+  String get kDateOrderAug => 'ኦገስ';
+
+  @override
+  String get kDateOrderSep => 'ሴፕቴ';
+
+  @override
+  String get kDateOrderOct => 'ኦክቶ';
+
+  @override
+  String get kDateOrderNov => 'ኖቬም';
+
+  @override
+  String get kDateOrderDec => 'ዲሴም';
+
+  @override
+  String get kDateOrderJanuary => 'ጃንዋሪ';
+
+  @override
+  String get kDateOrderFebruary => 'ፌብሩዋሪ';
+
+  @override
+  String get kDateOrderMarch => 'ማርች';
+
+  @override
+  String get kDateOrderApril => 'ኤፕሪል';
+
+  @override
+  String get kDateOrderMay => 'ሜይ';
+
+  @override
+  String get kDateOrderJune => 'ጁን';
+
+  @override
+  String get kDateOrderJuly => 'ጁላይ';
+
+  @override
+  String get kDateOrderAugust => 'ኦገስት';
+
+  @override
+  String get kDateOrderSeptember => 'ሴፕቴምበር';
+
+  @override
+  String get kDateOrderOctober => 'ኦክቶበር';
+
+  @override
+  String get kDateOrderNovember => 'ኖቬምበር';
+
+  @override
+  String get kDateOrderDecember => 'ዲሴምበር';
+
+  @override
+  String get kDateOrderMon => 'ሰኞ';
+
+  @override
+  String get kDateOrderTue => 'ማክሰ';
+
+  @override
+  String get kDateOrderWed => 'ረቡዕ';
+
+  @override
+  String get kDateOrderThu => 'ሐሙስ';
+
+  @override
+  String get kDateOrderFri => 'ዓርብ';
+
+  @override
+  String get kDateOrderSat => 'ቅዳሜ';
+
+  @override
+  String get kDateOrderSun => 'እሑድ';
+
+  @override
+  String get kDateOrderEnterDate => 'ቀኑን ያስገቡ';
+
+  @override
+  String get kDateOrderEnterDayMonthYear => 'ቀኑን፣ ወሩን እና ዓመቱን ያስገቡ';
+
+  @override
+  String get kDateOrderEnterDayMonth => 'ቀኑን እና ወሩን ያስገቡ';
+
+  @override
+  String get kDateOrderEnterDayYear => 'ቀኑን እና ዓመቱን ያስገቡ';
+
+  @override
+  String get kDateOrderEnterMonthYear => 'ወሩን እና ዓመቱን ያስገቡ';
+
+  @override
+  String get kDateOrderEnterDay => 'ቀኑን ያስገቡ';
+
+  @override
+  String get kDateOrderEnterMonth => 'ወሩን ያስገቡ';
+
+  @override
+  String get kDateOrderEnterYear => 'ዓመቱን ያስገቡ';
+
+  @override
+  String get kDateOrderYearFourDigits => 'ዓመቱን በ4 አሃዞች ያስገቡ፣ ለምሳሌ 2027';
+
+  @override
+  String get kDateOrderMonthRange => 'ወሩ ከ01 እስከ 12 መሆን አለበት';
+
+  @override
+  String get kDateOrderDayRange => 'ቀኑ ከ01 እስከ 31 መሆን አለበት';
+
+  @override
+  String kDateOrderNotRealDate(String day, String month, String year) {
+    return '$day $month $year ትክክለኛ ቀን አይደለም';
+  }
+
+  @override
+  String kDateOrderNotRealDateLeap(String day, String month, String year) {
+    return '$day $month $year ትክክለኛ ቀን አይደለም ($year የሉቀን ዓመት አይደለም)';
+  }
+
+  @override
+  String get kDateOrderNotInPast => 'ቀኑ ያለፈ ሊሆን አይችልም';
+
+  @override
+  String kDateOrderNotBefore(String date) {
+    return 'ቀኑ ከ$date በፊት ሊሆን አይችልም';
+  }
+
+  @override
+  String get kDateOrderNotInFuture => 'ቀኑ ወደፊት ሊሆን አይችልም';
+
+  @override
+  String kDateOrderNotAfter(String date) {
+    return 'ቀኑ ከ$date በኋላ ሊሆን አይችልም';
+  }
+
+  @override
+  String kFareInfoPerKm(String amount) {
+    return 'ዋጋ በኪሜ፦ $amount';
+  }
+
+  @override
+  String kFareInfoPerMinute(String amount) {
+    return 'ዋጋ በደቂቃ፦ $amount';
+  }
+
+  @override
+  String kFareInfoMinimumFare(String amount) {
+    return 'ዝቅተኛ ዋጋ፦ $amount';
+  }
+
+  @override
+  String kFareInfoBaseFare(String amount) {
+    return 'መነሻ ዋጋ፦ $amount';
+  }
+
+  @override
+  String kFareInfoBookingFee(String amount) {
+    return 'የቦታ ማስያዣ ክፍያ፦ $amount';
+  }
+
+  @override
+  String kFareInfoFlagFall(String amount) {
+    return 'የመነሻ ክፍያ (የመጀመሪያው ኪሜ)፦ $amount';
+  }
+
+  @override
+  String kFareInfoTaxiThen(String amount) {
+    return 'ከዚያ፦ በ200 ሜ ወይም በ36 ሰከንድ $amount';
+  }
+
+  @override
+  String get kFareInfoMeteredNote =>
+      'በመተግበሪያው ያለው ዋጋ ግምት ነው። የመጨረሻው ዋጋ በታክሲ ሜትሩ ላይ የተመሰረተ ነው። በትራፊክና በሌሎች ምክንያቶች በታክሲ ሜትሩ ላይ ያለው ዋጋ ከፍ ሊል ይችላል።';
+
+  @override
+  String get kFareInfoNotesTitle => 'በመተግበሪያው ያሉ ዋጋዎች፦';
+
+  @override
+  String get kFareInfoNoteTraffic => 'ትራፊክን ከግምት ያስገባሉ';
+
+  @override
+  String get kFareInfoNoteBeforeRide => 'ጉዞዎ ከመጀመሩ በፊት ይሰላሉ';
+
+  @override
+  String get kFareInfoNoteNoTolls => 'የመንገድ ክፍያዎችን ወይም የመጠበቂያ ክፍያዎችን አያካትቱም';
+
+  @override
+  String get kFareInfoHighDemand => 'ከፍተኛ ፍላጎት — ዋጋው ከፍ ያለ ነው';
+
+  @override
+  String get kFareInfoLowDemand => 'ዝቅተኛ ፍላጎት — ዋጋው ዝቅ ያለ ነው';
+
+  @override
+  String get kFareInfoHighDemandDetail => 'ከፍተኛ ፍላጎት — ዋጋው ለጊዜው ከፍ ያለ ነው';
+
+  @override
+  String get kFareInfoLowDemandDetail => 'ዝቅተኛ ፍላጎት — ዋጋው ለጊዜው ዝቅ ያለ ነው';
+
+  @override
+  String kFareInfoIncludesHighDemand(String amount) {
+    return 'የከፍተኛ ፍላጎት +$amountን ያካትታል';
+  }
+
+  @override
+  String kFareInfoHigherByPct(String percent) {
+    return 'በዚህ መስመር ባለው ፍላጎትና ትራፊክ ምክንያት ዋጋዎች አሁን በ$percent% ከፍ ብለዋል። ሲቀንስ ይመለሳሉ።';
+  }
+
+  @override
+  String get kFareInfoHigher =>
+      'በዚህ መስመር ባለው ፍላጎትና ትራፊክ ምክንያት ዋጋዎች አሁን ከፍ ብለዋል። ሲቀንስ ይመለሳሉ።';
+
+  @override
+  String get kFareOfferEnterFare => 'ዋጋዎን ያስገቡ';
+
+  @override
+  String kFareOfferMinimum(String amount) {
+    return 'ዝቅተኛው ዋጋ $amount ነው';
+  }
+
+  @override
+  String kFareOfferMaximum(String amount) {
+    return 'ከፍተኛው ዋጋ $amount ነው';
+  }
+
+  @override
+  String get kLivenessTurnLeft => 'ጭንቅላትዎን ወደ ግራዎ ያዙሩ';
+
+  @override
+  String get kLivenessTurnRight => 'ጭንቅላትዎን ወደ ቀኝዎ ያዙሩ';
+
+  @override
+  String get kLivenessLookUp => 'ወደ ላይ ይመልከቱ';
+
+  @override
+  String get kLivenessLookDown => 'ወደ ታች ይመልከቱ';
+
+  @override
+  String get kLivenessBlink => 'ቀስ ብለው ዓይንዎን ያርግብግቡ';
+
+  @override
+  String get kLivenessFaceInFrame => 'ፊትዎን በክፈፉ ውስጥ ያድርጉ';
+
+  @override
+  String get kLivenessOnlyYou => 'እባክዎ በምስሉ ውስጥ እርስዎ ብቻ ይሁኑ';
+
+  @override
+  String get kLivenessCloser => 'ትንሽ ይቅረቡ';
+
+  @override
+  String get kLivenessLookStraight => 'በቀጥታ ካሜራውን ይመልከቱ';
+
+  @override
+  String get kLivenessBackToMiddle => 'ጭንቅላትዎን ወደ መሃል ይመልሱ';
+
+  @override
+  String get kLivenessChinUp => 'አገጭዎን ትንሽ ከፍ ያድርጉ';
+
+  @override
+  String get kLivenessChinDown => 'አገጭዎን ትንሽ ዝቅ ያድርጉ';
+
+  @override
+  String get kLivenessOpenEyes => 'ዓይንዎን ይክፈቱ';
+
+  @override
+  String get kLivenessHoldStill => 'ሳይንቀሳቀሱ ይቆዩ';
+
+  @override
+  String get kMeterConsoleUnknownDriver => 'አሽከርካሪ';
+
+  @override
+  String get kMeterConsoleGpsReady => 'GPS ዝግጁ ነው';
+
+  @override
+  String get kMeterConsoleGpsReadyMessage => 'ሜትሩ ኪራዩን በስልኩ የራሱ ቦታ ይለካል።';
+
+  @override
+  String get kMeterConsoleLocationOff => 'አካባቢ ጠፍቷል';
+
+  @override
+  String kMeterConsoleLocationOffMessage(String problem) {
+    return '$problem ለዚህ መተግበሪያ የአካባቢ መዳረሻ ይፍቀዱ፣ ከዚያ ኪራዩን ይጀምሩ።';
+  }
+
+  @override
+  String get kMeterConsoleAcquiringGps => 'GPS በማግኘት ላይ…';
+
+  @override
+  String get kMeterConsoleAcquiringGpsMessage =>
+      'እስካሁን ምንም ቦታ አልደረሰም። ስልኩ ቦታውን እንዳገኘ ኪራዩ በራሱ ይጀምራል።';
+
+  @override
+  String get kMeterConsoleVehicleLinked => 'ተሽከርካሪው ተገናኝቷል';
+
+  @override
+  String get kMeterConsoleVehicleLinkedMessage =>
+      'የOBD-II አንባቢው ምላሽ እየሰጠ ነው። ሜትሩ ኪራዩን በተሽከርካሪው የራሱ ፍጥነት ይለካል።';
+
+  @override
+  String get kMeterConsoleConnecting => 'ከተሽከርካሪው ጋር በመገናኘት ላይ…';
+
+  @override
+  String get kMeterConsoleConnectingMessage =>
+      'የOBD-II አንባቢውን በማገናኘት ላይ። ተሽከርካሪው ምላሽ እንደሰጠ ኪራዩ በራሱ ይጀምራል።';
+
+  @override
+  String get kMeterConsoleNoReaderSaved => 'በዚህ ስልክ ላይ የተቀመጠ የOBD-II አንባቢ የለም';
+
+  @override
+  String kMeterConsoleReaderUnreachable(String error) {
+    return 'አንባቢውን ማግኘት አልተቻለም፦ $error';
+  }
+
+  @override
+  String get kMeterConsoleNoReaderConnected => 'ምንም የOBD-II አንባቢ አልተገናኘም';
+
+  @override
+  String get kMeterConsoleNoVehicleLink => 'ከተሽከርካሪ ጋር ግንኙነት የለም';
+
+  @override
+  String kMeterConsoleNoLinkUseGps(String reason) {
+    return '$reason። አንባቢውን እንደገና ይሞክሩ፣ ወይም ይህን ኪራይ በGPS ይጀምሩ።';
+  }
+
+  @override
+  String kMeterConsoleNoLinkObdRetry(String reason) {
+    return '$reason። ይህ የዋጋ ሰንጠረዥ የሚያስከፍለው በተሽከርካሪው የOBD-II አንባቢ ብቻ ነው፦ አንባቢውን እንደገና ይሞክሩ፣ ወይም በአንባቢ ቅንብሮች ውስጥ ይፈትሹት።';
+  }
+
+  @override
+  String kMeterConsoleNoLinkObdAdd(String reason) {
+    return '$reason። ይህ የዋጋ ሰንጠረዥ የሚያስከፍለው በተሽከርካሪው የOBD-II አንባቢ ብቻ ነው፦ በአንባቢ ቅንብሮች ውስጥ አንድ ያክሉ።';
+  }
+
+  @override
+  String get kMyQrReferralDescription => 'የሚቃኙት ጓደኞች በሪፈራል ኮድዎ ይመዘገባሉ።';
+
+  @override
+  String get kMyQrMeDescription => 'የሚቃኙት ተሳፋሪዎች ወደ My Ride ሹፌሮቻቸው ያክሉዎታል።';
+
+  @override
+  String get kMyQrNowDescription =>
+      'የሚቃኙት ተሳፋሪዎች በቀጥታ እርስዎን ያስይዛሉ። ጥያቄው ወደ እርስዎ ብቻ ይመጣል።';
+
+  @override
+  String get kMyQrActive => 'ንቁ';
+
+  @override
+  String get kMyQrExpired => 'ጊዜው አልፏል';
+
+  @override
+  String get kMyQrTurnedOff => 'ጠፍቷል';
+
+  @override
+  String get kMyQrTtlHour => '1 ሰዓት';
+
+  @override
+  String get kMyQrTtlDay => '24 ሰዓታት';
+
+  @override
+  String get kMyQrTtlWeek => '7 ቀናት';
+
+  @override
+  String get kMyQrTtlNever => 'በፍጹም';
+
+  @override
+  String get kMyQrNeverExpires => 'ጊዜው አያልፍም';
+
+  @override
+  String kMyQrExpiresInMin(String minutes) {
+    return 'በ$minutes ደቂቃ ጊዜው ያልፋል';
+  }
+
+  @override
+  String kMyQrExpiresInHours(String hours) {
+    return 'በ$hours ሰ ጊዜው ያልፋል';
+  }
+
+  @override
+  String kMyQrExpiresInDays(String days) {
+    return 'በ$days ቀናት ጊዜው ያልፋል';
+  }
+
+  @override
+  String get kMyQrSignInToBook => 'ይህን ሹፌር ለማስያዝ ይግቡ።';
+
+  @override
+  String get kMyQrSignInToAdd => 'ይህን ሹፌር ወደ My Ride ለማከል ይግቡ።';
+
+  @override
+  String get kMyQrCodeExpired => 'ይህ ኮድ ጊዜው አልፏል። አዲስ ይጠይቁ።';
+
+  @override
+  String get kMyQrNotGetRideCode => 'ይህ ኮድ የGET.ride ኮድ አይደለም።';
+
+  @override
+  String get kMyQrTooManyTried =>
+      'በጣም ብዙ ኮዶች ተሞክረዋል። እባክዎ ትንሽ ቆይተው እንደገና ይሞክሩ።';
+
+  @override
+  String get kMyQrCantReadYet => 'ይህ ኮድ ገና ሊነበብ አይችልም። እባክዎ ቆይተው ይሞክሩ።';
+
+  @override
+  String get kMyQrCouldntUpdate => 'ኮዱን ማዘመን አልተቻለም። እባክዎ እንደገና ይሞክሩ።';
+
+  @override
+  String get kMyQrPickExpiry => 'ኮዱ መቼ ጊዜው እንዲያልፍ ይምረጡ።';
+
+  @override
+  String get kMyQrForDrivers => 'የGET.me እና GET.now ኮዶች ለሹፌሮች ናቸው።';
+
+  @override
+  String get kMyQrDriverCantUse => 'የሹፌር መለያዎ አሁን ይህን ኮድ መጠቀም አይችልም።';
+
+  @override
+  String get kMyQrFinishSetup => 'መጀመሪያ መለያዎን አዘጋጅተው ይጨርሱ።';
+
+  @override
+  String get kMyQrNotFound => 'ያ ኮድ አልተገኘም።';
+
+  @override
+  String get kMyQrOnlyLast10 =>
+      'እንደገና መጠቀም የሚችሉት የመጨረሻዎቹን 10 ኮዶች ብቻ ነው። በምትኩ አዲስ ይስሩ።';
+
+  @override
+  String get kMyQrTooManyChanges => 'በጣም ብዙ ለውጦች። እባክዎ ትንሽ ቆይተው እንደገና ይሞክሩ።';
+
+  @override
+  String get kMyQrNowExpired => 'ይህ የGET.now ኮድ ጊዜው አልፏል። ሹፌሩን የአሁኑን ኮድ ይጠይቁ።';
+
+  @override
+  String get kMyQrSelfBooking => 'በራስዎ GET.now ኮድ ራስዎን ማስያዝ አይችሉም።';
+
+  @override
+  String get kMyQrDriverUnavailable => 'ይህ ሹፌር አሁን ጉዞዎችን መውሰድ አይችልም።';
+
+  @override
+  String get kMyQrBookingNotAvailable =>
+      'ሹፌርን በQR ማስያዝ ገና አይገኝም። እባክዎ ቆይተው ይሞክሩ።';
+
+  @override
+  String get kMyQrServiceTooLow =>
+      'የዚህ ሹፌር ተሽከርካሪ ይህን አገልግሎት መውሰድ አይችልም። ሌላ አገልግሎት ይምረጡ፣ ወይም ያለ ኮዱ ያስይዙ።';
+
+  @override
+  String get kMyQrReferralCode => 'የሪፈራል ኮድ';
+
+  @override
+  String get kMyQrMyRideCode => 'የMy Ride ኮድ';
+
+  @override
+  String kMyQrKindCode(String kind) {
+    return 'የ$kind ኮድ';
+  }
+
+  @override
+  String get kOnlineSelfieNewPhone =>
+      'አዲስ ስልክ እየተጠቀሙ ነው። እርስዎ መሆንዎን እንድናውቅ ፈጣን ሰልፊ ያንሱ።';
+
+  @override
+  String get kOnlineSelfieRandomCheck =>
+      'የዘፈቀደ የደህንነት ፍተሻ። መስመር ላይ ከመግባትዎ በፊት ፈጣን ሰልፊ ያንሱ።';
+
+  @override
+  String get kOnlineSelfieMatch => 'እናመሰግናለን፣ እርስዎ ነዎት። መስመር ላይ ነዎት።';
+
+  @override
+  String get kOnlineSelfieLow => 'አስተዳዳሪ እንዲፈትሸው ተቀምጧል። መስመር ላይ ነዎት።';
+
+  @override
+  String get kOnlineSelfieNotChecked => 'አስተዳዳሪ እንዲያነጻጽረው ተቀምጧል። መስመር ላይ ነዎት።';
+
+  @override
+  String get kPermitsStatusWith => 'ፈቃድ ያለው';
+
+  @override
+  String get kPermitsStatusWithout => 'ያለ ፈቃድ';
+
+  @override
+  String get kPermitsStatusBypass => 'ልዩ ፍቃድ';
+
+  @override
+  String get kPermitsStatusExpired => 'ጊዜው አልፏል';
+
+  @override
+  String get kPermitsStatusNone => 'አያስፈልግም';
+
+  @override
+  String get kPermitsPermits => 'ፈቃዶች';
+
+  @override
+  String get kPermitsExpiresToday => 'ዛሬ ጊዜው ያልፋል';
+
+  @override
+  String kPermitsExpiresInDayOne(String days) {
+    return 'በ$days ቀን ጊዜው ያልፋል';
+  }
+
+  @override
+  String kPermitsExpiresInDaysMany(String days) {
+    return 'በ$days ቀናት ጊዜው ያልፋል';
+  }
+
+  @override
+  String get kPermitsPermitValid => 'ፈቃዱ የሚሰራ ነው';
+
+  @override
+  String kPermitsBypassUntil(String date) {
+    return 'ልዩ ፍቃድ እስከ $date';
+  }
+
+  @override
+  String get kPermitsPermitExpired => 'የፈቃዱ ጊዜ አልፏል';
+
+  @override
+  String get kPermitsWaitingForReview => 'ግምገማ በመጠበቅ ላይ';
+
+  @override
+  String get kPermitsNoPermitYet => 'ገና ፈቃድ የለም';
+
+  @override
+  String kPermitsYourPermitExpiresOn(String permit, String date) {
+    return 'የእርስዎ $permit በ$date ጊዜው ያልፋል።';
+  }
+
+  @override
+  String get kPermitsNewWillAppear => 'አዲሱ ፈቃድ እዚህ ይታያል።';
+
+  @override
+  String get kPermitsUploadRenewed => 'የታደሰውን ፈቃድ በሰነዶች ውስጥ ይስቀሉ።';
+
+  @override
+  String kPermitsExpiredCantGoOnline(String permit) {
+    return '$permit ጊዜው አልፏል፦ ለጉዞዎች መስመር ላይ መግባት አይችሉም።';
+  }
+
+  @override
+  String kPermitsExpiredCantGoOnlineWith(String permit, String plate) {
+    return '$permit ጊዜው አልፏል፦ በ$plate ለጉዞዎች መስመር ላይ መግባት አይችሉም።';
+  }
+
+  @override
+  String kPermitsMissingCantGoOnline(String permit) {
+    return '$permit የለም፦ ለጉዞዎች መስመር ላይ መግባት አይችሉም።';
+  }
+
+  @override
+  String kPermitsMissingCantGoOnlineWith(String permit, String plate) {
+    return '$permit የለም፦ በ$plate ለጉዞዎች መስመር ላይ መግባት አይችሉም።';
+  }
+
+  @override
+  String get kPermitsNotifiedWhenUploaded => 'ሲሰቀል ይነገርዎታል።';
+
+  @override
+  String get kPermitsUploadInDocuments => 'በሰነዶች ውስጥ ይስቀሉት።';
+
+  @override
+  String get kRaiseNudgeFewDrivers => 'በአቅራቢያ ጥቂት ሹፌሮች';
+
+  @override
+  String kRaiseNudgeNearestDriver(String minutes) {
+    return 'ቅርብ ሹፌር በግምት $minutes ደቂቃ ርቀት ላይ';
+  }
+
+  @override
+  String get kRouteEstimateToll => 'የመንገድ ክፍያ';
+
+  @override
+  String get kRouteEstimateTollRoad => 'ክፍያ ያለበት መንገድ';
+
+  @override
+  String get kRouteEstimateAi => 'AI';
+
+  @override
+  String get kRouteEstimateRoad => 'መንገድ';
+
+  @override
+  String get kRouteEstimateWazeExplainer =>
+      'ርቀት፣ የጉዞ ጊዜ እና የመንገድ ክፍያዎች ከWaze የቀጥታ ትራፊክ';
+
+  @override
+  String get kRouteEstimateGmapExplainer =>
+      'ርቀት እና የጉዞ ጊዜ ከGoogle Maps የቀጥታ ትራፊክ';
+
+  @override
+  String get kRouteEstimateAppleExplainer => 'ርቀት እና የጉዞ ጊዜ ከApple Maps';
+
+  @override
+  String get kRouteEstimateAiExplainer =>
+      'ከአሁኑ ትራፊክና ፍላጎት በAI የተሰላ ዋጋ እና የጉዞ ጊዜ';
+
+  @override
+  String get kRouteEstimateRoadExplainer =>
+      'የመንገድ ርቀት እና የተለመደ የጉዞ ጊዜ። ለዚህ ጉዞ የቀጥታ ትራፊክ አልተገኘም';
+
+  @override
+  String get kRouteEstimateWazeSpoken => 'የWaze የቀጥታ ትራፊክ ግምት';
+
+  @override
+  String get kRouteEstimateGmapSpoken => 'የGoogle Maps የቀጥታ ትራፊክ ግምት';
+
+  @override
+  String get kRouteEstimateAppleSpoken => 'የApple Maps ግምት';
+
+  @override
+  String get kRouteEstimateAiSpoken => 'የAI ግምት';
+
+  @override
+  String get kRouteEstimateRoadSpoken => 'ያለ ቀጥታ ትራፊክ የመንገድ ግምት';
+
+  @override
+  String kRouteEstimateHeavyTraffic(String minutes) {
+    return 'አሁን ከባድ ትራፊክ፦ ጉዞው ከነጻ መንገድ በግምት $minutes ደቂቃ ይረዝማል።';
+  }
+
+  @override
+  String kRouteEstimateLightTraffic(String minutes) {
+    return 'አሁን ቀላል ትራፊክ፦ ጉዞው ከተለመደው በግምት $minutes ደቂቃ ያንሳል።';
+  }
+
+  @override
+  String get kRouteEstimateHeavierThanUsual =>
+      'በዚህ መስመር ላይ አሁን ከተለመደው የበለጠ ትራፊክ አለ።';
+
+  @override
+  String get kRouteEstimateLighterThanUsual =>
+      'በዚህ መስመር ላይ አሁን ከተለመደው ያነሰ ትራፊክ አለ።';
+
+  @override
+  String get kRouteEstimateTrafficUnavailableTitle =>
+      'የአሁኑን የትራፊክ ሁኔታ ማግኘት አልተቻለም';
+
+  @override
+  String get kRouteEstimateTrafficUnavailableMessage =>
+      'ትክክለኛው የጉዞ ጊዜ እና ርቀት ሊለያይ ይችላል';
+
+  @override
+  String get kTaxiMeterNoSignal => 'ምልክት የለም';
+
+  @override
+  String get kTaxiMeterObdOnly =>
+      'ይህ የዋጋ ሰንጠረዥ የሚያስከፍለው በተሽከርካሪው የOBD-II አንባቢ ብቻ ነው። ከመጀመርዎ በፊት አንባቢውን ያገናኙ (የOBD-II አንባቢ፣ ከላይ በቀኝ)።';
+
+  @override
+  String get kTaxiMeterNoSignalCaps => 'ምልክት የለም';
+
+  @override
+  String get kBleOffTurnOn => 'ብሉቱዝ ጠፍቷል። የብሉቱዝ መሣሪያ ለመጠቀም ያብሩት።';
+
+  @override
+  String get kBleNotAllowed =>
+      'GET.ride ብሉቱዝ እንዲጠቀም አልተፈቀደለትም። ለዚህ መተግበሪያ በስልኩ ቅንብሮች ውስጥ ይፍቀዱት።';
+
+  @override
+  String get kBleNoLe => 'ይህ መሣሪያ Bluetooth LE የለውም።';
+
+  @override
+  String get kBleNotReadyYet => 'ብሉቱዝ ገና ዝግጁ አይደለም። ከትንሽ ቆይታ በኋላ እንደገና ይሞክሩ።';
+
+  @override
+  String get kBleBrowser =>
+      'አሳሽ ከብሉቱዝ መሣሪያዎች ጋር መገናኘት አይችልም። የስልክ መተግበሪያውን ይጠቀሙ።';
+
+  @override
+  String get kBleOff => 'ብሉቱዝ ጠፍቷል';
+
+  @override
+  String get kBleCantBeFound => 'ይህ ስልክ በብሉቱዝ ሊገኝ አይችልም';
+
+  @override
+  String get kBleNotReady => 'ብሉቱዝ ዝግጁ አይደለም';
+
+  @override
+  String get kPaymentsRepositoryInvalidAmount =>
+      'ያ መጠን ሊከፈል አይችልም። ዝቅተኛውንና ከፍተኛውን ይፈትሹ።';
+
+  @override
+  String get kPaymentsRepositoryTooMany => 'ባለፈው ሰዓት በጣም ብዙ ክፍያዎች። ቆይተው ይሞክሩ።';
+
+  @override
+  String get kPaymentsRepositoryTopUpUnavailable => 'መሙላት አሁን አይገኝም።';
+
+  @override
+  String get kPaymentsRepositorySignIn => 'ለመክፈል እንደገና ይግቡ።';
+
+  @override
+  String get kPaymentsRepositoryProviderFailed =>
+      'የክፍያ አቅራቢው ክፍያውን መጀመር አልቻለም። ቆይተው ይሞክሩ።';
+
+  @override
+  String get kPaymentsRepositoryNotStarted =>
+      'ክፍያውን መጀመር አልተቻለም። ግንኙነትዎን ያረጋግጡና እንደገና ይሞክሩ።';
+
+  @override
+  String kRidePaymentBalance(String amount) {
+    return 'ቀሪ ሂሳብ $amount';
+  }
+
+  @override
+  String get kRidePaymentNotEnoughBalance => 'በቂ ቀሪ ሂሳብ የለም';
+
+  @override
+  String get kRidePaymentNotAvailableNow => 'አሁን አይገኝም';
+
+  @override
+  String kRidePaymentCoinsNeeded(String needed, String balance) {
+    return '$needed ያስፈልጋል · ቀሪ ሂሳብ $balance';
+  }
+
+  @override
+  String get kRidePaymentNotEnoughCoin => 'በቂ GET.coin የለም';
+
+  @override
+  String get kRidePaymentNotAvailableYet => 'ገና አይገኝም';
+
+  @override
+  String get kRidePaymentTimeout =>
+      'ክፍያው በጊዜው አልተረጋገጠም። እንደገና መሞከር ሁለት ጊዜ አያስከፍልዎትም።';
+
+  @override
+  String get kRidePaymentInsufficient => 'ይህን ጉዞ ለመክፈል በቂ ቀሪ ሂሳብ የለም።';
+
+  @override
+  String get kRidePaymentAmountChanged => 'የሚከፈለው መጠን ተቀይሯል። ፈትሸው እንደገና ይክፈሉ።';
+
+  @override
+  String get kRidePaymentCoinUnavailable => 'GET.coin አሁን ጥቅም ላይ ሊውል አይችልም።';
+
+  @override
+  String get kRidePaymentNotComplete => 'ጉዞው ገና አልተጠናቀቀም።';
+
+  @override
+  String get kRidePaymentSignIn => 'ለዚህ ጉዞ ለመክፈል እንደገና ይግቡ።';
+
+  @override
+  String get kRidePaymentNoDriver => 'ይህ ጉዞ የሚከፈለው ሹፌር የለውም።';
+
+  @override
+  String get kRidePaymentFailed => 'ክፍያው አልተሳካም። እባክዎ እንደገና ይሞክሩ።';
+
+  @override
+  String kRidePaymentPaidCash(String amount) {
+    return '$amount በጥሬ ገንዘብ ተከፍሏል';
+  }
+
+  @override
+  String kRidePaymentPaidWallet(String amount) {
+    return '$amount በGET.wallet ተከፍሏል';
+  }
+
+  @override
+  String kRidePaymentPaidCoin(String amount) {
+    return '$amount በGET.coin ተከፍሏል';
+  }
+
+  @override
+  String kRidePaymentChargedBusiness(String amount) {
+    return '$amount ከንግድ መለያው ተከፍሏል';
+  }
+
+  @override
+  String kRidePaymentPaid(String amount) {
+    return '$amount ተከፍሏል';
+  }
+
+  @override
+  String get kDemoAccountWrongCode => 'ያ የማሳያ ኮዱ አይደለም።';
+
+  @override
+  String get kDemoAccountOff => 'የማሳያ መለያው አሁን ጠፍቷል። ተመልሰው በራስዎ ቁጥር ይግቡ።';
+
+  @override
+  String get kDemoAccountTooManyTriesMinute =>
+      'በጣም ብዙ ሙከራዎች። ከአንድ ደቂቃ በኋላ እንደገና ይሞክሩ።';
+
+  @override
+  String kDemoAccountTooManyTriesMinutes(String minutes) {
+    return 'በጣም ብዙ ሙከራዎች። ከ$minutes ደቂቃዎች በኋላ እንደገና ይሞክሩ።';
+  }
+
+  @override
+  String get kDemoAccountEnterCode => 'ባለ 6 አሃዝ የማሳያ ኮዱን ያስገቡ።';
+
+  @override
+  String get kDemoAccountUnreachable =>
+      'መግቢያውን ማግኘት አልተቻለም። ግንኙነትዎን ያረጋግጡና እንደገና ይሞክሩ።';
+
+  @override
+  String get kDemoAccountGone =>
+      'ይህ መለያ ዳግም ተጀምሯል ወይም ተወግዷል፣ ስለዚህ ወጥተዋል። ለመቀጠል እንደገና ይግቡ።';
+
+  @override
+  String kRideStopsStopN(String number) {
+    return 'ማቆሚያ $number';
+  }
+
+  @override
+  String get kStreetHailNoRoute => 'መንገድ አልተገኘም';
+
+  @override
+  String kStreetHailRoute(String km, String minutes) {
+    return '$km ኪሜ · ~$minutes ደቂቃ';
+  }
+
+  @override
+  String get kTripChargesTollsNotAmount =>
+      'የመንገድ ክፍያዎችን እንደ መጠን ያስገቡ፣ ለምሳሌ 5.50።';
+
+  @override
+  String get kTripChargesOtherNotAmount =>
+      'ሌሎች ክፍያዎችን እንደ መጠን ያስገቡ፣ ለምሳሌ 3.00።';
+
+  @override
+  String kTripChargesTooBig(String max) {
+    return 'አንድ ክፍያ ቢበዛ $max ሊሆን ይችላል።';
+  }
+
+  @override
+  String get kTripChargesSayWhatFor => 'ሌሎቹ ክፍያዎች ለምን እንደሆኑ ይግለጹ።';
+
+  @override
+  String kTripChargesNoteTooLong(String max) {
+    return 'ማስታወሻውን ከ$max ቁምፊዎች በታች ያድርጉ።';
+  }
+
+  @override
+  String get kTripProgressPassengerAgreedCancel => 'ተሳፋሪው ይህን ጉዞ ለመሰረዝ ተስማምቷል።';
+
+  @override
+  String get kTripProgressRideCancelled => 'ይህ ጉዞ ተሰርዟል።';
+
+  @override
+  String kTripProgressPassengerCancelledWhy(String reason) {
+    return 'ተሳፋሪው ይህን ጉዞ ሰርዟል፦ $reason';
+  }
+
+  @override
+  String get kPaymentTypesCash => 'ጥሬ ገንዘብ';
+
+  @override
+  String get kProvidedPermitsWaiting => 'GET.ride እንዲሰቅለው በመጠበቅ ላይ';
+
+  @override
+  String get kProvidedPermitsUploaded => 'በGET.ride ተሰቅሏል';
+
+  @override
+  String get kProvidedPermitsVehiclePermit => 'የተሽከርካሪ ፈቃድ';
+
+  @override
+  String kDriverPermitIcMismatch(String permitIc, String profileIc) {
+    return 'በታክሲ ሹፌር ፈቃድዎ ላይ ያለው የIC ቁጥር ($permitIc) ከመገለጫዎ ($profileIc) ጋር አይዛመድም። እንዲዛመዱ ሰነዶችዎን ያዘምኑ።';
+  }
+
+  @override
+  String get kDriverPermitExpired =>
+      'የታክሲ ሹፌር ፈቃድዎ ጊዜው አልፏል። ያድሱት እና አዲሱን ፈቃድ ይስቀሉ።';
+
+  @override
+  String kDriverPermitPlateMismatch(String plate, String permitPlate) {
+    return 'እያሽከረከሩት ያለው ተሽከርካሪ ($plate) በፈቃድዎ ላይ ያለው ($permitPlate) አይደለም። የሚዛመደውን ተሽከርካሪ ይምረጡ።';
+  }
+
+  @override
+  String get kDocumentAiDocumentNumberMultiple => 'የሰነድ ቁጥር (ብዙ ተገኝቷል)';
+
+  @override
+  String get kDocumentAiDocumentNumber => 'የሰነድ ቁጥር';
+
+  @override
+  String get kDocumentAiStartDate => 'የመጀመሪያ ቀን';
+
+  @override
+  String get kDocumentAiExpiryDate => 'የሚያበቃበት ቀን';
+
+  @override
+  String get kDocumentAiInsuranceProvider => 'የኢንሹራንስ አቅራቢ';
+
+  @override
+  String get kDocumentAiPwdFlag => 'የአካል ጉዳተኛ ምልክት';
+
+  @override
+  String get kDocumentAiNotSetUp => 'የAI ፍተሻዎች አልተዘጋጁም። አስተዳዳሪ ይገመግመዋል።';
+
+  @override
+  String get kDocumentAiOff => 'አስተዳዳሪ ይገመግመዋል።';
+
+  @override
+  String get kDocumentAiTooLarge =>
+      'ፎቶው በራስ-ሰር ለመፈተሽ በጣም ትልቅ ነው። አስተዳዳሪ ይገመግመዋል።';
+
+  @override
+  String get kDocumentAiNotDeployed => 'የAI ፍተሻዎች ገና አይገኙም። አስተዳዳሪ ይገመግመዋል።';
+
+  @override
+  String get kDocumentAiSignedOut =>
+      'ሰነዶችን በራስ-ሰር ለመፈተሽ እንደገና ይግቡ። አስተዳዳሪ ይገመግመዋል።';
+
+  @override
+  String get kDocumentAiFailed => 'በራስ-ሰር መፈተሽ አልተቻለም። አስተዳዳሪ ይገመግመዋል።';
+
+  @override
+  String get kHomeLayoutSearchDefault => 'ወዴት እና በስንት?';
+
+  @override
+  String get kRideSafetySosReminder =>
+      'የደህንነት ሪፖርቶች በማንኛውም ሰዓት መጀመሪያ ወደ ደህንነት ቡድኑ ይሄዳሉ። አሁን አደጋ ላይ ነዎት? SOS ይጠቀሙ።';
+
+  @override
+  String kRideSafetyCoverLine(String insurer, String policy, String amount) {
+    return 'የተሳፋሪ የግል አደጋ ዋስትና በ$insurer፣ ፖሊሲ $policy፣ እስከ $amount።';
+  }
+
+  @override
+  String get kRideSafetyClaim =>
+      'ለመጠየቅ፦ ከታች ያለውን ጉዞ ሪፖርት ያድርጉ። የዋስትና ዝርዝሮች በአስተዳዳሪው በየክልሉ ይወሰናሉ።';
+
+  @override
+  String kRideSafetyClaimCall(String hotline) {
+    return 'ለመጠየቅ፦ ከታች ያለውን ጉዞ ሪፖርት ያድርጉ ወይም ወደ $hotline ይደውሉ። የዋስትና ዝርዝሮች በአስተዳዳሪው በየክልሉ ይወሰናሉ።';
+  }
+
+  @override
+  String kRideSafetyClaimWithinOne(String days) {
+    return 'ለመጠየቅ፦ ከታች ያለውን ጉዞ በ$days ቀን ውስጥ ሪፖርት ያድርጉ። የዋስትና ዝርዝሮች በአስተዳዳሪው በየክልሉ ይወሰናሉ።';
+  }
+
+  @override
+  String kRideSafetyClaimWithinMany(String days) {
+    return 'ለመጠየቅ፦ ከታች ያለውን ጉዞ በ$days ቀናት ውስጥ ሪፖርት ያድርጉ። የዋስትና ዝርዝሮች በአስተዳዳሪው በየክልሉ ይወሰናሉ።';
+  }
+
+  @override
+  String kRideSafetyClaimCallWithinOne(String hotline, String days) {
+    return 'ለመጠየቅ፦ በ$days ቀን ውስጥ ከታች ያለውን ጉዞ ሪፖርት ያድርጉ ወይም ወደ $hotline ይደውሉ። የዋስትና ዝርዝሮች በአስተዳዳሪው በየክልሉ ይወሰናሉ።';
+  }
+
+  @override
+  String kRideSafetyClaimCallWithinMany(String hotline, String days) {
+    return 'ለመጠየቅ፦ በ$days ቀናት ውስጥ ከታች ያለውን ጉዞ ሪፖርት ያድርጉ ወይም ወደ $hotline ይደውሉ። የዋስትና ዝርዝሮች በአስተዳዳሪው በየክልሉ ይወሰናሉ።';
+  }
+
+  @override
+  String get kRideSafetyPermit => 'ፈቃድ';
+
+  @override
+  String kRideSafetyPermitLine(String permit) {
+    return 'ፈቃድ ያለው ሹፌር፦ $permit።';
+  }
+
+  @override
+  String kRideSafetyPermitLineBy(String issuer, String permit) {
+    return 'በ$issuer ፈቃድ ያለው ሹፌር፦ $permit።';
+  }
+
+  @override
+  String kRideSafetyPermitLineUntil(String permit, String date) {
+    return 'ፈቃድ ያለው ሹፌር፦ $permit እስከ $date የሚሰራ።';
+  }
+
+  @override
+  String kRideSafetyPermitLineByUntil(
+    String issuer,
+    String permit,
+    String date,
+  ) {
+    return 'በ$issuer ፈቃድ ያለው ሹፌር፦ $permit እስከ $date የሚሰራ።';
+  }
+
+  @override
+  String get kRideSafetyThisDriver => 'ይህ ሹፌር';
+
+  @override
+  String get kRideSafetyCoveredTitle => 'በዚህ ጉዞ ላይ ዋስትና ነበረዎት';
+
+  @override
+  String get kRideSafetyPermitTitle => 'የሹፌርዎ ፈቃድ';
+
+  @override
+  String get kRideSafetyReportSent =>
+      'ሪፖርቱ ተልኳል፦ ቲኬት። ድጋፍ በእገዛ › የእኔ ቲኬቶች ውስጥ ይመልሳል።';
+
+  @override
+  String kRideSafetyReportSentNumber(String number) {
+    return 'ሪፖርቱ ተልኳል፦ ቲኬት #$number። ድጋፍ በእገዛ › የእኔ ቲኬቶች ውስጥ ይመልሳል።';
+  }
+
+  @override
+  String kRideSafetyReportSentCategory(String category) {
+    return 'ሪፖርቱ ተልኳል፦ ቲኬት ($category)። ድጋፍ በእገዛ › የእኔ ቲኬቶች ውስጥ ይመልሳል።';
+  }
+
+  @override
+  String kRideSafetyReportSentNumberCategory(String number, String category) {
+    return 'ሪፖርቱ ተልኳል፦ ቲኬት #$number ($category)። ድጋፍ በእገዛ › የእኔ ቲኬቶች ውስጥ ይመልሳል።';
+  }
+
+  @override
+  String kRideSafetyDriverBlocked(String driver) {
+    return '$driver ታግዷል።';
+  }
+
+  @override
+  String kRideSafetyCouldNotBlock(String driver, String error) {
+    return '$driverን ማገድ አልቻልንም፦ $error';
+  }
+
+  @override
+  String kRideSafetyBlockSheet(String driver) {
+    return 'ከ$driver ጋር እንደገና አይገናኙም፦ ጥያቄዎችዎን አያዩም፣ አቅርቦቶቻቸውንም አያገኙም። አይነገራቸውም። በቅንብሮች › የታገዱ ሹፌሮች ውስጥ እገዳውን ማንሳት ይችላሉ።';
+  }
+
+  @override
+  String get kRideSafetyDriver => 'አሽከርካሪ';
+
+  @override
+  String kRideSafetyBlockedOn(String date) {
+    return 'በ$date ታግዷል';
+  }
+
+  @override
+  String get kRideSafetySortNewest => 'አዲሶቹ';
+
+  @override
+  String get kRideSafetySortPrice => 'ዋጋ';
+
+  @override
+  String get kRideSafetySortDistance => 'ርቀት';
+
+  @override
+  String get kRideSafetyAllRequests => 'በአቅራቢያዎ ያሉ ሁሉም ጥያቄዎች፣ ቅርቡ መጀመሪያ';
+
+  @override
+  String kRideSafetyFromFare(String fare) {
+    return 'ከ$fare';
+  }
+
+  @override
+  String kRideSafetyWithinKm(String km) {
+    return 'በ$km ኪሜ ውስጥ';
+  }
+
+  @override
+  String get kRideSafetyNewestFirst => 'አዲሱ መጀመሪያ';
+
+  @override
+  String get kRideSafetyHighestFareFirst => 'ከፍተኛ ዋጋ መጀመሪያ';
+
+  @override
+  String get kRideSafetyNearestFirst => 'ቅርቡ መጀመሪያ';
+
+  @override
+  String kRideSafetyHiddenOne(String count) {
+    return '$count ጥያቄ በማጣሪያዎችዎ ተደብቋል';
+  }
+
+  @override
+  String kRideSafetyHiddenMany(String count) {
+    return '$count ጥያቄዎች በማጣሪያዎችዎ ተደብቀዋል';
+  }
+
+  @override
+  String get kTelematicsMon => 'ሰኞ';
+
+  @override
+  String get kTelematicsTue => 'ማክሰ';
+
+  @override
+  String get kTelematicsWed => 'ረቡዕ';
+
+  @override
+  String get kTelematicsThu => 'ሐሙስ';
+
+  @override
+  String get kTelematicsFri => 'ዓርብ';
+
+  @override
+  String get kTelematicsSat => 'ቅዳሜ';
+
+  @override
+  String get kTelematicsSun => 'እሑድ';
+
+  @override
+  String get kTelematicsJan => 'ጃንዩ';
+
+  @override
+  String get kTelematicsFeb => 'ፌብሩ';
+
+  @override
+  String get kTelematicsMar => 'ማርች';
+
+  @override
+  String get kTelematicsApr => 'ኤፕሪ';
+
+  @override
+  String get kTelematicsMay => 'ሜይ';
+
+  @override
+  String get kTelematicsJun => 'ጁን';
+
+  @override
+  String get kTelematicsJul => 'ጁላይ';
+
+  @override
+  String get kTelematicsAug => 'ኦገስ';
+
+  @override
+  String get kTelematicsSep => 'ሴፕቴ';
+
+  @override
+  String get kTelematicsOct => 'ኦክቶ';
+
+  @override
+  String get kTelematicsNov => 'ኖቬም';
+
+  @override
+  String get kTelematicsDec => 'ዲሴም';
+
+  @override
+  String kTelematicsWeekOf(String date) {
+    return 'የ$date ሳምንት';
+  }
+
+  @override
+  String get kTelematicsRide => 'ጉዞ';
+
+  @override
+  String get kTelematicsTaxiMeter => 'ታክሲ (ሜትር)';
+
+  @override
+  String get kTelematicsStandOrder => 'የፌርማታ ትዕዛዝ';
+
+  @override
+  String get kTelematicsAirportQueue => 'የአውሮፕላን ማረፊያ ወረፋ';
+
+  @override
+  String get kTelematicsScheduled => 'የታቀደ';
+
+  @override
+  String get kTelematicsCallCentre => 'የጥሪ ማዕከል';
+
+  @override
+  String get kTelematicsDriver => 'አሽከርካሪ';
+
+  @override
+  String get kTelematicsDriverNotRecorded => 'አሽከርካሪ አልተመዘገበም';
+
+  @override
+  String get kTelematicsVehicleNotRecorded => 'ተሽከርካሪ አልተመዘገበም';
+
+  @override
+  String get kTelematicsNoPlate => 'ሰሌዳ የለም';
+
+  @override
+  String get kMygigExtrasHandOver => 'ለሌላ ሹፌር ያስረክቡ';
+
+  @override
+  String get kMygigExtrasReassign => 'ለሌላ ሹፌር እንደገና ይመድቡ';
+
+  @override
+  String get kMygigExtrasFirstDriverKeeps => 'የመጀመሪያው ሹፌር ጉዞውን ይይዛል';
+
+  @override
+  String get kMygigExtrasCancelledNoCharge => 'ጉዞው ያለ ክፍያ ይሰረዛል';
+
+  @override
+  String get kMygigExtrasDriver => 'አሽከርካሪ';
+
+  @override
+  String get kMygigExtrasNewRating => 'አዲስ';
+
+  @override
+  String get kMygigExtrasOther => 'ሌላ';
+
+  @override
+  String get kMygigExtrasRide => 'የmyGiG ጉዞ';
+
+  @override
+  String get kMygigExtrasThePickup => 'መሳፈሪያ ቦታው';
+
+  @override
+  String get kMygigExtrasAsDirected => 'እንደተመራው';
+
+  @override
+  String get kMygigExtrasTheDropOff => 'መውረጃ ቦታው';
+
+  @override
+  String get kMygigExtrasStop => 'ማቆሚያ';
+
+  @override
+  String get kMygigExtrasNow => 'አሁን';
+
+  @override
+  String kMygigExtrasNowMeet(String driver) {
+    return 'አሁን፦ መኪና ለመቀየር $driverን በመንገድ ላይ ያግኙ';
+  }
+
+  @override
+  String kMygigExtrasPassengerOne(String count) {
+    return '$count ተሳፋሪ';
+  }
+
+  @override
+  String kMygigExtrasPassengerMany(String count) {
+    return '$count ተሳፋሪዎች';
+  }
+
+  @override
+  String get kMygigExtrasNoLuggage => 'ሻንጣ የለም';
+
+  @override
+  String kMygigExtrasBagOne(String count) {
+    return '$count ሻንጣ';
+  }
+
+  @override
+  String kMygigExtrasBagMany(String count) {
+    return '$count ሻንጣዎች';
+  }
+
+  @override
+  String get kMygigExtrasBusinessAccount => 'የንግድ መለያ';
+
+  @override
+  String get kMygigExtrasPayByLink => 'በሊንክ ክፈል';
+
+  @override
+  String get kMygigExtrasCash => 'ጥሬ ገንዘብ';
+
+  @override
+  String kMygigExtrasMoneyLineMoves(String pay, String amount) {
+    return 'ክፍያ፦ $pay፤ አስቀድሞ የተከፈለው $amount ወደ እርስዎ ይዛወራል።';
+  }
+
+  @override
+  String kMygigExtrasMoneyLine(String pay) {
+    return 'ክፍያ፦ $pay።';
+  }
+
+  @override
+  String kMygigExtrasPassengerMoneyMoves(
+    String pay,
+    String amount,
+    String driver,
+  ) {
+    return '$pay። የከፈሉት $amount ወደ $driver ይዛወራል። ሌላ ምንም አይቀየርም።';
+  }
+
+  @override
+  String kMygigExtrasPassengerMoney(String pay) {
+    return '$pay። ሌላ ምንም አይቀየርም።';
+  }
+
+  @override
+  String kMygigExtrasStatusDriver(String driver, String amount) {
+    return 'ወደ $driver ተልኳል። ጉዞውን እና ተመሳሳዩን ዋጋ፣ $amount፣ ያያሉ፣ እና በተስማሙበት ዋጋ መቀበላቸውን ምልክት ማድረግ አለባቸው።';
+  }
+
+  @override
+  String kMygigExtrasStatusPassenger(String driver, String where) {
+    return '$driver ተቀብሏል። ተሳፋሪውን በመጠበቅ ላይ፦ $where። $driverን ያረጋግጣሉ፣ እርስዎን ያቆያሉ፣ ወይም በነፃ ይሰርዛሉ።';
+  }
+
+  @override
+  String kMygigExtrasStatusDone(String driver) {
+    return 'ለ$driver ተላልፏል።';
+  }
+
+  @override
+  String kMygigExtrasStatusDoneKept(String driver, String amount) {
+    return 'ለ$driver ተላልፏል። ወደ መሳፈሪያ ቦታው ስለመጡ $amount ይቀርልዎታል።';
+  }
+
+  @override
+  String kMygigExtrasStatusDeclined(String driver) {
+    return '$driver ሊወስደው አይችልም። ጉዞው አሁንም የእርስዎ ነው።';
+  }
+
+  @override
+  String get kMygigExtrasStatusKept => 'ተሳፋሪው እርስዎን ያቆያል። ምንም አልተቀየረም።';
+
+  @override
+  String get kMygigExtrasStatusCancelled => 'ለተሳፋሪው ያለ ክፍያ ተሰርዟል።';
+
+  @override
+  String get kMygigExtrasStatusExpired => 'በጊዜው ምላሽ የለም። ጉዞው አሁንም የእርስዎ ነው።';
+
+  @override
+  String get kMygigExtrasStatusStopped =>
+      'እንደገና መመደብን አቁመዋል። ጉዞው አሁንም የእርስዎ ነው።';
+
+  @override
+  String get kMygigExtrasReachApp => 'በget.ride መተግበሪያቸው';
+
+  @override
+  String get kMygigExtrasReachSms => 'በSMS በተላከው ሊንክ';
+
+  @override
+  String get kMygigExtrasReachWhatsapp => 'በሚልኩት የWhatsApp ሊንክ';
+
+  @override
+  String get kMygigExtrasReachHere => 'በስልክዎ ላይ (ያሳዩዋቸው)';
+
+  @override
+  String get kMygigExtrasAreaNearYou => 'በአቅራቢያዎ ያለ አካባቢ';
+
+  @override
+  String kMygigExtrasHourAm(String hour) {
+    return '$hour ጥዋት';
+  }
+
+  @override
+  String kMygigExtrasHourPm(String hour) {
+    return '$hour ከሰዓት';
+  }
+
+  @override
+  String get kMygigExtrasNotEnoughRides => 'በዚህ ቀን እዚህ ገና በቂ የmyGiG ጉዞዎች የሉም።';
+
+  @override
+  String kMygigExtrasBusiestAt(String hours) {
+    return 'በጣም የተጨናነቀው በ$hours።';
+  }
+
+  @override
+  String kMygigExtrasListAnd(String items, String last) {
+    return '$items እና $last';
+  }
+
+  @override
+  String get kMygigExtrasYourDriver => 'ሹፌርዎ';
+
+  @override
+  String get kMygigExtrasAppTitle => 'የget.ride መተግበሪያን ያግኙ';
+
+  @override
+  String kMygigExtrasAppBody(String driver) {
+    return '$driverን ወይም ማንኛውንም ሹፌር ያስይዙ፣ ጉዞዎችዎን ይከታተሉ እና ደረሰኞችዎን ያስቀምጡ።';
+  }
+
+  @override
+  String kMygigExtrasAppBodyCode(String driver, String code) {
+    return 'በ$driver ኮድ $code ይመዝገቡ። $driverን ወይም ማንኛውንም ሹፌር ያስይዙ፣ ጉዞዎችዎን ይከታተሉ እና ደረሰኞችዎን ያስቀምጡ።';
+  }
+
+  @override
+  String kMygigExtrasAppBodyCoins(String driver, String code, String coins) {
+    return 'በ$driver ኮድ $code ይመዝገቡ እና $coins GET.coin ያግኙ። $driverን ወይም ማንኛውንም ሹፌር ያስይዙ፣ ጉዞዎችዎን ይከታተሉ እና ደረሰኞችዎን ያስቀምጡ።';
+  }
+
+  @override
+  String get kMygigExtrasEnterTip => 'ቲፕ ያስገቡ።';
+
+  @override
+  String kMygigExtrasTipMax(String amount) {
+    return 'ከፍተኛው ቲፕ $amount ነው።';
+  }
+
+  @override
+  String get kMygigExtrasIdPassport => 'ፓስፖርት';
+
+  @override
+  String get kMygigExtrasIdBrn => 'የንግድ ምዝገባ';
+
+  @override
+  String get kMygigExtrasIdArmy => 'የሠራዊት ወይም የፖሊስ መታወቂያ';
+
+  @override
+  String get kMygigExtrasEinvoiceName => 'በደረሰኙ ላይ ያለውን ስም ያስገቡ።';
+
+  @override
+  String get kMygigExtrasEinvoiceEmail => 'ለኢ-ደረሰኙ የኢሜይል አድራሻ ያስገቡ።';
+
+  @override
+  String get kMygigExtrasEinvoiceTinOrId =>
+      'የTIN ቁጥርዎን፣ ወይም የመታወቂያ ወይም የፓስፖርት ቁጥርዎን ያስገቡ።';
+
+  @override
+  String get kMygigExtrasEinvoiceTinShape => 'TIN ከ6 እስከ 20 ፊደላትና ቁጥሮች ነው።';
+
+  @override
+  String get kMygigExtrasEinvoiceWholeId => 'ሙሉውን የመታወቂያ ቁጥር ያስገቡ።';
+
+  @override
+  String get kMygigExtrasEinvoiceSaved =>
+      'ተቀምጧል። get.ride ወደ LHDN MyInvois ይልከዋል እና ሲረጋገጥ ኢ-ደረሰኙን በኢሜይል ይልክልዎታል።';
+
+  @override
+  String kMygigExtrasUsuallyGoesTo(String place) {
+    return 'ብዙ ጊዜ ወደ $place ይሄዳል';
+  }
+
+  @override
+  String kMygigExtrasRidesWithYouOne(String count) {
+    return 'ከእርስዎ ጋር $count የmyGiG ጉዞ';
+  }
+
+  @override
+  String kMygigExtrasRidesWithYouMany(String count) {
+    return 'ከእርስዎ ጋር $count የmyGiG ጉዞዎች';
+  }
+
+  @override
+  String kFreightUpToKg(String kg) {
+    return 'እስከ $kg ኪ.ግ';
+  }
+
+  @override
+  String kFreightSizeCm(String length, String width, String height) {
+    return '$length x $width x $height ሴሜ';
+  }
+
+  @override
+  String kFreightSizeM(String length, String width, String height) {
+    return 'ርዝ/ስፋ/ቁመ $length/$width/$height ሜ';
+  }
+
+  @override
+  String get kFreightHelperOne => 'ሹፌሩ ይጭናል እና ይሸከማል፣ በአንድ ዕቃ እስከ 30 ኪ.ግ';
+
+  @override
+  String get kFreightHelperTwo => 'ሹፌሩ እና አንድ ረዳት፣ ለከባድ ዕቃዎች';
+
+  @override
+  String get kFreightClosedBody => 'የተሸፈኑ ቫኖችና የጭነት መኪኖች ብቻ፣ ለዝናብና ለአቧራ';
+
+  @override
+  String get kFreightRideAlong => 'ከጭነቱ ጋር እንዲጓዙ አንድ መቀመጫ ለእርስዎ';
+
+  @override
+  String get kFreightFree => 'ነፃ';
+
+  @override
+  String get kFreightPickupSoon => '10-20 ደቂቃ';
+
+  @override
+  String get kFreightPickupWithinHour => 'እስከ 1 ሰዓት';
+
+  @override
+  String get kFreightPickupSchedule => 'ቀጠሮ';
+
+  @override
+  String kFreightSuggested(String low, String high) {
+    return 'ለዚህ ጉዞና ተሽከርካሪ ከ$low እስከ $high ይመከራል።';
+  }
+
+  @override
+  String get kFreightEnterFare => 'ዋጋዎን ያስገቡ';
+
+  @override
+  String get kFreightAddPickup => 'የመቀበያ ቦታውን ያክሉ።';
+
+  @override
+  String get kFreightAddDestination => 'መድረሻውን ያክሉ።';
+
+  @override
+  String get kFreightDescribeCargo => 'ጭነትዎን ይግለጹ።';
+
+  @override
+  String get kFreightChooseSize => 'የተሽከርካሪ መጠን ይምረጡ።';
+
+  @override
+  String get kFreightEnterValue => 'የዕቃዎችዎን ዋጋ ያስገቡ።';
+
+  @override
+  String get kFreightValueOverLimit => 'የዕቃዎችዎ ዋጋ እዚህ ካለው ገደብ በላይ ነው።';
+
+  @override
+  String get kFreightConfirmProhibited => 'ጭነትዎ ምንም የተከለከሉ ዕቃዎች እንደሌሉበት ያረጋግጡ።';
+
+  @override
+  String get kFreightOfferFare => 'ዋጋዎን ያቅርቡ።';
+
+  @override
+  String get kFreightWaitPhoto => 'ፎቶው ሰቅሎ እስኪጨርስ ይጠብቁ።';
+
+  @override
+  String get kFreightStatusOpen => 'ሹፌሮችን በመፈለግ ላይ';
+
+  @override
+  String get kFreightStatusAccepted => 'አሽከርካሪው በመንገድ ላይ ነው';
+
+  @override
+  String get kFreightStatusArrived => 'አሽከርካሪው ደርሷል';
+
+  @override
+  String get kFreightStatusOnTrip => 'ወደ መድረሻው በመንገድ ላይ';
+
+  @override
+  String get kFreightStatusCompleted => 'ደርሷል';
+
+  @override
+  String get kFreightStatusCancelled => 'ተሰርዟል';
+
+  @override
+  String get kFreightStatusExpired => 'ሹፌር አልተገኘም';
+
+  @override
+  String kFreightMinFree(String minutes) {
+    return '$minutes ደቂቃ ነፃ';
+  }
+
+  @override
+  String kFreightMinFreeThen(String minutes, String amount) {
+    return '$minutes ደቂቃ ነፃ፣ ከዚያ በደቂቃ $amount';
+  }
+
+  @override
+  String kFreightValueAtMost(String amount) {
+    return 'የዕቃዎችዎ ዋጋ እዚህ ቢበዛ $amount ሊሆን ይችላል።';
+  }
+
+  @override
+  String get kPartnerReviewGroupDetails => 'የእርስዎ ዝርዝሮች';
+
+  @override
+  String get kPartnerReviewGroupNationalId => 'ብሔራዊ መታወቂያ';
+
+  @override
+  String get kPartnerReviewGroupCompany => 'የእርስዎ ኩባንያ';
+
+  @override
+  String get kPartnerReviewGroupDriverPermit => 'የሹፌር ፈቃድ';
+
+  @override
+  String get kPartnerReviewGroupServices => 'የPartner Service አይነት';
+
+  @override
+  String get kPartnerReviewGroupVehicle => 'ተሽከርካሪ';
+
+  @override
+  String get kPartnerReviewGroupVehicleDocs => 'የተሽከርካሪ ሰነዶች';
+
+  @override
+  String get kPartnerReviewGroupServiceDocs => 'የአገልግሎት ሰነዶች';
+
+  @override
+  String get kPartnerReviewGroupVehiclePermits => 'የተሽከርካሪ ፈቃዶች';
+
+  @override
+  String kPartnerReviewFilesAdded(String added, String total) {
+    return 'ከ$total $added ታክሏል';
+  }
+
+  @override
+  String kPartnerReviewValidUntil(String date) {
+    return 'እስከ $date የሚሰራ';
+  }
+
+  @override
+  String get kPartnerReviewNotUploaded => 'አልተሰቀለም';
+
+  @override
+  String get kPartnerReviewUploaded => 'ተሰቅሏል';
+
+  @override
+  String get kPartnerReviewFixed => 'ተስተካክሏል · ከማመልከቻዎ ጋር ይላካል';
+
+  @override
+  String get kPartnerReviewApproved => 'ጸድቋል';
+
+  @override
+  String kPartnerReviewRejected(String note) {
+    return 'ውድቅ ተደርጓል፦ $note';
+  }
+
+  @override
+  String kPartnerReviewChangedByAdmin(String note) {
+    return 'በአስተዳዳሪ ተቀይሯል፦ $note';
+  }
+
+  @override
+  String get kPartnerReviewRetakePhoto => 'ፎቶውን እንደገና ያንሱ';
+
+  @override
+  String get kPartnerReviewEdit => 'አርትዕ';
+
+  @override
+  String get kPartnerReviewUploadAgain => 'እንደገና ስቀል';
+
+  @override
+  String get kPartnerReviewChangeServices => 'አገልግሎቶችን ቀይር';
+
+  @override
+  String get kPartnerReviewView => 'ተመልከት';
+
+  @override
+  String kPartnerReviewFixAgain(String action) {
+    return 'እንደገና $action';
+  }
+
+  @override
+  String get kFamilyRuleNever => 'በፍጹም';
+
+  @override
+  String get kFamilyRuleRide => 'በጉዞ ላይ ሳሉ';
+
+  @override
+  String get kFamilyRuleAlways => 'ሁልጊዜ፣ አባሉ ከፈቀደ';
+
+  @override
+  String get kFamilyMemberLineNever => 'በቤተሰቡ ውስጥ ማንም የት እንዳሉ አያይም።';
+
+  @override
+  String get kFamilyMemberLineRide =>
+      'አስተናጋጅዎ በጉዞ ላይ ሳሉ አካባቢዎን ያያል። ይህ በበራ ቁጥር «ከቤተሰብ ጋር ተጋርቷል» የሚል ምልክት ይታያል።';
+
+  @override
+  String get kFamilyMemberLineAlways =>
+      'አስተናጋጅዎ በማንኛውም ጊዜ አካባቢዎን ሊያይ ይችላል፣ ግን «ከቤተሰብ ጋር አጋራ»ን ካበሩ በኋላ ብቻ። ይህ በበራ ቁጥር «ከቤተሰብ ጋር ተጋርቷል» የሚል ምልክት ይታያል።';
+
+  @override
+  String kFamilyListAnd(String items, String last) {
+    return '$items እና $last';
+  }
+
+  @override
+  String get kFamilyMember => 'አባል';
+
+  @override
+  String get kFamilySomeone => 'አንድ ሰው';
+
+  @override
+  String get kFamilyNoServicesYet => 'ገና ምንም አገልግሎት የለም';
+
+  @override
+  String kFamilyPayWith(String host, String services) {
+    return 'በ$host GET.wallet ለ$services መክፈል ይችላሉ።';
+  }
+
+  @override
+  String kFamilyPayWithS(String host, String services) {
+    return 'በ$host GET.wallet ለ$services መክፈል ይችላሉ።';
+  }
+
+  @override
+  String kFamilyPayWithMonth(String host, String month, String services) {
+    return 'በ$host GET.wallet፣ በወር እስከ $month፣ ለ$services መክፈል ይችላሉ።';
+  }
+
+  @override
+  String kFamilyPayWithMonthS(String host, String month, String services) {
+    return 'በ$host GET.wallet፣ በወር እስከ $month፣ ለ$services መክፈል ይችላሉ።';
+  }
+
+  @override
+  String kFamilyPayWithTrip(String host, String trip, String services) {
+    return 'በ$host GET.wallet እና በጉዞ $trip፣ ለ$services መክፈል ይችላሉ።';
+  }
+
+  @override
+  String kFamilyPayWithTripS(String host, String trip, String services) {
+    return 'በ$host GET.wallet እና በጉዞ $trip፣ ለ$services መክፈል ይችላሉ።';
+  }
+
+  @override
+  String kFamilyPayWithMonthTrip(
+    String host,
+    String month,
+    String trip,
+    String services,
+  ) {
+    return 'በ$host GET.wallet፣ በወር እስከ $month እና በጉዞ $trip፣ ለ$services መክፈል ይችላሉ።';
+  }
+
+  @override
+  String kFamilyPayWithMonthTripS(
+    String host,
+    String month,
+    String trip,
+    String services,
+  ) {
+    return 'በ$host GET.wallet፣ በወር እስከ $month እና በጉዞ $trip፣ ለ$services መክፈል ይችላሉ።';
+  }
+
+  @override
+  String kFamilyTermsNever(String host) {
+    return '$host አካባቢዎን አያይም። $host ቤተሰቡ የሚከፍልባቸውን ጉዞዎች ያያል።';
+  }
+
+  @override
+  String kFamilyTermsRide(String host) {
+    return 'ቤተሰቡ በሚሸፍነው ጉዞ ላይ ሳሉ $host አካባቢዎን እና እነዚያን ጉዞዎች ያያል። ይህ በበራ ቁጥር «ከቤተሰብ ጋር ተጋርቷል» የሚል ምልክት ይታያል።';
+  }
+
+  @override
+  String kFamilyTermsAlways(String host) {
+    return 'በጉዞ ላይ ሳሉ $host አካባቢዎን ያያል፣ በሌላ ጊዜ ደግሞ «ከቤተሰብ ጋር አጋራ»ን ካበሩ ብቻ። ይህ በበራ ቁጥር «ከቤተሰብ ጋር ተጋርቷል» የሚል ምልክት ይታያል።';
+  }
+
+  @override
+  String kFamilyTermsPlus(String host) {
+    return '$host አባል እስከሆነ ድረስ የ$host GET.Plus እርስዎንም ይሸፍናል፦ የአባል ዋጋዎች፣ ቅድሚያ ማገናኘት እና የቤተሰቡ ወርሃዊ ነፃ ስረዛዎች።';
+  }
+
+  @override
+  String kFamilyTermsPlusS(String host) {
+    return '$host አባል እስከሆነ ድረስ የ$host GET.Plus እርስዎንም ይሸፍናል፦ የአባል ዋጋዎች፣ ቅድሚያ ማገናኘት እና የቤተሰቡ ወርሃዊ ነፃ ስረዛዎች።';
+  }
+
+  @override
+  String get kFamilyTermsVisibility =>
+      'ማን እንደሚያይዎት ሁልጊዜ ማየት ይችላሉ። ማንም ሳያውቁ ሊከታተልዎ አይችልም።';
+
+  @override
+  String get kFamilyTermsLeave => 'በማንኛውም ጊዜ መውጣት ይችላሉ፤ ማጋራት ወዲያውኑ ይቆማል።';
+
+  @override
+  String kFamilyPayLabel(String host) {
+    return 'Family · የ$host GET.wallet';
+  }
+
+  @override
+  String kFamilyPayLabelS(String host) {
+    return 'Family · የ$host GET.wallet';
+  }
+
+  @override
+  String get kFamilyHost => 'የቤተሰብ አስተናጋጅ';
+
+  @override
+  String kFamilyLeftThisMonth(String amount) {
+    return 'በዚህ ወር ለእርስዎ $amount ቀርቷል';
+  }
+
+  @override
+  String get kFamilyNotAllowedService => 'ለዚህ አገልግሎት አይፈቀድም';
+
+  @override
+  String kFamilyChildChip(String name) {
+    return '$name (ልጅ)';
+  }
+
+  @override
+  String kFamilyViewerHost(String name, String what) {
+    return '$name (የቤተሰብ አስተናጋጅ)፦ $what።';
+  }
+
+  @override
+  String kFamilyViewer(String name, String what) {
+    return '$name፦ $what።';
+  }
+
+  @override
+  String get kFamilyLiveLocation => 'የቀጥታ አካባቢ';
+
+  @override
+  String get kFamilySafetyTeamSees =>
+      'የGET.ride የደህንነት ቡድን፦ ለሪፖርት ወይም ለSOS ሲከፍቱት ብቻ፤ እያንዳንዱ እይታ ይመዘገባል እና መዝገቡን ለማየት መጠየቅ ይችላሉ።';
+
+  @override
+  String get kFamilyOnARide => 'በጉዞ ላይ';
+
+  @override
+  String kFamilyOnARideRoute(String route) {
+    return 'በጉዞ ላይ · $route';
+  }
+
+  @override
+  String kFamilyFromTo(String from, String to) {
+    return '$from ወደ $to';
+  }
+
+  @override
+  String get kFamilySharingLocation => 'አካባቢ በማጋራት ላይ';
+
+  @override
+  String kFamilyNear(String area) {
+    return 'በ$area አቅራቢያ';
+  }
+
+  @override
+  String get kFamilyParent => 'ወላጅ';
+
+  @override
+  String get kFamilyChild => 'ልጅ';
+
+  @override
+  String kFamilyChildIntro(String name, String bookedBy) {
+    return '$name፣ በ$bookedBy የተያዘ። ከመግባታቸው በፊት ፎቶውን ያረጋግጡ እና ባለ 4 አሃዝ ኮዱን ይጠይቁ።';
+  }
+
+  @override
+  String kFamilyChildIntroAge(String name, String age, String bookedBy) {
+    return '$name፣ $age፣ በ$bookedBy የተያዘ። ከመግባታቸው በፊት ፎቶውን ያረጋግጡ እና ባለ 4 አሃዝ ኮዱን ይጠይቁ።';
+  }
+
+  @override
+  String kFamilyChildIntroAdult(String name, String bookedBy) {
+    return '$name፣ በ$bookedBy የተያዘ። ከመግባታቸው በፊት ፎቶውን ያረጋግጡ እና ባለ 4 አሃዝ ኮዱን ይጠይቁ (አንድ አዋቂ አብሮ ይጓዛል)።';
+  }
+
+  @override
+  String kFamilyChildIntroAgeAdult(String name, String age, String bookedBy) {
+    return '$name፣ $age፣ በ$bookedBy የተያዘ። ከመግባታቸው በፊት ፎቶውን ያረጋግጡ እና ባለ 4 አሃዝ ኮዱን ይጠይቁ (አንድ አዋቂ አብሮ ይጓዛል)።';
+  }
+
+  @override
+  String get kFamilySignInAgain => 'ይህን ለማድረግ እንደገና ይግቡ።';
+
+  @override
+  String get kFamilyDidntWork => 'አልሰራም። እባክዎ እንደገና ይሞክሩ።';
+
+  @override
+  String get kFamilyErrNotMember => 'ለእርስዎ በሚከፍል ቤተሰብ ውስጥ አይደሉም።';
+
+  @override
+  String get kFamilyErrOff => 'Family በአካባቢዎ አይገኝም።';
+
+  @override
+  String get kFamilyErrModuleOff => 'የFamily ክፍያ ለዚህ አገልግሎት አይገኝም።';
+
+  @override
+  String get kFamilyErrServiceNotAllowed => 'ቤተሰብዎ ይህን አገልግሎት አይሸፍንም።';
+
+  @override
+  String get kFamilyErrRideLimit => 'ይህ ለአንድ ጉዞ ከተፈቀደው የቤተሰብ ገደብ በላይ ነው።';
+
+  @override
+  String get kFamilyErrLimitReached => 'የዚህ ወር የቤተሰብ ገደብ ይህን አይሸፍንም።';
+
+  @override
+  String get kFamilyErrNotHost => 'ለቤተሰብ አባላት ማስያዝ የሚችለው የቤተሰብ አስተናጋጁ ብቻ ነው።';
+
+  @override
+  String get kFamilyErrBookForOff => 'ለቤተሰብ አባል ማስያዝ ለዚህ አገልግሎት አይገኝም።';
+
+  @override
+  String get kFamilyErrChildNotAllowed => 'በዚህ አገልግሎት ለልጆች ማስያዝ አይቻልም።';
+
+  @override
+  String get kFamilyErrChildTooYoung => 'ይህ ልጅ ከአዋቂ ጋር ይጓዛል።';
+
+  @override
+  String get kFamilyErrChildrenOff => 'በአካባቢዎ ለልጆች ጉዞዎች አይገኙም።';
+
+  @override
+  String get kFamilyErrOnlyForMember => 'የቤተሰብ ክፍያ ለአባሉ የራሱ ጉዞ ብቻ ነው።';
+
+  @override
+  String get kFamilyErrWomenDriversOnly =>
+      'ይህ የልጅ ጉዞ ነው፦ የሚወስዱት ሴት ሹፌሮች ብቻ ናቸው።';
+
+  @override
+  String get kFamilyErrPickupCodeNeeded => 'ጉዞውን ለመጀመር የልጁን የመሳፈሪያ ኮድ ያስገቡ።';
+
+  @override
+  String get kFamilyErrFull => 'ቤተሰብዎ ሞልቷል። ተጨማሪ አባላት ይጠይቁ።';
+
+  @override
+  String get kFamilyErrAlreadyInvited => 'ይህ ቁጥር አስቀድሞ በቤተሰብዎ ውስጥ አለ።';
+
+  @override
+  String get kFamilyErrAlreadyMember => 'አስቀድመው በአንድ ቤተሰብ ውስጥ ነዎት። መጀመሪያ ይውጡ።';
+
+  @override
+  String get kFamilyErrCantInvite => 'ይህን ቁጥር መጋበዝ አይቻልም።';
+
+  @override
+  String get kFamilyErrInviteGone => 'ይህ ግብዣ አብቅቷል።';
+
+  @override
+  String get kFamilyErrMonthCap => 'ያ ወርሃዊ ገደብ አካባቢዎ ከሚፈቅደው በላይ ነው።';
+
+  @override
+  String get kFamilyErrPerRideChoice => 'ከቀረቡት የአንድ ጉዞ ገደቦች አንዱን ይምረጡ።';
+
+  @override
+  String get kFamilyErrLocationNotAllowed => 'አካባቢዎ ያን ያህል የአካባቢ ማጋራት አይፈቅድም።';
+
+  @override
+  String get kFamilyErrBadPhone => 'ስልክ ቁጥራቸውን ያስገቡ።';
+
+  @override
+  String get kFamilyErrNameNeeded => 'ስም ያስገቡ።';
+
+  @override
+  String get kFamilyErrChildAge => 'ልጅ ማለት ከ18 ዓመት በታች ነው። አዋቂን በስልክ ይጋብዙ።';
+
+  @override
+  String get kFamilyErrCapWanted => 'አሁን ካሉዎት በላይ አባላት ይጠይቁ።';
+
+  @override
+  String get kFamilyErrReasonNeeded => 'ምክንያቱን ቢያንስ በ10 ፊደላት ይግለጹ።';
+
+  @override
+  String get kFamilyErrCodeUsed => 'ልጁ አስቀድሞ ተወስዷል።';
+
+  @override
+  String get kFamilyErrNotFamilyTrip => 'ቤተሰቡ ለዚህ ጉዞ አይከፍልም።';
+
+  @override
+  String get kFamilyErrGone => 'ይህ ቤተሰብ ከአሁን በኋላ የለም።';
+
+  @override
+  String get kFamilyErrRequestGone => 'በዚህ ጥያቄ ላይ አስቀድሞ ውሳኔ ተሰጥቷል።';
+
+  @override
+  String get kFamilyErrUnknownService => 'አገልግሎቶችን ከዝርዝሩ ይምረጡ።';
+
+  @override
+  String get kFamilyErrFixed => 'ጉዞው ለማን እንደሆነ መቀየር አይቻልም።';
+
+  @override
+  String get kFamilyErrBusiness => 'የሥራ ጉዞ የሚከፈለው በኩባንያው ነው እንጂ በቤተሰቡ አይደለም።';
+
+  @override
+  String get kFamilyInvited => 'ተጋብዟል';
+
+  @override
+  String get kFamilyInviteExpired => 'ግብዣው ጊዜው አልፎበታል';
+
+  @override
+  String get kFamilyInvitedToday => 'ተጋብዟል · ዛሬ ያበቃል';
+
+  @override
+  String kFamilyInvitedDaysOne(String days) {
+    return 'ተጋብዟል · በ$days ቀን ውስጥ ያበቃል';
+  }
+
+  @override
+  String kFamilyInvitedDaysMany(String days) {
+    return 'ተጋብዟል · በ$days ቀናት ውስጥ ያበቃል';
+  }
+
+  @override
+  String get kFamilyOnARideNow => 'አሁን በጉዞ ላይ';
+
+  @override
+  String get kFamilyChildProfile => 'የልጅ መገለጫ · ጉዞዎቹን እርስዎ ያስይዛሉ';
+
+  @override
+  String get kFamilyOnARideShared => 'በጉዞ ላይ · ከእርስዎ ጋር ተጋርቷል';
+
+  @override
+  String kFamilySpentOfLimit(String spent, String limit) {
+    return 'በዚህ ወር ከ$limit ውስጥ $spent';
+  }
+
+  @override
+  String get kFamilyReasonReport => 'ሪፖርት';
+
+  @override
+  String get kFamilyReasonSos => 'SOS';
+
+  @override
+  String get kFamilyReasonLegal => 'ሕጋዊ ጥያቄ';
+
+  @override
+  String get kFamilyReasonSupport => 'ድጋፍ';
+
+  @override
+  String kFamilyYoureIn(String host) {
+    return 'በ$host ቤተሰብ ውስጥ ነዎት';
+  }
+
+  @override
+  String kFamilyYoureInS(String host) {
+    return 'በ$host ቤተሰብ ውስጥ ነዎት';
+  }
+
+  @override
+  String kFamilyJoined(String host) {
+    return 'የ$host ቤተሰብን ተቀላቅለዋል። በማንኛውም ጊዜ መውጣት ይችላሉ።';
+  }
+
+  @override
+  String kFamilyJoinedS(String host) {
+    return 'የ$host ቤተሰብን ተቀላቅለዋል። በማንኛውም ጊዜ መውጣት ይችላሉ።';
+  }
+
+  @override
+  String kFamilyOwnerGetWallet(String owner) {
+    return 'የ$owner GET.wallet';
+  }
+
+  @override
+  String kFamilyOwnerGetWalletS(String owner) {
+    return 'የ$owner GET.wallet';
+  }
+
+  @override
+  String get kModelsStatusOpen => 'ሹፌር በመፈለግ ላይ';
+
+  @override
+  String get kModelsStatusAccepted => 'ሹፌሩ በመንገድ ላይ ነው';
+
+  @override
+  String get kModelsStatusArrived => 'ሹፌሩ ደርሷል';
+
+  @override
+  String get kModelsStatusOnTrip => 'በጉዞ ላይ';
+
+  @override
+  String get kModelsStatusCompleted => 'ተጠናቋል';
+
+  @override
+  String get kModelsStatusCancelled => 'ተሰርዟል';
+
+  @override
+  String get kModelsStatusExpired => 'ሹፌር አልተገኘም';
+
+  @override
+  String get kModelsPassenger => 'ተሳፋሪ';
+
+  @override
+  String get kModelsNewDropOff => 'አዲስ መውረጃ';
+
+  @override
+  String get kModelsSupport => 'ድጋፍ';
+
+  @override
+  String get kDispatchRepositoryCantGiveRole => 'ያንን ሚና መስጠት አይችሉም።';
+
+  @override
+  String get kDispatchRepositoryAlreadyAdmin => 'እዚያ አስቀድመው የመቆሚያው አስተዳዳሪ ናቸው።';
+
+  @override
+  String get kDispatchRepositorySelf => 'ራስዎን እንደ ሠራተኛ ማከል አይችሉም።';
+
+  @override
+  String get kDispatchRepositoryCheckNamePhone => 'ስሙን እና ስልክ ቁጥሩን ያረጋግጡ።';
+
+  @override
+  String kDispatchRepositoryCouldntCreateId(String code) {
+    return 'መለያውን መፍጠር አልተቻለም ($code)። እንደገና ይሞክሩ።';
+  }
+
+  @override
+  String get kDispatchRepositoryNoGateway =>
+      'ለዲስፓች የክፍያ መግቢያ አልተዘጋጀም፦ በቆጣሪው ይቀበሉ።';
+
+  @override
+  String get kDispatchRepositoryFareUnknown => 'ሊንኩ የሚዘጋጀው ዋጋው ሲታወቅ ነው።';
+
+  @override
+  String get kDispatchRepositoryAlreadyPaid => 'ይህ ትዕዛዝ አስቀድሞ ተከፍሏል።';
+
+  @override
+  String get kDispatchRepositoryOrderClosed => 'ይህ ትዕዛዝ ተዘግቷል።';
+
+  @override
+  String get kDispatchRepositoryGatewayNeedsForm =>
+      'ይህ የክፍያ መግቢያ ሊንክ መላክ አይችልም። ለዲስፓች የክፍያ ሊንኮች ሌላ ይምረጡ።';
+
+  @override
+  String get kDispatchRepositoryNotAuthorized =>
+      'የዚህን መቆሚያ የክፍያ ሊንክ መላክ የሚችሉት የመቆሚያው ሰዎች ብቻ ናቸው።';
+
+  @override
+  String get kDispatchRepositoryLinkFailed =>
+      'የክፍያ ሊንኩን መፍጠር አልተቻለም። እንደገና ይሞክሩ።';
+
+  @override
+  String get kApproverInboxRepositoryRegistrationDate => 'የምዝገባ ቀን';
+
+  @override
+  String get kApproverInboxRepositoryStartDate => 'የመጀመሪያ ቀን';
+
+  @override
+  String get kApproverInboxRepositoryUser => 'ተጠቃሚ';
+
+  @override
+  String get kApproverInboxRepositoryDocument => 'ሰነድ';
+
+  @override
+  String get kApproverInboxRepositoryFront => 'ፊት';
+
+  @override
+  String get kApproverInboxRepositoryBack => 'ኋላ';
+
+  @override
+  String get kApproverInboxRepositoryLeft => 'ግራ';
+
+  @override
+  String get kApproverInboxRepositoryRight => 'ቀኝ';
+
+  @override
+  String get kConnectionCheckTooSlow =>
+      'GET.ride ለመመለስ ዘገየ። ትንሽ ቆይተው እንደገና ይሞክሩ።';
+
+  @override
+  String get kConnectionCheckServerError =>
+      'GET.ride በስህተት መለሰ። ትንሽ ቆይተው እንደገና ይሞክሩ።';
+
+  @override
+  String get kConnectionCheckUnreachable =>
+      'GET.rideን ማግኘት አልተቻለም። ግንኙነትዎን ያረጋግጡና እንደገና ይሞክሩ።';
+
+  @override
+  String get kDocCapturedAtUpload => 'በሚጫንበት ጊዜ';
+
+  @override
+  String get kDocCapturedTypedByPartner => 'በአጋሩ የተተየበ';
+
+  @override
+  String get kDocCapturedServerReading => 'የሰርቨር ንባብ';
+
+  @override
+  String get kDocCapturedYourScan => 'የእርስዎ ስካን';
+
+  @override
+  String kDocCapturedSummary(String captured, String required) {
+    return 'ከ$required አስፈላጊ መስኮች $captured ተይዘዋል';
+  }
+
+  @override
+  String kDocCapturedMismatches(String count) {
+    return '$count አይዛመድም';
+  }
+
+  @override
+  String kDocCapturedToCheck(String count) {
+    return '$count መረጋገጥ አለበት';
+  }
+
+  @override
+  String get kDocCapturedNotReadYet => 'በሰርቨሩ ላይ ገና አልተነበበም።';
+
+  @override
+  String kDocCapturedLastReadBy(String engine) {
+    return 'ለመጨረሻ ጊዜ በሰርቨሩ ላይ በ$engine ተነቧል';
+  }
+
+  @override
+  String get kDocCapturedTheServer => 'ሰርቨሩ';
+
+  @override
+  String get kProfileIdentityInvalidEmail => 'ትክክለኛ ኢሜይል አድራሻ ያስገቡ';
+
+  @override
+  String get kProfileIdentityIdLetters => 'በመታወቂያዎ ላይ እንደታተመው ፊደላትና ቁጥሮችን ይጠቀሙ';
+
+  @override
+  String get kProfileIdentityIdTooShort => 'ለፓስፖርት ወይም ለመታወቂያ ቁጥር በጣም አጭር ነው';
+
+  @override
+  String get kProfileIdentityIdTooLong => 'ለፓስፖርት ወይም ለመታወቂያ ቁጥር በጣም ረጅም ነው';
+
+  @override
+  String get kOptionChargeNoCharge => 'ክፍያ የለም';
+
+  @override
+  String kOptionChargePercentOfFare(String percent) {
+    return 'ከዋጋው $percent%';
+  }
+
+  @override
+  String get kTripHistoryAll => 'ሁሉም';
+
+  @override
+  String get kTripHistoryOngoing => 'በሂደት ላይ';
+
+  @override
+  String get kTripHistoryCompleted => 'የተጠናቀቁ';
+
+  @override
+  String get kTripHistoryCancelled => 'የተሰረዙ';
+
+  @override
+  String get kIdAutoCheckSelfieMatches => 'የራስዎ ፎቶ ከመታወቂያ ፎቶዎ ጋር ይዛመዳል';
+
+  @override
+  String get kIdAutoCheckComparing => 'የራስዎን ፎቶ ከመታወቂያ ፎቶዎ ጋር በማነጻጸር ላይ';
+
+  @override
+  String get kIdAutoCheckWeakMatch => 'የራስዎ ፎቶ ከመታወቂያ ፎቶዎ ጋር በበቂ ሁኔታ አልተዛመደም';
+
+  @override
+  String get kIdAutoCheckNoMatch => 'የራስዎን ፎቶ ከመታወቂያ ፎቶዎ ጋር ማዛመድ አልተቻለም';
+
+  @override
+  String get kIdAutoCheckIdMatches => 'የመታወቂያ ቁጥሩ ከካርድዎ ጋር ይዛመዳል';
+
+  @override
+  String get kIdAutoCheckIdUnreadable => 'መታወቂያዎ በግልጽ ሊነበብ አልቻለም';
+
+  @override
+  String get kIdAutoCheckIdMismatch => 'ያስገቡት የመታወቂያ ቁጥር ከካርድዎ ጋር አይዛመድም';
+
+  @override
+  String get kIdAutoCheckLivePassed => 'የቀጥታ የራስ ፎቶ (ዓይን ማርገብገብ) አልፏል';
+
+  @override
+  String get kIdAutoCheckTakeLiveSelfie =>
+      'በመገለጫዎ ውስጥ የቀጥታ የራስ ፎቶ (ዓይን ማርገብገብ) ያንሱ';
+
+  @override
+  String get kIdAutoCheckVerified => 'ተረጋግጠዋል';
+
+  @override
+  String get kIdAutoCheckTeamWillCheck =>
+      'እናመሰግናለን። ቡድናችን መታወቂያዎን በቅርቡ ያረጋግጣል።';
+
+  @override
+  String get kHelpAnswerUnknown =>
+      'ይቅርታ፣ ለዚያ መልሱን ገና አላውቅም። የድጋፍ ቡድናችን በቻት ሊረዳዎ ይችላል።';
+
+  @override
+  String get kHelpAnswerNoted => 'መልስ እንድንጨምር ጥያቄዎን አስተላልፌዋለሁ።';
+
+  @override
+  String get kHelpAnswerSuggestions => 'ሊረዱ የሚችሉ ጥቂት ነገሮች አግኝቻለሁ፦';
+
+  @override
+  String get kHelpAnswerTentative => 'ይህ ሊረዳ ይችላል፦';
+
+  @override
+  String get kRideRatingPoor => 'ደካማ';
+
+  @override
+  String get kRideRatingFair => 'መካከለኛ';
+
+  @override
+  String get kRideRatingGood => 'ጥሩ';
+
+  @override
+  String get kRideRatingVeryGood => 'በጣም ጥሩ';
+
+  @override
+  String get kRideRatingExcellent => 'እጅግ በጣም ጥሩ';
+
+  @override
+  String get kRideRatingTapStar => 'ለመገምገም ኮከብ ይንኩ';
+
+  @override
+  String get kRideRatingWhatWentWrong => 'ምን ተበላሸ?';
+
+  @override
+  String get kRideRatingWhatWentWell => 'ምን ጥሩ ሆነ?';
+
+  @override
+  String get kRideRatingNotRated => 'አልተገመገመም።';
+
+  @override
+  String get kRideRatingRatedOne => '1 ኮከብ ሰጥተዋል።';
+
+  @override
+  String kRideRatingRatedMany(String stars) {
+    return '$stars ኮከቦች ሰጥተዋል።';
+  }
+
+  @override
+  String get kRideRatingTooLate => 'ይህን ጉዞ ለመገምገም ጊዜው አልፏል።';
+
+  @override
+  String get kRideRatingNotFinished => 'ጉዞው ካለቀ በኋላ መገምገም ይችላሉ።';
+
+  @override
+  String get kRideRatingChooseStars => 'ከ1 እስከ 5 ኮከቦች ይምረጡ።';
+
+  @override
+  String get kRideRatingOnlyPassenger => 'ይህን ጉዞ መገምገም የሚችለው ተሳፋሪው ብቻ ነው።';
+
+  @override
+  String get kRideRatingSaveFailed =>
+      'ግምገማዎን ማስቀመጥ አልተቻለም። ግንኙነትዎን ያረጋግጡና እንደገና ይሞክሩ።';
+
+  @override
+  String get kSmsCodeExpired =>
+      'ያ ኮድ ጊዜው አልፎበታል። አዲስ ለማግኘት ቁልፍ ቃሉን እንደገና በመልእክት ይላኩ።';
+
+  @override
+  String get kSmsCodeAlreadyUsed =>
+      'ያ ኮድ አስቀድሞ ጥቅም ላይ ውሏል። አዲስ ለማግኘት ቁልፍ ቃሉን እንደገና በመልእክት ይላኩ።';
+
+  @override
+  String get kSmsCodeTooManyWrong =>
+      'በጣም ብዙ የተሳሳቱ ኮዶች። አዲስ ለማግኘት ቁልፍ ቃሉን እንደገና በመልእክት ይላኩ።';
+
+  @override
+  String get kSmsCodeNotFound =>
+      'ወደዚህ ቁጥር ምንም ኮድ አልተላከም። መጀመሪያ ቁልፍ ቃሉን ከዚህ ስልክ ይላኩ።';
+
+  @override
+  String get kSmsCodeWrongOneLeft => 'ያ ኮድ ትክክል አይደለም። 1 ሙከራ ቀርቷል።';
+
+  @override
+  String kSmsCodeWrongTriesLeft(String count) {
+    return 'ያ ኮድ ትክክል አይደለም። $count ሙከራዎች ቀርተዋል።';
+  }
+
+  @override
+  String get kSmsCodeWrong => 'ያ ኮድ ትክክል አይደለም።';
+
+  @override
+  String get kSmsCodeLockedMinute =>
+      'በጣም ብዙ ሙከራዎች። ከአንድ ደቂቃ በኋላ እንደገና ይሞክሩ፣ ወይም “PIN ረሱ? በSMS ያረጋግጡ” ይጠቀሙ።';
+
+  @override
+  String kSmsCodeLockedMinutes(String minutes) {
+    return 'በጣም ብዙ ሙከራዎች። ከ$minutes ደቂቃዎች በኋላ እንደገና ይሞክሩ፣ ወይም “PIN ረሱ? በSMS ያረጋግጡ” ይጠቀሙ።';
+  }
+
+  @override
+  String get kSmsCodeOff => 'ኮድ በመልእክት መጠየቅ አሁን ጠፍቷል። በምትኩ የSMS ኮዱን ይጠቀሙ።';
+
+  @override
+  String get kSmsCodeNeedsOtp =>
+      'ይህ መለያ በመልእክት የምንልክልዎ ኮድ ያስፈልገዋል። “PIN ረሱ? በSMS ያረጋግጡ” ይጠቀሙ።';
+
+  @override
+  String get kSmsCodeEnterCode => 'ከSMS የደረሰዎትን ኮድ ያስገቡ።';
+
+  @override
+  String get kSmsCodeCheckFailed =>
+      'ኮዱን አሁን ማረጋገጥ አልተቻለም። እንደገና ይሞክሩ፣ ወይም የምንልክልዎን የSMS ኮድ ይጠቀሙ።';
+
+  @override
+  String kMeterTripStillToDeclare(String items) {
+    return 'ገና መገለጽ ያለባቸው፦ $items';
+  }
+
+  @override
+  String get kMeterTripPassengers => 'ተሳፋሪዎች';
+
+  @override
+  String get kMeterTripLuggage => 'ሻንጣ';
+
+  @override
+  String get kMeterTripAirport => 'አውሮፕላን ማረፊያ';
+
+  @override
+  String get kPlaceFeesPickup => 'መሳፈሪያ';
+
+  @override
+  String get kPlaceFeesDropOff => 'መውረጃ';
+
+  @override
+  String get kPlaceFeesStop => 'ፌርማታ';
+
+  @override
+  String get kEvWizardChooseModel => 'ሞዴል ይምረጡ';
+
+  @override
+  String get kEvWizardSpecification => 'ዝርዝር መግለጫ';
+
+  @override
+  String get kEvWizardOrderFee => 'የትዕዛዝ ክፍያ';
+
+  @override
+  String get kEvWizardOwnership => 'ባለቤትነት';
+
+  @override
+  String get kEvWizardLicencePlate => 'የሰሌዳ ቁጥር';
+
+  @override
+  String get kEvWizardFinancing => 'ፋይናንስ';
+
+  @override
+  String get kEvWizardDeliveryAdvisor => 'የርክክብ አማካሪ';
+
+  @override
+  String get kEvWizardScheduleDelivery => 'ርክክብ ቀጠሮ ያስይዙ';
+
+  @override
+  String get kEvWizardDeliveryChecklist => 'የርክክብ ማረጋገጫ ዝርዝር';
+
+  @override
+  String get kEvWizardCash => 'ጥሬ ገንዘብ';
+
+  @override
+  String get kEvWizardHirePurchase => 'በብድር ግዢ';
+
+  @override
+  String get kEvWizardLeasing => 'ሊዝ';
+
+  @override
+  String get kEvWizardRental => 'ኪራይ';
+
+  @override
+  String get kEvWizardFullBalance => 'ሙሉ ቀሪ ሂሳብ';
+
+  @override
+  String kEvWizardFillIn(String fields) {
+    return 'እባክዎ $fields ይሙሉ።';
+  }
+
+  @override
+  String get kEvWizardFullName => 'ሙሉ ስም';
+
+  @override
+  String get kEvWizardIdNumber => 'የመታወቂያ ቁጥር';
+
+  @override
+  String get kEvWizardAddress => 'አድራሻ';
+
+  @override
+  String get kEvWizardRelationship => 'ዝምድና';
+
+  @override
+  String get kEvWizardCompanyName => 'የኩባንያ ስም';
+
+  @override
+  String get kEvWizardRegistrationNumber => 'የምዝገባ ቁጥር';
+
+  @override
+  String get kEvWizardCompanyAddress => 'የኩባንያ አድራሻ';
+
+  @override
+  String get kEvWizardCashBalance => 'የጥሬ ገንዘብ ቀሪ';
+
+  @override
+  String get kEvWizardLeasingAddon => 'የሊዝ ተጨማሪ';
+
+  @override
+  String get kPartnerOnboardingVerifyIdentity => 'ማንነትዎን ያረጋግጡ';
+
+  @override
+  String get kPartnerOnboardingProfilePhoto => 'የመገለጫ ፎቶ';
+
+  @override
+  String get kPartnerOnboardingServiceArea => 'የአገልግሎት ክልል';
+
+  @override
+  String get kPartnerOnboardingPartnerType => 'የPartner Service ዓይነት';
+
+  @override
+  String get kPartnerOnboardingNationalId => 'ብሔራዊ መታወቂያ';
+
+  @override
+  String get kPartnerOnboardingCheckDetails => 'ዝርዝሮችዎን ያረጋግጡ';
+
+  @override
+  String get kPartnerOnboardingYourCompany => 'ኩባንያዎ';
+
+  @override
+  String get kPartnerOnboardingDriverPermit => 'የሹፌር ፈቃድ';
+
+  @override
+  String get kPartnerOnboardingRegisterVehicle => 'ተሽከርካሪ ያስመዝግቡ';
+
+  @override
+  String get kPartnerOnboardingVehicleDocuments => 'የተሽከርካሪ ሰነዶች';
+
+  @override
+  String get kPartnerOnboardingServiceDocuments => 'የአገልግሎት ሰነዶች';
+
+  @override
+  String get kPartnerOnboardingPendingApproval => 'የአስተዳዳሪ ማጽደቅን በመጠባበቅ ላይ';
+
+  @override
+  String get kPartnerOnboardingTypesLocked =>
+      'መለያዎ ጸድቋል፣ ስለዚህ የPartner Service ዓይነቶችዎ እዚህ ሊቀየሩ አይችሉም። አንዱን ለማከል ወይም ለመቀየር ድጋፍን ያግኙ፦ መጀመሪያ አስተዳዳሪ ይገመግመዋል።';
+
+  @override
+  String kPartnerOnboardingRequiredFor(String type) {
+    return 'ለ$type ያስፈልጋል';
+  }
+
+  @override
+  String kPartnerOnboardingRequiredForIn(String type, String region) {
+    return 'በ$region ለ$type ያስፈልጋል';
+  }
+
+  @override
+  String kRideAssistanceMore(String names, String count) {
+    return '$names +$count ተጨማሪ';
+  }
+
+  @override
+  String get kRideAssistancePickOne => 'ቢያንስ አንድ ይምረጡ።';
+
+  @override
+  String kRideAssistanceChooseOption(String names) {
+    return 'ለ$names አማራጭ ይምረጡ።';
+  }
+
+  @override
+  String get kRegistrationRulesThisService => 'ይህ አገልግሎት';
+
+  @override
+  String get kRegistrationRulesYourArea => 'አካባቢዎ';
+
+  @override
+  String get kRegistrationRulesMalaysianCitizens => 'የማሌዥያ ዜጎች';
+
+  @override
+  String kRegistrationRulesCitizensOf(String country) {
+    return 'የ$country ዜጎች';
+  }
+
+  @override
+  String kRegistrationRulesIdPassport(String number) {
+    return 'መታወቂያዎ ፓስፖርት ነው$number።';
+  }
+
+  @override
+  String kRegistrationRulesIdMypr(String number) {
+    return 'መታወቂያዎ MyPR ነው$number፦ ቋሚ ነዋሪዎች ዜጎች አይደሉም።';
+  }
+
+  @override
+  String kRegistrationRulesIdLicence(String number) {
+    return 'መታወቂያዎ መንጃ ፈቃድ ነው$number፦ ፈቃድ ዜግነትን አያሳይም።';
+  }
+
+  @override
+  String get kRegistrationRulesIdNotCitizen => 'መታወቂያዎ ዜጋ እንዳልሆኑ ያሳያል።';
+
+  @override
+  String get kRegistrationRulesAddIdFirst => 'መጀመሪያ ብሔራዊ መታወቂያዎን ያክሉ።';
+
+  @override
+  String kRegistrationRulesForCitizensTitle(String type, String citizens) {
+    return '$type ለ$citizens ብቻ ነው';
+  }
+
+  @override
+  String kRegistrationRulesMyKadOnlyBody(
+    String type,
+    String place,
+    String idSays,
+  ) {
+    return '$type በ$place የሚቀበለው MyKad ያላቸውን አጋሮች ብቻ ነው። $idSays ሌላ የPartner Service ዓይነት ይምረጡ፣ ወይም በMyKad ይመዝገቡ።';
+  }
+
+  @override
+  String kRegistrationRulesCitizensOnlyBody(
+    String type,
+    String place,
+    String idSays,
+  ) {
+    return '$type በ$place የሚቀበለው ዜጎችን ብቻ ነው። $idSays ሌላ የPartner Service ዓይነት ይምረጡ፣ ወይም በዜጋ መታወቂያ ይመዝገቡ።';
+  }
+
+  @override
+  String get kRegistrationRulesServerNote =>
+      'ከሰርቨሩ የተመለሰ ስለሆነ ለሁሉም የመተግበሪያ ስሪቶች ይሠራል። መልሶችዎ ተቀምጠዋል።';
+
+  @override
+  String get kRegistrationRulesChangeType => 'ዓይነት ቀይር';
+
+  @override
+  String get kRegistrationRulesRetakeSelfieTitle => 'የራስ ፎቶዎን እንደገና ያንሱ';
+
+  @override
+  String kRegistrationRulesLiveSelfieBody(String type, String place) {
+    return '$type በ$place በቀጥታ ፍተሻ የተነሳ የራስ ፎቶ ያስፈልገዋል (ሁለት እንቅስቃሴዎች፣ ከዚያ ቀጥ ያለ ፎቶ)። የመገለጫ ፎቶዎን እንደገና ያንሱ፣ ከዚያ እንደገና ያስገቡ።';
+  }
+
+  @override
+  String get kRegistrationRulesRetakeSelfie => 'የራስ ፎቶ እንደገና አንሳ';
+
+  @override
+  String get kRegistrationRulesCompanyNumber => 'የኩባንያ ቁጥር';
+
+  @override
+  String get kRegistrationRulesRegistrationDocument => 'የምዝገባ ሰነድ';
+
+  @override
+  String get kRegistrationRulesAddCompanyTitle => 'የኩባንያዎን ምዝገባ ያክሉ';
+
+  @override
+  String kRegistrationRulesCompanyBodySsm(String type, String place) {
+    return '$type በ$place የኩባንያ ቁጥር እና የምዝገባ ሰነድ (SSM) ያስፈልገዋል። ያክሏቸው፣ ከዚያ እንደገና ያስገቡ።';
+  }
+
+  @override
+  String kRegistrationRulesCompanyBody(String type, String place) {
+    return '$type በ$place የኩባንያ ቁጥር እና የምዝገባ ሰነድ ያስፈልገዋል። ያክሏቸው፣ ከዚያ እንደገና ያስገቡ።';
+  }
+
+  @override
+  String kRegistrationRulesMissing(String items) {
+    return 'የጎደለ፦ $items።';
+  }
+
+  @override
+  String get kRegistrationRulesAddCompany => 'ኩባንያ አክል';
+
+  @override
+  String get kRegistrationRulesDriverPermitLower => 'የሹፌር ፈቃድ';
+
+  @override
+  String get kRegistrationRulesUploadPermitTitle => 'የሹፌር ፈቃድዎን ይጫኑ';
+
+  @override
+  String kRegistrationRulesUploadPermitTitleNamed(String permit) {
+    return 'የሹፌር ፈቃድዎን ይጫኑ ($permit)';
+  }
+
+  @override
+  String kRegistrationRulesPermitExpiredOn(String permit, String date) {
+    return 'የእርስዎ $permit በ$date ጊዜው አልፏል፦ ጊዜው ያለፈ ፈቃድ እንደጎደለ ይቆጠራል። የማብቂያ ቀኑ እንዲታይ አዲሱን ይጫኑ፣ ከዚያ እንደገና ያስገቡ።';
+  }
+
+  @override
+  String kRegistrationRulesPermitExpired(String permit) {
+    return 'የእርስዎ $permit ጊዜው አልፏል፦ ጊዜው ያለፈ ፈቃድ እንደጎደለ ይቆጠራል። የማብቂያ ቀኑ እንዲታይ አዲሱን ይጫኑ፣ ከዚያ እንደገና ያስገቡ።';
+  }
+
+  @override
+  String kRegistrationRulesPermitNoExpiry(String permit) {
+    return 'የ$permitዎን የማብቂያ ቀን በካርዱ ላይ እንዳለ ይጻፉ፣ ከዚያ እንደገና ያስገቡ።';
+  }
+
+  @override
+  String kRegistrationRulesPermitNeeded(
+    String type,
+    String place,
+    String permit,
+  ) {
+    return '$type በ$place $permit ያስፈልገዋል። የማብቂያ ቀኑ እንዲታይ የፊት ገጹን ፎቶ ይጫኑ፣ ከዚያ እንደገና ያስገቡ።';
+  }
+
+  @override
+  String get kRegistrationRulesSignUpSaved => 'የቀረው ምዝገባዎ ተቀምጧል።';
+
+  @override
+  String get kRegistrationRulesUpload => 'ጫን';
+
+  @override
+  String get kRegistrationRulesStateDone => 'ተከናውኗል';
+
+  @override
+  String get kRegistrationRulesStateNeeded => 'ያስፈልጋል';
+
+  @override
+  String get kRegistrationRulesStateLater => 'በኋላ';
+
+  @override
+  String get kRegistrationRulesStateNotNeeded => 'አያስፈልግም';
+
+  @override
+  String get kRegistrationRulesCitizensOnly => 'ለዜጎች ብቻ';
+
+  @override
+  String get kRegistrationRulesNotNeededForTypes => 'ለእነዚህ ዓይነቶች አያስፈልግም';
+
+  @override
+  String get kRegistrationRulesYourId => 'መታወቂያዎ';
+
+  @override
+  String kRegistrationRulesNotCitizenId(String types, String id) {
+    return '$types፦ $id የዜጋ መታወቂያ አይደለም';
+  }
+
+  @override
+  String get kRegistrationRulesId => 'መታወቂያ';
+
+  @override
+  String get kRegistrationRulesLiveSelfie => 'የቀጥታ የራስ ፎቶ';
+
+  @override
+  String kRegistrationRulesSelfieTaken(String types) {
+    return '$types፦ በቀጥታ ፍተሻ የተነሳ';
+  }
+
+  @override
+  String kRegistrationRulesSelfieRetake(String types) {
+    return '$types፦ የራስ ፎቶዎን በቀጥታ ፍተሻ እንደገና ያንሱ';
+  }
+
+  @override
+  String get kRegistrationRulesCompanyRegistration => 'የኩባንያ ምዝገባ';
+
+  @override
+  String kRegistrationRulesAddThe(String types, String items) {
+    return '$types፦ $items ያክሉ';
+  }
+
+  @override
+  String kRegistrationRulesAnd(String first, String second) {
+    return '$first እና $second';
+  }
+
+  @override
+  String get kRegistrationRulesDriverPermit => 'የሹፌር ፈቃድ';
+
+  @override
+  String kRegistrationRulesDriverPermitNamed(String permit) {
+    return 'የሹፌር ፈቃድ ($permit)';
+  }
+
+  @override
+  String kRegistrationRulesUploadNamed(String type, String permit) {
+    return '$type፦ $permit ይጫኑ';
+  }
+
+  @override
+  String get kRegistrationRulesPermitExpiry => 'የሹፌር ፈቃድ ማብቂያ';
+
+  @override
+  String get kRegistrationRulesTypeExpiry => 'የማብቂያ ቀኑን ይጻፉ';
+
+  @override
+  String kRegistrationRulesExpiredUploadNew(String date) {
+    return 'በ$date ጊዜው አልፏል፦ አዲሱን ይጫኑ';
+  }
+
+  @override
+  String kRegistrationRulesValidUntil(String date) {
+    return 'እስከ $date የሚሠራ';
+  }
+
+  @override
+  String get kRegistrationRulesVehiclePermit => 'የተሽከርካሪ ፈቃድ';
+
+  @override
+  String kRegistrationRulesVehiclePermitNamed(String permit) {
+    return 'የተሽከርካሪ ፈቃድ ($permit)';
+  }
+
+  @override
+  String kRegistrationRulesAlso(String type, String others) {
+    return '$type፣ እንዲሁም $others';
+  }
+
+  @override
+  String kRegistrationRulesPausedUntilUploaded(String types) {
+    return '$types፦ እስኪጫን ድረስ ቆሟል';
+  }
+
+  @override
+  String get kRegistrationRulesVehicleAge => 'የተሽከርካሪ ዕድሜ';
+
+  @override
+  String get kRegistrationRulesNoAgeLimit => 'ለእነዚህ ዓይነቶች የዕድሜ ገደብ የለም';
+
+  @override
+  String get kRegistrationRulesRegisterVehicleFirst => 'መጀመሪያ ተሽከርካሪዎን ያስመዝግቡ';
+
+  @override
+  String kRegistrationRulesYearsFor(String years, String service) {
+    return 'ለ$service $years ዓመታት';
+  }
+
+  @override
+  String kRegistrationRulesOverPaused(String vehicle, String limits) {
+    return '$vehicle፦ ከ$limits በላይ፦ ቆሟል';
+  }
+
+  @override
+  String kRegistrationRulesCovers(String by, String service) {
+    return ' ($by $serviceን ይሸፍናል)';
+  }
+
+  @override
+  String kRegistrationRulesWithin(String vehicle, String years, String covers) {
+    return '$vehicle፦ በ$years ዓመታት ውስጥ$covers';
+  }
+
+  @override
+  String kRegistrationRulesLead(String names) {
+    return '$names መርጠዋል። ሲያስገቡ ሰርቨሩ የሚያረጋግጣቸው ደንቦች እነዚህ ናቸው።';
+  }
+
+  @override
+  String kRegistrationRulesIn(String names, String countries) {
+    return '$names በ$countries';
+  }
+
+  @override
+  String get kUserGuideSectionGettingStarted => 'መጀመር';
+
+  @override
+  String get kUserGuideSigningInTitle => 'መግባት';
+
+  @override
+  String get kUserGuideSigningInBody =>
+      'የሞባይል ቁጥርዎን ያስገቡ። መለያ ካለዎት በ6 አሃዝ PINዎ ይግቡ፤ ካልሆነ የአንድ ጊዜ ኮድ በSMS እንልካለን እና PIN ይመርጣሉ። ከ5 የተሳሳቱ PINዎች በኋላ መግባት ለ15 ደቂቃ ይቆለፋል።';
+
+  @override
+  String get kUserGuideForgotYourPINTitle => 'PINዎን ረስተዋል';
+
+  @override
+  String get kUserGuideForgotYourPINBody =>
+      'በPIN ገጹ ላይ በምትኩ በSMS ማረጋገጥን ይምረጡ፣ ከዚያ አዲስ PIN ያዘጋጁ።';
+
+  @override
+  String get kUserGuideTheTabsTitle => 'ትሮቹ';
+
+  @override
+  String get kUserGuideTheTabsBody =>
+      '«ጉዞ» ጉዞ ያስይዛል፣ «ጉዞዎች» ታሪክዎን ይዘረዝራል፣ «ዋሌት» ቀሪ ሂሳቦችዎን ይይዛል፣ «መንዳት» ለአጋሮች ነው፣ «መለያ» ደግሞ መገለጫዎን፣ ደህንነትንና ቅንብሮችን ይዟል።';
+
+  @override
+  String get kUserGuideSectionRiding => 'መጓዝ';
+
+  @override
+  String get kUserGuideBookingARideTitle => 'ጉዞ ማስያዝ';
+
+  @override
+  String get kUserGuideBookingARideBody =>
+      'በ«ጉዞ» ላይ መሳፈሪያውን (በነባሪ የአሁኑ አካባቢዎ) እና የሚሄዱበትን ያዘጋጁ። ቦታ ይፈልጉ፣ ከቅርብ ጊዜ መዳረሻዎችዎ አንዱን ይምረጡ፣ ወይም በካርታው ላይ ይምረጡ። አገልግሎት፣ ጥሬ ገንዘብ ወይም ዋሌት ይምረጡ፣ ከፈለጉ ለሹፌሩ ማስታወሻ ያክሉ፣ እና ያስይዙ።';
+
+  @override
+  String get kUserGuideFaresTitle => 'ዋጋዎች';
+
+  @override
+  String get kUserGuideFaresBody =>
+      'ዋጋው የሚገመተው ከመንገዱ እና ካለ ከቀጥታ የትራፊክ ሁኔታ ነው። የተገመቱ የመንገድ ክፍያዎች ለብቻ ይታያሉ እና በዋጋው ውስጥ አይካተቱም።';
+
+  @override
+  String get kUserGuideOffersFromDriversTitle => 'የሹፌሮች አቅርቦቶች';
+
+  @override
+  String get kUserGuideOffersFromDriversBody =>
+      'አቅርቦቶች በሚፈቀዱበት ቦታ ሹፌር የተለየ ዋጋ ሊያቀርብ ይችላል። ይቀበሉት፣ ውድቅ ያድርጉት፣ ወይም ሹፌር ቶሎ ለማግኘት የራስዎን ዋጋ ይጨምሩ።';
+
+  @override
+  String get kUserGuideDuringTheTripTitle => 'በጉዞው ወቅት';
+
+  @override
+  String get kUserGuideDuringTheTripBody =>
+      'የጉዞው ገጽ ሹፌርዎን፣ መኪናቸውን እና በካርታው ላይ የት እንዳሉ ያሳያል። ሹፌሩ ሲደርስ የጉዞ ኮድዎን ይንገሩት። 999 ለመደወል ወይም የአደጋ ጊዜ እውቂያዎችዎን በአካባቢዎ ለማሳወቅ SOS · አደጋ ጊዜ ይጠቀሙ።';
+
+  @override
+  String get kUserGuideCancellingTitle => 'መሰረዝ';
+
+  @override
+  String get kUserGuideCancellingBody =>
+      'ሹፌር እስኪቀበል ድረስ ወዲያውኑ መሰረዝ ይችላሉ። ከዚያ በኋላ መሰረዝ የሹፌሩን ፈቃድ ይጠይቃል።';
+
+  @override
+  String get kUserGuideRewardsTitle => 'ሽልማቶች';
+
+  @override
+  String get kUserGuideRewardsBody =>
+      'የተጠናቀቁ ጉዞዎች GET.coin ሊያስገኙ ይችላሉ። ከጉዞው ገጽ ወይም ከደረሰኙ ይውሰዱት።';
+
+  @override
+  String get kUserGuideSectionTrips => 'ጉዞዎች';
+
+  @override
+  String get kUserGuideHistoryAndReceiptsTitle => 'ታሪክ እና ደረሰኞች';
+
+  @override
+  String get kUserGuideHistoryAndReceiptsBody =>
+      '«ጉዞዎች» ያስያዙትን ወይም የነዱትን እያንዳንዱን ጉዞ ይዘረዝራል። ደረሰኙን ለማየት አንዱን ይክፈቱ፤ ማጋራት ወይም ማተም ይችላሉ።';
+
+  @override
+  String get kUserGuideSectionWallet => 'ዋሌት';
+
+  @override
+  String get kUserGuideYourBalancesTitle => 'ቀሪ ሂሳቦችዎ';
+
+  @override
+  String get kUserGuideYourBalancesBody =>
+      'GET.wallet ዋና ቀሪ ሂሳብዎ ነው። GET.credit የአጋር ኮሚሽኖችን እና በመተግበሪያ ውስጥ ያሉ አገልግሎቶችን ይከፍላል፤ ከGET.wallet ይሞላል። GET.coin መቀየር፣ መገበያየት ወይም መላክ የሚችሉት የሽልማት ሳንቲም ነው።';
+
+  @override
+  String get kUserGuidePayingAndReceivingTitle => 'መክፈል እና መቀበል';
+
+  @override
+  String get kUserGuidePayingAndReceivingBody =>
+      'ከGET.wallet ለመክፈል የነጋዴን ወይም የጓደኛን QR ይቃኙ። ገንዘብ ወይም ሳንቲሞች ለመቀበል የራስዎን QR ያሳዩ።';
+
+  @override
+  String get kUserGuideSendingGETCoinTitle => 'GET.coin መላክ';
+
+  @override
+  String get kUserGuideSendingGETCoinBody =>
+      'ሳንቲሞችን በመለያ መታወቂያ ወይም በስልክ ቁጥር ይላኩ። ተቀባዩ ለመቀበል 15 ደቂቃ አለው፤ እስኪቀበል ድረስ ምንም አይንቀሳቀስም።';
+
+  @override
+  String get kUserGuideAddingFundsTitle => 'ገንዘብ ማከል';
+
+  @override
+  String get kUserGuideAddingFundsBody =>
+      'በመተግበሪያ ውስጥ መሙላት ገና አይገኝም። ወደ GET.wallet ገንዘብ ለማከል ድጋፍን ያግኙ።';
+
+  @override
+  String get kUserGuideSectionDriving => 'መንዳት';
+
+  @override
+  String get kUserGuideBecomingAPartnerTitle => 'አጋር መሆን';
+
+  @override
+  String get kUserGuideBecomingAPartnerBody =>
+      'በ«መንዳት» ላይ «ይጀምሩ» የሚለውን ይንኩ እና ዝርዝሮችዎን፣ ሰነዶችዎን እና ተሽከርካሪዎን ያክሉ። አስተዳዳሪ መለያዎን ካጸደቀ በኋላ ሥራዎችን መውሰድ ይችላሉ።';
+
+  @override
+  String get kUserGuideTakingRequestsTitle => 'ጥያቄዎችን መቀበል';
+
+  @override
+  String get kUserGuideTakingRequestsBody =>
+      'ክፍት ጥያቄዎችን ለማየት መስመር ላይ ይግቡ፤ ቅርብ የሆኑት ቀድመው ይታያሉ። አንዱን ይቀበሉ፣ ወይም ተሳፋሪው በሚፈቅድበት የራስዎን ዋጋ ያቅርቡ። በራስ-ሰር መቀበል አዳዲስ ጥያቄዎችን ለእርስዎ ይቀበላል።';
+
+  @override
+  String get kUserGuideDestinationModeTitle => 'የመዳረሻ ሁነታ';
+
+  @override
+  String get kUserGuideDestinationModeBody =>
+      'የሚሄዱበትን ያዘጋጁ እና ያብሩት፦ ቢያንስ 2 ኪ.ሜ የሚያቀርብዎ ጉዞዎች ቀድመው ይዘረዘራሉ፣ በራስ-ሰር መቀበልም እነሱን ብቻ ይቀበላል።';
+
+  @override
+  String get kUserGuideOnATripTitle => 'በጉዞ ላይ';
+
+  @override
+  String get kUserGuideOnATripBody =>
+      '«አቅጣጫ» የመረጡትን የአቅጣጫ መተግበሪያ ይከፍታል (ቅንብሮች > የአቅጣጫ መተግበሪያ)። መድረስዎን ምልክት ያድርጉ፣ የተሳፋሪውን የጉዞ ኮድ ያረጋግጡ፣ ጉዞውን ይጀምሩ እና ያጠናቅቁ። ጉዞው ሲጠናቀቅ ኮሚሽኑ ከGET.credit ይቆረጣል።';
+
+  @override
+  String get kUserGuideSharedVehiclesTitle => 'የጋራ ተሽከርካሪዎች';
+
+  @override
+  String get kUserGuideSharedVehiclesBody =>
+      'ከሌሎች ሹፌሮች ጋር የሚጋሩትን መኪና የሚነዱ ከሆነ በ«መንዳት» ላይ ይምረጡት እና ሲጨርሱ ቀጣዩ ሹፌር እንዲጠቀምበት ይመልሱት።';
+
+  @override
+  String get kUserGuideSectionTEKSIMeter => 'የTEKSI ሜትር';
+
+  @override
+  String get kUserGuideMeterDigitalTitle => 'Meter Digital';
+
+  @override
+  String get kUserGuideMeterDigitalBody =>
+      'የTEKSI ሹፌሮች ከመንገድ የሚያሳፍሯቸውን በመተግበሪያው ሜትር ያስከፍላሉ። የመኪናው OBD-II አንባቢ ሲገናኝ ይጠቀምበታል፤ የዋጋ ሰንጠረዡ በሚፈቅድበት ወደ GPS ይመለሳል።';
+
+  @override
+  String get kUserGuideEndingAHireTitle => 'ኪራዩን መጨረስ';
+
+  @override
+  String get kUserGuideEndingAHireBody =>
+      'END ሜትሩን ያቆማል። ከዚያ ተሳፋሪዎችን፣ ሻንጣዎችን፣ የመንገድ ክፍያዎችን እና አውሮፕላን ማረፊያ ተካቶ እንደሆነ ይመዝግቡ፣ ደረሰኙንም ያትሙ ወይም ያጋሩ።';
+
+  @override
+  String get kUserGuideReadersAndPrintersTitle => 'አንባቢዎች እና አታሚዎች';
+
+  @override
+  String get kUserGuideReadersAndPrintersBody =>
+      'ከሜትሩ ቁልፎች የWi-Fi ወይም የBluetooth OBD-II አንባቢ እና የሙቀት ደረሰኝ አታሚ ያክሉ። የተሽከርካሪ መረጃ አንባቢው ስለ መኪናው የሚያውቀውን ያሳያል።';
+
+  @override
+  String get kUserGuideSectionSafety => 'ደህንነት';
+
+  @override
+  String get kUserGuideEmergencyContactsAndSOSTitle => 'የአደጋ ጊዜ እውቂያዎች እና SOS';
+
+  @override
+  String get kUserGuideEmergencyContactsAndSOSBody =>
+      'እስከ 5 የሚያምኗቸውን እውቂያዎች ያክሉ። የአደጋ ጊዜ SOS ያሉበትን የካርታ ሊንክ የያዘ መልእክት ለሁሉም ይከፍታል።';
+
+  @override
+  String get kUserGuideVoiceProtectionTitle => 'VoiceProtection';
+
+  @override
+  String get kUserGuideVoiceProtectionBody =>
+      'ሲበራ ጉዞ እንደጀመረ የጉዞው ድምፅ በስልክዎ ላይ ይቀዳል እና ለ24 ሰዓት እዚያው ይቀመጣል። ወደ ቡድናችን የሚላከው ጉዞ ሪፖርት ከተደረገና ወኪል ከጠየቀው ብቻ ነው። በሚቀዳበት ጊዜ ተሳፋሪዎ በጉዞ ገጹ ላይ ማሳወቂያ ያያል።';
+
+  @override
+  String get kUserGuideSectionAccountAndSettings => 'መለያ እና ቅንብሮች';
+
+  @override
+  String get kUserGuideProfileTitle => 'መገለጫ';
+
+  @override
+  String get kUserGuideProfileBody =>
+      'ስምዎን፣ ፎቶዎን እና ዝርዝሮችዎን ከ«መለያ» ያርትዑ። ስልክ ቁጥርዎን ወይም PINዎን ከ«ቅንብሮች» ይቀይሩ።';
+
+  @override
+  String get kUserGuideInviteFriendsTitle => 'ጓደኞችን ይጋብዙ';
+
+  @override
+  String get kUserGuideInviteFriendsBody =>
+      'የሪፈራል ኮድዎን ያጋሩ። በእሱ እንደ አዲስ መለያ የሚመዘገብ ጓደኛ ለሁለታችሁም GET.coin ያስገኛል።';
+
+  @override
+  String get kUserGuideAppearanceTitle => 'ገጽታ';
+
+  @override
+  String get kUserGuideAppearanceBody =>
+      'በ«ቅንብሮች» ውስጥ ብሩህ፣ ጨለማ ወይም የሲስተም ገጽታ ይምረጡ።';
+
+  @override
+  String get kUserGuideHelpTitle => 'እገዛ';
+
+  @override
+  String get kUserGuideHelpBody =>
+      'የእገዛ ረዳቱ የተለመዱ ጥያቄዎችን ወዲያውኑ ይመልሳል። «እገዛ እና ድጋፍ» ከቡድናችን ጋር ቻት ይከፍታል። ውሎች፣ ግላዊነት እና ፈቃዶች በቅንብሮች > ደንቦች እና ውሎች ስር ናቸው።';
+
+  @override
+  String get kDispatchNoFee => 'ክፍያ የለም';
+
+  @override
+  String kDispatchPerOrder(String amount) {
+    return 'በእያንዳንዱ ትዕዛዝ RM $amount';
+  }
+
+  @override
+  String kDispatchPercentOfFare(String percent) {
+    return 'ከዋጋው $percent%';
+  }
+
+  @override
+  String kDispatchPaidByCustomer(String amount) {
+    return '$amount፣ ደንበኛው ይከፍላል';
+  }
+
+  @override
+  String kDispatchPaidByDriver(String amount) {
+    return '$amount፣ ሹፌሩ ይከፍላል';
+  }
+
+  @override
+  String get kDispatchNoPlatformFee => 'የመድረክ ክፍያ የለም';
+
+  @override
+  String kDispatchPercentOfStandFee(String percent) {
+    return 'ከመቆሚያ ክፍያው $percent%';
+  }
+
+  @override
+  String get kDispatchEnterLimit => 'ገደቡን ያስገቡ።';
+
+  @override
+  String kDispatchLimitRange(String max) {
+    return 'ገደቡ ከRM 0 እስከ RM $max ነው።';
+  }
+
+  @override
+  String get kDispatchCreditTopUp => 'በቆጣሪ የተከፈሉ ትዕዛዞችን ለመላክ ይሙሉ';
+
+  @override
+  String kDispatchCredit(String balance) {
+    return 'GET.credit፦ RM $balance';
+  }
+
+  @override
+  String kDispatchCreditOfLimit(String balance, String limit) {
+    return 'GET.credit፦ RM $balance ከ$limit ገደብ';
+  }
+
+  @override
+  String get kDispatchPhoneCall => 'የስልክ ጥሪ';
+
+  @override
+  String get kDispatchPhoneCallLower => 'የስልክ ጥሪ';
+
+  @override
+  String get kDispatchClosedGroup => 'ዝግ ቡድን';
+
+  @override
+  String get kDispatchClosedGroupHow => 'ትዕዛዙን የሚያገኙት አባላቱ ብቻ ናቸው።';
+
+  @override
+  String get kDispatchOpenGroup => 'ክፍት ቡድን';
+
+  @override
+  String get kDispatchOpenGroupHow =>
+      'አባላቱ ለጥቂት ሰከንዶች ቀድመው ያገኙታል፣ ከዚያ በአቅራቢያ ያለ ማንኛውም ሹፌር ሊወስደው ይችላል።';
+
+  @override
+  String get kDispatchFleet => 'ፍሊት';
+
+  @override
+  String get kDispatchFleetHow => 'የፍሊቱ ሹፌሮች ሁሉ የትም ቢሆኑ ያገኙታል።';
+
+  @override
+  String kDispatchMembersFirst(String description, String seconds) {
+    return '$description አባላት ለ$seconds ሰ. ቅድሚያ።';
+  }
+
+  @override
+  String get kDispatchMall => 'የገበያ አዳራሽ';
+
+  @override
+  String get kDispatchHotel => 'ሆቴል';
+
+  @override
+  String get kDispatchBusTerminal => 'የአውቶቡስ ተርሚናል';
+
+  @override
+  String get kDispatchTrainStation => 'የባቡር ጣቢያ';
+
+  @override
+  String get kDispatchAirport => 'አውሮፕላን ማረፊያ';
+
+  @override
+  String get kDispatchHospital => 'ሆስፒታል';
+
+  @override
+  String get kDispatchEventVenue => 'የዝግጅት ቦታ';
+
+  @override
+  String get kDispatchOther => 'ሌላ';
+
+  @override
+  String get kDispatchCallCentre => 'የጥሪ ማዕከል';
+
+  @override
+  String get kDispatchAssign => 'መድብ';
+
+  @override
+  String get kDispatchBroadcast => 'ስርጭት';
+
+  @override
+  String get kDispatchFixedFare => 'ቋሚ ዋጋ';
+
+  @override
+  String get kDispatchCancel => 'ሰርዝ';
+
+  @override
+  String get kDispatchReassign => 'እንደገና መድብ';
+
+  @override
+  String get kDispatchSeeReports => 'ሪፖርቶችን ይመልከቱ';
+
+  @override
+  String get kDispatchGiveName => 'ለመቆሚያው ስም ይስጡ።';
+
+  @override
+  String get kDispatchCodeRule => 'አጭር ኮዱ ከ2 እስከ 6 ፊደላት ወይም አሃዞች ነው።';
+
+  @override
+  String get kDispatchPickOnMap => 'መቆሚያውን በካርታው ላይ ይምረጡ።';
+
+  @override
+  String get kDispatchPercentRange => 'የመቶኛ ክፍያ ከ0 እስከ 100 ነው።';
+
+  @override
+  String get kDispatchMeter => 'ሜትር';
+
+  @override
+  String get kDispatchAppFare => 'የመተግበሪያ ዋጋ';
+
+  @override
+  String get kDispatchFixed => 'ቋሚ';
+
+  @override
+  String kDispatchMeterFare(String fare) {
+    return 'ሜትር RM $fare';
+  }
+
+  @override
+  String kDispatchAppFareAmount(String fare) {
+    return 'የመተግበሪያ ዋጋ RM $fare';
+  }
+
+  @override
+  String kDispatchFixedFareAmount(String fare) {
+    return 'ቋሚ RM $fare';
+  }
+
+  @override
+  String get kDispatchPaidAtCounter => 'በቆጣሪ ተከፍሏል';
+
+  @override
+  String get kDispatchCashToDriver => 'ጥሬ ገንዘብ ለሹፌሩ';
+
+  @override
+  String get kDispatchCardEwallet => 'ካርድ / ኢ-ዋሌት';
+
+  @override
+  String get kDispatchScheduled => 'የታቀደ';
+
+  @override
+  String get kDispatchWaitingForDriver => 'ሹፌር በመጠበቅ ላይ';
+
+  @override
+  String get kDispatchDriverComing => 'ሹፌሩ እየመጣ ነው';
+
+  @override
+  String get kDispatchOnTheWay => 'በመንገድ ላይ';
+
+  @override
+  String get kDispatchDone => 'ተከናውኗል';
+
+  @override
+  String get kDispatchSystem => 'ሲስተም';
+
+  @override
+  String kDispatchDriverLine(String name) {
+    return 'ሹፌር፦ $name';
+  }
+
+  @override
+  String get kDispatchDriverOnTheWay => 'በመንገድ ላይ';
+
+  @override
+  String kDispatchCarLine(String car) {
+    return 'መኪና፦ $car';
+  }
+
+  @override
+  String kDispatchPlateLine(String plate) {
+    return 'ሰሌዳ፦ $plate';
+  }
+
+  @override
+  String kDispatchRoute(String pickup, String drop) {
+    return 'ከ$pickup ወደ $drop';
+  }
+
+  @override
+  String get kDispatchDriverConfirmed => 'ሹፌሩ አረጋግጧል';
+
+  @override
+  String kDispatchWaitingToConfirm(String driver) {
+    return '$driver እንዲያረጋግጥ በመጠበቅ ላይ';
+  }
+
+  @override
+  String get kDispatchTheDriver => 'ሹፌሩ';
+
+  @override
+  String kDispatchGoesOut(String minutes) {
+    return 'ከ$minutes ደቂቃ በፊት ይላካል';
+  }
+
+  @override
+  String get kDispatchADriver => 'ሹፌር';
+
+  @override
+  String get kDispatchNearbyDrivers => 'በአቅራቢያ ያሉ ሹፌሮች';
+
+  @override
+  String get kDispatchAnyNearbyDriver => 'በአቅራቢያ ያለ ማንኛውም ሹፌር';
+
+  @override
+  String get kDispatchTheGroup => 'ቡድኑ';
+
+  @override
+  String kDispatchThenAnyone(String group) {
+    return '$group፣ ከዚያ በአቅራቢያ ያለ ማንኛውም';
+  }
+
+  @override
+  String get kDispatchNoGateway => 'የክፍያ መግቢያ አልተዘጋጀም · በቆጣሪ ይቀበሉ';
+
+  @override
+  String get kDispatchPayLinkPaid => 'የክፍያ ሊንክ · ተከፍሏል';
+
+  @override
+  String get kDispatchPayLinkTest => 'የክፍያ ሊንክ · የሙከራ ክፍያ (አልተከፈለም)';
+
+  @override
+  String get kDispatchPayLinkPending => 'የክፍያ ሊንክ · በመጠባበቅ ላይ';
+
+  @override
+  String get kDispatchPayLinkAfterMeter => 'የክፍያ ሊንክ · ከሜትር ዋጋው በኋላ';
+
+  @override
+  String get kDispatchPayLinkNotSent => 'የክፍያ ሊንክ · አልተላከም';
+
+  @override
+  String get kDispatchNoAnswer => 'መልስ የለም · ወደ እርስዎ ተመልሷል';
+
+  @override
+  String kDispatchSentAgo(String seconds) {
+    return 'ከ$seconds ሰ. በፊት ተልኳል';
+  }
+
+  @override
+  String get kDispatchComing => 'እየመጣ ነው';
+
+  @override
+  String get kDispatchAtStand => 'በመቆሚያው ላይ';
+
+  @override
+  String get kDispatchNobodyTookIt => 'ማንም አልወሰደውም';
+
+  @override
+  String get kDispatchCancelled => 'ተሰርዟል';
+
+  @override
+  String get kDispatchFree => 'ነፃ';
+
+  @override
+  String get kDispatchOnATrip => 'በጉዞ ላይ';
+
+  @override
+  String get kDispatchOffline => 'ከመስመር ውጭ';
+
+  @override
+  String get kDispatchSayHowBooked => 'ደንበኛው እንዴት እንዳስያዘ ይግለጹ።';
+
+  @override
+  String get kDispatchFindPickup => 'የመሳፈሪያ አድራሻውን ይፈልጉ።';
+
+  @override
+  String get kDispatchPhoneNeedsName => 'የስልክ ማስያዣ የደንበኛውን ስም እና ስልክ ይፈልጋል።';
+
+  @override
+  String kDispatchPickTime(String minutes) {
+    return 'ከአሁን ቢያንስ $minutes ደቂቃ በኋላ ያለ ሰዓት ይምረጡ።';
+  }
+
+  @override
+  String get kDispatchSayWhere => 'ደንበኛው ወዴት እንደሚሄድ ይግለጹ።';
+
+  @override
+  String get kDispatchPassengersRange => 'ተሳፋሪዎች ከ1 እስከ 20 ናቸው።';
+
+  @override
+  String get kDispatchPhoneWrong => 'ስልክ ቁጥሩ ትክክል አይመስልም።';
+
+  @override
+  String get kDispatchNoFixedFare => 'እዚህ ቋሚ ዋጋ ማዘጋጀት አይችሉም።';
+
+  @override
+  String get kDispatchEnterFare => 'ዋጋውን ያስገቡ።';
+
+  @override
+  String get kDispatchNoAssign => 'እዚህ ሹፌሮችን መመደብ አይችሉም።';
+
+  @override
+  String get kDispatchPickDriver => 'ሹፌር ይምረጡ።';
+
+  @override
+  String get kDispatchPickGroup => 'ቡድን ይምረጡ።';
+
+  @override
+  String get kDispatchNoBroadcast => 'እዚህ ማሰራጨት አይችሉም።';
+
+  @override
+  String get kDispatchAssignedToYou => 'ለእርስዎ ተመድቧል';
+
+  @override
+  String kDispatchStandOrder(String group) {
+    return 'የመቆሚያ ትዕዛዝ · $group';
+  }
+
+  @override
+  String kDispatchTicket(String number) {
+    return 'ቲኬት $number';
+  }
+
+  @override
+  String get kDispatchAskToJoin => 'ለመቀላቀል ይጠይቁ';
+
+  @override
+  String get kDispatchWaitingApproval => 'ማጽደቅን በመጠባበቅ ላይ';
+
+  @override
+  String get kDispatchMember => 'አባል';
+
+  @override
+  String get kDispatchNotApproved => 'አልጸደቀም';
+
+  @override
+  String get kDispatchFleetOwner => 'የፍሊቱ ባለቤት';
+
+  @override
+  String get kDispatchAnAdmin => 'አስተዳዳሪ';
+
+  @override
+  String get wCommonCancel => 'ሰርዝ';
+
+  @override
+  String get wCommonTryAgain => 'እንደገና ሞክር';
+
+  @override
+  String get wCommonOk => 'እሺ';
+
+  @override
+  String get wCommonShowDetails => 'ዝርዝሮችን አሳይ';
+
+  @override
+  String get wCommonHideDetails => 'ዝርዝሮችን ደብቅ';
+
+  @override
+  String get wCommonSend => 'ላክ';
+
+  @override
+  String wCommonCouldNotOpen(String url) {
+    return '$urlን መክፈት አልተቻለም';
+  }
+
+  @override
+  String get wRouteTitleSignIn => 'ግባ';
+
+  @override
+  String get wRouteTitleProfilePhoto => 'የመገለጫ ፎቶ';
+
+  @override
+  String get wRouteTitleTrips => 'ጉዞዎች';
+
+  @override
+  String get wRouteTitleTrip => 'ጉዞ';
+
+  @override
+  String get wRouteTitleScheduledRides => 'የታቀዱ ጉዞዎች';
+
+  @override
+  String get wRouteTitleYourRide => 'ጉዞዎ';
+
+  @override
+  String get wRouteTitleWallet => 'ዋሌት';
+
+  @override
+  String get wRouteTitleTransactionHistory => 'የግብይት ታሪክ';
+
+  @override
+  String get wRouteTitleReceive => 'ተቀበል';
+
+  @override
+  String get wRouteTitleScanToPay => 'ለመክፈል ይቃኙ';
+
+  @override
+  String get wRouteTitleAccount => 'መለያ';
+
+  @override
+  String get wRouteTitleProfile => 'መገለጫ';
+
+  @override
+  String get wRouteTitleEditProfile => 'መገለጫ አርትዕ';
+
+  @override
+  String get wRouteTitleSettings => 'ቅንብሮች';
+
+  @override
+  String get wRouteTitleNotifications => 'ማሳወቂያዎች';
+
+  @override
+  String get wRouteTitleSafety => 'ደህንነት';
+
+  @override
+  String get wRouteTitleEmergencyContacts => 'የአደጋ ጊዜ እውቂያዎች';
+
+  @override
+  String get wRouteTitleSupport => 'ድጋፍ';
+
+  @override
+  String get wRouteTitleHelpAssistant => 'የእገዛ ረዳት';
+
+  @override
+  String get wRouteTitleUserGuide => 'የተጠቃሚ መመሪያ';
+
+  @override
+  String get wRouteTitleInviteFriends => 'ጓደኞችን ይጋብዙ';
+
+  @override
+  String get wRouteTitleMyQR => 'My QR';
+
+  @override
+  String get wRouteTitleDrive => 'መንዳት';
+
+  @override
+  String get wRouteTitleEarnings => 'ገቢዎች';
+
+  @override
+  String get wRouteTitleTripHistory => 'የጉዞ ታሪክ';
+
+  @override
+  String get wRouteTitleMyPermit => 'የእኔ ፈቃድ';
+
+  @override
+  String get wRouteTitleServices => 'አገልግሎቶች';
+
+  @override
+  String get wRouteTitleMyRideCode => 'የMy Ride ኮድ';
+
+  @override
+  String get wRouteTitleMyGiGSettings => 'የmyGiG ቅንብሮች';
+
+  @override
+  String get wRouteTitleMyGiGPass => 'የmyGiG ማለፊያ';
+
+  @override
+  String get wRouteTitleScheduledMyGiG => 'የታቀዱ myGiG';
+
+  @override
+  String get wRouteTitleReassignTheRide => 'ጉዞውን እንደገና መድብ';
+
+  @override
+  String get wRouteTitleTakeOverThisRide => 'ይህን ጉዞ ይረከባሉ?';
+
+  @override
+  String get wRouteTitleMyGiGHotspots => 'የmyGiG ተፈላጊ ቦታዎች';
+
+  @override
+  String get wRouteTitleMyGiGDelivery => 'የmyGiG ማድረስ';
+
+  @override
+  String get wRouteTitleDeliverySettings => 'የማድረስ ቅንብሮች';
+
+  @override
+  String get wRouteTitleYourDelivery => 'ማድረስዎ';
+
+  @override
+  String get wRouteTitleYourDriverIsChanging => 'ሹፌርዎ እየተቀየረ ነው';
+
+  @override
+  String get wRouteTitleAcceptYourRide => 'ጉዞዎን ይቀበሉ';
+
+  @override
+  String get wRouteTitleBecomeAPartner => 'አጋር ይሁኑ';
+
+  @override
+  String get wRouteTitleTaxiPermit => 'የታክሲ ፈቃድ';
+
+  @override
+  String get wRouteTitleStatements => 'መግለጫዎች';
+
+  @override
+  String get wRouteTitleMyRatings => 'የእኔ ግምገማዎች';
+
+  @override
+  String get wRouteTitleCurrentTrip => 'የአሁኑ ጉዞ';
+
+  @override
+  String get wRouteTitleMyVehicles => 'የእኔ ተሽከርካሪዎች';
+
+  @override
+  String get wRouteTitleAddVehicle => 'ተሽከርካሪ አክል';
+
+  @override
+  String get wRouteTitleMeter => 'ሜትር';
+
+  @override
+  String get wRouteTitlePrinter => 'አታሚ';
+
+  @override
+  String get wRouteTitleOBDReader => 'OBD አንባቢ';
+
+  @override
+  String get wRouteTitleVehicleInfo => 'የተሽከርካሪ መረጃ';
+
+  @override
+  String get wRouteTitleDestination => 'መዳረሻ';
+
+  @override
+  String get wRouteTitleSharedRide => 'የጋራ ጉዞ';
+
+  @override
+  String get wRouteTitleYourTrip => 'ጉዞዎ';
+
+  @override
+  String get wRouteTitleVerifyStatement => 'መግለጫ አረጋግጥ';
+
+  @override
+  String get wRouteTitleDiagnostics => 'ምርመራ';
+
+  @override
+  String get wRouteTitleDeleteYourAccount => 'መለያዎን ይሰርዙ';
+
+  @override
+  String wCommonDigitCode(String count) {
+    return '$count አሃዝ ኮድ';
+  }
+
+  @override
+  String get wCommonNoConnection =>
+      'GET.rideን ማግኘት አልተቻለም። ግንኙነትዎን ያረጋግጡና እንደገና ይሞክሩ።';
+
+  @override
+  String get wCommonTimedOut => 'GET.ride ለመመለስ ዘገየ። ትንሽ ቆይተው እንደገና ይሞክሩ።';
+
+  @override
+  String get wCommonGenericError => 'የሆነ ችግር ተፈጥሯል። እንደገና ይሞክሩ።';
+
+  @override
+  String get wCommonServerError => 'GET.ride በስህተት መለሰ። ትንሽ ቆይተው እንደገና ይሞክሩ።';
+
+  @override
+  String get wCommonIdNumberTakenTitle => 'ይህ የመታወቂያ ቁጥር አስቀድሞ ተመዝግቧል';
+
+  @override
+  String get wCommonIdNumberTakenMessage =>
+      'ሌላ የGET.ride መለያ ይህን የመታወቂያ ቁጥር ይጠቀማል። ወደዚያ መለያ ይግቡ፣ ወይም የእርስዎ ካልሆነ ድጋፍን ያግኙ።\n\nየመታወቂያ ቁጥሮች የሚነጻጸሩት በፊደላትና በአሃዞች ብቻ ነው፦ 900101-14-5678 እና 900101145678 አንድ ናቸው።';
+
+  @override
+  String get wCommonContactSupport => 'ድጋፍን ያግኙ';
+
+  @override
+  String get wCommonYoureOnline => 'መስመር ላይ ነዎት';
+
+  @override
+  String get wCommonGoOfflineToBook => 'ጉዞ ለማስያዝ ከመስመር ይውጡ።';
+
+  @override
+  String get wCommonSomethingWentWrong => 'የሆነ ችግር ተፈጥሯል';
+
+  @override
+  String get wCommonRetry => 'እንደገና ሞክር';
+
+  @override
+  String get wSideMenuStyleNew => 'አዲስ';
+
+  @override
+  String wSideMenuStyleOn(String name) {
+    return 'GET.ride በ$name';
+  }
+
+  @override
+  String wSearchSelectSearchIn(String title) {
+    return '$title ይፈልጉ';
+  }
+
+  @override
+  String get wSearchSelectSearch => 'ፈልግ';
+
+  @override
+  String get wSearchSelectClear => 'አጽዳ';
+
+  @override
+  String wSearchSelectChoices(String count) {
+    return '$count ምርጫዎች';
+  }
+
+  @override
+  String wSearchSelectOf(String shown, String total) {
+    return '$shown ከ$total';
+  }
+
+  @override
+  String wSearchSelectNothingMatches(String query) {
+    return 'ከ\"$query\" ጋር የሚዛመድ የለም።';
+  }
+
+  @override
+  String get wImageShareCopiedForSharing => 'ተቀድቷል — የትም ይለጥፉት';
+
+  @override
+  String get wImageShareNotReady => 'ምስሉን መፍጠር አልተቻለም። እባክዎ እንደገና ይሞክሩ።';
+
+  @override
+  String get wImageShareCopiedForPasting =>
+      'ተቀድቷል። በWhatsApp ወይም በማንኛውም መተግበሪያ ይለጥፉት።';
+
+  @override
+  String get wImageShareCouldNotCopy => 'መቅዳት አልተቻለም። እባክዎ እንደገና ይሞክሩ።';
+
+  @override
+  String get wImageShareSaved => 'ምስሉ ተቀምጧል';
+
+  @override
+  String wImageShareSavedAnd(String copied) {
+    return 'ምስሉ ተቀምጧል። $copied';
+  }
+
+  @override
+  String get wImageShareCouldNotShare => 'ምስሉን ማጋራት አልተቻለም። እባክዎ እንደገና ይሞክሩ።';
+
+  @override
+  String get wImageShareShare => 'አጋራ';
+
+  @override
+  String get wImageShareDownload => 'አውርድ';
+
+  @override
+  String get wImageShareSaveImage => 'ምስል አስቀምጥ';
+
+  @override
+  String get wInAppPageNotStored => 'ይህ ፋይል በGET.ride አልተቀመጠም፣ ስለዚህ አልተከፈተም።';
+
+  @override
+  String get wInAppPagePayment => 'ክፍያ';
+
+  @override
+  String get wInAppPagePhoneApp =>
+      'ይህ የክፍያ ዘዴ በGET.ride የስልክ መተግበሪያ ውስጥ ይከፈታል።';
+
+  @override
+  String get wInAppPageOpeningPayment => 'የክፍያ ገጹን በመክፈት ላይ…';
+
+  @override
+  String get wInAppPagePictureFailed => 'ይህ ምስል ሊጫን አልቻለም።';
+
+  @override
+  String get wInAppPageDocumentFailed => 'ይህ ሰነድ ሊጫን አልቻለም።';
+
+  @override
+  String get wVoiceNoteCouldNotPlay => 'ያንን የድምፅ መልእክት ማጫወት አልተቻለም።';
+
+  @override
+  String get wVoiceNotePause => 'ለአፍታ አቁም';
+
+  @override
+  String get wVoiceNotePlay => 'የድምፅ መልእክት አጫውት';
+
+  @override
+  String get wVoiceNoteVoiceNote => 'የድምፅ መልእክት';
+
+  @override
+  String get wVoiceNoteDelete => 'ቅጂውን ሰርዝ';
+
+  @override
+  String wVoiceNoteRecordingUpTo(String duration) {
+    return 'በመቅዳት ላይ… እስከ $duration';
+  }
+
+  @override
+  String get wVoiceNoteSend => 'የድምፅ መልእክት ላክ';
+
+  @override
+  String get wDocCameraOpening => 'ካሜራውን በመክፈት ላይ';
+
+  @override
+  String get wDocCameraHoldStill => 'ሳይንቀሳቀሱ ይቆዩ';
+
+  @override
+  String get wDocCameraFitPage => 'ገጹን በሙሉ በክፈፉ ውስጥ ያስገቡ፣ ከዚያ ፎቶውን ያንሱ';
+
+  @override
+  String get wDocCameraNoCamera =>
+      'ይህ መሣሪያ ልንጠቀምበት የምንችል ካሜራ የለውም። በምትኩ ከጋለሪ ፎቶ ይምረጡ።';
+
+  @override
+  String get wDocCameraTakeFailed => 'ፎቶውን ማንሳት አልተቻለም። እንደገና ይሞክሩ።';
+
+  @override
+  String get wDocCameraTip =>
+      'ገጹን ብርሃን ባለበትና ነጸብራቅ በሌለበት ጠፍጣፋ ያድርጉት፣ ስልኩንም በቀጥታ ከላዩ ይያዙ።';
+
+  @override
+  String get wDocCameraTakePhoto => 'ፎቶውን አንሳ';
+
+  @override
+  String get wDocCameraNoBrowserCheck => 'የገጽ ፍተሻ በአሳሽ ውስጥ አይገኝም።';
+
+  @override
+  String get wConnectionStatusDialogConnected => 'ተገናኝቷል';
+
+  @override
+  String get wConnectionStatusDialogNotConnected => 'ከሰርቨሩ ጋር አልተገናኘም';
+
+  @override
+  String get wConnectionStatusDialogConnectedBody =>
+      'ከሰርቨሩ ጋር በተሳካ ሁኔታ ተገናኝቷል።';
+
+  @override
+  String get wConnectionStatusDialogNotConnectedBody =>
+      'እስኪመለስ ድረስ አንዳንድ ባህሪያት ላይሠሩ ይችላሉ።';
+
+  @override
+  String get wConnectionStatusDialogRebuild =>
+      'እንደገና መገንባት ያስፈልጋል፦ የሰርቨሩ አድራሻ ወይም ቁልፍ ከዚህ ግንባታ ጎድሏል።';
+
+  @override
+  String get wConnectionStatusDialogWhatHappened => 'ምን ተከሰተ';
+
+  @override
+  String get wConnectionStatusDialogDiagnose => 'መርምር';
+
+  @override
+  String get wConnectionStatusDialogContinue => 'ቀጥል';
+
+  @override
+  String get wVehicleColourFieldBodyColour => 'የተሽከርካሪው አካል ቀለም';
+
+  @override
+  String get wVehicleColourFieldMoreThanOne => 'የተሽከርካሪው አካል ከአንድ በላይ ቀለም አለው?';
+
+  @override
+  String get wVehicleColourFieldTwo => 'አዎ፣ ሁለት ቀለሞች';
+
+  @override
+  String get wVehicleColourFieldOne => 'አይ፣ አንድ ቀለም';
+
+  @override
+  String get wVehicleColourFieldPickMain => 'ዋናውን ቀለም ይምረጡ';
+
+  @override
+  String get wVehicleColourFieldPickColour => 'ቀለሙን ይምረጡ';
+
+  @override
+  String get wVehicleColourFieldPickSecond => 'ሁለተኛውን ቀለም ይምረጡ';
+
+  @override
+  String get wVehicleColourFieldColour => 'ቀለም';
+
+  @override
+  String wVehicleColourFieldWas(String colour) {
+    return 'የነበረው፦ $colour። ከዝርዝሩ ይምረጡት።';
+  }
+
+  @override
+  String wVehicleColourFieldNotOnList(String colour) {
+    return '\"$colour\" በዝርዝሩ ውስጥ የለም። እንደገና ይምረጡት።';
+  }
+
+  @override
+  String get wVehicleColourFieldPickA => 'ቀለም ይምረጡ';
+
+  @override
+  String get wDropChangePromptChangeQ => 'መውረጃውን ይቀይሩ?';
+
+  @override
+  String get wDropChangePromptWantsTo => 'ተሳፋሪው መውረጃውን ወደዚህ መቀየር ይፈልጋል፦';
+
+  @override
+  String get wDropChangePromptReject => 'ውድቅ አድርግ';
+
+  @override
+  String get wDropChangePromptAccept => 'ተቀበል';
+
+  @override
+  String get wDropChangePromptChange => 'መውረጃ ቀይር';
+
+  @override
+  String wDropChangePromptWas(String place) {
+    return 'የነበረው $place';
+  }
+
+  @override
+  String get wDropChangePromptSameFareNow => 'ዋጋው እንዳለ ይቆያል። ይህ ወዲያውኑ ይተገበራል።';
+
+  @override
+  String get wDropChangePromptSameFareWait =>
+      'ዋጋው እንዳለ ይቆያል። ሹፌርዎ መጀመሪያ አዲሱን መውረጃ መቀበል አለበት።';
+
+  @override
+  String get wDropChangePromptNow => 'ይህ ወዲያውኑ ይተገበራል።';
+
+  @override
+  String get wDropChangePromptWait => 'ሹፌርዎ መጀመሪያ አዲሱን መውረጃ እና ዋጋ መቀበል አለበት።';
+
+  @override
+  String get wDropChangePromptKeep => 'የመጀመሪያውን አቆይ';
+
+  @override
+  String get wDropChangePromptRequest => 'ለውጥ ጠይቅ';
+
+  @override
+  String get wLiveSelfieCheckFailedTitle => 'የፊት ፍተሻው መጀመር አልቻለም';
+
+  @override
+  String get wLiveSelfieCheckFailedBody =>
+      'የራስ ፎቶው የሚነሳው በገጹ ላይ ያሉትን እንቅስቃሴዎች ሲከተሉ ነው፤ የሚረጋገጠውም በዚህ ስልክ ላይ ነው። ካሜራውን የሚጠቀሙ ሌሎች መተግበሪያዎችን ይዝጉ፣ ለGET.ride የካሜራ ፈቃድ ይስጡ፣ ከዚያ እንደገና ይሞክሩ።';
+
+  @override
+  String get wLiveSelfieLookAtCamera => 'ካሜራውን ይመልከቱ፣ ከዚያ ፎቶውን ያንሱ';
+
+  @override
+  String get wLiveSelfieNoCamera =>
+      'ይህ መሣሪያ ልንጠቀምበት የምንችል ካሜራ የለውም። የፊትዎን ግልጽ ፎቶ ይምረጡ።';
+
+  @override
+  String get wLiveSelfieCheckFailedHint => 'የፊት ፍተሻው መጀመር አልቻለም።';
+
+  @override
+  String get wLiveSelfieTitle => 'የራስ ፎቶ ያንሱ';
+
+  @override
+  String wLiveSelfieStepLine(String step) {
+    return '$step · በእርግጥ እርስዎ መሆንዎን ለማሳየት በዚህ ስልክ ላይ ይረጋገጣል።';
+  }
+
+  @override
+  String get wLiveSelfieTakePhoto => 'ፎቶ አንሳ';
+
+  @override
+  String get wLiveSelfieTip =>
+      'ወደ ብርሃኑ ይዙሩ፣ ስልኩን በዓይን ደረጃ ይያዙ እና ፊትዎን በሙሉ በክፈፉ ውስጥ ያቆዩ።';
+
+  @override
+  String get wLiveSelfieChoosePhoto => 'ፎቶ ይምረጡ';
+
+  @override
+  String get wLiveSelfieNoBrowserCheck =>
+      'የቀጥታ ፍተሻ በአሳሽ ውስጥ አይገኝም። ፎቶው እንዳልተረጋገጠ ምልክት ይደረግበታል።';
+
+  @override
+  String get wLiveSelfiePhoto => 'ፎቶ';
+
+  @override
+  String wLiveSelfieMoveOf(String n, String total) {
+    return 'እንቅስቃሴ $n ከ$total';
+  }
+
+  @override
+  String get wRideRatingCardUnavailable => 'ግምገማዎች ገና አይገኙም።';
+
+  @override
+  String get wRideRatingCardRateDriver => 'ሹፌርዎን ይገምግሙ';
+
+  @override
+  String wRideRatingCardRateName(String name) {
+    return '$nameን ይገምግሙ';
+  }
+
+  @override
+  String get wRideRatingCardYourRating => 'የእርስዎ ግምገማ ';
+
+  @override
+  String get wRideRatingCardEdit => 'አርትዕ';
+
+  @override
+  String get wRideRatingCardHowWas => 'ጉዞዎ እንዴት ነበር?';
+
+  @override
+  String get wRideRatingCardOneStar => '1 ኮከብ';
+
+  @override
+  String wRideRatingCardStars(String count) {
+    return '$count ኮከቦች';
+  }
+
+  @override
+  String get wRideRatingCardTapStar => 'ኮከብ ይንኩ። ወዲያውኑ ይቀመጣል።';
+
+  @override
+  String get wRideRatingCardSkip => 'ዝለል';
+
+  @override
+  String get wRideRatingCardTagsNote =>
+      'መለያዎች ከነኩዋቸው ትንሽ ቆይተው ይቀመጣሉ። ሹፌርዎ የሚያየው ድምሮችን ብቻ ነው፣ ማን እንደሰጠ በፍጹም አያይም።';
+
+  @override
+  String get wRideRatingCardComment => 'አስተያየት (አማራጭ)';
+
+  @override
+  String get wRideRatingCardCommentHint => 'ሹፌርዎ ማወቅ ያለበት ነገር አለ?';
+
+  @override
+  String get wRideRatingCardSavedAsYouWrite => 'ሲጽፉ ይቀመጣል።';
+
+  @override
+  String get wRideRatingCardSaving => 'በማስቀመጥ ላይ…';
+
+  @override
+  String get wRideRatingCardSaved => 'ግምገማው ተቀምጧል';
+
+  @override
+  String get wTripSafetyGetHelp => 'እገዛ ያግኙ';
+
+  @override
+  String get wTripSafetyDriverTold => 'ለሹፌርዎ ተነግሯል። ምላሹን እዚህ ያገኛሉ።';
+
+  @override
+  String get wTripSafetyLeftSomething => 'የረሱት ነገር አለ?';
+
+  @override
+  String get wTripSafetyTellDriver => 'በመኪናው ውስጥ የተዉትን ለሹፌርዎ ይንገሩ።';
+
+  @override
+  String get wTripSafetyReport => 'ሪፖርት አድርግ';
+
+  @override
+  String wTripSafetyDriverNote(String note) {
+    return 'ሹፌር፦ $note';
+  }
+
+  @override
+  String get wTripSafetyWhatLeft => 'ምን ረሱ?';
+
+  @override
+  String get wTripSafetyLostHint => 'ለምሳሌ፦ ጥቁር ጃንጥላ፣ የኋላ ወንበር';
+
+  @override
+  String get wTripSafetyOnePassengerLeft => 'አንድ ተሳፋሪ የሆነ ነገር ረስቷል';
+
+  @override
+  String wTripSafetyPassengersLeft(String count) {
+    return '$count ተሳፋሪዎች የሆነ ነገር ረስተዋል';
+  }
+
+  @override
+  String get wTripSafetyCheckCar => 'መኪናዎን ይፈትሹ እና ይመልሱ።';
+
+  @override
+  String get wTripSafetyNotFound => 'አልተገኘም';
+
+  @override
+  String get wTripSafetyFoundIt => 'አገኘሁት';
+
+  @override
+  String get wTripSafetyReturned => 'ተመልሷል';
+
+  @override
+  String get wTripSafetyHowGetBack => 'ተሳፋሪው እንዴት መልሶ ሊያገኘው ይችላል? (አማራጭ)';
+
+  @override
+  String get wTripSafetyHowReturned => 'እንዴት ተመለሰ? (አማራጭ)';
+
+  @override
+  String get wAppBuildWidgetsTagline => 'ጉዞዎ፣ በእርስዎ መንገድ።';
+
+  @override
+  String get wAppBuildWidgetsForIphone => 'ለiPhone';
+
+  @override
+  String get wAppBuildWidgetsForAndroid => 'ለAndroid';
+
+  @override
+  String wAppBuildWidgetsInstall(String version) {
+    return '$version ጫን';
+  }
+
+  @override
+  String get wAppBuildWidgetsOlderPhone =>
+      'የቆየ ስልክ ነው ወይስ አይጫንም? የ32-ቢት ስሪቱን ያውርዱ';
+
+  @override
+  String get wAppBuildWidgetsNewerPhone => 'አዲስ ስልክ ነው? የ64-ቢት ስሪቱን ያውርዱ';
+
+  @override
+  String wAppBuildWidgetsDownload(String file) {
+    return '$file አውርድ';
+  }
+
+  @override
+  String get wPermitBoardViewCouldNotLoad => 'ፈቃዶችን መጫን አልተቻለም';
+
+  @override
+  String get wPermitBoardViewPending => 'በመጠባበቅ ላይ';
+
+  @override
+  String get wPermitBoardViewTemporary => 'ጊዜያዊ';
+
+  @override
+  String get wPermitBoardViewApproved => 'የጸደቁ';
+
+  @override
+  String get wPermitBoardViewSearchHint => 'ታርጋ፣ ሹፌር ወይም ፈቃድ ይፈልጉ';
+
+  @override
+  String get wPermitBoardViewNothingMatches => 'የሚዛመድ የለም።';
+
+  @override
+  String get wPermitBoardViewNoRequests => 'የፈቃድ ጥያቄዎች የሉም';
+
+  @override
+  String get wPermitBoardViewNoRequestsBody =>
+      'ሹፌሮች የጎደለ የተሽከርካሪ ፈቃድን ከ«የእኔ ፈቃድ» ይጠይቃሉ። ጊዜያዊ ነፃነታቸው ያለ ፈቃድ ያበቃ ተሽከርካሪዎችም እዚህ ይታያሉ።';
+
+  @override
+  String get wPermitBoardViewNoTemporary => 'ጊዜያዊ ነፃነቶች የሉም';
+
+  @override
+  String get wPermitBoardViewNoTemporaryBody =>
+      'ያለ ፈቃዳቸው ለተወሰነ ጊዜ መስመር ላይ እንዲገቡ የተፈቀደላቸው ተሽከርካሪዎች እዚህ ይታያሉ።';
+
+  @override
+  String get wPermitBoardViewNoApproved => 'የጸደቁ ፈቃዶች የሉም';
+
+  @override
+  String get wPermitBoardViewNoApprovedBody =>
+      'በመዝገብ ያሉ የተሽከርካሪ ፈቃዶች እዚህ ይታያሉ።';
+
+  @override
+  String get wPermitBoardViewTheVehicle => 'ተሽከርካሪው';
+
+  @override
+  String wPermitBoardViewSaved(String permit) {
+    return '$permit ተቀምጧል። ለሹፌሩ ተነግሯል።';
+  }
+
+  @override
+  String get wPermitBoardViewPermit => 'ፈቃድ';
+
+  @override
+  String wPermitBoardViewExemptGiven(String vehicle) {
+    return 'ለ$vehicle ጊዜያዊ ነፃነት ተሰጥቷል። ለሹፌሩ ተነግሯል።';
+  }
+
+  @override
+  String wPermitBoardViewExemptGivenUntil(String vehicle, String date) {
+    return 'ለ$vehicle እስከ $date ጊዜያዊ ነፃነት ተሰጥቷል። ለሹፌሩ ተነግሯል።';
+  }
+
+  @override
+  String get wPermitBoardViewEndQ => 'ነፃነቱን ያብቁ?';
+
+  @override
+  String wPermitBoardViewEndBody(String vehicle) {
+    return '$vehicle እንደገና መስመር ላይ ለመግባት ፈቃዱን ይፈልጋል። ለሹፌሩ ይነገረዋል።';
+  }
+
+  @override
+  String get wPermitBoardViewTheVehicleCap => 'ተሽከርካሪው';
+
+  @override
+  String get wPermitBoardViewEndExemption => 'ነፃነቱን አብቃ';
+
+  @override
+  String get wPermitBoardViewEnded => 'ነፃነቱ አብቅቷል። ለሹፌሩ ተነግሯል።';
+
+  @override
+  String get wPermitBoardViewPermitLower => 'ፈቃዱ';
+
+  @override
+  String wPermitBoardViewRevokeQ(String permit) {
+    return '$permit ይሻሩ?';
+  }
+
+  @override
+  String wPermitBoardViewRevokeBody(String vehicle) {
+    return 'ከ$vehicle ይወገዳል። ፈቃዱ በሚያስፈልግበት ቦታ አዲስ እስኪጫን ወይም ነፃነት እስኪሰጥ ድረስ ሹፌሩ መስመር ላይ መግባት አይችልም። ለሹፌሩ ይነገረዋል።';
+  }
+
+  @override
+  String get wPermitBoardViewRevoke => 'ሻር';
+
+  @override
+  String wPermitBoardViewRevokedExempt(String date) {
+    return 'ፈቃዱ ተሽሯል። እስከ $date ጊዜያዊ ነፃነት። ለሹፌሩ ተነግሯል።';
+  }
+
+  @override
+  String get wPermitBoardViewRevoked => 'ፈቃዱ ተሽሯል። ለሹፌሩ ተነግሯል።';
+
+  @override
+  String get wPermitBoardViewErrSettled => 'ይህ ጥያቄ አስቀድሞ ተፈቷል።';
+
+  @override
+  String get wPermitBoardViewErrNotExempt =>
+      'ይህ ተሽከርካሪ ከአሁን በኋላ ነፃነት ላይ አይደለም።';
+
+  @override
+  String get wPermitBoardViewErrNotFound => 'ያ ፈቃድ ከአሁን በኋላ በመዝገብ ላይ የለም።';
+
+  @override
+  String get wPermitBoardViewErrBadDays => 'ከ1 እስከ 365 ቀናት ይምረጡ።';
+
+  @override
+  String get wPermitBoardViewErrScope => 'ይህ ተሽከርካሪ በእርስዎ ኃላፊነት ውስጥ አይደለም።';
+
+  @override
+  String get wPermitBoardViewErrNotAllowed => 'ይህን ለዚህ ተሽከርካሪ ማድረግ አይችሉም።';
+
+  @override
+  String get wPermitBoardViewErrOther => 'ያንን ማድረግ አልተቻለም። እንደገና ይሞክሩ።';
+
+  @override
+  String get wPermitBoardViewAsked => 'ተጠይቋል';
+
+  @override
+  String wPermitBoardViewAskedBy(String name) {
+    return 'በ$name ተጠይቋል';
+  }
+
+  @override
+  String wPermitBoardViewAskedOn(String date) {
+    return 'በ$date ተጠይቋል';
+  }
+
+  @override
+  String wPermitBoardViewAskedByOn(String name, String date) {
+    return 'በ$date በ$name ተጠይቋል';
+  }
+
+  @override
+  String wPermitBoardViewExemptionEnded(String name, String date) {
+    return '$name · ነፃነቱ $date አብቅቷል';
+  }
+
+  @override
+  String get wPermitBoardViewDriver => 'ሹፌር';
+
+  @override
+  String wPermitBoardViewExemptUntil(String name, String date) {
+    return '$name · እስከ $date ነፃ';
+  }
+
+  @override
+  String wPermitBoardViewBy(String name) {
+    return 'በ$name';
+  }
+
+  @override
+  String wPermitBoardViewNo(String number) {
+    return 'ቁ. $number';
+  }
+
+  @override
+  String wPermitBoardViewExpired(String date) {
+    return '$date ጊዜው አልፏል';
+  }
+
+  @override
+  String wPermitBoardViewValidUntil(String date) {
+    return 'እስከ $date የሚሠራ';
+  }
+
+  @override
+  String get wPermitBoardViewTemporaryExemption => 'ጊዜያዊ ነፃነት';
+
+  @override
+  String get wPermitBoardViewVehiclePermit => 'የተሽከርካሪ ፈቃድ';
+
+  @override
+  String get wPermitBoardViewUpload => 'ፈቃድ ጫን (ምስል ወይም PDF)';
+
+  @override
+  String get wPermitBoardViewChangeDays => 'የነፃነት ቀናትን ቀይር';
+
+  @override
+  String get wPermitBoardViewGiveTemporary => 'ጊዜያዊ ነፃነት ስጥ';
+
+  @override
+  String get wPermitBoardViewCantExempt => 'ለዚህ ተሽከርካሪ ነፃነት መስጠት አይችሉም።';
+
+  @override
+  String get wPermitBoardViewViewPermit => 'ፈቃዱን ይመልከቱ';
+
+  @override
+  String get wPermitBoardViewRevokeAndExempt => 'ሻር እና ነፃነት ስጥ';
+
+  @override
+  String get wPermitBoardViewCantRevoke => 'የዚህን ተሽከርካሪ ፈቃዶች መሻር አይችሉም።';
+
+  @override
+  String wPermitBoardViewRevokeDaysBody(String permit, String vehicle) {
+    return '$permit ይወገዳል፣ $vehicle ያለ እሱ መስመር ላይ መግባት የሚችለው ለ፦';
+  }
+
+  @override
+  String wPermitBoardViewExemptDaysBody(String vehicle) {
+    return '$vehicle ያለ ፈቃዱ መስመር ላይ መግባት የሚችለው ለ፦';
+  }
+
+  @override
+  String get wPermitBoardViewCountryDays => 'የአገሪቱ ቀናት';
+
+  @override
+  String wPermitBoardViewCountryDay(String count) {
+    return 'የአገሪቱ $count ቀን';
+  }
+
+  @override
+  String wPermitBoardViewCountryDaysN(String count) {
+    return 'የአገሪቱ $count ቀናት';
+  }
+
+  @override
+  String get wPermitBoardViewCustom => 'ብጁ';
+
+  @override
+  String get wPermitBoardViewDays => 'ቀናት';
+
+  @override
+  String get wPermitBoardViewOneTo365 => 'ከ1 እስከ 365';
+
+  @override
+  String get wPermitBoardViewBetween => 'በ1 እና በ365 መካከል';
+
+  @override
+  String get wPermitBoardViewRevokeAndExemptShort => 'ሻር እና ነፃ አድርግ';
+
+  @override
+  String get wPermitBoardViewGiveExemption => 'ነፃነት ስጥ';
+
+  @override
+  String get authPasskeyFailureDomainNotAssociated =>
+      'ይህ መተግበሪያ በዚህ ሲስተም ላይ የይለፍ ቁልፎችን ለመጠቀም ገና አልተዘጋጀም። ይህ እርስዎ ያደረጉት ነገር ሳይሆን የድረ-ገጹ ቅንብር ነው። እባክዎ ለGET.ride ድጋፍ ይንገሩ፣ ለአሁኑ በPINዎ ይግቡ።';
+
+  @override
+  String get authPasskeyFailureSiteMismatch =>
+      'አሳሽዎ የይለፍ ቁልፉን አልተቀበለም፦ የዚህ ድረ-ገጽ የይለፍ ቁልፍ ቅንብር ከአድራሻው ጋር አይዛመድም። ይህ እርስዎ ያደረጉት ነገር ሳይሆን የድረ-ገጹ ቅንብር ነው። እባክዎ ለGET.ride ድጋፍ ይንገሩ፣ ለአሁኑ በPINዎ ይግቡ።';
+
+  @override
+  String get authPasskeyFailureAlreadySaved =>
+      'ለዚህ መለያ passkey አስቀድሞ በዚህ መሣሪያ ላይ ተቀምጧል።';
+
+  @override
+  String get authPasskeyFailureBrowserCantSave =>
+      'ይህ አሳሽ passkey ማስቀመጥ አይችልም። ሌላ አሳሽ ይሞክሩ፣ ወይም በPINዎ ይግቡ።';
+
+  @override
+  String get authPasskeyFailureBrowserCantUse =>
+      'ይህ አሳሽ passkey መጠቀም አይችልም። ሌላ አሳሽ ይሞክሩ፣ ወይም በPINዎ ይግቡ።';
+
+  @override
+  String get authPasskeyFailureNoScreenLockSave =>
+      'ይህ መሣሪያ ያለ ማያ ገጽ መቆለፊያ passkey ማስቀመጥ አይችልም። የማያ ገጽ መቆለፊያ ወይም የጣት አሻራ ያብሩ፣ ከዚያ እንደገና ይሞክሩ።';
+
+  @override
+  String get authPasskeyFailureNoScreenLockUse =>
+      'ይህ መሣሪያ ያለ ማያ ገጽ መቆለፊያ passkey መጠቀም አይችልም። የማያ ገጽ መቆለፊያ ወይም የጣት አሻራ ያብሩ፣ ከዚያ እንደገና ይሞክሩ።';
+
+  @override
+  String authPasskeyFailureBrowserRefusedCreating(String name) {
+    return 'አሳሽዎ passkeyን አልተቀበለም ($name)። እንደገና ይሞክሩ፣ ወይም በPINዎ ይግቡ።';
+  }
+
+  @override
+  String authPasskeyFailureBrowserRefusedSignIn(String name) {
+    return 'አሳሽዎ passkeyን አልተቀበለም ($name)። በምትኩ በPINዎ ይግቡ።';
+  }
+
+  @override
+  String get authPasskeyNotSwitchedOn => 'passkey ለዚህ ሲስተም ገና አልበራም።';
+
+  @override
+  String get authPasskeyNativeNoneSaved =>
+      'ለዚህ መለያ በዚህ መሣሪያ ላይ የተቀመጠ passkey የለም። በPINዎ ይግቡ፣ ከዚያ ከቅንብሮች አንዱን ያስቀምጡ። ከዚያ በኋላ ይህ ቁልፍ እዚህ ይሠራል።';
+
+  @override
+  String get authPasskeyNativeNoGoogleAccount =>
+      'Android passkeyዎችን በGoogle መለያዎ ያስቀምጣል፣ በዚህ መሣሪያ ላይ ደግሞ የገባ መለያ የለም። በቅንብሮች አንዱን ያክሉ፣ ወይም በPINዎ ይግቡ።';
+
+  @override
+  String get authPasskeyNativeSyncUnavailable =>
+      'Android passkeyዎችን የሚያስቀምጥበትን መለያ ማግኘት አይችልም። Google Password Manager በዚህ መሣሪያ ላይ መብራቱን ያረጋግጡ፣ ወይም በPINዎ ይግቡ።';
+
+  @override
+  String get authPasskeyNativeUnsupported =>
+      'ይህ መሣሪያ passkey መጠቀም አይችልም። በPINዎ ይግቡ።';
+
+  @override
+  String get authPasskeyNativeTimedOut =>
+      'የpasskey ጥያቄው ጊዜው አልፏል። እንደገና ይሞክሩ፣ ወይም በPINዎ ይግቡ።';
+
+  @override
+  String get authPasskeyNativeAlreadyHasOne =>
+      'ይህ መሣሪያ ለዚህ መለያ አስቀድሞ passkey አለው። ለመግባት ይጠቀሙበት፣ ወይም ሌላ ቦታ ያስቀምጡ፣ ለምሳሌ በሌላ ስልክ ወይም በደህንነት ቁልፍ።';
+
+  @override
+  String get authPasskeyNativeDetailChallenge =>
+      'የመግቢያ ፈተናው በሚጠበቀው ቅርጸት አልነበረም';
+
+  @override
+  String get authPasskeyNativeDetailCredentialId =>
+      'የተቀመጠ passkey ይህ መተግበሪያ ሊያነበው በማይችለው ቅርጸት ተሰይሟል';
+
+  @override
+  String get authPasskeyNativeDetailUserId => 'የመለያ መለያው በሚጠበቀው ቅርጸት አልነበረም';
+
+  @override
+  String get authPasskeyNativeDetailOptions => 'የመግቢያ አማራጮቹ ሊነበቡ አልቻሉም';
+
+  @override
+  String get authPasskeyNativeCouldNotUse =>
+      'passkeyን በዚህ መሣሪያ ላይ መጠቀም አልተቻለም። በምትኩ በPINዎ ይግቡ።';
+
+  @override
+  String authPasskeyNativeUnreadable(String detail) {
+    return 'የደህንነት ፍተሻው ሊዘጋጅ አልቻለም፣ ምክንያቱም ይህ ሲስተም ይህ መተግበሪያ ሊያነበው ያልቻለውን ነገር ልኳል ($detail)። ይህ እርስዎ ያደረጉት ነገር ሳይሆን የድረ-ገጹ ስህተት ነው፦ እባክዎ ለGET.ride ድጋፍ ይንገሩ፣ ለአሁኑ በPINዎ ይግቡ።';
+  }
+
+  @override
+  String get setMapSettingsCardTitle => 'ካርታ';
+
+  @override
+  String get setMapSettingsCardShowCars => 'በአቅራቢያዬ ያሉ መኪናዎችን በካርታው ላይ አሳይ';
+
+  @override
+  String get setMapSettingsCardShowCarsHint =>
+      'አካባቢዎ በዙሪያዎ ያሉ ነፃ መኪናዎችን ያሳያል። ለመደበቅ ያጥፉት።';
+
+  @override
+  String get setMapSettingsCardRememberOverlays =>
+      'የካርታ ንብርብሮች የመጨረሻ ምርጫዬን ያስታውሳሉ';
+
+  @override
+  String get setMapSettingsCardRememberOverlaysHint =>
+      '«የተጨናነቁ ቦታዎች»፣ «የእኔ ሰዎች» እና «ቡድን» እንደተዉት ይቆያሉ።';
+
+  @override
+  String get setRulesTermsCardTitle => 'ደንቦች እና ውሎች';
+
+  @override
+  String get setRulesTermsCardTerms => 'ውሎች እና ሁኔታዎች';
+
+  @override
+  String get setRulesTermsCardPrivacy => 'የግላዊነት ፖሊሲ';
+
+  @override
+  String get setRulesTermsCardLicenses => 'ፈቃዶች';
+
+  @override
+  String get setNewsOffersCardTurnedOn => 'ዜናዎች እና ቅናሾች በርተዋል።';
+
+  @override
+  String get setNewsOffersCardTurnedOff => 'ዜናዎች እና ቅናሾች ጠፍተዋል።';
+
+  @override
+  String get setNewsOffersCardNotifications => 'ማሳወቂያዎች';
+
+  @override
+  String get setNewsOffersCardTitle => 'ዜናዎች እና ቅናሾች';
+
+  @override
+  String get setNewsOffersCardText =>
+      'ከGET.ride የሚመጡ ማስታወቂያዎች እና ማስተዋወቂያዎች፣ በማሳወቂያ እና በSMS። እርስዎ ካላበሩት በስተቀር ጠፍቷል። ለማጥፋት ለማስተዋወቂያ SMS በSTOP ይመልሱ። የጉዞ፣ የደህንነት፣ የክፍያ እና የመለያ መልእክቶች ሁልጊዜ ይደርሳሉ።';
+
+  @override
+  String get setNavigationAppCardTitle => 'የአቅጣጫ መተግበሪያ';
+
+  @override
+  String get setNavigationAppCardSubtitle => 'በጉዞ ላይ በ«አቅጣጫ» ይከፈታል።';
+
+  @override
+  String get setNavigationAppCardWazeNotInstalled => 'አልተጫነም';
+
+  @override
+  String get setNavigationAppCardWazeHint =>
+      'ከተጫነ Wazeን ይከፍታል፣ ካልሆነ የWaze ድረ-ገጽን።';
+
+  @override
+  String get setShowLocationScreenWhen =>
+      'ሹፌር ከተቀበለበት ጊዜ ጀምሮ እስከ መሳፈሪያ ድረስ፣ GET.ride ክፍት እስከሆነ ድረስ';
+
+  @override
+  String setShowLocationScreenExplanation(String when) {
+    return 'ሹፌርዎ የሚጠብቁበትን ቦታ ማየት ይችላል $when። ይህ እርስዎን እንዲያገኝና ቶሎ እንዲያሳፍርዎ ይረዳዋል።';
+  }
+
+  @override
+  String get setShowLocationScreenWhoTitle => 'ማን ያየዋል';
+
+  @override
+  String get setShowLocationScreenWhoBody =>
+      'ጉዞዎን የተቀበለው ሹፌር ብቻ፣ ወደ እርስዎ በሚመጣበት ካርታው ላይ። ሌሎች ሹፌሮች እና ተሳፋሪዎች በፍጹም አያዩትም።';
+
+  @override
+  String get setShowLocationScreenWhenTitle => 'መቼ ይጀምራል እና ይቆማል';
+
+  @override
+  String get setShowLocationScreenWhenBody =>
+      'ሹፌር ሲቀበል ይጀምራል እና መሳፈሪያ ላይ ይቆማል። የሚላከው GET.ride ክፍት ሲሆን ብቻ ነው፤ ከአንድ ደቂቃ በላይ የቆየ አካባቢ አይታይም።';
+
+  @override
+  String get setShowLocationScreenTripTitle => 'በጉዞው ወቅት';
+
+  @override
+  String get setShowLocationScreenTripBody =>
+      'አካባቢዎ አሁንም ለደህንነት ፍተሻዎች ይውላል (እርስዎ እና መኪናው መለያየታችሁን ለማወቅ)፣ ሹፌሩ ግን አያየውም።';
+
+  @override
+  String get setShowLocationScreenKeptTitle => 'ምን ይቀመጣል';
+
+  @override
+  String get setShowLocationScreenKeptBody =>
+      'የተላከው የመጨረሻ አካባቢ እንደ መሳፈሪያውና መውረጃው ከጉዞው ጋር ይቆያል። ይህን ከመሳፈሪያ በፊት ማጥፋት ወዲያውኑ ከጉዞው ያስወግደዋል።';
+
+  @override
+  String get setShowLocationScreenHowItsShared => 'እንዴት እንደሚጋራ';
+
+  @override
+  String get setShowLocationScreenGotIt => 'ገባኝ';
+
+  @override
+  String get setShowLocationScreenTileTitle => 'አካባቢን ለሹፌርዎ አሳይ';
+
+  @override
+  String get setShowLocationScreenOn => 'በርቷል';
+
+  @override
+  String get setShowLocationScreenOff => 'ጠፍቷል';
+
+  @override
+  String get setShowLocationScreenTitle => 'አካባቢን አሳይ';
+
+  @override
+  String setShowLocationScreenShared(String when) {
+    return 'ይጋራል $when።';
+  }
+
+  @override
+  String get setShowLocationScreenOffNote =>
+      'ሹፌርዎ የሚሄደው ወደ መሳፈሪያ ቦታው ብቻ ነው። በጉዞው ወቅት አካባቢዎ አሁንም ለደህንነት ፍተሻዎች ይውላል፣ ለሹፌሩ ግን አይታይም።';
+
+  @override
+  String get setBlockedDriversScreenTitle => 'የታገዱ ሹፌሮች';
+
+  @override
+  String get setBlockedDriversScreenTileSubtitle => 'ጥያቄዎችዎን አያዩም';
+
+  @override
+  String setBlockedDriversScreenUnblocked(String name) {
+    return '$name ከእገዳ ተነስቷል።';
+  }
+
+  @override
+  String setBlockedDriversScreenIntro(String count) {
+    return 'የሚያግዱት ሹፌር ጥያቄዎችዎን አያይም እና አቅርቦቶችን ሊልክልዎ አይችልም። አይነገረውም። ከጉዞ ደረሰኝ እስከ $count ሹፌሮችን ማገድ ይችላሉ።';
+  }
+
+  @override
+  String get setBlockedDriversScreenEmptyTitle => 'የታገዱ ሹፌሮች የሉም';
+
+  @override
+  String get setBlockedDriversScreenEmptyMessage =>
+      'ሹፌርን ከእሱ ጋር ካደረጉት የጉዞ ደረሰኝ ያግዱ።';
+
+  @override
+  String get setBlockedDriversScreenSearch => 'የታገዱ ሹፌሮችን ይፈልጉ';
+
+  @override
+  String get setBlockedDriversScreenUnblock => 'እገዳ አንሳ';
+
+  @override
+  String setBlockedDriversScreenBlockedOn(String date) {
+    return '$date ታግዷል';
+  }
+
+  @override
+  String get setLocationCheckinsCardDisclosureTitle => 'አካባቢ ሁልጊዜ';
+
+  @override
+  String get setLocationCheckinsCardNotNow => 'አሁን አይደለም';
+
+  @override
+  String get setLocationCheckinsCardContinue => 'ቀጥል';
+
+  @override
+  String get setLocationCheckinsCardTurnedOn =>
+      'የመጨረሻ አካባቢዎ ከGET.ride ደህንነት ጋር ይጋራል።';
+
+  @override
+  String get setLocationCheckinsCardTurnedOff => 'ቆሟል። መተግበሪያው ሲዘጋ ምንም አይጋራም።';
+
+  @override
+  String get setLocationCheckinsCardTitle =>
+      'መተግበሪያው ሲዘጋ የመጨረሻ አካባቢዬን ከGET.ride ደህንነት ጋር አጋራ';
+
+  @override
+  String get setLocationCheckinsCardSubtitle =>
+      'እርስዎ ካላበሩት በስተቀር ጠፍቷል። እገዛ ካስፈለገዎ የደህንነት ቡድናችን ለመጨረሻ ጊዜ የት እንደነበሩ እንዲያይ፣ ግምታዊ አካባቢዎ በግምት በየ15 ደቂቃው። በማንኛውም ጊዜ ያጥፉት።';
+
+  @override
+  String get setPermissionsCardTitle => 'ፈቃዶች';
+
+  @override
+  String get setPermissionsCardIntro =>
+      'GET.ride ሙሉ በሙሉ እንዲሠራ የሚያስፈልገው። ለመቀየር አንዱን ይንኩ።';
+
+  @override
+  String get setPermissionsCardWhy => 'እያንዳንዱ ለምን እንደሆነ፣ በዝርዝር';
+
+  @override
+  String get setPermissionsCardReadFailed => 'ፈቃዶቹን ማንበብ አልተቻለም';
+
+  @override
+  String get setPermissionsCardTryAgain => 'እንደገና ሞክር';
+
+  @override
+  String get setPermissionsCardOpenSettings => 'ቅንብሮችን ክፈት';
+
+  @override
+  String get permPermissionActionsOpenLocationSettings => 'የአካባቢ ቅንብሮችን ክፈት';
+
+  @override
+  String get permPermissionActionsAllowLocation => 'አካባቢን ፍቀድ';
+
+  @override
+  String get permPermissionActionsContinue => 'ቀጥል';
+
+  @override
+  String get permPermissionActionsOpenSettings => 'ቅንብሮችን ክፈት';
+
+  @override
+  String get permPermissionActionsAllowPrecise => 'ትክክለኛ አካባቢን ፍቀድ';
+
+  @override
+  String get permPermissionActionsAllowNotifications => 'ማሳወቂያዎችን ፍቀድ';
+
+  @override
+  String get permPermissionActionsHowToAllow => 'እንዴት እንደሚፈቀድ';
+
+  @override
+  String get permPermissionActionsOk => 'እሺ';
+
+  @override
+  String get permPermissionActionsNotNow => 'አሁን አይደለም';
+
+  @override
+  String get setAppIconScreenTitle => 'የመተግበሪያ አዶ';
+
+  @override
+  String get setAppIconScreenAutomatic => 'ራስ-ሰር';
+
+  @override
+  String get setAppIconScreenLocked => 'ለአሁኑ GET.ride የመተግበሪያውን አዶ ይመርጣል።';
+
+  @override
+  String setAppIconScreenAutomaticNow(String icon) {
+    return 'ከበዓላት፣ ወቅቶች እና ቅናሽ ሽያጮች ጋር ይቀየራል። አሁን፦ $icon';
+  }
+
+  @override
+  String setAppIconScreenChosenByUs(String icon) {
+    return 'GET.ride የሚመርጠው አዶ፦ $icon';
+  }
+
+  @override
+  String get setAppIconScreenFestivals => 'በዓላት እና ወቅቶች';
+
+  @override
+  String get setAppIconScreenSales => 'ቅናሽ ሽያጮች እና የደመወዝ ቀን';
+
+  @override
+  String get setAppIconScreenIosNote =>
+      'አዶው ሲቀየር iPhoneዎ ያሳውቃል። በጨለማ ሁነታ አዶውም ይጨልማል።';
+
+  @override
+  String get setAppIconScreenAndroidNote =>
+      'አዲሱ አዶ ከመተግበሪያው ሲወጡ በመነሻ ማያ ገጽዎ ላይ ይታያል። በጨለማ ሁነታ አዶውም ይጨልማል።';
+
+  @override
+  String get setConfirmNumberScreenTheNewNumber => 'አዲሱ ቁጥር';
+
+  @override
+  String get setConfirmNumberScreenWaitingTitle => 'አዲሱን ቁጥርዎን ያረጋግጡ';
+
+  @override
+  String setConfirmNumberScreenWaitingBody(String phone) {
+    return 'ድጋፍ የget.ride መለያዎን ወደ $phone እያዛወረ ነው። ካረጋገጡ በኋላ በእሱ ይገባሉ፣ የድሮው ቁጥር ከዚያ በኋላ አይሠራም። PINዎ እንዳለ ይቆያል።';
+  }
+
+  @override
+  String get setConfirmNumberScreenConfirmedTitle => 'ቁጥሩ ተረጋግጧል';
+
+  @override
+  String setConfirmNumberScreenConfirmedBody(String phone) {
+    return 'የget.ride መለያዎ አሁን በ$phone ይገባል።';
+  }
+
+  @override
+  String get setConfirmNumberScreenExpiredTitle => 'ይህ ሊንክ ጊዜው አልፏል';
+
+  @override
+  String get setConfirmNumberScreenExpiredBody => 'አዲስ እንዲልክልዎ ድጋፍን ይጠይቁ።';
+
+  @override
+  String get setConfirmNumberScreenInvalidTitle => 'ይህ ሊንክ ትክክል አይደለም';
+
+  @override
+  String get setConfirmNumberScreenInvalidBody =>
+      'የደረሰዎትን መልእክት ያረጋግጡ፣ ወይም አዲስ እንዲልክልዎ ድጋፍን ይጠይቁ።';
+
+  @override
+  String get setConfirmNumberScreenTitle => 'አዲስ ስልክ ቁጥር';
+
+  @override
+  String get setConfirmNumberScreenConfirm => 'አዲሱን ቁጥር አረጋግጥ';
+
+  @override
+  String get setConfirmNumberScreenOpenApp => 'get.ride ክፈት';
+
+  @override
+  String setChangePhoneScreenChanged(String phone) {
+    return 'ስልክ ቁጥርዎ አሁን $phone ነው።';
+  }
+
+  @override
+  String get setChangePhoneScreenTitle => 'ስልክ ቁጥር ቀይር';
+
+  @override
+  String setChangePhoneScreenCurrent(String phone) {
+    return 'የአሁኑ ቁጥር፦ $phone';
+  }
+
+  @override
+  String get setChangePhoneScreenEnterNew =>
+      'አዲሱን ቁጥርዎን ያስገቡ። ለማረጋገጥ ኮድ በመልእክት እንልክለታለን።';
+
+  @override
+  String get setChangePhoneScreenNewNumber => 'አዲስ ስልክ ቁጥር';
+
+  @override
+  String setChangePhoneScreenEnterCode(String phone) {
+    return 'ወደ $phone የተላከውን ባለ 6 አሃዝ ኮድ ያስገቡ።';
+  }
+
+  @override
+  String get setChangePhoneScreenCode => 'ኮድ';
+
+  @override
+  String get setChangePhoneScreenDifferentNumber => 'ሌላ ቁጥር ይጠቀሙ';
+
+  @override
+  String get setChangePhoneScreenSendCode => 'ኮድ ላክ';
+
+  @override
+  String get setChangePhoneScreenConfirm => 'አዲሱን ቁጥር አረጋግጥ';
+
+  @override
+  String get setChangePhoneScreenPinSame => 'የመግቢያ PINዎ እንዳለ ይቆያል።';
+
+  @override
+  String get setChangePinScreenSignInAgain => 'PINዎን እንደገና ለማዘጋጀት እንደገና ይግቡ።';
+
+  @override
+  String get setChangePinScreenCodeSent => 'ኮዱ ተልኳል';
+
+  @override
+  String get setChangePinScreenUpdated => 'አዲሱ PIN ተዘምኗል';
+
+  @override
+  String get setChangePinScreenSet => 'PINዎ ተዘጋጅቷል';
+
+  @override
+  String get setChangePinScreenUseNextTime => 'በሚቀጥለው ጊዜ ሲገቡ ይጠቀሙበት።';
+
+  @override
+  String get setChangePinScreenUseNextTimeMayText =>
+      'በሚቀጥለው ጊዜ ሲገቡ ይጠቀሙበት። እርስዎ መሆንዎን ለማረጋገጥ አንድ ጊዜ ኮድ ልንልክልዎ እንችላለን።';
+
+  @override
+  String get setChangePinScreenClose => 'ዝጋ';
+
+  @override
+  String get setChangePinScreenChangeTitle => 'PIN ቀይር';
+
+  @override
+  String get setChangePinScreenSetTitle => 'PIN አዘጋጅ';
+
+  @override
+  String get setChangePinScreenForgot => 'PIN ረሱ? በSMS ያረጋግጡ';
+
+  @override
+  String get setChangePinScreenResend => 'ኮዱን እንደገና ላክ';
+
+  @override
+  String get setPasskeysScreenTitle => 'የይለፍ ቁልፎች';
+
+  @override
+  String get setPasskeysScreenTileSubtitle => 'በፊትዎ ወይም በጣት አሻራዎ ይግቡ';
+
+  @override
+  String get setPasskeysScreenSaved => 'passkey ተቀምጧል። በሚቀጥለው ጊዜ በእሱ ይግቡ።';
+
+  @override
+  String get setPasskeysScreenCouldNotSave =>
+      'passkeyን በዚህ መሣሪያ ላይ ማስቀመጥ አልተቻለም።';
+
+  @override
+  String get setPasskeysScreenRemoveTitle => 'ይህን passkey ያስወግዱ?';
+
+  @override
+  String get setPasskeysScreenRemoveBodyThis =>
+      'ይህ passkey ከአሁን በኋላ ወደ መለያዎ አያስገባም። አሁንም በቁጥርዎ እና በPINዎ መግባት ይችላሉ።';
+
+  @override
+  String setPasskeysScreenRemoveBody(String name) {
+    return '$name ከአሁን በኋላ ወደ መለያዎ አያስገባም። አሁንም በቁጥርዎ እና በPINዎ መግባት ይችላሉ።';
+  }
+
+  @override
+  String get setPasskeysScreenCancel => 'ሰርዝ';
+
+  @override
+  String get setPasskeysScreenRemove => 'አስወግድ';
+
+  @override
+  String get setPasskeysScreenIntro =>
+      'የይለፍ ቁልፍ በቁጥርዎ እና በPINዎ ፋንታ በፊትዎ፣ በጣት አሻራዎ ወይም በማያ ገጽ መቆለፊያዎ እንዲገቡ ያስችልዎታል። በመሣሪያዎ (ወይም በApple ወይም Google መለያዎ) ላይ ይቆያል፣ የሚሠራውም ለGET.ride ብቻ ነው።';
+
+  @override
+  String setPasskeysScreenOpenHost(String host) {
+    return '$host ክፈት';
+  }
+
+  @override
+  String get setPasskeysScreenSaveOnDevice => 'በዚህ መሣሪያ ላይ passkey ያስቀምጡ';
+
+  @override
+  String get setPasskeysScreenSavedList => 'የተቀመጡ passkeys';
+
+  @override
+  String get setPasskeysScreenNoneYet => 'ገና የለም።';
+
+  @override
+  String get setPasskeysScreenPasskey => 'የይለፍ ቁልፍ';
+
+  @override
+  String setPasskeysScreenSavedOn(String date) {
+    return '$date ተቀምጧል';
+  }
+
+  @override
+  String setPasskeysScreenSavedOnLastUsed(String saved, String used) {
+    return '$saved ተቀምጧል · ለመጨረሻ ጊዜ $used ጥቅም ላይ ውሏል';
+  }
+
+  @override
+  String get setPasskeysScreenOfferTitle => 'በሚቀጥለው ጊዜ በፍጥነት መግባት ይፈልጋሉ?';
+
+  @override
+  String get setPasskeysScreenOfferBody =>
+      'passkey ያስቀምጡ እና ያለ ቁጥርዎ፣ PIN ወይም SMS በፊትዎ ወይም በጣት አሻራዎ ይግቡ።';
+
+  @override
+  String get setPasskeysScreenOfferSave => 'passkey ያስቀምጡ';
+
+  @override
+  String get setPasskeysScreenNotNow => 'አሁን አይደለም';
+
+  @override
+  String get setDeleteAccountScreenSignInAgain => 'መለያዎን ለመሰረዝ እንደገና ይግቡ።';
+
+  @override
+  String get setDeleteAccountScreenDeletedTitle => 'መለያዎ ተሰርዟል';
+
+  @override
+  String get setDeleteAccountScreenDeletedBody =>
+      'ከGET.ride ጋር ስለተጓዙ እናመሰግናለን። በማንኛውም ጊዜ በቁጥርዎ እንደገና መመዝገብ ይችላሉ።';
+
+  @override
+  String get setDeleteAccountScreenClose => 'ዝጋ';
+
+  @override
+  String get setDeleteAccountScreenTitle => 'መለያ ሰርዝ';
+
+  @override
+  String get setDeleteAccountScreenTryAgain => 'እንደገና ሞክር';
+
+  @override
+  String get setDeleteAccountScreenQuestion => 'የGET.ride መለያዎን ይሰርዙ?';
+
+  @override
+  String get setDeleteAccountScreenReason => 'ለምን ይለቃሉ? (አማራጭ)';
+
+  @override
+  String get setDeleteAccountScreenActiveRide =>
+      'በሂደት ላይ ያለ ጉዞ አለዎት። ካለቀ በኋላ መለያዎን መሰረዝ ይችላሉ።';
+
+  @override
+  String get setDeleteAccountScreenDeleteMine => 'መለያዬን ሰርዝ';
+
+  @override
+  String get setDeleteAccountScreenKeepMine => 'መለያዬን አቆይ';
+
+  @override
+  String get setDeleteAccountScreenEnterPin => 'PINዎን ያስገቡ';
+
+  @override
+  String get setDeleteAccountScreenEnterCode => 'የላክነውን ኮድ ያስገቡ';
+
+  @override
+  String get setDeleteAccountScreenPinBody =>
+      'መለያዎን ለመሰረዝ እርስዎ መሆንዎን ያረጋግጡ። ይህ ሊቀለበስ አይችልም።';
+
+  @override
+  String get setDeleteAccountScreenCodeBodyYourNumber =>
+      'ባለ 6 አሃዝ ኮድ ወደ ቁጥርዎ ልከናል። መለያዎን ለመሰረዝ ያስገቡት።';
+
+  @override
+  String setDeleteAccountScreenCodeBody(String phone) {
+    return 'ባለ 6 አሃዝ ኮድ ወደ $phone ልከናል። መለያዎን ለመሰረዝ ያስገቡት።';
+  }
+
+  @override
+  String get setDeleteAccountScreenUseSms => 'በምትኩ የSMS ኮድ ይጠቀሙ';
+
+  @override
+  String get setDeleteAccountScreenResend => 'ኮዱን እንደገና ላክ';
+
+  @override
+  String get setAuthDiagnosticsScreenFullNumber =>
+      'ሙሉ ቁጥሩን ከአገር ኮዱ ጋር ያስገቡ፣ ለምሳሌ +60123456789።';
+
+  @override
+  String get setAuthDiagnosticsScreenSendTitle => 'እውነተኛ SMS ይላክ?';
+
+  @override
+  String setAuthDiagnosticsScreenSendBody(String phone) {
+    return 'የመግቢያ ኮድ ወደ $phone በመልእክት ይላካል።';
+  }
+
+  @override
+  String get setAuthDiagnosticsScreenCancel => 'ሰርዝ';
+
+  @override
+  String get setAuthDiagnosticsScreenSend => 'ላክ';
+
+  @override
+  String get setAuthDiagnosticsScreenCopied => 'ሪፖርቱ ተቀድቷል';
+
+  @override
+  String get setAuthDiagnosticsScreenTitle => 'የግንኙነት ምርመራ';
+
+  @override
+  String get setAuthDiagnosticsScreenCopy => 'ሪፖርት ቅዳ';
+
+  @override
+  String get setAuthDiagnosticsScreenIntro =>
+      'በዚህ መሣሪያ እና በGET.ride ሰርቨር መካከል ያለውን እያንዳንዱን ደረጃ ይፈትሻል። የሆነ ነገር ካልሠራ ሪፖርቱን ቀድተው ለድጋፍ ይላኩ።';
+
+  @override
+  String get setAuthDiagnosticsScreenRunAgain => 'እንደገና አሂድ';
+
+  @override
+  String get setAuthDiagnosticsScreenCodeNotArriving => 'የመግቢያ ኮዱ አልደረሰም?';
+
+  @override
+  String get setAuthDiagnosticsScreenSendsOne =>
+      'ወደሚያስገቡት ቁጥር አንድ እውነተኛ SMS ይልካል።';
+
+  @override
+  String get setAuthDiagnosticsScreenPhoneLabel => 'ስልክ ቁጥር ከአገር ኮድ ጋር';
+
+  @override
+  String get setAuthDiagnosticsScreenSendTest => 'የሙከራ ኮድ ላክ';
+
+  @override
+  String get setDeleteAccountWebScreenEnterNumber => 'የሞባይል ቁጥርዎን ያስገቡ።';
+
+  @override
+  String get setDeleteAccountWebScreenKept => 'መለያዎ ተቀምጧል። ከዚህ ገጽ ወጥተዋል።';
+
+  @override
+  String get setDeleteAccountWebScreenTitle => 'መለያዎን ይሰርዙ';
+
+  @override
+  String get setDeleteAccountWebScreenHeading => 'የGET.ride መለያዎን ይሰርዙ';
+
+  @override
+  String setDeleteAccountWebScreenDeveloper(String developer) {
+    return 'GET.ride በ$developer የተሠራ የጉዞ ማዘዣ መተግበሪያ ነው። በዚህ ገጽ ላይ ያለ መተግበሪያው የGET.ride መለያዎን እና ከእሱ ጋር ያለውን መረጃ እንድንሰርዝ መጠየቅ ይችላሉ።';
+  }
+
+  @override
+  String get setDeleteAccountWebScreenChooseHow => 'መንገዱን ይምረጡ';
+
+  @override
+  String get setDeleteAccountWebScreenInApp =>
+      'እዚህ አስቀድመው ወደ GET.ride ገብተዋል? በመለያ ቅንብሮችዎ ውስጥ ይሰርዙት';
+
+  @override
+  String get setDeleteAccountWebScreenQuestions => 'ጥያቄዎች';
+
+  @override
+  String setDeleteAccountWebScreenWriteTo(String contact) {
+    return 'ወደ $contact ይጻፉ። በቁጥርዎ መልእክቶችን መቀበል ካልቻሉ፣ በመለያዎ ላይ ካለው ኢሜይል ይጻፉልን፣ ወይም ቁጥሩን እና GET.rideን ለመጨረሻ ጊዜ መቼ እንደተጠቀሙ ይንገሩን።';
+  }
+
+  @override
+  String get setDeleteAccountWebScreenRetentionTitle =>
+      'መረጃዎን ለምን ያህል ጊዜ እንደምናቆይ፣ እና ለምን';
+
+  @override
+  String get setDeleteAccountWebScreenSignInWay => 'ይግቡ እና ይሰርዙ';
+
+  @override
+  String get setDeleteAccountWebScreenSignInWayText =>
+      'በቁጥርዎ እና በመልእክት በሚላክ ኮድ ይግቡ። መለያዎ ወዲያውኑ ይሰረዛል።';
+
+  @override
+  String get setDeleteAccountWebScreenPhoneWay => 'በስልክ ይጠይቁ';
+
+  @override
+  String get setDeleteAccountWebScreenPhoneWayText =>
+      'መግባት አልቻሉም? ቁጥርዎን በመልእክት በሚላክ ኮድ ያረጋግጡ፣ መለያውን እኛ እንሰርዝልዎታለን።';
+
+  @override
+  String get setDeleteAccountWebScreenSteps => 'ደረጃዎች';
+
+  @override
+  String get setDeleteAccountWebScreenMobileNumber => 'የሞባይል ቁጥር';
+
+  @override
+  String get setDeleteAccountWebScreenTextMeCode => 'ኮድ ይላኩልኝ';
+
+  @override
+  String get setDeleteAccountWebScreenReason => 'ለምን ይለቃሉ? (አማራጭ)';
+
+  @override
+  String get setDeleteAccountWebScreenNewCode => 'አዲስ ኮድ ላክ';
+
+  @override
+  String get setDeleteAccountWebScreenChangeNumber => 'ቁጥር ቀይር';
+
+  @override
+  String setDeleteAccountWebScreenSignedInAs(String phone) {
+    return 'በ$phone ገብተዋል።';
+  }
+
+  @override
+  String get setDeleteAccountWebScreenActiveRide =>
+      'በሂደት ላይ ያለ ጉዞ አለዎት። ካለቀ በኋላ መለያዎን መሰረዝ ይችላሉ።';
+
+  @override
+  String get setDeleteAccountWebScreenDeleteMine => 'መለያዬን ሰርዝ';
+
+  @override
+  String get setDeleteAccountWebScreenKeepMine => 'መለያዬን አቆይ';
+
+  @override
+  String get setDeleteAccountWebScreenReceived => 'ጥያቄው ደርሷል';
+
+  @override
+  String get setDeleteAccountWebScreenDeleted => 'መለያዎ ተሰርዟል';
+
+  @override
+  String setDeleteAccountWebScreenDeletedOn(String date) {
+    return 'የGET.ride መለያዎ በ$date ይሰረዛል። ከሁሉም መሣሪያዎች አስወጥተነዋል። ሐሳብዎን ቀይረዋል? ከዚያ በፊት እንደገና ወደ GET.ride ይግቡ፣ ጥያቄውም ይሰረዛል።';
+  }
+
+  @override
+  String setDeleteAccountWebScreenThankYou(String days) {
+    return 'ከGET.ride ጋር ስለተጓዙ እናመሰግናለን። የግል ዝርዝሮችዎ ከ$days በኋላ ይጠፋሉ፣ ከዚህ በታች እንደተገለጸው።';
+  }
+
+  @override
+  String get mTripsScreenTitle => 'ጉዞዎች';
+
+  @override
+  String get mTripsScreenScheduledTab => 'የታቀዱ';
+
+  @override
+  String get mCancelledCountdownClosing => 'በመዝጋት ላይ';
+
+  @override
+  String mCancelledCountdownIn(String label, String seconds) {
+    return '$label በ$seconds ሰ. ውስጥ';
+  }
+
+  @override
+  String mPickupGuideCardTitle(String door) {
+    return 'ሹፌርዎን በ$door እንዴት እንደሚያገኙ';
+  }
+
+  @override
+  String mPickupGuideCardStep(String n) {
+    return 'ፎቶ ያለው $n ደረጃ';
+  }
+
+  @override
+  String mPickupGuideCardSteps(String n) {
+    return 'ፎቶ ያላቸው $n ደረጃዎች';
+  }
+
+  @override
+  String get mPickupGuideCardClose => 'ዝጋ';
+
+  @override
+  String get mPickupGuideCardDone => 'ተከናውኗል';
+
+  @override
+  String get mDriverCodeSheetLabel => 'የሹፌሩ ኮድ';
+
+  @override
+  String get mDriverCodeSheetHelper =>
+      'የMy Ride ኮዳቸው (8 ቁምፊዎች)፣ ወይም የGET.me ሊንካቸው';
+
+  @override
+  String get mDriverCodeSheetScan => 'QRቸውን ይቃኙ';
+
+  @override
+  String mCityCancelPartsFeeNoteCourier(String fee) {
+    return 'መልእክተኛዎ መቀበያው ላይ ነው፦ አሁን መሰረዝ $fee ያስከፍላል፣ በሚቀጥለው ጥያቄዎ ላይ ይጨመራል።';
+  }
+
+  @override
+  String mCityCancelPartsFeeNoteDriver(String fee) {
+    return 'ሹፌርዎ መሳፈሪያ ቦታው ላይ ነው፦ አሁን መሰረዝ $fee ያስከፍላል፣ በሚቀጥለው ጥያቄዎ ላይ ይጨመራል።';
+  }
+
+  @override
+  String mCityCancelPartsFeeNote(String fee) {
+    return 'አሁን መሰረዝ $fee ያስከፍላል፣ ከGET.wallet ለሹፌርዎ ይከፈላል (ወይም በሚቀጥለው ጉዞዎ ላይ ይጨመራል)። «ሹፌሩ አይንቀሳቀስም» እና «መኪናው አይዛመድም» ሁልጊዜ ነፃ ናቸው።';
+  }
+
+  @override
+  String get mCityCancelPartsNoShowTitle => 'ተሳፋሪው አልመጣም?';
+
+  @override
+  String get mCityCancelPartsNoShowBody => 'ጉዞው እንዳልተገኘ ሆኖ ያበቃል።';
+
+  @override
+  String mCityCancelPartsNoShowBodyFee(String fee) {
+    return 'ጉዞው እንዳልተገኘ ሆኖ ያበቃል። ተሳፋሪው $fee ያለመገኘት ክፍያ ይከፍላል፤ ኮሚሽን ተቀንሶ ለእርስዎ ይከፈላል።';
+  }
+
+  @override
+  String get mCityCancelPartsKeepWaiting => 'መጠበቅ ቀጥል';
+
+  @override
+  String get mCityCancelPartsEndNoShow => 'እንዳልተገኘ አብቃ';
+
+  @override
+  String mCityCancelPartsWaitingFor(String name) {
+    return '$nameን በመጠበቅ ላይ';
+  }
+
+  @override
+  String mCityCancelPartsUnlocksIn(String time) {
+    return '«ተሳፋሪው አልመጣም» በ$time ውስጥ ይከፈታል';
+  }
+
+  @override
+  String get mCityCancelPartsCanEnd => 'እንዳልተገኘ አድርገው ሊያበቁት ይችላሉ';
+
+  @override
+  String get mCityCancelPartsRiderDidntCome => 'ተሳፋሪው አልመጣም';
+
+  @override
+  String mCityCancelPartsPausedUntil(String rate, String time) {
+    return '$rate ቅናሾች እስከ $time ቆመዋል።';
+  }
+
+  @override
+  String mWelcomeBackSheetFor(String name) {
+    return 'ለ$name';
+  }
+
+  @override
+  String get mWelcomeBackSheetContinue => 'ማስያዝ ቀጥል';
+
+  @override
+  String get mWelcomeBackSheetStartOver => 'እንደገና ጀምር';
+
+  @override
+  String get mWelcomeBackSheetFareNote => 'ሲቀጥሉ ዋጋው እንደገና ይረጋገጣል።';
+
+  @override
+  String get mWelcomeBackSheetVehicleNote =>
+      'በሁለቱም መንገድ በ«የእኔ ተሽከርካሪዎች» ውስጥ ይቆያል።';
+
+  @override
+  String get mWelcomeBackSheetPricesNote => 'ሲቀጥሉ ዋጋዎቹ እንደገና ይረጋገጣሉ።';
+
+  @override
+  String get mWelcomeBackSheetTitle => 'እንኳን ደህና መጡ';
+
+  @override
+  String get mWelcomeBackSheetPickup => 'መሳፈሪያ';
+
+  @override
+  String get mWelcomeBackSheetOneStop => 'በመንገድ ላይ 1 ፌርማታ';
+
+  @override
+  String mWelcomeBackSheetStops(String n) {
+    return 'በመንገድ ላይ $n ፌርማታዎች';
+  }
+
+  @override
+  String get mWelcomeBackSheetDestination => 'መዳረሻ';
+
+  @override
+  String mUnavailableSheetPickUpWhereIn(String region) {
+    return 'GET.ride በአሁኑ ጊዜ በ$region አያሳፍርም።';
+  }
+
+  @override
+  String get mUnavailableSheetPickUpThere => 'GET.ride በአሁኑ ጊዜ እዚያ አያሳፍርም።';
+
+  @override
+  String mUnavailableSheetDropOffIn(String region) {
+    return 'GET.ride በአሁኑ ጊዜ በ$region አያወርድም።';
+  }
+
+  @override
+  String get mUnavailableSheetDropOffThere => 'GET.ride በአሁኑ ጊዜ እዚያ አያወርድም።';
+
+  @override
+  String mUnavailableSheetPausedIn(String region) {
+    return 'GET.ride በአሁኑ ጊዜ በ$region ቆሟል።';
+  }
+
+  @override
+  String get mUnavailableSheetPausedThere => 'GET.ride በአሁኑ ጊዜ እዚያ ቆሟል።';
+
+  @override
+  String mUnavailableSheetOutsideIn(String region) {
+    return 'GET.ride በዚያ የ$region ክፍል ገና አይሠራም።';
+  }
+
+  @override
+  String get mUnavailableSheetNoPickupYet => 'እዚያ ገና አናሳፍርም።';
+
+  @override
+  String get mUnavailableSheetNoGoYet => 'ወደዚያ ገና አንሄድም።';
+
+  @override
+  String get mUnavailableSheetTryStop => 'ፌርማታውን ማስወገድ ወይም መቀየር ይሞክሩ።';
+
+  @override
+  String get mUnavailableSheetTryPickup => 'መሳፈሪያዎን መቀየር ይሞክሩ።';
+
+  @override
+  String get mUnavailableSheetTryDestination => 'መዳረሻዎን መቀየር ይሞክሩ።';
+
+  @override
+  String mUnavailableSheetMessage(String why, String next) {
+    return '$why $next';
+  }
+
+  @override
+  String get mUnavailableSheetChangePickup => 'መሳፈሪያ ቀይር';
+
+  @override
+  String get mUnavailableSheetRemoveStop => 'ፌርማታ አስወግድ';
+
+  @override
+  String get mUnavailableSheetChangeDestination => 'መዳረሻ ቀይር';
+
+  @override
+  String get mUnavailableSheetClose => 'ዝጋ';
+
+  @override
+  String get mUnavailableSheetTitle => 'ይቅርታ፣ GET.ride በአሁኑ ጊዜ አይገኝም';
+
+  @override
+  String get mTripHistoryViewRateRider => 'ተሳፋሪውን ይገምግሙ';
+
+  @override
+  String get mTripHistoryViewLoadError => 'ጉዞዎችዎን መጫን አልተቻለም';
+
+  @override
+  String get mTripHistoryViewTryAgain => 'እንደገና ሞክር';
+
+  @override
+  String get mTripHistoryViewNoTrips => 'ገና ጉዞዎች የሉም';
+
+  @override
+  String mTripHistoryViewNoFilteredTrips(String filter) {
+    return '$filter ጉዞዎች የሉም';
+  }
+
+  @override
+  String get mTripHistoryViewDriverEmpty => 'የሚነዷቸው ጉዞዎች እዚህ ይታያሉ።';
+
+  @override
+  String get mTripHistoryViewRiderEmpty => 'የሚያስይዟቸው ጉዞዎች እዚህ ይታያሉ።';
+
+  @override
+  String get mTripHistoryViewLoadMore => 'ተጨማሪ ጫን';
+
+  @override
+  String mTripHistoryViewTo(String place) {
+    return 'ወደ $place';
+  }
+
+  @override
+  String get mTripHistoryViewNotCharged => 'አልተከፈለም';
+
+  @override
+  String mTripHistoryViewPromo(String code, String amount) {
+    return 'ፕሮሞ $code −$amount';
+  }
+
+  @override
+  String get mBookForSheetTitle => 'ማን ይጓዛል?';
+
+  @override
+  String get mBookForSheetIntro =>
+      'ሹፌሩ ያገኛቸዋል እና ይደውልላቸዋል። ጉዞውን እዚህ መከታተል ይችላሉ።';
+
+  @override
+  String get mBookForSheetFamily => 'ቤተሰብዎ';
+
+  @override
+  String get mBookForSheetAdult => 'አዋቂ አብሯቸው ይጓዛል';
+
+  @override
+  String mBookForSheetTooYoung(String name) {
+    return '$name ብቻውን ለመጓዝ በጣም ትንሽ ነው።';
+  }
+
+  @override
+  String get mBookForSheetPickupCode =>
+      'ሹፌሩ በመተግበሪያው የሚያገኙትን ባለ 4 አሃዝ የመሳፈሪያ ኮድ ያረጋግጣል።';
+
+  @override
+  String get mBookForSheetContacts => 'ከእውቂያዎች ይምረጡ';
+
+  @override
+  String get mBookForSheetNoPhone => 'ያ እውቂያ ስልክ ቁጥር የለውም።';
+
+  @override
+  String get mBookForSheetContactsError =>
+      'እውቂያዎችዎን መክፈት አልተቻለም። እባክዎ እንደገና ይሞክሩ።';
+
+  @override
+  String get mBookForSheetName => 'የተሳፋሪው ስም';
+
+  @override
+  String get mBookForSheetPhone => 'የተሳፋሪው ስልክ';
+
+  @override
+  String get mBookForSheetDone => 'ተከናውኗል';
+
+  @override
+  String get mRiderLivenessFlowPending =>
+      'የቀጥታ የራስ ፎቶዎ እየተገመገመ ነው። ከጸደቀ በኋላ መቀጠል ይችላሉ።';
+
+  @override
+  String get mRiderLivenessFlowTitle => 'የቀጥታ የራስ ፎቶ ያንሱ';
+
+  @override
+  String get mRiderLivenessFlowBody =>
+      'ከመቀጠልዎ በፊት መገለጫዎ አዲስ የቀጥታ የራስ ፎቶ ያስፈልገዋል። ጥቂት ሰከንዶች ይወስዳል እና ለማረጋገጥ ወደ አጽዳቂ ይሄዳል።';
+
+  @override
+  String get mRiderLivenessFlowNotNow => 'አሁን አይደለም';
+
+  @override
+  String get mRiderLivenessFlowTake => 'የራስ ፎቶ አንሳ';
+
+  @override
+  String get mRiderLivenessFlowSendError =>
+      'የራስ ፎቶዎን መላክ አልቻልንም። እባክዎ እንደገና ይሞክሩ።';
+
+  @override
+  String get mRiderLivenessFlowThanks =>
+      'እናመሰግናለን — የራስ ፎቶዎ እየተገመገመ ነው። ከጸደቀ በኋላ መቀጠል ይችላሉ።';
+
+  @override
+  String mDriverCardPlate(String plate) {
+    return 'የሰሌዳ ቁጥር $plate';
+  }
+
+  @override
+  String get mDriverCardYourDriver => 'ሹፌርዎ';
+
+  @override
+  String mDriverCardRated(String rating) {
+    return 'ከ5 $rating ተገምግሟል';
+  }
+
+  @override
+  String get mRouteCheckAlerted => 'ለአደጋ ጊዜ እውቂያዎችዎ እና ለGET.ride ድጋፍ አሳውቀናል።';
+
+  @override
+  String get mRouteCheckOk => 'ደህና ነኝ';
+
+  @override
+  String get mRouteCheckSos => 'SOS';
+
+  @override
+  String mRouteCheckNoAnswer(String seconds) {
+    return 'በ$seconds ሰ. ውስጥ መልስ ከሌለ፦ ለአደጋ ጊዜ እውቂያዎችዎ እና ለድጋፍ እናሳውቃለን።';
+  }
+
+  @override
+  String get mVoiceProtectionControllerMicOff =>
+      'የማይክሮፎን ፈቃድ ጠፍቷል፣ ስለዚህ ይህ ጉዞ እየተቀዳ አይደለም።';
+
+  @override
+  String get mVoiceProtectionControllerStartFailed => 'የጉዞ ቀረጻ መጀመር አልቻለም።';
+
+  @override
+  String get mWebBuildGateUpdated => 'GET.ride ተዘምኗል';
+
+  @override
+  String get mWebBuildGateReloadHint => 'የቅርብ ጊዜውን ስሪት ለማግኘት ይህን ገጽ እንደገና ይጫኑ።';
+
+  @override
+  String get mWebBuildGateLater => 'በኋላ';
+
+  @override
+  String get mWebBuildGateReload => 'እንደገና ጫን';
+
+  @override
+  String get mMapPlacePickerFinding => 'አድራሻ በመፈለግ ላይ…';
+
+  @override
+  String get mMapPlacePickerNoFix =>
+      'አካባቢዎን ማግኘት አልተቻለም። አካባቢን ያብሩ እና እንደገና ይሞክሩ።';
+
+  @override
+  String get mMapPlacePickerBack => 'ተመለስ';
+
+  @override
+  String get mMapPlacePickerThisPlace => 'ይህ ቦታ';
+
+  @override
+  String get mMapPlacePickerChooseEntrance => 'መግቢያ ይምረጡ';
+
+  @override
+  String get mMapPlacePickerDone => 'ተከናውኗል';
+
+  @override
+  String get mMapPlacePickerUseMyLocation => 'አካባቢዬን ተጠቀም';
+
+  @override
+  String get mLiveRideMapRecenter => 'ወደ መሃል መልስ';
+
+  @override
+  String get mLiveRideMapFollowCar => 'መኪናውን ተከተል';
+
+  @override
+  String get mLiveRideMapPassengerHere => 'ተሳፋሪው እዚህ ነው';
+
+  @override
+  String get mLiveRideMapPassenger => 'ተሳፋሪ';
+
+  @override
+  String get mHirePartsAskMoreTime => 'ተሳፋሪውን ተጨማሪ ጊዜ ይጠይቁ';
+
+  @override
+  String mHirePartsLonger(String time) {
+    return 'ኪራዩ በ$time ረዝሟል።';
+  }
+
+  @override
+  String get mHirePartsAsked => 'ተጠይቋል። ለተሳፋሪው ተነግሯል፣ በመተግበሪያው ይመልሳል።';
+
+  @override
+  String mHirePartsTimeUsed(String time) {
+    return 'ጥቅም ላይ የዋለ ጊዜ፦ $time';
+  }
+
+  @override
+  String mHirePartsEndsAt(String time) {
+    return 'በ$time ያበቃል';
+  }
+
+  @override
+  String get mHirePartsTimeUp => 'የተያዘው ጊዜ አልቋል።';
+
+  @override
+  String get mHirePartsNearlyUp => 'የኪራይ ጊዜው ሊያልቅ ነው።';
+
+  @override
+  String get mHirePartsClockStarts => 'ሰዓቱ የሚጀምረው ጉዞውን ሲጀምሩ ነው።';
+
+  @override
+  String mHirePartsKmIncluded(String km, String rate) {
+    return '$km ኪ.ሜ ተካቷል፣ ከዚያ $rate / ኪ.ሜ';
+  }
+
+  @override
+  String mHirePartsWaitingRider(String time) {
+    return 'ለተጨማሪ $time የተሳፋሪውን መልስ በመጠበቅ ላይ።';
+  }
+
+  @override
+  String mHirePartsRiderAsked(String time) {
+    return 'ተሳፋሪው ተጨማሪ $time ጠይቋል።';
+  }
+
+  @override
+  String get mHirePartsAskExtend => 'ማራዘም ይጠይቁ';
+
+  @override
+  String get mHirePartsEndHire => 'ኪራዩን አብቃ';
+
+  @override
+  String get mHirePartsEndTitle => 'ኪራዩን ማብቃት';
+
+  @override
+  String mHirePartsKmAreIncluded(String km) {
+    return '$km ኪ.ሜ ተካቷል። ከዚያ በላይ ያሉ ኪ.ሜዎች በዋጋው ላይ ይጨመራሉ።';
+  }
+
+  @override
+  String get mHirePartsKmDriven => 'በዚህ ኪራይ የተነዱ ኪ.ሜዎች';
+
+  @override
+  String get mHirePartsMeasured => 'በመተግበሪያው የተለካ';
+
+  @override
+  String get mHirePartsKm => 'ኪ.ሜ';
+
+  @override
+  String get mHirePartsCancel => 'ሰርዝ';
+
+  @override
+  String get mHirePartsTakeHire => 'የሰዓት ኪራይ ውሰድ';
+
+  @override
+  String get mHirePartsTakeHireHint =>
+      'ተሳፋሪዎች እርስዎንና መኪናዎን በሰዓት በቋሚ ዋጋ ይከራያሉ። ጊዜው እስኪያልቅ ድረስ ከእነሱ ጋር ይቆያሉ።';
+
+  @override
+  String get mMultiHirePartsOneDay => '1 ቀን';
+
+  @override
+  String mMultiHirePartsDays(String n) {
+    return '$n ቀናት';
+  }
+
+  @override
+  String mMultiHirePartsOneWeekDays(String days) {
+    return '1 ሳምንት፣ $days ቀናት';
+  }
+
+  @override
+  String mMultiHirePartsWeeksDays(String n, String days) {
+    return '$n ሳምንታት፣ $days ቀናት';
+  }
+
+  @override
+  String mMultiHirePartsOneMonthDays(String days) {
+    return '1 ወር፣ $days ቀናት';
+  }
+
+  @override
+  String mMultiHirePartsMonthsDays(String n, String days) {
+    return '$n ወራት፣ $days ቀናት';
+  }
+
+  @override
+  String mMultiHirePartsHoursADay(String hours) {
+    return 'በቀን $hours';
+  }
+
+  @override
+  String mMultiHirePartsKmADay(String km) {
+    return 'በቀን $km ኪ.ሜ';
+  }
+
+  @override
+  String get mMultiHirePartsOvernight => 'ማደርን ጨምሮ';
+
+  @override
+  String mMultiHirePartsKmAWeek(String km) {
+    return 'በሳምንት $km ኪ.ሜ';
+  }
+
+  @override
+  String mMultiHirePartsKmAMonth(String km) {
+    return 'በወር $km ኪ.ሜ';
+  }
+
+  @override
+  String mMultiHirePartsMoreDays(String n, String date) {
+    return 'እና ተጨማሪ $n ቀናት፣ እስከ $date';
+  }
+
+  @override
+  String mMultiHirePartsFrom(String place) {
+    return 'ከ$place';
+  }
+
+  @override
+  String get mMultiHirePartsFromPickup => 'ከመሳፈሪያ';
+
+  @override
+  String mMultiHirePartsTo(String place) {
+    return 'ወደ $place';
+  }
+
+  @override
+  String mMultiHirePartsTaken(String date) {
+    return 'ከ$date ጀምሮ ሁሉም ቀናት የእርስዎ ናቸው። ለተሳፋሪው ተነግሯል።';
+  }
+
+  @override
+  String get mMultiHirePartsTakeEveryDay => 'ሁሉንም ቀናት ውሰድ';
+
+  @override
+  String mCourierPartsParcel(String size) {
+    return 'ጥቅል $size';
+  }
+
+  @override
+  String get mCourierPartsEnterCode => 'የማረጋገጫ ኮዱን ያስገቡ';
+
+  @override
+  String get mCourierPartsAskRecipient =>
+      'ተቀባዩን ባለ 4 አሃዝ ኮዱን ይጠይቁ። ትክክል ሲሆን ጥቅሉን ያስረክቡ።';
+
+  @override
+  String get mCourierPartsCancel => 'ሰርዝ';
+
+  @override
+  String get mCourierPartsConfirm => 'አረጋግጥ';
+
+  @override
+  String get mFreightPartsClosedBody => 'ዝግ አካል';
+
+  @override
+  String mFreightPartsDeclaredValue(String amount) {
+    return 'የተገለጸ ዋጋ $amount';
+  }
+
+  @override
+  String get mFreightPartsPhotoLocked => 'ፎቶው ሲቀበሉ ይታያል።';
+
+  @override
+  String get mFreightPartsPhotoTap => 'ትልቅ አድርገው ለማየት ፎቶውን ይንኩ።';
+
+  @override
+  String mFreightPartsWaiting(String time) {
+    return 'መጠበቅ $time';
+  }
+
+  @override
+  String mFreightPartsSoFar(String rule, String fee) {
+    return '$rule · እስካሁን $fee';
+  }
+
+  @override
+  String get mFreightPartsCameraError =>
+      'ካሜራውን መክፈት አልተቻለም። GET.ride እንዲጠቀምበት በቅንብሮች ውስጥ መፈቀዱን ያረጋግጡ።';
+
+  @override
+  String get mFreightPartsPhotoAdded => 'ፎቶው ታክሏል።';
+
+  @override
+  String get mFreightPartsAskCancelTitle => 'ላኪው እንዲሰርዝ ይጠይቁ?';
+
+  @override
+  String mFreightPartsAskCancelParcel(String minutes) {
+    return 'ጥቅሉ ተጭኗል፣ ስለዚህ የሚወስነው ላኪው ነው። በ$minutes ደቂቃ ውስጥ ካልመለሰ ጥያቄው ይሰረዛል።';
+  }
+
+  @override
+  String mFreightPartsAskCancelGoods(String minutes) {
+    return 'እቃዎቹ ተጭነዋል፣ ስለዚህ የሚወስነው ላኪው ነው። በ$minutes ደቂቃ ውስጥ ካልመለሰ ጥያቄው ይሰረዛል።';
+  }
+
+  @override
+  String get mFreightPartsKeepTrip => 'ጉዞውን አቆይ';
+
+  @override
+  String get mFreightPartsAskToCancel => 'መሰረዝ ይጠይቁ';
+
+  @override
+  String get mFreightPartsSenderAsked => 'ላኪው ተጠይቋል።';
+
+  @override
+  String mFreightPartsAgain(String label) {
+    return '$label (እንደገና)';
+  }
+
+  @override
+  String mFreightPartsWaitingFee(String minutes, String fee) {
+    return 'መጠበቅ $minutes ደቂቃ፦ በዋጋው ላይ + $fee';
+  }
+
+  @override
+  String get mFreightPartsPickupPhoto => 'የመቀበያ ፎቶውን ያንሱ';
+
+  @override
+  String get mFreightPartsDropoffPhoto => 'የማውረጃ ፎቶውን ያንሱ';
+
+  @override
+  String get mFreightPartsCancelAsked => 'ላኪው ለመሰረዝ ጥያቄዎ እንዲመልስ በመጠበቅ ላይ።';
+
+  @override
+  String get mFreightPartsAskSenderCancel => 'ላኪው እንዲሰርዝ ይጠይቁ';
+
+  @override
+  String mCityExtrasPartsTippedAll(String name, String amount) {
+    return '$name $amount ጉርሻ ሰጥቷል (ሁሉም የእርስዎ ነው)።';
+  }
+
+  @override
+  String mCityExtrasPartsTippedNet(String name, String amount, String net) {
+    return '$name $amount ጉርሻ ሰጥቷል (ከኮሚሽን በኋላ $net)።';
+  }
+
+  @override
+  String mCityExtrasPartsRiderTippedAll(String amount) {
+    return 'ተሳፋሪዎ $amount ጉርሻ ሰጥቷል (ሁሉም የእርስዎ ነው)።';
+  }
+
+  @override
+  String mCityExtrasPartsRiderTippedNet(String amount, String net) {
+    return 'ተሳፋሪዎ $amount ጉርሻ ሰጥቷል (ከኮሚሽን በኋላ $net)።';
+  }
+
+  @override
+  String get mCityExtrasPartsCashTip => 'የጥሬ ገንዘብ ጉርሻ አግኝቻለሁ (ለገቢዎ መዝገብ ብቻ)';
+
+  @override
+  String get mCityExtrasPartsHowMuch => 'መጠን (አማራጭ)';
+
+  @override
+  String get mCityExtrasPartsOnlyYou => 'ይህን የሚያዩት እርስዎ ብቻ ነዎት';
+
+  @override
+  String get mCityExtrasPartsSave => 'አስቀምጥ';
+
+  @override
+  String get wPdfActionsShare => 'አጋራ';
+
+  @override
+  String get wPdfActionsShareSubtitle => 'በWhatsApp፣ በኢሜይል ወይም በሌላ መተግበሪያ ይላኩት';
+
+  @override
+  String get wPdfActionsDownload => 'አውርድ';
+
+  @override
+  String get wPdfActionsDownloadSubtitle => 'በዚህ መሣሪያ ላይ ያስቀምጡት';
+
+  @override
+  String wPdfActionsSaved(String filename) {
+    return '$filename ተቀምጧል';
+  }
+
+  @override
+  String get wChatPhotoTakePhoto => 'ፎቶ አንሳ';
+
+  @override
+  String get wChatPhotoChooseFromGallery => 'ከጋለሪ ይምረጡ';
+
+  @override
+  String get wChatPhotoAddCaption => 'መግለጫ ያክሉ';
+
+  @override
+  String get wChatPhotoSendPhoto => 'ፎቶ ላክ';
+
+  @override
+  String get wChatPhotoTitle => 'ፎቶ';
+
+  @override
+  String get wTollBoothsTitle => 'በመንገዱ ላይ ያሉ የክፍያ ጣቢያዎች';
+
+  @override
+  String get wTollBoothsBadge => 'ክፍያ';
+
+  @override
+  String wTollBoothsPlaza(String number) {
+    return 'የክፍያ ጣቢያ $number';
+  }
+
+  @override
+  String wTollBoothsEst(String amount) {
+    return 'ግምት $amount';
+  }
+
+  @override
+  String get wTollBoothsTotal => 'ጠቅላላ የተገመተ የመንገድ ክፍያ';
+
+  @override
+  String get wPermissionsNoticeTitle => 'GET.ride ስልክዎን የሚጠይቀው';
+
+  @override
+  String get wPermissionsNoticeIntro =>
+      'መተግበሪያው መጀመሪያ ሲፈልገው ስልክዎ ስለእያንዳንዳቸው ይጠይቅዎታል። በማንኛውም ጊዜ በስልክዎ ቅንብሮች ውስጥ መቀየር ይችላሉ። ለምን እንደሆነ፣ ማን እንደሚያየው እና መቼ እንደሚሠራ ለማንበብ አንዱን ይንኩ።';
+
+  @override
+  String get wPermissionsNoticeDriverMode => 'የሹፌር ሁነታ';
+
+  @override
+  String get wPermissionsNoticeNewsOffers => 'ዜናዎችን እና ቅናሾችን ላኩልኝ';
+
+  @override
+  String get wPermissionsNoticeNewsOffersSubtitle =>
+      'አልፎ አልፎ የሚላኩ ማስታወቂያዎች እና ማስተዋወቂያዎች፣ በማሳወቂያ እና በSMS። በማንኛውም ጊዜ በቅንብሮች > ማሳወቂያዎች > ዜናዎች እና ቅናሾች ይቀይሩት፣ ወይም ለማስተዋወቂያ SMS በSTOP ይመልሱ።';
+
+  @override
+  String get wPermissionsNoticeOk => 'እሺ';
+
+  @override
+  String get wLiveSelfieGateTitle => 'መጀመሪያ የቀጥታ የራስ ፎቶ ያንሱ';
+
+  @override
+  String get wLiveSelfieGateBody =>
+      'ይህ ሰነድ ፎቶዎን ይዟል፣ ስለዚህ ከቀጥታ የራስ ፎቶ ጋር እናዛምደዋለን። ስልኩን በዓይን ደረጃ ይያዙ፤ ፎቶው የሚነሳው ከሁለት እንቅስቃሴዎች በኋላ ካሜራውን በቀጥታ ሲመለከቱ ነው።';
+
+  @override
+  String get wLiveSelfieGateCancel => 'ሰርዝ';
+
+  @override
+  String get wLiveSelfieGateTake => 'የራስ ፎቶ አንሳ';
+
+  @override
+  String get wMapRecenterMyLocation => 'አካባቢዬ';
+
+  @override
+  String get wMapRecenterPointNorth => 'ወደ ሰሜን አዙር';
+
+  @override
+  String get wMapRecenterShowWholeRoute => 'ሙሉውን መንገድ አሳይ';
+
+  @override
+  String get wMapTrafficHide => 'ትራፊክን ደብቅ';
+
+  @override
+  String get wMapTrafficShow => 'ትራፊክን አሳይ';
+
+  @override
+  String get wMapCreditOpen => 'የካርታ ምንጮች';
+
+  @override
+  String get wMapCreditClose => 'የካርታ ምንጮችን ዝጋ';
+
+  @override
+  String get wIdAutoCheckPanelChecking => 'መታወቂያዎን በማረጋገጥ ላይ';
+
+  @override
+  String get wIdAutoCheckPanelFilledFromId =>
+      'ስምዎ፣ የትውልድ ቀንዎ፣ ጾታዎ እና አድራሻዎ ከመታወቂያዎ ተሞልተዋል።';
+
+  @override
+  String get wIdAutoCheckPanelPassed => 'አልፏል';
+
+  @override
+  String get wIdAutoCheckPanelNotPassed => 'አላለፈም';
+
+  @override
+  String wDialCountryPickerSemantics(String dialCode, String country) {
+    return 'የአገር ኮድ $dialCode፣ $country';
+  }
+
+  @override
+  String get wDialCountryPickerSearch => 'አገር ወይም ኮድ ይፈልጉ';
+
+  @override
+  String get wDialCountryPickerNoneFound => 'ምንም አገር አልተገኘም';
+
+  @override
+  String get wCancelRequestPromptTitle => 'ይህን ጉዞ ይሰርዙ?';
+
+  @override
+  String get wCancelRequestPromptDecline => 'አትቀበል';
+
+  @override
+  String get wCancelRequestPromptApprove => 'አጽድቅ';
+
+  @override
+  String get wAppNoticeClose => 'ዝጋ';
+
+  @override
+  String get wAppNoticeOk => 'እሺ';
+
+  @override
+  String get wAppNoticeClosesByItself => 'በራሱ ይዘጋል';
+
+  @override
+  String get wAppIconChangedTitle => 'የመተግበሪያ አዶ ተዘምኗል';
+
+  @override
+  String get wAppIconChangedBody => 'ቡድኑ የመተግበሪያውን አዶ አድሷል። በአዲሱ ገጽታ ይደሰቱ!';
+
+  @override
+  String get wAppIconChangedContinue => 'ቀጥል';
+
+  @override
+  String get wPermitViewsViewPermit => 'ፈቃዱን ይመልከቱ';
+
+  @override
+  String get wPermitViewsClose => 'ዝጋ';
+
+  @override
+  String wPlateChipSemantics(String plate) {
+    return 'የሰሌዳ ቁጥር $plate';
+  }
+
+  @override
+  String wPlateChipRatedStars(String rating) {
+    return '$rating ኮከቦች ተሰጥቷል';
+  }
+
+  @override
+  String get wNotificationsOffBannerTitle => 'ማሳወቂያዎች ጠፍተዋል';
+
+  @override
+  String get wNotificationsOffBannerText =>
+      'ማሳወቂያዎች ጠፍተዋል። GET.ride ሲዘጋ ጥሪዎችን ወይም አዳዲስ ጉዞዎችን አይሰሙም።';
+
+  @override
+  String get wNotificationsOffBannerOpenSettings => 'ቅንብሮችን ክፈት';
+
+  @override
+  String get wSideMenuHostCloseMenu => 'ምናሌውን ዝጋ';
+
+  @override
+  String get wSideMenuHostMenu => 'ምናሌ';
+
+  @override
+  String get wSideMenuTilesComingSoonTitle => 'በቅርቡ ይመጣል';
+
+  @override
+  String get wSideMenuTilesComingSoonBody => 'ይህ ባህሪ ገና አይገኝም።';
+
+  @override
+  String get wSideMenuTilesOk => 'እሺ';
+
+  @override
+  String get wSideMenuTilesNeedsVehicle => 'ንቁ ተሽከርካሪ ያስፈልገዋል';
+
+  @override
+  String get wSideMenuTilesSoon => 'በቅርቡ';
+
+  @override
+  String get wSideMenuTilesNew => 'አዲስ';
+
+  @override
+  String get wSideMenuTeksiEv => 'TEKSI EV ያስይዙ';
+
+  @override
+  String get wSideMenuCity => 'ከተማ';
+
+  @override
+  String get wSideMenuRequestHistory => 'የጥያቄ ታሪክ';
+
+  @override
+  String get wSideMenuScheduledRides => 'በኋላ ይጓዙ';
+
+  @override
+  String get wSideMenuMyRide => 'My Ride';
+
+  @override
+  String get wSideMenuMyQr => 'My QR';
+
+  @override
+  String get wSideMenuFamily => 'Family';
+
+  @override
+  String get wSideMenuFreight => 'ጭነት';
+
+  @override
+  String get wSideMenuCourier => 'መልእክተኛ';
+
+  @override
+  String get wSideMenuBuySell => 'ግዛ እና ሽጥ';
+
+  @override
+  String get wSideMenuGrocery => 'የሸቀጣ ሸቀጦች';
+
+  @override
+  String get wSideMenuCityToCity => 'City to City';
+
+  @override
+  String get wSideMenuFood => 'ምግብ';
+
+  @override
+  String get wSideMenuPharmacy => 'ፋርማሲ';
+
+  @override
+  String get wSideMenuShopping => 'ግብይት';
+
+  @override
+  String get wSideMenuMall => 'የገበያ አዳራሽ';
+
+  @override
+  String get wSideMenuFinance => 'ፋይናንስ';
+
+  @override
+  String get wSideMenuBillsPrepaid => 'ሂሳቦች እና ቅድመ ክፍያ';
+
+  @override
+  String get wSideMenuDineOut => 'ውጭ መመገብ';
+
+  @override
+  String get wSideMenuMart => 'ማርት';
+
+  @override
+  String get wSideMenuExpress => 'ኤክስፕረስ';
+
+  @override
+  String get wSideMenuHotel => 'ሆቴል';
+
+  @override
+  String get wSideMenuGift => 'ስጦታ';
+
+  @override
+  String get wSideMenuLoan => 'ብድር';
+
+  @override
+  String get wSideMenuPayLater => 'በኋላ ይክፈሉ';
+
+  @override
+  String get wSideMenuInsurance => 'ኢንሹራንስ';
+
+  @override
+  String get wSideMenuWallet => 'ዋሌት';
+
+  @override
+  String get wSideMenuApprover => 'ማጽደቂያዎች';
+
+  @override
+  String get wSideMenuMyTeam => 'ቡድኔ';
+
+  @override
+  String get wSideMenuTeamLocation => 'የቡድን አካባቢ';
+
+  @override
+  String get wSideMenuNotifications => 'ማሳወቂያዎች';
+
+  @override
+  String get wSideMenuSafety => 'ደህንነት';
+
+  @override
+  String get wSideMenuSettings => 'ቅንብሮች';
+
+  @override
+  String get wSideMenuUserGuide => 'የተጠቃሚ መመሪያ';
+
+  @override
+  String get wSideMenuHelpAssistant => 'የእገዛ ረዳት';
+
+  @override
+  String get wSideMenuSupport => 'ድጋፍ';
+
+  @override
+  String get wSideMenuEmergencyContacts => 'የአደጋ ጊዜ እውቂያዎች';
+
+  @override
+  String get wSideMenuInviteFriends => 'ጓደኞችን ይጋብዙ';
+
+  @override
+  String get wSideMenuLogout => 'ውጣ';
+
+  @override
+  String get wSideMenuDashboard => 'ዳሽቦርድ';
+
+  @override
+  String get wSideMenuMygig => 'myGiG';
+
+  @override
+  String get wSideMenuMygigScheduled => 'የታቀዱ myGiG';
+
+  @override
+  String get wSideMenuMygigHotspots => 'የmyGiG ተፈላጊ ቦታዎች';
+
+  @override
+  String get wSideMenuMyRideCode => 'የMy Ride ኮድ';
+
+  @override
+  String get wSideMenuEarnings => 'ገቢዎች';
+
+  @override
+  String get wSideMenuTelematics => 'ቴሌማቲክስ';
+
+  @override
+  String get wSideMenuTripHistory => 'የጉዞ ታሪክ';
+
+  @override
+  String get wSideMenuScheduledRidesPartner => 'የታቀዱ ጉዞዎች';
+
+  @override
+  String get wSideMenuVehicle => 'ተሽከርካሪ';
+
+  @override
+  String get wSideMenuServices => 'አገልግሎቶች';
+
+  @override
+  String get wSideMenuMyPermit => 'የእኔ ፈቃድ';
+
+  @override
+  String get wSideMenuStandGroups => 'የመቆሚያ ቡድኖች';
+
+  @override
+  String get wSideMenuVehicleInformation => 'የተሽከርካሪ መረጃ';
+
+  @override
+  String get wSideMenuDocuments => 'ሰነዶች';
+
+  @override
+  String get wSideMenuSignOut => 'ውጣ';
+
+  @override
+  String get wSideMenuRide => 'ጉዞ';
+
+  @override
+  String get wSideMenuTrips => 'ጉዞዎች';
+
+  @override
+  String get wSideMenuDrive => 'መንዳት';
+
+  @override
+  String get wSideMenuAccount => 'መለያ';
+
+  @override
+  String get wSideMenuPartnerModeButton => 'የአጋር ሁነታ';
+
+  @override
+  String get wSideMenuPassengerModeButton => 'የተሳፋሪ ሁነታ';
+
+  @override
+  String get kGateSnapOther => 'ሌላ';
+
+  @override
+  String get kRideCallYourDriver => 'የእርስዎ ሹፌር';
+
+  @override
+  String get kRideCallYourPassenger => 'የእርስዎ ተሳፋሪ';
+
+  @override
+  String kRideCallRideTo(String place) {
+    return 'ወደ $place ጉዞ';
+  }
+
+  @override
+  String get kRideCallAlreadyOnCall => 'በዚህ ጉዞ ላይ አስቀድሞ ጥሪ አለ።';
+
+  @override
+  String get kRideCallOnlyDuringRide => 'ጥሪዎች የሚገኙት በጉዞው ወቅት ብቻ ነው።';
+
+  @override
+  String get kRideCallCouldNotPlace =>
+      'ጥሪውን ማድረግ አልተቻለም። ግንኙነትዎን ያረጋግጡና እንደገና ይሞክሩ።';
+
+  @override
+  String get kRiderRatingTripOne => '1 ጉዞ';
+
+  @override
+  String kRiderRatingTripsMany(String count) {
+    return '$count ጉዞዎች';
+  }
+
+  @override
+  String get kRiderRatingNoRatings => 'እስካሁን ደረጃ የለም';
+
+  @override
+  String kRiderRatingFromOne(String rating) {
+    return '$rating ከ1 ደረጃ';
+  }
+
+  @override
+  String kRiderRatingFromMany(String rating, String count) {
+    return '$rating ከ$count ደረጃዎች';
+  }
+
+  @override
+  String get kRiderRatingTooLate => 'ይህን ጉዞ ደረጃ ለመስጠት ጊዜው አልፏል።';
+
+  @override
+  String get kRiderRatingNotFinished => 'ጉዞው ካለቀ በኋላ ለተሳፋሪው ደረጃ መስጠት ይችላሉ።';
+
+  @override
+  String get kRiderRatingSendFailed =>
+      'ደረጃውን መላክ አልተቻለም። ግንኙነትዎን ያረጋግጡና እንደገና ይሞክሩ።';
+
+  @override
+  String get kSearchStageSearchingTitle => 'ሹፌሮችን በመፈለግ ላይ';
+
+  @override
+  String get kSearchStageSearchingSubtitle => 'ሁሉም ሹፌሮች የተረጋገጡ ናቸው';
+
+  @override
+  String get kSearchStageOfferingTitle => 'ዋጋዎን በማቅረብ ላይ';
+
+  @override
+  String get kSearchStageOfferingSubtitle => 'በአቅራቢያ ያሉ አሽከርካሪዎች ዋጋዎን ማየት ይችላሉ';
+
+  @override
+  String get kSearchStageWaitingTitle => 'ምላሾችን በመጠበቅ ላይ';
+
+  @override
+  String get kSearchStageWaitingSubtitle => 'ሹፌርዎን እርስዎ ይመርጣሉ';
+
+  @override
+  String get kSearchStageFurtherTitle => 'ራቅ ብሎ በመፈለግ ላይ';
+
+  @override
+  String get kSearchStageFurtherSubtitle => 'የፍለጋ ክልሉን በማስፋት ላይ';
+
+  @override
+  String get kSearchStageSendingTitle => 'ጥያቄዎን በመላክ ላይ';
+
+  @override
+  String get kSearchStageSendingSubtitle => 'በአቅራቢያ ያሉ ሹፌሮች ጉዞዎን ማየት ይችላሉ';
+
+  @override
+  String get kTripStartWrongCode =>
+      'ይህ ኮድ ትክክል አይደለም። ተሳፋሪው በመተግበሪያቸው እንዲያረጋግጡ ይጠይቁ።';
+
+  @override
+  String kTripStartTooManyTries(String minutes) {
+    return 'በጣም ብዙ የተሳሳቱ ኮዶች። ከ$minutes ደቂቃ በኋላ እንደገና ይሞክሩ፣ ወይም ተሳፋሪው ድጋፍን እንዲያገኙ ይጠይቁ።';
+  }
+
+  @override
+  String get kPartnerDocCheckNotUploaded => 'አልተጫነም';
+
+  @override
+  String get kPartnerDocCheckRejected => 'ውድቅ ተደርጓል';
+
+  @override
+  String get kPartnerDocCheckExpired => 'ጊዜው አልፏል';
+
+  @override
+  String kPartnerDocCheckMore(String count) {
+    return '• +$count ተጨማሪ';
+  }
+
+  @override
+  String kReferralMessage(String code, String link) {
+    return 'በGET.ride ላይ ይቀላቀሉኝ!\n\nበሪፈራል ኮዴ $code ይመዝገቡ፣ ሁለታችንም ለጉዞዎች የምናወጣው ቦነስ GET.coin እናገኛለን።\n\n$link';
+  }
+
+  @override
+  String get kReferralInvitedToRide => 'ለጉዞ ተጋብዘዋል';
+
+  @override
+  String kReferralNameInviting(String name) {
+    return '$name ለጉዞ እየጋበዝዎት ነው';
+  }
+
+  @override
+  String kReferralAppliedBonus(String coins) {
+    return 'ሪፈራሉ ተተግብሯል። የእንኳን ደህና መጡ ቦነስ፦ $coins ወደ GET.coinዎ ታክሏል።';
+  }
+
+  @override
+  String get kReferralApplied => 'ሪፈራሉ ተተግብሯል።';
+
+  @override
+  String get kReferralNotFound => 'ያ የሪፈራል ኮድ አልተገኘም።';
+
+  @override
+  String get kReferralOwnCode => 'የራስዎን የሪፈራል ኮድ መጠቀም አይችሉም።';
+
+  @override
+  String get kReferralAlreadyApplied => 'በዚህ መለያ ላይ አስቀድሞ የሪፈራል ኮድ ተተግብሯል።';
+
+  @override
+  String get kReferralOff => 'የሪፈራል ሽልማቶች አሁን ጠፍተዋል።';
+
+  @override
+  String get kReferralNewOnly => 'የሪፈራል ኮዶች መጠቀም የሚቻለው መለያው አዲስ ሲሆን ብቻ ነው።';
+
+  @override
+  String get kReferralSignInAgain => 'የሪፈራል ኮዱን ለመተግበር እንደገና ይግቡ።';
+
+  @override
+  String get kReferralCouldNotApply => 'የሪፈራል ኮዱ ሊተገበር አልቻለም።';
+
+  @override
+  String kReferralBonusBoth(String friendCoins, String yourCoins) {
+    return 'ጓደኛ ይጋብዙ፦ በኮድዎ ሲመዘገቡ እነሱ $friendCoins፣ እርስዎ $yourCoins ያገኛሉ።';
+  }
+
+  @override
+  String kReferralBonusFriend(String coins) {
+    return 'ጓደኛ ይጋብዙ፦ በኮድዎ ሲመዘገቡ $coins ያገኛሉ።';
+  }
+
+  @override
+  String kReferralBonusYou(String coins) {
+    return 'ጓደኛ ይጋብዙ፦ በኮድዎ ሲመዘገቡ እርስዎ $coins ያገኛሉ።';
+  }
+
+  @override
+  String kReferralSignupHint(String coins) {
+    return 'በጓደኛ ተጋብዘዋል? $coins ያገኛሉ።';
+  }
+
+  @override
+  String kHourlyHireHours(String hours) {
+    return '$hours ሰዓት';
+  }
+
+  @override
+  String kHourlyHireMinutes(String minutes) {
+    return '$minutes ደቂቃ';
+  }
+
+  @override
+  String kHourlyHireHoursMinutes(String hours, String minutes) {
+    return '$hours ሰዓት $minutes ደቂቃ';
+  }
+
+  @override
+  String kHourlyHireTitle(String hours) {
+    return 'በሰዓት ኪራይ · $hours';
+  }
+
+  @override
+  String kHourlyHireRateLine(String rate, String km) {
+    return '$rate / ሰዓት · $km ኪ.ሜ ተካትቷል';
+  }
+
+  @override
+  String kHourlyHireTermsLine(String overtime, String extraKm) {
+    return 'ትርፍ ሰዓት $overtime / ሰዓት፣ ተጨማሪ ኪ.ሜ $extraKm / ኪ.ሜ፣ ነዳጅ ተካትቷል';
+  }
+
+  @override
+  String get kHourlyHireHire => 'ኪራይ';
+
+  @override
+  String kHourlyHireDayHeading(String title, String day, String days) {
+    return '$title · ቀን $day ከ$days';
+  }
+
+  @override
+  String kHourlyHireUsedOf(String used, String total) {
+    return '$used ከ$total';
+  }
+
+  @override
+  String kHourlyHireLine(String hours) {
+    return 'በሰዓት ኪራይ $hours';
+  }
+
+  @override
+  String kHourlyHireSpan(String title, String start, String end) {
+    return '$title፣ ከ$start እስከ $end';
+  }
+
+  @override
+  String get kHourlyHireErrOff => 'ሹፌርን በሰዓት መከራየት አይገኝም።';
+
+  @override
+  String get kHourlyHireErrServiceOff =>
+      'ይህ ተሽከርካሪ እዚህ በሰዓት ሊከራይ አይችልም። ሌላ ይምረጡ።';
+
+  @override
+  String get kHourlyHireErrNoRate => 'ይህ ተሽከርካሪ እዚህ ገና የሰዓት ዋጋ የለውም። ሌላ ይምረጡ።';
+
+  @override
+  String get kHourlyHireErrHours => 'በሚታየው ክልል ውስጥ የሰዓት ብዛት ይምረጡ።';
+
+  @override
+  String get kHourlyHireErrCash =>
+      'በሰዓት ኪራይ የሚከፈለው በመተግበሪያው ነው። GET.wallet ይምረጡ።';
+
+  @override
+  String get kHourlyHireErrNowOff => 'በሰዓት ኪራይ ሊያዝ የሚችለው ለኋላ ብቻ ነው።';
+
+  @override
+  String get kHourlyHireErrLaterOff => 'በሰዓት ኪራይ ለኋላ ሊያዝ አይችልም።';
+
+  @override
+  String get kHourlyHireErrBusiness => 'ይህ ኪራይ በንግድ መለያ ላይ ሊከፈል አይችልም።';
+
+  @override
+  String get kHourlyHireErrBalance =>
+      'GET.walletዎን ይሙሉ፦ የኪራዩ ዋጋ ኪራዩ እስኪያበቃ ድረስ ይያዛል።';
+
+  @override
+  String get kHourlyHireErrExtendPending =>
+      'አንድ የማራዘሚያ ጥያቄ አስቀድሞ ምላሽ እየጠበቀ ነው።';
+
+  @override
+  String get kHourlyHireErrExtendGone => 'ይህ ማራዘሚያ አስቀድሞ ምላሽ አግኝቷል።';
+
+  @override
+  String get kHourlyHireErrExtendChoice => 'ከቀረቡት ጊዜያት አንዱን ይምረጡ።';
+
+  @override
+  String get kHourlyHireErrNotOn => 'ይህ ኪራይ በሂደት ላይ አይደለም።';
+
+  @override
+  String get kHourlyHireErrKm => 'የተነዳውን ኪ.ሜ ያስገቡ (ከ0 እስከ 5000)።';
+
+  @override
+  String get kHourlyHireErrDriverOff =>
+      'በሰዓት ኪራዮችን ለመውሰድ በምርጫዎችዎ ውስጥ \"በሰዓት ኪራይ ውሰድ\"ን ያብሩ።';
+
+  @override
+  String get kHourlyHireErrFixedFare => 'በሰዓት ኪራይ በቋሚ ዋጋ ነው።';
+
+  @override
+  String get kHourlyHireErrEndUse => 'በሰዓት ኪራይን ለመጨረስ \"ኪራዩን አብቃ\"ን ይጠቀሙ።';
+
+  @override
+  String get kHourlyHireEarlyEndBooked => 'ቀድሞ ማብቃት አሁንም የተያዙትን ሰዓታት ያስከፍላል።';
+
+  @override
+  String kHourlyHireEarlyEndMinimum(String hours) {
+    return 'ቀድሞ ማብቃት ጥቅም ላይ የዋሉትን ሰዓታት ያስከፍላል፣ ቢያንስ $hours።';
+  }
+
+  @override
+  String get kHourlyHireEarlyEndUsed => 'ቀድሞ ማብቃት ጥቅም ላይ የዋሉትን ሰዓታት ያስከፍላል።';
+
+  @override
+  String get kMultiDayHireMon => 'ሰኞ';
+
+  @override
+  String get kMultiDayHireTue => 'ማክሰ';
+
+  @override
+  String get kMultiDayHireWed => 'ረቡዕ';
+
+  @override
+  String get kMultiDayHireThu => 'ሐሙስ';
+
+  @override
+  String get kMultiDayHireFri => 'ዓርብ';
+
+  @override
+  String get kMultiDayHireSat => 'ቅዳሜ';
+
+  @override
+  String get kMultiDayHireSun => 'እሑድ';
+
+  @override
+  String get kMultiDayHireDayOne => '1 ቀን';
+
+  @override
+  String kMultiDayHireDaysMany(String count) {
+    return '$count ቀናት';
+  }
+
+  @override
+  String get kMultiDayHireWeekOne => '1 ሳምንት';
+
+  @override
+  String kMultiDayHireWeeksMany(String count) {
+    return '$count ሳምንታት';
+  }
+
+  @override
+  String get kMultiDayHireMonthOne => '1 ወር';
+
+  @override
+  String kMultiDayHireMonthsMany(String count) {
+    return '$count ወራት';
+  }
+
+  @override
+  String kMultiDayHireLeadHours(String hours) {
+    return 'ቢያንስ $hours ሰዓት አስቀድመው ይያዙ።';
+  }
+
+  @override
+  String kMultiDayHireAheadDays(String days) {
+    return 'እስከ $days ቀናት አስቀድመው ይያዙ።';
+  }
+
+  @override
+  String get kMultiDayHireMealAllowance => 'የምግብ አበል';
+
+  @override
+  String get kMultiDayHireOvernightAllowance => 'የአዳር አበል';
+
+  @override
+  String get kMultiDayHireStatusEachDay => 'ለእያንዳንዱ ቀን ሹፌር በመፈለግ ላይ';
+
+  @override
+  String get kMultiDayHireStatusEndingEarly => 'በማሳወቂያ ቀድሞ በማብቃት ላይ';
+
+  @override
+  String get kMultiDayHireStatusEveryDay => 'ለሁሉም ቀናት ሹፌር በመፈለግ ላይ';
+
+  @override
+  String get kMultiDayHireStatusConfirmed => 'አሽከርካሪ ተረጋግጧል';
+
+  @override
+  String get kMultiDayHireStatusOnTheGo => 'በሂደት ላይ';
+
+  @override
+  String get kMultiDayHireStatusCompleted => 'ተጠናቋል';
+
+  @override
+  String get kMultiDayHireStatusCancelled => 'ተሰርዟል';
+
+  @override
+  String get kMultiDayHireStatusNoDriver => 'ሹፌር አልተገኘም';
+
+  @override
+  String get kMultiDayHirePayBusiness => 'በንግድ መለያ ላይ፣ በየቀኑ ይከፈላል';
+
+  @override
+  String kMultiDayHirePaid(String amount) {
+    return '$amount ተከፍሏል';
+  }
+
+  @override
+  String kMultiDayHireDepositPaidBalance(String deposit, String balance) {
+    return 'ተቀማጭ $deposit ተከፍሏል፣ $balance በቀን 1';
+  }
+
+  @override
+  String kMultiDayHireDepositPaidDaily(String deposit) {
+    return 'ተቀማጭ $deposit ተከፍሏል፤ ቀሪው እያንዳንዱ ቀን ሲያበቃ ይከፈላል';
+  }
+
+  @override
+  String kMultiDayHireDayOf(String day, String days) {
+    return 'ቀን $day ከ$days';
+  }
+
+  @override
+  String kMultiDayHireSpan(
+    String length,
+    String date,
+    String time,
+    String hours,
+  ) {
+    return '$length ከ$date፣ $time · በቀን $hours';
+  }
+
+  @override
+  String kMultiDayHirePeriodSpan(
+    String length,
+    String date,
+    String time,
+    String weekdays,
+    String hours,
+  ) {
+    return '$length ከ$date፣ $time · $weekdays · በቀን $hours';
+  }
+
+  @override
+  String get kMultiDayHireNoDay => 'ምንም ቀን የለም';
+
+  @override
+  String get kMultiDayHireEveryDay => 'በየቀኑ';
+
+  @override
+  String kMultiDayHireDayRange(String first, String last) {
+    return 'ከ$first እስከ $last';
+  }
+
+  @override
+  String get kMultiDayHireLateDeposit => 'ከዚያ በኋላ ተቀማጩ አይመለስም።';
+
+  @override
+  String kMultiDayHireLatePercent(String percent) {
+    return 'ከዚያ በኋላ ከዋጋው $percent% አይመለስም።';
+  }
+
+  @override
+  String get kMultiDayHireLateFirstDay => 'ከዚያ በኋላ የመጀመሪያው ቀን ይከፈላል።';
+
+  @override
+  String get kMultiDayHireErrDays => 'በሚታየው ክልል ውስጥ የቀናት ብዛት ይምረጡ።';
+
+  @override
+  String get kMultiDayHireErrPeriods =>
+      'በሚታየው ክልል ውስጥ የሳምንታት ወይም የወራት ብዛት ይምረጡ።';
+
+  @override
+  String get kMultiDayHireErrWeekdays =>
+      'ቢያንስ አንድ የሥራ ቀን ያለበትን የሳምንቱን ቀናት ይምረጡ።';
+
+  @override
+  String get kMultiDayHireErrDepositOff => 'ይህ ኪራይ ሲይዙት ሙሉ በሙሉ ይከፈላል።';
+
+  @override
+  String get kMultiDayHireErrLead => 'ዘግየት ያለ የመጀመሪያ ቀን ይምረጡ።';
+
+  @override
+  String get kMultiDayHireErrAhead => 'ቀረብ ያለ የመጀመሪያ ቀን ይምረጡ።';
+
+  @override
+  String get kMultiDayHireErrPay =>
+      'ይህ ኪራይ ከGET.wallet ይከፈላል፣ ወይም በንግድ መለያ ላይ ይከፈላል።';
+
+  @override
+  String get kMultiDayHireErrPrepayOff =>
+      'ሙሉውን ኪራይ አሁን መክፈል አይቀርብም። ተቀማጩን ይክፈሉ።';
+
+  @override
+  String get kMultiDayHireErrBookingLimit => 'የተፈቀደውን ያህል ኪራዮች አስቀድመው ይዘዋል።';
+
+  @override
+  String get kMultiDayHireErrWholeBooking =>
+      'ይህ ኪራይ ለሁሉም ቀናቱ ይወሰዳል፦ ከኪራዩ ካርድ ይቀበሉት።';
+
+  @override
+  String get kMultiDayHireErrBookingCancel =>
+      'ኪራዩን ከቦታ ማስያዣው ይሰርዙ፦ ቀናቱ አብረው ይሰረዛሉ።';
+
+  @override
+  String kPartnerTypeRulesEnterYear(String type, String years) {
+    return 'የተሽከርካሪውን ዓመት ያስገቡ፦ ለ$type የሚሆኑ ተሽከርካሪዎች ዕድሜያቸው ከ$years ዓመት መብለጥ የለበትም።';
+  }
+
+  @override
+  String kPartnerTypeRulesEnterYearIn(String type, String place, String years) {
+    return 'የተሽከርካሪውን ዓመት ያስገቡ፦ በ$place ለ$type የሚሆኑ ተሽከርካሪዎች ዕድሜያቸው ከ$years ዓመት መብለጥ የለበትም።';
+  }
+
+  @override
+  String kPartnerTypeRulesTooOld(String type, String years, String age) {
+    return 'ለ$type የሚሆኑ ተሽከርካሪዎች ዕድሜያቸው ከ$years ዓመት መብለጥ የለበትም (ይህኛው $age ዓመት ነው)።';
+  }
+
+  @override
+  String kPartnerTypeRulesTooOldIn(
+    String type,
+    String place,
+    String years,
+    String age,
+  ) {
+    return 'በ$place ለ$type የሚሆኑ ተሽከርካሪዎች ዕድሜያቸው ከ$years ዓመት መብለጥ የለበትም (ይህኛው $age ዓመት ነው)።';
+  }
+
+  @override
+  String get kPartnerTypeRulesHailNotOffered =>
+      'ከመንገድ ማስቆም እዚህ ለPartner Service አይነትዎ አይቀርብም። በምትኩ ለኢ-ሄሊንግ ሥራዎች መተግበሪያውን ይጠቀሙ።';
+
+  @override
+  String kPromoCodesPercentOff(String percent) {
+    return '$percent% ቅናሽ';
+  }
+
+  @override
+  String kPromoCodesPercentOffUpTo(String percent, String max) {
+    return '$percent% ቅናሽ (እስከ $max)';
+  }
+
+  @override
+  String kPromoCodesAmountOff(String amount) {
+    return '$amount ቅናሽ';
+  }
+
+  @override
+  String get kPromoCodesNotValid => 'ይህ ኮድ ትክክል አይደለም።';
+
+  @override
+  String get kPromoCodesNotActiveYet => 'ይህ ኮድ ገና አልነቃም።';
+
+  @override
+  String get kPromoCodesExpired => 'የዚህ ኮድ ጊዜ አልፏል።';
+
+  @override
+  String get kPromoCodesRideType => 'ይህ ኮድ በዚህ አይነት ጉዞ ላይ መጠቀም አይቻልም።';
+
+  @override
+  String get kPromoCodesNotForYou => 'ይህ ኮድ ለመለያዎ አይገኝም።';
+
+  @override
+  String get kPromoCodesFirstRideOnly => 'ይህ ኮድ ለመጀመሪያ ጉዞዎ ብቻ ነው።';
+
+  @override
+  String get kPromoCodesNotNow => 'ይህ ኮድ በዚህ ጊዜ መጠቀም አይቻልም።';
+
+  @override
+  String get kPromoCodesOutsideArea => 'ይህ ኮድ ለዚህ የመሳፈሪያ ወይም የመውረጃ ቦታ አይሠራም።';
+
+  @override
+  String get kPromoCodesService => 'ይህ ኮድ ለዚህ አገልግሎት አይሠራም።';
+
+  @override
+  String get kPromoCodesMinFare => 'ዋጋው ከዚህ ኮድ ዝቅተኛ መጠን በታች ነው።';
+
+  @override
+  String get kPromoCodesUsedUp => 'ይህ ኮድ ሙሉ በሙሉ ጥቅም ላይ ውሏል።';
+
+  @override
+  String get kPromoCodesUsedByYou => 'ይህን ኮድ አስቀድመው ተጠቅመዋል።';
+
+  @override
+  String get kPromoCodesRateLimited =>
+      'በጣም ብዙ ሙከራዎች። እባክዎ ጥቂት ደቂቃዎች ይጠብቁና እንደገና ይሞክሩ።';
+
+  @override
+  String get kPromoCodesEndedEarly => 'ጉዞው ቀድሞ አብቅቷል፣ ስለዚህ ፕሮሞው አልተተገበረም።';
+
+  @override
+  String get kPromoCodesCantUse => 'ይህ ኮድ በዚህ ጉዞ ላይ መጠቀም አይቻልም።';
+
+  @override
+  String kPromoCodesPayAbout(String amount) {
+    return 'ከፕሮሞው በኋላ ወደ $amount ገደማ ይከፍላሉ';
+  }
+
+  @override
+  String get kRiderAudioDriverLine => 'የድምፅ ጥበቃ በርቷል (ተሳፋሪ)';
+
+  @override
+  String kRiderAudioDays(String days) {
+    return '$days ቀናት';
+  }
+
+  @override
+  String kRiderAudioHours(String hours) {
+    return '$hours ሰዓት';
+  }
+
+  @override
+  String kRiderAudioSummary(String keep) {
+    return 'በጉዞው ወቅት በስልክዎ ላይ ይቀዳል፤ ለ$keep ይቀመጣል፣ በመተግበሪያው ውስጥ በጭራሽ አይጫወትም፤ ጉዞውን ሪፖርት ካደረጉ ድጋፍ ሊጠይቀው ይችላል';
+  }
+
+  @override
+  String get kRiderAudioNotOffered => 'እዚህ አይቀርብም';
+
+  @override
+  String kRiderAudioConsent(String keep) {
+    return 'ሲበራ፣ ሹፌርዎ ጉዞውን ከጀመረበት ጊዜ አንስቶ ጉዞው እስኪያበቃ ድረስ ጉዞዎ በስልክዎ ማይክሮፎን ይቀዳል። ቅጂው የተመሰጠረ ሲሆን ለ$keep በስልክዎ ላይ ይቆያል፣ ከዚያም ይሰረዛል። በመተግበሪያው ውስጥ ማጫወት አይችሉም። ወደ ቡድናችን የሚላከው አንድ ጉዞ ለድጋፍ ሪፖርት ከተደረገና አንድ ወኪል ከጠየቀው ብቻ ነው። ሹፌርዎ የድምፅ ጥበቃ መብራቱን ያያል።';
+  }
+
+  @override
+  String get kRiderAudioPrivacyLine =>
+      'ይህን በማብራት፣ በግላዊነት ማሳሰቢያው መሠረት ለድምፅ ጥበቃ የግል መረጃ እንዲሠራበት ይስማማሉ፣ እንዲሁም ጉዞው እየተቀዳ መሆኑን ለሹፌርዎ ያሳውቃሉ።';
+
+  @override
+  String get kTripHandoverAnotherDriverNearby => 'በአቅራቢያ ያለ ሌላ ሹፌር';
+
+  @override
+  String get kTripHandoverAnotherDriver => 'ሌላ ሹፌር';
+
+  @override
+  String get kTripHandoverWaitingPassenger => 'ተሳፋሪው እንዲፈቅድ በመጠበቅ ላይ';
+
+  @override
+  String get kTripHandoverAskingNearby =>
+      'በአቅራቢያ ያሉ አጋሮችን በመጠየቅ ላይ፦ መጀመሪያ የተቀበለው ይወስደዋል';
+
+  @override
+  String get kTripHandoverWaitingPartner => 'አጋሩ እንዲቀበል በመጠበቅ ላይ';
+
+  @override
+  String kTripHandoverWaitingFor(String name) {
+    return '$name እንዲቀበል በመጠበቅ ላይ';
+  }
+
+  @override
+  String get kTripHandoverAnotherTakingOver => 'ሌላ አጋር ጉዞውን እየተረከበ ነው';
+
+  @override
+  String kTripHandoverNameTakingOver(String name) {
+    return '$name ጉዞውን እየተረከበ ነው';
+  }
+
+  @override
+  String get kTripHandoverDeclinedRider => 'ተሳፋሪው ጉዞውን እርስዎ እንዲጨርሱ ይመርጣሉ';
+
+  @override
+  String get kTripHandoverDeclinedDriver => 'ማንም አጋር አልወሰደውም። እባክዎ ይቀጥሉ።';
+
+  @override
+  String get kTripHandoverWithdrew => 'አንስተውታል';
+
+  @override
+  String get kTripHandoverExpired => 'በጊዜው ምላሽ አልመጣም። እባክዎ ይቀጥሉ።';
+
+  @override
+  String kTripHandoverShareAdded(String amount) {
+    return '$amount ወደ GET.creditዎ ታክሏል';
+  }
+
+  @override
+  String get kTripHandoverShareSome => 'ከጉዞው የተጣራ ገቢ ድርሻ ያገኛሉ';
+
+  @override
+  String kTripHandoverSharePercent(String percent) {
+    return 'ከጉዞው የተጣራ ገቢ $percent% ያገኛሉ';
+  }
+
+  @override
+  String get kTripHandoverOfferTitle => 'አንድ ሹፌር ጉዞ እንዲረከቡ ይፈልጋል';
+
+  @override
+  String kTripHandoverOfferTitleName(String name) {
+    return '$name ጉዞ እንዲረከቡ ይፈልጋል';
+  }
+
+  @override
+  String kTripHandoverTerms(String fare, String percent) {
+    return '$fare ዋጋ · እርስዎ ይሰበስባሉ፣ ከተጣራው $percent% ለእሱ ያስተላልፋሉ';
+  }
+
+  @override
+  String kTripHandoverTermsName(String fare, String percent, String name) {
+    return '$fare ዋጋ · እርስዎ ይሰበስባሉ፣ ከተጣራው $percent% ለ$name ያስተላልፋሉ';
+  }
+
+  @override
+  String get kTripSafetyInCarTitle => 'መኪናው ውስጥ ነዎት?';
+
+  @override
+  String get kTripSafetyInCarBody =>
+      'ጉዞዎ ተጀምሯል፣ ነገር ግን ስልክዎ ከሹፌርዎ ጋር ያለ አይመስልም።';
+
+  @override
+  String get kTripSafetyInCarOk => 'አዎ፣ መኪናው ውስጥ ነኝ';
+
+  @override
+  String get kTripSafetyApartTitle => 'አሁንም በጉዞዎ ላይ ነዎት?';
+
+  @override
+  String get kTripSafetyApartBody => 'የእርስዎና የሹፌርዎ ስልኮች የተራራቁ ይመስላሉ።';
+
+  @override
+  String get kTripSafetyApartOk => 'ደህና ነኝ';
+
+  @override
+  String get kTripSafetyLostWaiting => 'ሹፌርዎን በመጠበቅ ላይ';
+
+  @override
+  String get kTripSafetyLostFound => 'ተገኝቷል';
+
+  @override
+  String get kTripSafetyLostNotFound => 'አልተገኘም';
+
+  @override
+  String get kTripSafetyLostReturned => 'ተመልሷል';
+
+  @override
+  String get kTripSafetyLostTooLate =>
+      'ይህን ጉዞ ሪፖርት ለማድረግ ጊዜው አልፏል — በምትኩ ድጋፍን ያግኙ።';
+
+  @override
+  String get kTripSafetyLostTooMany =>
+      'ይህን ጉዞ ዛሬ ብዙ ጊዜ ሪፖርት አድርገዋል። ለተጨማሪ እገዛ ድጋፍን ያግኙ።';
+
+  @override
+  String get kTripSafetyLostOff => 'የጠፉ ዕቃዎች ሪፖርቶች አሁን አይገኙም።';
+
+  @override
+  String get kTripSafetyLostDescribe => 'ምን እንደረሱ ይግለጹ።';
+
+  @override
+  String get kTripSafetyLostSendFailed =>
+      'ሪፖርቱን መላክ አልተቻለም። ግንኙነትዎን ያረጋግጡና እንደገና ይሞክሩ።';
+
+  @override
+  String get kTripSafetyOffRouteTitle => 'መኪናዎ ከታቀደው መንገድ ወጥቷል';
+
+  @override
+  String kTripSafetyOffRouteBodyOne(String metres) {
+    return 'ለ1 ደቂቃ ከመንገዱ $metres ሜ ርቋል። ሁሉም ደህና ነው?';
+  }
+
+  @override
+  String kTripSafetyOffRouteBodyMany(String metres, String minutes) {
+    return 'ለ$minutes ደቂቃ ከመንገዱ $metres ሜ ርቋል። ሁሉም ደህና ነው?';
+  }
+
+  @override
+  String get kTripSafetyStoppedTitle => 'መኪናዎ ቆሟል';
+
+  @override
+  String get kTripSafetyStoppedBodyOne => 'ለ1 ደቂቃ አልተንቀሳቀሰም። ሁሉም ደህና ነው?';
+
+  @override
+  String kTripSafetyStoppedBodyMany(String minutes) {
+    return 'ለ$minutes ደቂቃ አልተንቀሳቀሰም። ሁሉም ደህና ነው?';
+  }
+
+  @override
+  String get kTripSafetyShareAlways => 'በእያንዳንዱ ጉዞ';
+
+  @override
+  String get kTripSafetyShareNight => 'በሌሊት ብቻ (ከምሽቱ 10 እስከ ጠዋቱ 6)';
+
+  @override
+  String get kTripSafetyShareNever => 'በጭራሽ';
+
+  @override
+  String get kTripReceiptCommission => 'ኮሚሽን';
+
+  @override
+  String kTripReceiptCommissionRate(String rate) {
+    return 'ኮሚሽን ($rate%)';
+  }
+
+  @override
+  String get kTripReceiptBalancePaid => 'ቀሪው ተከፍሏል';
+
+  @override
+  String get kTripReceiptTotal => 'ጠቅላላ';
+
+  @override
+  String get kTripReceiptEndedEarly => 'ቀድሞ አብቅቷል';
+
+  @override
+  String get kTripReceiptCompleted => 'ተጠናቋል';
+
+  @override
+  String get kTripReceiptCancelled => 'ተሰርዟል';
+
+  @override
+  String get kTripReceiptExpired => 'ጊዜው አልፏል';
+
+  @override
+  String get kTripReceiptTolls => 'የመንገድ ክፍያዎች';
+
+  @override
+  String get kTripReceiptOtherCharges => 'ሌሎች ክፍያዎች';
+
+  @override
+  String kTripReceiptOtherChargesNote(String note) {
+    return 'ሌሎች ክፍያዎች ($note)';
+  }
+
+  @override
+  String get kTripReceiptPaidWithCoin => 'በGET.coin ተከፍሏል';
+
+  @override
+  String get kTripReceiptPromo => 'ፕሮሞ';
+
+  @override
+  String kTripReceiptPromoCode(String code) {
+    return 'ፕሮሞ $code';
+  }
+
+  @override
+  String get kTripReceiptPromoToWallet => 'ፕሮሞ (ወደ GET.walletዎ)';
+
+  @override
+  String kTripReceiptPromoCodeToWallet(String code) {
+    return 'ፕሮሞ $code (ወደ GET.walletዎ)';
+  }
+
+  @override
+  String get kTripReceiptPlusDiscount => 'የGET.Plus አባል ቅናሽ';
+
+  @override
+  String get kTripReceiptPlusDiscountToWallet =>
+      'የGET.Plus አባል ቅናሽ (ወደ GET.walletዎ)';
+
+  @override
+  String get kTripReceiptPassenger => 'ተሳፋሪ';
+
+  @override
+  String get kTripReceiptDriver => 'አሽከርካሪ';
+
+  @override
+  String get kTripReceiptBookingNo => 'የቦታ ማስያዣ ቁ.';
+
+  @override
+  String get kTripReceiptStatus => 'ሁኔታ';
+
+  @override
+  String get kTripReceiptDate => 'ቀን';
+
+  @override
+  String get kTripReceiptService => 'አገልግሎት';
+
+  @override
+  String get kTripReceiptPickedUp => 'የተወሰደበት';
+
+  @override
+  String get kTripReceiptDroppedOff => 'የወረደበት';
+
+  @override
+  String get kTripReceiptTripTime => 'የጉዞ ጊዜ';
+
+  @override
+  String get kTripReceiptDistance => 'ርቀት';
+
+  @override
+  String get kTripReceiptPlannedDistance => 'የታቀደ ርቀት';
+
+  @override
+  String get kTripReceiptVehicle => 'ተሽከርካሪ';
+
+  @override
+  String get kTripReceiptPayment => 'ክፍያ';
+
+  @override
+  String get kTripReceiptReason => 'ምክንያት';
+
+  @override
+  String get kTripReceiptTripFare => 'የጉዞ ዋጋ';
+
+  @override
+  String get kTripReceiptWaitingCharge => 'የመጠበቂያ ክፍያ';
+
+  @override
+  String kTripReceiptWaitingLine(String minutes, String free, String rate) {
+    return 'መጠበቅ $minutes ደቂቃ ($free ነፃ)፣ በደቂቃ $rate';
+  }
+
+  @override
+  String get kCityToCityStatusOpen => 'አቅርቦቶችን በመጠበቅ ላይ';
+
+  @override
+  String get kCityToCityStatusOffered => 'ቅናሾች ገብተዋል';
+
+  @override
+  String get kCityToCityStatusRequested => 'ሹፌሩን በመጠበቅ ላይ';
+
+  @override
+  String get kCityToCityStatusBooked => 'ተይዟል';
+
+  @override
+  String get kCityToCityStatusDriverArriving => 'አሽከርካሪው በመንገድ ላይ ነው';
+
+  @override
+  String get kCityToCityStatusOnTrip => 'በጉዞ ላይ';
+
+  @override
+  String get kCityToCityStatusCompleted => 'ተጠናቋል';
+
+  @override
+  String get kCityToCityStatusCancelled => 'ተሰርዟል';
+
+  @override
+  String get kCityToCityStatusExpired => 'ጊዜው አልፏል';
+
+  @override
+  String get kCityToCityStatusDeclined => 'ውድቅ ተደርጓል';
+
+  @override
+  String get kCityToCityLuggageNone => 'ቦርሳ የለም';
+
+  @override
+  String get kCityToCityLuggageSmall => 'ትናንሽ ቦርሳዎች';
+
+  @override
+  String get kCityToCityLuggageSuitcases => 'ከ1 እስከ 2 ሻንጣዎች';
+
+  @override
+  String get kCityToCityLuggageMany => '3+ ሻንጣዎች';
+
+  @override
+  String get kCityToCityPayInApp => 'በመተግበሪያ';
+
+  @override
+  String get kCityToCityPayCash => 'ጥሬ ገንዘብ';
+
+  @override
+  String get kCityToCityPayWayMix => 'መጀመሪያ ሳንቲሞች፣ ከዚያ GET.wallet';
+
+  @override
+  String kCityToCityCancelFreeOneHour(String fee) {
+    return 'እስከ 1 ሰዓት በፊት በነፃ መሰረዝ፣ ከዚያ $fee።';
+  }
+
+  @override
+  String kCityToCityCancelFreeHours(String hours, String fee) {
+    return 'እስከ $hours ሰዓት በፊት በነፃ መሰረዝ፣ ከዚያ $fee።';
+  }
+
+  @override
+  String get kCityToCityCancelFreeAnyTime => 'በማንኛውም ጊዜ በነፃ መሰረዝ።';
+
+  @override
+  String kCityToCityRoute(String from, String to) {
+    return 'ከ$from ወደ $to';
+  }
+
+  @override
+  String get kCityToCityDriver => 'አሽከርካሪ';
+
+  @override
+  String get kCityToCityNewDriver => 'አዲስ ሹፌር';
+
+  @override
+  String get kCityToCityTripOne => '1 ጉዞ';
+
+  @override
+  String kCityToCityTripsMany(String count) {
+    return '$count ጉዞዎች';
+  }
+
+  @override
+  String kCityToCityRatingTripOne(String rating) {
+    return '$rating (1 ጉዞ)';
+  }
+
+  @override
+  String kCityToCityRatingTripsMany(String rating, String count) {
+    return '$rating ($count ጉዞዎች)';
+  }
+
+  @override
+  String get kCityToCityYourFare => 'የእርስዎ ዋጋ';
+
+  @override
+  String kCityToCityCancelUntilOneHour(String time, String fee) {
+    return 'እስከ 1 ሰዓት በፊት ($time) በነፃ መሰረዝ፣ ከዚያ $fee። ክፍያው ለሹፌሩ ይሄዳል።';
+  }
+
+  @override
+  String kCityToCityCancelUntilHours(String hours, String time, String fee) {
+    return 'እስከ $hours ሰዓት በፊት ($time) በነፃ መሰረዝ፣ ከዚያ $fee። ክፍያው ለሹፌሩ ይሄዳል።';
+  }
+
+  @override
+  String kCityToCityFixedFareOf(String fare) {
+    return 'ይህ መንገድ $fare ቋሚ ዋጋ አለው።';
+  }
+
+  @override
+  String kCityToCityFareBetween(String low, String high) {
+    return 'ዋጋዎ ከ$low እስከ $high መሆን አለበት።';
+  }
+
+  @override
+  String get kCityToCityLeaveOneHour => 'ከአሁን ቢያንስ ከ1 ሰዓት በኋላ ይነሱ።';
+
+  @override
+  String get kCityToCityBookAheadOneDay => 'በዚህ መንገድ እስከ 1 ቀን አስቀድመው ይያዙ።';
+
+  @override
+  String kCityToCityBookAheadDays(String days) {
+    return 'በዚህ መንገድ እስከ $days ቀናት አስቀድመው ይያዙ።';
+  }
+
+  @override
+  String kCityToCityQuoteFixed(String fare) {
+    return 'በዚህ መንገድ ቋሚ ዋጋ $fare';
+  }
+
+  @override
+  String kCityToCityQuoteCard(String fare) {
+    return 'የዋጋ ካርድ $fare ይመክራል';
+  }
+
+  @override
+  String kCityToCityQuoteCardAddOn(String fare, String addOn, String total) {
+    return 'የዋጋ ካርድ $fare + City to City $addOn = $total የሚመከር';
+  }
+
+  @override
+  String kCityToCityDriversTake(String fare, String route) {
+    return 'ሹፌሮች ለ$route $fare ይወስዳሉ።';
+  }
+
+  @override
+  String kCityToCityMostDriversAccept(String low, String high, String route) {
+    return 'አብዛኞቹ ሹፌሮች ለ$route ከ$low እስከ $high ይቀበላሉ።';
+  }
+
+  @override
+  String kCityToCityLeaveAt(String date, String time) {
+    return '$date በ$time መነሳት';
+  }
+
+  @override
+  String kCityToCityFlexible(String from, String to) {
+    return 'ተለዋዋጭ፣ ከ$from እስከ $to';
+  }
+
+  @override
+  String get kCityToCityExactTime => 'ትክክለኛ ሰዓት';
+
+  @override
+  String get kCityToCityCarLineOne => 'ሙሉ መኪና፣ 1 ተሳፋሪ';
+
+  @override
+  String kCityToCityCarLineMany(String count) {
+    return 'ሙሉ መኪና፣ $count ተሳፋሪዎች';
+  }
+
+  @override
+  String get kCityToCityPassengerHintMpv => 'የሚጓዙት። 5 ወይም 6፦ MPV ይመደባል';
+
+  @override
+  String get kCityToCityPassengerHint => 'የሚጓዙት፣ እርስዎን ጨምሮ';
+
+  @override
+  String kCityToCityTripLineOne(String luggage) {
+    return 'ሙሉ መኪና · 1 ተሳፋሪ · $luggage';
+  }
+
+  @override
+  String kCityToCityTripLineMany(String count, String luggage) {
+    return 'ሙሉ መኪና · $count ተሳፋሪዎች · $luggage';
+  }
+
+  @override
+  String get kCityToCityLessThanMinute => 'ከአንድ ደቂቃ ያነሰ';
+
+  @override
+  String kCityToCityMinutes(String minutes) {
+    return '$minutes ደቂቃ';
+  }
+
+  @override
+  String kCityToCityHoursMinutes(String hours, String minutes) {
+    return '$hours ሰ $minutes ደቂቃ';
+  }
+
+  @override
+  String kCityToCityDaysHours(String days, String hours) {
+    return '$days ቀ $hours ሰ';
+  }
+
+  @override
+  String get kCityToCityNoOffers =>
+      'እስካሁን አቅርቦት የለም። ጉዞውን መውሰድ የሚችሉ ሹፌሮች አሁን ያዩታል።';
+
+  @override
+  String kCityToCityNoOffersOpen(String left) {
+    return 'እስካሁን አቅርቦት የለም። ጉዞውን መውሰድ የሚችሉ ሹፌሮች አሁን ያዩታል። ጥያቄው ለተጨማሪ $left ክፍት ይሆናል።';
+  }
+
+  @override
+  String get kCityToCityOfferOne => '1 አቅርቦት።';
+
+  @override
+  String kCityToCityOfferOneOpen(String left) {
+    return '1 አቅርቦት። ጥያቄው ለተጨማሪ $left ክፍት ይሆናል።';
+  }
+
+  @override
+  String kCityToCityOffersMany(String count) {
+    return '$count አቅርቦቶች።';
+  }
+
+  @override
+  String kCityToCityOffersManyOpen(String count, String left) {
+    return '$count አቅርቦቶች። ጥያቄው ለተጨማሪ $left ክፍት ይሆናል።';
+  }
+
+  @override
+  String kCityToCityArriveAbout(String time) {
+    return 'በ$time ገደማ መድረስ';
+  }
+
+  @override
+  String kCityToCityHours(String hours) {
+    return '$hours ሰ';
+  }
+
+  @override
+  String kCityToCityTripSize(String km, String time) {
+    return '$km ኪ.ሜ፣ ወደ $time ገደማ።';
+  }
+
+  @override
+  String get kCityToCityErrNotAvailable =>
+      'City to City ከዚህ የመሳፈሪያ ቦታ ገና አይገኝም።';
+
+  @override
+  String get kCityToCityErrBadTrip => 'ርቀቱ ከአድራሻዎቹ ጋር አይዛመድም። እንደገና ይምረጧቸው።';
+
+  @override
+  String get kCityToCityErrTooSoon => 'ከአሁን ቢያንስ ከ1 ሰዓት በኋላ ይነሱ።';
+
+  @override
+  String get kCityToCityErrTooFarAhead => 'ያ ለዚህ መንገድ በጣም ሩቅ ጊዜ ነው።';
+
+  @override
+  String get kCityToCityErrFareOutOfRange => 'ዋጋዎ ከዚህ መንገድ ክልል ውጭ ነው።';
+
+  @override
+  String get kCityToCityErrPaymentNotAllowed =>
+      'ያ የክፍያ ዘዴ ለCity to City አይቀርብም።';
+
+  @override
+  String get kCityToCityErrTooMany =>
+      'በሂደት ላይ ያሉ 3 የCity to City ጉዞዎች አሉዎት። መጀመሪያ አንዱን ይጨርሱ ወይም ይሰርዙ።';
+
+  @override
+  String get kCityToCityErrOfferGone => 'ይህ አቅርቦት ከአሁን በኋላ አይገኝም።';
+
+  @override
+  String get kCityToCityErrNotOpen => 'ይህ ጉዞ አስቀድሞ ሹፌር አለው፣ ወይም ተሰርዟል።';
+
+  @override
+  String get kCityToCityErrExpired => 'የዚህ ጥያቄ ጊዜ አልፏል። ጉዞውን እንደገና ያቅዱ።';
+
+  @override
+  String get kCityToCityErrDriverBusy => 'ይህ ሹፌር አሁን በዚያ ሰዓት ለሌላ ጉዞ ተይዟል።';
+
+  @override
+  String get kCityToCityErrOnTrip => 'ጉዞው ተጀምሯል። ሹፌርዎን ያነጋግሩ፣ ወይም ድጋፍን ያግኙ።';
+
+  @override
+  String get kCityToCityErrRated => 'ይህን ጉዞ አስቀድመው ደረጃ ሰጥተዋል።';
+
+  @override
+  String get kCityToCityErrOwnTrip => 'በራስዎ ጉዞ ላይ አቅርቦት ማቅረብ አይችሉም።';
+
+  @override
+  String get kCityToCityErrNotForYou => 'ይህ ጉዞ ከአገልግሎት ክልልዎ ውጭ ይጀምራል።';
+
+  @override
+  String get kCityToCityErrDriverNotEligible => 'ይህን መንገድ ገና መውሰድ አይችሉም።';
+
+  @override
+  String get kCityToCityErrLeaveOutOfWindow => 'ያ ሰዓት ከተሳፋሪው የጊዜ ገደብ ውጭ ነው።';
+
+  @override
+  String get kCityToCityErrBadStep => 'ይህ ጉዞ አሁን ወደዚያ ደረጃ መሄድ አይችልም።';
+
+  @override
+  String get kCityToCityErrTooLate => 'የመነሻ ሰዓቱ አልፏል። ይህን ጉዞ ለመሰረዝ ድጋፍን ያግኙ።';
+
+  @override
+  String get kCityToCityErrDrivingSinceSet =>
+      'መንዳት የጀመሩበት ቀን አስቀድሞ ተመዝግቧል። ለመቀየር ድጋፍን ይጠይቁ።';
+
+  @override
+  String get kCityToCityErrBadDate => 'የመንጃ ፈቃድዎ ለመጀመሪያ ጊዜ የተሰጠበትን ቀን ያስገቡ።';
+
+  @override
+  String get kCityToCityErrWalletShort =>
+      'GET.walletዎ በቂ ገንዘብ የለውም። ይሙሉ፣ ወይም ይህን ጉዞ ወደ ጥሬ ገንዘብ ይቀይሩ።';
+
+  @override
+  String get kCityToCityErrAmountChanged => 'መጠኑ ተቀይሯል። ያረጋግጡና እንደገና ይሞክሩ።';
+
+  @override
+  String get kCityToCityErrPayWay => 'ያ የክፍያ መንገድ እዚህ አይቀርብም። ሌላ ይምረጡ።';
+
+  @override
+  String get kCityToCityErrFeesOwed =>
+      'መጀመሪያ ያለብዎትን የመሰረዣ ክፍያ ይክፈሉ። ለመክፈል ዋሌትን ይክፈቱ።';
+
+  @override
+  String get kCityToCityErrNothingToPay => 'ለዚህ ጉዞ በመተግበሪያው የሚከፈል ነገር የለም።';
+
+  @override
+  String get kCityToCityErrNotDone => 'ጉዞው ሲጠናቀቅ ይክፈሉ።';
+
+  @override
+  String get kCityToCityErrDefaultRule => 'ነባሪው ደንብ ሊወገድ አይችልም።';
+
+  @override
+  String get kCityToCityErrSeatsOff => 'በመቀመጫ የሚሆኑ ጉዞዎች እዚህ ገና አይቀርቡም።';
+
+  @override
+  String get kCityToCityErrNotADriver => 'ጉዞ መለጠፍ የሚችሉት የጸደቁ ሹፌሮች ብቻ ናቸው።';
+
+  @override
+  String get kCityToCityErrBookingClosed => 'የዚህ ጉዞ ቦታ ማስያዝ ተዘግቷል።';
+
+  @override
+  String get kCityToCityErrNoSeats => 'በዚህ ጉዞ ላይ በቂ መቀመጫዎች አልቀሩም።';
+
+  @override
+  String get kCityToCityErrTooManySeats =>
+      'ያ አንድ ቦታ ማስያዣ ከሚወስደው በላይ መቀመጫዎች ነው።';
+
+  @override
+  String get kCityToCityErrWomenOnly => 'ይህ ጉዞ ለሴቶች ብቻ ነው።';
+
+  @override
+  String get kCityToCityErrDoorOff => 'ይህ ጉዞ የበር መሳፈሪያ የለውም። መገናኛ ቦታ ይምረጡ።';
+
+  @override
+  String get kCityToCityErrDoorTooFar => 'አድራሻዎ ከመንገዱ በጣም ሩቅ ነው። መገናኛ ቦታ ይምረጡ።';
+
+  @override
+  String get kCityToCityErrNoParcels => 'ይህ ጉዞ ያንን ጥቅል መውሰድ አይችልም።';
+
+  @override
+  String get kCityToCityErrNoRepeat => 'ያ መደጋገም እዚህ አይቀርብም።';
+
+  @override
+  String get kCityToCityErrNames => 'የእያንዳንዱን ተሳፋሪ ስም ያስገቡ፣ በአንድ መቀመጫ አንድ።';
+
+  @override
+  String get kCityToCityErrAlreadyBooked => 'በዚህ ጉዞ ላይ አስቀድመው መቀመጫዎች አሉዎት።';
+
+  @override
+  String get kCityToCityErrSeatTrip => 'የተለጠፈውን ጉዞ ይሰርዙ፣ ወይም ጥያቄውን ውድቅ ያድርጉ።';
+
+  @override
+  String get kCityToCityErrDriverBlocked =>
+      'ይህን ሹፌር አግደዋል። እሱን ለመያዝ በቅንብሮች › የታገዱ ሹፌሮች ውስጥ እገዳውን ያንሱ።';
+
+  @override
+  String get kCityToCityYearDrivingOne => '1 ዓመት የመንዳት ልምድ';
+
+  @override
+  String kCityToCityYearsDriving(String years) {
+    return '$years ዓመት የመንዳት ልምድ';
+  }
+
+  @override
+  String get kCityToCityCantTakeYet => 'ይህን መንገድ ገና መውሰድ አይችሉም';
+
+  @override
+  String kCityToCityNeeds(String needs) {
+    return 'የሚያስፈልገው፦ $needs';
+  }
+
+  @override
+  String get kCityToCityAddLicenceDate => 'ፈቃድዎ ለመጀመሪያ ጊዜ የተሰጠበትን ቀን ያክሉ።';
+
+  @override
+  String get kCityToCityYouHaveOneYear => '1 ዓመት የመንዳት ልምድ አለዎት።';
+
+  @override
+  String kCityToCityYouHaveYears(String years) {
+    return '$years ዓመት የመንዳት ልምድ አለዎት።';
+  }
+
+  @override
+  String get kCityToCityRider => 'ተሳፋሪ';
+
+  @override
+  String get kCityToCityOpensWhenApproved =>
+      'City to City የአጋር መለያዎ ሲጸድቅ ይከፈታል።';
+
+  @override
+  String get kCityToCityNoServiceArea =>
+      'የአገልግሎት ክልልዎ አልተዘጋጀም። የሚነዱባቸውን ግዛቶች እንዲያክሉ ድጋፍን ይጠይቁ።';
+
+  @override
+  String get kCityToCityPersonOne => '1 ሰው';
+
+  @override
+  String kCityToCityPeopleMany(String count) {
+    return '$count ሰዎች';
+  }
+
+  @override
+  String kCityToCityNewRider(String name) {
+    return '$name፣ አዲስ ተሳፋሪ';
+  }
+
+  @override
+  String kCityToCityRequestWhenFlexible(String time, String people) {
+    return '$time (± 30 ደቂቃ)፣ $people';
+  }
+
+  @override
+  String kCityToCityBookedWhen(String time, String people) {
+    return '$time፣ ሙሉ መኪና፣ $people';
+  }
+
+  @override
+  String kCityToCityCommission(String percent) {
+    return 'ኮሚሽን $percent%';
+  }
+
+  @override
+  String kCityToCityCommissionRange(String low, String high) {
+    return 'ኮሚሽን ከ$low% እስከ $high%';
+  }
+
+  @override
+  String kCityToCityKeepLine(String price, String keep, String percent) {
+    return '$price፣ ከ$percent% በኋላ $keep ይቀርልዎታል';
+  }
+
+  @override
+  String kCityToCityOfferBetween(String low, String high) {
+    return 'ከ$low እስከ $high ያቅርቡ።';
+  }
+
+  @override
+  String kCityToCityOfferSent(String price) {
+    return 'የ$price አቅርቦት ተልኳል። ተሳፋሪውን በመጠበቅ ላይ።';
+  }
+
+  @override
+  String get kCityToCityOnMyWay => 'በመንገድ ላይ ነኝ';
+
+  @override
+  String get kCityToCityRiderPickedUp => 'ተሳፋሪው ተወስዷል';
+
+  @override
+  String get kCityToCityCompleteTrip => 'ጉዞውን አጠናቅ';
+
+  @override
+  String get kCityToCityTagOffered => 'ቀርቧል';
+
+  @override
+  String get kCityToCityTagRequest => 'ጥያቄ';
+
+  @override
+  String get kCityToCityTagOnTheWay => 'በመንገድ ላይ';
+
+  @override
+  String get kCityToCityTagDone => 'ተጠናቋል';
+
+  @override
+  String get kCityToCityMyTrips => 'የእኔ ጉዞዎች';
+
+  @override
+  String kCityToCityMyTripsCount(String count) {
+    return 'የእኔ ጉዞዎች ($count)';
+  }
+
+  @override
+  String get kCityToCityDriverDropped =>
+      'ጥያቄዎ እንደገና ለሹፌሮች ክፍት ነው፣ ምንም ክፍያ አይኖርም።';
+
+  @override
+  String get kCityToCityGiveUpFree => 'ይህን ጉዞ መተው ነፃ ነው።';
+
+  @override
+  String kCityToCityGiveUpCosts(String fee) {
+    return 'ይህን ጉዞ መተው $fee ያስከፍላል።';
+  }
+
+  @override
+  String kCityToCityGiveUpFreeOneHour(String fee) {
+    return 'ከመነሳት 1 ሰዓት በፊት ድረስ ነፃ፣ ከዚያ $fee።';
+  }
+
+  @override
+  String kCityToCityGiveUpFreeHours(String hours, String fee) {
+    return 'ከመነሳት $hours ሰዓት በፊት ድረስ ነፃ፣ ከዚያ $fee።';
+  }
+
+  @override
+  String kCityToCityWayMix(String coins, String value, String wallet) {
+    return '$coins ሳንቲሞች ($value) + $wallet ከዋሌቱ';
+  }
+
+  @override
+  String kCityToCityWayNoCoins(String wallet) {
+    return 'ሳንቲሞች የሉም፦ $wallet ከዋሌቱ';
+  }
+
+  @override
+  String kCityToCityWayBalance(String balance) {
+    return 'ቀሪ ሂሳብ $balance';
+  }
+
+  @override
+  String kCityToCityWayCoinsShort(String coins, String value) {
+    return '$coins ሳንቲሞች = $value፦ በቂ አይደለም';
+  }
+
+  @override
+  String kCityToCityWayCoins(String coins) {
+    return '$coins ሳንቲሞች';
+  }
+
+  @override
+  String get kCityToCityPayTripFare => 'የጉዞ ዋጋ';
+
+  @override
+  String get kCityToCityPayCancelFeeOwed => 'ያለብዎት የመሰረዣ ክፍያ';
+
+  @override
+  String get kCityToCityPayFromCoins => 'ከሳንቲሞች';
+
+  @override
+  String get kCityToCityPayShortBy => 'የጎደለው';
+
+  @override
+  String get kCityToCityPayPaidInCoins => 'በሳንቲሞች የተከፈለ';
+
+  @override
+  String get kCityToCityPayHeldInCoins => 'በሳንቲሞች የተያዘ';
+
+  @override
+  String get kCityToCityPayYouPayNow => 'አሁን የሚከፍሉት';
+
+  @override
+  String get kCityToCityPayHeldFromWallet => 'ከGET.wallet የተያዘ';
+
+  @override
+  String kCityToCityTopUp(String amount) {
+    return '$amount ሙላ';
+  }
+
+  @override
+  String kCityToCityPayAmount(String amount) {
+    return '$amount ክፈል';
+  }
+
+  @override
+  String kCityToCityAcceptAndHold(String amount) {
+    return 'ተቀበልና $amount ያዝ';
+  }
+
+  @override
+  String kCityToCityDuesOne(String amount, String trips) {
+    return 'ከ$trips ያለብዎትን $amount የመሰረዣ ክፍያ ያካትታል።';
+  }
+
+  @override
+  String kCityToCityDuesMany(String amount, String trips) {
+    return 'ከ$trips ያለብዎትን $amount የመሰረዣ ክፍያዎች ያካትታል።';
+  }
+
+  @override
+  String kCityToCityCollectInCash(String amount) {
+    return '$amount በጥሬ ገንዘብ ይሰብስቡ';
+  }
+
+  @override
+  String get kCityToCityDriverPaidHeld => 'በመተግበሪያ ተከፍሏል፣ ተይዟል';
+
+  @override
+  String get kCityToCityDriverPaid => 'በመተግበሪያ ተከፍሏል';
+
+  @override
+  String get kCityToCityDriverPaidRefunded => 'በመተግበሪያ ተከፍሏል፣ ተመልሷል';
+
+  @override
+  String get kCityToCityDriverPaidAfter => 'በመተግበሪያ፣ ከጉዞው በኋላ ይከፈላል';
+
+  @override
+  String get kCityToCityDriverRiderPaysInApp => 'ተሳፋሪው በመተግበሪያው ይከፍላል';
+
+  @override
+  String get kCityToCityRiderInAppHeld => 'በመተግበሪያ፣ ተይዟል';
+
+  @override
+  String get kCityToCityRiderInAppPaid => 'በመተግበሪያ፣ ተከፍሏል';
+
+  @override
+  String get kCityToCityRiderInAppAfter => 'በመተግበሪያ፣ ከጉዞው በኋላ';
+
+  @override
+  String kCityToCityAlsoCollect(String amount) {
+    return 'ተሳፋሪው ለተሰረዘ ጉዞ ያለበትን $amount ደግሞ ይሰብስቡ።';
+  }
+
+  @override
+  String get kCityToCityOwedFromTopup => 'ከሚቀጥለው መሙላትዎ ይቀነሳል';
+
+  @override
+  String get kCityToCityOwedNextInApp => 'በሚቀጥለው የመተግበሪያ ክፍያዎ ላይ ይታከላል';
+
+  @override
+  String get kCityToCityOwedNextCash => 'በሚቀጥለው የጥሬ ገንዘብ ጉዞዎ ሹፌር ይሰበሰባል';
+
+  @override
+  String kCityToCityOwedOtherwise(String ways) {
+    return 'አለበለዚያ $ways።';
+  }
+
+  @override
+  String kCityToCityOwedOr(String first, String second) {
+    return '$first፣ ወይም $second';
+  }
+
+  @override
+  String get kCityToCityOwedBlock =>
+      'ከተከፈለ በኋላ አዲስ የCity to City ጉዞዎችን መያዝ ይቻላል።';
+
+  @override
+  String get kDelPageRetention1 =>
+      'መለያዎ ሲሰረዝ ወዲያውኑ ይዘጋል እና ይደበቃል፦ ከሁሉም መሣሪያዎች ይወጣሉ፣ ማንም ወደ እሱ መግባት ወይም በስልክ ቁጥርዎ ሊያገኘው አይችልም፣ ክፍት የጉዞ ጥያቄዎች እና መጪ ቦታ ማስያዣዎች ይሰረዛሉ፣ ቁጥርዎም ለአዲስ መለያ መጠቀም ይቻላል።';
+
+  @override
+  String kDelPageRetention2(String days) {
+    return 'ከዚያ የተዘጋውን መለያ ለ$days እናቆያለን። በዚያ ጊዜ ውስጥ ጉዞዎችዎን፣ ደረሰኞችዎን እና ክፍያዎችዎን፣ የGET.wallet፣ GET.credit እና GET.coin መዝገቦችዎን፣ የደህንነት ሪፖርቶችን እና የድጋፍ ውይይቶችን ከተያያዙት የግል ዝርዝሮች ጋር እናቆያለን።';
+  }
+
+  @override
+  String get kDelPageRetention3 =>
+      'የምናቆያቸው ሕጉ የግብር እና የፋይናንስ መዝገቦችን እንድናቆይ ስለሚያስገድደን፣ የደህንነት ሪፖርቶችን እና ማጭበርበርን መመርመር ስላለብን፣ እንዲሁም ስለ ጉዞዎች እና ክፍያዎች የሚነሱ አለመግባባቶችን ለመፍታት ነው።';
+
+  @override
+  String kDelPageRetention4(String days) {
+    return 'ከ$days በኋላ የግል ዝርዝሮችዎ ከመለያዎ ይጠፋሉ። ከዚያ የጉዞ እና የክፍያ መዝገቦች የሚቆዩት ያለ ስምዎ እና ስልክ ቁጥርዎ ብቻ ነው። በድጋፍ መዝገቦች እና በምትኬዎች ውስጥ ያሉ ቅጂዎች በደህንነት ይቀመጣሉ፣ ለሌላ ነገርም አይውሉም።';
+  }
+
+  @override
+  String get kDelPageOneDay => '1 ቀን';
+
+  @override
+  String kDelPageDays(int count) {
+    return '$count ቀናት';
+  }
+
+  @override
+  String get kDelPageSignInStep1 => 'የሞባይል ቁጥርዎን ያስገቡ እና ኮድ ይላኩልኝ የሚለውን ይንኩ።';
+
+  @override
+  String get kDelPageSignInStep2 =>
+      'በመልእክት የምንልክልዎትን ባለ 6 አሃዝ ኮድ ያስገቡ። ይህ ያስገባዎታል።';
+
+  @override
+  String get kDelPageSignInStep3 =>
+      'ምን እንደሚሆን ያንብቡ፣ ከዚያ መለያዬን ሰርዝ የሚለውን ይንኩ። ወዲያውኑ ይሰረዛል።';
+
+  @override
+  String get kDelPagePhoneStep1 =>
+      'የመለያዎን የሞባይል ቁጥር ያስገቡ እና ኮድ ይላኩልኝ የሚለውን ይንኩ።';
+
+  @override
+  String kDelPagePhoneStep2(int minutes) {
+    return 'በመልእክት የምንልክልዎትን ባለ 6 አሃዝ ኮድ ያስገቡ (ለ$minutes ደቂቃዎች ያገለግላል)።';
+  }
+
+  @override
+  String get kDelPagePhoneStepNow => 'መለያዎ ወዲያውኑ ይሰረዛል።';
+
+  @override
+  String kDelPagePhoneStepLater(String days) {
+    return 'ከሁሉም መሣሪያዎች እናስወጣዎታለን እና መለያዎን ከ$days በኋላ እንሰርዛለን። ሐሳብዎን ከቀየሩ፣ ከዚያ በፊት እንደገና ወደ GET.ride ይግቡ።';
+  }
+
+  @override
+  String get kDelPageDeleted1 => 'ከሁሉም መሣሪያዎች ይወጣሉ፣ ወደዚህ መለያ ዳግም መግባትም አይችሉም።';
+
+  @override
+  String get kDelPageDeleted2 =>
+      'ስልክ ቁጥርዎ ነፃ ይሆናል። በእሱ ዳግም መመዝገብ አዲስ መለያ ይፈጥራል።';
+
+  @override
+  String get kDelPageDeleted3 =>
+      'አሁንም ሹፌር የሚፈልግ የጉዞ ጥያቄ እና መጪ የታቀዱ ጉዞዎችዎ ያለ ክፍያ ይሰረዛሉ።';
+
+  @override
+  String get kDelPageDeleted4 =>
+      'ሹፌሮች፦ ከካርታው ይወገዳሉ፣ የአጋር መገለጫዎ ይዘጋል፣ የተቀበሏቸው ቦታ ማስያዣዎችም ወደ ሌላ ሹፌር ይሄዳሉ።';
+
+  @override
+  String get kDelPageDeleted5 => 'የመሣሪያዎችዎ የማሳወቂያ ቶከኖች ይወገዳሉ።';
+
+  @override
+  String get kDelPageWiped1 =>
+      'ስምዎ፣ ኢሜይልዎ፣ የመታወቂያ ቁጥርዎ፣ አድራሻዎ፣ የትውልድ ቀንዎ፣ ጾታዎ እና ዜግነትዎ።';
+
+  @override
+  String get kDelPageWiped2 => 'የመገለጫ ፎቶዎ፣ የመታወቂያ ፎቶዎችዎ እና PIN።';
+
+  @override
+  String get kDelPageWiped3 =>
+      'የአጋር ሰነዶች (መንጃ ፈቃድ፣ ፈቃዶች፣ ኢንሹራንስ፣ የተሽከርካሪ ሰነዶች) እና ፋይሎቻቸው።';
+
+  @override
+  String get kDelPageWiped4 =>
+      'የአደጋ ጊዜ ዕውቂያዎች፣ የተቀመጡ ቦታዎች፣ ተወዳጅ ሹፌሮች፣ የግል QR ኮዶች እና ማሳወቂያዎች።';
+
+  @override
+  String get kDelPageWiped5 => 'የአካባቢ ታሪክዎ እና የVoiceProtection ቅጂዎች።';
+
+  @override
+  String get kDelPageWiped6 =>
+      'በቀደሙ ጉዞዎች እና የደህንነት ሪፖርቶች ላይ ያሉ ስምዎ እና ቁጥርዎ። ከዚያ \"የተሰረዘ ተጠቃሚ\" ተብሎ ይታያል።';
+
+  @override
+  String get kDelPageKept1 =>
+      'ጉዞዎች እና ደረሰኞች (ሰዓት፣ ቦታዎች፣ ዋጋ) እና ክፍያዎች፦ የግብር እና የፋይናንስ መዝገብ አያያዝ ሕግ ይጠይቃቸዋል። ስምዎ እና ቁጥርዎ ይወገዳሉ።';
+
+  @override
+  String get kDelPageKept2 =>
+      'የGET.wallet፣ GET.credit እና GET.coin መዝገብ፣ እና አጋር አሁንም ያለበት ማንኛውም ዕዳ፦ በተመሳሳይ ምክንያት። ሲሰርዙ ቀሪ ሂሳቦች ይታገዳሉ፣ ስለዚህ መጀመሪያ ይጠቀሙባቸው ወይም ያወራርዷቸው።';
+
+  @override
+  String get kDelPageKept3 =>
+      'ደረጃዎች እና የድጋፍ ውይይቶች፣ ያለ ስምዎ፦ አለመግባባቶችን ለመፍታት እና ተሳፋሪዎችን እና ሹፌሮችን ደህንነታቸውን ለመጠበቅ።';
+
+  @override
+  String get kDelPageKept4 =>
+      'መለያው እንደተሰረዘ እና መቼ እንደሆነ የሚያሳይ መዝገብ፦ የጠየቁትን እንደፈጸምን ለማሳየት።';
+
+  @override
+  String get kDelPageDeletedTitle => 'ወዲያውኑ የሚሰረዘው';
+
+  @override
+  String get kDelPageDeletedIntro => 'መለያዎ ሲሰረዝ፦';
+
+  @override
+  String kDelPageWipedTitle(String days) {
+    return 'ከ$days በኋላ የሚጠፋው';
+  }
+
+  @override
+  String kDelPageWipedIntro(String days) {
+    return 'እስከዚያ ድረስ የተሰረዘው መለያ ታግዶ ይቆያል፣ ይህም አለመግባባቶችን ለመመለስ እና ከጠየቁ ታሪክዎን ወደ አዲስ መለያ ለማዛወር ነው። ከ$days በኋላ ቡድናችን የሚያጠፋው፦';
+  }
+
+  @override
+  String get kDelPageKeptTitle => 'የምናቆየው እና ለምን';
+
+  @override
+  String get kDelPageHowLongTitle => 'ለምን ያህል ጊዜ';
+
+  @override
+  String kDelPageHowLongPhone(String wait) {
+    return 'በስልክ የቀረበ ጥያቄ፦ $wait።';
+  }
+
+  @override
+  String get kDelPageNoWaiting => 'መጠበቅ የለም';
+
+  @override
+  String kDelPageToChangeMind(String days) {
+    return 'ሐሳብዎን ለመቀየር $days';
+  }
+
+  @override
+  String kDelPageHowLongFrozen(String days) {
+    return 'የተሰረዘው መለያ፣ ታግዶ፦ $days፣ ከዚያ የግል ዝርዝሮች ይጠፋሉ።';
+  }
+
+  @override
+  String get kDelPageHowLongLocation => 'የአካባቢ ታሪክ፦ ቢበዛ 90 ቀናት፣ ቢሰረዝም ባይሰረዝም።';
+
+  @override
+  String get kDelPageHowLongNotifications => 'ማሳወቂያዎች፦ ቢበዛ 90 ቀናት።';
+
+  @override
+  String kDelPageHowLongFinancial(String period) {
+    return 'ማንነት የተወገደላቸው ጉዞዎች፣ ክፍያዎች እና የዋሌት መዝገብ፦ $period።';
+  }
+
+  @override
+  String kDelPageHowLongSupport(String period) {
+    return 'የድጋፍ ውይይቶች እና የጥሪ መዝገቦች፦ $period።';
+  }
+
+  @override
+  String kDelPageHowLongBackups(String period) {
+    return 'የምትኬ ቅጂዎች፦ $period። መለያውን ለመመለስ አይውሉም።';
+  }
+
+  @override
+  String get kDelPageFinancialPeriod => 'ያለ ማብቂያ ቀን፣ ያለ ስምዎ እና ስልክ ቁጥርዎ ይቀመጣሉ';
+
+  @override
+  String get kDelPageNoEndDate => 'ያለ ማብቂያ ቀን ይቀመጣሉ';
+
+  @override
+  String get kDelPageWrongCode =>
+      'ያ ኮድ የተሳሳተ ነው ወይም ጊዜው አልፎበታል። ያረጋግጡ፣ ወይም አዲስ ይጠይቁ።';
+
+  @override
+  String get kDelPageSendFailed => 'ጥያቄዎን መላክ አልተቻለም። እባክዎ እንደገና ይሞክሩ።';
+
+  @override
+  String kDelPageCodeSent(String phone) {
+    return '$phone የGET.ride መለያ ካለው፣ ባለ 6 አሃዝ ኮድ በመልእክት ልከንለታል። ከአንድ ደቂቃ በኋላ መልእክት አልደረሰም? ቁጥሩን ያረጋግጡ፣ ወይም አዲስ ኮድ ይጠይቁ።';
+  }
+
+  @override
+  String kRemoteActionTapToConfirm(String prompt) {
+    return '$prompt። ለማረጋገጥ ይንኩ';
+  }
+
+  @override
+  String get kRemoteActionConfirm => 'አረጋግጥ';
+
+  @override
+  String get kSavedPlaceHome => 'ቤት';
+
+  @override
+  String get kSavedPlaceWork => 'ሥራ';
 }

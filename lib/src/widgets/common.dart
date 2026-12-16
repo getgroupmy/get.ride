@@ -13,6 +13,7 @@ import '../core/store_review.dart' show isStoreReviewRefusal, storeReviewRefusal
 import 'app_notice.dart';
 import 'loading_skeleton.dart';
 import 'page_style_host.dart';
+import '../l10n/l10n.dart';
 
 /// Centres content and caps its width so forms and lists read well on
 /// desktop and web as well as phones.
@@ -134,7 +135,7 @@ class CodeField extends StatelessWidget {
           labelText: label,
           errorText: errorText,
           errorMaxLines: 2,
-          hintText: obscure ? '•' * length : '$length-digit code',
+          hintText: obscure ? '•' * length : context.t.wCommonDigitCode('$length'),
           hintStyle: obscure
               ? t.textTheme.headlineMedium?.copyWith(letterSpacing: 12, color: t.colorScheme.outline)
               : t.textTheme.titleMedium?.copyWith(color: t.colorScheme.outline),
@@ -150,14 +151,14 @@ class CodeField extends StatelessWidget {
 
 /// Human-readable message for an exception from Supabase or elsewhere.
 /// No network: the same words wherever it happens.
-const noConnectionMessage = "Couldn't reach GET.ride. Check your connection and try again.";
+String get noConnectionMessage => appText.wCommonNoConnection;
 
 /// The server didn't answer in time.
-const timedOutMessage = 'GET.ride took too long to answer. Try again in a moment.';
+String get timedOutMessage => appText.wCommonTimedOut;
 
 /// A fault in the app itself (a type error, an unreadable reply): nothing
 /// the user can act on, so a plain line; the detail stays under "Show details".
-const genericErrorMessage = 'Something went wrong. Try again.';
+String get genericErrorMessage => appText.wCommonGenericError;
 
 bool _isNoConnection(Object e) {
   final s = '$e';
@@ -186,7 +187,7 @@ String? authServerAnswerText(Object e) {
 }
 
 /// The server answered with an error that names nothing more.
-const serverErrorMessage = 'GET.ride answered with an error. Try again in a moment.';
+String get serverErrorMessage => appText.wCommonServerError;
 
 /// The `msg` / `message` / `error_description` of an Auth error body, when
 /// [body] is one; null for anything else (an HTML page, empty).
@@ -222,7 +223,7 @@ String _errorText(Object e) => switch (e) {
       _ when isStoreReviewRefusal(e) => storeReviewRefusal,
       AuthException(:final message) => message,
       // Two registrations at the same moment: the index (0303), not the trigger.
-      _ when isIdNumberTaken(e) => idNumberTakenMessage,
+      _ when isIdNumberTaken(e) => appText.wCommonIdNumberTakenMessage,
       // A database refusal named by code (GET_CREDIT_TOO_LOW) says it in its hint.
       PostgrestException(:final message, :final hint)
           when RegExp(r'^[A-Z][A-Z0-9_]+$').hasMatch(message) && (hint ?? '').trim().isNotEmpty =>
@@ -236,10 +237,13 @@ String _errorText(Object e) => switch (e) {
 
 // ---- ID number already registered (0303, docs/KIV.md M8) -------------------
 
-/// The title of [showIdNumberTaken].
+/// The title of [showIdNumberTaken], in English (the screen shows
+/// [AppLocalizations.wCommonIdNumberTakenTitle]).
 const idNumberTakenTitle = 'This ID number is already registered';
 
-/// What [showIdNumberTaken] says; the server's hint for ID_NUMBER_TAKEN.
+/// What [showIdNumberTaken] says, in English (the screen shows
+/// [AppLocalizations.wCommonIdNumberTakenMessage]); the server's hint for
+/// ID_NUMBER_TAKEN.
 const idNumberTakenMessage =
     "Another GET.ride account uses this ID number. Sign in to that account, or contact support if it isn't yours.\n\n"
     'ID numbers are compared on letters and digits only: 900101-14-5678 and 900101145678 are the same.';
@@ -263,12 +267,12 @@ Future<void> showIdNumberTaken(BuildContext context) {
     id: 'notice.id-taken',
     key: const ValueKey('id-taken'),
     context: context,
-    title: idNumberTakenTitle,
-    message: idNumberTakenMessage,
+    title: context.t.wCommonIdNumberTakenTitle,
+    message: context.t.wCommonIdNumberTakenMessage,
     kind: NoticeKind.error,
-    actionLabel: support ? 'Contact support' : null,
+    actionLabel: support ? context.t.wCommonContactSupport : null,
     onAction: support ? () => router.push('/account/support') : null,
-    closeLabel: 'OK',
+    closeLabel: context.t.wCommonOk,
   );
 }
 
@@ -298,7 +302,7 @@ Future<void> showNotice(BuildContext context, {String? title, required String me
     title: title == null ? null : Text(title),
     content: Text(message),
     actions: [
-      FilledButton(key: const ValueKey('notice-ok'), onPressed: () => Navigator.pop(c), child: const Text('OK')),
+      FilledButton(key: const ValueKey('notice-ok'), onPressed: () => Navigator.pop(c), child: Text(c.t.wCommonOk)),
     ],
   ),
 );
@@ -315,8 +319,8 @@ Future<void> showErrorNotice(BuildContext context, Object e, {String? title}) as
 /// Booking a ride is locked while the driver is online.
 Future<void> showGoOfflineToBook(BuildContext context) => showNotice(
   context,
-  title: "You're online",
-  message: 'Go offline to book a ride.',
+  title: context.t.wCommonYoureOnline,
+  message: context.t.wCommonGoOfflineToBook,
 );
 
 /// Loading / error / data switch for a Riverpod [AsyncValue].
@@ -339,10 +343,10 @@ class AsyncView<T> extends StatelessWidget {
         loading: () => const LoadingSkeletonPage(),
         error: (e, _) => EmptyState(
           icon: Icons.cloud_off,
-          title: errorTitle ?? 'Something went wrong',
+          title: errorTitle ?? context.t.wCommonSomethingWentWrong,
           message: errorTitle == null ? errorText(e) : null,
           details: errorDetails(e),
-          action: onRetry == null ? null : TextButton(onPressed: onRetry, child: const Text('Retry')),
+          action: onRetry == null ? null : TextButton(onPressed: onRetry, child: Text(context.t.wCommonRetry)),
         ),
       );
 }
@@ -400,7 +404,7 @@ class _ErrorDetailsState extends State<_ErrorDetails> {
       TextButton(
         key: const ValueKey('error-details'),
         onPressed: () => setState(() => _open = !_open),
-        child: Text(_open ? 'Hide details' : 'Show details'),
+        child: Text(_open ? context.t.wCommonHideDetails : context.t.wCommonShowDetails),
       ),
       if (_open)
         SelectableText(

@@ -25,6 +25,7 @@ import '../../widgets/map_credit.dart';
 import '../../widgets/map_tiles.dart';
 import '../../widgets/map_type_button.dart';
 import '../../widgets/page_style_host.dart';
+import '../../l10n/l10n.dart';
 
 /// Where the phone is now, for "Use my location" (a fake in tests).
 final pickerPositionProvider = Provider<Future<LatLng?> Function()>((_) => currentPosition);
@@ -69,10 +70,10 @@ class MapPlacePicker extends ConsumerStatefulWidget {
   static const settle = Duration(milliseconds: 350);
 
   /// Under Done while the spot is being named.
-  static const findingCaption = 'Finding address…';
+  static String get findingCaption => appText.mMapPlacePickerFinding;
 
   /// When no fix can be had for "Use my location".
-  static const noFixMessage = "Can't find your location. Turn location on and try again.";
+  static String get noFixMessage => appText.mMapPlacePickerNoFix;
 
   @override
   ConsumerState<MapPlacePicker> createState() => _MapPlacePickerState();
@@ -374,7 +375,7 @@ class _MapPlacePickerState extends ConsumerState<MapPlacePicker> {
                 elevation: 3,
                 child: IconButton(
                   key: const ValueKey('map-picker-back'),
-                  tooltip: 'Back',
+                  tooltip: context.t.mMapPlacePickerBack,
                   icon: const Icon(Icons.arrow_back),
                   onPressed: () => Navigator.pop(context),
                 ),
@@ -410,7 +411,7 @@ class _MapPlacePickerState extends ConsumerState<MapPlacePicker> {
                   // after closing it, or picks a different entrance.
                   if (gated != null) ...[
                     _EntranceBar(
-                      name: gated.name.isEmpty ? 'This place' : gated.name,
+                      name: gated.name.isEmpty ? context.t.mMapPlacePickerThisPlace : gated.name,
                       onTap: _choosing ? null : () => _openGateSheet(gated),
                     ),
                     const SizedBox(height: 8),
@@ -418,7 +419,7 @@ class _MapPlacePickerState extends ConsumerState<MapPlacePicker> {
                   FilledButton(
                     key: const ValueKey('map-picker-done'),
                     onPressed: ready && !mustGate ? () => Navigator.pop(context, _place) : null,
-                    child: Text(mustGate ? 'Choose an entrance' : 'Done', style: const TextStyle(fontSize: 18)),
+                    child: Text(mustGate ? context.t.mMapPlacePickerChooseEntrance : context.t.mMapPlacePickerDone, style: const TextStyle(fontSize: 18)),
                   ),
                   // Why Done is dimmed; the line is always there so Done
                   // does not jump.
@@ -470,7 +471,7 @@ class _MyLocationButton extends StatelessWidget {
     final ink = dark ? Colors.white : const Color(0xFF111111);
     return Semantics(
       button: true,
-      label: 'Use my location',
+      label: context.t.mMapPlacePickerUseMyLocation,
       excludeSemantics: true,
       child: Material(
         key: const ValueKey('map-picker-my-location'),
@@ -498,7 +499,7 @@ class _MyLocationButton extends StatelessWidget {
                         : Icon(Icons.near_me_outlined, size: 20, color: ink),
                   ),
                   const SizedBox(width: 8),
-                  Text('Use my location', style: TextStyle(color: ink, fontSize: 14, fontWeight: FontWeight.w600)),
+                  Text(context.t.mMapPlacePickerUseMyLocation, style: TextStyle(color: ink, fontSize: 14, fontWeight: FontWeight.w600)),
                 ],
               ),
             ),
@@ -662,7 +663,7 @@ class _EntranceBar extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(name, style: t.textTheme.titleMedium, maxLines: 1, overflow: TextOverflow.ellipsis),
-                    Text('Choose an entrance', style: t.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
+                    Text(context.t.mMapPlacePickerChooseEntrance, style: t.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
                   ],
                 ),
               ),

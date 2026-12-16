@@ -6,6 +6,7 @@ library;
 import 'ride_assistance.dart';
 import 'ride_bidding.dart';
 import 'ride_pets.dart';
+import '../l10n/l10n.dart' show appText;
 
 /// Admin → Display Settings offsets for the confirm screen's floating parts
 /// (Expo `rc*`, `discountBar*`), in logical pixels, and whether the promo
@@ -110,9 +111,12 @@ class ConfirmLayout {
 String confirmDuration(double? minutes) {
   if (minutes == null || !minutes.isFinite || minutes <= 0) return '';
   final m = minutes.round().clamp(1, 1 << 30);
-  if (m < 60) return '~$m min';
+  if (m < 60) return appText.kRideConfirmDurationMin('$m');
   final h = m ~/ 60, rest = m % 60;
-  return '~$h hr${h > 1 ? 's' : ''}${rest > 0 ? ', $rest min' : ''}';
+  if (rest > 0) {
+    return h > 1 ? appText.kRideConfirmDurationHoursMin('$h', '$rest') : appText.kRideConfirmDurationHourMin('$h', '$rest');
+  }
+  return h > 1 ? appText.kRideConfirmDurationHours('$h') : appText.kRideConfirmDurationHour('$h');
 }
 
 /// "Auto-accept offer of RM x": a driver's offer at or under the fare the

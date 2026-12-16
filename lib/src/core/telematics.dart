@@ -8,6 +8,7 @@ import 'dart:math' as math;
 
 import 'package:latlong2/latlong.dart';
 
+import '../l10n/l10n.dart' show appText;
 import 'driver_earnings.dart' show csvField;
 import 'partner_statement.dart' show malaysiaDate, malaysiaMidnight, statementWeekStart;
 
@@ -99,8 +100,15 @@ TelematicsRange telematicsRange(TelematicsPeriod period, DateTime now, {DateTime
   );
 }
 
-const _weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-const _months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+List<String> get _weekdays => [
+  appText.kTelematicsMon, appText.kTelematicsTue, appText.kTelematicsWed, appText.kTelematicsThu,
+  appText.kTelematicsFri, appText.kTelematicsSat, appText.kTelematicsSun,
+];
+List<String> get _months => [
+  appText.kTelematicsJan, appText.kTelematicsFeb, appText.kTelematicsMar, appText.kTelematicsApr,
+  appText.kTelematicsMay, appText.kTelematicsJun, appText.kTelematicsJul, appText.kTelematicsAug,
+  appText.kTelematicsSep, appText.kTelematicsOct, appText.kTelematicsNov, appText.kTelematicsDec,
+];
 
 String _two(int n) => n.toString().padLeft(2, '0');
 
@@ -119,7 +127,7 @@ String telematicsBucketLabel(DateTime start, TelematicsBucket bucket, {required 
 String telematicsBucketTitle(DateTime start, TelematicsBucket bucket) => switch (bucket) {
   TelematicsBucket.hour => '${_two(start.hour)}:00',
   TelematicsBucket.day => '${_weekdays[start.weekday - 1]} ${start.day} ${_months[start.month - 1]}',
-  TelematicsBucket.week => 'Week of ${start.day} ${_months[start.month - 1]}',
+  TelematicsBucket.week => appText.kTelematicsWeekOf('${start.day} ${_months[start.month - 1]}'),
   TelematicsBucket.month => '${_months[start.month - 1]} ${start.year}',
 };
 
@@ -137,14 +145,14 @@ List<int> telematicsLabelledBars(int count, int fit) {
 String tripKindLabel(String kind) {
   if (kind.startsWith('service:')) {
     final s = kind.substring(8).trim();
-    return s.isEmpty ? 'Ride' : s;
+    return s.isEmpty ? appText.kTelematicsRide : s;
   }
   return switch (kind) {
-    'meter' => 'Taxi (meter)',
-    'stand' => 'Stand order',
-    'airport' => 'Airport queue',
-    'scheduled' => 'Scheduled',
-    'call_centre' => 'Call centre',
+    'meter' => appText.kTelematicsTaxiMeter,
+    'stand' => appText.kTelematicsStandOrder,
+    'airport' => appText.kTelematicsAirportQueue,
+    'scheduled' => appText.kTelematicsScheduled,
+    'call_centre' => appText.kTelematicsCallCentre,
     'my_ride' => 'My Ride / GET.now',
     _ => kind,
   };
@@ -383,15 +391,15 @@ class TelematicsListRow {
 
   /// "Ahmad (D-1042)"; "Driver not recorded" without one.
   String get driverLabel {
-    final name = driverName ?? 'Driver';
-    if (driverId == null) return 'Driver not recorded';
+    final name = driverName ?? appText.kTelematicsDriver;
+    if (driverId == null) return appText.kTelematicsDriverNotRecorded;
     return driverCode == null ? name : '$name ($driverCode)';
   }
 
   /// "WXY 1234 · Perodua Bezza"; "Vehicle not recorded" without one.
   String get vehicleLabel {
-    if (vehicleId == null) return 'Vehicle not recorded';
-    return [plate ?? 'No plate', ?vehicle].join(' · ');
+    if (vehicleId == null) return appText.kTelematicsVehicleNotRecorded;
+    return [plate ?? appText.kTelematicsNoPlate, ?vehicle].join(' · ');
   }
 
   /// This row's key for a picker: the driver, the vehicle or both.

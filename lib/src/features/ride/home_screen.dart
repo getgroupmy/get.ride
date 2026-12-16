@@ -1373,8 +1373,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
         context: context,
         builder: (c) => AlertDialog(
           key: const ValueKey('traffic-unavailable'),
-          title: const Text(trafficUnavailableTitle),
-          content: const Text(trafficUnavailableMessage),
+          title: Text(trafficUnavailableTitle),
+          content: Text(trafficUnavailableMessage),
           actions: [TextButton(onPressed: () => Navigator.pop(c), child: Text(c.t.homeOk))],
         ),
       ));
@@ -5076,7 +5076,7 @@ class _BookingPanel extends StatelessWidget {
 }
 
 /// What the AI mark on the route line means, on tap and to screen readers.
-final routeAiExplainer = EstimateSource.ai.explainer;
+String get routeAiExplainer => EstimateSource.ai.explainer;
 
 /// The distance and time the fares are priced on. When they came from the
 /// Fare AI service (`ai-route-proxy`) a chip says where from: Waze (live

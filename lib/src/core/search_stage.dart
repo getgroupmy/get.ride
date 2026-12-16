@@ -4,26 +4,27 @@
 import 'dart:math' as math;
 
 import 'ride_bidding.dart';
+import '../l10n/l10n.dart' show appText;
 
 /// One line of the searching headline.
 typedef SearchStage = ({String id, String title, String subtitle});
 
 /// The stages inDrive cycles through while a request is out. The first one
 /// carries the "All drivers verified" shield.
-const searchStages = <SearchStage>[
-  (id: 'searching', title: 'Searching for drivers', subtitle: 'All drivers verified'),
-  (id: 'offering', title: 'Offering your fare', subtitle: 'Drivers nearby can see your price'),
-  (id: 'waiting', title: 'Waiting for responses', subtitle: 'You choose your driver'),
-  (id: 'further', title: 'Searching further', subtitle: 'Expanding search area'),
+List<SearchStage> get searchStages => <SearchStage>[
+  (id: 'searching', title: appText.kSearchStageSearchingTitle, subtitle: appText.kSearchStageSearchingSubtitle),
+  (id: 'offering', title: appText.kSearchStageOfferingTitle, subtitle: appText.kSearchStageOfferingSubtitle),
+  (id: 'waiting', title: appText.kSearchStageWaitingTitle, subtitle: appText.kSearchStageWaitingSubtitle),
+  (id: 'further', title: appText.kSearchStageFurtherTitle, subtitle: appText.kSearchStageFurtherSubtitle),
 ];
 
 /// The stages of a fixed-fare request (bidding off for its region or
 /// service): nothing about prices, offers or choosing a driver, since
 /// drivers can only take it at its fare.
-const fixedFareSearchStages = <SearchStage>[
-  (id: 'searching', title: 'Searching for drivers', subtitle: 'All drivers verified'),
-  (id: 'sending', title: 'Sending your request', subtitle: 'Drivers nearby can see your ride'),
-  (id: 'further', title: 'Searching further', subtitle: 'Expanding search area'),
+List<SearchStage> get fixedFareSearchStages => <SearchStage>[
+  (id: 'searching', title: appText.kSearchStageSearchingTitle, subtitle: appText.kSearchStageSearchingSubtitle),
+  (id: 'sending', title: appText.kSearchStageSendingTitle, subtitle: appText.kSearchStageSendingSubtitle),
+  (id: 'further', title: appText.kSearchStageFurtherTitle, subtitle: appText.kSearchStageFurtherSubtitle),
 ];
 
 /// How long each stage stays up before the next.

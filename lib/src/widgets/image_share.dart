@@ -15,6 +15,7 @@ import '../platform/web_download.dart';
 import '../platform/web_share.dart';
 import 'busy.dart';
 import 'common.dart';
+import '../l10n/l10n.dart';
 
 /// A PNG the app drew, ready for the share sheet or a save.
 class ShareableImage {
@@ -42,7 +43,7 @@ Rect? shareOriginOf(BuildContext context) {
 }
 
 /// Said when sharing fell back to the clipboard.
-const copiedForSharing = 'Copied — paste it anywhere';
+String get copiedForSharing => appText.wImageShareCopiedForSharing;
 
 /// Opens the system share sheet with plain text; on a platform without
 /// one (a browser with no Web Share) the text goes on the clipboard and the
@@ -90,11 +91,11 @@ final imageSharerProvider = Provider<Future<bool> Function(ShareableImage image)
 final fileSharingAvailableProvider = Provider<bool>((ref) => canShareFiles());
 
 /// Said when the picture could not be drawn (nothing on screen to take).
-const imageNotReadyMessage = "Couldn't make the image. Please try again.";
+String get imageNotReadyMessage => appText.wImageShareNotReady;
 
 /// Said when Share copied the text instead of sharing the image, because
 /// this browser can't share files at all.
-const copiedForPasting = 'Copied. Paste it in WhatsApp or any app.';
+String get copiedForPasting => appText.wImageShareCopiedForPasting;
 
 /// Saves an image: the browser downloads it, a computer writes it to its
 /// Downloads folder, and a phone (no gallery plugin in this build) opens the
@@ -204,8 +205,8 @@ class ShareSaveImageButtons extends ConsumerWidget {
     required this.image,
     required this.keyPrefix,
     this.enabled = true,
-    this.shareLabel = 'Share',
-    this.saveLabel = 'Save image',
+    this.shareLabel,
+    this.saveLabel,
     this.copyInstead,
   });
 
@@ -218,8 +219,11 @@ class ShareSaveImageButtons extends ConsumerWidget {
   final Future<ShareableImage?> Function(Rect? origin) image;
   final String keyPrefix;
   final bool enabled;
-  final String shareLabel;
-  final String saveLabel;
+  /// "Share" when null.
+  final String? shareLabel;
+
+  /// "Save image" when null.
+  final String? saveLabel;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -244,7 +248,7 @@ class ShareSaveImageButtons extends ConsumerWidget {
                         await Clipboard.setData(ClipboardData(text: copy));
                         if (context.mounted) showInfo(context, copiedForPasting);
                       } catch (_) {
-                        if (context.mounted) showInfo(context, "Couldn't copy it. Please try again.");
+                        if (context.mounted) showInfo(context, context.t.wImageShareCouldNotCopy);
                       }
                       return;
                     }
@@ -256,13 +260,13 @@ class ShareSaveImageButtons extends ConsumerWidget {
                       }
                       final copied = await ref.read(imageSharerProvider)(img);
                       if (copied && context.mounted) {
-                        showInfo(context, img.text == null ? 'Saved the image' : 'Saved the image. $copiedForSharing');
+                        showInfo(context, img.text == null ? context.t.wImageShareSaved : context.t.wImageShareSavedAnd(copiedForSharing));
                       }
                     } catch (_) {
-                      if (context.mounted) showInfo(context, "Couldn't share the image. Please try again.");
+                      if (context.mounted) showInfo(context, context.t.wImageShareCouldNotShare);
                     }
                   },
-            child: Text(shareLabel),
+            child: Text(shareLabel ?? context.t.wImageShareShare),
           ),
         ),
         Builder(
@@ -286,7 +290,7 @@ class ShareSaveImageButtons extends ConsumerWidget {
                     final message = imageSaveMessage(result);
                     if (message != null && context.mounted) showInfo(context, message);
                   },
-            child: Text(kIsWeb ? 'Download' : saveLabel),
+            child: Text(kIsWeb ? context.t.wImageShareDownload : saveLabel ?? context.t.wImageShareSaveImage),
           ),
         ),
       ],

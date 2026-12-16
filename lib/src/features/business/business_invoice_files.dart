@@ -27,7 +27,7 @@ String _latin1(String s) => s
     .replaceAll(RegExp(r'[^\x20-\x7e\xa0-\xff]'), '?');
 
 /// [f] as a PDF. [logo] is the app's icon; [today] dates the status.
-Future<Uint8List> buildBusinessInvoicePdf(BusinessInvoiceFile f, {Uint8List? logo, DateTime? today}) {
+Future<Uint8List> buildBusinessInvoicePdf(BusinessInvoiceFile f, {Uint8List? logo, DateTime? today}) => pdfInEnglish(() {
   final i = f.invoice;
   final wallet = i.terms == BusinessTerms.wallet;
   final doc = pw.Document(title: _latin1('${wallet ? 'Statement' : 'Invoice'} ${i.invoiceNo}'), author: 'GET.ride', creator: 'GET.ride');
@@ -125,7 +125,7 @@ Future<Uint8List> buildBusinessInvoicePdf(BusinessInvoiceFile f, {Uint8List? log
     ),
   );
   return doc.save();
-}
+});
 
 /// The invoice's PDF, shared or downloaded.
 Future<void> saveBusinessInvoicePdf(BuildContext context, WidgetRef ref, BusinessInvoice invoice) async {

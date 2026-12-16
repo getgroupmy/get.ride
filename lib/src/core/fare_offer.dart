@@ -9,6 +9,8 @@
 // Both must also stay inside that 70–400% band, which the buttons alone
 // would not on a short, cheap trip.
 
+import '../l10n/l10n.dart' show appText;
+
 const fareOfferStep = 5.0;
 const fareOfferMinAdjust = -10.0;
 const fareOfferMaxAdjust = 20.0;
@@ -32,10 +34,10 @@ double? stepFareAdjustment(double recommended, double adjust, double step) {
 
 /// Why [typed] can't be offered, or null when it can.
 String? fareOfferProblem(double? typed, double recommended, String Function(double) money) {
-  if (typed == null || typed <= 0) return 'Enter your fare';
+  if (typed == null || typed <= 0) return appText.kFareOfferEnterFare;
   final range = fareOfferRange(recommended);
-  if (typed < range.min) return 'Minimum fare is ${money(range.min)}';
-  if (typed > range.max) return 'Maximum fare is ${money(range.max)}';
+  if (typed < range.min) return appText.kFareOfferMinimum(money(range.min));
+  if (typed > range.max) return appText.kFareOfferMaximum(money(range.max));
   return null;
 }
 

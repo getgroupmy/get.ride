@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/scheduler.dart';
 
 import 'page_style_host.dart';
+import '../l10n/l10n.dart';
 
 /// How a notice reads: its icon and colour.
 enum NoticeKind { info, success, error }
@@ -161,7 +162,7 @@ class _NoticeDialogState extends State<NoticeDialog> with SingleTickerProviderSt
         Expanded(child: Icon(icon, color: color)),
         IconButton(
           key: const ValueKey('notice-close'),
-          tooltip: 'Close',
+          tooltip: context.t.wAppNoticeClose,
           visualDensity: VisualDensity.compact,
           icon: const Icon(Icons.close),
           onPressed: () => Navigator.pop(context),
@@ -180,7 +181,7 @@ class _NoticeDialogState extends State<NoticeDialog> with SingleTickerProviderSt
               value: left.value,
               minHeight: 3,
               borderRadius: BorderRadius.circular(2),
-              semanticsLabel: 'Closes by itself',
+              semanticsLabel: context.t.wAppNoticeClosesByItself,
             ),
           ),
         ],
@@ -191,7 +192,7 @@ class _NoticeDialogState extends State<NoticeDialog> with SingleTickerProviderSt
         FilledButton(
           key: const ValueKey('notice-ok'),
           onPressed: () => Navigator.pop(context),
-          child: Text(widget.closeLabel ?? (action ? 'Close' : 'OK')),
+          child: Text(widget.closeLabel ?? (action ? context.t.wAppNoticeClose : context.t.wAppNoticeOk)),
         ),
       ],
     );

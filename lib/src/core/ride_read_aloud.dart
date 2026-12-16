@@ -2,24 +2,25 @@
 // the road while the passenger's "I'm at the gate" still gets through. What is
 // said, and which messages are said, is decided here. Pure.
 import 'ride_chat.dart';
+import '../l10n/l10n.dart' show appText;
 
 /// The longest message read in full; longer ones are cut at a word.
 const rideReadAloudMaxChars = 200;
 
 /// What is said for [m], sent by [sender] ("Aina", "Your passenger").
 String rideMessageSpeech(RideMessage m, String sender) {
-  final who = sender.trim().isEmpty ? 'Your passenger' : sender.trim();
+  final who = sender.trim().isEmpty ? appText.kRideReadAloudYourPassenger : sender.trim();
   switch (m.type) {
     case RideMessageType.location:
-      return '$who shared a location.';
+      return appText.kRideReadAloudSharedLocation(who);
     case RideMessageType.image:
-      return '$who sent a photo.';
+      return appText.kRideReadAloudSentPhoto(who);
     case RideMessageType.audio:
-      return '$who sent a voice note.';
+      return appText.kRideReadAloudSentVoiceNote(who);
     case RideMessageType.text:
     case RideMessageType.quick:
       final body = _clip((m.body ?? '').replaceAll(RegExp(r'\s+'), ' ').trim());
-      return body.isEmpty ? '$who sent a message.' : '$who says: $body';
+      return body.isEmpty ? appText.kRideReadAloudSentMessage(who) : appText.kRideReadAloudSays(who, body);
   }
 }
 

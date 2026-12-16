@@ -20,6 +20,7 @@ import '../../widgets/common.dart';
 import '../auth/passkey/passkey.dart' as pk;
 import '../auth/passkey_sign_in_button.dart';
 import '../../widgets/page_style_host.dart';
+import '../../l10n/l10n.dart';
 
 final _passkeysProvider = FutureProvider.autoDispose<List<Passkey>>(
   (ref) => ref.watch(authRepositoryProvider).passkeys(),
@@ -38,8 +39,8 @@ class PasskeysTile extends ConsumerWidget {
       child: ListTile(
         key: const ValueKey('passkeys'),
         leading: const Icon(Icons.fingerprint),
-        title: const Text('Passkeys'),
-        subtitle: const Text('Sign in with your face or fingerprint'),
+        title: Text(context.t.setPasskeysScreenTitle),
+        subtitle: Text(context.t.setPasskeysScreenTileSubtitle),
         trailing: const Icon(Icons.chevron_right),
         onTap: () => context.push('/account/settings/passkeys'),
       ),
@@ -62,12 +63,12 @@ class _PasskeysScreenState extends ConsumerState<PasskeysScreen> {
     if (!mounted) return;
     switch (result.outcome) {
       case pk.PasskeyOutcome.signedIn:
-        showInfo(context, 'Passkey saved. Next time, sign in with it.');
+        showInfo(context, context.t.setPasskeysScreenSaved);
         ref.invalidate(_passkeysProvider);
       case pk.PasskeyOutcome.cancelled:
         break;
       case pk.PasskeyOutcome.failed:
-        final m = result.message ?? 'The passkey could not be saved on this device.';
+        final m = result.message ?? context.t.setPasskeysScreenCouldNotSave;
         // The app isn't associated with the site yet: a plain note, not an error.
         if (pk.passkeyNotSetUpHere(m)) {
           setState(() => _note = m);
@@ -81,14 +82,15 @@ class _PasskeysScreenState extends ConsumerState<PasskeysScreen> {
     final ok = await showAppDialog<bool>(id: 'passkeys.remove',
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Remove this passkey?'),
+        title: Text(c.t.setPasskeysScreenRemoveTitle),
         content: Text(
-          '${p.friendlyName ?? 'This passkey'} will no longer sign in to your account. '
-          'You can still sign in with your number and PIN.',
+          p.friendlyName == null
+              ? c.t.setPasskeysScreenRemoveBodyThis
+              : c.t.setPasskeysScreenRemoveBody(p.friendlyName!),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
-          FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Remove')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(c.t.setPasskeysScreenCancel)),
+          FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(c.t.setPasskeysScreenRemove)),
         ],
       ),
     );
@@ -107,7 +109,7 @@ class _PasskeysScreenState extends ConsumerState<PasskeysScreen> {
     final muted = t.colorScheme.onSurfaceVariant;
     final fix = ref.watch(passkeyAddressFixProvider);
     return Scaffold(
-      appBar: AppBar(title: const Text('Passkeys')),
+      appBar: AppBar(title: Text(context.t.setPasskeysScreenTitle)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -117,8 +119,7 @@ class _PasskeysScreenState extends ConsumerState<PasskeysScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text(
-                  'A passkey lets you sign in with your face, fingerprint or screen lock instead of your number '
-                  'and PIN. It stays on your device (or your Apple or Google account) and only works for GET.ride.',
+                  context.t.setPasskeysScreenIntro,
                   style: t.textTheme.bodyMedium?.copyWith(color: muted),
                 ),
                 const SizedBox(height: 16),
@@ -137,7 +138,7 @@ class _PasskeysScreenState extends ConsumerState<PasskeysScreen> {
                             children: [
                               Icon(Icons.info_outline, color: muted),
                               const SizedBox(width: 12),
-                              const Expanded(child: Text(passkeyWrongAddressMessage)),
+                              Expanded(child: Text(passkeyWrongAddressMessage)),
                             ],
                           ),
                           const SizedBox(height: 12),
@@ -145,7 +146,7 @@ class _PasskeysScreenState extends ConsumerState<PasskeysScreen> {
                             key: const ValueKey('passkeys-open-www'),
                             onPressed: () => openPasskeyAddress(fix),
                             icon: const Icon(Icons.open_in_new),
-                            label: const Text('Open $passkeyHost'),
+                            label: Text(context.t.setPasskeysScreenOpenHost(passkeyHost)),
                           ),
                         ],
                       ),
@@ -164,10 +165,10 @@ class _PasskeysScreenState extends ConsumerState<PasskeysScreen> {
                   key: const ValueKey('passkeys-save'),
                   onPressed: _note == null && fix == null ? _save : null,
                   icon: const Icon(Icons.add),
-                  child: const Text('Save a passkey on this device'),
+                  child: Text(context.t.setPasskeysScreenSaveOnDevice),
                 ),
                 const SizedBox(height: 24),
-                Text('Saved passkeys', style: t.textTheme.titleSmall),
+                Text(context.t.setPasskeysScreenSavedList, style: t.textTheme.titleSmall),
                 const SizedBox(height: 4),
                 AsyncView(
                   value: ref.watch(_passkeysProvider),
@@ -175,7 +176,7 @@ class _PasskeysScreenState extends ConsumerState<PasskeysScreen> {
                   data: (list) => list.isEmpty
                       ? Padding(
                           padding: const EdgeInsets.symmetric(vertical: 12),
-                          child: Text('None yet.', style: t.textTheme.bodyMedium?.copyWith(color: muted)),
+                          child: Text(context.t.setPasskeysScreenNoneYet, style: t.textTheme.bodyMedium?.copyWith(color: muted)),
                         )
                       : Column(
                           children: [
@@ -184,13 +185,17 @@ class _PasskeysScreenState extends ConsumerState<PasskeysScreen> {
                                 child: ListTile(
                                   key: ValueKey('passkey-${p.id}'),
                                   leading: const Icon(Icons.key_outlined),
-                                  title: Text(p.friendlyName ?? 'Passkey'),
+                                  title: Text(p.friendlyName ?? context.t.setPasskeysScreenPasskey),
                                   subtitle: Text(
-                                    'Saved ${_when(p.createdAt)}'
-                                    '${p.lastUsedAt == null ? '' : ' · last used ${_when(p.lastUsedAt!)}'}',
+                                    p.lastUsedAt == null
+                                        ? context.t.setPasskeysScreenSavedOn(_when(p.createdAt))
+                                        : context.t.setPasskeysScreenSavedOnLastUsed(
+                                            _when(p.createdAt),
+                                            _when(p.lastUsedAt!),
+                                          ),
                                   ),
                                   trailing: IconButton(
-                                    tooltip: 'Remove',
+                                    tooltip: context.t.setPasskeysScreenRemove,
                                     icon: const Icon(Icons.delete_outline),
                                     onPressed: () => _remove(p),
                                   ),
@@ -240,10 +245,10 @@ Future<void> offerPasskeyOnce(BuildContext context, WidgetRef ref, String userId
             children: [
               Icon(Icons.fingerprint, size: 48, color: t.colorScheme.primary),
               const SizedBox(height: 12),
-              Text('Faster sign-in next time?', textAlign: TextAlign.center, style: t.textTheme.titleLarge),
+              Text(c.t.setPasskeysScreenOfferTitle, textAlign: TextAlign.center, style: t.textTheme.titleLarge),
               const SizedBox(height: 8),
               Text(
-                'Save a passkey and sign in with your face or fingerprint, without your number, PIN or SMS.',
+                c.t.setPasskeysScreenOfferBody,
                 textAlign: TextAlign.center,
                 style: t.textTheme.bodyMedium?.copyWith(color: t.colorScheme.onSurfaceVariant),
               ),
@@ -251,10 +256,10 @@ Future<void> offerPasskeyOnce(BuildContext context, WidgetRef ref, String userId
               FilledButton(
                 key: const ValueKey('passkey-offer-yes'),
                 onPressed: () => Navigator.pop(c, true),
-                child: const Text('Save a passkey'),
+                child: Text(c.t.setPasskeysScreenOfferSave),
               ),
               const SizedBox(height: 8),
-              TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Not now')),
+              TextButton(onPressed: () => Navigator.pop(c, false), child: Text(c.t.setPasskeysScreenNotNow)),
             ],
           ),
         ),
@@ -265,7 +270,7 @@ Future<void> offerPasskeyOnce(BuildContext context, WidgetRef ref, String userId
   final result = await ref.read(authRepositoryProvider).savePasskey();
   if (!context.mounted) return;
   if (result.outcome == pk.PasskeyOutcome.signedIn) {
-    showInfo(context, 'Passkey saved. Next time, sign in with it.');
+    showInfo(context, context.t.setPasskeysScreenSaved);
   } else if (result.outcome == pk.PasskeyOutcome.failed && result.message != null) {
     showInfo(context, result.message!);
   }

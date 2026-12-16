@@ -4,6 +4,7 @@
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
+import '../l10n/l10n.dart' show appText;
 
 /// Admin → App Settings → Sign-in security, as `sign_in_config()` returns
 /// it. Every switch ships off.
@@ -103,21 +104,16 @@ Uri? passkeyAddressFix(Uri page) {
 /// What a page on the wrong address says instead of offering a passkey.
 /// Plain words: no host, port or "https" (a tester read "127.0.0.1 /
 /// https" as noise); where they work and what to do.
-const passkeyWrongAddressMessage =
-    'Passkeys work on $passkeyHost and in the GET.ride phone app, not on this page. '
-    'Open $passkeyHost to save one or sign in with it.';
+String get passkeyWrongAddressMessage => appText.kSignInSecurityPasskeyWrongAddress(passkeyHost);
 
 /// What a device signed out by a newer sign-in elsewhere is told.
-const signedOutElsewhereMessage =
-    "You signed in on another device, so you've been signed out here. "
-    "If that wasn't you, sign in again and change your PIN.";
+String get signedOutElsewhereMessage => appText.kSignInSecuritySignedOutElsewhere;
 
 /// The same, for an account an admin allowed [allowed] devices (0298): the
 /// device that signed in longest ago is the one signed out.
 String signedOutElsewhereMessageFor(int allowed) => allowed <= 1
     ? signedOutElsewhereMessage
-    : 'This account is signed in on its allowed number of devices ($allowed), so this one, signed in '
-        "longest ago, was signed out. If that wasn't you, sign in again and change your PIN.";
+    : appText.kSignInSecuritySignedOutAllowedDevices('$allowed');
 
 /// The server's refusal of a session that is no longer the account's one
 /// (`request_guard`, migration 0180), from any error the API returned.

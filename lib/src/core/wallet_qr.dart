@@ -9,6 +9,7 @@
 /// "paying" a code nobody on GET receives would take the money to no one.
 library;
 
+import '../l10n/l10n.dart' show appText;
 import 'server_timeout.dart';
 
 const walletQrScheme = 'getpay://u/';
@@ -49,8 +50,8 @@ class UnsupportedQr extends ScannedQr {
 
   /// What the person scanning is told.
   String get message => damagedGetCode
-      ? "This GET code can't be read. Ask for a new one."
-      : "This isn't a GET payment code. Scan a GET.wallet QR to pay.";
+      ? appText.kWalletQrDamaged
+      : appText.kWalletQrNotGetCode;
 }
 
 /// Reads a scanned code, or null for an empty one.
@@ -122,10 +123,10 @@ CoinSplit computeCoinSplit(double amount, double coinBalance, double coinsPerCur
 
 /// Why a QR payment cannot go out, or null when it can.
 String? walletPayProblem({required double amount, required double walletBalance, CoinSplit? split}) {
-  if (!(amount > 0)) return 'Enter an amount greater than 0.';
-  if (amount > 100000) return 'The most a single payment can be is RM100,000.';
+  if (!(amount > 0)) return appText.kWalletQrAmountOverZero;
+  if (amount > 100000) return appText.kWalletQrMaxPayment;
   final fromWallet = split?.walletShare ?? amount;
-  if (fromWallet > walletBalance + 0.0001) return 'Not enough balance in GET.wallet.';
+  if (fromWallet > walletBalance + 0.0001) return appText.kWalletQrNotEnoughBalance;
   return null;
 }
 
@@ -134,15 +135,15 @@ String walletPayErrorMessage(Object error) {
   final slow = serverTimeoutText(error);
   if (slow != null) return slow;
   final s = error.toString().toLowerCase();
-  if (s.contains('insufficient_balance')) return 'Not enough balance in GET.wallet.';
-  if (s.contains('invalid_amount')) return 'Enter an amount between RM0.01 and RM100,000.';
+  if (s.contains('insufficient_balance')) return appText.kWalletQrNotEnoughBalance;
+  if (s.contains('invalid_amount')) return appText.kWalletQrAmountRange;
   if (s.contains('not_authorized') ||
       s.contains('42501') ||
       s.contains('permission denied') ||
       s.contains('row-level security')) {
-    return "Your session can't access the shared wallet. Please sign in again.";
+    return appText.kWalletQrSessionNoAccess;
   }
-  return 'Payment failed. Please try again.';
+  return appText.kWalletQrPaymentFailed;
 }
 
 /// The file name a shared or saved wallet code travels under.
@@ -156,7 +157,7 @@ String walletQrFileName({required bool coin, double? amount}) {
 /// (the code itself carries that).
 String walletQrCaption({required bool coin, required String userId, String? name}) {
   final who = (name ?? '').trim().toUpperCase();
-  final id = 'Account no. ${walletAccountNumber(userId)}';
+  final id = appText.kWalletQrAccountNo(walletAccountNumber(userId));
   return who.isEmpty ? id : '$who\n$id';
 }
 
@@ -167,18 +168,18 @@ String walletQrShareText({required bool coin, required String userId, String? na
   final who = (name ?? '').trim();
   return [
     coin
-        ? 'Scan this code in GET.ride to send GET.coin${who.isEmpty ? '' : ' to $who'}.'
-        : 'Scan this code in GET.ride to pay ${who.isEmpty ? 'me' : who}.',
-    if (amountLabel != null) 'Amount: $amountLabel (the code expires after ${walletAmountQrTtl.inSeconds} seconds).',
-    'Account no. ${walletAccountNumber(userId)}',
+        ? (who.isEmpty ? appText.kWalletQrShareCoin : appText.kWalletQrShareCoinTo(who))
+        : (who.isEmpty ? appText.kWalletQrSharePayMe : appText.kWalletQrSharePayTo(who)),
+    if (amountLabel != null) appText.kWalletQrShareAmount(amountLabel, '${walletAmountQrTtl.inSeconds}'),
+    appText.kWalletQrAccountNo(walletAccountNumber(userId)),
   ].join('\n');
 }
 
 /// The steps the Scan & Pay help sheet walks through.
-const scanPayHowToSteps = [
-  "Point the camera at the other person's GET.ride QR code, with the whole code inside the frame.",
-  'Too dark to read? Turn on the flashlight with the torch button.',
-  "No camera, or the code won't read? Paste the code's text into the box under the camera.",
-  'Their code opens Send GET.coin to that person. Codes from outside GET.ride are not paid.',
-  'Enter the amount and check the confirmation before you send.',
+List<String> get scanPayHowToSteps => [
+  appText.kWalletQrHowToPoint,
+  appText.kWalletQrHowToDark,
+  appText.kWalletQrHowToPaste,
+  appText.kWalletQrHowToOpens,
+  appText.kWalletQrHowToConfirm,
 ];

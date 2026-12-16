@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:universal_ble/universal_ble.dart';
+import '../l10n/l10n.dart' show appText;
 
 /// The Bluetooth LE plumbing the OBD-II reader and the receipt printer share
 /// (Expo `getSharedBleManager` and friends).
@@ -23,11 +24,10 @@ final bleScannerProvider = Provider<BleScanner>((_) => const UniversalBleScanner
 /// Why Bluetooth cannot be used right now, in words for the driver.
 String? describeBluetoothUnavailable(AvailabilityState state) => switch (state) {
   AvailabilityState.poweredOn => null,
-  AvailabilityState.poweredOff => 'Bluetooth is off. Turn it on to use a Bluetooth device.',
-  AvailabilityState.unauthorized =>
-    'GET.ride is not allowed to use Bluetooth. Allow it in the phone\'s settings for this app.',
-  AvailabilityState.unsupported => 'This device has no Bluetooth LE.',
-  _ => 'Bluetooth is not ready yet. Try again in a moment.',
+  AvailabilityState.poweredOff => appText.kBleOffTurnOn,
+  AvailabilityState.unauthorized => appText.kBleNotAllowed,
+  AvailabilityState.unsupported => appText.kBleNoLe,
+  _ => appText.kBleNotReadyYet,
 };
 
 /// Asks for permission and waits for the adapter to be on, or throws with
@@ -39,7 +39,7 @@ String? describeBluetoothUnavailable(AvailabilityState state) => switch (state) 
 /// reads as a lost link mid-hire (the failure Expo hit with a shared manager).
 Future<void> ensureBluetoothReady() async {
   if (kIsWeb) {
-    throw UnsupportedError('A browser cannot connect to Bluetooth devices. Use the phone app.');
+    throw UnsupportedError(appText.kBleBrowser);
   }
   UniversalBle.queueType = QueueType.perDevice;
   await UniversalBle.requestPermissions();
@@ -74,15 +74,15 @@ Future<String?> ensurePeripheralReady({
       case PeripheralReadinessState.ready:
         return null;
       case PeripheralReadinessState.bluetoothOff:
-        return 'Bluetooth is off';
+        return appText.kBleOff;
       case PeripheralReadinessState.unauthorized:
         // Android asks for its advertise permission inside startAdvertising,
         // so this is the moment to try; a refusal shows up there.
         return null;
       case PeripheralReadinessState.unsupported:
-        return 'This phone can\'t be found over Bluetooth';
+        return appText.kBleCantBeFound;
       case PeripheralReadinessState.unknown:
-        if (DateTime.now().isAfter(until)) return 'Bluetooth isn\'t ready';
+        if (DateTime.now().isAfter(until)) return appText.kBleNotReady;
         await Future<void>.delayed(step);
     }
   }

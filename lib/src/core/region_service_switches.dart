@@ -26,6 +26,7 @@
 // A service is offered when it and each sub-service above it is on, and,
 // when it sits under master services, at least one of them is on.
 import 'dart:convert';
+import '../l10n/l10n.dart' show appText;
 
 /// One region's choice for one service.
 enum ServiceSwitch {
@@ -194,9 +195,9 @@ Map<String, bool> servicesListForOlderApps(
   final hint = RegExp(r'hint: (.+)\)$', dotAll: true).firstMatch(s.trim())?.group(1)?.trim();
   final reason = hint != null && hint.contains("isn't offered") ? hint : null;
   final named = reason == null ? null : RegExp(r"^(.+?) isn't offered").firstMatch(reason)?.group(1)?.trim();
-  final name = named ?? ((service ?? '').trim().isEmpty ? 'This service' : service!.trim());
+  final name = named ?? ((service ?? '').trim().isEmpty ? appText.kRegionServiceSwitchesThisService : service!.trim());
   return (
-    title: "$name isn't offered here",
-    message: reason ?? "$name isn't offered for pickups here. Choose another service for this trip.",
+    title: appText.kRegionServiceSwitchesNotOfferedTitle(name),
+    message: reason ?? appText.kRegionServiceSwitchesNotOfferedMessage(name),
   );
 }

@@ -14,6 +14,7 @@ import '../data/trip_safety_repository.dart';
 import 'app_notice.dart';
 import 'common.dart';
 import 'page_style_host.dart';
+import '../l10n/l10n.dart';
 
 /// Asks the passenger, mid-trip, the question the server flagged. "Get help"
 /// runs [onHelp] (the trip screen's SOS).
@@ -98,7 +99,7 @@ class _SafetyCheckBannerState extends ConsumerState<SafetyCheckBanner> {
                   key: const ValueKey('safety-help'),
                   style: TextButton.styleFrom(foregroundColor: c.onErrorContainer),
                   icon: const Icon(Icons.sos),
-                  label: const Text('Get help'),
+                  label: Text(context.t.wTripSafetyGetHelp),
                   onPressed: widget.onHelp,
                 ),
                 FilledButton(key: const ValueKey('safety-ok'), onPressed: _busy ? null : _ok, child: Text(copy.ok)),
@@ -128,7 +129,7 @@ class LostItemCard extends ConsumerWidget {
         unawaited(showAppNotice(
           id: 'notice.trip-safety',
           context: context,
-          message: 'Your driver has been told. You\'ll hear back here.',
+          message: context.t.wTripSafetyDriverTold,
           kind: NoticeKind.success,
         ));
       }
@@ -163,13 +164,13 @@ class LostItemCard extends ConsumerWidget {
         children: [
           ListTile(
             leading: const Icon(Icons.backpack_outlined),
-            title: const Text('Left something behind?'),
-            subtitle: const Text('Tell your driver what you left in the car.'),
+            title: Text(context.t.wTripSafetyLeftSomething),
+            subtitle: Text(context.t.wTripSafetyTellDriver),
             trailing: canReport
                 ? TextButton(
                     key: const ValueKey('lost-item-report'),
                     onPressed: () => _report(context, ref),
-                    child: const Text('Report'),
+                    child: Text(context.t.wTripSafetyReport),
                   )
                 : null,
           ),
@@ -178,7 +179,7 @@ class LostItemCard extends ConsumerWidget {
               key: ValueKey('lost-item-${i.id}'),
               dense: true,
               title: Text(i.description, maxLines: 2, overflow: TextOverflow.ellipsis),
-              subtitle: i.driverNote == null ? null : Text('Driver: ${i.driverNote}'),
+              subtitle: i.driverNote == null ? null : Text(context.t.wTripSafetyDriverNote(i.driverNote!)),
               trailing: Text(
                 i.status.label,
                 style: t.textTheme.labelMedium?.copyWith(
@@ -214,7 +215,7 @@ class _LostItemDialogState extends State<_LostItemDialog> {
   Widget build(BuildContext context) {
     final clean = cleanLostItemText(_text.text);
     return AlertDialog(
-      title: const Text('What did you leave behind?'),
+      title: Text(context.t.wTripSafetyWhatLeft),
       content: TextField(
         key: const ValueKey('lost-item-text'),
         controller: _text,
@@ -222,15 +223,15 @@ class _LostItemDialogState extends State<_LostItemDialog> {
         maxLength: 500,
         maxLines: 3,
         minLines: 1,
-        decoration: const InputDecoration(hintText: 'e.g. black umbrella, back seat'),
+        decoration: InputDecoration(hintText: context.t.wTripSafetyLostHint),
         onChanged: (_) => setState(() {}),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+        TextButton(onPressed: () => Navigator.pop(context), child: Text(context.t.wCommonCancel)),
         FilledButton(
           key: const ValueKey('lost-item-send'),
           onPressed: clean == null ? null : () => Navigator.pop(context, clean),
-          child: const Text('Send'),
+          child: Text(context.t.wCommonSend),
         ),
       ],
     );
@@ -276,11 +277,11 @@ class DriverLostItemsCard extends ConsumerWidget {
             leading: Icon(Icons.backpack_outlined, color: c.onTertiaryContainer),
             title: Text(
               items.length == 1
-                  ? 'A passenger left something behind'
-                  : '${items.length} passengers left something behind',
+                  ? context.t.wTripSafetyOnePassengerLeft
+                  : context.t.wTripSafetyPassengersLeft('${items.length}'),
               style: TextStyle(color: c.onTertiaryContainer, fontWeight: FontWeight.w700),
             ),
-            subtitle: Text('Check your car and answer.', style: TextStyle(color: c.onTertiaryContainer)),
+            subtitle: Text(context.t.wTripSafetyCheckCar, style: TextStyle(color: c.onTertiaryContainer)),
           ),
           for (final i in items)
             Padding(
@@ -299,18 +300,18 @@ class DriverLostItemsCard extends ConsumerWidget {
                           key: ValueKey('driver-lost-none-${i.id}'),
                           style: TextButton.styleFrom(foregroundColor: c.onTertiaryContainer),
                           onPressed: () => _answer(context, ref, i, LostItemStatus.notFound),
-                          child: const Text('Not found'),
+                          child: Text(context.t.wTripSafetyNotFound),
                         ),
                         FilledButton.tonal(
                           key: ValueKey('driver-lost-found-${i.id}'),
                           onPressed: () => _answer(context, ref, i, LostItemStatus.found),
-                          child: const Text('Found it'),
+                          child: Text(context.t.wTripSafetyFoundIt),
                         ),
                       ] else
                         FilledButton.tonal(
                           key: ValueKey('driver-lost-returned-${i.id}'),
                           onPressed: () => _answer(context, ref, i, LostItemStatus.returned),
-                          child: const Text('Returned'),
+                          child: Text(context.t.wTripSafetyReturned),
                         ),
                     ],
                   ),
@@ -342,7 +343,7 @@ class _NoteDialogState extends State<_NoteDialog> {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-    title: Text(widget.status == LostItemStatus.found ? 'Found it' : 'Returned'),
+    title: Text(widget.status == LostItemStatus.found ? context.t.wTripSafetyFoundIt : context.t.wTripSafetyReturned),
     content: TextField(
       key: const ValueKey('driver-lost-note'),
       controller: _text,
@@ -351,16 +352,16 @@ class _NoteDialogState extends State<_NoteDialog> {
       minLines: 1,
       decoration: InputDecoration(
         hintText: widget.status == LostItemStatus.found
-            ? 'How can the passenger get it back? (optional)'
-            : 'How was it returned? (optional)',
+            ? context.t.wTripSafetyHowGetBack
+            : context.t.wTripSafetyHowReturned,
       ),
     ),
     actions: [
-      TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+      TextButton(onPressed: () => Navigator.pop(context), child: Text(context.t.wCommonCancel)),
       FilledButton(
         key: const ValueKey('driver-lost-send'),
         onPressed: () => Navigator.pop(context, _text.text.trim()),
-        child: const Text('Send'),
+        child: Text(context.t.wCommonSend),
       ),
     ],
   );

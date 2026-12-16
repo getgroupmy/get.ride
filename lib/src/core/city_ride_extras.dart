@@ -15,6 +15,7 @@ import 'option_charge.dart' show cents;
 import 'partner_type_rules.dart' show RegionScope;
 import 'ride_option_charges.dart' show OptionChargeLine;
 import 'ride_option_places.dart' show OptionPlaceScope;
+import '../l10n/l10n.dart' show appText;
 
 /// The admin page's permission id (Admin access, sub-admin grants).
 const cityRideExtrasPage = 'admin-settings-city-ride-extras';
@@ -224,24 +225,26 @@ class TipTerms {
 
   /// "Hafiz", or "your driver".
   String get driverFirstName {
-    final n = driverName?.split(RegExp(r'\s+')).first ?? '';
-    return n.isEmpty ? 'your driver' : n;
+    final n = _firstName;
+    return n.isEmpty ? appText.kCityRideExtrasYourDriver : n;
   }
+
+  String get _firstName => driverName?.split(RegExp(r'\s+')).first ?? '';
 
   /// Whether [amount] can be given.
   bool allows(double amount) => amount >= min - 0.0001 && amount <= max + 0.0001;
 
   /// "All of it goes to Hafiz." or "Hafiz gets 90% of it."
   String get shareLine {
-    final name = driverFirstName;
-    final who = name == 'your driver' ? 'Your driver' : name;
-    if (commissionPercent <= 0) return 'All of it goes to ${name == 'your driver' ? 'your driver' : name}.';
+    final name = _firstName;
+    if (commissionPercent <= 0) return name.isEmpty ? appText.kCityRideExtrasAllToYourDriver : appText.kCityRideExtrasAllToName(name);
     final keep = 100 - commissionPercent;
-    return '$who gets ${keep == keep.roundToDouble() ? keep.round() : keep.toStringAsFixed(1)}% of it.';
+    final pct = '${keep == keep.roundToDouble() ? keep.round() : keep.toStringAsFixed(1)}';
+    return name.isEmpty ? appText.kCityRideExtrasYourDriverGetsPct(pct) : appText.kCityRideExtrasNameGetsPct(name, pct);
   }
 
   /// "You can also tip from the receipt for 3 days."
-  String get laterLine => 'You can also tip from the receipt for $days ${days == 1 ? 'day' : 'days'}.';
+  String get laterLine => days == 1 ? appText.kCityRideExtrasTipLaterOne('$days') : appText.kCityRideExtrasTipLaterMany('$days');
 }
 
 class GivenTip {
@@ -289,13 +292,13 @@ enum TipMethod {
 /// What the server's tip refusal means for the rider.
 String tipErrorMessage(Object error) {
   final s = '$error';
-  if (s.contains('insufficient_balance')) return 'Not enough balance for this tip. Top up, or pick the other balance.';
-  if (s.contains('TIP_EXPIRED')) return 'The time to tip this trip has passed.';
-  if (s.contains('TIP_AMOUNT')) return 'That amount can\'t be given as a tip here.';
-  if (s.contains('TIP_OFF')) return 'Tips aren\'t taken here.';
-  if (s.contains('TIP_OWN_TRIP')) return 'You can\'t tip your own trip.';
-  if (s.contains('coins_unavailable')) return 'GET.coin can\'t be used right now.';
-  return 'The tip didn\'t go through. Please try again.';
+  if (s.contains('insufficient_balance')) return appText.kCityRideExtrasTipNoBalance;
+  if (s.contains('TIP_EXPIRED')) return appText.kCityRideExtrasTipExpired;
+  if (s.contains('TIP_AMOUNT')) return appText.kCityRideExtrasTipAmount;
+  if (s.contains('TIP_OFF')) return appText.kCityRideExtrasTipOff;
+  if (s.contains('TIP_OWN_TRIP')) return appText.kCityRideExtrasTipOwnTrip;
+  if (s.contains('coins_unavailable')) return appText.kCityRideExtrasCoinUnavailable;
+  return appText.kCityRideExtrasTipFailed;
 }
 
 // ---- Waiting ---------------------------------------------------------------------------------------
@@ -321,8 +324,9 @@ class WaitingRules {
   String? ruleLine(String Function(double) money) {
     if (!charges) return null;
     final free = _whole(freeMinutes);
-    return 'Waiting: the first $free ${free == '1' ? 'minute' : 'minutes'} after your driver arrives are free, '
-        'then ${money(perMinute)} a minute (up to ${money(cap)}). Scheduled rides count from the booked time.';
+    return free == '1'
+        ? appText.kCityRideExtrasWaitingRuleOne(free, money(perMinute), money(cap))
+        : appText.kCityRideExtrasWaitingRuleMany(free, money(perMinute), money(cap));
   }
 }
 
@@ -376,22 +380,21 @@ class WaitingClock {
 
   /// "Free waiting" / "Waiting charge running".
   String get label => notStarted
-      ? 'Waiting starts at the booked time'
+      ? appText.kCityRideExtrasWaitingStartsAtBooked
       : charging
-      ? (capped ? 'Waiting charge (at its most)' : 'Waiting charge running')
-      : 'Free waiting';
+      ? (capped ? appText.kCityRideExtrasWaitingCapped : appText.kCityRideExtrasWaitingRunning)
+      : appText.kCityRideExtrasFreeWaiting;
 
   /// The big figure: "2:41 free left", or the charge so far.
   String headline(String Function(double) money) {
-    if (notStarted || !charging) return '${_minSec(freeLeft)} free left';
+    if (notStarted || !charging) return appText.kCityRideExtrasFreeLeft(_minSec(freeLeft));
     return money(sofar.charge);
   }
 
   /// "Waited 9 min. Free 3 min, then RM0.30 a minute, up to RM6.00."
   String note(String Function(double) money) {
     final free = _whole(terms.freeMinutes);
-    return 'Waited ${sofar.minutes} min. Free $free min, then ${money(terms.perMinute)} a minute, '
-        'up to ${money(terms.cap)}.';
+    return appText.kCityRideExtrasWaitedNote('${sofar.minutes}', free, money(terms.perMinute), money(terms.cap));
   }
 }
 
@@ -405,7 +408,7 @@ String? arrivedRefusal(Object error) {
   final s = '$error';
   if (!s.contains('RIDE_ARRIVED_TOO_FAR')) return null;
   final m = RegExp(r"You're about [^\n]*?of it\.").firstMatch(s);
-  return m?.group(0) ?? 'You\'re too far from the pickup to tap Arrived. Get closer first.';
+  return m?.group(0) ?? appText.kCityRideExtrasTooFarToArrive;
 }
 
 // ---- Luggage ---------------------------------------------------------------------------------------
@@ -447,10 +450,10 @@ class LuggageRules {
   /// "2 free, then RM2.00 a bag · + RM2.00".
   String note(int bags, String Function(double) money) {
     final rule = perBag <= 0
-        ? 'Free'
+        ? appText.kCityRideExtrasLuggageFree
         : freeBags > 0
-        ? '$freeBags free, then ${money(perBag)} a bag'
-        : '${money(perBag)} a bag';
+        ? appText.kCityRideExtrasLuggageFreeThen('$freeBags', money(perBag))
+        : appText.kCityRideExtrasLuggagePerBag(money(perBag));
     final c = charge(bags);
     return c > 0 ? '$rule · + ${money(c)}' : rule;
   }
@@ -461,7 +464,7 @@ String luggageLineName(int bags, int free) =>
     'Luggage: $bags ${bags == 1 ? 'bag' : 'bags'}${free > 0 ? ' ($free free)' : ''}';
 
 /// The rider's or driver's line for a booking's bags: "3 bags".
-String bagsLabel(int bags) => '$bags ${bags == 1 ? 'bag' : 'bags'}';
+String bagsLabel(int bags) => bags == 1 ? appText.kCityRideExtrasBagsOne('$bags') : appText.kCityRideExtrasBagsMany('$bags');
 
 // ---- The admin page's cards --------------------------------------------------------------------------
 

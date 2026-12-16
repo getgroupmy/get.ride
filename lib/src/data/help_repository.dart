@@ -23,12 +23,26 @@ class HelpSearchResult {
 /// The help assistant's articles and question log (`help_articles`,
 /// `help_questions`, migration 0130).
 class HelpRepository {
-  HelpRepository(this._db, {this.offline = helpKnowledgeBase});
+  HelpRepository(this._db, {this._offline});
   final SupabaseClient _db;
+  final List<HelpArticle>? _offline;
 
-  /// The articles ranked on the device when the RPC cannot be reached.
-  final List<HelpArticle> offline;
-  late final HelpIndex _index = HelpIndex(offline);
+  /// The articles ranked on the device when the RPC cannot be reached: the
+  /// built-in ones in the app's language unless others were given.
+  List<HelpArticle> get offline => _offline ?? helpKnowledgeBase;
+
+  HelpIndex? _builtIndex;
+  List<HelpArticle>? _indexed;
+
+  /// Built again when the app's language (so [offline]) changes.
+  HelpIndex get _index {
+    final articles = offline;
+    if (_builtIndex == null || !identical(_indexed, articles)) {
+      _indexed = articles;
+      _builtIndex = HelpIndex(articles);
+    }
+    return _builtIndex!;
+  }
 
   /// The articles that best answer [query] for [viewer]: the `help_search`
   /// RPC, else the device's own ranker over the built-in articles.
@@ -37,7 +51,7 @@ class HelpRepository {
       final rows = await _db.rpc('help_search', params: {'p_query': query, 'p_audience': viewer, 'p_limit': 5});
       return HelpSearchResult([
         for (final r in (rows as List).cast<Map<String, dynamic>>())
-          HelpHit(HelpArticle.fromJson(r), (r['score'] as num?)?.toDouble() ?? 0),
+          HelpHit(helpArticleInAppLanguage(HelpArticle.fromJson(r)), (r['score'] as num?)?.toDouble() ?? 0),
       ], offline: false);
     } catch (_) {
       return HelpSearchResult(_index.search(query, viewer: viewer), offline: true);

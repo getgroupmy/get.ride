@@ -9,6 +9,7 @@
 library;
 
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
+import '../l10n/l10n.dart' show appText;
 
 /// Longest regenerate comment.
 const portraitCommentMax = 200;
@@ -26,14 +27,13 @@ final _faceWords = RegExp(
 );
 
 /// Said when a comment asks about the face or body.
-const portraitFaceMessage =
-    'Your face stays as it is in your verified photo. Ask about the clothes, background or framing instead.';
+String get portraitFaceMessage => appText.kAiPortraitFaceMessage;
 
 /// What is wrong with a comment, in words for the person, or null.
 String? portraitCommentProblem(String comment) {
   final c = comment.trim();
   if (c.isEmpty) return null;
-  if (c.length > portraitCommentMax) return 'Keep your comment under $portraitCommentMax characters.';
+  if (c.length > portraitCommentMax) return appText.kAiPortraitCommentTooLong('$portraitCommentMax');
   if (_faceWords.hasMatch(c)) return portraitFaceMessage;
   return null;
 }
@@ -95,13 +95,13 @@ class PortraitState {
   /// One line under the picture, or null.
   String? note(DateTime now) {
     if (!on || !ready) return null;
-    if (making) return 'Your new picture is being made. It shows here when it is ready.';
+    if (making) return appText.kAiPortraitBeingMadeHere;
     if (status == 'rejected_face' && kind == 'regenerate') {
-      return "The new picture didn't keep your face as it is, so your picture stays the same.";
+      return appText.kAiPortraitFaceChanged;
     }
-    if (status == 'failed' && kind == 'regenerate') return "The new picture couldn't be made. Try again later.";
+    if (status == 'failed' && kind == 'regenerate') return appText.kAiPortraitFailed;
     final next = nextAllowedAt;
-    if (next != null && next.isAfter(now)) return 'You can ask for a new picture again ${waitText(next, now)}.';
+    if (next != null && next.isAfter(now)) return appText.kAiPortraitAskAgainWhen(waitText(next, now));
     return null;
   }
 }
@@ -111,10 +111,10 @@ String waitText(DateTime at, DateTime now) {
   final d = at.difference(now);
   if (d.inHours >= 1) {
     final h = (d.inMinutes / 60).ceil();
-    return 'in $h hour${h == 1 ? '' : 's'}';
+    return h == 1 ? appText.kAiPortraitInHour('$h') : appText.kAiPortraitInHours('$h');
   }
   final m = d.inMinutes + (d.inSeconds % 60 > 0 ? 1 : 0);
-  return m <= 1 ? 'in a minute' : 'in $m minutes';
+  return m <= 1 ? appText.kAiPortraitInAMinute : appText.kAiPortraitInMinutes('$m');
 }
 
 /// The server's refusal of a regenerate, in words for the person; null when
@@ -125,18 +125,18 @@ String? portraitErrorText(Object e, DateTime now) {
     case 'PORTRAIT_WAIT':
       final at = DateTime.tryParse(e.hint ?? '')?.toUtc();
       return at == null
-          ? 'You can ask for a new picture once every 24 hours.'
-          : 'You can ask for a new picture once every 24 hours. Try again ${waitText(at, now)}.';
+          ? appText.kAiPortraitOncePerDay
+          : appText.kAiPortraitWaitTryAgain(waitText(at, now));
     case 'PORTRAIT_BUSY':
-      return 'Your new picture is being made. It shows on your profile when it is ready.';
+      return appText.kAiPortraitBusy;
     case 'PORTRAIT_NOT_READY':
-      return 'Your picture is made once your identity check is approved.';
+      return appText.kAiPortraitNotReady;
     case 'PORTRAIT_COMMENT_FACE':
       return portraitFaceMessage;
     case 'PORTRAIT_COMMENT_LONG':
-      return 'Keep your comment under $portraitCommentMax characters.';
+      return appText.kAiPortraitCommentTooLong('$portraitCommentMax');
     case 'PORTRAIT_OFF':
-      return 'New pictures are not available right now.';
+      return appText.kAiPortraitOff;
   }
   return null;
 }

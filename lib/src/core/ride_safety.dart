@@ -5,6 +5,7 @@
 // the data lib/src/data/ride_safety_repository.dart.
 library;
 
+import '../l10n/l10n.dart' show appText;
 import 'date_order.dart';
 import 'destination_mode.dart' show destinationOrder;
 import 'format.dart';
@@ -195,7 +196,7 @@ String? categoryLabelProblem(String label, Iterable<TripReportCategory> others) 
 }
 
 /// The reminder under a category that shows it (Safety).
-const sosReminderText = 'Safety reports go to the safety team first, any time of day. In danger now? Use SOS.';
+String get sosReminderText => appText.kRideSafetySosReminder;
 
 // ---- The receipt -----------------------------------------------------------------------------------
 
@@ -243,14 +244,14 @@ class PassengerCover {
   }
 
   /// "Passenger personal accident cover by Contoh Takaful, policy PA-2026-0001, up to RM 50,000."
-  String get coverLine =>
-      'Passenger personal accident cover by $insurer, policy $policyNo, up to ${formatMoney(coverAmount, currency, 0)}.';
+  String get coverLine => appText.kRideSafetyCoverLine(insurer, policyNo, formatMoney(coverAmount, currency, 0));
 
   /// How to claim, as the admin set it.
   String get claimLine {
-    final hotlinePart = hotline == null ? '' : ' or call $hotline';
-    final days = claimDays == null ? '' : ' within $claimDays ${claimDays == 1 ? 'day' : 'days'}';
-    return 'To claim: report the trip below$hotlinePart$days. Cover details are set by the admin per region.';
+    final h = hotline, d = claimDays;
+    if (d == null) return h == null ? appText.kRideSafetyClaim : appText.kRideSafetyClaimCall(h);
+    if (h == null) return d == 1 ? appText.kRideSafetyClaimWithinOne('$d') : appText.kRideSafetyClaimWithinMany('$d');
+    return d == 1 ? appText.kRideSafetyClaimCallWithinOne(h, '$d') : appText.kRideSafetyClaimCallWithinMany(h, '$d');
   }
 }
 
@@ -267,7 +268,7 @@ class DriverPermitInfo {
   final String? validUntil;
 
   factory DriverPermitInfo.fromJson(Map<String, dynamic> r) => DriverPermitInfo(
-        name: _text(r['name']) ?? 'Permit',
+        name: _text(r['name']) ?? appText.kRideSafetyPermit,
         shortName: _text(r['short_name']),
         issuer: _text(r['issuer']),
         number: _text(r['number']),
@@ -276,9 +277,12 @@ class DriverPermitInfo {
 
   /// "Driver licensed by APAD: E-hailing vehicle permit (eVP) valid to 30/06/2027."
   String line({DateOrder? order}) {
-    final by = issuer == null ? 'Driver licensed' : 'Driver licensed by $issuer';
-    final until = validUntil == null ? '' : ' valid to ${formatStoredDateForUser(validUntil, order: order)}';
-    return '$by: $name$until.';
+    final by = issuer;
+    if (validUntil == null) return by == null ? appText.kRideSafetyPermitLine(name) : appText.kRideSafetyPermitLineBy(by, name);
+    final until = formatStoredDateForUser(validUntil, order: order);
+    return by == null
+        ? appText.kRideSafetyPermitLineUntil(name, until)
+        : appText.kRideSafetyPermitLineByUntil(by, name, until);
   }
 }
 
@@ -303,7 +307,7 @@ class SafetyTrip {
       );
 
   /// "Hafiz R.", or "this driver".
-  String get driverLabel => driverName ?? 'this driver';
+  String get driverLabel => driverName ?? appText.kRideSafetyThisDriver;
 }
 
 /// An earlier, still open report of the trip.
@@ -372,7 +376,7 @@ class TripSafetyInfo {
       ].join(' ');
 
   /// The card's title: covered, or just the permit.
-  String get coverTitle => cover != null ? 'You were covered on this trip' : 'Your driver\'s permit';
+  String get coverTitle => cover != null ? appText.kRideSafetyCoveredTitle : appText.kRideSafetyPermitTitle;
 
   TripSafetyInfo copyWith({bool? blocked, OpenReport? report, bool? canReport}) => TripSafetyInfo(
         trip: trip,
@@ -419,20 +423,24 @@ class TripReportResult {
 
   /// "Report sent: ticket #10233 (Safety). Support replies in Help › My tickets. Hafiz R. is blocked."
   String message(String driver) {
-    final no = number == null ? '' : ' #$number';
-    final cat = category == null ? '' : ' ($category)';
+    final no = number, cat = category;
     return [
-      'Report sent: ticket$no$cat. Support replies in Help › My tickets.',
-      if (blocked) '$driver is blocked.',
-      if (blockError != null) 'We couldn\'t block $driver: $blockError',
+      if (no == null && cat == null)
+        appText.kRideSafetyReportSent
+      else if (cat == null)
+        appText.kRideSafetyReportSentNumber('$no')
+      else if (no == null)
+        appText.kRideSafetyReportSentCategory(cat)
+      else
+        appText.kRideSafetyReportSentNumberCategory('$no', cat),
+      if (blocked) appText.kRideSafetyDriverBlocked(driver),
+      if (blockError != null) appText.kRideSafetyCouldNotBlock(driver, blockError!),
     ].join(' ');
   }
 }
 
 /// The block sheet's words.
-String blockSheetText(String driver) =>
-    'You won\'t be matched with $driver again: they won\'t see your requests and you won\'t get their offers. '
-    'They aren\'t told. You can unblock them in Settings › Blocked drivers.';
+String blockSheetText(String driver) => appText.kRideSafetyBlockSheet(driver);
 
 // ---- Blocked drivers -------------------------------------------------------------------------------
 
@@ -448,7 +456,7 @@ class BlockedDriver {
 
   factory BlockedDriver.fromJson(Map<String, dynamic> r) => BlockedDriver(
         driverId: '${r['driver_id'] ?? ''}',
-        name: _text(r['name']) ?? 'Driver',
+        name: _text(r['name']) ?? appText.kRideSafetyDriver,
         photo: _text(r['photo']),
         vehicle: _text(r['vehicle']),
         blockedAt: _time(r['blocked_at']),
@@ -457,7 +465,7 @@ class BlockedDriver {
   /// "Perodua Bezza · WXY 1234 · blocked 12/05/2027".
   String subtitle({DateOrder? order}) => [
         ?vehicle,
-        if (blockedAt != null) 'blocked ${formatDateForUser(blockedAt!.toLocal(), order: order)}',
+        if (blockedAt != null) appText.kRideSafetyBlockedOn(formatDateForUser(blockedAt!.toLocal(), order: order)),
       ].join(' · ');
 }
 
@@ -466,13 +474,18 @@ class BlockedDriver {
 /// How the driver's list is sorted. Nearest first (distance) is how the
 /// list always read, and stays the default.
 enum RequestSort {
-  newest('newest', 'Newest'),
-  price('price', 'Price'),
-  distance('distance', 'Distance');
+  newest('newest'),
+  price('price'),
+  distance('distance');
 
-  const RequestSort(this.key, this.label);
+  const RequestSort(this.key);
   final String key;
-  final String label;
+
+  String get label => switch (this) {
+        RequestSort.newest => appText.kRideSafetySortNewest,
+        RequestSort.price => appText.kRideSafetySortPrice,
+        RequestSort.distance => appText.kRideSafetySortDistance,
+      };
 
   static RequestSort parse(Object? v) =>
       RequestSort.values.where((s) => s.key == '$v').firstOrNull ?? RequestSort.distance;
@@ -527,14 +540,14 @@ class RequestFilters {
   /// The line under "Requests": "From RM 10 · within 5 km · by price", or
   /// "All requests near you, nearest first".
   String summary(String currency) {
-    if (!active) return 'All requests near you, nearest first';
+    if (!active) return appText.kRideSafetyAllRequests;
     return [
-      if (minFare > 0) 'From ${formatMoney(minFare, currency, 0)}',
-      if (maxKm != null) 'within ${_km(maxKm!)} km',
+      if (minFare > 0) appText.kRideSafetyFromFare(formatMoney(minFare, currency, 0)),
+      if (maxKm != null) appText.kRideSafetyWithinKm(_km(maxKm!)),
       switch (sort) {
-        RequestSort.newest => 'newest first',
-        RequestSort.price => 'highest fare first',
-        RequestSort.distance => 'nearest first',
+        RequestSort.newest => appText.kRideSafetyNewestFirst,
+        RequestSort.price => appText.kRideSafetyHighestFareFirst,
+        RequestSort.distance => appText.kRideSafetyNearestFirst,
       },
     ].join(' · ');
   }
@@ -607,7 +620,7 @@ List<T> requestQueueOrder<T>(
 }
 
 /// "2 requests hidden by your filters".
-String hiddenRequestsLine(int n) => '$n ${n == 1 ? 'request' : 'requests'} hidden by your filters';
+String hiddenRequestsLine(int n) => n == 1 ? appText.kRideSafetyHiddenOne('$n') : appText.kRideSafetyHiddenMany('$n');
 
 // ---- Admin -----------------------------------------------------------------------------------------
 

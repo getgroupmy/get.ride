@@ -87,7 +87,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get gigDelPerKmRm => 'Km başına (RM)';
 
   @override
-  String get gigDelMinRm => 'Minimum (RM)';
+  String get gigDelMinRm => 'En az (RM)';
 
   @override
   String gigDelExtraRm(String size) {
@@ -118,7 +118,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String gigDelRatesLocked(String line) {
-    return '$line. Ortak türünüz get.ride ücretlerini kullanır.';
+    return '$line. İş ortağı türünüz get.ride ücretlerini kullanır.';
   }
 
   @override
@@ -1357,7 +1357,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String gigSetFareFixed(String fare) {
-    return 'Ortak türünüz get.ride\'ın belirlediği ücreti kullanır: $fare.';
+    return 'İş ortağı türünüz get.ride\'ın belirlediği ücreti kullanır: $fare.';
   }
 
   @override
@@ -3672,7 +3672,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get apprUseReading => 'Okunanı kullan';
 
   @override
-  String get apprSourcePartner => 'Ortak kaydı';
+  String get apprSourcePartner => 'İş ortağı kaydı';
 
   @override
   String get apprSourceVehicle => 'Araç belgesi';
@@ -3739,7 +3739,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get apprKindUser => 'Kullanıcı';
 
   @override
-  String get apprKindPartner => 'Ortak';
+  String get apprKindPartner => 'İş ortağı';
 
   @override
   String get apprKindVehicle => 'Araç';
@@ -3763,7 +3763,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get apprEveryone => 'Herkes';
 
   @override
-  String get apprPartners => 'Ortaklar';
+  String get apprPartners => 'İş ortakları';
 
   @override
   String get apprUsers => 'Kullanıcılar';
@@ -3774,10 +3774,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get apprNoPartnersPendingUpload =>
-      'Yükleme bekleyen belgesi olan ortak yok.';
+      'Yükleme bekleyen belgesi olan iş ortağı yok.';
 
   @override
-  String get apprPuPartnersHeader => 'Sağlayıcılar · Ortaklar · Sürücüler';
+  String get apprPuPartnersHeader => 'Sağlayıcılar · İş ortakları · Sürücüler';
 
   @override
   String get apprPuUsersHeader => 'Kullanıcılar';
@@ -4082,7 +4082,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get apprSearchPeopleHint => 'Ad, telefon, plaka veya kimlik ara';
 
   @override
-  String get apprAllPartners => 'Tüm Ortaklar';
+  String get apprAllPartners => 'Tüm İş Ortakları';
 
   @override
   String get apprAllVehicles => 'Tüm Araçlar';
@@ -4269,7 +4269,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String apprApproveNameAsPartnerQ(String name) {
-    return '$name ortak olarak onaylansın mı?';
+    return '$name iş ortağı olarak onaylansın mı?';
   }
 
   @override
@@ -4277,7 +4277,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get apprApprovePartnerBody =>
-      'Tüm zorunlu belgeler onaylandı. Bu ortak onaylansın mı? Kullanıcı hesabı da onaylanır.';
+      'Tüm zorunlu belgeler onaylandı. Bu iş ortağı onaylansın mı? Kullanıcı hesabı da onaylanır.';
 
   @override
   String get apprApproveMemberBody =>
@@ -4285,7 +4285,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get apprUnapprovePartnerBody =>
-      'Bu ortak Onaysız olarak işaretlenecek. Kullanıcı hesabı olduğu gibi kalır.';
+      'Bu iş ortağı Onaysız olarak işaretlenecek. Kullanıcı hesabı olduğu gibi kalır.';
 
   @override
   String get apprUnapproveMemberBody => 'Bu üye Onaysız olarak işaretlenecek.';
@@ -4621,7 +4621,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get apprNoPartnerRecord =>
-      'Bu üyenin belgenin ekleneceği bir ortak kaydı yok.';
+      'Bu üyenin belgenin ekleneceği bir iş ortağı kaydı yok.';
 
   @override
   String get apprDocAlreadyExists => 'Bu belge zaten var.';
@@ -4879,7 +4879,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get apprServicesHelp =>
-      'Bu üyenin sürücülük yaptığı ortak hizmet türleri.';
+      'Bu üyenin sürücülük yaptığı Partner Service türleri.';
 
   @override
   String get apprIdAlreadyVerified => 'Kimlik zaten doğrulandı';
@@ -5150,7 +5150,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get apprSpecStatus => 'DURUM';
 
   @override
-  String get apprSpecVin => 'VIN';
+  String get apprSpecVin => 'ŞASİ NO (VIN)';
 
   @override
   String get apprSpecEngineNo => 'MOTOR NO.';
@@ -5405,7 +5405,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get apprSeatsHelper => 'Araç ruhsatından';
 
   @override
-  String get apprVin => 'VIN';
+  String get apprVin => 'Şasi no (VIN)';
 
   @override
   String get apprEngineNo => 'Motor no.';
@@ -7875,7 +7875,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String evVin(String vin) {
-    return 'VIN $vin';
+    return 'Şasi no $vin';
   }
 
   @override
@@ -7938,7 +7938,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get evLocation => 'Konum';
 
   @override
-  String get evVinLabel => 'VIN';
+  String get evVinLabel => 'Şasi no (VIN)';
 
   @override
   String get evWheels => 'Jantlar';
@@ -8456,7 +8456,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get bizIntro =>
-      'Şirketiniz, çalışanlarının yaptığı yolculukların ödemesini yapar: şehir içi yolculuklar, planlı yolculuklar, Freight ve Courier. Her zamanki gibi rezervasyon yapın ve ödeme olarak \"Business: (şirketiniz)\" seçin.';
+      'Şirketiniz, çalışanlarının yaptığı yolculukların ödemesini yapar: şehir içi yolculuklar, planlı yolculuklar, Yük Taşıma ve Kurye. Her zamanki gibi rezervasyon yapın ve ödeme olarak \"Business: (şirketiniz)\" seçin.';
 
   @override
   String bizInvitedAs(String role) {
@@ -8630,7 +8630,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get bizRuleFreight =>
-      'Rezervasyon yapanlar Freight ve Courier rezervasyonu yapabilir';
+      'Rezervasyon yapanlar Yük Taşıma ve Kurye rezervasyonu yapabilir';
 
   @override
   String get bizSaveRules => 'Kuralları kaydet';
@@ -9784,10 +9784,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get drvRegNoServiceTypes =>
-      'Bu bölgede henüz İş Ortağı Hizmeti türü sunulmuyor. Hizmet bölgesini değiştirin veya destekle iletişime geçin.';
+      'Bu bölgede henüz Partner Service türü sunulmuyor. Hizmet bölgesini değiştirin veya destekle iletişime geçin.';
 
   @override
-  String get drvRegSearchServiceTypes => 'İş Ortağı Hizmeti türlerinde ara';
+  String get drvRegSearchServiceTypes => 'Partner Service türlerinde ara';
 
   @override
   String get drvRegMayNotBeEligible =>
@@ -10401,7 +10401,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get drvRegSelectServiceType =>
-      'Lütfen en az bir İş Ortağı Hizmeti türü seçin.';
+      'Lütfen en az bir Partner Service türü seçin.';
 
   @override
   String drvRegNotOfferedInArea(String services) {
@@ -10473,7 +10473,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Mevcut konumunuzdan dolduruldu. Başka bir yerde çalışacaksanız değiştirin.';
 
   @override
-  String get drvRegChooseServiceType => 'İş Ortağı Hizmeti türünüzü seçin';
+  String get drvRegChooseServiceType => 'Partner Service türünüzü seçin';
 
   @override
   String drvRegChooseServiceTypeSub(String area) {
@@ -10838,7 +10838,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Tekrar çevrimiçi olup yolculuk almak için GET.credit yükleyin.';
 
   @override
-  String get drvHomeTopUp => 'Yükle';
+  String get drvHomeTopUp => 'Bakiye yükle';
 
   @override
   String get drvHomeFiltersOn => 'Filtreler açık';
@@ -11233,7 +11233,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get drvHomeTypeNotOfferedHere =>
-      'İş Ortağı Hizmeti türünüz burada sunulmuyor.';
+      'Partner Service türünüz burada sunulmuyor.';
 
   @override
   String get drvHomeCantGoOnlineYet => 'Henüz çevrimiçi olamazsınız';
@@ -11396,11 +11396,11 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get drvHomeNoJobsForType =>
-      'Burada İş Ortağı Hizmeti türünüz için iş yok';
+      'Burada Partner Service türünüz için iş yok';
 
   @override
   String get drvHomeTypeNotOfferedArea =>
-      'İş Ortağı Hizmeti türünüz bu bölgede sunulmuyor.';
+      'Partner Service türünüz bu bölgede sunulmuyor.';
 
   @override
   String get drvHomeBackOnline => 'Tekrar çevrimiçisiniz';
@@ -13806,16 +13806,16 @@ class AppLocalizationsTr extends AppLocalizations {
   String get drvCityRiderRated => 'Yolcu sizi puanladı';
 
   @override
-  String get drvCityTitle => 'Şehirler Arası';
+  String get drvCityTitle => 'City to City';
 
   @override
-  String get drvCityBlockedTitle => 'Henüz Şehirler Arası yolculuk alamazsınız';
+  String get drvCityBlockedTitle => 'Henüz City to City yolculuk alamazsınız';
 
   @override
   String get drvCitySkipNoPenalty => 'Herhangi bir talebi geçin: ceza yok';
 
   @override
-  String get drvCityNoRequestsTitle => 'Şu anda Şehirler Arası talep yok';
+  String get drvCityNoRequestsTitle => 'Şu anda City to City talep yok';
 
   @override
   String get drvCityNoRequestsBody =>
@@ -13850,7 +13850,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Çoğu güzergâh birkaç yıllık sürüş deneyimi gerektirir. Ehliyetinizin ilk verildiği tarihi ekleyin.';
 
   @override
-  String get drvCityNoTripsTitle => 'Henüz Şehirler Arası yolculuk yok';
+  String get drvCityNoTripsTitle => 'Henüz City to City yolculuk yok';
 
   @override
   String get drvCityNoTripsBody =>
@@ -14618,7 +14618,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get homeRideInProgressMessage =>
-      'Zaten devam eden bir yolculuğunuz var. Yenisini ayırtmadan önce onu bitirin veya iptal edin.';
+      'Zaten devam eden bir yolculuğunuz var. Yenisini rezerve etmeden önce onu bitirin veya iptal edin.';
 
   @override
   String get homeViewRide => 'Yolculuğu gör';
@@ -15764,10 +15764,10 @@ class AppLocalizationsTr extends AppLocalizations {
       'Burada yalnızca bu yolculuğun yolcusu ve sürücüsü sohbet edebilir.';
 
   @override
-  String get tripChatYourDriverC2c => 'Sürücünüz · Şehirler Arası';
+  String get tripChatYourDriverC2c => 'Sürücünüz · City to City';
 
   @override
-  String get tripChatYourPassengerC2c => 'Yolcunuz · Şehirler Arası';
+  String get tripChatYourPassengerC2c => 'Yolcunuz · City to City';
 
   @override
   String tripCallPeer(String name) {
@@ -17460,13 +17460,13 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get accountPosterBody =>
-      'Bu kodla kaydol, ikimiz de yolculuklarda harcayabileceğimiz bonus GET.coin kazanalım.';
+      'Bu kodla kaydolun, ikimiz de yolculuklarda harcayabileceğimiz bonus GET.coin kazanalım.';
 
   @override
-  String get accountPosterForYou => 'senin için';
+  String get accountPosterForYou => 'sizin için';
 
   @override
-  String get accountPosterForYourFriend => 'arkadaşın için';
+  String get accountPosterForYourFriend => 'arkadaşınız için';
 
   @override
   String accountPosterForName(String name) {
@@ -17474,10 +17474,10 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get accountPosterYourReferralCode => 'DAVET KODUN';
+  String get accountPosterYourReferralCode => 'DAVET KODUNUZ';
 
   @override
-  String get accountPosterScan => 'GET.ride\'ı indirip katılmak için tara';
+  String get accountPosterScan => 'GET.ride\'ı indirip katılmak için tarayın';
 
   @override
   String get accountYourInviteCard => 'Davet kartınız';
@@ -18156,7 +18156,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get accountVerifyLaterBody =>
-      'Uygulamayı gezebilirsiniz, ancak kimliğiniz doğrulanana kadar yolculuk ayırtma ve sürücülük kilitli kalır. İstediğiniz zaman Book veya Drive üzerinden doğrulayabilirsiniz.';
+      'Uygulamayı gezebilirsiniz, ancak kimliğiniz doğrulanana kadar yolculuk rezervasyonu ve sürücülük kilitli kalır. İstediğiniz zaman Book veya Drive üzerinden doğrulayabilirsiniz.';
 
   @override
   String get accountLater => 'Sonra';
@@ -18704,7 +18704,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get courierAddonMoreFloors => 'Daha fazla kat';
 
   @override
-  String get courierAddonStairsDrop => 'Teslim noktasında merdiven';
+  String get courierAddonStairsDrop => 'Teslimat noktasında merdiven';
 
   @override
   String get courierAddonFloorsNoLift => 'Asansörsüz katlar';
@@ -18848,7 +18848,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get courierPickup => 'Alış noktası';
 
   @override
-  String get courierDropOff => 'Teslim noktası';
+  String get courierDropOff => 'Teslimat noktası';
 
   @override
   String get courierRecipient => 'Alıcı';
@@ -19232,7 +19232,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get freightOfferGone => 'Bu teklif artık geçerli değil.';
 
   @override
-  String get cityToCity => 'Şehirler Arası';
+  String get cityToCity => 'City to City';
 
   @override
   String get cityHeroTitle =>
@@ -19253,7 +19253,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get cityNoTrips =>
-      'Henüz Şehirler Arası yolculuk yok. Yukarıdan bir tane planlayın.';
+      'Henüz City to City yolculuk yok. Yukarıdan bir tane planlayın.';
 
   @override
   String get cityOffersFromDrivers => 'Sürücülerden teklifler';
@@ -19654,7 +19654,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String cityOwnerGetWallet(String owner) {
-    return '$owner GET wallet';
+    return '$owner GET wallet\'ı';
   }
 
   @override
@@ -19919,7 +19919,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String citySuggested(String suggested, String card, String addOn) {
-    return 'Önerilen $suggested: tarife $card + Şehirler Arası $addOn';
+    return 'Önerilen $suggested: tarife $card + City to City $addOn';
   }
 
   @override
@@ -19930,7 +19930,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String cityNotAvailableFrom(String place) {
-    return 'Şehirler Arası henüz $place için kullanılamıyor.';
+    return 'City to City henüz $place için kullanılamıyor.';
   }
 
   @override
@@ -20962,10 +20962,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get familyRemove => 'Çıkar';
 
   @override
-  String get familyTitle => 'Aile';
+  String get familyTitle => 'Family';
 
   @override
-  String get familyNotAvailable => 'Aile henüz bölgenizde kullanılamıyor';
+  String get familyNotAvailable => 'Family henüz bölgenizde kullanılamıyor';
 
   @override
   String get familyRideAsFamily => 'Aile olarak yolculuk edin';
@@ -21339,4 +21339,15262 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get familyCheckCode => 'Kodu kontrol et';
+
+  @override
+  String get kHelpKb1Title => 'Nasıl kaydolurum?';
+
+  @override
+  String get kHelpKb1Answer =>
+      'İlk ekranda cep telefonu numaranızı girin ve Kaydol ve kod gönder\'e dokunun. Size 6 haneli bir kod göndeririz; kodu girin, ardından 6 haneli bir giriş PIN\'i seçin. Aynı adımda bir arkadaşınızın davet kodunu ekleyebilirsiniz.\n\nOperatör yeni kayıtları durdurduysa, hesabı olmayan bir numaraya bu bildirilir ve henüz kaydolamaz; mevcut hesaplar yine de giriş yapabilir.';
+
+  @override
+  String get kHelpKb2Title => 'Nasıl giriş yaparım?';
+
+  @override
+  String get kHelpKb2Answer =>
+      'Cep telefonu numaranızı girin. Hesabınız varsa 6 haneli PIN\'inizi yazın; SMS gerekmez ve aynı PIN her cihazda çalışır. 5 yanlış PIN\'den sonra giriş 15 dakika kilitlenir.';
+
+  @override
+  String get kHelpKb3Title => 'PIN\'imi unuttum';
+
+  @override
+  String get kHelpKb3Answer =>
+      'PIN ekranında PIN\'inizi mi unuttunuz? SMS ile doğrulayın\'a dokunun. Numaranıza bir kod göndeririz; kodu girin ve yeni bir PIN seçin.\n\nZaten giriş yaptınız mı? Ayarlar > Giriş PIN\'ini değiştir\'e gidin ve orada PIN\'inizi mi unuttunuz?\'u seçin: kod hesabınızın kendi numarasına gider.';
+
+  @override
+  String get kHelpKb3Action => 'Giriş PIN\'ini değiştir';
+
+  @override
+  String get kHelpKb4Title => 'PIN\'imi nasıl değiştiririm?';
+
+  @override
+  String get kHelpKb4Answer =>
+      'Ayarlar > Giriş PIN\'ini değiştir\'e gidin. Mevcut PIN\'inizi girin, yeni 6 haneli bir PIN seçin ve tekrar yazın. Yeni PIN her iki GET.ride uygulamasında da hemen çalışır.';
+
+  @override
+  String get kHelpKb4Action => 'Giriş PIN\'ini değiştir';
+
+  @override
+  String get kHelpKb5Title => 'SMS kodu gelmiyor';
+
+  @override
+  String get kHelpKb5Answer =>
+      'Numaranın ve ülke kodunun doğru olduğunu kontrol edin, bir dakika bekleyin, ardından Kodu tekrar gönder\'e dokunun. Telefonunuzun çektiğinden ve bilinmeyen gönderenlerin mesajlarını engellemediğinden emin olun. Yine de gelmezse, telefon numarası ekranındaki Bağlantı tanılama düğmesi bağlantıyı kontrol eder ve bir test kodu gönderebilir.';
+
+  @override
+  String get kHelpKb6Title => 'Telefon numaramı nasıl değiştiririm?';
+
+  @override
+  String get kHelpKb6Answer =>
+      'Ayarlar > Telefon numarasını değiştir\'e gidin ve yeni numarayı girin. Ona bir kod göndeririz; kodu girdiğinizde değişiklik geçerli olur. Giriş PIN\'iniz aynı kalır. Başka bir hesaba ait bir numara kullanılamaz.';
+
+  @override
+  String get kHelpKb6Action => 'Telefon numarasını değiştir';
+
+  @override
+  String get kHelpKb7Title =>
+      'Adımı veya profil fotoğrafımı nasıl değiştiririm?';
+
+  @override
+  String get kHelpKb7Answer =>
+      'Hesap > Profili düzenle\'yi açın (veya menünün üstündeki adınıza dokunun). Adınızı ve e-postanızı değiştirebilir, bir profil fotoğrafı çekebilir veya seçebilirsiniz. Sürücüler sizi alırken fotoğrafınızı görür.';
+
+  @override
+  String get kHelpKb7Action => 'Profili düzenle';
+
+  @override
+  String get kHelpKb8Title => 'Koyu moda nasıl geçerim?';
+
+  @override
+  String get kHelpKb8Answer =>
+      'Ayarlar > Görünüm\'e gidin ve Açık, Koyu veya Sistem\'i seçin. Sistem, telefonunuzun ayarını izler.';
+
+  @override
+  String get kHelpKb8Action => 'Ayarları aç';
+
+  @override
+  String get kHelpKb9Title => 'Sekmeler ne işe yarar?';
+
+  @override
+  String get kHelpKb9Answer =>
+      'Yolculuk ile yolculuk ayırtırsınız, Yolculuklar geçmişinizi listeler, Cüzdan bakiyelerinizi tutar, Sürüş iş ortakları içindir ve Hesap\'ta profiliniz, güvenlik ve ayarlar bulunur. Menü düğmesi aynı sayfaları içeren yan menüyü açar. Hesap > Kullanım kılavuzu uygulamanın her bölümünü açıklar.';
+
+  @override
+  String get kHelpKb9Action => 'Kullanım kılavuzunu aç';
+
+  @override
+  String get kHelpKb10Title => 'Nasıl yolculuk ayırtırım?';
+
+  @override
+  String get kHelpKb10Answer =>
+      'Yolculuk sekmesinde alış noktası mevcut konumunuzdur. Nereye?\'ye dokunun, varış yerinizi arayın, son veya kayıtlı bir yer seçin ya da haritada belirleyin. Bir hizmet seçin, nakit veya GET.wallet ile ödeyin, isterseniz sürücüye not ekleyin ve Sürücü bul\'a dokunun. Yakındaki sürücülere hemen sorulur; kimsenin kabul etmediği bir talep 7 dakika sonra sona erer.';
+
+  @override
+  String get kHelpKb10Action => 'Yolculuk ayırt';
+
+  @override
+  String get kHelpKb11Title => 'Ücret nasıl hesaplanır?';
+
+  @override
+  String get kHelpKb11Answer =>
+      'Ücret, güzergâhın mesafesi ve süresinden, mümkün olduğunda canlı trafik kullanılarak tahmin edilir ve seçtiğiniz hizmete göre fiyatlandırılır. Tahmini geçiş ücretleri ayrı gösterilir ve ücrete dahil değildir. Tekliflere izin verilen yerlerde ayırtmadan önce kendi ücretinizi belirleyebilirsiniz (önerilen ücretin %70\'inden %400\'üne kadar).';
+
+  @override
+  String get kHelpKb12Title => 'Kendi ücretimi teklif edebilir miyim?';
+
+  @override
+  String get kHelpKb12Answer =>
+      'Bölgenizde tekliflere izin veriliyorsa, rezervasyon ekranı önerilen ücreti − ve + düğmeleriyle gösterir ve bunun %70\'i ile %400\'ü arasında kendi tutarınızı yazabilirsiniz. Beklerken sürücüler de size karşı teklif gönderebilir; kabul edin, reddedin veya ücretinizi artırın. Aynı anda yalnızca bir sürücünün teklifi geçerlidir.';
+
+  @override
+  String get kHelpKb12Action => 'Yolculuk ayırt';
+
+  @override
+  String get kHelpKb13Title => 'Beklerken ücretimi nasıl artırırım?';
+
+  @override
+  String get kHelpKb13Answer =>
+      'Talebiniz hâlâ sürücü ararken yolculuk ekranındaki artırma düğmelerini (+RM1, +RM5 veya +RM10) kullanın. Artış, ücreti ilk tahminin 4 katına kadar çıkarabilir; bekleyen sürücü teklifini siler ve sürücüleri yeniden uyarır. Bir süre sonra kimse kabul etmezse uygulama ücreti sizin için artırmayı önerir.';
+
+  @override
+  String get kHelpKb14Title => 'Bir sürücü farklı bir fiyat teklif etti';
+
+  @override
+  String get kHelpKb14Answer =>
+      'Bir sürücünün karşı teklifi, yolculuk ekranında aracı ve puanıyla birlikte bir kart olarak görünür. O sürücüyü kendi fiyatından ayırtmak için Kabul et\'e, kendi ücretinizle beklemeye devam etmek için Reddet\'e dokunun. Bir teklif 45 saniye geçerlidir; yerine daha yeni bir teklif gelirse yalnızca gösterilen kabul edilebilir.';
+
+  @override
+  String get kHelpKb15Title => 'Yol üzerinde durak ekleyebilir miyim?';
+
+  @override
+  String get kHelpKb15Answer =>
+      'Evet. Rezervasyon ekranında Başka durak ekle\'ye dokunun. Alış noktası ile varış yeri arasına en fazla 4 durak ekleyebilirsiniz; sırayla uğranır ve güzergâh ile ücret bunlardan geçer. Sürücü her durağı görür.';
+
+  @override
+  String get kHelpKb15Action => 'Yolculuk ayırt';
+
+  @override
+  String get kHelpKb16Title => 'Başkası için nasıl yolculuk ayırtırım?';
+
+  @override
+  String get kHelpKb16Answer =>
+      'Rezervasyon ekranında Başkası için ayırt\'ı seçin ve yolcunun adını ve telefon numarasını girin ya da Kişilerden seç\'e dokunun. Kendi yolculuğunuzun yanı sıra başkaları için istediğiniz kadar yolculuk ayırtabilirsiniz, her yolcu için bir tane. Aracı takip edip yolculuk kodunu görebilmeleri için yolculuk bağlantısını onlarla paylaşın.';
+
+  @override
+  String get kHelpKb16Action => 'Yolculuk ayırt';
+
+  @override
+  String get kHelpKb17Title => 'Ev ve İş\'i nasıl kaydederim?';
+
+  @override
+  String get kHelpKb17Answer =>
+      'Nereye? ekranında Kayıtlı sekmesini açın. Ev ve İş\'i belirleyin, sık gittiğiniz diğer yerleri de her biri için beklenecek bir girişle ekleyin. Kayıtlı yerler hesabınızda tutulur ve yalnızca siz görebilirsiniz. Giriş yapmış olmanız gerekir.';
+
+  @override
+  String get kHelpKb17Action => 'Yolculuk ayırt';
+
+  @override
+  String get kHelpKb18Title => 'Nakit veya cüzdanla ödeyebilir miyim?';
+
+  @override
+  String get kHelpKb18Answer =>
+      'Ayırtmadan önce rezervasyon ekranında nakit veya GET.wallet\'ı seçin. GET.coin\'iniz varsa, bırakışta ücretin bir kısmını düşmek için GET.coin\'i de açabilirsiniz; kalanını her zamanki gibi ödersiniz.';
+
+  @override
+  String get kHelpKb19Title => 'Promosyon kodları çalışıyor mu?';
+
+  @override
+  String get kHelpKb19Answer =>
+      'Rezervasyon ekranında bir promosyon kodu kutusu var, ancak şu anda devam eden bir kampanya olmadığından kodlar kabul edilmiyor. Şu anki tasarruf yolları GET.coin yolculuk ödülleri ve davet bonuslarıdır.';
+
+  @override
+  String get kHelpKb20Title => 'GET.ride burada kullanılamıyor';
+
+  @override
+  String get kHelpKb20Answer =>
+      'GET.ride yalnızca operatörün belirlediği bölgelerde çalışır ve bir bölge duraklatılabilir. Alış noktanız, bir durak veya varış yeri bunların dışındaysa uygulama bunu söyler ve o noktayı değiştirmeyi önerir. Yakındaki bir ana yolu deneyin veya durağı kaldırın. Girişte Hizmet Kullanılamıyor görürseniz ağınız engellenmiştir; başka bir bağlantı deneyin veya destekle iletişime geçin.';
+
+  @override
+  String get kHelpKb21Title =>
+      'Çocuk koltuğu isteyebilir veya evcil hayvan getirebilir miyim?';
+
+  @override
+  String get kHelpKb21Answer =>
+      'Çocuk güvenlik koltuğu istemek, evcil hayvanla seyahat ettiğinizi veya standart bir aracın koltuğundan daha fazla yolcu olduğunuzu belirtmek için rezervasyon ekranında Seçenekler\'i açın. Başka bir şey varsa sürücünüze notunuza ekleyin.';
+
+  @override
+  String get kHelpKb22Title => 'Sürücümü nasıl takip ederim?';
+
+  @override
+  String get kHelpKb22Answer =>
+      'Bir sürücü kabul ettiğinde yolculuk ekranı adını, fotoğrafını, aracını, plakasını ve puanını gösterir ve size doğru gelirken aracını haritada hareket ettirir. Canlı güncellenir; uygulamayı kapatırsanız yeniden açtığınızda yolculuğa dönersiniz.';
+
+  @override
+  String get kHelpKb23Title => 'Yolculuk kodu nedir?';
+
+  @override
+  String get kHelpKb23Answer =>
+      'Yolculuk kodu, yolculuk başlayana kadar yolculuk ekranınızda gösterilir. Sürücü geldiğinde ona söyleyin: yolculuğu başlatmadan önce doğru yolcuyu aldığını onaylamak için kodu girer. Araç gelmeden asla paylaşmayın.';
+
+  @override
+  String get kHelpKb24Title => 'Sürücümle nasıl iletişime geçerim?';
+
+  @override
+  String get kHelpKb24Answer =>
+      'Bir sürücü kabul ettiğinde yolculuk ekranındaki Ara veya Mesaj\'ı kullanın. Ara, sürücünüzü uygulama içinden mobil veri veya Wi-Fi üzerinden, iki tarafın da numarasını göstermeden arar; numarası mevcutsa normal telefon araması için Ara\'ya basılı tutun. Mesaj, bu yolculuğun uygulama içi sohbetini açar.';
+
+  @override
+  String get kHelpKb25Title => 'Yolculuğu nasıl iptal ederim?';
+
+  @override
+  String get kHelpKb25Answer =>
+      'Yolculuk başlamadan önce yolculuk ekranında Yolculuğu iptal et\'e dokunun ve bir neden seçin; hemen iptal edilir. Yolculuğa başladıktan sonra düğme İptal talep et olur: sürücüden onay istenir ve onaylayana kadar ekranda İptal talep edildi görünür.';
+
+  @override
+  String get kHelpKb26Title => 'Sürücüm iptal etti';
+
+  @override
+  String get kHelpKb26Answer =>
+      'Bir sürücü yalnızca siz araca binmeden iptal edebilir ve yolculuk ekranında gösterilen bir neden belirtir. İptal edilen yolculuk için sizden ücret alınmaz. Haritadan hemen başka bir yolculuk ayırtabilirsiniz.';
+
+  @override
+  String get kHelpKb26Action => 'Yolculuk ayırt';
+
+  @override
+  String get kHelpKb27Title => 'Yolculuğumu ailemle nasıl paylaşırım?';
+
+  @override
+  String get kHelpKb27Answer =>
+      'Yolculuk ekranındaki paylaş düğmesine dokunun. Hesabı olan ya da olmayan herkesin aracı haritada takip etmek için açabileceği bir getride.my bağlantısı gönderir. Bağlantı sürücüyü, aracı ve güzergâhı gösterir, ancak telefon numaralarını asla göstermez.';
+
+  @override
+  String get kHelpKb28Title => 'SOS ne yapar?';
+
+  @override
+  String get kHelpKb28Answer =>
+      'Yolculuk sırasında SOS · Acil durum\'a dokunun. 999\'u (polis, ambulans ve itfaiye) arayabilir veya acil durum kişilerinize konumunuz, sürücü ve araçla birlikte SMS ile haber verebilirsiniz. Yolculuk dışında Hesap > Güvenlik > Acil Durum SOS, kişilerinize bulunduğunuz yerin harita bağlantısını gönderir.';
+
+  @override
+  String get kHelpKb28Action => 'Güvenliği aç';
+
+  @override
+  String get kHelpKb29Title => 'Acil durum kişilerini nasıl eklerim?';
+
+  @override
+  String get kHelpKb29Answer =>
+      'Hesap > Acil durum kişileri\'ne gidin ve yazarak veya kişilerinizden seçerek en fazla 5 kişi ekleyin. Acil Durum SOS bu kişilere mesaj gönderir. SOS\'a ihtiyaç duymadan önce en az bir kişi ekleyin.';
+
+  @override
+  String get kHelpKb29Action => 'Acil durum kişileri';
+
+  @override
+  String get kHelpKb30Title => 'VoiceProtection nedir?';
+
+  @override
+  String get kHelpKb30Answer =>
+      'VoiceProtection, Ayarlar ve Güvenlik\'teki bir anahtardır. Açıkken sürücünün telefonu Yolculuğu başlat\'tan yolculuğun sonuna kadar sesi kaydeder. Kayıt o telefonda kalır, uygulamada asla oynatılmaz ve 24 saat sonra silinir. Yalnızca bir yolculuk bildirilir ve bir destek temsilcisi isterse ekibimize ulaşır. Kayıt sürerken yolcu, yolculuk ekranında \"Sürücünüz güvenlik için ses kaydediyor\" ifadesini görür. Yalnızca telefonlarda.';
+
+  @override
+  String get kHelpKb30Action => 'Güvenliği aç';
+
+  @override
+  String get kHelpKb31Title => 'Geçmiş yolculuklarım ve makbuzlarım nerede?';
+
+  @override
+  String get kHelpKb31Answer =>
+      'Ayırttığınız yolculuklar için Yolculuklar\'ı açın; sürücü olarak sürdüğünüz yolculuklar için sürücü menüsündeki Yolculuk geçmişi\'ni açın. Biten bir yolculuğa dokunarak makbuzunu görün: rezervasyon numarası, güzergâh, saatler, sürücü ve araç, ödeme şekli, ücret ve varsa geçiş ücretleri ile diğer ücretler. Yazdırın veya paylaşmak ya da indirmek için PDF\'ye dokunun. Kopyalamak için üstteki rezervasyon kimliğine dokunun.';
+
+  @override
+  String get kHelpKb31Action => 'Yolculukları aç';
+
+  @override
+  String get kHelpKb32Title => 'Neden geçiş ücreti alındı?';
+
+  @override
+  String get kHelpKb32Answer =>
+      'Geçiş ücretleri ve diğer ücretler yolculuk bitince sürücü tarafından bildirilir ve makbuzunuzda yolculuk ücretinden ayrı satırlarda listelenir. Bir şey yanlış görünüyorsa yolculuğu açın ve rezervasyon numarasıyla destekle iletişime geçin.';
+
+  @override
+  String get kHelpKb32Action => 'Yolculukları aç';
+
+  @override
+  String get kHelpKb33Title => 'Yolculuklardan nasıl GET.coin kazanırım?';
+
+  @override
+  String get kHelpKb33Answer =>
+      'Tamamlanan bir yolculuk, yolculuğun ücretine göre fiyatlanan GET.coin kazandırabilir. Ödül, yolculuk bittiğinde yolculuk ekranından veya yolculuk uygulama kapalıyken bittiyse makbuzdan alınır. Her yolculuk ödülünü bir kez öder.';
+
+  @override
+  String get kHelpKb33Action => 'Yolculukları aç';
+
+  @override
+  String get kHelpKb34Title => 'GET.wallet, GET.credit ve GET.coin nedir?';
+
+  @override
+  String get kHelpKb34Answer =>
+      'GET.wallet, hem yolcu hem sürücü olarak kullanılan ana bakiyenizdir. GET.credit iş ortakları içindir: yolculuk komisyonunu ve uygulama içi hizmetleri öder ve GET.wallet\'tan yüklenir; komisyon borcu olduğunda sıfırın altına düşebilir. GET.coin, ücretlerde ve QR ödemelerinde kullanabileceğiniz, GET.wallet ile takas edebileceğiniz veya başkalarına gönderebileceğiniz bir ödül jetonudur.';
+
+  @override
+  String get kHelpKb34Action => 'Cüzdanı aç';
+
+  @override
+  String get kHelpKb35Title => 'Cüzdanıma nasıl bakiye yüklerim?';
+
+  @override
+  String get kHelpKb35Answer =>
+      'Uygulama içi bakiye yükleme henüz kullanılamıyor: bağlı bir ödeme altyapısı yok, bu nedenle GET.wallet uygulamadan yüklenemez. Para eklenmesi gerekiyorsa destekle iletişime geçin. Bu arada GET.coin yolculuklardan ve davetlerden kazanılabilir.';
+
+  @override
+  String get kHelpKb35Action => 'Destekle sohbet et';
+
+  @override
+  String get kHelpKb36Title => 'Birine nasıl GET.coin gönderirim?';
+
+  @override
+  String get kHelpKb36Answer =>
+      'Cüzdan > GET.coin: al, sat, gönder\'i açın, Gönder\'i seçin ve diğer kişinin telefon numarasını veya cüzdan kimliğini ve tutarı girin. Kabul etmesi için bir istek alır; kabul edene kadar hiçbir şey aktarılmaz ve istek 15 dakika sonra sona erer. Beklerken isteği geri çekebilirsiniz. Gizlilik için adının yalnızca kısa bir biçimini görürsünüz.';
+
+  @override
+  String get kHelpKb36Action => 'GET.coin gönder';
+
+  @override
+  String get kHelpKb37Title => 'Biri bana GET.coin gönderdi';
+
+  @override
+  String get kHelpKb37Answer =>
+      'Hangi ekranda olursanız olun, üstünde göndereni ve tutarı belirten bir onay kartı görünür. Jetonları almak için Kabul et\'e veya Reddet\'e dokunun. Yanıtsız bıraktığınız bir istek 15 dakika sonra sona erer.';
+
+  @override
+  String get kHelpKb37Action => 'Cüzdanı aç';
+
+  @override
+  String get kHelpKb38Title => 'GET.coin\'i nasıl alır veya satarım?';
+
+  @override
+  String get kHelpKb38Answer =>
+      'Cüzdan > GET.coin: al, sat, gönder\'i açın. Alım GET.wallet\'tan RM alır, satış ise geri koyar. Alış ve satış fiyatları onaylamadan önce gösterilir ve operatör tarafından belirlenir; işlem sunucunun fiyatıyla gerçekleşir.';
+
+  @override
+  String get kHelpKb38Action => 'GET.coin al-sat';
+
+  @override
+  String get kHelpKb39Title => 'QR kodla nasıl öderim?';
+
+  @override
+  String get kHelpKb39Answer =>
+      'Cüzdan > Tara ve Öde\'yi açın ve kamerayı koda tutun (veya kodu yapıştırın). Bir satıcının kodu GET.wallet\'tan ödenir, isteğe bağlı olarak bir kısmı GET.coin ile ödenebilir. Bir GET.ride hesabının kodu, o hesaba yönelik Gönder\'i açar.';
+
+  @override
+  String get kHelpKb39Action => 'Tara ve Öde';
+
+  @override
+  String get kHelpKb40Title => 'QR kodumla nasıl para alırım?';
+
+  @override
+  String get kHelpKb40Answer =>
+      'Kodunuzu göstermek için Cüzdan > Al\'ı açın, isterseniz sabit bir tutarla (60 saniye geçerli). GET.coin QR aynı kodu cüzdan kimliğinizle gösterir.';
+
+  @override
+  String get kHelpKb40Action => 'QR\'ımı göster';
+
+  @override
+  String get kHelpKb41Title => 'Cüzdan geçmişim nerede?';
+
+  @override
+  String get kHelpKb41Answer =>
+      'Cüzdan > Tümünü gör\'ü açın. Geçmiş, işlemlerinizi aylık olarak sayfalar halinde gösterir; her cüzdan için sekmeler (iş ortakları için GET.credit), Yolculuk, Ödül, Davet ve Transfer gibi kategori çipleri ve her satırın ayrıntıları vardır.';
+
+  @override
+  String get kHelpKb41Action => 'Cüzdan geçmişi';
+
+  @override
+  String get kHelpKb42Title => 'Davetler nasıl çalışır?';
+
+  @override
+  String get kHelpKb42Answer =>
+      'Kodunuz ve davet bağlantınız için Hesap > Arkadaşlarını davet et\'i açın. Yeni hesapla kaydolan ve PIN belirleme adımında kodunuzu giren bir arkadaş, ikinize de bonus GET.coin kazandırır. Kod yalnızca son 7 gün içinde oluşturulmuş bir hesap tarafından kabul edilir.';
+
+  @override
+  String get kHelpKb42Action => 'Arkadaşlarını davet et';
+
+  @override
+  String get kHelpKb43Title => 'Nasıl sürücü olurum?';
+
+  @override
+  String get kHelpKb43Answer =>
+      'Sürüş sekmesini açın ve Başlayın\'a dokunun. Başvuru sırayla ilerler: henüz profil fotoğrafınız yoksa canlı bir özçekim, hizmet bölgeniz, sunacağınız Partner Service türleri, kimliğiniz (MyKad, MyPR veya pasaport) ve ondan okunan bilgiler, ardından hizmetleriniz gerektiriyorsa şirketiniz, sürücü izniniz ve belgeleriyle birlikte aracınız, son olarak da hizmet belgeleri. Kaldığınız yerden devam eder. Gönderildikten sonra bir yönetici inceler; hesabınız onaylanınca iş alabilirsiniz.';
+
+  @override
+  String get kHelpKb43Action => 'Başvurunuzu başlatın';
+
+  @override
+  String get kHelpKb44Title => 'İş ortaklığı başvurum reddedildi';
+
+  @override
+  String get kHelpKb44Answer =>
+      'Sürüş sekmesi, yöneticinin nedeniyle birlikte Başvuru onaylanmadı gösterir. Belirttikleri şeyi (genellikle bir belgeyi) düzeltin, ardından yeniden İncelemeye gönder\'e dokunun. Aynı ekrandan destekle de iletişime geçebilirsiniz.';
+
+  @override
+  String get kHelpKb44Action => 'Sürüş\'ü aç';
+
+  @override
+  String get kHelpKb45Title => 'Onay ne kadar sürer?';
+
+  @override
+  String get kHelpKb45Answer =>
+      'Başvurunuz incelenmek üzere bir yöneticide; karar verene kadar Sürüş sekmesi Onay bekleniyor gösterir ve karar verildiğinde bildirim alırsınız. Belgeler gerekli yazıyorsa, bir yönetici bazı belgelerin güncellenmesini istiyordur: reddedilen veya süresi dolanları yükleyin.';
+
+  @override
+  String get kHelpKb45Action => 'Sürüş\'ü aç';
+
+  @override
+  String get kHelpKb46Title => 'Belgelerimi nasıl yükler veya yenilerim?';
+
+  @override
+  String get kHelpKb46Answer =>
+      'Sürüş\'ü (veya sürücü menüsü > Belgeler\'i) açın. Gerekli her belge durumunu gösterir; reddedilen veya süresi dolan belgenin yeni bir fotoğrafını yükleyin. Fotoğraflar mümkün olduğunda otomatik olarak kontrol edilir, ardından bir yönetici tarafından incelenir.';
+
+  @override
+  String get kHelpKb46Action => 'Belgeleri güncelle';
+
+  @override
+  String get kHelpKb47Title => 'Aracımı nasıl kaydederim?';
+
+  @override
+  String get kHelpKb47Answer =>
+      'Sürüş > Araçlarım > Araç ekle\'ye gidin. Plakayı, marka ve modeli, yılı ve rengi girin, dört fotoğraf ve sahibini ekleyin (veya kendi aracımı seçin), ardından aracın belgelerini yükleyin. Bir yönetici tarafından incelenir. Başka bir hesaba kayıtlı bir plaka eklenemez.';
+
+  @override
+  String get kHelpKb47Action => 'Araç ekle';
+
+  @override
+  String get kHelpKb48Title => 'Nasıl çevrimiçi olup talep alırım?';
+
+  @override
+  String get kHelpKb48Answer =>
+      'Sürüş sekmesinde kendinizi çevrimiçi yapın. Açık talepler en yakından başlayarak listelenir; birini almak için kabul edin. Otomatik kabul yeni talepleri sizin için alır, OfferMe taleplerine izin ver ise yolcunun izin verdiği yerlerde kendi fiyatınızı göndermenizi sağlar. Çevrimiçi olmadan önce belgeleriniz kontrol edilir.';
+
+  @override
+  String get kHelpKb48Action => 'Sürüş\'ü aç';
+
+  @override
+  String get kHelpKb49Title => 'Bir yolcuya nasıl fiyat teklif ederim?';
+
+  @override
+  String get kHelpKb49Answer =>
+      'Tekliflere açık bir talepte Fiyat teklif et\'e dokunun ve hazır bir seçenek belirleyin (+%20, +%30 veya +%50). Yolcunun yanıt vermek için en fazla 45 saniyesi vardır; kazanıp kazanmadığınızı, geçildiğinizi, reddedildiğinizi veya yolcunun ücreti artırdığını görürsünüz. Yalnızca yolcuların fiyatlarını almak için OfferMe taleplerine izin ver\'i kapatın.';
+
+  @override
+  String get kHelpKb50Title => 'Bir yolculuğu nasıl tamamlarım?';
+
+  @override
+  String get kHelpKb50Answer =>
+      'Yolculuk ekranında: Yol tarifi navigasyon uygulamanızı açar, ardından Vardım olarak işaretleyin, yolcunun yolculuk kodunu girin, yolculuğu Başlatın ve bırakış noktasında varsa geçiş ücretlerini veya diğer ücretleri bildirerek Tamamlayın. Yolculuk tamamlandığında komisyon GET.credit\'ten alınır.';
+
+  @override
+  String get kHelpKb51Title => 'Komisyon neden GET.credit\'ten alındı?';
+
+  @override
+  String get kHelpKb51Answer =>
+      'Platform komisyonu, tamamlanan her yolculuk için bir kez, operatörün bölgeniz için belirlediği oranda GET.credit\'ten alınır. Komisyon borcu olduğunda GET.credit sıfırın altına düşebilir. Cüzdan ekranında GET.wallet\'tan yükleyin.';
+
+  @override
+  String get kHelpKb51Action => 'Cüzdanı aç';
+
+  @override
+  String get kHelpKb52Title => 'Varış yeri modu nedir?';
+
+  @override
+  String get kHelpKb52Answer =>
+      'Sürüş sekmesinde çevrimiçiyken nereye gittiğinizi belirleyin ve varış yeri modunu açın. Sizi en az 2 km yaklaştıran talepler önce listelenir ve Hedefinize doğru olarak işaretlenir; otomatik kabul yalnızca bunları alır.';
+
+  @override
+  String get kHelpKb52Action => 'Sürüş\'ü aç';
+
+  @override
+  String get kHelpKb53Title => 'Paylaşılan araçlar nasıl çalışır?';
+
+  @override
+  String get kHelpKb53Answer =>
+      'Bir araç, sahibi ve bir yöneticinin eklediği sürücüler tarafından kullanılabilir. Aracı Sürüş sekmesinin Araç kartından seçin; aynı anda yalnızca bir sürücü kullanabilir. Bir sonraki sürücünün alabilmesi için işiniz bitince Teslim et\'e dokunun.';
+
+  @override
+  String get kHelpKb53Action => 'Sürüş\'ü aç';
+
+  @override
+  String get kHelpKb54Title => 'Hangi navigasyon uygulaması açılır?';
+
+  @override
+  String get kHelpKb54Answer =>
+      'Ayarlar > Navigasyon uygulaması\'ndan Google Maps, Waze veya (Apple cihazlarda) Apple Haritalar\'ı seçebilirsiniz. Yolculuktaki Yol tarifi düğmesi seçtiğinizi açar.';
+
+  @override
+  String get kHelpKb54Action => 'Ayarları aç';
+
+  @override
+  String get kHelpKb55Title => 'TEKSI modu nedir?';
+
+  @override
+  String get kHelpKb55Answer =>
+      'TEKSI taksimetreli taksi hizmetidir; e-hailing uygulamadan yolculuk talepleri alır. Her iki türe de sahip bir iş ortağı, menüdeki Ortak Modu\'ndan birini seçer. TEKSI, taksi sürücü izninizi açar; orada Meter Digital düğmesi taksimetreyi başlatır; önce belgeleriniz, aracınız ve izniniz kontrol edilir.';
+
+  @override
+  String get kHelpKb55Action => 'Sürücü izni';
+
+  @override
+  String get kHelpKb56Title => 'Meter Digital nasıl çalışır?';
+
+  @override
+  String get kHelpKb56Answer =>
+      'Meter Digital, sokaktan alınan kiralamaları operatörün tarife kartına göre ücretlendirir. Bağlıysa aracın OBD-II okuyucusuyla yolculuğu ölçer, tarife kartı izin veriyorsa GPS\'e geçer. Yolcu bindiğinde BAŞLAT\'a, gerektiğinde DURAKLAT / DEVAM\'a ve varış yerinde BİTİR\'e basın. GÜNDÜZ / GECE ve EK ÜCRET tuşları gece tarifesini ve ek ücretleri uygular. Süren bir kiralama bitirilmeden bırakılamaz.';
+
+  @override
+  String get kHelpKb56Action => 'Taksimetreyi aç';
+
+  @override
+  String get kHelpKb57Title => 'Bir kiralamayı bitirince ne olur?';
+
+  @override
+  String get kHelpKb57Answer =>
+      'BİTİR ücreti hemen durdurur. Ardından yolcuları, bagajı, geçiş ücretlerini ve diğer ücretleri ve bir havalimanının söz konusu olup olmadığını (kendi ek ücretini ekler) bildirin. YOLCULUĞA DEVAM ET yolcuyu geri alır ve şu andan itibaren yeniden başlatır. Kiralama, yazdırabileceğiniz veya kopyalayabileceğiniz bir makbuzla yolculuk kaydına kaydedilir.';
+
+  @override
+  String get kHelpKb57Action => 'Taksimetreyi aç';
+
+  @override
+  String get kHelpKb58Title => 'Taksimetreyi neden açamıyorum?';
+
+  @override
+  String get kHelpKb58Answer =>
+      'Taksimetre açılmadan önce uygulama, TEKSI belgelerinizin eksiksiz olduğunu, bir aracınız olduğunu ve taksi sürücü izninizin kimliğinizle (IC) eşleştiğini, süresinin dolmadığını ve kullandığınız araca ait olduğunu kontrol eder. Mesaj hangi kontrolün başarısız olduğunu söyler; belgeyi güncelleyin veya doğru aracı seçin.';
+
+  @override
+  String get kHelpKb58Action => 'Sürücü izni';
+
+  @override
+  String get kHelpKb59Title => 'OBD-II okuyucuyu nasıl bağlarım?';
+
+  @override
+  String get kHelpKb59Answer =>
+      'Taksimetrenin okuyucu düğmesinden OBD-II okuyucu ekranını açın. Bir Wi-Fi okuyucuyu adresiyle ekleyin veya bir Bluetooth LE okuyucu tarayın (telefonunuzun kendi Bluetooth listesinde görünmez), seçin ve bağlanın. Bağlantı kendiliğinden yeniden kurulur. Bir tarayıcı okuyucuya bağlanamaz.';
+
+  @override
+  String get kHelpKb59Action => 'OBD-II okuyucu';
+
+  @override
+  String get kHelpKb60Title => 'Araç bilgileri neyi gösterir?';
+
+  @override
+  String get kHelpKb60Answer =>
+      'Bağlı bir OBD-II okuyucuyla Araç bilgileri kilometre sayacını, yakıt seviyesini ve tahmini menzili, VIN ve ECU kimliğini, kayıtlı ve bekleyen arıza kodlarını, hazırlık monitörlerini ve aracın bildirdiği her parametreyi gösterir.';
+
+  @override
+  String get kHelpKb60Action => 'Araç bilgileri';
+
+  @override
+  String get kHelpKb61Title => 'Makbuz yazıcısını nasıl kurarım?';
+
+  @override
+  String get kHelpKb61Answer =>
+      'Taksimetrenin yazıcı düğmesinden uygulama içi taramayla bulunan bir Bluetooth LE yazıcı veya IP adresiyle (port 9100) bir Wi-Fi yazıcı ekleyin, kâğıt genişliğini (58 veya 80 mm) seçin, yazıcıyı seçin ve bir deneme baskısı yapın. Makbuzlar artık doğrudan ona yazdırılır.';
+
+  @override
+  String get kHelpKb61Action => 'Makbuz yazıcısı';
+
+  @override
+  String get kHelpKb62Title => 'Taksi sürücü iznim nerede?';
+
+  @override
+  String get kHelpKb62Answer =>
+      'TEKSI iş ortakları izinlerini Sürüş > izin rozetinden görür: yüklenen taksi sürücü izni, inceleme durumu ve son geçerlilik tarihi (30 gün kala uyarıyla). Yenilendiğinde belgelerinizden yenisini yükleyin.';
+
+  @override
+  String get kHelpKb62Action => 'Sürücü izni';
+
+  @override
+  String get kHelpKb63Title => 'Destekle nasıl iletişime geçerim?';
+
+  @override
+  String get kHelpKb63Answer =>
+      'Yardım ve destek\'i açın ve Bizimle sohbet edin\'e dokunun. Ekibimiz sohbette yanıt verir; fotoğraf veya video gönderebilirsiniz. Uygulama içi sesli arama için sohbetteki Desteği ara\'yı kullanın.';
+
+  @override
+  String get kHelpKb63Action => 'Destekle sohbet et';
+
+  @override
+  String get kHelpKb64Title => 'Bir yolculukla ilgili sorunu nasıl bildiririm?';
+
+  @override
+  String get kHelpKb64Answer =>
+      'Rezervasyon numarasını bulmak için yolculuğu Yolculuklar\'dan açın, ardından Yardım ve destek\'te bir sohbet başlatıp ne olduğunu anlatın. Kayıp bir eşya için ne olduğunu ve nerede oturduğunuzu belirtin. Acil durumda önce SOS\'u kullanın.';
+
+  @override
+  String get kHelpKb64Action => 'Destekle sohbet et';
+
+  @override
+  String get kHelpKb65Title => 'Bildirim alacak mıyım?';
+
+  @override
+  String get kHelpKb65Answer =>
+      'Android ve iPhone\'da uygulama, yolculuk talepleri (iş ortakları için), GET.coin transferleri ve operatörden gelen güncellemeler için anlık bildirimler gönderir. Telefonunuzun ayarlarında GET.ride için bildirimlere izin verin. Birine dokunmak doğru ekranı açar.';
+
+  @override
+  String get kHelpKb66Title => 'TEKSI EV sipariş edebilir miyim?';
+
+  @override
+  String get kHelpKb66Answer =>
+      'Hesap > TEKSI EV ayırt, model ve donanım seçimi, sipariş ücreti, sahip, plaka, finansman, teslimat danışmanı ve teslimat tarihi adımlarında size yol gösterir. Uygulamada hiçbir ücret alınmaz; ödemeler arka ofis tarafından kaydedilir. Siparişten çıkıp daha sonra devam edebilirsiniz.';
+
+  @override
+  String get kHelpKb66Action => 'TEKSI EV ayırt';
+
+  @override
+  String get kHelpKb67Title => 'Yardım makalelerini nasıl eklerim?';
+
+  @override
+  String get kHelpKb67Answer =>
+      'Yönetici > Ayarlar > Yardım makaleleri tüm makaleleri listeler. Makaleleri oluşturun, düzenleyin, kapatın veya silin; hedef kitleyi ve isteğe bağlı bir uygulama içi eylemi belirleyin. Yanıtlanmamış sorular sekmesi, kişilerin sorduğu ancak hiçbir şeyle eşleşmeyen veya yararsız olarak işaretlenen soruları gösterir; Bundan makale oluştur, sorudan yeni bir makale başlatır.';
+
+  @override
+  String get kHelpKb67Action => 'Yardım makaleleri';
+
+  @override
+  String get kHelpKb68Title => 'İş ortağı belgelerini nasıl incelerim?';
+
+  @override
+  String get kHelpKb68Answer =>
+      'Yönetici > Belgeler inceleme kuyruğudur: bir belgenin dosyalarını ve otomatik kontrolünü açın, ardından bir notla onaylayın veya reddedin. Yönetici > İş ortakları bir iş ortağının durumunu belirler; ret veya engelleme, iş ortağının gördüğü bir nedenle birlikte gelir.';
+
+  @override
+  String get kHelpKb68Action => 'Belgeler';
+
+  @override
+  String get kHelpKb69Title => 'Herkese nasıl anlık bildirim gönderirim?';
+
+  @override
+  String get kHelpKb69Answer =>
+      'Yönetici > Anlık bildirimler herkese, yolculara veya iş ortaklarına mesaj gönderir ve gönderilenlerin geçmişini tutar.';
+
+  @override
+  String get kHelpKb69Action => 'Anlık bildirimler';
+
+  @override
+  String get kHelpKb70Title => 'Hesabımı nasıl silerim?';
+
+  @override
+  String get kHelpKb70Answer =>
+      'Ayarlar > Hesabı sil. PIN\'iniz veya bir SMS koduyla onaylayın. Yolculuk sırasında silemezsiniz; yaklaşan planlı yolculuklar ücretsiz iptal edilir. Yolculuklarınız, makbuzlarınız ve varsa bakiyeniz kayıtlarda tutulur ve dondurulur; numaranız yeni bir hesap olarak tekrar kaydolmaya açık olur. Geri dönerseniz, eski geçmişinizi yeni hesaba bağlamasını destekten isteyin.';
+
+  @override
+  String get kHelpKb70Action => 'Hesabı sil';
+
+  @override
+  String get kBookForDuplicateForOthers =>
+      'Bu yolcu için zaten devam eden bir yolculuğunuz var.';
+
+  @override
+  String get kBookForDuplicateOwn =>
+      'Zaten devam eden bir yolculuk talebiniz var. Aynı anda yalnızca bir tane gönderilebilir.';
+
+  @override
+  String get kBookForEnterName => 'Yolcunun adını girin.';
+
+  @override
+  String get kBookForNameTooLong => 'Ad çok uzun.';
+
+  @override
+  String get kBookForEnterPhone => 'Yolcunun telefon numarasını girin.';
+
+  @override
+  String get kFareTeksiDescription => 'Taksimetreli taksi';
+
+  @override
+  String get kFareRideDescription => 'Günlük yolculuklar';
+
+  @override
+  String get kFareComfortDescription => 'Daha yeni, daha geniş araçlar';
+
+  @override
+  String get kFareSixSeaterDescription => '6 koltuğa kadar';
+
+  @override
+  String get kFarePremiumDescription => 'Makam araçları';
+
+  @override
+  String get kRideReadAloudYourPassenger => 'Yolcunuz';
+
+  @override
+  String kRideReadAloudSharedLocation(String who) {
+    return '$who bir konum paylaştı.';
+  }
+
+  @override
+  String kRideReadAloudSentPhoto(String who) {
+    return '$who bir fotoğraf gönderdi.';
+  }
+
+  @override
+  String kRideReadAloudSentVoiceNote(String who) {
+    return '$who bir sesli not gönderdi.';
+  }
+
+  @override
+  String kRideReadAloudSentMessage(String who) {
+    return '$who bir mesaj gönderdi.';
+  }
+
+  @override
+  String kRideReadAloudSays(String who, String body) {
+    return '$who diyor ki: $body';
+  }
+
+  @override
+  String get kSideMenuComingSoonTitle => 'Çok Yakında';
+
+  @override
+  String get kSideMenuComingSoonBody => 'Bu özellik henüz kullanılamıyor.';
+
+  @override
+  String kSignInSecurityPasskeyWrongAddress(String host) {
+    return 'Geçiş anahtarları bu sayfada değil, $host üzerinde ve GET.ride telefon uygulamasında çalışır. Bir tane kaydetmek veya onunla giriş yapmak için $host adresini açın.';
+  }
+
+  @override
+  String get kSignInSecuritySignedOutElsewhere =>
+      'Başka bir cihazda giriş yaptınız, bu yüzden burada oturumunuz kapatıldı. Bu siz değilseniz tekrar giriş yapın ve PIN\'inizi değiştirin.';
+
+  @override
+  String kSignInSecuritySignedOutAllowedDevices(String allowed) {
+    return 'Bu hesap izin verilen sayıda cihazda ($allowed) oturum açmış durumda, bu yüzden en uzun süre önce oturum açılan bu cihazın oturumu kapatıldı. Bu siz değilseniz tekrar giriş yapın ve PIN\'inizi değiştirin.';
+  }
+
+  @override
+  String get kSupportMediaSendPhotoOrVideo =>
+      'Bir fotoğraf veya video gönderin.';
+
+  @override
+  String get kSupportMediaFileUnreadable => 'Bu dosya okunamadı.';
+
+  @override
+  String get kSupportMediaFileTooBig => '50 MB\'tan küçük bir dosya seçin.';
+
+  @override
+  String get kCallRingerHandle => 'Yolculuk araması';
+
+  @override
+  String get kCallRingerMissedSubtitle =>
+      'Yolculuğunuzla ilgili cevapsız arama';
+
+  @override
+  String get kCallRingerChannel => 'Yolculuk aramaları';
+
+  @override
+  String get kCallRingerMissedChannel => 'Cevapsız yolculuk aramaları';
+
+  @override
+  String get kCallRingerAccept => 'Kabul et';
+
+  @override
+  String get kCallRingerDecline => 'Reddet';
+
+  @override
+  String get kRideRepositorySignInToBook =>
+      'Yolculuk ayırtmak için giriş yapın.';
+
+  @override
+  String get kRideRepositoryChooseDestination => 'Nereye gittiğinizi seçin.';
+
+  @override
+  String get kRideRepositoryBookForUnavailable =>
+      'Başkası için ayırtma henüz kullanılamıyor. Lütfen daha sonra tekrar deneyin.';
+
+  @override
+  String get kRideRepositoryCannotShare => 'Bu yolculuk paylaşılamıyor.';
+
+  @override
+  String get kAccountDeletionBookingOne =>
+      'Yaklaşan planlı yolculuğunuz ücretsiz iptal edilir.';
+
+  @override
+  String kAccountDeletionBookingMany(String count) {
+    return 'Yaklaşan $count planlı yolculuğunuz ücretsiz iptal edilir.';
+  }
+
+  @override
+  String get kAccountDeletionSignedOut =>
+      'Tüm cihazlarda oturumunuz kapatılır ve bu hesaba tekrar giriş yapamazsınız.';
+
+  @override
+  String get kAccountDeletionBalancesFrozen =>
+      'GET.wallet, GET.credit ve GET.coin bakiyeleriniz dondurulur. Önce bunları kullanın veya kapatın.';
+
+  @override
+  String get kAccountDeletionRecordsKept =>
+      'Yolculuklarınız ve makbuzlarınız yasanın gerektirdiği şekilde kayıtlarda tutulur.';
+
+  @override
+  String get kAccountDeletionPhoneFree =>
+      'Telefon numaranız serbest kalır: onunla tekrar kaydolmak yeni bir hesap oluşturur. İsterseniz destek eski geçmişinizi ona taşıyabilir.';
+
+  @override
+  String kAccountDeletionWiped(String days) {
+    return '$days gün sonra kişisel bilgileriniz hesabınızdan silinir. Destek kayıtlarındaki ve yedeklerdeki kopyalar güvenle saklanır ve başka hiçbir amaçla kullanılmaz.';
+  }
+
+  @override
+  String get kAccountDeletionWrongPin => 'Yanlış PIN. Lütfen tekrar deneyin.';
+
+  @override
+  String get kAccountDeletionConfirmNeeded =>
+      'Önce PIN\'iniz veya bir SMS koduyla siz olduğunuzu onaylayın.';
+
+  @override
+  String get kAccountDeletionActiveRide =>
+      'Önce yolculuğunuzu bitirin. Bittikten sonra hesabınızı silebilirsiniz.';
+
+  @override
+  String get kAccountDeletionAlreadyDeleted => 'Bu hesap zaten silinmiş.';
+
+  @override
+  String get kAccountDeletionFailed =>
+      'Hesabınız silinemedi. Lütfen tekrar deneyin.';
+
+  @override
+  String get kAppDisplayServiceComingSoon =>
+      'Bu hizmet henüz kullanılamıyor. Lütfen daha sonra tekrar bakın.';
+
+  @override
+  String get kAppDisplayRegistrationClosedTitle => 'Yeni kayıtlar kapalı';
+
+  @override
+  String get kAppDisplayRegistrationClosedMessage =>
+      'Bu numaranın hesabı yok. Yeni kayıt için lütfen Yönetici ile iletişime geçin.';
+
+  @override
+  String get kAppDisplayRegistrationClosedNoNumber =>
+      'Şu anda yeni hesap oluşturulamıyor. Zaten bir hesabınız varsa onun numarasıyla giriş yapın. Yeni bir hesap için lütfen Yönetici ile iletişime geçin.';
+
+  @override
+  String get kAppDisplayNoAccountTitle => 'Hesap bulunamadı';
+
+  @override
+  String get kAppDisplayNoAccountMessage =>
+      'Bu numara için bir hesap yok ve yeni kayıtlar şu anda kapalı.';
+
+  @override
+  String get kAppDisplayPassengerSignUpPaused =>
+      'Yeni yolcu hesapları duraklatıldı. Sürücü olarak kaydolabilirsiniz.';
+
+  @override
+  String get kAppDisplayDriverSignUpPaused =>
+      'Yeni sürücü hesapları duraklatıldı. Yolcu olarak kaydolabilirsiniz.';
+
+  @override
+  String get kAppDisplayPartnerRegistrationPausedTitle =>
+      'Yeni iş ortağı kaydı duraklatıldı';
+
+  @override
+  String get kAppDisplayPartnerRegistrationPausedMessage =>
+      'Şu anda yeni iş ortağı başvurusu almıyoruz. Lütfen daha sonra tekrar bakın.';
+
+  @override
+  String get kAppDisplayPinDriverPaused =>
+      'Yeni sürücü hesapları şu anda duraklatıldı. Lütfen daha sonra tekrar deneyin.';
+
+  @override
+  String get kAppDisplayPinPassengerPaused =>
+      'Yeni yolcu hesapları şu anda duraklatıldı. Lütfen daha sonra tekrar deneyin.';
+
+  @override
+  String get kAppDisplayPinPaused =>
+      'Yeni hesaplar şu anda duraklatıldı. Lütfen daha sonra tekrar deneyin.';
+
+  @override
+  String get kBleHandshakeBluetoothOff =>
+      'Bluetooth kapalı – yolculuk kodunu kullanın';
+
+  @override
+  String get kBleHandshakeSearchingDriver => 'Yolcunun telefonu aranıyor…';
+
+  @override
+  String get kBleHandshakeSearchingRider => 'Sürücünüzün telefonu aranıyor…';
+
+  @override
+  String get kBleHandshakeNearbyDriver => 'Yolcunun telefonu yakında…';
+
+  @override
+  String get kBleHandshakeNearbyRider => 'Sürücünüzün telefonu yakında…';
+
+  @override
+  String get kBleHandshakeDetectedDriver => 'Yolcu yakınınızda algılandı';
+
+  @override
+  String get kBleHandshakeDetectedRider => 'Sürücü yakınınızda algılandı';
+
+  @override
+  String get kBleHandshakeCountdown => 'Yolcu bulundu – yolculuk başlıyor';
+
+  @override
+  String get kBleHandshakeMatchedDriver => '✓ Doğru yolcu';
+
+  @override
+  String get kBleHandshakeMatchedRider => '✓ Doğru araç';
+
+  @override
+  String get kBleHandshakeStarted => 'Yolculuk Bluetooth ile başlatıldı';
+
+  @override
+  String get kBleHandshakeUseCode => 'Yolculuk kodunu kullanın';
+
+  @override
+  String get kBleHandshakeNextToYou => 'hemen yanınızda';
+
+  @override
+  String kBleHandshakeAboutMetres(String metres) {
+    return '~$metres m';
+  }
+
+  @override
+  String get kBleHandshakeOver30m => '30+ m uzakta';
+
+  @override
+  String get kBookingChipsNow => 'Şimdi';
+
+  @override
+  String get kBookingChipsLater => 'Sonra';
+
+  @override
+  String kCityCancelFreeFor(String time) {
+    return '$time boyunca ücretsiz iptal';
+  }
+
+  @override
+  String get kCityCancelFree => 'Ücretsiz iptal';
+
+  @override
+  String kCityCancelDriverHereCosts(String amount) {
+    return 'Sürücünüz geldi: şimdi iptal etmek $amount tutar';
+  }
+
+  @override
+  String kCityCancelCourierHereCosts(String amount) {
+    return 'Kuryeniz geldi: şimdi iptal etmek $amount tutar';
+  }
+
+  @override
+  String kCityCancelCostsNow(String amount) {
+    return 'Şimdi iptal etmek $amount tutar. Güvenlik nedenleri her zaman ücretsizdir.';
+  }
+
+  @override
+  String kCityCancelOwed(String amount) {
+    return '+ önceki bir yolculuktan $amount borç';
+  }
+
+  @override
+  String get kCityCancelButton => 'Yolculuğu iptal et';
+
+  @override
+  String kCityCancelButtonFee(String amount) {
+    return 'Yolculuğu iptal et ($amount)';
+  }
+
+  @override
+  String kCityCancelRateThisWeek(
+    String percent,
+    String cancels,
+    String rides,
+    String limit,
+    String minutes,
+  ) {
+    return 'Bu haftaki iptal oranınız: %$percent ($rides yolculuktan $cancels). %$limit üzerinde $minutes dk teklif gönderemezsiniz.';
+  }
+
+  @override
+  String kCityCancelRateDays(
+    String days,
+    String percent,
+    String cancels,
+    String rides,
+    String limit,
+    String minutes,
+  ) {
+    return 'Son $days gündeki iptal oranınız: %$percent ($rides yolculuktan $cancels). %$limit üzerinde $minutes dk teklif gönderemezsiniz.';
+  }
+
+  @override
+  String get kCourierPayerMe => 'Ben';
+
+  @override
+  String get kCourierPayerRecipient => 'Alıcı';
+
+  @override
+  String kCourierParcelSizeUpTo(String size, String kg) {
+    return '$size · $kg kg\'a kadar';
+  }
+
+  @override
+  String get kCourierAddPickup => 'Nereden alınacağını ekleyin.';
+
+  @override
+  String get kCourierAddDrop => 'Nereye teslim edileceğini ekleyin.';
+
+  @override
+  String get kCourierAddRecipientPhone =>
+      'Alıcının telefon numarasını ekleyin.';
+
+  @override
+  String get kCourierPhoneExample =>
+      '+60 12 345 6789 gibi bir telefon numarası girin.';
+
+  @override
+  String get kCourierChooseSize => 'Paket boyutunu seçin.';
+
+  @override
+  String get kCourierChooseVehicle => 'Bir araç seçin.';
+
+  @override
+  String kCourierTooHeavy(String vehicle) {
+    return 'Bu paket $vehicle için çok ağır.';
+  }
+
+  @override
+  String get kCourierEnterValue => 'Eşyalarınızın değerini girin.';
+
+  @override
+  String get kCourierValueOverLimit =>
+      'Eşyalarınızın değeri burada sınırın üzerinde.';
+
+  @override
+  String get kCourierConfirmProhibited =>
+      'Paketinizde yasaklı eşya olmadığını onaylayın.';
+
+  @override
+  String get kCourierOfferPrice => 'Fiyatınızı teklif edin.';
+
+  @override
+  String get kCourierStatusOpen => 'Kurye aranıyor';
+
+  @override
+  String get kCourierStatusAccepted => 'Kurye yolda';
+
+  @override
+  String get kCourierStatusArrived => 'Kurye alış noktasında';
+
+  @override
+  String get kCourierStatusOnTrip => 'Alıcıya gidiliyor';
+
+  @override
+  String get kCourierStatusCompleted => 'Teslim edildi';
+
+  @override
+  String get kCourierStatusCancelled => 'İptal edildi';
+
+  @override
+  String get kCourierStatusExpired => 'Kurye bulunamadı';
+
+  @override
+  String get kCourierCodeWrong => 'Bu kod doğru değil. Alıcıya tekrar sorun.';
+
+  @override
+  String kCourierCodeTooManyTries(String minutes) {
+    return 'Çok fazla deneme. $minutes dk sonra tekrar deneyin.';
+  }
+
+  @override
+  String get kCourierCodeCheckFailed =>
+      'Kod kontrol edilemedi. Tekrar deneyin.';
+
+  @override
+  String get kCourierCodeGive =>
+      'Bu kodu alıcıya verin. Kurye teslimatı bitirmek için kodu girer.';
+
+  @override
+  String kCourierCodeAlsoSent(String channels) {
+    return 'Kodu alıcıya $channels ile de göndeririz. Kurye teslimatı bitirmek için kodu girer.';
+  }
+
+  @override
+  String kCourierCodeSent(String channels) {
+    return 'Kodu alıcıya $channels ile göndeririz. Kurye teslimatı bitirmek için kodu girer.';
+  }
+
+  @override
+  String get kCourierSmsAndWhatsApp => 'SMS ve WhatsApp';
+
+  @override
+  String kCourierRecipientPays(String amount) {
+    return 'Alıcı teslimatta $amount nakit öder.';
+  }
+
+  @override
+  String kCourierCollectFromRecipient(String amount) {
+    return 'Alıcıdan $amount nakit tahsil edin.';
+  }
+
+  @override
+  String get kDocKindsColourDiffers =>
+      'Girilen renk değil (belgede Malayca yazılır).';
+
+  @override
+  String get kDocKindsOwnerNotOnFile =>
+      'Kayıtlı kişi değil: sahibinden yetki mektubu gerekli.';
+
+  @override
+  String get kDocKindsExpired => 'Süresi dolmuş.';
+
+  @override
+  String kDocKindsEndsInDays(String days) {
+    return '$days gün içinde sona eriyor.';
+  }
+
+  @override
+  String get kDocKindsWithinYear => 'Son 12 ay içinde olmalıdır.';
+
+  @override
+  String get kDocKindsOverAge => '15 yaşından eski: e-hailing sınırını aşıyor.';
+
+  @override
+  String get kDocKindsYearNotOnFile => 'Kayıtlı yıl değil.';
+
+  @override
+  String get kIdCheckReadPassportNumber => 'Pasaport numarası';
+
+  @override
+  String get kIdCheckReadIcNumber => 'IC numarası';
+
+  @override
+  String get kIdCheckReadIdNumber => 'Kimlik numarası';
+
+  @override
+  String get kIdCheckReadTryOnceMore => 'Bir kez daha deneyebilirsiniz.';
+
+  @override
+  String kIdCheckReadTryMoreTimes(String count) {
+    return '$count kez daha deneyebilirsiniz.';
+  }
+
+  @override
+  String get kIdCheckReadLimit =>
+      '3 kez denediniz. Ekibimiz kimliğinizi kontrol edip adınızı ve adresinizi ekleyecek.';
+
+  @override
+  String get kIdCheckReadClosed =>
+      'Bu kimlik kontrolü artık beklemede değil, bu yüzden yeniden okunacak bir şey yok.';
+
+  @override
+  String get kIdCheckReadBusy =>
+      'Kart okuyucumuz meşgul. Lütfen bir dakika sonra tekrar deneyin.';
+
+  @override
+  String get kIdCheckReadBadPhoto =>
+      'Bu fotoğrafı kullanamadık. Lütfen tekrar çekin.';
+
+  @override
+  String get kIdCheckReadFailed =>
+      'Kartınızı şu anda okuyamadık. Lütfen tekrar deneyin.';
+
+  @override
+  String get kIdCheckReadOtherCard =>
+      'Bu farklı bir kart. Lütfen kontrolde kullandığınız aynı MyKad\'i kullanın.';
+
+  @override
+  String get kIdCheckReadThanks =>
+      'Teşekkürler, adınızı ve adresinizi okuduk. Ekibimiz kimliğinizi kontrol edecek ve size haber vereceğiz.';
+
+  @override
+  String get kIdCheckReadStillAddress =>
+      'Adresinizi hâlâ okuyamadık. MyKad\'inizin ön yüzünün yeni bir fotoğrafını çekin: masada düz, iyi ışıkta, parlama olmadan.';
+
+  @override
+  String get kIdCheckReadStillName =>
+      'Adınızı hâlâ okuyamadık. MyKad\'inizin ön yüzünün yeni bir fotoğrafını çekin: masada düz, iyi ışıkta, parlama olmadan.';
+
+  @override
+  String get kIdCheckReadStillBoth =>
+      'Adınızı ve adresinizi hâlâ okuyamadık. MyKad\'inizin ön yüzünün yeni bir fotoğrafını çekin: masada düz, iyi ışıkta, parlama olmadan.';
+
+  @override
+  String get kIdCheckReadMale => 'Erkek';
+
+  @override
+  String get kIdCheckReadFemale => 'Kadın';
+
+  @override
+  String get kIdCheckReadOther => 'Diğer';
+
+  @override
+  String get kIdCheckReadMalaysian => 'Malezyalı';
+
+  @override
+  String get kIdCheckReadSingaporean => 'Singapurlu';
+
+  @override
+  String get kIdCheckReadIndonesian => 'Endonezyalı';
+
+  @override
+  String get kIdCheckReadThai => 'Taylandlı';
+
+  @override
+  String get kIdCheckReadFilipino => 'Filipinli';
+
+  @override
+  String get kIdCheckReadBruneian => 'Bruneyli';
+
+  @override
+  String get kIdCheckReadIndian => 'Hintli';
+
+  @override
+  String get kIdCheckReadChinese => 'Çinli';
+
+  @override
+  String get kIdCheckReadBangladeshi => 'Bangladeşli';
+
+  @override
+  String get kIdCheckReadNepali => 'Nepalli';
+
+  @override
+  String get kIdCheckReadPakistani => 'Pakistanlı';
+
+  @override
+  String get kIdCheckReadMyanmar => 'Myanmarlı';
+
+  @override
+  String get kIdCheckReadVietnamese => 'Vietnamlı';
+
+  @override
+  String get kIdCheckReadBritish => 'İngiliz';
+
+  @override
+  String get kIdCheckReadAmerican => 'Amerikalı';
+
+  @override
+  String get kInboxJustNow => 'Az önce';
+
+  @override
+  String kInboxMinutesAgo(String minutes) {
+    return '$minutes dk önce';
+  }
+
+  @override
+  String kInboxHoursAgo(String hours) {
+    return '$hours sa önce';
+  }
+
+  @override
+  String get kInboxYesterday => 'Dün';
+
+  @override
+  String kInboxDaysAgo(String days) {
+    return '$days gün önce';
+  }
+
+  @override
+  String get kInboxMonthJan => 'Oca';
+
+  @override
+  String get kInboxMonthFeb => 'Şub';
+
+  @override
+  String get kInboxMonthMar => 'Mar';
+
+  @override
+  String get kInboxMonthApr => 'Nis';
+
+  @override
+  String get kInboxMonthMay => 'May';
+
+  @override
+  String get kInboxMonthJun => 'Haz';
+
+  @override
+  String get kInboxMonthJul => 'Tem';
+
+  @override
+  String get kInboxMonthAug => 'Ağu';
+
+  @override
+  String get kInboxMonthSep => 'Eyl';
+
+  @override
+  String get kInboxMonthOct => 'Eki';
+
+  @override
+  String get kInboxMonthNov => 'Kas';
+
+  @override
+  String get kInboxMonthDec => 'Ara';
+
+  @override
+  String get kObdAdaptersRetryBluetooth =>
+      'Birkaç saniyede bir yeniden deneniyor. Kontağın açık olduğunu, okuyucunun takılı ve yakında olduğunu ve başka bir uygulama ya da telefonun ona bağlı olmadığını kontrol edin.';
+
+  @override
+  String get kObdAdaptersRetryMfi =>
+      'Birkaç saniyede bir yeniden deneniyor. Kontağın açık olduğunu ve okuyucunun Ayarlar > Bluetooth\'ta eşleştirildiğini ve başka bir uygulamada kullanılmadığını kontrol edin.';
+
+  @override
+  String get kObdAdaptersRetryUsb =>
+      'Birkaç saniyede bir yeniden deneniyor. Kontağın açık ve kablonun takılı olduğunu kontrol edin.';
+
+  @override
+  String get kObdAdaptersRetryWifi =>
+      'Birkaç saniyede bir yeniden deneniyor. Kontağın açık olduğunu ve telefonun okuyucunun Wi-Fi ağında olduğunu kontrol edin.';
+
+  @override
+  String get kObdAdaptersNameTooLong => 'Ad en fazla 60 karakter olmalıdır.';
+
+  @override
+  String get kObdAdaptersInvalidHost =>
+      'Geçerli bir IP adresi veya ana bilgisayar adı girin.';
+
+  @override
+  String get kObdAdaptersInvalidPort =>
+      'Port, 1 ile 65535 arasında bir tam sayı olmalıdır.';
+
+  @override
+  String get kObdAdaptersPickFromScan => 'Okuyucuyu taramadan seçin.';
+
+  @override
+  String get kObdAdaptersPickFromPaired =>
+      'Okuyucuyu eşleştirilmiş aksesuarlardan seçin.';
+
+  @override
+  String kPremiumPlusCarsYearOne(String years) {
+    return '$years yaşında veya daha yeni araçlar';
+  }
+
+  @override
+  String kPremiumPlusCarsYearsMany(String years) {
+    return '$years yaşında veya daha yeni araçlar';
+  }
+
+  @override
+  String get kPremiumPlusListedModels => 'listelenen modeller';
+
+  @override
+  String get kPremiumPlusListedCarModels => 'Listelenen araç modelleri';
+
+  @override
+  String kPremiumPlusRatedAtLeast(String rating) {
+    return 'puanı $rating+';
+  }
+
+  @override
+  String kPremiumPlusWithTrips(String trips) {
+    return '$trips+ yolculuklu';
+  }
+
+  @override
+  String kPremiumPlusDriversFirst(String rule) {
+    return 'Sürücüler: $rule';
+  }
+
+  @override
+  String kPremiumPlusDriversAfter(String rule) {
+    return 'sürücüler: $rule';
+  }
+
+  @override
+  String kPremiumPlusOff(String percent) {
+    return '%$percent indirim';
+  }
+
+  @override
+  String kPremiumPlusOffUpTo(String percent, String amount) {
+    return '%$percent indirim ($amount tutarına kadar)';
+  }
+
+  @override
+  String get kPremiumPlusPriorityMatching => 'öncelikli eşleşme';
+
+  @override
+  String get kPremiumPlusNoFreeCancelsLeft =>
+      'bu ay ücretsiz iptal hakkı kalmadı';
+
+  @override
+  String kPremiumPlusFreeCancelLeftOne(String count) {
+    return 'bu ay $count ücretsiz iptal hakkı kaldı';
+  }
+
+  @override
+  String kPremiumPlusFreeCancelsLeftMany(String count) {
+    return 'bu ay $count ücretsiz iptal hakkı kaldı';
+  }
+
+  @override
+  String get kPremiumPlusMember => 'GET.Plus üyesi';
+
+  @override
+  String get kPremiumPlusCoveredByYourFamily => 'Aile planınız kapsamında';
+
+  @override
+  String kPremiumPlusCoveredByHost(String host) {
+    return '$host tarafından aile planıyla karşılanıyor';
+  }
+
+  @override
+  String kPremiumPlusCoveredByHostS(String host) {
+    return '$host tarafından aile planıyla karşılanıyor';
+  }
+
+  @override
+  String get kPremiumPlusStatusActive => 'Etkin';
+
+  @override
+  String get kPremiumPlusStatusPaymentDue => 'Ödeme zamanı geldi';
+
+  @override
+  String get kPremiumPlusStatusEnded => 'Sona erdi';
+
+  @override
+  String get kPremiumPlusStatusExpired => 'Süresi dolmuş';
+
+  @override
+  String get kPremiumPlusCantTakePremium =>
+      'Henüz Premium talepleri alamazsınız. Premium için gerekenleri Hizmetler\'de görün.';
+
+  @override
+  String get kPremiumPlusTopUpToJoin =>
+      'GET.Plus\'a katılmak için GET.wallet\'a bakiye yükleyin.';
+
+  @override
+  String kPremiumPlusTopUpPrice(String price) {
+    return 'GET.wallet\'a bakiye yükleyin: GET.Plus aylık $price.';
+  }
+
+  @override
+  String get kPremiumPlusPriceChanged =>
+      'GET.Plus fiyatı az önce değişti. Kontrol edip tekrar deneyin.';
+
+  @override
+  String get kPremiumPlusNotOffered => 'GET.Plus burada henüz sunulmuyor.';
+
+  @override
+  String get kPremiumPlusNotMember => 'GET.Plus üyesi değilsiniz.';
+
+  @override
+  String get kPremiumPlusFailed =>
+      'Bu yapılamadı. Bağlantınızı kontrol edip tekrar deneyin.';
+
+  @override
+  String kRideExtrasHiddenOne(String count) {
+    return '$count talep gösterilmiyor: kapattığınız bir ek hizmet içeriyor.';
+  }
+
+  @override
+  String kRideExtrasHiddenMany(String count) {
+    return '$count talep gösterilmiyor: kapattığınız bir ek hizmet içeriyorlar.';
+  }
+
+  @override
+  String get kTeksiTariffNewLine => 'RM4 + RM1 / KM + RM0.30 / dakika';
+
+  @override
+  String get kTeksiTariffOldLineA => 'a) KM veya kesri başına RM4.00';
+
+  @override
+  String get kTeksiTariffOldLineB => 'b) 200 metre başına RM0.35 veya';
+
+  @override
+  String get kTeksiTariffOldLineC => 'c) 36 saniye başına RM0.35';
+
+  @override
+  String get kTeksiTariffBaseFare => 'RM4.00 açılış ücreti';
+
+  @override
+  String get kTeksiTariffPerKm => '+ KM başına RM1.00';
+
+  @override
+  String get kTeksiTariffPerMinute => '+ dakika başına RM0.30';
+
+  @override
+  String get kTeksiTariffNewBlurb =>
+      'Km ve dakika başına sabit fiyat. Daha basit ve öngörülebilir.';
+
+  @override
+  String get kTeksiTariffOldBlurb =>
+      'Standart düzenlenmiş taksimetre – mesafeye veya süreye göre artar.';
+
+  @override
+  String get kTeksiTariffNewRates => 'YENİ TARİFE';
+
+  @override
+  String get kTeksiTariffOldRates => 'ESKİ TARİFE';
+
+  @override
+  String kTeksiTariffRateCard(String name) {
+    return 'Tarife kartı: $name';
+  }
+
+  @override
+  String get kWalletQrDamaged => 'Bu GET kodu okunamıyor. Yenisini isteyin.';
+
+  @override
+  String get kWalletQrNotGetCode =>
+      'Bu bir GET ödeme kodu değil. Ödemek için bir GET.wallet QR\'ı tarayın.';
+
+  @override
+  String get kWalletQrAmountOverZero => '0\'dan büyük bir tutar girin.';
+
+  @override
+  String get kWalletQrMaxPayment =>
+      'Tek bir ödeme en fazla RM100,000 olabilir.';
+
+  @override
+  String get kWalletQrNotEnoughBalance => 'GET.wallet\'ta yeterli bakiye yok.';
+
+  @override
+  String get kWalletQrAmountRange =>
+      'RM0.01 ile RM100,000 arasında bir tutar girin.';
+
+  @override
+  String get kWalletQrSessionNoAccess =>
+      'Oturumunuz paylaşılan cüzdana erişemiyor. Lütfen tekrar giriş yapın.';
+
+  @override
+  String get kWalletQrPaymentFailed =>
+      'Ödeme başarısız. Lütfen tekrar deneyin.';
+
+  @override
+  String kWalletQrAccountNo(String number) {
+    return 'Hesap no. $number';
+  }
+
+  @override
+  String get kWalletQrShareCoin =>
+      'GET.coin göndermek için bu kodu GET.ride\'da tarayın.';
+
+  @override
+  String kWalletQrShareCoinTo(String name) {
+    return '$name kişisine GET.coin göndermek için bu kodu GET.ride\'da tarayın.';
+  }
+
+  @override
+  String get kWalletQrSharePayMe =>
+      'Bana ödeme yapmak için bu kodu GET.ride\'da tarayın.';
+
+  @override
+  String kWalletQrSharePayTo(String name) {
+    return '$name kişisine ödeme yapmak için bu kodu GET.ride\'da tarayın.';
+  }
+
+  @override
+  String kWalletQrShareAmount(String amount, String seconds) {
+    return 'Tutar: $amount (kod $seconds saniye sonra geçersiz olur).';
+  }
+
+  @override
+  String get kWalletQrHowToPoint =>
+      'Kamerayı diğer kişinin GET.ride QR koduna tutun, kodun tamamı çerçevenin içinde olsun.';
+
+  @override
+  String get kWalletQrHowToDark =>
+      'Okumak için çok mu karanlık? Fener düğmesiyle feneri açın.';
+
+  @override
+  String get kWalletQrHowToPaste =>
+      'Kamera yok mu veya kod okunmuyor mu? Kodun metnini kameranın altındaki kutuya yapıştırın.';
+
+  @override
+  String get kWalletQrHowToOpens =>
+      'Kodu, o kişiye GET.coin gönder\'i açar. GET.ride dışından gelen kodlar ödenmez.';
+
+  @override
+  String get kWalletQrHowToConfirm =>
+      'Tutarı girin ve göndermeden önce onayı kontrol edin.';
+
+  @override
+  String get kTeamRepositoryNewTeam => 'yeni ekip';
+
+  @override
+  String get kTeamRepositoryUser => 'Kullanıcı';
+
+  @override
+  String get kTeamRepositoryCodeTooShort =>
+      'Bu davet kodu çok kısa görünüyor. Kontrol edip tekrar deneyin.';
+
+  @override
+  String get kTeamRepositoryCodeNotFound =>
+      'Bu davet koduna sahip kimseyi bulamadık.';
+
+  @override
+  String get kTeamRepositoryOwnCode =>
+      'Bu sizin kendi kodunuz – bir ekip arkadaşınızın kodunu girin.';
+
+  @override
+  String get kTeamRepositoryAlreadyOnTeam =>
+      'Zaten bir ekiptesiniz. Geçmek için \"Ekip değiştir\"i kullanın.';
+
+  @override
+  String get kTeamRepositoryJoinFirst =>
+      'Değişiklik istemeden önce bir ekibe katılın.';
+
+  @override
+  String get kTeamRepositorySameTeam => 'Zaten o ekiptesiniz.';
+
+  @override
+  String get kTeamRepositoryRequestPending =>
+      'İncelenmeyi bekleyen bir değişiklik talebiniz zaten var.';
+
+  @override
+  String get kTeamRepositoryReasonRequired =>
+      'Lütfen değişiklik için bir neden belirtin.';
+
+  @override
+  String get kTeamRepositorySignIn =>
+      'Ekibinizi yönetmek için lütfen giriş yapın.';
+
+  @override
+  String get kCreditRechargeEnterAmount => '0\'dan büyük bir tutar girin.';
+
+  @override
+  String get kCreditRechargeNotEnough => 'GET.wallet\'ta yeterli bakiye yok.';
+
+  @override
+  String get kCreditRechargeNoAccess =>
+      'Oturumunuz paylaşılan cüzdana erişemiyor. Lütfen tekrar giriş yapın.';
+
+  @override
+  String get kCreditRechargeFailed =>
+      'Yükleme başarısız. Lütfen tekrar deneyin.';
+
+  @override
+  String get kIcInfoMale => 'Erkek';
+
+  @override
+  String get kIcInfoFemale => 'Kadın';
+
+  @override
+  String get kVehicleExpiryDocument => 'Belge';
+
+  @override
+  String get kVehicleExpiryVehicle => 'Araç';
+
+  @override
+  String kVehicleExpiryLine(String vehicle, String document) {
+    return '$vehicle: $document';
+  }
+
+  @override
+  String kVehicleExpiryLineExpired(
+    String vehicle,
+    String document,
+    String date,
+  ) {
+    return '$vehicle: $document (süresi $date tarihinde doldu)';
+  }
+
+  @override
+  String get kSavedPlacesChooseAddress => 'Önce adresi seçin';
+
+  @override
+  String get kSavedPlacesGiveName => 'Yere bir ad verin';
+
+  @override
+  String get kSavedPlacesNameTooLong => 'Ad çok uzun';
+
+  @override
+  String get kSavedDraftsJustNow => 'az önce';
+
+  @override
+  String kSavedDraftsMinAgo(String mins) {
+    return '$mins dk önce';
+  }
+
+  @override
+  String kSavedDraftsFreightLine(String ago) {
+    return '$ago bir Yük Taşıma ayırtıyordunuz.';
+  }
+
+  @override
+  String kSavedDraftsFromTo(String pickup, String drop) {
+    return '$pickup – $drop';
+  }
+
+  @override
+  String get kSavedDraftsContinueBooking => 'Rezervasyona devam et';
+
+  @override
+  String get kSavedDraftsStartOver => 'Baştan başla';
+
+  @override
+  String kSavedDraftsSize(String size) {
+    return 'Boyut $size';
+  }
+
+  @override
+  String kSavedDraftsTo(String place) {
+    return '$place adresine';
+  }
+
+  @override
+  String kSavedDraftsCourierLine(String ago) {
+    return '$ago bir paket gönderiyordunuz.';
+  }
+
+  @override
+  String get kSavedDraftsContinueSending => 'Göndermeye devam et';
+
+  @override
+  String kSavedDraftsNext(String step) {
+    return 'Sıradaki: $step';
+  }
+
+  @override
+  String kSavedDraftsVehicleLine(String ago) {
+    return '$ago bir araç ekliyordunuz.';
+  }
+
+  @override
+  String get kSavedDraftsContinueAdding => 'Eklemeye devam et';
+
+  @override
+  String get kSavedDraftsNotNow => 'Şimdi değil';
+
+  @override
+  String get kRideDraftJustNow => 'az önce';
+
+  @override
+  String kRideDraftMinAgo(String mins) {
+    return '$mins dk önce';
+  }
+
+  @override
+  String kRideDraftLine(String when) {
+    return '$when bir yolculuk ayırtıyordunuz.';
+  }
+
+  @override
+  String kRideDraftLineFor(String name, String when) {
+    return '$when $name için bir yolculuk ayırtıyordunuz.';
+  }
+
+  @override
+  String get kRoadInfoMotorway => 'Otoyol';
+
+  @override
+  String get kRoadInfoTrunk => 'Ana arter yolu';
+
+  @override
+  String get kRoadInfoPrimary => 'Birincil yol';
+
+  @override
+  String get kRoadInfoSecondary => 'İkincil yol';
+
+  @override
+  String get kRoadInfoTertiary => 'Üçüncül yol';
+
+  @override
+  String get kRoadInfoMinor => 'Tali yol';
+
+  @override
+  String get kRoadInfoResidential => 'Yerleşim yolu';
+
+  @override
+  String get kRoadInfoService => 'Servis yolu';
+
+  @override
+  String get kRoadInfoLivingStreet => 'Yaya öncelikli sokak';
+
+  @override
+  String get kCoinTransferEnterRecipient =>
+      'Bir telefon numarası veya cüzdan kimliği girin.';
+
+  @override
+  String get kCoinTransferNotSelf => 'Kendinize jeton gönderemezsiniz.';
+
+  @override
+  String get kCoinTransferEnterAmount => '0\'dan büyük bir tutar girin.';
+
+  @override
+  String get kCoinTransferNotEnough => 'Göndermek için yeterli GET.coin yok.';
+
+  @override
+  String get kCoinTransferRecipientNotFound =>
+      'Alıcı bulunamadı. Numarayı kontrol edip tekrar deneyin.';
+
+  @override
+  String get kCoinTransferSignInToSend =>
+      'GET.coin göndermek için tekrar giriş yapın.';
+
+  @override
+  String get kCoinTransferNotSetUp =>
+      'GET.coin gönderimi bu sunucuda henüz ayarlanmadı.';
+
+  @override
+  String get kCoinTransferRequestFailed =>
+      'Transfer talebi başarısız. Lütfen tekrar deneyin.';
+
+  @override
+  String get kCoinTransferAlreadyHandled => 'Bu transfer talebi zaten işlendi.';
+
+  @override
+  String get kCoinTransferNotFound => 'Transfer talebi bulunamadı.';
+
+  @override
+  String get kCoinTransferNotYours => 'Bu transfer talebi size yönelik değil.';
+
+  @override
+  String get kCoinTransferSignInToRespond =>
+      'Yanıt vermek için tekrar giriş yapın.';
+
+  @override
+  String get kCoinTransferSomethingWrong =>
+      'Bir şeyler ters gitti. Lütfen tekrar deneyin.';
+
+  @override
+  String get kCoinTransferTheRecipient => 'Alıcı';
+
+  @override
+  String kCoinTransferAccepted(String who, String coins) {
+    return '$who kabul etti. $coins gönderildi.';
+  }
+
+  @override
+  String kCoinTransferDeclined(String who) {
+    return '$who reddetti. Jeton gönderilmedi.';
+  }
+
+  @override
+  String get kCoinTransferCancelled =>
+      'Talep iptal edildi. Jeton gönderilmedi.';
+
+  @override
+  String kCoinTransferNoAnswer(String who) {
+    return '$who zamanında yanıt vermedi. Jeton gönderilmedi.';
+  }
+
+  @override
+  String get kCoinTransferFailedLow =>
+      'Transfer başarısız: kabul edildiğinde yeterli GET.coin yoktu.';
+
+  @override
+  String get kCoinTransferTheSender => 'gönderen';
+
+  @override
+  String kCoinTransferReceived(String coins, String name) {
+    return '$name kişisinden $coins aldınız.';
+  }
+
+  @override
+  String get kCoinTransferExpired => 'Bu transfer talebinin süresi doldu.';
+
+  @override
+  String get kCoinTransferSenderShort =>
+      'Gönderenin artık bu transfer için yeterli GET.coin\'i yok.';
+
+  @override
+  String get kRideBiddingUnavailableHere =>
+      'GET.ride şu anda burada kullanılamıyor.';
+
+  @override
+  String kRideBiddingOfferMore(String fare) {
+    return 'Yolcunun $fare ücretinden fazlasını teklif edin.';
+  }
+
+  @override
+  String kRideBiddingTooHigh(String times) {
+    return 'Bu, ücretin $times katından fazla.';
+  }
+
+  @override
+  String get kRideBiddingNewDriver => 'Yeni sürücü';
+
+  @override
+  String kRideBiddingTrip(String count) {
+    return '$count yolculuk';
+  }
+
+  @override
+  String kRideBiddingTrips(String count) {
+    return '$count yolculuk';
+  }
+
+  @override
+  String get kRideOffersCheapest => 'En ucuz';
+
+  @override
+  String get kRideOffersNearest => 'En yakın';
+
+  @override
+  String get kRideOffersTopRated => 'En yüksek puanlı';
+
+  @override
+  String kRideOffersMoreWaiting(String count) {
+    return '+$count tane daha bekliyor';
+  }
+
+  @override
+  String get kRideOffersNeedVehicle =>
+      'Bu iş için bir araç gerekiyor. İş ortağı bölümünde kullandığınız aracı seçin, ardından teklif verebilirsiniz.';
+
+  @override
+  String get kRideOffersPaused =>
+      'Bu hafta çok fazla yolculuk iptal ettiniz, bu yüzden teklifler bir süreliğine durduruldu.';
+
+  @override
+  String kRideOffersPausedUntil(String time) {
+    return 'Bu hafta çok fazla yolculuk iptal ettiniz. Saat $time itibarıyla yeniden teklif gönderebilirsiniz.';
+  }
+
+  @override
+  String get kRideOffersDeclined => 'Yolcu teklifinizi reddetti.';
+
+  @override
+  String get kRideOffersAmount =>
+      'Yolcunun ücretini veya daha fazlasını, en fazla 4 katını teklif edin.';
+
+  @override
+  String get kRideOffersClosed => 'Bu talep artık açık değil.';
+
+  @override
+  String get kRideOffersGone => 'Bu teklif artık geçerli değil.';
+
+  @override
+  String get kRideOffersTooMany => 'Bu talepte çok fazla teklif var.';
+
+  @override
+  String get kRideOffersCouldNotSend =>
+      'Gönderilemedi. Bağlantınızı kontrol edip tekrar deneyin.';
+
+  @override
+  String get kRideChatSent => 'Gönderildi';
+
+  @override
+  String get kRideChatDelivered => 'İletildi';
+
+  @override
+  String get kRideChatRead => 'Okundu';
+
+  @override
+  String get kRideChatSharedLocation => 'Konum paylaştı';
+
+  @override
+  String get kRideChatSentVoiceNote => 'Sesli not gönderdi';
+
+  @override
+  String get kRideChatSentPhoto => 'Fotoğraf gönderdi';
+
+  @override
+  String kRideChatPhotoCaption(String caption) {
+    return 'Fotoğraf: $caption';
+  }
+
+  @override
+  String get kRideChatPhotoUnreadable => 'Bu fotoğraf okunamadı.';
+
+  @override
+  String get kRideChatPhotoTooBig => '15 MB\'tan küçük bir fotoğraf seçin.';
+
+  @override
+  String get kRideChatRiderAtPickup => 'Alış noktasındayım';
+
+  @override
+  String get kRideChatRiderLate => '2 dakika gecikiyorum';
+
+  @override
+  String get kRideChatRiderCallMe => 'Lütfen beni arayın';
+
+  @override
+  String get kRideChatOk => 'Tamam';
+
+  @override
+  String get kRideChatDriverArrived => 'Geldim';
+
+  @override
+  String get kRideChatDriverOnWay => 'Yoldayım';
+
+  @override
+  String get kRideChatDriverTraffic => 'Trafiğe takıldım, 5 dakika';
+
+  @override
+  String get kRideChatToday => 'Bugün';
+
+  @override
+  String get kRideChatYesterday => 'Dün';
+
+  @override
+  String kScheduledRidesDay(String count) {
+    return '$count gün';
+  }
+
+  @override
+  String kScheduledRidesDays(String count) {
+    return '$count gün';
+  }
+
+  @override
+  String kScheduledRidesHours(String count) {
+    return '$count saat';
+  }
+
+  @override
+  String kScheduledRidesMinutes(String count) {
+    return '$count dakika';
+  }
+
+  @override
+  String kScheduledRidesTooSoon(String lead) {
+    return 'Şu andan en az $lead sonrası için bir saat seçin.';
+  }
+
+  @override
+  String kScheduledRidesTooFarDay(String count) {
+    return 'Yolculuklar en fazla $count gün öncesinden ayırtılabilir.';
+  }
+
+  @override
+  String kScheduledRidesTooFarDays(String count) {
+    return 'Yolculuklar en fazla $count gün öncesinden ayırtılabilir.';
+  }
+
+  @override
+  String get kScheduledRidesHire => 'Kiralama';
+
+  @override
+  String kScheduledRidesHireDay(String title, String day) {
+    return '$title · $day. gün';
+  }
+
+  @override
+  String kScheduledRidesHireDayOf(String title, String day, String days) {
+    return '$title · $day. gün / $days';
+  }
+
+  @override
+  String get kScheduledRidesStatusScheduled =>
+      'Ayırtıldı · saat yaklaşınca sürücü aranacak';
+
+  @override
+  String get kScheduledRidesStatusAssigned => 'Sürücü onaylandı';
+
+  @override
+  String get kScheduledRidesStatusDriverComing => 'Sürücünüz yolda';
+
+  @override
+  String get kScheduledRidesStatusFinding => 'Sürücünüz şimdi aranıyor';
+
+  @override
+  String get kScheduledRidesStatusCompleted => 'Tamamlandı';
+
+  @override
+  String get kScheduledRidesStatusLateCharged =>
+      'İptal edildi · geç iptal ücreti alındı';
+
+  @override
+  String get kScheduledRidesStatusLateDue =>
+      'İptal edildi · geç iptal ücreti sonraki yolculuğunuza eklendi';
+
+  @override
+  String get kScheduledRidesStatusLatePaid =>
+      'İptal edildi · geç iptal ücreti ödendi';
+
+  @override
+  String get kScheduledRidesStatusCancelled => 'İptal edildi';
+
+  @override
+  String get kScheduledRidesStatusExpired =>
+      'Sürücü bulunamadı · ücret alınmadı';
+
+  @override
+  String get kScheduledRidesErrOff => 'Planlı yolculuklar kullanılamıyor.';
+
+  @override
+  String get kScheduledRidesErrTime => 'Başka bir alış saati seçin.';
+
+  @override
+  String get kScheduledRidesErrLimit => 'Zaten 5 yaklaşan yolculuğunuz var.';
+
+  @override
+  String get kScheduledRidesErrTaken => 'Bu yolculuğu başka bir sürücü aldı.';
+
+  @override
+  String get kScheduledRidesErrClash =>
+      'Bu yolculuktan bir saat içinde zaten bir yolculuğunuz var.';
+
+  @override
+  String get kScheduledRidesErrOnTrip => 'Yolculuk zaten başladı.';
+
+  @override
+  String get kScheduledRidesErrClosed => 'Bu rezervasyon artık iptal edilemez.';
+
+  @override
+  String get kScheduledRidesErrNotAdvance =>
+      'İlgileniyorum olarak işaretleyin: ne zaman kabul edebileceğiniz size bildirilecek.';
+
+  @override
+  String get kScheduledRidesErrTooLate =>
+      'Bunun için alış saatine çok az kaldı.';
+
+  @override
+  String get kScheduledRidesErrOfferGone => 'Bu talep artık açık değil.';
+
+  @override
+  String get kScheduledRidesErrCodeSelf => 'Bu sizin kendi kodunuz.';
+
+  @override
+  String get kScheduledRidesErrCodeWait =>
+      'Eşleşmeyen çok fazla kod. Daha sonra tekrar deneyin.';
+
+  @override
+  String get kScheduledRidesErrCode =>
+      'Sürücünün My Ride kodunu kontrol edin veya GET.me QR\'ını tarayın.';
+
+  @override
+  String get kScheduledRidesErrFare =>
+      'Ücret hesaplanamadı. Lütfen tekrar deneyin.';
+
+  @override
+  String kScheduledRidesHandTo(String name) {
+    return '$name bu yolculuğu size devretmek istiyor';
+  }
+
+  @override
+  String get kScheduledRidesHandToSomeone =>
+      'Bir sürücü bu yolculuğu size devretmek istiyor';
+
+  @override
+  String get kScheduledRidesChosen => 'Bir yolcu bu yolculuk için sizi seçti';
+
+  @override
+  String kScheduledRidesWaitingFor(String name) {
+    return '$name kişisinin kabul etmesi bekleniyor';
+  }
+
+  @override
+  String get kScheduledRidesWaitingForDriver =>
+      'Sürücünün kabul etmesi bekleniyor';
+
+  @override
+  String get kScheduledRidesToday => 'Bugün';
+
+  @override
+  String get kScheduledRidesTomorrow => 'Yarın';
+
+  @override
+  String get kVehicleAssignmentOwner => 'Sahibi';
+
+  @override
+  String get kVehicleAssignmentDriver => 'Sürücü';
+
+  @override
+  String get kVehicleAssignmentCoDriver => 'Yardımcı sürücü';
+
+  @override
+  String get kVehicleAssignmentDrivingNow => 'Şu an kullanılıyor';
+
+  @override
+  String get kVehicleAssignmentAvailable => 'Müsait';
+
+  @override
+  String get kVehicleAssignmentPendingReview => 'İnceleme bekliyor';
+
+  @override
+  String get kVehicleAssignmentSetupNotFinished => 'Kurulum tamamlanmadı';
+
+  @override
+  String get kVehicleAssignmentContactAdmin => 'Yöneticiyle iletişime geçin';
+
+  @override
+  String get kVehicleAssignmentVehicle => 'Araç';
+
+  @override
+  String get kVehicleAssignmentLocked =>
+      'Bu araç kilitli. Bir yöneticiyle iletişime geçin.';
+
+  @override
+  String get kVehicleAssignmentReviewing =>
+      'Bir yönetici bu aracı hâlâ inceliyor.';
+
+  @override
+  String get kVehicleAssignmentFinishSetup => 'Önce kurulumu tamamlayın.';
+
+  @override
+  String get kVehicleAssignmentOwnerUnfinished =>
+      'Sahibi kurulumu tamamlamadı.';
+
+  @override
+  String get kVehicleAssignmentSignInToUse =>
+      'Bir aracı kullanmak için tekrar giriş yapın.';
+
+  @override
+  String get kVehicleAssignmentInUse =>
+      'Bu aracı başka bir sürücü kullanıyor. Önce teslim etmesini isteyin.';
+
+  @override
+  String get kVehicleAssignmentBusy =>
+      'Zaten başka bir araç kullanıyorsunuz. Önce onu teslim edin.';
+
+  @override
+  String get kVehicleAssignmentNotAssigned =>
+      'Artık bu araca atanmış değilsiniz.';
+
+  @override
+  String get kVehicleAssignmentNotApproved =>
+      'Bu aracın kullanımı henüz onaylanmadı.';
+
+  @override
+  String get kVehicleAssignmentTooOld =>
+      'Bu araç buradaki Partner Service türünüz için çok eski.';
+
+  @override
+  String get kVehicleAssignmentCouldNotSelect =>
+      'Bu araç seçilemedi. Lütfen tekrar deneyin.';
+
+  @override
+  String get kVehicleAssignmentSignInToRelease =>
+      'Aracı teslim etmek için tekrar giriş yapın.';
+
+  @override
+  String get kVehicleAssignmentCouldNotRelease =>
+      'Araç teslim edilemedi. Tekrar deneyin.';
+
+  @override
+  String kAirportQueueGuideStep(String count) {
+    return 'Nasıl gidilir · $count adım ›';
+  }
+
+  @override
+  String kAirportQueueGuideSteps(String count) {
+    return 'Nasıl gidilir · $count adım ›';
+  }
+
+  @override
+  String get kAirportQueueNoDriver =>
+      'Şu anda müsait havalimanı sürücüsü yok. Lütfen birkaç dakika sonra tekrar deneyin.';
+
+  @override
+  String get kAirportQueueTheAirport => 'havalimanı';
+
+  @override
+  String get kAirportQueueThePlace => 'yer';
+
+  @override
+  String get kAirportQueueAirportQueue => 'havalimanı sırası';
+
+  @override
+  String get kAirportQueuePlaceQueue => 'yer sırası';
+
+  @override
+  String kAirportQueueServiceQueue(String service) {
+    return '$service sırası';
+  }
+
+  @override
+  String get kAirportQueueOutsideAirport => 'Havalimanı dışında';
+
+  @override
+  String get kAirportQueueOutsidePlace => 'Yerin dışında';
+
+  @override
+  String kAirportQueueAt(String where) {
+    return '$where konumunda';
+  }
+
+  @override
+  String kAirportQueueDroppedAt(String where) {
+    return '$where konumunda bırakıldı';
+  }
+
+  @override
+  String kAirportQueueInQueue(String queue) {
+    return 'Sırada: $queue';
+  }
+
+  @override
+  String get kAirportQueueQueueOrder => 'Sıra siparişi';
+
+  @override
+  String get kAirportQueueAirportOrder => 'Havalimanı siparişi';
+
+  @override
+  String get kAirportQueueCantJoin => 'Sıraya girilemiyor';
+
+  @override
+  String get kAirportQueueNormalOrders => 'Normal siparişler.';
+
+  @override
+  String get kAirportQueueGoToZoneAirport =>
+      'Havalimanı siparişleri almak için bekleme alanına gidin.';
+
+  @override
+  String get kAirportQueueGoToZonePlace =>
+      'Yer siparişleri almak için bekleme alanına gidin.';
+
+  @override
+  String kAirportQueueGoWithin(String min, String queue) {
+    return '$queue için $min dk içinde bekleme alanına gidin.';
+  }
+
+  @override
+  String kAirportQueueLeftZone(String min) {
+    return 'Bekleme alanından çıktınız. Yerinizi korumak için $min dk içinde geri dönün.';
+  }
+
+  @override
+  String kAirportQueueOfWaiting(String total) {
+    return '/ $total bekleyen · yerinizi korumak için alanda kalın';
+  }
+
+  @override
+  String get kAirportQueuePickupAtAirport => 'Havalimanında alış';
+
+  @override
+  String get kAirportQueuePickupAtPlace => 'Yerde alış';
+
+  @override
+  String get kAirportQueueNoServiceAirport =>
+      'Aracınızın henüz onaylı bir hizmet türü yok, bu yüzden havalimanı sırasına giremez. Aracınızda bir tane seçin veya onaylamasını destekten isteyin.';
+
+  @override
+  String get kAirportQueueNoServicePlace =>
+      'Aracınızın henüz onaylı bir hizmet türü yok, bu yüzden yer sırasına giremez. Aracınızda bir tane seçin veya onaylamasını destekten isteyin.';
+
+  @override
+  String kAirportQueueDropFirstAirport(String where) {
+    return 'Yalnızca $where konumunda yolcu bırakan sürücüler havalimanı siparişlerini bekleyebilir.';
+  }
+
+  @override
+  String kAirportQueueDropFirstPlace(String where) {
+    return 'Yalnızca $where konumunda yolcu bırakan sürücüler yer siparişlerini bekleyebilir.';
+  }
+
+  @override
+  String get kMygigNoCharge => 'Ücret yok';
+
+  @override
+  String kMygigPctOfFare(String pct) {
+    return 'Her ücretin %$pct\'i';
+  }
+
+  @override
+  String kMygigPerTrip(String amount) {
+    return 'Yolculuk başına $amount';
+  }
+
+  @override
+  String kMygigPerDay(String amount) {
+    return 'Günlük $amount';
+  }
+
+  @override
+  String kMygigPerWeek(String amount) {
+    return 'Haftalık $amount';
+  }
+
+  @override
+  String kMygigPerMonth(String amount) {
+    return 'Aylık $amount';
+  }
+
+  @override
+  String kMygigPerHalf(String amount) {
+    return '6 ayda bir $amount';
+  }
+
+  @override
+  String kMygigPerYear(String amount) {
+    return 'Yıllık $amount';
+  }
+
+  @override
+  String get kMygigADay => 'günlük';
+
+  @override
+  String get kMygigAWeek => 'haftalık';
+
+  @override
+  String get kMygigAMonth => 'aylık';
+
+  @override
+  String get kMygigEveryHalf => '6 ayda bir';
+
+  @override
+  String get kMygigAYear => 'yıllık';
+
+  @override
+  String get kMygigLenToday => 'bugün';
+
+  @override
+  String get kMygigLenWeek => '1 hafta';
+
+  @override
+  String get kMygigLenMonth => '1 ay';
+
+  @override
+  String get kMygigLenHalf => '6 ay';
+
+  @override
+  String get kMygigLenYear => '1 yıl';
+
+  @override
+  String get kMygigPlanNone => 'Sizin için myGiG ücreti yok.';
+
+  @override
+  String kMygigPlanTrip(String fee) {
+    return 'myGiG ücreti: $fee, her yolculuk bittiğinde GET.credit\'inizden alınır.';
+  }
+
+  @override
+  String kMygigPlanPassUntil(String date) {
+    return 'myGiG kartı $date tarihine kadar etkin.';
+  }
+
+  @override
+  String kMygigPlanPassNeeded(String fee) {
+    return 'myGiG kartı gerekli: $fee.';
+  }
+
+  @override
+  String kMygigToday(String today) {
+    return 'Bugün myGiG: $today';
+  }
+
+  @override
+  String kMygigTodayOf(String today, String limit) {
+    return 'Bugün myGiG: $today / $limit';
+  }
+
+  @override
+  String kMygigNoteLatest(String version) {
+    return 'Kayıtlı · get.ride $version (en son sürüm). Ad gerekmez. Ücreti uygulamasına gönderebilirsiniz.';
+  }
+
+  @override
+  String kMygigNoteOld(String version) {
+    return 'Kayıtlı · get.ride $version, en son sürüm değil. Ad gerekmez. Yolculuk bağlantısını WhatsApp veya SMS ile gönderin.';
+  }
+
+  @override
+  String kMygigNoteOldLatest(String version, String latest) {
+    return 'Kayıtlı · get.ride $version, en son sürüm değil ($latest). Ad gerekmez. Yolculuk bağlantısını WhatsApp veya SMS ile gönderin.';
+  }
+
+  @override
+  String get kMygigOlderVersion => 'eski bir sürüm';
+
+  @override
+  String get kMygigNoteNone =>
+      'Adını girin. Yolculuk bağlantısını WhatsApp veya SMS ile gönderin.';
+
+  @override
+  String get kMygigNoteBlocked =>
+      'Ondan yeniden yolculuk almak için myGiG ayarlarında engeli kaldırın.';
+
+  @override
+  String get kMygigNoteShort => 'Numara tamamlanınca kontrol ediliyor…';
+
+  @override
+  String get kMygigWayApp => 'Uygulamasına gönder';
+
+  @override
+  String get kMygigWayWhatsapp => 'WhatsApp bağlantısı gönder';
+
+  @override
+  String get kMygigWaySms => 'SMS bağlantısı gönder';
+
+  @override
+  String get kMygigWayHere => 'Bu telefonda göster';
+
+  @override
+  String get kMygigWayAppSub =>
+      'get.ride\'da kabul eder ve yolculuğu oradan takip eder';
+
+  @override
+  String get kMygigWayLinkSub =>
+      'Ücreti kabul edip yolculuğu takip etmek için yolculuk bağlantısı';
+
+  @override
+  String get kMygigWayHereSub => 'Telefonunuzu yolcuya çevirin';
+
+  @override
+  String get kMygigPayCash => 'Nakit';
+
+  @override
+  String get kMygigPayLink => 'Bağlantıyla öde';
+
+  @override
+  String get kMygigHost => 'sahibi';
+
+  @override
+  String kMygigPayFamily(String host) {
+    return 'Family · $host kişisinin GET.wallet\'ı';
+  }
+
+  @override
+  String get kMygigAccount => 'hesap';
+
+  @override
+  String kMygigPayBusiness(String name) {
+    return 'Kurumsal · $name';
+  }
+
+  @override
+  String get kMygigFeeNoteNotRegistered =>
+      'Kayıtlı değil: nakit veya bağlantıyla ödeme. Bu yolculuk için iptal veya gelmeme ücreti yok: sonradan ücret alınacak bir hesap yok.';
+
+  @override
+  String kMygigFeeNoteCash(String more) {
+    return 'Nakit ödeme: iptal veya gelmeme ücreti yok. Bunları karşılamak için GET.wallet$more seçin.';
+  }
+
+  @override
+  String kMygigFeeNoteLink(String more) {
+    return 'Bağlantıyla ödeme: iptal veya gelmeme ücreti yok. Bunları karşılamak için GET.wallet$more seçin.';
+  }
+
+  @override
+  String get kMygigFeeNoteFamily => ', Family';
+
+  @override
+  String get kMygigFeeNoteBusiness => ', kurumsal';
+
+  @override
+  String kMygigCancelFee(String amount) {
+    return '$amount iptal ücreti';
+  }
+
+  @override
+  String get kMygigNoCancelFee => 'iptal ücreti yok';
+
+  @override
+  String kMygigNoShowFee(String amount) {
+    return '$amount gelmeme ücreti';
+  }
+
+  @override
+  String get kMygigNoNoShowFee => 'gelmeme ücreti yok';
+
+  @override
+  String kMygigFeeNoteTerms(String min, String cancel, String noShow) {
+    return 'Kabul ettikten sonra ($min dk sonra) iptal ederse veya gelmezse: $cancel, $noShow.';
+  }
+
+  @override
+  String kMygigLineFare(String what, String km) {
+    return 'Ücret · $what · $km km';
+  }
+
+  @override
+  String kMygigLineBusy(String label) {
+    return 'Yoğun saat · $label';
+  }
+
+  @override
+  String kMygigLineLuggage(String bags) {
+    return 'Bagaj · $bags';
+  }
+
+  @override
+  String kMygigLineApproach(String km) {
+    return 'Alış noktasına geliş · $km km';
+  }
+
+  @override
+  String kMygigLineApproachWaived(String km) {
+    return 'Alış noktasına geliş · $km km (alınmadı)';
+  }
+
+  @override
+  String get kMygigPlaceFee => 'Yer ücreti';
+
+  @override
+  String kMygigLinePickupFee(String name) {
+    return '$name · alış';
+  }
+
+  @override
+  String kMygigLineDropFee(String name) {
+    return '$name · bırakış';
+  }
+
+  @override
+  String get kMygigServiceTax => 'Hizmet vergisi';
+
+  @override
+  String get kMygigRoundedUp => 'Yukarı yuvarlandı';
+
+  @override
+  String get kMygigTaxIncluded => 'Fiyata hizmet vergisi dahil';
+
+  @override
+  String kMygigBagsSmall(String count) {
+    return '$count küçük';
+  }
+
+  @override
+  String kMygigBagsMedium(String count) {
+    return '$count orta';
+  }
+
+  @override
+  String kMygigBagsLarge(String count) {
+    return '$count büyük';
+  }
+
+  @override
+  String kMygigBagsOne(String list) {
+    return '$list çanta';
+  }
+
+  @override
+  String kMygigBagsMany(String list) {
+    return '$list çanta';
+  }
+
+  @override
+  String get kMygigNoLuggage => 'Bagaj yok';
+
+  @override
+  String get kMygigSizeSmall => 'Küçük';
+
+  @override
+  String get kMygigSizeSmallHint => 'Sırt çantası, el çantası';
+
+  @override
+  String get kMygigSizeMedium => 'Orta';
+
+  @override
+  String get kMygigSizeMediumHint => '56 cm\'ye kadar kabin çantası';
+
+  @override
+  String get kMygigSizeLarge => 'Büyük';
+
+  @override
+  String get kMygigSizeLargeHint => 'Bagaja verilen bavul, koli';
+
+  @override
+  String get kMygigFollowingApp => 'Kendi uygulamasında takip ediyor';
+
+  @override
+  String get kMygigNotShared => 'Paylaşılmadı';
+
+  @override
+  String get kMygigTripLinkSent => 'Yolculuk bağlantısı gönderildi';
+
+  @override
+  String get kMygigFollowingLink => 'Yolculuk bağlantısından takip ediyor';
+
+  @override
+  String get kMygigRefNobody =>
+      'get.ride myGiG\'i şimdilik kapattı. Yolculuk taleplerini her zamanki gibi almaya devam edebilirsiniz.';
+
+  @override
+  String get kMygigRefNotSelected =>
+      'myGiG yalnızca seçilen sürücülere açık. İstemek için get.ride destek ile iletişime geçin.';
+
+  @override
+  String get kMygigRefBlocked =>
+      'get.ride hesabınız için myGiG\'i kapattı. Nedenini öğrenmek için destekle iletişime geçin.';
+
+  @override
+  String get kMygigRefLimit => 'Bugünkü myGiG sınırına ulaştınız.';
+
+  @override
+  String get kMygigRefPassNeeded =>
+      'myGiG yolculukları almak için bir myGiG kartı alın.';
+
+  @override
+  String get kMygigRefOffline => 'myGiG yolculuğu almak için çevrimiçi olun.';
+
+  @override
+  String get kMygigRefNoVehicle =>
+      'myGiG için etkin bir araç gerekir. Önce kullandığınız aracı seçin.';
+
+  @override
+  String get kMygigRefEnded => 'Bu talep sona erdi. Tekrar gönderin.';
+
+  @override
+  String get kMygigRefUnavailable => 'myGiG şu anda kullanılamıyor.';
+
+  @override
+  String get kMygigOffForYou => 'myGiG sizin için kapalı';
+
+  @override
+  String get kMygigLimitReached => 'Günlük myGiG sınırına ulaşıldı';
+
+  @override
+  String get kMygigOnARide => 'Bir yolculuktasınız';
+
+  @override
+  String get kMygigFinishRideFirst => 'Önce şu anki yolculuğunuzu bitirin.';
+
+  @override
+  String get kAppIconsStandard => 'Standart';
+
+  @override
+  String get kAppIconsChineseNewYear => 'Çin Yeni Yılı';
+
+  @override
+  String get kAppIconsThaipusam => 'Thaipusam';
+
+  @override
+  String get kAppIconsRamadan => 'Ramazan';
+
+  @override
+  String get kAppIconsHariRaya => 'Hari Raya (Ramazan Bayramı)';
+
+  @override
+  String get kAppIconsHarvest => 'Gawai ve Kaamatan';
+
+  @override
+  String get kAppIconsMerdeka => 'Merdeka ve Malezya Günü';
+
+  @override
+  String get kAppIconsMidAutumn => 'Ay Festivali';
+
+  @override
+  String get kAppIconsDeepavali => 'Deepavali';
+
+  @override
+  String get kAppIconsChristmas => 'Noel';
+
+  @override
+  String get kAppIconsNewYear => 'Yılbaşı';
+
+  @override
+  String get kAppIconsMonsoon => 'Muson';
+
+  @override
+  String get kAppIconsPayday => 'Maaş günü';
+
+  @override
+  String get kActiveLocationOnline => 'Çevrimiçisiniz';
+
+  @override
+  String get kActiveLocationOnlineText =>
+      'Yakındaki yolcuların sizi bulabilmesi için konumunuz paylaşılıyor.';
+
+  @override
+  String get kActiveLocationTrip => 'Yolculuk sürüyor';
+
+  @override
+  String get kActiveLocationTripText => 'Konumunuz yolcunuzla paylaşılıyor.';
+
+  @override
+  String get kActiveLocationRider => 'Sürücünüz yolda';
+
+  @override
+  String get kActiveLocationRiderText => 'Konumunuz sürücünüzle paylaşılıyor.';
+
+  @override
+  String get kActiveLocationMeter => 'Meter Digital çalışıyor';
+
+  @override
+  String get kActiveLocationMeterText => 'Ücret için yolculuk ölçülüyor.';
+
+  @override
+  String get kActiveLocationChannel => 'Canlı konum';
+
+  @override
+  String get kAuthRepositoryLookupFailed =>
+      'Numara doğrulanamadı. Lütfen tekrar deneyin.';
+
+  @override
+  String get kAuthRepositoryNoSession =>
+      'Doğrulama başarısız – oturum döndürülmedi.';
+
+  @override
+  String get kAuthRepositoryPinUnavailable =>
+      'Giriş hizmetine ulaşılamadı. Bağlantınızı kontrol edin veya bir SMS koduyla giriş yapın.';
+
+  @override
+  String get kAuthRepositorySignInToChangePin =>
+      'PIN\'inizi değiştirmek için tekrar giriş yapın.';
+
+  @override
+  String get kAuthRepositoryIncorrectPin =>
+      'Yanlış PIN. Lütfen tekrar deneyin.';
+
+  @override
+  String get kAuthRepositoryCouldNotCheckPin =>
+      'PIN\'iniz kontrol edilemedi. Lütfen tekrar deneyin.';
+
+  @override
+  String get kAuthRepositoryProofRequired =>
+      'Önce siz olduğunuzu onaylayın: mevcut PIN\'inizi girin veya \"PIN\'inizi mi unuttunuz?\"u kullanın.';
+
+  @override
+  String get kAuthRepositoryIncorrectCurrentPin =>
+      'Mevcut PIN yanlış. Lütfen tekrar deneyin.';
+
+  @override
+  String get kAvatarUnreadable => 'Bu fotoğraf okunamadı.';
+
+  @override
+  String get kAvatarTooBig => '5 MB\'tan küçük bir fotoğraf seçin.';
+
+  @override
+  String get kPhoneRulesNotAvailable => 'Kullanılamıyor';
+
+  @override
+  String get kPhoneRulesNewAccountsClosed => 'Yeni hesaplar kapalı';
+
+  @override
+  String get kPhoneRulesTooManySignUps => 'Şu anda çok fazla kayıt var';
+
+  @override
+  String get kPhoneRulesCheckNumber => 'Numaranızı kontrol edin';
+
+  @override
+  String get kPhoneRulesCantSignIn => 'Bu numara giriş için kullanılamaz.';
+
+  @override
+  String get kPinChangeVerifyTitle => 'Mevcut PIN\'inizi girin';
+
+  @override
+  String get kPinChangeVerifySubtitle =>
+      'PIN\'inizi değiştirmek için kimliğinizi doğrulayın';
+
+  @override
+  String get kPinChangeCodeTitle => 'Kodu girin';
+
+  @override
+  String kPinChangeCodeSubtitle(String phone) {
+    return '$phone numarasına 6 haneli bir kod gönderdik';
+  }
+
+  @override
+  String get kPinChangeYourPhone => 'telefonunuz';
+
+  @override
+  String get kPinChangeCreateNewTitle => 'Yeni PIN\'inizi oluşturun';
+
+  @override
+  String get kPinChangeCreateTitle => 'PIN\'inizi oluşturun';
+
+  @override
+  String get kPinChangeCreateSubtitle => 'Giriş için 6 haneli bir PIN seçin';
+
+  @override
+  String get kPinChangeConfirmTitle => 'Yeni PIN\'inizi onaylayın';
+
+  @override
+  String get kPinChangeConfirmSubtitle => 'Neredeyse bitti! Bir kez daha girin';
+
+  @override
+  String get kPinChangeMustBe6 => 'PIN 6 haneli olmalıdır.';
+
+  @override
+  String get kPinChangeMismatch =>
+      'PIN\'ler eşleşmiyor. Lütfen tekrar deneyin.';
+
+  @override
+  String get kPinChangeSameAsCurrent =>
+      'Yeni PIN mevcut PIN\'den farklı olmalıdır.';
+
+  @override
+  String get kAuthUtilsEnterName => 'Lütfen adınızı girin.';
+
+  @override
+  String kAuthUtilsNameTooLong(String max) {
+    return 'Adınız en fazla $max karakter olabilir.';
+  }
+
+  @override
+  String get kAuthUtilsStoreReviewOff =>
+      'Mağaza incelemesi girişi kapalı. Kendi numaranızla giriş yapın.';
+
+  @override
+  String get kAuthUtilsCantReachSignIn =>
+      'Giriş hizmetine ulaşılamadı. Bağlantınızı kontrol edip tekrar deneyin.';
+
+  @override
+  String get kAuthUtilsIncorrectPin => 'Yanlış PIN. Lütfen tekrar deneyin.';
+
+  @override
+  String get kAuthUtilsPinLockedUseSms =>
+      'Çok fazla yanlış PIN. PIN\'iniz şimdilik kilitli, bu yüzden bir SMS koduyla giriş yapın.';
+
+  @override
+  String kAuthUtilsWrongPinTriesOne(String count) {
+    return 'Yanlış PIN. $count deneme hakkı kaldı.';
+  }
+
+  @override
+  String kAuthUtilsWrongPinTriesMany(String count) {
+    return 'Yanlış PIN. $count deneme hakkı kaldı.';
+  }
+
+  @override
+  String kAuthUtilsSignInLockOne(String minutes) {
+    return 'PIN $minutes dakika kilitlendi veya bir SMS koduyla giriş yapın.';
+  }
+
+  @override
+  String kAuthUtilsSignInLockMany(String minutes) {
+    return 'PIN $minutes dakika kilitlendi veya bir SMS koduyla giriş yapın.';
+  }
+
+  @override
+  String kAuthUtilsPinLockOne(String minutes) {
+    return 'Çok fazla hatalı deneme. $minutes dakika sonra tekrar deneyin.';
+  }
+
+  @override
+  String kAuthUtilsPinLockMany(String minutes) {
+    return 'Çok fazla hatalı deneme. $minutes dakika sonra tekrar deneyin.';
+  }
+
+  @override
+  String kAuthUtilsRateLimitOne(String minutes) {
+    return 'Bu ağdan çok fazla deneme yapıldı. $minutes dakika sonra tekrar deneyin.';
+  }
+
+  @override
+  String kAuthUtilsRateLimitMany(String minutes) {
+    return 'Bu ağdan çok fazla deneme yapıldı. $minutes dakika sonra tekrar deneyin.';
+  }
+
+  @override
+  String get kAuthUtilsDeviceEmulator =>
+      'Bu cihaz hesap oluşturmak için desteklenmiyor. Lütfen gerçek bir telefonda kaydolun veya bunun bir hata olduğunu düşünüyorsanız destekle iletişime geçin.';
+
+  @override
+  String get kAuthUtilsDeviceLimit =>
+      'Bu cihaz zaten birkaç hesaba bağlı, bu yüzden burada yeni bir hesap oluşturulamaz. Lütfen mevcut hesabınıza giriş yapın veya bunun bir hata olduğunu düşünüyorsanız destekle iletişime geçin.';
+
+  @override
+  String get kAuthUtilsInvalidPhone => 'Geçerli bir telefon numarası girin.';
+
+  @override
+  String get kAuthUtilsSameNumber => 'Bu zaten sizin numaranız.';
+
+  @override
+  String get kAuthUtilsNumberTaken => 'Bu numara zaten başka bir hesaba bağlı.';
+
+  @override
+  String get kDocAutoCheckNotRead =>
+      'Okuyamadık. İyi ışıkta, dört köşesi de görünen net bir fotoğraf çekin.';
+
+  @override
+  String get kDocAutoCheckNotAPhoto =>
+      'Bu dosyayı okuyamadık. Belgenin bir fotoğrafını yükleyin.';
+
+  @override
+  String get kDocAutoCheckTooBig =>
+      'Dosya çok büyük. Daha küçük bir fotoğraf yükleyin.';
+
+  @override
+  String get kDocAutoCheckNoFile => 'Dosyayı açamadık. Tekrar yükleyin.';
+
+  @override
+  String get kDocAutoCheckNotADocument => 'Bu bir belgeye benzemiyor.';
+
+  @override
+  String get kDocAutoCheckWrongDocument =>
+      'Bu, istenen belge değil, farklı bir belge gibi görünüyor.';
+
+  @override
+  String get kDocAutoCheckExpired =>
+      'Bu belgenin süresi dolmuş. Yenilenmiş olanı yükleyin.';
+
+  @override
+  String get kDocAutoCheckNoExpiryRead => 'Son geçerlilik tarihini okuyamadık.';
+
+  @override
+  String get kDocAutoCheckExpiryDiffers =>
+      'Son geçerlilik tarihini net okuyamadık.';
+
+  @override
+  String get kDocAutoCheckNoPlateRead => 'Plaka numarasını okuyamadık.';
+
+  @override
+  String get kDocAutoCheckPlateDiffers =>
+      'Üzerindeki plaka numarası bu araca ait değil.';
+
+  @override
+  String get kDocAutoCheckNoOwnerRead =>
+      'Sahibin adını veya kimlik numarasını okuyamadık.';
+
+  @override
+  String get kDocAutoCheckIdDiffers =>
+      'Üzerindeki kimlik numarası sizin değil.';
+
+  @override
+  String get kDocAutoCheckNoIdRead =>
+      'Üzerindeki kimlik numarasını okuyamadık.';
+
+  @override
+  String get kDocAutoCheckNameDiffers => 'Üzerindeki ad sizin değil.';
+
+  @override
+  String get kDocAutoCheckNoNameRead => 'Üzerindeki adı okuyamadık.';
+
+  @override
+  String get kDocAutoCheckFaceSelfie =>
+      'Üzerindeki fotoğraf özçekiminizle eşleşmiyor.';
+
+  @override
+  String get kDocAutoCheckFaceId =>
+      'Üzerindeki fotoğraf kimlik fotoğrafınızla eşleşmiyor.';
+
+  @override
+  String get kDocAutoCheckNoPlatePhoto =>
+      'Araç fotoğraflarınızın hiçbiri plakayı net göstermiyor.';
+
+  @override
+  String get kDocAutoCheckPlateNotYours =>
+      'Üzerindeki araç numarası araçlarınızdan biri değil. Önce taksiyi ekleyin veya sahibinden size erişim vermesini isteyin.';
+
+  @override
+  String get kDocAutoCheckOwnerDiffers =>
+      'Üzerindeki sahip, aracın ruhsatıyla eşleşmiyor.';
+
+  @override
+  String get kDocAutoCheckFieldDocumentNumber => 'Belge numarası';
+
+  @override
+  String get kDocAutoCheckFieldStartDate => 'Başlangıç tarihi';
+
+  @override
+  String get kDocAutoCheckFieldExpiryDate => 'Son geçerlilik tarihi';
+
+  @override
+  String get kDocAutoCheckFieldInsurer => 'Sigortacı';
+
+  @override
+  String get kDocAutoCheckFieldVehiclePlate => 'Araç plakası';
+
+  @override
+  String get kDocAutoCheckFieldName => 'Ad';
+
+  @override
+  String get kDocAutoCheckFieldIdNumber => 'Kimlik numarası';
+
+  @override
+  String get kDriverServicesCar => 'Araç';
+
+  @override
+  String kDriverServicesPausedAge(String service, String years) {
+    return '$service duraklatıldı: araç $years yıl sınırını aşıyor';
+  }
+
+  @override
+  String kDriverServicesWaitingFor(String service, String document) {
+    return '$service: $document bekleniyor';
+  }
+
+  @override
+  String get kDriverServicesADocument => 'bir belge';
+
+  @override
+  String kDriverServicesWaitingPermit(String service) {
+    return '$service: araç izni bekleniyor';
+  }
+
+  @override
+  String get kDriverServicesTabTransport => 'Ulaşım';
+
+  @override
+  String get kDriverServicesTabDeliveries => 'Teslimatlar';
+
+  @override
+  String get kDriverServicesNotInType => 'Partner Service türünüzde yok';
+
+  @override
+  String get kDriverServicesCarNotApproved =>
+      'Aracınızın hizmeti henüz onaylanmadı';
+
+  @override
+  String kDriverServicesCarSeats(String seats) {
+    return 'Bu araçta $seats koltuk var';
+  }
+
+  @override
+  String kDriverServicesNeedsCar(String service) {
+    return '$service aracı gerekir';
+  }
+
+  @override
+  String get kDriverServicesPermitMissing => 'İzin eksik';
+
+  @override
+  String get kDriverServicesNotInArea => 'Bölgenizde sunulmuyor';
+
+  @override
+  String get kDriverServicesMainServices => 'Ana hizmetler';
+
+  @override
+  String get kDriverServicesStreetHail => 'Sokaktan yolcu alma';
+
+  @override
+  String get kDriverServicesStreetHailHint => 'Sizi yolda durduran yolcular';
+
+  @override
+  String get kDriverServicesMeterHail => 'Taksimetre (sokaktan alma)';
+
+  @override
+  String get kDriverServicesMeterHailHint =>
+      'Yanınıza gelen yolcu için taksimetreyi başlatın';
+
+  @override
+  String get kDriverServicesHailDestination =>
+      'Varış yeri belirtilerek sokaktan alma';
+
+  @override
+  String get kDriverServicesHailDestinationHint =>
+      'Nereye gittiklerini girin ve önce ücreti söyleyin';
+
+  @override
+  String get kDriverServicesAddOns => 'Ek hizmetler';
+
+  @override
+  String get kDriverServicesAddOnsHint => 'Bunları isteyen talepler';
+
+  @override
+  String kDriverServicesToggleOn(String service) {
+    return '$service açık. Bu talepleri alacaksınız.';
+  }
+
+  @override
+  String kDriverServicesToggleOff(String service) {
+    return '$service kapalı. Bu talepleri almayacaksınız.';
+  }
+
+  @override
+  String get kDriverServicesKeptOn => 'get.ride tarafından açık tutuluyor';
+
+  @override
+  String get kDriverServicesKeptOff => 'get.ride tarafından kapalı tutuluyor';
+
+  @override
+  String get kDriverServicesLocked =>
+      'get.ride tarafından ayarlandı. Değiştirmek için destekle iletişime geçin.';
+
+  @override
+  String get kDriverServicesFooter =>
+      'Yalnızca açık olan hizmetler için talep alırsınız. Gri görünen hizmetler bu araca, Partner Service türünüze veya izinlerinize uymuyor. Değişiklikler hemen uygulanır.';
+
+  @override
+  String get kDriverServicesWhatStartMeter =>
+      'yanınıza gelen yolcu için taksimetreyi başlatamazsınız';
+
+  @override
+  String get kDriverServicesWhatSetDestination =>
+      'sokaktan alınan yolcu için varış yeri belirleyemezsiniz';
+
+  @override
+  String kDriverServicesIsOff(String service) {
+    return '$service kapalı';
+  }
+
+  @override
+  String kDriverServicesKeptOffBody(String service, String action) {
+    return 'get.ride $service hizmetini sizin için kapalı tutuyor, bu yüzden $action. Değiştirmek için destekle iletişime geçin.';
+  }
+
+  @override
+  String kDriverServicesTurnedOffBody(String service, String action) {
+    return 'Hizmetler\'de $service hizmetini kapattınız, bu yüzden $action. Önce Hizmetler\'de açın.';
+  }
+
+  @override
+  String kFuelRangeTankCapacity(String min, String max) {
+    return 'Depo kapasitesi $min ile $max litre arasında olmalıdır.';
+  }
+
+  @override
+  String kFuelRangeConsumption(String min, String max) {
+    return 'Ortalama tüketim $min ile $max L/100 km arasında olmalıdır.';
+  }
+
+  @override
+  String get kFuelRangeSourceMeasured =>
+      'bu aracın kendi yakıt kullanımından ölçüldü';
+
+  @override
+  String get kFuelRangeSourceFuelRate => 'motorun canlı yakıt oranından';
+
+  @override
+  String get kFuelRangeSourceMaf => 'canlı hava akışından tahmin edildi';
+
+  @override
+  String get kFuelRangeSourceConfigured =>
+      'girdiğiniz ortalama – henüz canlı ölçüm yok';
+
+  @override
+  String kGodViewLiveSharedWithSupport(String left) {
+    return 'Destekle canlı paylaşılıyor · $left kaldı';
+  }
+
+  @override
+  String kHomeSectionsComingSoon(String service) {
+    return '$service henüz kullanılamıyor. Lütfen daha sonra tekrar bakın.';
+  }
+
+  @override
+  String get kServiceBoxesSoon => 'YAKINDA';
+
+  @override
+  String get kServiceBoxesNew => 'YENİ';
+
+  @override
+  String get kMygigHireKindTrip => 'myGiG yolculuğu';
+
+  @override
+  String get kMygigHireKindHourly => 'Saatlik kiralama';
+
+  @override
+  String get kMygigHireKindDaily => 'Günlük kiralama';
+
+  @override
+  String get kMygigHireKindWeekly => 'Haftalık kiralama';
+
+  @override
+  String get kMygigHireKindMonthly => 'Aylık kiralama';
+
+  @override
+  String get kMygigHireChipTrip => 'Yolculuk';
+
+  @override
+  String get kMygigHireChipHourly => 'Saatlik';
+
+  @override
+  String get kMygigHireChipDaily => 'Günlük';
+
+  @override
+  String get kMygigHireChipWeekly => 'Haftalık';
+
+  @override
+  String get kMygigHireChipMonthly => 'Aylık';
+
+  @override
+  String kMygigHireRatesText(
+    String hour,
+    String day,
+    String week,
+    String month,
+  ) {
+    return 'saatlik $hour, günlük $day, haftalık $week, aylık $month';
+  }
+
+  @override
+  String kMygigHireLeadMin(String minutes) {
+    return '$minutes dk';
+  }
+
+  @override
+  String get kMygigHireLeadOneHour => '1 saat';
+
+  @override
+  String kMygigHireLeadHours(String hours) {
+    return '$hours saat';
+  }
+
+  @override
+  String get kMygigHireLeadOneDay => '1 gün';
+
+  @override
+  String kMygigHireLeadDays(String days) {
+    return '$days gün';
+  }
+
+  @override
+  String get kMygigHireDayMon => 'Pzt';
+
+  @override
+  String get kMygigHireDayTue => 'Sal';
+
+  @override
+  String get kMygigHireDayWed => 'Çar';
+
+  @override
+  String get kMygigHireDayThu => 'Per';
+
+  @override
+  String get kMygigHireDayFri => 'Cum';
+
+  @override
+  String get kMygigHireDaySat => 'Cmt';
+
+  @override
+  String get kMygigHireDaySun => 'Paz';
+
+  @override
+  String get kMygigHireMonthJan => 'Oca';
+
+  @override
+  String get kMygigHireMonthFeb => 'Şub';
+
+  @override
+  String get kMygigHireMonthMar => 'Mar';
+
+  @override
+  String get kMygigHireMonthApr => 'Nis';
+
+  @override
+  String get kMygigHireMonthMay => 'May';
+
+  @override
+  String get kMygigHireMonthJun => 'Haz';
+
+  @override
+  String get kMygigHireMonthJul => 'Tem';
+
+  @override
+  String get kMygigHireMonthAug => 'Ağu';
+
+  @override
+  String get kMygigHireMonthSep => 'Eyl';
+
+  @override
+  String get kMygigHireMonthOct => 'Eki';
+
+  @override
+  String get kMygigHireMonthNov => 'Kas';
+
+  @override
+  String get kMygigHireMonthDec => 'Ara';
+
+  @override
+  String kMygigHireDayRange(String from, String to) {
+    return '$from–$to';
+  }
+
+  @override
+  String kMygigHireClockAm(String time) {
+    return 'ÖÖ $time';
+  }
+
+  @override
+  String kMygigHireClockPm(String time) {
+    return 'ÖS $time';
+  }
+
+  @override
+  String get kMygigHireToday => 'Bugün';
+
+  @override
+  String get kMygigHireTomorrow => 'Yarın';
+
+  @override
+  String kMygigHireDayDate(String weekday, String day, String month) {
+    return '$day $month $weekday';
+  }
+
+  @override
+  String kMygigHireWhen(String day, String time) {
+    return '$day, $time';
+  }
+
+  @override
+  String kMygigHireWhatHourly(String hours) {
+    return 'Saatlik kiralama · $hours saat';
+  }
+
+  @override
+  String kMygigHireWhatHourlyDirected(String hours) {
+    return 'Saatlik kiralama · $hours saat, yönlendirmeye göre';
+  }
+
+  @override
+  String kMygigHireWhatDailyOne(String days, String hours) {
+    return 'Günlük kiralama · $days gün, günde $hours sa';
+  }
+
+  @override
+  String kMygigHireWhatDailyMany(String days, String hours) {
+    return 'Günlük kiralama · $days gün, günde $hours sa';
+  }
+
+  @override
+  String kMygigHireWhatWeeklyOne(String weeks, String weekdays, String hours) {
+    return 'Haftalık kiralama · $weeks hafta, $weekdays, günde $hours sa';
+  }
+
+  @override
+  String kMygigHireWhatWeeklyMany(String weeks, String weekdays, String hours) {
+    return 'Haftalık kiralama · $weeks hafta, $weekdays, günde $hours sa';
+  }
+
+  @override
+  String kMygigHireWhatMonthlyOne(
+    String months,
+    String weekdays,
+    String hours,
+  ) {
+    return 'Aylık kiralama · $months ay, $weekdays, günde $hours sa';
+  }
+
+  @override
+  String kMygigHireWhatMonthlyMany(
+    String months,
+    String weekdays,
+    String hours,
+  ) {
+    return 'Aylık kiralama · $months ay, $weekdays, günde $hours sa';
+  }
+
+  @override
+  String get kMygigHireLaterOff =>
+      'Burada ileri tarihli rezervasyon sunulmuyor.';
+
+  @override
+  String get kMygigHireChooseStart => 'Başlangıç tarihini ve saatini seçin.';
+
+  @override
+  String get kMygigHireTimePassed =>
+      'Bu saat geçti. Daha sonraki bir saat seçin.';
+
+  @override
+  String get kMygigHireALaterRide => 'İleri tarihli bir yolculuk';
+
+  @override
+  String kMygigHireMustStartLead(String booking, String lead) {
+    return '$booking şu andan en az $lead sonra başlamalıdır.';
+  }
+
+  @override
+  String kMygigHireAheadDays(String days) {
+    return 'Rezervasyonlar en fazla $days gün öncesinden yapılabilir.';
+  }
+
+  @override
+  String get kMygigHireLaterRides => 'İleri tarihli yolculuklar';
+
+  @override
+  String kMygigHireLeadNote(String booking, String lead) {
+    return '$booking en az $lead önceden ayırtılmalıdır (get.ride tarafından belirlendi). Planlı myGiG\'inize kaydedilir. İkiniz de önceden bir hatırlatma alırsınız.';
+  }
+
+  @override
+  String kMygigHireNeedsRegistered(String hire) {
+    return '$hire, uygulamada ödeme yapan kayıtlı bir yolcu gerektirir (get.ride tarafından belirlendi).';
+  }
+
+  @override
+  String get kMygigHireCashOrLink => 'nakit veya bağlantıyla';
+
+  @override
+  String kMygigHireCancelDeposit(String hours) {
+    return 'Başlangıçtan $hours sa öncesine kadar ücretsiz iptal; sonrasında depozito iade edilmez.';
+  }
+
+  @override
+  String kMygigHireCancelPayment(String hours) {
+    return 'Başlangıçtan $hours sa öncesine kadar ücretsiz iptal; sonrasında ödeme iade edilmez.';
+  }
+
+  @override
+  String get kMygigHirePaidAsRideTitle => 'myGiG yolculuğu olarak ödenir';
+
+  @override
+  String get kMygigHirePlanNowBody =>
+      'Fazla süre ve ek km, geçiş ve otopark ücretleriyle birlikte sonda eklenir. Uygulama içi ödemesi olmayan bir yolcudan sonradan ücret alınamaz, bu yüzden yolculuk bitmeden öder.';
+
+  @override
+  String kMygigHirePlanBusinessTitle(String business) {
+    return '$business aylık faturasında';
+  }
+
+  @override
+  String get kMygigHireTheBusinessAccount => 'kurumsal hesap';
+
+  @override
+  String kMygigHirePlanBusinessBody(String cancel) {
+    return 'Şimdi ödenecek bir şey yok. $cancel';
+  }
+
+  @override
+  String get kMygigHirePlanStartTitle => 'Başlattığınızda alınır';
+
+  @override
+  String kMygigHirePlanStartBodyRide(String payment, String cancel) {
+    return '$payment üzerinden, yolculuğu başlattığınızda. $cancel';
+  }
+
+  @override
+  String kMygigHirePlanStartBodyHire(String payment, String cancel) {
+    return '$payment üzerinden, kiralamayı başlattığınızda. $cancel';
+  }
+
+  @override
+  String kMygigHirePlanLinkTitle(String amount) {
+    return 'Onay için bağlantıyla $amount';
+  }
+
+  @override
+  String kMygigHirePlanLinkBody(String cancel) {
+    return 'Uygulama içi ödeme olmadan sonradan ücret alınamaz, bu yüzden bu ödendiğinde rezervasyon onaylanır (kart, FPX veya DuitNow). $cancel';
+  }
+
+  @override
+  String kMygigHirePlanDepositLinkTitle(String amount) {
+    return 'Onay için bağlantıyla $amount depozito';
+  }
+
+  @override
+  String kMygigHirePlanDepositLinkBody(
+    String balance,
+    String how,
+    String cancel,
+  ) {
+    return 'Sonradan ücret alınamaz, bu yüzden depozito ödendiğinde rezervasyon onaylanır (kart, FPX veya DuitNow). Kalan $balance, 1. gün başlamadan önce $how ödenir. $cancel';
+  }
+
+  @override
+  String kMygigHirePlanDepositAppTitle(String amount, String percent) {
+    return 'Kabul ettiğinde $amount (%$percent) depozito';
+  }
+
+  @override
+  String kMygigHirePlanDepositAppBody(
+    String payment,
+    String balance,
+    String cancel,
+  ) {
+    return '$payment üzerinden. Kalan $balance, 1. gün başlamadan önce alınır. $cancel';
+  }
+
+  @override
+  String kMygigHirePlanFullLinkTitle(String amount) {
+    return 'Onay için bağlantıyla tamamı $amount';
+  }
+
+  @override
+  String kMygigHirePlanFullLinkBody(String cancel) {
+    return 'Sonradan ücret alınamaz, bu yüzden bu ödendiğinde rezervasyon onaylanır (kart, FPX veya DuitNow). $cancel';
+  }
+
+  @override
+  String kMygigHirePlanFullAppTitle(String amount) {
+    return 'Kabul ettiğinde tamamı $amount';
+  }
+
+  @override
+  String kMygigHirePlanFromBody(String payment, String cancel) {
+    return '$payment üzerinden. $cancel';
+  }
+
+  @override
+  String get kMygigHireThePickup => 'alış noktası';
+
+  @override
+  String get kMygigHireTheDropOff => 'bırakış noktası';
+
+  @override
+  String get kMygigHirePassenger => 'myGiG yolcusu';
+
+  @override
+  String kMygigHireTo(String place) {
+    return 'Varış: $place';
+  }
+
+  @override
+  String kMygigHireWhatPeriodic(String hire, String weekdays, String hours) {
+    return '$hire · $weekdays, günde $hours sa';
+  }
+
+  @override
+  String get kMygigHirePayInvoice => 'Aylık fatura';
+
+  @override
+  String kMygigHirePayWaitingLink(String amount) {
+    return 'Bağlantıyla $amount bekleniyor';
+  }
+
+  @override
+  String kMygigHirePayPaid(String amount) {
+    return '$amount ödendi';
+  }
+
+  @override
+  String kMygigHirePayPaidDue(String paid, String due) {
+    return '$paid ödendi, $due 1. günden önce';
+  }
+
+  @override
+  String get kMygigHirePayAtStart => 'Yolculuk başladığında alınır';
+
+  @override
+  String kMygigHirePayBeforeStart(String amount) {
+    return 'Başlamadan önce $amount öder';
+  }
+
+  @override
+  String kMygigHireFreeCancelUntil(String when) {
+    return '$when tarihine kadar ücretsiz iptal';
+  }
+
+  @override
+  String kMygigHireCancelKeeps(String amount) {
+    return 'Şimdi iptal ederseniz $amount sürücüde kalır';
+  }
+
+  @override
+  String kMygigHireCancelFee(String amount) {
+    return 'Şimdi iptal etmek $amount iptal ücretine mal olur';
+  }
+
+  @override
+  String get kMygigHireCancelFree => 'Şimdi iptal etmek ücretsiz';
+
+  @override
+  String get kMygigHireStatusAwaitingPayment => 'Ödeme bekleniyor';
+
+  @override
+  String get kMygigHireStatusBooked => 'Ayırtıldı';
+
+  @override
+  String get kMygigHireStatusInProgress => 'Devam ediyor';
+
+  @override
+  String get kMygigHireStatusCompleted => 'Tamamlandı';
+
+  @override
+  String get kMygigHireStatusCancelled => 'İptal edildi';
+
+  @override
+  String get kMygigHireStatusExpired => 'Sona erdi';
+
+  @override
+  String kMygigHireUsedHours(String hours) {
+    return '$hours sa';
+  }
+
+  @override
+  String kMygigHireUsedHoursMin(String hours, String minutes) {
+    return '$hours sa $minutes dk';
+  }
+
+  @override
+  String kMygigHireBookedPaidLink(String amount) {
+    return 'Bağlantıyla $amount ödediğinde onaylanır (telefonuna gönderildi).';
+  }
+
+  @override
+  String kMygigHireBookedPaidDeposit(String amount) {
+    return 'Depozito olarak şimdi $amount ödendi.';
+  }
+
+  @override
+  String kMygigHireBookedPaidFull(String amount) {
+    return 'Şimdi $amount ödendi.';
+  }
+
+  @override
+  String get kMygigHireBookedPaidBusiness =>
+      'Kurumsal hesabın aylık faturasında.';
+
+  @override
+  String get kMygigHireBookedPaidStart => 'Başlattığınızda uygulamada alınır.';
+
+  @override
+  String get kMygigHireBookedPaidRide => 'myGiG yolculuğu olarak ödenir.';
+
+  @override
+  String kMygigHireBookedText(
+    String name,
+    String booking,
+    String total,
+    String paid,
+  ) {
+    return '$name · $booking, $total. $paid Planlı myGiG\'inizde ve ikiniz de önceden bir hatırlatma alırsınız.';
+  }
+
+  @override
+  String kMygigHireBookedTextFrom(
+    String name,
+    String booking,
+    String when,
+    String total,
+    String paid,
+  ) {
+    return '$name · $booking, $when itibarıyla, $total. $paid Planlı myGiG\'inizde ve ikiniz de önceden bir hatırlatma alırsınız.';
+  }
+
+  @override
+  String get kPartnerRegistrationVehicleService => 'Araçlı hizmet';
+
+  @override
+  String kPartnerRegistrationVehicleAge(String years) {
+    return 'En fazla $years yaşında araç';
+  }
+
+  @override
+  String get kPartnerRegistrationNoDocs => 'Henüz hizmet belgesi ayarlanmadı';
+
+  @override
+  String kPartnerRegistrationNeeds(String documents) {
+    return 'Gerekenler: $documents';
+  }
+
+  @override
+  String get kPartnerRegistrationLeadPassport => 'Pasaportla kaydoluyorsunuz.';
+
+  @override
+  String get kPartnerRegistrationLeadPr =>
+      'Daimi oturum sahibi olarak kaydoluyorsunuz.';
+
+  @override
+  String get kPartnerRegistrationLeadNotCitizen =>
+      'Kimliğiniz vatandaş olmadığınızı gösteriyor.';
+
+  @override
+  String get kPartnerRegistrationEnterIdNumber => 'Kimlik numaranızı girin.';
+
+  @override
+  String get kPartnerRegistrationEnterName =>
+      'Tam adınızı kimliğinizdeki gibi girin.';
+
+  @override
+  String get kPartnerRegistrationEnterDob => 'Doğum tarihinizi girin.';
+
+  @override
+  String get kPartnerRegistrationEnterAddress =>
+      'Adresinizi kimliğinizdeki gibi girin.';
+
+  @override
+  String kPartnerRegistrationDobMismatch(String idType) {
+    return '$idType için doğum tarihi, numaranın ilk altı hanesiyle eşleşmelidir.';
+  }
+
+  @override
+  String get kPartnerRegistrationYouOrCompany => 'size veya şirketinize';
+
+  @override
+  String get kPartnerRegistrationYourId => 'kimliğinize';
+
+  @override
+  String kPartnerRegistrationOwnerNameIdDiffer(String you) {
+    return 'Ruhsattaki sahibin adı ve kimlik numarası $you uymuyor';
+  }
+
+  @override
+  String kPartnerRegistrationOwnerIdDiffers(String you) {
+    return 'Ruhsattaki sahibin kimlik numarası $you uymuyor';
+  }
+
+  @override
+  String kPartnerRegistrationOwnerDiffers(String you) {
+    return 'Ruhsattaki sahip $you uymuyor';
+  }
+
+  @override
+  String kPartnerRegistrationOwnerConsent(String problem) {
+    return '$problem. Kaydettikten sonra bu aracı kullanmak için sahibinin onay (yetki) mektubunu ekleyin.';
+  }
+
+  @override
+  String get kPartnerRegistrationNameIdMatch =>
+      'Ad ve kimlik numarası kimliğinizle eşleşiyor';
+
+  @override
+  String get kPartnerRegistrationNameIdDiffer =>
+      'İzindeki ad ve kimlik numarası kimliğinizle eşleşmiyor';
+
+  @override
+  String get kPartnerRegistrationNameDiffers =>
+      'İzindeki ad kimliğinizle eşleşmiyor';
+
+  @override
+  String get kPartnerRegistrationIdDiffers =>
+      'İzindeki kimlik numarası kimliğinizle eşleşmiyor';
+
+  @override
+  String get kPartnerRegistrationOperatorMatches =>
+      'Operatör şirketinizle eşleşiyor';
+
+  @override
+  String kPartnerRegistrationOperatorMatchesSsm(String ssm) {
+    return 'Operatör şirketinizle eşleşiyor (SSM $ssm)';
+  }
+
+  @override
+  String get kPartnerRegistrationOperatorNotYours =>
+      'İzindeki operatör şirketiniz değil';
+
+  @override
+  String kPartnerRegistrationOperatorNotYoursSsm(String ssm) {
+    return 'İzindeki operatör şirketiniz değil (SSM $ssm)';
+  }
+
+  @override
+  String kPartnerRegistrationPlateLater(String plate) {
+    return '$plate plakası bir sonraki kaydettiğiniz araçla karşılaştırılır';
+  }
+
+  @override
+  String get kPartnerRegistrationPlateMatches => 'Plaka aracınızla eşleşiyor';
+
+  @override
+  String kPartnerRegistrationPlateDiffers(String plate, String vehicle) {
+    return 'İzindeki plaka ($plate) aracınızın plakası ($vehicle) değil';
+  }
+
+  @override
+  String kPartnerRegistrationFirstDriver(String plate) {
+    return '$plate için 1. sürücüsünüz.';
+  }
+
+  @override
+  String kPartnerRegistrationNthDriver(String position, String plate) {
+    return '$plate için $position siz. Taksi paylaşılır, devredilmez.';
+  }
+
+  @override
+  String get kPartnerRegistrationEnterValidUntil =>
+      'İznin geçerlilik bitiş tarihini girin.';
+
+  @override
+  String get kPartnerRegistrationPermitExpired =>
+      'Bu iznin süresi dolmuş. Yenileyin, ardından yenisini yükleyin: süresi dolmuş bir izin gönderilemez.';
+
+  @override
+  String kPartnerRegistrationValidDaysSoonOne(String days) {
+    return '$days gün daha geçerli. Yakında yenileyin: bitmeden önce size hatırlatırız.';
+  }
+
+  @override
+  String kPartnerRegistrationValidDaysSoonMany(String days) {
+    return '$days gün daha geçerli. Yakında yenileyin: bitmeden önce size hatırlatırız.';
+  }
+
+  @override
+  String kPartnerRegistrationValidMonthsOne(String months, String remind) {
+    return '$months ay daha geçerli. Bitmeden $remind gün önce size hatırlatırız.';
+  }
+
+  @override
+  String kPartnerRegistrationValidMonthsMany(String months, String remind) {
+    return '$months ay daha geçerli. Bitmeden $remind gün önce size hatırlatırız.';
+  }
+
+  @override
+  String kPartnerRegistrationValidDays(String days, String remind) {
+    return '$days gün daha geçerli. Bitmeden $remind gün önce size hatırlatırız.';
+  }
+
+  @override
+  String kPartnerRegistrationNoAgeLimit(String service) {
+    return '$service: yaş sınırı yok.';
+  }
+
+  @override
+  String kPartnerRegistrationLimitYears(String years) {
+    return 'sınır $years yıl';
+  }
+
+  @override
+  String kPartnerRegistrationLimitCovered(String type, String years) {
+    return 'bu araç $type için kayıtlı, bu yüzden $years yıllık sınırı geçerlidir';
+  }
+
+  @override
+  String kPartnerRegistrationAgePaused(String service, String limit) {
+    return '$service: $limit. Daha yeni bir araç ekleyene kadar etkin değil.';
+  }
+
+  @override
+  String kPartnerRegistrationAge(String service, String limit) {
+    return '$service: $limit.';
+  }
+
+  @override
+  String kPartnerRegistrationAgeUntil(
+    String service,
+    String limit,
+    String month,
+  ) {
+    return '$service: $limit. $month tarihine kadar etkin.';
+  }
+
+  @override
+  String kPartnerRegistrationNoPermit(String service) {
+    return '$service: burada araç izni gerekmez.';
+  }
+
+  @override
+  String get kPartnerRegistrationAVehiclePermit => 'bir araç izni';
+
+  @override
+  String kPartnerRegistrationNeedsPermit(String service, String permit) {
+    return '$service: $permit gerekir. GET.ride onaydan sonra bu araç için başvurup yükler. Yüklendiğinde $service açılır.';
+  }
+
+  @override
+  String kPartnerRegistrationNeedsPermitBy(
+    String service,
+    String permit,
+    String issuer,
+  ) {
+    return '$service: $permit ($issuer) gerekir. GET.ride onaydan sonra bu araç için başvurup yükler. Yüklendiğinde $service açılır.';
+  }
+
+  @override
+  String get kPartnerStatementMonthJan => 'Oca';
+
+  @override
+  String get kPartnerStatementMonthFeb => 'Şub';
+
+  @override
+  String get kPartnerStatementMonthMar => 'Mar';
+
+  @override
+  String get kPartnerStatementMonthApr => 'Nis';
+
+  @override
+  String get kPartnerStatementMonthMay => 'May';
+
+  @override
+  String get kPartnerStatementMonthJun => 'Haz';
+
+  @override
+  String get kPartnerStatementMonthJul => 'Tem';
+
+  @override
+  String get kPartnerStatementMonthAug => 'Ağu';
+
+  @override
+  String get kPartnerStatementMonthSep => 'Eyl';
+
+  @override
+  String get kPartnerStatementMonthOct => 'Eki';
+
+  @override
+  String get kPartnerStatementMonthNov => 'Kas';
+
+  @override
+  String get kPartnerStatementMonthDec => 'Ara';
+
+  @override
+  String kPartnerStatementMonthYear(String month, String year) {
+    return '$month $year';
+  }
+
+  @override
+  String kPartnerStatementWeekSameMonth(
+    String startDay,
+    String endDay,
+    String month,
+    String year,
+  ) {
+    return '$startDay – $endDay $month $year';
+  }
+
+  @override
+  String kPartnerStatementWeekTwoMonths(
+    String startDay,
+    String startMonth,
+    String endDay,
+    String endMonth,
+    String year,
+  ) {
+    return '$startDay $startMonth – $endDay $endMonth $year';
+  }
+
+  @override
+  String get kPartnerStatementTooMany =>
+      'Bu saat içinde çok sayıda hesap dökümü indirdiniz. Daha sonra tekrar deneyin.';
+
+  @override
+  String get kPartnerStatementApprovedOnly =>
+      'Hesap dökümleri onaylı sürücüler içindir.';
+
+  @override
+  String get kPartnerStatementCantGet =>
+      'Hesap dökümü alınamadı. Bağlantınızı kontrol edip tekrar deneyin.';
+
+  @override
+  String get kPartnerStatementAccountNumber =>
+      '6 ila 20 haneli hesap numarasını girin.';
+
+  @override
+  String kRideConfirmDurationMin(String minutes) {
+    return '~$minutes dk';
+  }
+
+  @override
+  String kRideConfirmDurationHour(String hours) {
+    return '~$hours sa';
+  }
+
+  @override
+  String kRideConfirmDurationHours(String hours) {
+    return '~$hours sa';
+  }
+
+  @override
+  String kRideConfirmDurationHourMin(String hours, String minutes) {
+    return '~$hours sa $minutes dk';
+  }
+
+  @override
+  String kRideConfirmDurationHoursMin(String hours, String minutes) {
+    return '~$hours sa $minutes dk';
+  }
+
+  @override
+  String get kRidePetsPickOne => 'En az bir evcil hayvan türü seçin.';
+
+  @override
+  String kRidePetsSizeOne(String count) {
+    return '$count boyut';
+  }
+
+  @override
+  String kRidePetsSizeMany(String count) {
+    return '$count boyut';
+  }
+
+  @override
+  String kRidePetsPhotoOne(String count) {
+    return '$count fotoğraf';
+  }
+
+  @override
+  String kRidePetsPhotoMany(String count) {
+    return '$count fotoğraf';
+  }
+
+  @override
+  String kRidePetsAnd(String first, String second) {
+    return '$first ve $second';
+  }
+
+  @override
+  String kRidePetsStillNeeded(String items) {
+    return 'Hâlâ gerekli: $items.';
+  }
+
+  @override
+  String get kRiderLiveMapBusyTitle => 'Yoğun bölgeler';
+
+  @override
+  String get kRiderLiveMapBusyHint =>
+      'Şu anda rezervasyonun yüksek olduğu yerler';
+
+  @override
+  String get kRiderLiveMapPeopleTitle => 'Kişilerim';
+
+  @override
+  String get kRiderLiveMapPeopleHint => 'Yolculuktaki Family üyeleri';
+
+  @override
+  String get kRiderLiveMapTeamTitle => 'Ekip';
+
+  @override
+  String get kRiderLiveMapTeamHint => 'Şirket yolculuklarındaki çalışanlar';
+
+  @override
+  String get kRiderLiveMapLevelALittle => 'Biraz yoğun';
+
+  @override
+  String get kRiderLiveMapLevelBusy => 'Yoğun';
+
+  @override
+  String get kRiderLiveMapLevelQuite => 'Oldukça yoğun';
+
+  @override
+  String get kRiderLiveMapLevelVery => 'Çok yoğun';
+
+  @override
+  String get kRiderLiveMapLevelExtremely => 'Aşırı yoğun';
+
+  @override
+  String kRiderLiveMapQuieter(String distance, String direction) {
+    return '$distance $direction daha sakin';
+  }
+
+  @override
+  String kRiderLiveMapQuieterFare(
+    String distance,
+    String direction,
+    String factor,
+  ) {
+    return '$distance $direction daha sakin: yaklaşık $factor';
+  }
+
+  @override
+  String get kRiderLiveMapThisArea => 'Bu bölge';
+
+  @override
+  String kRiderLiveMapAreaName(String area) {
+    return '$area bölgesi';
+  }
+
+  @override
+  String get kRiderLiveMapUsualFares => 'Normal ücretler';
+
+  @override
+  String kRiderLiveMapFareTimes(String factor) {
+    return 'normalin yaklaşık $factor katı';
+  }
+
+  @override
+  String kRiderLiveMapAboutMin(String minutes) {
+    return 'yaklaşık $minutes dk';
+  }
+
+  @override
+  String get kRiderLiveMapGettingBusier => 'Yoğunlaşıyor';
+
+  @override
+  String get kRiderLiveMapGettingQuieter => 'Sakinleşiyor';
+
+  @override
+  String get kRiderLiveMapAboutSame => 'Aşağı yukarı aynı';
+
+  @override
+  String get kRiderLiveMapUpdatedNow => 'az önce güncellendi';
+
+  @override
+  String kRiderLiveMapUpdatedSeconds(String seconds) {
+    return '$seconds sn önce güncellendi';
+  }
+
+  @override
+  String kRiderLiveMapUpdatedMinutes(String minutes) {
+    return '$minutes dk önce güncellendi';
+  }
+
+  @override
+  String kRiderLiveMapOnARide(String name) {
+    return '$name · yolculukta';
+  }
+
+  @override
+  String kRiderLiveMapOnATrip(String name) {
+    return '$name · yolculukta';
+  }
+
+  @override
+  String kRiderLiveMapToPlace(String name, String place) {
+    return '$name · $place yönünde';
+  }
+
+  @override
+  String kRiderLiveMapDriverComing(String name) {
+    return '$name · sürücü geliyor';
+  }
+
+  @override
+  String kRiderLiveMapWaiting(String name) {
+    return '$name · bekliyor';
+  }
+
+  @override
+  String kRiderLiveMapArrived(String name) {
+    return '$name · vardı';
+  }
+
+  @override
+  String get kRiderLiveMapTripOnARide => 'Yolculukta';
+
+  @override
+  String kRiderLiveMapTripRideTo(String place) {
+    return '$place yolculuğu';
+  }
+
+  @override
+  String get kRiderLiveMapTripDriverOnWay => 'Sürücü yolda';
+
+  @override
+  String get kRiderLiveMapTripLooking => 'Sürücü aranıyor';
+
+  @override
+  String get kRiderLiveMapTripArrived => 'Vardı';
+
+  @override
+  String kRiderLiveMapTripArrivedAt(String place) {
+    return '$place konumuna vardı';
+  }
+
+  @override
+  String get kRiderLiveMapTripLastSeen => 'En son burada görüldü';
+
+  @override
+  String get kRiderLiveMapTripOnMap => 'Haritada';
+
+  @override
+  String kRiderLiveMapPickupIn(String minutes) {
+    return '$minutes dk içinde alış';
+  }
+
+  @override
+  String kRiderLiveMapEta(String minutes) {
+    return 'Tahmini varış $minutes dk';
+  }
+
+  @override
+  String get kRiderLiveMapYourCompany => 'şirketiniz';
+
+  @override
+  String kRiderLiveMapPaidByHidden(String company) {
+    return '$company tarafından ödendi. $company bünyesinde kimse bunu haritada görmez.';
+  }
+
+  @override
+  String kRiderLiveMapEveryoneSees(String company) {
+    return '$company bünyesindeki herkes bu yolculuğu bırakışa kadar haritasında görebilir.';
+  }
+
+  @override
+  String kRiderLiveMapAdminsSee(String company) {
+    return '$company seyahat yöneticileri bu yolculuğu bırakışa kadar haritasında görebilir.';
+  }
+
+  @override
+  String get kStoreReviewRefusal =>
+      'Bu, mağaza incelemesi için demo hesaptır. Yalnızca simüle edilmiş yolcular, sürücüler ve yolculuklarla çalışır, bu yüzden bu gerçek işlem kapalıdır.';
+
+  @override
+  String get kStoreReviewNewsOffers => 'Bana haber ve teklifler gönder';
+
+  @override
+  String get kStoreReviewPermLocationTitle => 'Uygulamayı kullanırken konum';
+
+  @override
+  String get kStoreReviewPermLocationWhy =>
+      'GET.ride, uygulama ekranınızda açıkken konumunuzu kullanır.\n\nNe için kullanılır:\n• Alış noktanızı sizin için belirlemek, böylece yazmanız gerekmez.\n• Yakınınızdaki araçları ve size ne kadar sürede ulaşacaklarını göstermek.\n• Bulunduğunuz yerdeki fiyatları ve hizmetleri göstermek (havalimanları gibi bazı yerlerin kendi ücretleri ve alış noktaları vardır).\n• Sürücünüze sizi nereden alacağını ve yolculuk sırasında nerede olduğunuzu göstermek.\n• Siz seçtiğinizde yolculuğunuzu ailenizle veya arkadaşlarınızla paylaşmak.\n• Güvenlik: SOS, güvenlik ekibimize tam konumunuzu bildirir ve bunu acil durum kişilerinize SMS ile göndermeyi seçebilirsiniz.\n• Uygulama açıkken birkaç dakikada bir konum bildirimi; böylece destek ekibimiz sizi canlı haritasında görebilir ve Haberler ve teklifler\'i açtıysanız bölgenize yönelik duyurular size ulaşır.\n\nKimler görebilir: sürücünüz veya yolcunuz, yalnızca yolculuğunuz sırasında; yolculuğunuzu paylaştığınız kişiler; paylaştığınız Family üyeleri; ve GET.ride destek ve güvenlik ekibi. Asla satılmaz.\n\nNe zaman durur: GET.ride artık ekranınızda olmadığında; bir yolculuk sürmüyor, sürücü olarak çevrimiçi değil ve Meter Digital çalışmıyorsa (bkz. Her zaman konum).\n\nSizin seçiminiz: hayır derseniz, alış adresinizi yazarak yine de ayırtabilirsiniz.';
+
+  @override
+  String get kStoreReviewPermLocationBackgroundTitle => 'Her zaman konum';
+
+  @override
+  String get kStoreReviewPermCameraTitle => 'Kamera';
+
+  @override
+  String get kStoreReviewPermCameraWhy =>
+      'Kamera yalnızca bir kamera veya tarama düğmesine dokunduğunuzda açılır.\n\nNe için kullanılır:\n• Kimliğiniz, ehliyetiniz, araç ruhsatınız ve izinleriniz gibi belgelerinizin fotoğrafları (sürücüler).\n• Gerçekten siz olduğunuzu doğrulayan canlı özçekim kontrolü.\n• Alış ve teslimatta bir paketin, bir evcil hayvanın veya araçta unutulan bir şeyin fotoğrafları.\n• Sohbette gönderdiğiniz fotoğraflar.\n• Cüzdan ödemeleri, bir sürücünün kodu ve davet kodları gibi QR kodları taramak.\n\nFotoğrafları kimler görebilir: belgeler ve özçekimler: yalnızca GET.ride inceleme ekibi, özel depolamada. Sohbet fotoğrafları: sohbet ettiğiniz kişi ve bir sorun bildirirseniz destek ekibimiz. Paket fotoğrafları: o teslimattaki kişiler ve destek ekibimiz.\n\nSizin seçiminiz: hayır derseniz, bunun yerine mevcut bir fotoğrafı seçebilir ve uygulamanın geri kalanını kullanabilirsiniz.';
+
+  @override
+  String get kStoreReviewPermMicrophoneTitle => 'Mikrofon';
+
+  @override
+  String get kStoreReviewPermMicrophoneWhy =>
+      'Mikrofon yalnızca aşağıdaki özellikler için ve yalnızca bunları siz başlattığınızda veya açtığınızda kullanılır.\n\nUygulama içi aramalar: telefon numaranızı paylaşmadan sürücünüzle veya yolcunuzla alış hakkında ya da destek ekibimizle konuşun. Mikrofon yalnızca arama sırasında açıktır. Aramalar kaydedilmez.\n\nSohbette sesli notlar: kısa bir mesaj kaydetmek için mikrofon düğmesine basılı tutun, ardından gönderin. Yalnızca gönderdiğiniz kişi ve bir sorun bildirirseniz destek ekibimiz dinleyebilir.\n\nSes koruması (isteğe bağlı, siz açana kadar kapalı): güvenliğiniz için bir yolcu (Ses koruması) veya bir sürücü (VoiceProtection), yolculuk sırasında araçtaki sesi Yolculuğu başlat\'tan sona kadar kaydetmeyi seçebilir. Kayıt o telefonda şifreli olarak kalır; telefonda oynatılamaz ve yüklenmez. 24 saat sonra otomatik olarak silinir (yolcular için, uygulamanın gösterdiği gibi bölgeniz için belirlenen süre, en fazla 7 gün). O yolculukla ilgili bir sorun bildirilirse destek ekibimiz telefondan kaydı göndermesini isteyebilir ve yalnızca yetkili destek personeli dinleyebilir. Bir yolcu kayıt yaptığında sürücüye bildirilir. Bir sürücünün telefonu kayıt yaparken sürücünün yolculuk ekranı bunu gösterir ve yolcu, yolculuk ekranında Gizlilik Politikamıza bir bağlantıyla birlikte \"Sürücünüz güvenlik için ses kaydediyor\" ifadesini görür.\n\nNe zaman durur: arama bittiğinde, sesli notu gönderdiğinizde veya iptal ettiğinizde ya da yolculuk bittiğinde.\n\nSizin seçiminiz: hayır derseniz yine de yazılı sohbet edebilir ve uygulamayı kullanabilirsiniz, ancak uygulama içi arama yapamaz, sesli not gönderemez veya ses korumasını kullanamazsınız.';
+
+  @override
+  String get kStoreReviewPermNotificationsTitle => 'Bildirimler';
+
+  @override
+  String get kStoreReviewPermNotificationsWhy =>
+      'Bildirimler, GET.ride ekranınızda açık değilken neler olduğunu size bildirir. Kullandığınız moda ait olanları alırsınız: yolcu veya sürücü.\n\nYolculuklarınız (yolcular): sürücü teklifleri ve sürücünüzün kabul etmesi; sürücünüzün gelmesi, yolculuğu başlatması ve bitirmesi; ileri tarih için ayırttığınız yolculuklar, kiralama rezervasyonları ve City to City yolculukları için hatırlatmalar; Family\'nizin ayırttığı veya ödediği yolculuklarla ilgili güncellemeler.\n\nİşiniz (sürücüler): yakınınızdaki yeni yolculuk, teslimat ve kiralama talepleri, kaçırmamanız için sesli; bir yolcunun iptal etmesi; ileri tarih için kabul ettiğiniz rezervasyonlar için hatırlatmalar; hesabınız: onaylar, süresi dolmak üzere olan belgeler, GET.credit ve hesap dökümleri.\n\nMesajlar ve aramalar: sürücünüzden, yolcunuzdan veya destek ekibimizden gelen sohbet mesajları ve uygulama içi aramalar. Sürücünüzden veya yolcunuzdan gelen bir arama, kilit ekranında normal bir arama gibi çalabilir.\n\nPara: ödemeler, bahşişler, cüzdan transferleri, makbuzlar ve hesap dökümleri.\n\nGüvenlik: yolculuk güvenlik kontrolleri ve güvenlik ekibimizden güncellemeler.\n\nGET.ride\'dan haberler ve teklifler: ara sıra duyurular ve kampanyalar, bazen yalnızca bölgeniz için, bildirim olarak ve numaranıza SMS olarak. Aşağıda \"Bana haber ve teklifler gönder\"i seçmediğiniz sürece kapalıdır; istediğiniz zaman Ayarlar > Bildirimler > Haberler ve teklifler\'den açıp kapatabilir veya bir kampanya SMS\'ine STOP yazarak yanıt verebilirsiniz. Yolculuk, güvenlik, ödeme ve hesap mesajları her zaman gelir.\n\nSizin seçiminiz: bildirimleri istediğiniz zaman telefon ayarlarınızdan kapatabilirsiniz. Kapatırsanız sürücü tekliflerini, sürücünüzün geldiğini ve sürücü olarak yeni talepleri kaçırabilirsiniz.';
+
+  @override
+  String get kStoreReviewPermBluetoothTitle => 'Yakındaki cihazlar (Bluetooth)';
+
+  @override
+  String get kStoreReviewPermBluetoothWhy =>
+      'Bluetooth telefonunuzu yakındaki cihazlara bağlar. Nerede olduğunuzu bulmak için asla kullanılmaz.\n\nAlış ve yolculuk kontrolü (GET.ride\'ın açtığı yerlerde yolcular ve sürücüler): telefonunuz ve sürücünüzün telefonu yan yana olduklarını kontrol eder; doğru araca bindiğinizi, yolculuk boyunca birlikte olduğunuzu doğrulamak ve bazı yerlerde kodu yazmadan yolculuğu başlatmak için. Her telefon, her yolculukta değişen ve asla adınızı veya telefon numaranızı içermeyen kısa bir kod gönderir. Ağ kesilirse sürücünüz veya yolcunuzla sohbet mesajları telefondan telefona iletilebilir.\n\nSürücü ekipmanı (sürücüler): aracın hızı ve mesafesi için bir OBD-II okuyucu (Meter Digital) ve bir makbuz yazıcısı.\n\nNe zaman çalışır: yalnızca yolculuğunuz süresince veya bir cihaz bağlıyken.\n\nSizin seçiminiz: hayır derseniz bunun yerine yolculuk kodunu yazarsınız ve sürücüler uygulamayı okuyucu veya yazıcı olmadan kullanabilir.';
+
+  @override
+  String get kStoreReviewPermCallsTitle => 'Arka planda çalışan aramalar';
+
+  @override
+  String get kStoreReviewPermCallsWhy =>
+      'GET.ride\'ın kendi uygulama içi aramaları vardır, böylece telefon numaranız gizli kalır. Sürücünüzü veya yolcunuzu alışla ilgili olarak ve destek ekibimizi arayabilirsiniz.\n\nNe için kullanılır:\n• Harita veya mesajlar gibi başka bir uygulamaya geçtiğinizde ya da ekran kapandığında aramayı bağlı tutmak.\n• GET.ride arka plandayken bile sürücünüzden veya yolcunuzdan gelen bir arama için normal bir telefon araması gibi çaldırmak.\n• Mikrofonu ve hoparlörü yalnızca o arama için çalışır tutmak.\n\nNe görürsünüz: telefonunuz, arama sürdüğü müddetçe bir GET.ride aramasının açık olduğunu gösterir.\n\nNe zaman durur: arama biter bitmez. Arama yokken aramalar için hiçbir şey çalışmaz.\n\nKimler duyabilir: yalnızca siz ve aramadaki kişi. Aramalar kaydedilmez (Ses koruması, siz veya sürücünüz açtıysanız, yolculuk sırasında araçtaki sesi kaydeder: bkz. Mikrofon).';
+
+  @override
+  String get kStoreReviewPermPhotosTitle => 'Fotoğraflar ve dosyalar';
+
+  @override
+  String get kStoreReviewPermPhotosWhy =>
+      'GET.ride fotoğraflarınızı veya dosyalarınızı yalnızca bir şey eklemek, yüklemek veya kaydetmek için bir düğmeye dokunduğunuzda açar. Yalnızca seçili fotoğraflara erişim verebilirsiniz. Yalnızca seçtiğinizi görür, galerinizin veya klasörlerinizin geri kalanını asla görmez.\n\nZaten sahip olduğunuz bir fotoğrafı veya dosyayı seçmek:\n• Profil fotoğrafınız.\n• Sürücü hesabınız için belgelerinizin ve aracınızın fotoğrafları.\n• Sürücünüz, yolcunuz veya destek ekibimizle sohbette bir fotoğraf ya da dosya.\n• Bir paketin, bir evcil hayvanın veya kayıp bir eşyanın fotoğrafı.\n• Resim olarak kaydedilmiş bir sürücünün QR kodu.\n• Kurumsal hesaplar: faturalar ve şirket belgeleri.\n\nTelefonunuza kaydetme: indirmeyi seçtiğiniz makbuzlar, taksimetre makbuzları, faturalar ve sürücü hesap dökümleri, PDF olarak.\n\nKimler görebilir: belgeler: yalnızca GET.ride inceleme ekibi, özel depolamada. Sohbet fotoğrafları ve dosyaları: gönderdiğiniz kişi ve bir sorun bildirirseniz destek ekibimiz. Profil fotoğrafınız: yolculuk sırasında sürücünüz veya yolcunuz.\n\nSizin seçiminiz: hayır derseniz bunun yerine kamerayla yeni bir fotoğraf çekebilir ve uygulamanın geri kalanını kullanabilirsiniz.';
+
+  @override
+  String get kStoreReviewPermLocalNetworkTitle => 'Yerel ağ';
+
+  @override
+  String get kStoreReviewPermLocalNetworkWhy =>
+      'Yalnızca iPhone, sürücüler için: Meter Digital için araçtaki bir Wi-Fi OBD-II okuyucuya veya Wi-Fi makbuz yazıcısına ulaşmak.\n\nNe zaman çalışır: yalnızca böyle bir cihaza bağlanırken veya onu kullanırken. Ağınızdaki başka hiçbir şey okunmaz.\n\nSizin seçiminiz: hayır derseniz bir Bluetooth okuyucu veya yazıcı kullanın ya da hiçbirini kullanmayın.';
+
+  @override
+  String get kStoreReviewTourRiderHomeTitle => 'Ana sayfa';
+
+  @override
+  String get kStoreReviewTourRiderHomeBody =>
+      'Bu bir yolcunun ana sayfasıdır: çevrenizdeki harita ve rezervasyon paneli. Bu hesaptaki her şey simülasyondur: gerçek sürücü, yolcu veya ödeme yoktur.';
+
+  @override
+  String get kStoreReviewTourRiderPickADestinationTitle =>
+      'Bir varış yeri seçin';
+
+  @override
+  String get kStoreReviewTourRiderPickADestinationBody =>
+      '\"Nereye?\"ye dokunun ve bir yer seçin. Alış noktası bulunduğunuz yerdir; taşıyabilirsiniz.';
+
+  @override
+  String get kStoreReviewTourRiderFareAndVehiclesTitle => 'Ücret ve araçlar';
+
+  @override
+  String get kStoreReviewTourRiderFareAndVehiclesBody =>
+      'Her araç türü yolculuk ücretini gösterir. Birini ve nasıl ödeyeceğinizi seçin.';
+
+  @override
+  String get kStoreReviewTourRiderRequestARideTitle => 'Yolculuk iste';
+
+  @override
+  String get kStoreReviewTourRiderRequestARideBody =>
+      '\"Sürücü bul\"a dokunun. Bu demoda talep bu telefonda kalır; hiçbir gerçek sürücü almaz.';
+
+  @override
+  String get kStoreReviewTourRiderDriverOffersTitle => 'Sürücü teklifleri';
+
+  @override
+  String get kStoreReviewTourRiderDriverOffersBody =>
+      'Simüle sürücüler yanıt verir: her teklif sürücü, araç, size varış süresi ve fiyatla birlikte kayarak gelir. Birini kabul edin. Bıraktığınız teklifler kayarak gider.';
+
+  @override
+  String get kStoreReviewTourRiderDriverOnTheWayTitle => 'Sürücü yolda';
+
+  @override
+  String get kStoreReviewTourRiderDriverOnTheWayBody =>
+      'Yolculuk ekranı, aracın alış noktanıza gelişini ve ne zaman varacağını gösterir.';
+
+  @override
+  String get kStoreReviewTourRiderTripInProgressAndArrivalTitle =>
+      'Süren yolculuk ve varış';
+
+  @override
+  String get kStoreReviewTourRiderTripInProgressAndArrivalBody =>
+      'Sizi aldıktan sonra araç varış yerinize giden güzergâhı izler ve vardığınızda size bildirilir.';
+
+  @override
+  String get kStoreReviewTourRiderPayRateAndReceiptTitle =>
+      'Ödeme, puan ve makbuz';
+
+  @override
+  String get kStoreReviewTourRiderPayRateAndReceiptBody =>
+      'Sonunda ödeme yaparsınız (burada simülasyon), sürücüyü puanlarsınız ve makbuz Yolculuklar altında saklanır.';
+
+  @override
+  String get kStoreReviewTourRiderScheduledRidesTitle => 'Planlı yolculuklar';
+
+  @override
+  String get kStoreReviewTourRiderScheduledRidesBody =>
+      'İleri tarih için yolculuk ayırtın: rezervasyon panelinde tarihi ve saati seçin. Rezervasyonlarınız burada listelenir.';
+
+  @override
+  String get kStoreReviewTourRiderHireByTimeAndCityToCityTitle =>
+      'Süreli kiralama ve City to City';
+
+  @override
+  String get kStoreReviewTourRiderHireByTimeAndCityToCityBody =>
+      'Rezervasyon panelinde \"Süreli kiralama\" bir sürücüyü ve aracı saatlik, günlük, haftalık veya aylık ayırtır; City to City ise şehirler arası uzun bir yolculuk ayırtır. Demo sürücüler ikisine de yanıt verir.';
+
+  @override
+  String get kStoreReviewTourRiderCourierAndFreightTitle =>
+      'Kurye ve Yük Taşıma';
+
+  @override
+  String get kStoreReviewTourRiderCourierAndFreightBody =>
+      'Ana sayfada Kurye bir paket gönderir, Yük Taşıma ise eşyaları kamyonet veya kamyonla taşır. Demo kuryeler ve sürücüler teklif gönderir ve teslim eder.';
+
+  @override
+  String get kStoreReviewTourRiderChatAndCallTitle => 'Sohbet ve arama';
+
+  @override
+  String get kStoreReviewTourRiderChatAndCallBody =>
+      'Bir demo yolculukta Sohbet ve Ara demo sürücüye ulaşır: sohbet yanıt verir ve arama bağlanır, gerçek mesaj veya arama olmadan.';
+
+  @override
+  String get kStoreReviewTourRiderFamilyTitle => 'Family';
+
+  @override
+  String get kStoreReviewTourRiderFamilyBody =>
+      'Family, Family sahibinin aile üyeleri için sınırlarla yolculuk ayırtıp ödemesini sağlar; çocuklar için alış kodu ve her üyenin görebileceği yolculuk paylaşımı vardır. Burada iki üyeli bir demo ailenin sahibisiniz.';
+
+  @override
+  String get kStoreReviewTourRiderWalletTitle => 'Cüzdan';
+
+  @override
+  String get kStoreReviewTourRiderWalletBody =>
+      'GET.wallet yolculukları ve bahşişleri öder. Bakiye yükleyin ve demo bakiyeden ödeyin ve Nasıl çalışır > Tüm özellikleri deneyin bölümünden bir mağazaya QR ile ödeyin. Gerçek para aktarılmaz.';
+
+  @override
+  String get kStoreReviewTourRiderSafetyAndSOSTitle => 'Güvenlik ve SOS';
+
+  @override
+  String get kStoreReviewTourRiderSafetyAndSOSBody =>
+      'Acil durum kişileri, yolculuk paylaşımı ve SOS düğmesi buradadır. Gerçek bir yolculukta SOS güvenlik ekibimizi uyarır. Her adımı görmek için Acil Durum SOS\'a dokunun: bu demoda kimseye bir şey gönderilmez.';
+
+  @override
+  String get kStoreReviewTourRiderHelpAndSupportTitle => 'Yardım ve destek';
+
+  @override
+  String get kStoreReviewTourRiderHelpAndSupportBody =>
+      'Bizimle sohbet edin, yanıt veren bir demo destek sohbeti açar. Ekibimize hiçbir şey gönderilmez.';
+
+  @override
+  String get kStoreReviewTourRiderTryEveryFeatureTitle =>
+      'Tüm özellikleri deneyin';
+
+  @override
+  String get kStoreReviewTourRiderTryEveryFeatureBody =>
+      'Menü > Nasıl çalışır > Tüm özellikleri deneyin, her özelliği nasıl deneneceği ve onu açan bir düğmeyle listeler.';
+
+  @override
+  String get kStoreReviewTourDriverGoOnlineTitle => 'Çevrimiçi ol';
+
+  @override
+  String get kStoreReviewTourDriverGoOnlineBody =>
+      'Bu sürücü modudur. Çevrimiçi olmak için anahtarı açın. Uygulama önce konumunuza neden her zaman ihtiyaç duyduğunu açıklar, sonra izin ister. Bu demo sürücü asla gerçek yolculara ulaşmaz.';
+
+  @override
+  String get kStoreReviewTourDriverARequestArrivesTitle => 'Bir talep geliyor';
+
+  @override
+  String get kStoreReviewTourDriverARequestArrivesBody =>
+      'Çevrimiçiyken alış noktası, bırakış noktası, mesafe ve ücretiyle simüle yolculuk talepleri gelir. Birini kabul edin.';
+
+  @override
+  String get kStoreReviewTourDriverOfferYourOwnFareTitle =>
+      'Kendi ücretinizi teklif edin';
+
+  @override
+  String get kStoreReviewTourDriverOfferYourOwnFareBody =>
+      'Bir talepte Ücret teklif et, kendi fiyatınızı gönderir. Demo yolcu bunu kabul eder (en fazla %30 fazlası) veya reddeder.';
+
+  @override
+  String get kStoreReviewTourDriverNavigateToThePickupTitle =>
+      'Alış noktasına git';
+
+  @override
+  String get kStoreReviewTourDriverNavigateToThePickupBody =>
+      'Yolculuk ekranı sizi yolcuya götürür (simülasyon) ve isterseniz navigasyon uygulamanızı açar.';
+
+  @override
+  String get kStoreReviewTourDriverStartTheTripTitle => 'Yolculuğu başlat';
+
+  @override
+  String get kStoreReviewTourDriverStartTheTripBody =>
+      'Alış noktasında yolcu bindiğinde Yolculuğu başlat\'a dokunun.';
+
+  @override
+  String get kStoreReviewTourDriverCompleteTheTripTitle => 'Yolculuğu tamamla';
+
+  @override
+  String get kStoreReviewTourDriverCompleteTheTripBody =>
+      'Bırakış noktasında yolculuğu tamamlayın ve ücreti tahsil edin.';
+
+  @override
+  String get kStoreReviewTourDriverEarningsTitle => 'Kazançlar';
+
+  @override
+  String get kStoreReviewTourDriverEarningsBody =>
+      'Kazançlar, gün ve haftaya göre ne kazandığınızı gösterir (bu demo hesap için boş: demo ücretler Cüzdan\'daki demo GET.credit\'e gider).';
+
+  @override
+  String get kStoreReviewTourDriverStatementsTitle => 'Hesap dökümleri';
+
+  @override
+  String get kStoreReviewTourDriverStatementsBody =>
+      'Aylık hesap dökümleri her yolculuğu, ücreti ve ödemeyi listeler.';
+
+  @override
+  String get kStoreReviewTourDriverGETCreditTitle => 'GET.credit';
+
+  @override
+  String get kStoreReviewTourDriverGETCreditBody =>
+      'GET.credit, komisyon ve ücretlerin alındığı sürücü bakiyesidir. Demo GET.wallet parasını Yükle ile buraya aktarın; demo ücretler de buraya gelir.';
+
+  @override
+  String get kStoreReviewTourDriverDocumentsAndPermitsTitle =>
+      'Belgeler ve izinler';
+
+  @override
+  String get kStoreReviewTourDriverDocumentsAndPermitsBody =>
+      'Sürücü belgesi, araç belgeleri ve izinler, son geçerlilik tarihleriyle burada tutulur.';
+
+  @override
+  String get kStoreReviewTourDriverMyGiGTitle => 'myGiG';
+
+  @override
+  String get kStoreReviewTourDriverMyGiGBody =>
+      'myGiG, bir sürücünün sokakta kendisini durduran bir yolcuyu uygulamanın belirlediği fiyatla almasını sağlar. Nereye gittiğini girin ve gönderin: demo yolcu kabul eder ve yolculuk başlar.';
+
+  @override
+  String get kStoreReviewTourDriverScheduledJobsTitle => 'Planlı işler';
+
+  @override
+  String get kStoreReviewTourDriverScheduledJobsBody =>
+      'Bir sürücünün alabileceği ileri tarihli rezervasyonlar: bir demo rezervasyonu kabul edin veya geri verin.';
+
+  @override
+  String get kStoreReviewTourDriverPreferencesTitle => 'Tercihler';
+
+  @override
+  String get kStoreReviewTourDriverPreferencesBody =>
+      'Aldığınız hizmetleri ve talep tercihlerinizi seçin.';
+
+  @override
+  String kStoreReviewStep(String step, String count) {
+    return 'Adım $step / $count';
+  }
+
+  @override
+  String get kVehicleOnboardingStepPlate => 'Ruhsat';
+
+  @override
+  String get kVehicleOnboardingStepMakeModel => 'Marka ve model';
+
+  @override
+  String get kVehicleOnboardingStepYearColor => 'Yıl ve renk';
+
+  @override
+  String get kVehicleOnboardingStepPhotos => 'Fotoğraflar';
+
+  @override
+  String get kVehicleOnboardingStepOwner => 'Sahibi';
+
+  @override
+  String get kVehicleOnboardingStepDocuments => 'Belgeler';
+
+  @override
+  String get kVehicleOnboardingStepDone => 'Gönderildi';
+
+  @override
+  String get kVehicleOnboardingYearColor => 'Lütfen hem yılı hem rengi girin.';
+
+  @override
+  String kVehicleOnboardingYearDigits(String min, String max) {
+    return 'Yılı $min ile $max arasında 4 haneli olarak girin.';
+  }
+
+  @override
+  String get kVehicleOnboardingOwnVehicle =>
+      'Lütfen bunun kendi aracınız olup olmadığını belirtin.';
+
+  @override
+  String get kVehicleOnboardingOwnerFields =>
+      'Lütfen sahibinin adını, telefonunu ve kimlik numarasını girin.';
+
+  @override
+  String get kVehicleOnboardingBlocked => 'Engellendi';
+
+  @override
+  String get kVehicleOnboardingBlockedBody =>
+      'Bu araç engellendi. Lütfen destekle iletişime geçin.';
+
+  @override
+  String get kVehicleOnboardingRejected => 'Reddedildi';
+
+  @override
+  String get kVehicleOnboardingRejectedBody =>
+      'Bu araç reddedildi. Aşağıdaki belgeleri kontrol edin ve reddedilenleri yeniden yükleyin.';
+
+  @override
+  String get kVehicleOnboardingApproved => 'Onaylı';
+
+  @override
+  String get kVehicleOnboardingApprovedBody =>
+      'Bu araç onaylandı ve kullanıma hazır.';
+
+  @override
+  String get kVehicleOnboardingPending => 'İnceleme bekliyor';
+
+  @override
+  String get kVehicleOnboardingPendingBody =>
+      'Bir yönetici araç bilgilerini ve belgelerini inceliyor.';
+
+  @override
+  String get kVehicleOnboardingServiceMissing => 'Araç hizmetini seçin.';
+
+  @override
+  String kVehicleOnboardingNeededFor(String services) {
+    return '$services için gerekli: daha sonra ekleyebilirsiniz';
+  }
+
+  @override
+  String kVehicleOnboardingAnd(String first, String second) {
+    return '$first ve $second';
+  }
+
+  @override
+  String get kAppPermissionsNotificationsTitle => 'Bildirimler';
+
+  @override
+  String get kAppPermissionsNotificationsWhy =>
+      'GET.ride kapalıyken yolculuk talepleri, aramalar ve yolculuk güncellemeleri.';
+
+  @override
+  String get kAppPermissionsLocationTitle => 'Konum';
+
+  @override
+  String get kAppPermissionsLocationWhy =>
+      'Alış noktalarını bulmak ve çevrimiçiyken ya da yolculuktayken nerede olduğunuzu paylaşmak.';
+
+  @override
+  String get kAppPermissionsMicrophoneTitle => 'Mikrofon';
+
+  @override
+  String get kAppPermissionsMicrophoneWhy =>
+      'Sürücünüz, yolcunuz veya destek ile aramalar, sesli mesajlar ve açarsanız yolculuk ses kaydı.';
+
+  @override
+  String get kAppPermissionsCameraTitle => 'Kamera';
+
+  @override
+  String get kAppPermissionsCameraWhy =>
+      'QR kodlarını taramak ve belgelerinizi fotoğraflamak.';
+
+  @override
+  String get kAppPermissionsBluetoothTitle => 'Bluetooth';
+
+  @override
+  String get kAppPermissionsBluetoothWhy =>
+      'Meter Digital için OBD-II okuyucular ve fiş yazıcıları.';
+
+  @override
+  String get kAppPermissionsFullScreenCallsTitle => 'Tam ekran aramalar';
+
+  @override
+  String get kAppPermissionsFullScreenCallsWhy =>
+      'Kilit ekranının üzerinde çalan aramalar.';
+
+  @override
+  String get kAppPermissionsStateAlways => 'Her zaman';
+
+  @override
+  String get kAppPermissionsStateAllowed => 'İzin verildi';
+
+  @override
+  String get kAppPermissionsStateWhileUsing => 'Uygulamayı kullanırken';
+
+  @override
+  String get kAppPermissionsStateOff => 'Kapalı';
+
+  @override
+  String get kAppPermissionsStateNotAsked => 'Henüz sorulmadı';
+
+  @override
+  String get kAppPermissionsStateUnknown => 'Bilinmiyor';
+
+  @override
+  String get kAppPermissionsBackgroundDisclosure =>
+      'GET.ride, uygulama kapalıyken veya kullanılmıyorken bile yolculuk takibi, güvenlik ve yolculuk talepleri için konum verisi toplar.\n\nArka planda ne zaman toplanır:\n• Yolculuk sırasında, yolcular ve sürücüler için: sürücünüz veya yolcunuz ve güvenlik ekibimiz aracın nerede olduğunu görebilsin, SOS de tam konumunuzu paylaşabilsin diye.\n• Sürücü olarak çevrimiçiyken: size yakın yolculuk taleplerini göndermek, sizi en yakın yolcuyla eşleştirmek ve ücret, makbuz ve hesap özetleriniz için yolculuk rotasını ve mesafesini kaydetmek için.\n• Meter Digital çalışırken (taksi sürücüleri): taksimetre ücreti için yolculuğu ölçmek için.\n• \"Her zaman izin ver\" (iPhone\'da \"Her Zaman\") seçen sürücüler: uygulama kapalıyken bile yaklaşık her 15 dakikada bir veya yaklaşık 200 m hareket ettiğinizde yaklaşık konum; böylece yardıma ihtiyacınız olursa güvenlik ve destek ekibimiz en son nerede olduğunuzu görebilir.\n• Yolcular: yalnızca kendi yolculuğunuz sırasında, alış noktasından bırakış noktasına kadar. GET.ride\'ın sunduğu yerlerde Ayarlar\'dan \"Uygulama kapalıyken son konumumu GET.ride güvenlik ekibiyle paylaş\" seçeneğini de açabilirsiniz: o zaman aynı kontroller siz kapatana kadar sizin için de çalışır. Siz açmadıkça kapalıdır.\n\nKimler görebilir: sürücünüz veya yolcunuz, yalnızca yolculuğunuz sırasında, ve GET.ride güvenlik ve destek ekibi (canlı haritasında). Asla satılmaz.\n\nSizin seçiminiz: bunu istediğiniz zaman telefon ayarlarınızdan değiştirebilirsiniz. \"Uygulamayı kullanırken\" seçiliyse 15 dakikalık kontroller hiç çalışmaz ve konum yalnızca GET.ride açıkken veya çevrimiçi olduğunuzu, yolculukta olduğunuzu ya da taksimetreyi çalıştırdığınızı gösterirken toplanır. Bazı telefonlarda sürücülerin çevrimiçi olmak için \"Her zaman\" seçmesi gerekebilir.';
+
+  @override
+  String get kAppPermissionsBlockServiceOffTitle => 'Konumu açın';
+
+  @override
+  String get kAppPermissionsBlockServiceOffMessage =>
+      'Bu telefonda konum kapalı.';
+
+  @override
+  String get kAppPermissionsBlockLocationNotAskedTitle => 'Konuma izin ver';
+
+  @override
+  String get kAppPermissionsBlockLocationNotAskedMessage =>
+      'GET.ride\'ın alış noktanızı ve yakınınızdaki sürücüleri bulmak için konumunuza ihtiyacı var.';
+
+  @override
+  String get kAppPermissionsBlockLocationOffTitle =>
+      'Ayarlar\'dan konuma izin verin';
+
+  @override
+  String get kAppPermissionsBlockLocationOffMessage =>
+      'GET.ride için konum kapalı. Ayarlar\'dan açın.';
+
+  @override
+  String get kAppPermissionsBlockAllTheTimeTitle => 'Konum her zaman';
+
+  @override
+  String get kAppPermissionsBlockNotPreciseTitle => 'Tam konum';
+
+  @override
+  String get kAppPermissionsBlockNotPreciseMessage =>
+      'GET.ride\'ın yalnızca yaklaşık konumunuza izni var; bu, bulunduğunuz yerden birkaç kilometre uzakta olabilir. Bu, alış noktanızı bulmak, yakınınızdaki araçları göstermek veya yolculuğu takip etmek için fazla kaba. Tam konumunuza izin verin.';
+
+  @override
+  String get kAppPermissionsBlockNotificationsNotAskedTitle =>
+      'Bildirimlere izin ver';
+
+  @override
+  String get kAppPermissionsBlockNotificationsNotAskedMessage =>
+      'GET.ride ekranda değilken yolculuk taleplerini, aramaları ve yolculuk güncellemelerini duymanız için.';
+
+  @override
+  String get kAppPermissionsBlockNotificationsOffTitle => 'Bildirimleri açın';
+
+  @override
+  String get kAppPermissionsBlockNotificationsOffMessage =>
+      'GET.ride için bildirimler kapalı, bu yüzden yolculuk taleplerini, aramaları veya yolculuk güncellemelerini duymazsınız. Ayarlar\'dan açın.';
+
+  @override
+  String get kAppPermissionsPathIosAlways =>
+      'Ayarlar > GET.ride > Konum > Her Zaman';
+
+  @override
+  String get kAppPermissionsPathAndroidAllTheTime =>
+      'Ayarlar > Uygulamalar > GET.ride > İzinler > Konum > Her zaman izin ver';
+
+  @override
+  String get kAppPermissionsPathIosPrecise =>
+      'Ayarlar > GET.ride > Konum > Tam Konum';
+
+  @override
+  String get kAppPermissionsPathAndroidPrecise =>
+      'Ayarlar > Uygulamalar > GET.ride > İzinler > Konum > Tam konumu kullan';
+
+  @override
+  String get kAppPermissionsPathIosNotifications =>
+      'Ayarlar > GET.ride > Bildirimler > İzin Ver';
+
+  @override
+  String get kCoinTradeEnterAmount => '0\'dan büyük bir tutar girin.';
+
+  @override
+  String get kCoinTradeRateUnavailable =>
+      'Coin kuru alınamadı. Tekrar deneyin.';
+
+  @override
+  String get kCoinTradeTooSmall => 'Tutar işlem için çok küçük.';
+
+  @override
+  String get kCoinTradeSupplyCapReached =>
+      'Arz sınırına ulaşıldı — daha fazla GC basılamaz.';
+
+  @override
+  String kCoinTradeOnlyLeft(String coins) {
+    return 'Arz sınırına yalnızca $coins kaldı.';
+  }
+
+  @override
+  String get kCoinTradeNotEnoughWallet => 'GET.wallet\'ta yeterli bakiye yok.';
+
+  @override
+  String get kCoinTradeNotEnoughCoin => 'Satmak için yeterli GET.coin yok.';
+
+  @override
+  String get kCoinTradeSignInAgain =>
+      'GET.coin ile işlem yapmak için tekrar giriş yapın.';
+
+  @override
+  String get kCoinTradeNotSetUp =>
+      'Bu sunucuda coin alım satımı henüz ayarlanmadı.';
+
+  @override
+  String get kCoinTradeFailed => 'İşlem başarısız. Lütfen tekrar deneyin.';
+
+  @override
+  String get kEkycStartOff =>
+      'Kimlik doğrulama şu anda kullanılamıyor. Lütfen daha sonra tekrar deneyin.';
+
+  @override
+  String get kEkycSignInAgain => 'Lütfen tekrar giriş yapın.';
+
+  @override
+  String get kEkycStartFailed =>
+      'Kimlik doğrulamayı başlatamadık. Bağlantınızı kontrol edip tekrar deneyin.';
+
+  @override
+  String get kEkycVerified => 'Kimlik doğrulandı.';
+
+  @override
+  String get kEkycBeingReviewed =>
+      'Teşekkürler. Kimliğiniz inceleniyor; kısa süre içinde size bildireceğiz.';
+
+  @override
+  String get kEkycTimedOut =>
+      'Kimlik doğrulamanın süresi doldu. Lütfen yeniden başlayın.';
+
+  @override
+  String get kEkycNotFinished =>
+      'Kimlik doğrulama tamamlanmadı. Lütfen tekrar deneyin.';
+
+  @override
+  String get kRideCancelDriverTooLong => 'Sürücü çok gecikiyor';
+
+  @override
+  String get kRideCancelDriverNotMoving => 'Sürücü hareket etmiyor';
+
+  @override
+  String get kRideCancelWrongCar => 'Araç uyuşmuyor';
+
+  @override
+  String get kRideCancelChangedPlans => 'Planlarım değişti';
+
+  @override
+  String get kRideCancelBookedByMistake => 'Yanlışlıkla rezervasyon yaptım';
+
+  @override
+  String get kRideCancelDriverAskedCancel => 'Sürücü iptal etmemi istedi';
+
+  @override
+  String get kRideCancelOther => 'Diğer';
+
+  @override
+  String get kRideCancelDriversTooFar => 'Sürücüler çok uzakta';
+
+  @override
+  String get kRideCancelHighFares => 'Ücretler yüksek';
+
+  @override
+  String get kRideCancelAccidentalRequest => 'Yanlışlıkla talep';
+
+  @override
+  String get kRideCancelWrongPoints => 'Yanlış alış veya varış noktası';
+
+  @override
+  String get kRideCancelNoOffers => 'Sürücülerden teklif yok';
+
+  @override
+  String get kRideCancelBetterAlternative => 'Daha iyi bir alternatif buldum';
+
+  @override
+  String get kRideCancelPassengerNoShow => 'Yolcu gelmedi';
+
+  @override
+  String get kRideCancelWrongAddress => 'Yanlış alış adresi';
+
+  @override
+  String get kRideCancelPassengerCancelled => 'Yolcu iptal edilmesini istedi';
+
+  @override
+  String get kRideCancelTrafficTooFar => 'Çok uzak / yoğun trafik';
+
+  @override
+  String get kRideCancelVehicleIssue => 'Araç sorunu';
+
+  @override
+  String get kRideCancelDriverCancelled => 'Sürücünüz bu yolculuğu iptal etti.';
+
+  @override
+  String kRideCancelDriverCancelledWhy(String reason) {
+    return 'Sürücünüz bu yolculuğu iptal etti: $reason';
+  }
+
+  @override
+  String get kRideCancelByYou => 'Sizin tarafınızdan iptal edildi';
+
+  @override
+  String get kRideCancelByPassenger => 'Yolcu tarafından iptal edildi';
+
+  @override
+  String get kRideCancelByDriver => 'Sürücü tarafından iptal edildi';
+
+  @override
+  String get kRideCancelCancelled => 'İptal edildi';
+
+  @override
+  String get kRegionServiceSwitchesThisService => 'Bu hizmet';
+
+  @override
+  String kRegionServiceSwitchesNotOfferedTitle(String service) {
+    return '$service burada sunulmuyor';
+  }
+
+  @override
+  String kRegionServiceSwitchesNotOfferedMessage(String service) {
+    return '$service burada alış için sunulmuyor. Bu yolculuk için başka bir hizmet seçin.';
+  }
+
+  @override
+  String get kSupportCallSupport => 'Destek';
+
+  @override
+  String get kSupportCallCalling => 'Aranıyor…';
+
+  @override
+  String get kSupportCallIncoming => 'Gelen arama';
+
+  @override
+  String get kSupportCallConnecting => 'Bağlanıyor…';
+
+  @override
+  String get kSupportCallDeclined => 'Arama reddedildi';
+
+  @override
+  String get kSupportCallEnded => 'Arama sona erdi';
+
+  @override
+  String get kSupportCallNoAnswer => 'Yanıt yok';
+
+  @override
+  String get kSupportCallMissed => 'Cevapsız arama';
+
+  @override
+  String get kSupportCallCancelled => 'Arama iptal edildi';
+
+  @override
+  String get kWalletHistoryCatRide => 'Yolculuk';
+
+  @override
+  String get kWalletHistoryCatReward => 'Ödül';
+
+  @override
+  String get kWalletHistoryCatReferral => 'Davet';
+
+  @override
+  String get kWalletHistoryCatTransfer => 'Transfer';
+
+  @override
+  String get kWalletHistoryCatReload => 'Bakiye yükleme';
+
+  @override
+  String get kWalletHistoryCatRefund => 'İade';
+
+  @override
+  String get kWalletHistoryCatOther => 'Diğer';
+
+  @override
+  String get kWalletHistoryTopup => 'Cüzdan yükleme';
+
+  @override
+  String get kWalletHistoryRechargeIn => 'Yükleme alındı';
+
+  @override
+  String get kWalletHistoryRechargeOut => 'GET.credit\'e yükleme';
+
+  @override
+  String get kWalletHistoryPayment => 'Ödeme';
+
+  @override
+  String get kWalletHistoryCommission => 'Komisyon';
+
+  @override
+  String get kWalletHistoryRefund => 'İade';
+
+  @override
+  String get kWalletHistoryReward => 'Yolculuk ödülü';
+
+  @override
+  String get kWalletHistoryRedeem => 'GET.coin ile ödendi';
+
+  @override
+  String get kWalletHistoryTransferOut => 'Gönderilen transfer';
+
+  @override
+  String get kWalletHistoryTransferIn => 'Alınan transfer';
+
+  @override
+  String get kWalletHistoryReferral => 'Davet bonusu';
+
+  @override
+  String get kWalletHistoryAdjustment => 'Düzeltme';
+
+  @override
+  String get kWalletHistoryMethodWallet => 'Cüzdan bakiyesi';
+
+  @override
+  String get kWalletHistoryMethodQr => 'QR ödeme';
+
+  @override
+  String get kWalletHistoryMethodCoinTrade => 'GET.coin işlemi';
+
+  @override
+  String get kWalletHistoryMethodRideFare => 'Yolculuk ücreti';
+
+  @override
+  String get kWalletHistoryThisMonth => 'Bu ay';
+
+  @override
+  String get kWalletHistoryLastMonth => 'Geçen ay';
+
+  @override
+  String get kDeliveryAddonsCoverNotOffered =>
+      'Paket güvencesi burada sunulmuyor.';
+
+  @override
+  String get kDeliveryAddonsCoverEnterValue =>
+      'Güvence için eşyalarınızın değerini girin.';
+
+  @override
+  String kDeliveryAddonsCoverMax(String amount) {
+    return 'Paket güvencesi burada en fazla $amount.';
+  }
+
+  @override
+  String get kDeliveryAddonsRoundTripNotOffered =>
+      'Gidiş-dönüş burada sunulmuyor.';
+
+  @override
+  String get kDeliveryAddonsStairsFreightOnly =>
+      'Merdiven yalnızca Yük Taşıma için.';
+
+  @override
+  String get kDeliveryAddonsStairsNotOffered => 'Merdiven burada sunulmuyor.';
+
+  @override
+  String kDeliveryAddonsStairsMaxFloors(String floors) {
+    return 'Burada her uçta asansörsüz en fazla $floors kat.';
+  }
+
+  @override
+  String kDeliveryAddonsStairsNeedHelper(String floors) {
+    return 'Asansörsüz $floors kattan itibaren bir yardımcı ekleyin.';
+  }
+
+  @override
+  String get kDeliveryAddonsColdFreightOnly =>
+      'Soğutmalı kamyon yalnızca Yük Taşıma için.';
+
+  @override
+  String get kDeliveryAddonsColdNotOffered =>
+      'Soğutmalı kamyon burada sunulmuyor.';
+
+  @override
+  String get kDeliveryAddonsColdLevelNotOffered =>
+      'Bu sıcaklık burada sunulmuyor.';
+
+  @override
+  String get kDeliveryAddonsColdNeedsVehicle =>
+      'Soğutmalı kamyon için soğutmalı bir araç seçin.';
+
+  @override
+  String get kDeliveryAddonsCodCourierOnly =>
+      'Ürün için kapıda ödeme yalnızca Kurye için.';
+
+  @override
+  String get kDeliveryAddonsCodNotOffered => 'Kapıda ödeme burada sunulmuyor.';
+
+  @override
+  String get kDeliveryAddonsCodEnterCash =>
+      'Kuryenin ürün için tahsil edeceği nakit tutarı girin.';
+
+  @override
+  String kDeliveryAddonsCodMax(String amount) {
+    return 'Kapıda ödeme burada paket başına en fazla $amount.';
+  }
+
+  @override
+  String kDeliveryAddonsCoverNote(String pct, String min, String max) {
+    return 'Beyan edilen değerin %$pct\'i, en az $min, en fazla $max';
+  }
+
+  @override
+  String kDeliveryAddonsCodNote(String pct, String min) {
+    return 'Alıcı sürücüye öder; tutar GET.wallet\'ınıza %$pct (en az $min) düşülerek geçer';
+  }
+
+  @override
+  String kDeliveryAddonsRoundTripOff(String pct) {
+    return 'gidiş yolundan %$pct indirimli';
+  }
+
+  @override
+  String get kDeliveryAddonsRoundTripFullFare => 'gidiş yolunun ücretiyle';
+
+  @override
+  String kDeliveryAddonsRoundTripNote(String price) {
+    return 'Teslimat noktasından sonra alış noktasına dönüş, $price. Örneğin boş kasaları veya imzalı evrakları geri getirmek için';
+  }
+
+  @override
+  String kDeliveryAddonsReturnWait(String minutes) {
+    return 'Teslimat noktasında bekleme, ilk $minutes dk ücretsiz';
+  }
+
+  @override
+  String kDeliveryAddonsReturnWaitRule(String amount, String minutes) {
+    return 'sonra dakikası $amount, en fazla $minutes dk';
+  }
+
+  @override
+  String get kDeliveryAddonsReturnWaitFree => 'sonrasında ücret yok';
+
+  @override
+  String kDeliveryAddonsReturnLegOff(String pct) {
+    return 'Dönüş yolu (%$pct indirim)';
+  }
+
+  @override
+  String get kDeliveryAddonsReturnLeg => 'Dönüş yolu';
+
+  @override
+  String kDeliveryAddonsCodPays(String amount) {
+    return 'Kapıda ödeme: alıcı $amount öder';
+  }
+
+  @override
+  String kDeliveryAddonsCodToYou(String amount) {
+    return 'size, $amount düşülerek';
+  }
+
+  @override
+  String get kDeliveryAddonsClaimEnterAmount => 'Talep edilecek tutarı girin.';
+
+  @override
+  String kDeliveryAddonsClaimUpTo(String amount) {
+    return 'En fazla beyan edilen değer kadar talep edin, $amount.';
+  }
+
+  @override
+  String get kDeliveryAddonsClaimSayWhat => 'Ne olduğunu anlatın.';
+
+  @override
+  String get kDeliveryAddonsClaimApproved => 'Onaylandı';
+
+  @override
+  String get kDeliveryAddonsClaimRejected => 'Onaylanmadı';
+
+  @override
+  String get kDeliveryAddonsClaimWaiting => 'Karar bekleniyor';
+
+  @override
+  String get kTripCardActionCall => 'Ara';
+
+  @override
+  String get kTripCardActionChat => 'Sohbet';
+
+  @override
+  String get kTripCardActionShare => 'Yolculuğu paylaş';
+
+  @override
+  String get kTripCardActionSos => 'SOS';
+
+  @override
+  String get kTripCardActionCancel => 'İptal';
+
+  @override
+  String get kTripCardActionRate => 'Puanla';
+
+  @override
+  String get kTripCardParcel => 'Paket';
+
+  @override
+  String get kTripCardParcelSmall => 'Küçük paket';
+
+  @override
+  String get kTripCardParcelMedium => 'Orta paket';
+
+  @override
+  String get kTripCardParcelLarge => 'Büyük paket';
+
+  @override
+  String kTripCardMinutes(String minutes) {
+    return '$minutes dk';
+  }
+
+  @override
+  String kTripCardKmLeft(String distance) {
+    return '$distance kaldı';
+  }
+
+  @override
+  String get kTripCardYourDriver => 'Sürücünüz';
+
+  @override
+  String get kTripCardPassenger => 'Yolcu';
+
+  @override
+  String kTripCardRoute(String pickup, String drop) {
+    return '$pickup – $drop';
+  }
+
+  @override
+  String get kTripCardOnTheWay => 'Yolda';
+
+  @override
+  String kTripCardDrvPickUp(String rider) {
+    return '$rider kişisini al';
+  }
+
+  @override
+  String kTripCardDrvPickUpIn(String rider, String minutes) {
+    return '$rider kişisini $minutes dk içinde al';
+  }
+
+  @override
+  String get kTripCardDrvCollectParcel => 'Paketi alın';
+
+  @override
+  String kTripCardDrvCollectParcelIn(String minutes) {
+    return 'Paketi $minutes dk içinde alın';
+  }
+
+  @override
+  String get kTripCardDrvGoToLoading => 'Yükleme noktasına gidin';
+
+  @override
+  String kTripCardDrvLoadingIn(String minutes) {
+    return 'Yükleme noktasına $minutes dk';
+  }
+
+  @override
+  String get kTripCardWaiting => 'Bekleniyor';
+
+  @override
+  String kTripCardDrvWaitingFor(String rider) {
+    return '$rider bekleniyor';
+  }
+
+  @override
+  String kTripCardDrvCollectFrom(String rider) {
+    return 'Paketi $rider kişisinden alın';
+  }
+
+  @override
+  String get kTripCardDrvLoadingCargo => 'Yük yükleniyor';
+
+  @override
+  String kTripCardDrvAt(String place) {
+    return '$place';
+  }
+
+  @override
+  String get kTripCardOnTrip => 'Yolculukta';
+
+  @override
+  String get kTripCardDrvToDropOff => 'Bırakış noktasına gidiliyor';
+
+  @override
+  String get kTripCardDrvToDeliver => 'Teslimata gidiliyor';
+
+  @override
+  String kTripCardDrvDropOffAt(String time) {
+    return 'Bırakış $time';
+  }
+
+  @override
+  String kTripCardDrvDeliveryAt(String time) {
+    return 'Teslimat $time';
+  }
+
+  @override
+  String get kTripCardDone => 'Bitti';
+
+  @override
+  String get kTripCardDrvTripComplete => 'Yolculuk tamamlandı';
+
+  @override
+  String get kTripCardParcelDelivered => 'Paket teslim edildi';
+
+  @override
+  String get kTripCardCargoDelivered => 'Yük teslim edildi';
+
+  @override
+  String get kTripCardFinding => 'Aranıyor';
+
+  @override
+  String get kTripCardLookingDriver => 'Sürücü aranıyor';
+
+  @override
+  String get kTripCardLookingCourier => 'Kurye aranıyor';
+
+  @override
+  String get kTripCardLookingVan => 'Kamyonet veya kamyon aranıyor';
+
+  @override
+  String get kTripCardFreight => 'Yük Taşıma';
+
+  @override
+  String get kTripCardRide => 'Yolculuk';
+
+  @override
+  String get kTripCardOffersHere => 'Teklifler burada görünecek';
+
+  @override
+  String kTripCardDriverOnTheWay(String driver) {
+    return '$driver yolda';
+  }
+
+  @override
+  String kTripCardDriverMinAway(String driver, String minutes) {
+    return '$driver $minutes dk uzakta';
+  }
+
+  @override
+  String kTripCardDriverComingParcel(String driver) {
+    return '$driver paketi almaya geliyor';
+  }
+
+  @override
+  String kTripCardDriverPicksUpIn(String driver, String minutes) {
+    return '$driver $minutes dk içinde alacak';
+  }
+
+  @override
+  String kTripCardDriverComingLoad(String driver) {
+    return '$driver yüklemeye geliyor';
+  }
+
+  @override
+  String kTripCardDriverLoadsIn(String driver, String minutes) {
+    return '$driver $minutes dk içinde yükleyecek';
+  }
+
+  @override
+  String get kTripCardArrived => 'Geldi';
+
+  @override
+  String get kTripCardHere => 'Burada';
+
+  @override
+  String kTripCardDriverArrived(String driver) {
+    return '$driver geldi';
+  }
+
+  @override
+  String get kTripCardArrivedEmphasis => 'geldi';
+
+  @override
+  String kTripCardMeetAt(String place) {
+    return 'Buluşma yeri: $place';
+  }
+
+  @override
+  String kTripCardDriverAtPickup(String driver) {
+    return '$driver alış noktasında';
+  }
+
+  @override
+  String get kTripCardAtPickupEmphasis => 'alış noktasında';
+
+  @override
+  String get kTripCardHandOver => 'Paketi teslim edin';
+
+  @override
+  String get kTripCardLoading => 'Yükleniyor';
+
+  @override
+  String get kTripCardLoad => 'Yükleme';
+
+  @override
+  String get kTripCardLoadingYourCargo => 'Yükünüz yükleniyor';
+
+  @override
+  String kTripCardDriverAtLoading(String driver) {
+    return '$driver yükleme noktasında';
+  }
+
+  @override
+  String get kTripCardYouOnYourWay => 'Yoldasınız';
+
+  @override
+  String kTripCardYouArriveAt(String time) {
+    return '$time itibarıyla varacaksınız';
+  }
+
+  @override
+  String get kTripCardShareTrip => 'Yolculuğunuzu paylaşın';
+
+  @override
+  String get kTripCardFamilyFollow => 'Family sizi canlı takip edebilir';
+
+  @override
+  String get kTripCardOnWay => 'Yolda';
+
+  @override
+  String get kTripCardParcelOnTheWay => 'Paket yolda';
+
+  @override
+  String kTripCardDeliversAt(String time) {
+    return '$time teslim edilecek';
+  }
+
+  @override
+  String get kTripCardParcelPickedUp => 'Paket alındı';
+
+  @override
+  String kTripCardParcelPickedUpAt(String time) {
+    return 'Paket $time alındı';
+  }
+
+  @override
+  String get kTripCardCargoOnTheWay => 'Yük yolda';
+
+  @override
+  String kTripCardArrivesAt(String time) {
+    return '$time varacak';
+  }
+
+  @override
+  String get kTripCardYouArrived => 'Vardınız';
+
+  @override
+  String get kTripCardHowWasRide => 'Yolculuğunuz nasıldı?';
+
+  @override
+  String kTripCardTapToRate(String driver) {
+    return '$driver sürücüsünü puanlamak için dokunun';
+  }
+
+  @override
+  String get kTripCardDelivered => 'Teslim edildi';
+
+  @override
+  String kTripCardReceivedBy(String name) {
+    return '$name teslim aldı';
+  }
+
+  @override
+  String get kTripCardHowWasDelivery => 'Teslimat nasıldı?';
+
+  @override
+  String get kTripCardHowWasMove => 'Taşınma nasıldı?';
+
+  @override
+  String kLiveEtaArrivingNarrow(String minutes, String distance) {
+    return '$minutes dk içinde varış · $distance';
+  }
+
+  @override
+  String kLiveEtaTripNarrow(String minutes, String distance) {
+    return '$minutes dk · $distance';
+  }
+
+  @override
+  String kLiveEtaArriving(String minutes, String time, String distance) {
+    return '$minutes dk içinde varış · $time · $distance';
+  }
+
+  @override
+  String kLiveEtaTrip(String time, String minutes, String distance) {
+    return 'Varış $time · $minutes dk · $distance';
+  }
+
+  @override
+  String get kSigninChecksRoleStandAdmin => 'durak yöneticisi';
+
+  @override
+  String get kSigninChecksRoleFleetOwner => 'filo sahibi';
+
+  @override
+  String get kSigninChecksRoleStandStaff => 'durak personeli';
+
+  @override
+  String get kSigninChecksRoleDispatch => 'dispeçer';
+
+  @override
+  String get kSigninChecksLineId => 'Kimlik';
+
+  @override
+  String get kSigninChecksLinePhoto => 'Fotoğraf';
+
+  @override
+  String get kSigninChecksStateApproved => 'Onaylandı';
+
+  @override
+  String get kSigninChecksStateWaiting => 'İnceleme bekleniyor';
+
+  @override
+  String get kSigninChecksStateNotSent => 'Gönderilmedi';
+
+  @override
+  String get kSigninChecksStateReceived => 'Alındı';
+
+  @override
+  String get kSigninChecksStateNotAccepted => 'Kabul edilmedi';
+
+  @override
+  String get kSigninChecksRejectBlurry => 'Fotoğraf bulanık';
+
+  @override
+  String get kSigninChecksRejectFaceUnclear => 'Yüz net değil';
+
+  @override
+  String get kSigninChecksRejectNameMismatch => 'İsim eşleşmiyor';
+
+  @override
+  String get kSigninChecksRejectExpired => 'Süresi dolmuş';
+
+  @override
+  String get kSigninChecksRejectWrongDocument => 'Yanlış belge';
+
+  @override
+  String get kSigninChecksRejectOther => 'Diğer';
+
+  @override
+  String get kSigninChecksRejectDuplicateId => 'Kimlik başka bir hesapta';
+
+  @override
+  String get kSigninChecksRejectDuplicateFace => 'Yüz başka bir hesapta';
+
+  @override
+  String get kObdPidRpm => 'Motor devri';
+
+  @override
+  String get kObdPidSpeed => 'Araç hızı';
+
+  @override
+  String get kObdPidCoolantTemp => 'Soğutma suyu sıc.';
+
+  @override
+  String get kObdPidEngineLoad => 'Motor yükü';
+
+  @override
+  String get kObdPidThrottle => 'Gaz kelebeği';
+
+  @override
+  String get kObdPidFuelLevel => 'Yakıt seviyesi';
+
+  @override
+  String get kObdPidModuleVoltage => 'Akü / ECU voltajı';
+
+  @override
+  String get kObdPidIntakeTemp => 'Emme havası sıc.';
+
+  @override
+  String get kObdPidOdometer => 'Kilometre sayacı';
+
+  @override
+  String get kObdVehicleSilent =>
+      'Okuyucu bağlı, ancak araç standart OBD-II\'ye yanıt vermiyor. Çoğu elektrikli araç vermez: batarya, menzil ve kilometre bilgilerini üreticiye özel verilerde tutar. Motorlu bir araçta kontağı açın (veya aracı Ready konumuna getirin), yanıt vermeye başlayacaktır.';
+
+  @override
+  String get kEvProfileSignalSoc => 'Batarya';
+
+  @override
+  String get kEvProfileSignalRange => 'Menzil';
+
+  @override
+  String get kEvProfileSignalOdometer => 'Kilometre sayacı';
+
+  @override
+  String get kEvProfileSignalSoh => 'Batarya sağlığı';
+
+  @override
+  String get kEvProfileSignalAuxVoltage => '12 V akü';
+
+  @override
+  String get kEvProfileSignalCharging => 'Şarj oluyor';
+
+  @override
+  String get kEvProfileSignalSpeed => 'Hız';
+
+  @override
+  String get kEvProfileSignalBatteryTemp => 'Batarya sıcaklığı';
+
+  @override
+  String get kEvProfileSignalHvVoltage => 'Yüksek voltaj bataryası';
+
+  @override
+  String get kEvProfileSignalHvCurrent => 'Batarya akımı';
+
+  @override
+  String get kEvProfileYes => 'Evet';
+
+  @override
+  String get kEvProfileNo => 'Hayır';
+
+  @override
+  String get kVehicleInfoIdVin => 'Şasi no (VIN)';
+
+  @override
+  String get kVehicleInfoIdCalibrationId => 'Kalibrasyon kimliği';
+
+  @override
+  String get kVehicleInfoIdCvn => 'Kalibrasyon doğrulama numarası';
+
+  @override
+  String get kVehicleInfoIdEcuName => 'ECU adı';
+
+  @override
+  String get kVehicleInfoCountryChina => 'Çin';
+
+  @override
+  String get kVehicleInfoCountryFrance => 'Fransa';
+
+  @override
+  String get kVehicleInfoCountryGermany => 'Almanya';
+
+  @override
+  String get kVehicleInfoCountryIndonesia => 'Endonezya';
+
+  @override
+  String get kVehicleInfoCountryItaly => 'İtalya';
+
+  @override
+  String get kVehicleInfoCountryJapan => 'Japonya';
+
+  @override
+  String get kVehicleInfoCountryMalaysia => 'Malezya';
+
+  @override
+  String get kVehicleInfoCountrySouthKorea => 'Güney Kore';
+
+  @override
+  String get kVehicleInfoCountryThailand => 'Tayland';
+
+  @override
+  String get kVehicleInfoCountryUnitedKingdom => 'Birleşik Krallık';
+
+  @override
+  String get kVehicleInfoCountryUnitedStates => 'Amerika Birleşik Devletleri';
+
+  @override
+  String get kVehicleInfoDtcStored => 'Kayıtlı kodlar';
+
+  @override
+  String get kVehicleInfoDtcStoredHint =>
+      'Onaylanmış arızalar — motor arıza lambasını bunlar yakar.';
+
+  @override
+  String get kVehicleInfoDtcPending => 'Bekleyen kodlar';
+
+  @override
+  String get kVehicleInfoDtcPendingHint =>
+      'Bir kez görüldü, henüz onaylanmadı. Arıza tekrarlanmazsa kendiliğinden silinir.';
+
+  @override
+  String get kVehicleInfoDtcPermanent => 'Kalıcı kodlar';
+
+  @override
+  String get kVehicleInfoDtcPermanentHint =>
+      'Tarama cihazıyla silinemez — onarım doğrulandığında araç bunları kendisi siler.';
+
+  @override
+  String get kVehicleInfoSystemPowertrain => 'Güç aktarma';
+
+  @override
+  String get kVehicleInfoSystemChassis => 'Şasi';
+
+  @override
+  String get kVehicleInfoSystemBody => 'Gövde';
+
+  @override
+  String get kVehicleInfoSystemNetwork => 'Ağ';
+
+  @override
+  String get kVehicleInfoSystemUnknown => 'Bilinmeyen sistem';
+
+  @override
+  String get kVehicleInfoAreaFuelAirAux =>
+      'Yakıt ve hava ölçümü, yardımcı emisyon kontrolleri';
+
+  @override
+  String get kVehicleInfoAreaFuelAir => 'Yakıt ve hava ölçümü';
+
+  @override
+  String get kVehicleInfoAreaFuelAirInjector =>
+      'Yakıt ve hava ölçümü — enjektör devresi';
+
+  @override
+  String get kVehicleInfoAreaIgnition => 'Ateşleme sistemi veya tekleme';
+
+  @override
+  String get kVehicleInfoAreaAuxEmission => 'Yardımcı emisyon kontrolleri';
+
+  @override
+  String get kVehicleInfoAreaSpeedIdle =>
+      'Araç hızı, rölanti kontrolü, yardımcı girişler';
+
+  @override
+  String get kVehicleInfoAreaComputerOutput => 'Bilgisayar çıkış devresi';
+
+  @override
+  String get kVehicleInfoAreaTransmission => 'Şanzıman';
+
+  @override
+  String get kVehicleInfoAreaTransmissionModule => 'Şanzıman / kontrol modülü';
+
+  @override
+  String get kVehicleInfoScopeGeneric => 'genel (SAE)';
+
+  @override
+  String get kVehicleInfoScopeMaker => 'üreticiye özel';
+
+  @override
+  String get kVehicleInfoMonitorMisfire => 'Tekleme';
+
+  @override
+  String get kVehicleInfoMonitorFuelSystem => 'Yakıt sistemi';
+
+  @override
+  String get kVehicleInfoMonitorComponents => 'Bileşenler';
+
+  @override
+  String get kVehicleInfoMonitorCatalyst => 'Katalizör';
+
+  @override
+  String get kVehicleInfoMonitorHeatedCatalyst => 'Isıtmalı katalizör';
+
+  @override
+  String get kVehicleInfoMonitorEvap => 'Buharlaşma sistemi';
+
+  @override
+  String get kVehicleInfoMonitorSecondaryAir => 'İkincil hava sistemi';
+
+  @override
+  String get kVehicleInfoMonitorAcRefrigerant => 'Klima soğutucu gazı';
+
+  @override
+  String get kVehicleInfoMonitorOxygenSensor => 'Oksijen sensörü';
+
+  @override
+  String get kVehicleInfoMonitorOxygenSensorHeater =>
+      'Oksijen sensörü ısıtıcısı';
+
+  @override
+  String get kVehicleInfoMonitorEgr => 'EGR sistemi';
+
+  @override
+  String get kVehicleInfoMonitorNmhcCatalyst => 'NMHC katalizörü';
+
+  @override
+  String get kVehicleInfoMonitorNoxAftertreatment => 'NOx / SCR egzoz arıtma';
+
+  @override
+  String get kVehicleInfoMonitorBoostPressure => 'Turbo basıncı';
+
+  @override
+  String get kVehicleInfoMonitorExhaustGasSensor => 'Egzoz gazı sensörü';
+
+  @override
+  String get kVehicleInfoMonitorPmFilter => 'Partikül filtresi';
+
+  @override
+  String get kVehicleInfoMonitorEgrVvt => 'EGR ve VVT';
+
+  @override
+  String get kVehicleInfoProbeFirmware => 'Adaptör yazılımı';
+
+  @override
+  String get kVehicleInfoProbeDeviceDescription => 'Cihaz açıklaması';
+
+  @override
+  String get kVehicleInfoProbeBatteryVoltage => 'Akü voltajı (adaptör)';
+
+  @override
+  String get kVehicleInfoProbeProtocol => 'Protokol';
+
+  @override
+  String get kVehicleInfoWriteClearDtcLabel => 'Arıza kodlarını sil';
+
+  @override
+  String get kVehicleInfoWriteClearDtcDescription =>
+      'Mode 04 — kayıtlı ve bekleyen arıza kodlarını siler, motor arıza lambasını söndürür ve hazırlık monitörlerini sıfırlar.';
+
+  @override
+  String get kVehicleInfoWriteClearDtcWarningTitle =>
+      'Diyagnostik arıza kodları silinsin mi?';
+
+  @override
+  String get kVehicleInfoWriteClearDtcWarningBody =>
+      'Bu, aracınızın ECU\'suna yazar. Kayıtlı ve bekleyen arıza kodlarını siler, motor arıza lambasını söndürür ve her hazırlık monitörünü \"hazır değil\" durumuna sıfırlar.\n\nAsıl arıza onarılmaz — hâlâ mevcutsa kod geri gelir. Silme işlemi emisyon hazırlık verilerini de siler; bu nedenle araç tam bir sürüş döngüsünü tamamlayana kadar muayeneden geçemeyebilir.\n\nBunu yalnızca motor kapalıyken ve araç dururken yapın.';
+
+  @override
+  String get kVehicleInfoWriteClearDtcConfirmLabel => 'Kodları sil';
+
+  @override
+  String get kVehicleInfoWriteSetProtocolLabel => 'CAN protokolünü ayarla';
+
+  @override
+  String get kVehicleInfoWriteSetProtocolDescription =>
+      'Adaptörü otomatik algılamak yerine belirli bir OBD-II protokolüne sabitler. Araç yanlış protokolde anlaştığında işe yarar.';
+
+  @override
+  String get kVehicleInfoWriteSetProtocolWarningTitle =>
+      'Adaptör protokolü değiştirilsin mi?';
+
+  @override
+  String get kVehicleInfoWriteSetProtocolWarningBody =>
+      'Bu, aracı değil okuyucuyu yeniden yapılandırır. Yeniden anlaşma sırasında canlı bağlantı kopar ve aracınızın desteklemediği bir protokol seçerseniz otomatiğe geri alana kadar hiç veri gelmez.';
+
+  @override
+  String get kVehicleInfoWriteSetProtocolConfirmLabel => 'Protokolü ayarla';
+
+  @override
+  String get kVehicleInfoWriteResetAdapterLabel => 'Okuyucuyu sıfırla';
+
+  @override
+  String get kVehicleInfoWriteResetAdapterDescription =>
+      'ATZ gönderir — çıkarılıp yeniden takılmış gibi tam bir adaptör sıfırlaması. Araca dokunmaz.';
+
+  @override
+  String get kVehicleInfoWriteResetAdapterWarningTitle =>
+      'Okuyucu sıfırlansın mı?';
+
+  @override
+  String get kVehicleInfoWriteResetAdapterWarningBody =>
+      'Adaptör yeniden başlar ve bağlantı kopar. Araca hiçbir şey yazılmaz. Uygulama ardından yeniden bağlanır, bu birkaç saniye sürer.';
+
+  @override
+  String get kVehicleInfoWriteResetAdapterConfirmLabel => 'Okuyucuyu sıfırla';
+
+  @override
+  String get kVehicleInfoWriteRawCommandLabel => 'Ham komut gönder';
+
+  @override
+  String get kVehicleInfoWriteRawCommandDescription =>
+      'Okuyucu üzerinden komut gönderir: AT komutları okuyucunun kendisine, OBD-II servis komutları aracın ECU\'larına gider. Sorun çıkaran bir okuyucuyu teşhis etmek veya bildiğiniz araca özel komutlar için.';
+
+  @override
+  String get kVehicleInfoWriteRawCommandWarningTitle =>
+      'Ham komut gönderilsin mi?';
+
+  @override
+  String get kVehicleInfoWriteRawCommandWarningBody =>
+      'Ham komutlar adaptöre, OBD-II servis komutları ise aracınızın ECU\'larına kontrol edilmeden iletilir.\n\nYanlış yazılmış bir komut genellikle zararsızdır — adaptör \"?\" yanıtını verir — ancak yazma servisleri (04, 08, 2F, 31, 3E ve üreticiye özel aralıklar) aracın çalışmasını değiştirebilir, geri yükleyemeyeceğiniz verileri silebilir veya bir modülü güç kesilip verilene kadar diyagnostik durumda bırakabilir.\n\nYalnızca anladığınız komutları, araç dururken gönderin.';
+
+  @override
+  String get kVehicleInfoWriteRawCommandConfirmLabel => 'Komutu gönder';
+
+  @override
+  String get kVehicleInfoWriteNeedReader => 'Önce OBD-II okuyucuyu bağlayın.';
+
+  @override
+  String get kVehicleInfoWriteDemo =>
+      'Demo Modu sanal veridir — araca hiçbir şey yazılamaz.';
+
+  @override
+  String get kVehicleInfoWriteStopFirst => 'Yazmadan önce aracı durdurun.';
+
+  @override
+  String get kVehicleInfoWriteNoMode04 =>
+      'Bu araç mode 04\'ü (kodları silme) desteklediğini bildirmedi.';
+
+  @override
+  String get kVehicleInfoRawEnter => 'Bir komut girin.';
+
+  @override
+  String get kVehicleInfoRawTooLong => 'Komutlar en fazla 24 karakterdir.';
+
+  @override
+  String get kVehicleInfoRawChars =>
+      'ELM327 komutunda yalnızca harf, rakam ve @ geçerlidir.';
+
+  @override
+  String get kVehicleInfoRawWholeBytes =>
+      'OBD-II isteği tam baytlardan oluşur — çift sayıda onaltılık basamak kullanın.';
+
+  @override
+  String get kVehicleInfoRawHex =>
+      'OBD-II isteği onaltılıktır. Adaptör komutları AT ile başlar.';
+
+  @override
+  String get kAiPortraitFaceMessage =>
+      'Yüzünüz doğrulanmış fotoğrafınızdaki gibi kalır. Bunun yerine kıyafet, arka plan veya kadraj isteyin.';
+
+  @override
+  String kAiPortraitCommentTooLong(String max) {
+    return 'Yorumunuz $max karakterden kısa olsun.';
+  }
+
+  @override
+  String get kAiPortraitBeingMadeHere =>
+      'Yeni resminiz hazırlanıyor. Hazır olduğunda burada görünecek.';
+
+  @override
+  String get kAiPortraitFaceChanged =>
+      'Yeni resim yüzünüzü olduğu gibi korumadı, bu yüzden resminiz aynı kalıyor.';
+
+  @override
+  String get kAiPortraitFailed =>
+      'Yeni resim oluşturulamadı. Daha sonra tekrar deneyin.';
+
+  @override
+  String kAiPortraitAskAgainWhen(String when) {
+    return '$when tekrar yeni bir resim isteyebilirsiniz.';
+  }
+
+  @override
+  String kAiPortraitInHour(String count) {
+    return '$count saat içinde';
+  }
+
+  @override
+  String kAiPortraitInHours(String count) {
+    return '$count saat içinde';
+  }
+
+  @override
+  String get kAiPortraitInAMinute => 'bir dakika içinde';
+
+  @override
+  String kAiPortraitInMinutes(String count) {
+    return '$count dakika içinde';
+  }
+
+  @override
+  String get kAiPortraitOncePerDay =>
+      '24 saatte bir kez yeni resim isteyebilirsiniz.';
+
+  @override
+  String kAiPortraitWaitTryAgain(String when) {
+    return '24 saatte bir kez yeni resim isteyebilirsiniz. $when tekrar deneyin.';
+  }
+
+  @override
+  String get kAiPortraitBusy =>
+      'Yeni resminiz hazırlanıyor. Hazır olduğunda profilinizde görünecek.';
+
+  @override
+  String get kAiPortraitNotReady =>
+      'Resminiz kimlik doğrulamanız onaylandıktan sonra oluşturulur.';
+
+  @override
+  String get kAiPortraitOff => 'Yeni resimler şu anda kullanılamıyor.';
+
+  @override
+  String get kCityToCitySeatsParcelSmall => 'Küçük';
+
+  @override
+  String get kCityToCitySeatsParcelMedium => 'Orta';
+
+  @override
+  String get kCityToCitySeatsParcelLarge => 'Büyük';
+
+  @override
+  String get kCityToCitySeatsParcelSmallHint =>
+      'Kucağa sığar: zarf veya ayakkabı kutusu';
+
+  @override
+  String get kCityToCitySeatsParcelMediumHint => 'Kabin çantası';
+
+  @override
+  String get kCityToCitySeatsParcelLargeHint => 'Bavul';
+
+  @override
+  String kCityToCitySeatsMinutes(String minutes) {
+    return '$minutes dk';
+  }
+
+  @override
+  String kCityToCitySeatsHours(String hours) {
+    return '$hours sa';
+  }
+
+  @override
+  String kCityToCitySeatsHoursMinutes(String hours, String minutes) {
+    return '$hours sa $minutes dk';
+  }
+
+  @override
+  String get kCityToCitySeatsFixedPrice =>
+      'Bu güzergâhta koltuk fiyatı sabittir.';
+
+  @override
+  String kCityToCitySeatsAtLeast(String amount) {
+    return 'Bir koltuk en az $amount.';
+  }
+
+  @override
+  String kCityToCitySeatsAtMost(String amount) {
+    return 'Bir koltuk en fazla $amount.';
+  }
+
+  @override
+  String get kCityToCitySeatsHintFixed =>
+      'Bu güzergâh için GET.ride tarafından sabitlendi';
+
+  @override
+  String get kCityToCitySeatsHintFree =>
+      'Herhangi bir fiyat; yolcular rezervasyondan önce görür';
+
+  @override
+  String kCityToCitySeatsHintRange(String low, String high) {
+    return 'Koltuk başına $low – $high arası izinli (yönetici aralığı)';
+  }
+
+  @override
+  String kCityToCitySeatsDoorLine(String km, String perKm) {
+    return '$km km içinde kapıdan alış (+ km başına $perKm)';
+  }
+
+  @override
+  String get kCityToCitySeatsOnce => 'Bir kez';
+
+  @override
+  String get kCityToCitySeatsEveryDay => 'Her gün';
+
+  @override
+  String get kCityToCitySeatsWeekdays => 'Hafta içi';
+
+  @override
+  String get kCityToCitySeatsEveryWeek => 'Her hafta';
+
+  @override
+  String get kCityToCitySeatsRepeatEveryDay => 'Her gün tekrarla';
+
+  @override
+  String get kCityToCitySeatsRepeatWeekdays => 'Hafta içi tekrarla';
+
+  @override
+  String kCityToCitySeatsRepeatEveryWeekday(String weekday) {
+    return 'Her $weekday tekrarla';
+  }
+
+  @override
+  String kCityToCitySeatsEveryWeekday(String weekday) {
+    return 'Her $weekday';
+  }
+
+  @override
+  String get kCityToCitySeatsOnlyApproved =>
+      'Yalnızca onaylı sürücüler yolculuk yayınlayabilir.';
+
+  @override
+  String get kCityToCitySeatsNotOffered =>
+      'Buradan koltuk başına yolculuklar henüz sunulmuyor.';
+
+  @override
+  String get kCityToCitySeatsCantTakeRoute => 'Bu güzergâhı henüz alamazsınız.';
+
+  @override
+  String kCityToCitySeatsEarnLine(String seats, String price, String total) {
+    return '$seats x $price = $total';
+  }
+
+  @override
+  String get kCityToCitySeatsCommissionOff =>
+      'City to City komisyonu yolcuların ödediğinden düşülür.';
+
+  @override
+  String kCityToCitySeatsYouKeep(String amount, String pct) {
+    return '%$pct City to City komisyonundan sonra size $amount kalır.';
+  }
+
+  @override
+  String kCityToCitySeatsPostOne(String seats) {
+    return '$seats koltuklu yolculuk yayınla';
+  }
+
+  @override
+  String kCityToCitySeatsPostMany(String seats) {
+    return '$seats koltuklu yolculuk yayınla';
+  }
+
+  @override
+  String kCityToCitySeatsPostTrips(String button, String trips) {
+    return '$button ($trips yolculuk)';
+  }
+
+  @override
+  String get kCityToCitySeatsStatusPosted => 'Yayınlandı';
+
+  @override
+  String get kCityToCitySeatsStatusOnTrip => 'Yolculukta';
+
+  @override
+  String get kCityToCitySeatsStatusDone => 'Bitti';
+
+  @override
+  String get kCityToCitySeatsStatusCancelled => 'İptal edildi';
+
+  @override
+  String kCityToCitySeatsRoute(String from, String to) {
+    return '$from – $to';
+  }
+
+  @override
+  String kCityToCitySeatsSizeParcel(String size) {
+    return '$size paket';
+  }
+
+  @override
+  String kCityToCitySeatsSeatsOne(String count) {
+    return '$count koltuk';
+  }
+
+  @override
+  String kCityToCitySeatsSeatsMany(String count) {
+    return '$count koltuk';
+  }
+
+  @override
+  String kCityToCitySeatsDoorPickup(String clock, String place) {
+    return '${clock}Kapı: $place';
+  }
+
+  @override
+  String kCityToCitySeatsDoorPickupKm(String clock, String place, String km) {
+    return '${clock}Kapı: $place, $km km sapma';
+  }
+
+  @override
+  String kCityToCitySeatsPayCash(String amount) {
+    return '$amount, nakit';
+  }
+
+  @override
+  String kCityToCitySeatsPayPaidInApp(String amount) {
+    return '$amount, uygulamada ödendi';
+  }
+
+  @override
+  String kCityToCitySeatsPayRefunded(String amount) {
+    return '$amount, iade edildi';
+  }
+
+  @override
+  String kCityToCitySeatsPayAfterTrip(String amount) {
+    return '$amount, yolculuktan sonra uygulamada';
+  }
+
+  @override
+  String get kCityToCitySeatsNameEach =>
+      'Her yolcunun adını yazın, koltuk başına bir kişi.';
+
+  @override
+  String get kCityToCitySeatsTagWomenOnly => 'Yalnızca kadınlar';
+
+  @override
+  String get kCityToCitySeatsTagInstant => 'Anında';
+
+  @override
+  String get kCityToCitySeatsTagDriverApproves => 'Sürücü onaylar';
+
+  @override
+  String get kCityToCitySeatsTagDoorPickup => 'Kapıdan alış';
+
+  @override
+  String get kCityToCitySeatsTagTakesParcels => 'Paket alır';
+
+  @override
+  String get kCityToCitySeatsFull => 'dolu';
+
+  @override
+  String kCityToCitySeatsLeftOne(String count) {
+    return '$count koltuk kaldı';
+  }
+
+  @override
+  String kCityToCitySeatsLeftMany(String count) {
+    return '$count koltuk kaldı';
+  }
+
+  @override
+  String get kCityToCitySeatsJoinInstant =>
+      'Anında: dokunduğunuzda rezerve edilir';
+
+  @override
+  String kCityToCitySeatsJoinApproveOne(String hours) {
+    return 'Sürücü onaylar: $hours saat içinde yanıt alırsınız';
+  }
+
+  @override
+  String kCityToCitySeatsJoinApproveMany(String hours) {
+    return 'Sürücü onaylar: $hours saat içinde yanıt alırsınız';
+  }
+
+  @override
+  String kCityToCitySeatsSendParcel(String total) {
+    return 'Paket gönder · $total';
+  }
+
+  @override
+  String kCityToCitySeatsRequestParcel(String total) {
+    return 'Paket yeri iste · $total';
+  }
+
+  @override
+  String kCityToCitySeatsBookOne(String seats, String total) {
+    return '$seats koltuk ayırt · $total';
+  }
+
+  @override
+  String kCityToCitySeatsBookMany(String seats, String total) {
+    return '$seats koltuk ayırt · $total';
+  }
+
+  @override
+  String kCityToCitySeatsRequestOne(String seats, String total) {
+    return '$seats koltuk iste · $total';
+  }
+
+  @override
+  String kCityToCitySeatsRequestMany(String seats, String total) {
+    return '$seats koltuk iste · $total';
+  }
+
+  @override
+  String get kCityToCitySeatsWholeCar => 'tüm araç';
+
+  @override
+  String get kCityToCitySeatsParcel => 'paket';
+
+  @override
+  String get kCityToCitySeatsFareBack => 'Bloke edilen ücret size iade edildi.';
+
+  @override
+  String get kCityToCitySeatsDeclined => 'Sürücü bu talebi reddetti.';
+
+  @override
+  String get kCityToCitySeatsExpired => 'Sürücü zamanında yanıt vermedi.';
+
+  @override
+  String get kCityToCitySeatsDriverCancelled =>
+      'Sürücü bu yolculuğu iptal etti.';
+
+  @override
+  String kCityToCitySeatsDoorNote(String km, String extra) {
+    return 'Kapıdan alış · güzergâhtan $km km sapma · + $extra';
+  }
+
+  @override
+  String get kDocAuthenticityIdDocument => 'Kimlik belgesi';
+
+  @override
+  String get kDocAuthenticityDriverPermit => 'Sürücü izni';
+
+  @override
+  String get kDocAuthenticityCompanyRegistration => 'Şirket tescili (SSM)';
+
+  @override
+  String get kDocAuthenticityVehicleGrant => 'Araç ruhsatı (VOC)';
+
+  @override
+  String get kDocAuthenticityAuthorisationLetter => 'Yetki belgesi';
+
+  @override
+  String get kDocAuthenticityHireAgreement => 'Kiralama sözleşmesi';
+
+  @override
+  String get kDocAuthenticityVehiclePhoto => 'Araç fotoğrafı';
+
+  @override
+  String get kDocAuthenticityDocument => 'Belge';
+
+  @override
+  String get kDocDetectPointCamera => 'Kamerayı sayfanın tamamına tutun';
+
+  @override
+  String get kDocDetectMoveCloser => 'Yaklaşın';
+
+  @override
+  String get kDocDetectMoveBack =>
+      'Sayfanın tamamı çerçeveye sığacak şekilde geri çekilin';
+
+  @override
+  String get kDocDetectKeepMiddle => 'Sayfayı çerçevenin ortasında tutun';
+
+  @override
+  String get kDocDetectHoldSteady => 'Sabit tutun';
+
+  @override
+  String get kDocDetectPageFound => 'Sayfa bulundu. Fotoğrafı çekin';
+
+  @override
+  String get kDocumentTextPassport => 'Pasaport';
+
+  @override
+  String get kDocumentTextLicence => 'Ehliyet';
+
+  @override
+  String get kDocumentTextMykadHint => 'Malezya vatandaşları.';
+
+  @override
+  String get kDocumentTextMyprHint => 'Daimi oturanlar (kırmızı kart).';
+
+  @override
+  String get kDocumentTextPassportHint => 'Diğer herkes.';
+
+  @override
+  String get kDocumentTextLicenceHint => 'Fotoğraflı sürücü belgesi.';
+
+  @override
+  String get kDocumentTextPhotoPage => 'Fotoğraf sayfası';
+
+  @override
+  String get kDocumentTextVisaPass => 'Vize / çalışma izni';
+
+  @override
+  String get kDocumentTextFront => 'Ön yüz';
+
+  @override
+  String get kDocumentTextBack => 'Arka yüz';
+
+  @override
+  String kDocumentTextDriverSt(String n) {
+    return '$n. sürücü';
+  }
+
+  @override
+  String kDocumentTextDriverNd(String n) {
+    return '$n. sürücü';
+  }
+
+  @override
+  String kDocumentTextDriverRd(String n) {
+    return '$n. sürücü';
+  }
+
+  @override
+  String kDocumentTextDriverTh(String n) {
+    return '$n. sürücü';
+  }
+
+  @override
+  String get kImageShareSavedDownloads => 'Resim indirilenlere kaydedildi';
+
+  @override
+  String get kImageShareSaved => 'Resim kaydedildi';
+
+  @override
+  String kImageShareSavedTo(String path) {
+    return 'Resim şuraya kaydedildi: $path';
+  }
+
+  @override
+  String get kImageShareFailed =>
+      'Resim kaydedilemedi. Bunun yerine Paylaş\'ı deneyin.';
+
+  @override
+  String get kMyRideOnline => 'Çevrimiçi';
+
+  @override
+  String get kMyRideSeenLastHour => 'Son bir saatte görüldü';
+
+  @override
+  String get kMyRideSeenToday => 'Bugün görüldü';
+
+  @override
+  String get kMyRideAway => 'Uzakta';
+
+  @override
+  String get kMyRideInvalidCode =>
+      'Bu bir My Ride koduna benzemiyor. Kodlar 8 harf ve rakamdan oluşur.';
+
+  @override
+  String get kMyRideNotFound =>
+      'Bu koda sahip sürücü yok. Sürücünüzle kontrol edin.';
+
+  @override
+  String get kMyRideOwnCode => 'Bu sizin kendi kodunuz.';
+
+  @override
+  String get kMyRideUnavailable => 'Bu sürücü şu anda eklenemiyor.';
+
+  @override
+  String get kMyRideRateLimited =>
+      'Çok fazla kod denendi. Lütfen bir süre bekleyip tekrar deneyin.';
+
+  @override
+  String get kMyRideNoProfile => 'Önce hesabınızı kurmayı tamamlayın.';
+
+  @override
+  String get kMyRideExpiredCode =>
+      'Bu GET.me kodunun süresi doldu. Sürücüden güncel kodunu isteyin.';
+
+  @override
+  String get kMyRideWrongCode => 'Bu bir sürücünün GET.me kodu değil.';
+
+  @override
+  String get kMyRideAddFailed => 'Sürücü eklenemedi. Lütfen tekrar deneyin.';
+
+  @override
+  String kMyRideLimitReached(String max) {
+    return 'Zaten $max favori sürücünüz var. Başka birini eklemek için birini kaldırın.';
+  }
+
+  @override
+  String get kMygigDeliverySmall => 'Küçük';
+
+  @override
+  String get kMygigDeliveryMedium => 'Orta';
+
+  @override
+  String get kMygigDeliveryLarge => 'Büyük';
+
+  @override
+  String get kMygigDeliveryBulky => 'Hacimli';
+
+  @override
+  String get kMygigDeliverySmallHint => 'Zarf veya küçük kutu, 5 kg\'a kadar';
+
+  @override
+  String get kMygigDeliveryMediumHint => 'Ayakkabı kutusu, 10 kg\'a kadar';
+
+  @override
+  String get kMygigDeliveryLargeHint => 'Koli, 30 kg\'a kadar';
+
+  @override
+  String get kMygigDeliveryBulkyHint => 'Mobilya, beyaz eşya, 300 kg\'a kadar';
+
+  @override
+  String get kMygigDeliveryMotorbike => 'Motosiklet';
+
+  @override
+  String get kMygigDeliveryCar => 'Otomobil';
+
+  @override
+  String get kMygigDeliveryVan => 'Kamyonet';
+
+  @override
+  String get kMygigDeliveryNotOffered => 'sunulmuyor';
+
+  @override
+  String kMygigDeliveryNeedsA(String vehicle) {
+    return '$vehicle gerekir';
+  }
+
+  @override
+  String kMygigDeliveryNeedsAOr(String vehicles, String last) {
+    return '$vehicles veya $last gerekir';
+  }
+
+  @override
+  String get kMygigDeliveryOr => ' veya ';
+
+  @override
+  String kMygigDeliveryLineDelivery(String vehicle, String km) {
+    return 'Teslimat · $vehicle · $km km';
+  }
+
+  @override
+  String kMygigDeliveryLineDeliveryDrops(
+    String vehicle,
+    String km,
+    String drops,
+  ) {
+    return 'Teslimat · $vehicle · $km km · $drops teslimat noktası';
+  }
+
+  @override
+  String kMygigDeliveryLineSize(String size) {
+    return 'Boyut · $size';
+  }
+
+  @override
+  String kMygigDeliveryLineWeight(String freeKg, String kg) {
+    return '$freeKg kg üzeri ağırlık · $kg kg';
+  }
+
+  @override
+  String get kMygigDeliveryLineFragile => 'Kırılabilir eşya taşıma';
+
+  @override
+  String kMygigDeliveryLineExtraDrops(String count) {
+    return 'Ek teslimat noktaları · $count';
+  }
+
+  @override
+  String get kMygigDeliveryLineCover => 'Güvence';
+
+  @override
+  String kMygigDeliveryLineCoverAbove(String pct, String amount) {
+    return 'Güvence · $amount üzeri %$pct';
+  }
+
+  @override
+  String get kMygigDeliveryLineRounded => 'Yukarı yuvarlandı';
+
+  @override
+  String get kMygigDeliveryChooseWhat => 'Ne gönderildiğini seçin.';
+
+  @override
+  String get kMygigDeliveryTakePhoto => 'Ürünün fotoğrafını çekin.';
+
+  @override
+  String get kMygigDeliveryNoProhibited =>
+      'Gönderici yasaklı ürün olmadığını onaylamalıdır.';
+
+  @override
+  String get kMygigDeliverySenderPhone => 'Göndericinin telefonunu girin.';
+
+  @override
+  String get kMygigDeliveryFinishSenderPhone =>
+      'Göndericinin telefon numarasını tamamlayın veya silin.';
+
+  @override
+  String get kMygigDeliveryBlockedNumber => 'Bu numarayı engellediniz.';
+
+  @override
+  String get kMygigDeliveryNoRecipientPays =>
+      'Alıcı öder seçeneğini kabul etmiyorsunuz (Teslimat ayarları).';
+
+  @override
+  String get kMygigDeliveryRecipientPaysOff =>
+      'get.ride alıcı öder seçeneğini kapattı.';
+
+  @override
+  String get kMygigDeliveryBusinessPays => 'Teslimatı bir işletme hesabı öder.';
+
+  @override
+  String get kMygigDeliveryNoCod =>
+      'Kapıda ödeme kabul etmiyorsunuz (Teslimat ayarları).';
+
+  @override
+  String get kMygigDeliveryCodOff => 'get.ride burada kapıda ödemeyi kapattı.';
+
+  @override
+  String get kMygigDeliveryWorkingOut => 'Fiyat hesaplanıyor…';
+
+  @override
+  String get kMygigDeliveryCodAmount =>
+      'Tahsil edilecek tutarı girin veya kapıda ödemeyi kapatın.';
+
+  @override
+  String get kMygigDeliveryDepositPhone =>
+      'Uygulama içi ödemesi olmayan gönderici iade edilebilir bir depozitoyu bağlantıyla öder: telefonunu girin.';
+
+  @override
+  String get kMygigDeliveryChooseWay =>
+      'Göndericinin nasıl onaylayacağını seçin.';
+
+  @override
+  String get kMygigDeliveryCheckSeal =>
+      'Önce ürünün eşleştiğini kontrol edin ve üzerine mühür kodunu yazın.';
+
+  @override
+  String get kMygigDeliveryCollectFirst => 'Önce ödemeyi tahsil edin.';
+
+  @override
+  String get kMygigDeliveryHandoverPhoto => 'Teslim fotoğrafını çekin.';
+
+  @override
+  String get kMygigDeliveryCodeOrPhoto =>
+      'Teslimat kodunu girin veya fotoğrafla başka birine teslim edin.';
+
+  @override
+  String get kMygigDeliveryEnterCode => 'Teslimat kodunu girin.';
+
+  @override
+  String kMygigDeliveryNoType(String type) {
+    return '$type kabul etmiyorsunuz (Teslimat ayarları).';
+  }
+
+  @override
+  String kMygigDeliveryCantCarry(String vehicle) {
+    return '$vehicle aracınız bu boyutu taşıyamaz.';
+  }
+
+  @override
+  String kMygigDeliveryTooHeavy(String vehicle, String kg) {
+    return '$vehicle aracınız için çok ağır (en fazla $kg kg).';
+  }
+
+  @override
+  String kMygigDeliveryValueOver(String amount) {
+    return 'Beyan edilen değer $amount sınırını aşıyor.';
+  }
+
+  @override
+  String get kMygigDeliverySenderNameNotRegistered =>
+      'Göndericinin adını girin: bu numara kayıtlı değil.';
+
+  @override
+  String get kMygigDeliverySenderName => 'Göndericinin adını girin.';
+
+  @override
+  String kMygigDeliveryChooseDrop(String n) {
+    return 'Teslimat noktası$n seçin.';
+  }
+
+  @override
+  String kMygigDeliveryRecipientPhone(String n) {
+    return 'Teslimat noktası$n için alıcının telefonunu girin.';
+  }
+
+  @override
+  String kMygigDeliveryBlockedDrop(String n) {
+    return 'Teslimat noktası$n numarasını engellediniz.';
+  }
+
+  @override
+  String kMygigDeliveryRecipientName(String n) {
+    return 'Teslimat noktası$n için alıcının adını girin.';
+  }
+
+  @override
+  String get kMygigDeliveryCodRegistered =>
+      'Kapıda ödeme için kayıtlı bir gönderici gerekir: para onun GET.wallet\'ına geçer. Uygulaması olmayan birine ödeme yapılamaz.';
+
+  @override
+  String kMygigDeliveryCodMax(String amount) {
+    return 'Kapıda ödeme en fazla $amount.';
+  }
+
+  @override
+  String kMygigDeliveryDeposit(
+    String total,
+    String ret,
+    String waitMin,
+    String wait,
+    String fee,
+  ) {
+    return 'Sonradan ücret alınacak bir uygulama hesabı yok, bu yüzden gönderici onayladığında bağlantıyla $total iade edilebilir depozito ödenir: en fazla $ret iade dönüşü, en fazla $waitMin dk bekleme $wait ve iade edilmeyen $fee garanti ücreti. Kalanı gerekmediğinde iade edilir.';
+  }
+
+  @override
+  String kMygigDeliveryDepositFare(
+    String total,
+    String ret,
+    String waitMin,
+    String wait,
+    String fare,
+    String fee,
+  ) {
+    return 'Sonradan ücret alınacak bir uygulama hesabı yok, bu yüzden gönderici onayladığında bağlantıyla $total iade edilebilir depozito ödenir: en fazla $ret iade dönüşü, en fazla $waitMin dk bekleme $wait, alıcı ödemezse diye $fare teslimat ücreti ve iade edilmeyen $fee garanti ücreti. Kalanı gerekmediğinde iade edilir.';
+  }
+
+  @override
+  String kMygigDeliveryFailed(String most) {
+    return 'Kimse yoksa veya reddedilirse: en fazla $most ödersiniz.';
+  }
+
+  @override
+  String kMygigDeliveryFailedDeposit(String most, String deposit) {
+    return 'Kimse yoksa veya reddedilirse: en fazla $most ödersiniz; şimdi ödenen ve teslim edildiğinde iade edilen $deposit depozitodan.';
+  }
+
+  @override
+  String kMygigDeliveryFailedInApp(String most, String payName) {
+    return 'Kimse yoksa veya reddedilirse: en fazla $most ödersiniz, yalnızca bu olursa $payName üzerinden.';
+  }
+
+  @override
+  String get kMygigDeliveryAskedRecipientThey =>
+      'Alıcı geri gönderilmesini isterse: dönüş ücretini önce o öder. Her iadeyi onaylamanız istenir.';
+
+  @override
+  String get kMygigDeliveryAskedRecipientYou =>
+      'Alıcı geri gönderilmesini isterse: dönüş ücretini önce siz ödersiniz. Her iadeyi onaylamanız istenir.';
+
+  @override
+  String get kMygigDeliveryAskedARecipientThey =>
+      'Bir alıcı geri gönderilmesini isterse: dönüş ücretini önce o öder. Her iadeyi onaylamanız istenir.';
+
+  @override
+  String get kMygigDeliveryAskedARecipientYou =>
+      'Bir alıcı geri gönderilmesini isterse: dönüş ücretini önce siz ödersiniz. Her iadeyi onaylamanız istenir.';
+
+  @override
+  String kMygigDeliveryAcceptPay(String amount) {
+    return 'Onayla ve $amount öde';
+  }
+
+  @override
+  String kMygigDeliveryAccept(String amount) {
+    return 'Onayla · $amount';
+  }
+
+  @override
+  String get kMygigDeliveryCodeGiven => 'Teslimat kodu verildi';
+
+  @override
+  String get kMygigDeliveryHandedRecipient =>
+      'Alıcıya fotoğrafla teslim edildi';
+
+  @override
+  String kMygigDeliveryHandedTo(String name) {
+    return '$name kişisine fotoğrafla teslim edildi';
+  }
+
+  @override
+  String kMygigDeliveryReturnFee(String amount) {
+    return 'İade ücreti $amount';
+  }
+
+  @override
+  String kMygigDeliveryChargedTo(String payName) {
+    return 'Geri geldiğinde $payName üzerinden tahsil edilir';
+  }
+
+  @override
+  String get kMygigDeliveryFromReturnDeposit =>
+      'Göndericinin iade depozitosundan';
+
+  @override
+  String kMygigDeliveryPays(String name, String amount) {
+    return '$name $amount öder';
+  }
+
+  @override
+  String get kMygigDeliveryPaidAcknowledged => 'Ödendi ve onaylandı';
+
+  @override
+  String get kMygigDeliveryWaitingAcceptPay => 'Onaylayıp ödemesi bekleniyor';
+
+  @override
+  String kMygigDeliveryPaysByLink(String name, String amount) {
+    return '$name bağlantıyla $amount öder';
+  }
+
+  @override
+  String get kMygigDeliveryPaidOnLink => 'Bağlantıda ödendi';
+
+  @override
+  String get kMygigDeliveryWaitingPayment => 'Ödeme bekleniyor';
+
+  @override
+  String kMygigDeliveryPaysInCash(String name, String amount) {
+    return '$name $amount nakit öder';
+  }
+
+  @override
+  String get kMygigDeliveryYouConfirmed => 'Onayladınız';
+
+  @override
+  String get kMygigDeliveryConfirmWhenHave => 'Elinize geçince onaylayın';
+
+  @override
+  String kMygigDeliveryConfirmedOnLink(String name) {
+    return '$name bağlantıda onayladı';
+  }
+
+  @override
+  String kMygigDeliveryWaitingConfirmLink(String name) {
+    return '$name kişisinin bağlantıda onaylaması bekleniyor';
+  }
+
+  @override
+  String get kMygigDeliveryPhotoNow => 'Ürünün şimdiki fotoğrafı';
+
+  @override
+  String get kMygigDeliverySavedWithReturn => 'İadeyle birlikte kaydedildi';
+
+  @override
+  String get kMygigDeliveryShowsCondition =>
+      'Geri gitmeden önceki durumunu gösterir';
+
+  @override
+  String kMygigDeliveryAcknowledges(String name) {
+    return '$name onaylar';
+  }
+
+  @override
+  String get kMygigDeliveryKnowsComing =>
+      'Geldiğini biliyor ve iade kodu elinde';
+
+  @override
+  String get kMygigDeliveryAskedInApp => 'Uygulamasında soruldu';
+
+  @override
+  String get kMygigDeliveryAskedOnLink =>
+      'WhatsApp / SMS bağlantısıyla soruldu';
+
+  @override
+  String get kMygigDeliveryTakePhotoFirst => 'Önce ürünün fotoğrafını çekin.';
+
+  @override
+  String kMygigDeliveryTakePhotosFirst(String count) {
+    return 'Önce ürünün $count fotoğrafını çekin.';
+  }
+
+  @override
+  String kMygigDeliverySenderPaysLinkFirst(String amount) {
+    return 'Önce gönderici bağlantıyla $amount öder.';
+  }
+
+  @override
+  String kMygigDeliveryCollectCashFirst(String amount) {
+    return 'Önce göndericiden $amount nakit tahsil edin.';
+  }
+
+  @override
+  String kMygigDeliveryWaitRecipient(String min, String name) {
+    return '$min dk sonrası bekleme: $name kişisinin ödeyeceğine eklenir.';
+  }
+
+  @override
+  String kMygigDeliveryWaitInApp(String min, String payName) {
+    return '$min dk sonrası bekleme: $payName üzerinden tahsil edilir.';
+  }
+
+  @override
+  String kMygigDeliveryWaitDeposit(String min) {
+    return '$min dk sonrası bekleme: göndericinin depozitosundan ödenir. O bittiğinde iadeyi başlatın: asla ücretsiz beklemek zorunda kalmazsınız.';
+  }
+
+  @override
+  String kMygigDeliveryWaitDepositLeft(String min, String left) {
+    return '$min dk sonrası bekleme: göndericinin depozitosundan ödenir ($left kaldı). O bittiğinde iadeyi başlatın: asla ücretsiz beklemek zorunda kalmazsınız.';
+  }
+
+  @override
+  String get kPartnerRemoteActionGoOnline => 'Destek çevrimiçi olmanızı istedi';
+
+  @override
+  String get kPartnerRemoteActionGoOffline =>
+      'Destek çevrimdışı olmanızı istedi';
+
+  @override
+  String get kPartnerRemoteActionUseVehicle =>
+      'Destek bir araç kullanmanızı istedi';
+
+  @override
+  String get kPartnerRemoteActionHandBack =>
+      'Destek aracınızı teslim etmenizi istedi';
+
+  @override
+  String get kPartnerStatusActive => 'Aktif';
+
+  @override
+  String get kPartnerStatusBlockedTitle => 'Hesap engellendi';
+
+  @override
+  String get kPartnerStatusBlockedMessage =>
+      'İş ortağı hesabınız engellendi, bu yüzden iş alamazsınız. Bunun bir hata olduğunu düşünüyorsanız destekle iletişime geçin.';
+
+  @override
+  String get kPartnerStatusRejectedTitle => 'Başvuru onaylanmadı';
+
+  @override
+  String get kPartnerStatusRejectedMessage =>
+      'Bir yönetici başvurunuzu onaylayamadı. Belirttiklerini düzeltip yeniden incelemeye gönderin.';
+
+  @override
+  String get kPartnerStatusChangesTitle => 'Değişiklik gerekli';
+
+  @override
+  String get kPartnerStatusChangesMessage =>
+      'Bir yönetici başvurunuzu inceledi. Nedenini görmek ve düzeltmek için aşağıda işaretli satıra dokunun.';
+
+  @override
+  String get kPartnerStatusIncompleteTitle =>
+      'İş ortağı başvurunuzu tamamlayın';
+
+  @override
+  String get kPartnerStatusIncompleteMessage =>
+      'Bir yöneticinin hesabınızı incelemesi için birkaç adım hâlâ eksik.';
+
+  @override
+  String get kPartnerStatusDocsTitle => 'Belgeler gerekli';
+
+  @override
+  String get kPartnerStatusDocsMessage =>
+      'Bir yöneticinin hesabınızı onaylamadan önce bazı belgelerinizin güncellenmesi gerekiyor. Belgelerinizi kontrol edin ve reddedilen veya süresi dolanları yükleyin.';
+
+  @override
+  String get kPartnerStatusWaitingTitle => 'Onay bekleniyor';
+
+  @override
+  String get kPartnerStatusWaitingMessage =>
+      'Başvurunuz bir yönetici tarafından inceleniyor. Hesabınız onaylandığında burada iş alabilirsiniz.';
+
+  @override
+  String get kPartnerStatusResubmittedMessage =>
+      'Başvurunuzu yeniden incelemeye gönderdiniz. Bir yönetici onayladığında burada iş alabilirsiniz.';
+
+  @override
+  String get kPermissionAskLocationOffPhone => 'Bu telefonda konum kapalı';
+
+  @override
+  String get kPermissionAskLocationOffTitle => 'GET.ride için konum kapalı';
+
+  @override
+  String get kPermissionAskNotificationsOffTitle =>
+      'GET.ride için bildirimler kapalı';
+
+  @override
+  String get kPermissionAskServiceOff =>
+      'Telefonunuzun konumu kapalı, bu yüzden GET.ride alış noktanızı bulamıyor. Konum ayarlarını açıp konumu açın.';
+
+  @override
+  String get kPermissionAskWebLocation =>
+      'Tarayıcınız bu site için konumu engelliyor. Adresin yanındaki kilit simgesine dokunun, Konum\'u İzin ver olarak ayarlayın ve sayfayı yeniden yükleyin.';
+
+  @override
+  String get kPermissionAskWebNotifications =>
+      'Tarayıcınız bu site için bildirimleri engelliyor. Adresin yanındaki kilit simgesine dokunun, Bildirimler\'i İzin ver olarak ayarlayın ve sayfayı yeniden yükleyin.';
+
+  @override
+  String get kPermissionAskLocationIos =>
+      'GET.ride için konum kapalı. Ayarlar > Konum\'u açın ve Uygulamayı Kullanırken\'i seçin.';
+
+  @override
+  String get kPermissionAskLocationAndroid =>
+      'GET.ride için konum kapalı. Ayarlar > İzinler > Konum\'u açın ve Yalnızca uygulama kullanılırken izin ver\'i seçin.';
+
+  @override
+  String get kPermissionAskNotificationsIos =>
+      'GET.ride için bildirimler kapalı. Ayarlar > Bildirimler\'i açın ve Bildirimlere İzin Ver\'i açın.';
+
+  @override
+  String get kPermissionAskNotificationsAndroid =>
+      'GET.ride için bildirimler kapalı. Ayarlar > Bildirimler\'i açın ve Tüm GET.ride bildirimleri\'ni açın.';
+
+  @override
+  String get kPermissionAskHintWeb =>
+      'Tarayıcınız engelledi: adresin yanındaki kilit simgesini kullanın.';
+
+  @override
+  String get kPermissionAskHintLocation =>
+      'Daha önce reddedildi, bu yüzden telefonunuz tekrar sormayacak. Ayarlar\'dan izin verin.';
+
+  @override
+  String get kPermissionAskHintNotifications =>
+      'Daha önce reddedildi, bu yüzden telefonunuz tekrar sormayacak. Ayarlar\'dan açın.';
+
+  @override
+  String get kPickupSlotsToday => 'Bugün';
+
+  @override
+  String get kPrintersNameTooLong => 'Ad en fazla 60 karakter olmalıdır.';
+
+  @override
+  String get kPrintersEnterIp => 'Yazıcının IP adresini girin.';
+
+  @override
+  String get kPrintersValidHost =>
+      'Geçerli bir IP adresi veya ana bilgisayar adı girin.';
+
+  @override
+  String get kPrintersPort =>
+      'Port 1 ile 65535 arasında bir tam sayı olmalıdır.';
+
+  @override
+  String get kPrintersPickScan => 'Taramadan yazıcıyı seçin.';
+
+  @override
+  String get kPrintersPickPaired => 'Eşleştirilmiş cihazlardan yazıcıyı seçin.';
+
+  @override
+  String get kPrintersIsReader =>
+      'Bu cihaz yazıcı değil, OBD-II okuyucunuz. Bunun yerine yazıcıyı seçin.';
+
+  @override
+  String get kPrintersBrowser =>
+      'Tarayıcı fiş yazıcısına yazdıramaz. Telefon uygulamasını kullanın.';
+
+  @override
+  String get kPrintersIphoneClassic =>
+      'iPhone yalnızca Apple MFi sertifikalı klasik Bluetooth yazıcılarla iletişim kurar. Bluetooth LE veya Wi-Fi yazıcı kullanın.';
+
+  @override
+  String get kPrintersClassicAndroidOnly =>
+      'Klasik Bluetooth yazıcılar Android telefon uygulamasından çalışır. Burada Bluetooth LE veya Wi-Fi yazıcı kullanın.';
+
+  @override
+  String kPrintersNotSupported(String label) {
+    return '$label yazıcılar desteklenmiyor.';
+  }
+
+  @override
+  String get kPrintersNotBonded =>
+      'Önce yazıcıyı Android Bluetooth ayarlarında eşleştirin, sonra burada yeniden seçin.';
+
+  @override
+  String get kPrintersBluetoothOff => 'Bluetooth kapalı. Yazdırmak için açın.';
+
+  @override
+  String get kPrintersPermission =>
+      'GET.ride\'ın Bluetooth kullanma izni yok. Telefon ayarlarında bu uygulama için \"Yakındaki cihazlar\" iznini verin.';
+
+  @override
+  String get kPrintersNoBluetooth => 'Bu telefonda Bluetooth yok.';
+
+  @override
+  String kPrintersOutOfRange(String name) {
+    return '$name kapalı veya kapsama alanı dışında. Açın, bu telefona yakın tutun ve başka bir telefonun bağlı olmadığından emin olun.';
+  }
+
+  @override
+  String kPrintersDropped(String name) {
+    return 'Yazdırma sırasında $name ile bağlantı koptu. Yazıcıyı kontrol edip tekrar deneyin.';
+  }
+
+  @override
+  String kPrintersCouldNotPrint(String name) {
+    return '$name yazıcısına yazdırılamadı.';
+  }
+
+  @override
+  String kPrintersCouldNotPrintWhy(String name, String message) {
+    return '$name yazıcısına yazdırılamadı: $message.';
+  }
+
+  @override
+  String get kServerTimeoutMessage =>
+      'Sunucunun yanıt vermesi çok uzun sürüyor. Lütfen tekrar deneyin.';
+
+  @override
+  String get kServerTimeoutUnconfirmed =>
+      'Sunucu bunu zamanında onaylamadı. Yine de gerçekleşmiş olabilir, tekrar denemeden önce cüzdan geçmişinizi kontrol edin.';
+
+  @override
+  String get kRideShareLooking => 'Sürücü aranıyor';
+
+  @override
+  String get kRideShareDriverOnWay => 'Sürücü alış noktasına geliyor';
+
+  @override
+  String kRideShareNamedDriverOnWay(String driver) {
+    return '$driver alış noktasına geliyor';
+  }
+
+  @override
+  String get kRideShareDriverArrived => 'Sürücü alış noktasına geldi';
+
+  @override
+  String kRideShareNamedDriverArrived(String driver) {
+    return '$driver alış noktasına geldi';
+  }
+
+  @override
+  String kRideShareOnTrip(String passenger, String drop) {
+    return '$passenger, $drop yolunda';
+  }
+
+  @override
+  String kRideShareArrived(String passenger, String drop) {
+    return '$passenger, $drop noktasına vardı';
+  }
+
+  @override
+  String get kRideShareCancelled => 'Bu yolculuk iptal edildi';
+
+  @override
+  String get kRideShareExpired => 'Bu yolculuk için sürücü bulunamadı';
+
+  @override
+  String get kAccountRepositoryNotSignedIn => 'Giriş yapılmadı';
+
+  @override
+  String get kAccountRepositorySendPhotoVideo =>
+      'Bir fotoğraf veya video gönderin.';
+
+  @override
+  String get kAccountRepositoryNothingRecorded => 'Hiçbir şey kaydedilmedi.';
+
+  @override
+  String kVehicleScanSupported(String base) {
+    return 'Desteklenen parametreler $base';
+  }
+
+  @override
+  String get kVehicleScanReading => 'Parametreler okunuyor';
+
+  @override
+  String get kVehicleScanMonitors => 'Hazırlık monitörleri';
+
+  @override
+  String get kVehicleScanIdentity => 'Araç kimliği';
+
+  @override
+  String kAppBuildsBuild(String build) {
+    return 'Derleme $build';
+  }
+
+  @override
+  String get kAppBuildsLatestBuild => 'En son derleme';
+
+  @override
+  String kAppBuildsShareText(String build, String platform, String url) {
+    return '$platform için GET.ride $build yükleyin: $url';
+  }
+
+  @override
+  String kAppBuildsNoBuild(String platform) {
+    return '$platform için henüz derleme yayınlanmadı.';
+  }
+
+  @override
+  String get kAppBuildsIosStoreSigned =>
+      'Bu iPhone derlemesi App Store imzalı: indirilebilir (Transporter için) ancak doğrudan yüklenemez. TestFlight kullanın veya yayın iş akışına bir Ad Hoc profili ekleyin.';
+
+  @override
+  String get kAppBuildsIosHint =>
+      'Bu sayfayı iPhone\'da Safari\'de açın ve Yükle\'ye dokunun. Yalnızca Ad Hoc profilinde kayıtlı iPhone\'lara yüklenir.';
+
+  @override
+  String get kAppBuildsAndroidHint =>
+      'Bu sayfayı Android telefonda açın ve Yükle\'ye dokunun, sorulduğunda tarayıcınızdan yüklemeye izin verin. Google Play\'den GET.ride yüklüyse önce kaldırın: bu derleme farklı imzalanmıştır.';
+
+  @override
+  String get kBusinessAccountsRoleAdmin => 'Yönetici';
+
+  @override
+  String get kBusinessAccountsRoleBooker => 'Rezervasyon yapan';
+
+  @override
+  String get kBusinessAccountsRoleRider => 'Yolcu';
+
+  @override
+  String get kBusinessAccountsRoleAdminHelp =>
+      'Üyeleri, kuralları ve faturaları yönetir; izin verilen her şeyi rezerve eder';
+
+  @override
+  String get kBusinessAccountsRoleBookerHelp =>
+      'Kendisi ve başkaları için rezervasyon yapar';
+
+  @override
+  String get kBusinessAccountsRoleRiderHelp =>
+      'Kendisi için yolculuk rezerve eder';
+
+  @override
+  String get kBusinessAccountsPickDifferentHours =>
+      'Başlangıç ve bitiş için farklı saatler seçin.';
+
+  @override
+  String get kBusinessAccountsNoLimit => 'Sınır yok';
+
+  @override
+  String kBusinessAccountsPerMonth(String amount) {
+    return '$amount / ay';
+  }
+
+  @override
+  String kBusinessAccountsDefaultLimit(String limit) {
+    return 'Varsayılan ($limit)';
+  }
+
+  @override
+  String kBusinessAccountsAmountSoFar(String amount) {
+    return '$amount (şu ana kadar)';
+  }
+
+  @override
+  String kBusinessAccountsTripsOne(String count) {
+    return '$count yolculuk';
+  }
+
+  @override
+  String kBusinessAccountsTripsMany(String count) {
+    return '$count yolculuk';
+  }
+
+  @override
+  String kBusinessAccountsDeliveriesOne(String count) {
+    return '$count teslimat';
+  }
+
+  @override
+  String kBusinessAccountsDeliveriesMany(String count) {
+    return '$count teslimat';
+  }
+
+  @override
+  String kBusinessAccountsPrepaidWallet(String balance) {
+    return 'Ön ödemeli cüzdan $balance';
+  }
+
+  @override
+  String kBusinessAccountsDueInDays(String days) {
+    return '$days gün içinde ödenmeli';
+  }
+
+  @override
+  String get kCityRideExtrasYourDriver => 'sürücünüz';
+
+  @override
+  String get kCityRideExtrasAllToYourDriver => 'Tamamı sürücünüze gider.';
+
+  @override
+  String kCityRideExtrasAllToName(String name) {
+    return 'Tamamı $name kişisine gider.';
+  }
+
+  @override
+  String kCityRideExtrasYourDriverGetsPct(String percent) {
+    return 'Sürücünüz bunun %$percent\'ini alır.';
+  }
+
+  @override
+  String kCityRideExtrasNameGetsPct(String name, String percent) {
+    return '$name bunun %$percent\'ini alır.';
+  }
+
+  @override
+  String kCityRideExtrasTipLaterOne(String days) {
+    return '$days gün boyunca makbuzdan da bahşiş verebilirsiniz.';
+  }
+
+  @override
+  String kCityRideExtrasTipLaterMany(String days) {
+    return '$days gün boyunca makbuzdan da bahşiş verebilirsiniz.';
+  }
+
+  @override
+  String get kCityRideExtrasTipNoBalance =>
+      'Bu bahşiş için bakiye yetersiz. Bakiye yükleyin veya diğer bakiyeyi seçin.';
+
+  @override
+  String get kCityRideExtrasTipExpired =>
+      'Bu yolculuk için bahşiş süresi geçti.';
+
+  @override
+  String get kCityRideExtrasTipAmount =>
+      'Bu tutar burada bahşiş olarak verilemez.';
+
+  @override
+  String get kCityRideExtrasTipOff => 'Burada bahşiş alınmıyor.';
+
+  @override
+  String get kCityRideExtrasTipOwnTrip =>
+      'Kendi yolculuğunuza bahşiş veremezsiniz.';
+
+  @override
+  String get kCityRideExtrasCoinUnavailable =>
+      'GET.coin şu anda kullanılamıyor.';
+
+  @override
+  String get kCityRideExtrasTipFailed =>
+      'Bahşiş gerçekleşmedi. Lütfen tekrar deneyin.';
+
+  @override
+  String kCityRideExtrasWaitingRuleOne(
+    String free,
+    String perMinute,
+    String cap,
+  ) {
+    return 'Bekleme: sürücünüz geldikten sonraki ilk $free dakika ücretsiz, sonra dakikası $perMinute (en fazla $cap). Planlı yolculuklar rezervasyon saatinden itibaren sayılır.';
+  }
+
+  @override
+  String kCityRideExtrasWaitingRuleMany(
+    String free,
+    String perMinute,
+    String cap,
+  ) {
+    return 'Bekleme: sürücünüz geldikten sonraki ilk $free dakika ücretsiz, sonra dakikası $perMinute (en fazla $cap). Planlı yolculuklar rezervasyon saatinden itibaren sayılır.';
+  }
+
+  @override
+  String get kCityRideExtrasWaitingStartsAtBooked =>
+      'Bekleme rezervasyon saatinde başlar';
+
+  @override
+  String get kCityRideExtrasWaitingCapped => 'Bekleme ücreti (en fazla)';
+
+  @override
+  String get kCityRideExtrasWaitingRunning => 'Bekleme ücreti işliyor';
+
+  @override
+  String get kCityRideExtrasFreeWaiting => 'Ücretsiz bekleme';
+
+  @override
+  String kCityRideExtrasFreeLeft(String time) {
+    return '$time ücretsiz kaldı';
+  }
+
+  @override
+  String kCityRideExtrasWaitedNote(
+    String minutes,
+    String free,
+    String perMinute,
+    String cap,
+  ) {
+    return '$minutes dk beklendi. $free dk ücretsiz, sonra dakikası $perMinute, en fazla $cap.';
+  }
+
+  @override
+  String get kCityRideExtrasTooFarToArrive =>
+      'Geldim\'e dokunmak için alış noktasına çok uzaksınız. Önce yaklaşın.';
+
+  @override
+  String get kCityRideExtrasLuggageFree => 'Ücretsiz';
+
+  @override
+  String kCityRideExtrasLuggageFreeThen(String free, String price) {
+    return '$free ücretsiz, sonra çanta başına $price';
+  }
+
+  @override
+  String kCityRideExtrasLuggagePerBag(String price) {
+    return 'Çanta başına $price';
+  }
+
+  @override
+  String kCityRideExtrasBagsOne(String count) {
+    return '$count çanta';
+  }
+
+  @override
+  String kCityRideExtrasBagsMany(String count) {
+    return '$count çanta';
+  }
+
+  @override
+  String get kDateOrderBoxDay => 'GG';
+
+  @override
+  String get kDateOrderBoxMonth => 'AA';
+
+  @override
+  String get kDateOrderBoxYear => 'YYYY';
+
+  @override
+  String get kDateOrderPartDay => 'gün';
+
+  @override
+  String get kDateOrderPartMonth => 'ay';
+
+  @override
+  String get kDateOrderPartYear => 'yıl';
+
+  @override
+  String get kDateOrderJan => 'Oca';
+
+  @override
+  String get kDateOrderFeb => 'Şub';
+
+  @override
+  String get kDateOrderMar => 'Mar';
+
+  @override
+  String get kDateOrderApr => 'Nis';
+
+  @override
+  String get kDateOrderMayShort => 'May';
+
+  @override
+  String get kDateOrderJun => 'Haz';
+
+  @override
+  String get kDateOrderJul => 'Tem';
+
+  @override
+  String get kDateOrderAug => 'Ağu';
+
+  @override
+  String get kDateOrderSep => 'Eyl';
+
+  @override
+  String get kDateOrderOct => 'Eki';
+
+  @override
+  String get kDateOrderNov => 'Kas';
+
+  @override
+  String get kDateOrderDec => 'Ara';
+
+  @override
+  String get kDateOrderJanuary => 'Ocak';
+
+  @override
+  String get kDateOrderFebruary => 'Şubat';
+
+  @override
+  String get kDateOrderMarch => 'Mart';
+
+  @override
+  String get kDateOrderApril => 'Nisan';
+
+  @override
+  String get kDateOrderMay => 'Mayıs';
+
+  @override
+  String get kDateOrderJune => 'Haziran';
+
+  @override
+  String get kDateOrderJuly => 'Temmuz';
+
+  @override
+  String get kDateOrderAugust => 'Ağustos';
+
+  @override
+  String get kDateOrderSeptember => 'Eylül';
+
+  @override
+  String get kDateOrderOctober => 'Ekim';
+
+  @override
+  String get kDateOrderNovember => 'Kasım';
+
+  @override
+  String get kDateOrderDecember => 'Aralık';
+
+  @override
+  String get kDateOrderMon => 'Pzt';
+
+  @override
+  String get kDateOrderTue => 'Sal';
+
+  @override
+  String get kDateOrderWed => 'Çar';
+
+  @override
+  String get kDateOrderThu => 'Per';
+
+  @override
+  String get kDateOrderFri => 'Cum';
+
+  @override
+  String get kDateOrderSat => 'Cmt';
+
+  @override
+  String get kDateOrderSun => 'Paz';
+
+  @override
+  String get kDateOrderEnterDate => 'Tarihi girin';
+
+  @override
+  String get kDateOrderEnterDayMonthYear => 'Günü, ayı ve yılı girin';
+
+  @override
+  String get kDateOrderEnterDayMonth => 'Günü ve ayı girin';
+
+  @override
+  String get kDateOrderEnterDayYear => 'Günü ve yılı girin';
+
+  @override
+  String get kDateOrderEnterMonthYear => 'Ayı ve yılı girin';
+
+  @override
+  String get kDateOrderEnterDay => 'Günü girin';
+
+  @override
+  String get kDateOrderEnterMonth => 'Ayı girin';
+
+  @override
+  String get kDateOrderEnterYear => 'Yılı girin';
+
+  @override
+  String get kDateOrderYearFourDigits => 'Yılı 4 haneli girin, ör. 2027';
+
+  @override
+  String get kDateOrderMonthRange => 'Ay 01 ile 12 arasında olmalıdır';
+
+  @override
+  String get kDateOrderDayRange => 'Gün 01 ile 31 arasında olmalıdır';
+
+  @override
+  String kDateOrderNotRealDate(String day, String month, String year) {
+    return '$day $month $year geçerli bir tarih değil';
+  }
+
+  @override
+  String kDateOrderNotRealDateLeap(String day, String month, String year) {
+    return '$day $month $year geçerli bir tarih değil ($year artık yıl değil)';
+  }
+
+  @override
+  String get kDateOrderNotInPast => 'Tarih geçmişte olamaz';
+
+  @override
+  String kDateOrderNotBefore(String date) {
+    return 'Tarih $date tarihinden önce olamaz';
+  }
+
+  @override
+  String get kDateOrderNotInFuture => 'Tarih gelecekte olamaz';
+
+  @override
+  String kDateOrderNotAfter(String date) {
+    return 'Tarih $date tarihinden sonra olamaz';
+  }
+
+  @override
+  String kFareInfoPerKm(String amount) {
+    return 'Km başına ücret: $amount';
+  }
+
+  @override
+  String kFareInfoPerMinute(String amount) {
+    return 'Dakika başına ücret: $amount';
+  }
+
+  @override
+  String kFareInfoMinimumFare(String amount) {
+    return 'Minimum ücret: $amount';
+  }
+
+  @override
+  String kFareInfoBaseFare(String amount) {
+    return 'Başlangıç ücreti: $amount';
+  }
+
+  @override
+  String kFareInfoBookingFee(String amount) {
+    return 'Rezervasyon ücreti: $amount';
+  }
+
+  @override
+  String kFareInfoFlagFall(String amount) {
+    return 'Açılış ücreti (ilk km): $amount';
+  }
+
+  @override
+  String kFareInfoTaxiThen(String amount) {
+    return 'Sonra: her 200 m veya 36 sn için $amount';
+  }
+
+  @override
+  String get kFareInfoMeteredNote =>
+      'Uygulamadaki ücret tahminidir. Nihai ücret taksimetreye göre belirlenir. Taksimetredeki ücret trafik ve diğer etkenler nedeniyle daha yüksek olabilir.';
+
+  @override
+  String get kFareInfoNotesTitle => 'Uygulamadaki ücretler:';
+
+  @override
+  String get kFareInfoNoteTraffic => 'trafiği hesaba katar';
+
+  @override
+  String get kFareInfoNoteBeforeRide =>
+      'yolculuğunuz başlamadan önce hesaplanır';
+
+  @override
+  String get kFareInfoNoteNoTolls =>
+      'otoyol ücretlerini ve bekleme ücretlerini içermez';
+
+  @override
+  String get kFareInfoHighDemand => 'Talep yüksek — ücret daha yüksek';
+
+  @override
+  String get kFareInfoLowDemand => 'Talep düşük — ücret daha düşük';
+
+  @override
+  String get kFareInfoHighDemandDetail =>
+      'Talep yüksek — ücret geçici olarak daha yüksek';
+
+  @override
+  String get kFareInfoLowDemandDetail =>
+      'Talep düşük — ücret geçici olarak daha düşük';
+
+  @override
+  String kFareInfoIncludesHighDemand(String amount) {
+    return 'Yüksek talep +$amount dahil';
+  }
+
+  @override
+  String kFareInfoHigherByPct(String percent) {
+    return 'Bu güzergâhtaki talep ve trafik nedeniyle ücretler şu anda %$percent daha yüksek. Durum hafifledikçe düşer.';
+  }
+
+  @override
+  String get kFareInfoHigher =>
+      'Bu güzergâhtaki talep ve trafik nedeniyle ücretler şu anda daha yüksek. Durum hafifledikçe düşer.';
+
+  @override
+  String get kFareOfferEnterFare => 'Ücretinizi girin';
+
+  @override
+  String kFareOfferMinimum(String amount) {
+    return 'Minimum ücret $amount';
+  }
+
+  @override
+  String kFareOfferMaximum(String amount) {
+    return 'Maksimum ücret $amount';
+  }
+
+  @override
+  String get kLivenessTurnLeft => 'Başınızı sola çevirin';
+
+  @override
+  String get kLivenessTurnRight => 'Başınızı sağa çevirin';
+
+  @override
+  String get kLivenessLookUp => 'Yukarı bakın';
+
+  @override
+  String get kLivenessLookDown => 'Aşağı bakın';
+
+  @override
+  String get kLivenessBlink => 'Yavaşça göz kırpın';
+
+  @override
+  String get kLivenessFaceInFrame => 'Yüzünüzü çerçeveye yerleştirin';
+
+  @override
+  String get kLivenessOnlyYou => 'Lütfen fotoğrafta yalnızca siz olun';
+
+  @override
+  String get kLivenessCloser => 'Biraz daha yaklaşın';
+
+  @override
+  String get kLivenessLookStraight => 'Doğrudan kameraya bakın';
+
+  @override
+  String get kLivenessBackToMiddle => 'Başınızı ortaya geri çevirin';
+
+  @override
+  String get kLivenessChinUp => 'Çenenizi biraz kaldırın';
+
+  @override
+  String get kLivenessChinDown => 'Çenenizi biraz indirin';
+
+  @override
+  String get kLivenessOpenEyes => 'Gözlerinizi açın';
+
+  @override
+  String get kLivenessHoldStill => 'Kıpırdamayın';
+
+  @override
+  String get kMeterConsoleUnknownDriver => 'SÜRÜCÜ';
+
+  @override
+  String get kMeterConsoleGpsReady => 'GPS hazır';
+
+  @override
+  String get kMeterConsoleGpsReadyMessage =>
+      'Taksimetre kiralamayı telefonun kendi konumuyla ölçer.';
+
+  @override
+  String get kMeterConsoleLocationOff => 'Konum kapalı';
+
+  @override
+  String kMeterConsoleLocationOffMessage(String problem) {
+    return '$problem Bu uygulamaya konum erişimi verin, ardından kiralamayı başlatın.';
+  }
+
+  @override
+  String get kMeterConsoleAcquiringGps => 'GPS alınıyor…';
+
+  @override
+  String get kMeterConsoleAcquiringGpsMessage =>
+      'Henüz konum gelmedi. Telefon konumu bulur bulmaz kiralama kendiliğinden başlar.';
+
+  @override
+  String get kMeterConsoleVehicleLinked => 'Araç bağlandı';
+
+  @override
+  String get kMeterConsoleVehicleLinkedMessage =>
+      'OBD-II okuyucu yanıt veriyor. Taksimetre kiralamayı aracın kendi hızıyla ölçer.';
+
+  @override
+  String get kMeterConsoleConnecting => 'Araca bağlanılıyor…';
+
+  @override
+  String get kMeterConsoleConnectingMessage =>
+      'OBD-II okuyucu bağlanıyor. Araç yanıt verir vermez kiralama kendiliğinden başlar.';
+
+  @override
+  String get kMeterConsoleNoReaderSaved =>
+      'Bu telefonda kayıtlı OBD-II okuyucu yok';
+
+  @override
+  String kMeterConsoleReaderUnreachable(String error) {
+    return 'Okuyucuya ulaşılamadı: $error';
+  }
+
+  @override
+  String get kMeterConsoleNoReaderConnected => 'Bağlı OBD-II okuyucu yok';
+
+  @override
+  String get kMeterConsoleNoVehicleLink => 'Araç bağlantısı yok';
+
+  @override
+  String kMeterConsoleNoLinkUseGps(String reason) {
+    return '$reason. Okuyucuyu yeniden deneyin veya bu kiralamayı GPS ile başlatın.';
+  }
+
+  @override
+  String kMeterConsoleNoLinkObdRetry(String reason) {
+    return '$reason. Bu tarife yalnızca aracın OBD-II okuyucusuyla ücretlendirir: okuyucuyu yeniden deneyin veya okuyucu ayarlarından kontrol edin.';
+  }
+
+  @override
+  String kMeterConsoleNoLinkObdAdd(String reason) {
+    return '$reason. Bu tarife yalnızca aracın OBD-II okuyucusuyla ücretlendirir: okuyucu ayarlarından bir tane ekleyin.';
+  }
+
+  @override
+  String get kMyQrReferralDescription =>
+      'Tarayan arkadaşlarınız davet kodunuzla kaydolur.';
+
+  @override
+  String get kMyQrMeDescription =>
+      'Tarayan yolcular sizi My Ride sürücülerine ekler.';
+
+  @override
+  String get kMyQrNowDescription =>
+      'Tarayan yolcular sizi doğrudan rezerve eder. Talep yalnızca size gelir.';
+
+  @override
+  String get kMyQrActive => 'Aktif';
+
+  @override
+  String get kMyQrExpired => 'Süresi doldu';
+
+  @override
+  String get kMyQrTurnedOff => 'Kapatıldı';
+
+  @override
+  String get kMyQrTtlHour => '1 saat';
+
+  @override
+  String get kMyQrTtlDay => '24 saat';
+
+  @override
+  String get kMyQrTtlWeek => '7 gün';
+
+  @override
+  String get kMyQrTtlNever => 'Hiçbir zaman';
+
+  @override
+  String get kMyQrNeverExpires => 'Süresi dolmaz';
+
+  @override
+  String kMyQrExpiresInMin(String minutes) {
+    return '$minutes dk içinde sona erer';
+  }
+
+  @override
+  String kMyQrExpiresInHours(String hours) {
+    return '$hours sa içinde sona erer';
+  }
+
+  @override
+  String kMyQrExpiresInDays(String days) {
+    return '$days gün içinde sona erer';
+  }
+
+  @override
+  String get kMyQrSignInToBook => 'Bu sürücüyü rezerve etmek için giriş yapın.';
+
+  @override
+  String get kMyQrSignInToAdd =>
+      'Bu sürücüyü My Ride\'a eklemek için giriş yapın.';
+
+  @override
+  String get kMyQrCodeExpired => 'Bu kodun süresi doldu. Yenisini isteyin.';
+
+  @override
+  String get kMyQrNotGetRideCode => 'Bu kod bir GET.ride kodu değil.';
+
+  @override
+  String get kMyQrTooManyTried =>
+      'Çok fazla kod denendi. Lütfen bir süre bekleyip tekrar deneyin.';
+
+  @override
+  String get kMyQrCantReadYet =>
+      'Bu kod henüz okunamıyor. Lütfen daha sonra tekrar deneyin.';
+
+  @override
+  String get kMyQrCouldntUpdate => 'Kod güncellenemedi. Lütfen tekrar deneyin.';
+
+  @override
+  String get kMyQrPickExpiry => 'Kodun ne zaman sona ereceğini seçin.';
+
+  @override
+  String get kMyQrForDrivers => 'GET.me ve GET.now kodları sürücüler içindir.';
+
+  @override
+  String get kMyQrDriverCantUse =>
+      'Sürücü hesabınız bu kodu şu anda kullanamıyor.';
+
+  @override
+  String get kMyQrFinishSetup => 'Önce hesabınızı kurmayı tamamlayın.';
+
+  @override
+  String get kMyQrNotFound => 'Bu kod bulunamadı.';
+
+  @override
+  String get kMyQrOnlyLast10 =>
+      'Yalnızca son 10 kodunuz yeniden kullanılabilir. Bunun yerine yeni bir tane oluşturun.';
+
+  @override
+  String get kMyQrTooManyChanges =>
+      'Çok fazla değişiklik. Lütfen bir süre bekleyip tekrar deneyin.';
+
+  @override
+  String get kMyQrNowExpired =>
+      'Bu GET.now kodunun süresi doldu. Sürücüden güncel kodunu isteyin.';
+
+  @override
+  String get kMyQrSelfBooking =>
+      'Kendi GET.now kodunuzla kendinizi rezerve edemezsiniz.';
+
+  @override
+  String get kMyQrDriverUnavailable => 'Bu sürücü şu anda yolculuk alamıyor.';
+
+  @override
+  String get kMyQrBookingNotAvailable =>
+      'QR ile sürücü rezervasyonu henüz kullanılamıyor. Lütfen daha sonra tekrar deneyin.';
+
+  @override
+  String get kMyQrServiceTooLow =>
+      'Bu sürücünün aracı bu hizmeti veremez. Başka bir hizmet seçin veya kod olmadan rezervasyon yapın.';
+
+  @override
+  String get kMyQrReferralCode => 'Davet kodu';
+
+  @override
+  String get kMyQrMyRideCode => 'My Ride kodu';
+
+  @override
+  String kMyQrKindCode(String kind) {
+    return '$kind kodu';
+  }
+
+  @override
+  String get kOnlineSelfieNewPhone =>
+      'Yeni bir telefon kullanıyorsunuz. Siz olduğunuzu bilmemiz için hızlı bir selfie çekin.';
+
+  @override
+  String get kOnlineSelfieRandomCheck =>
+      'Rastgele güvenlik kontrolü. Çevrimiçi olmadan önce hızlı bir selfie çekin.';
+
+  @override
+  String get kOnlineSelfieMatch => 'Teşekkürler, sizsiniz. Çevrimiçisiniz.';
+
+  @override
+  String get kOnlineSelfieLow =>
+      'Yöneticinin kontrolü için kaydedildi. Çevrimiçisiniz.';
+
+  @override
+  String get kOnlineSelfieNotChecked =>
+      'Yöneticinin karşılaştırması için kaydedildi. Çevrimiçisiniz.';
+
+  @override
+  String get kPermitsStatusWith => 'İzinli';
+
+  @override
+  String get kPermitsStatusWithout => 'İzinsiz';
+
+  @override
+  String get kPermitsStatusBypass => 'Muafiyet';
+
+  @override
+  String get kPermitsStatusExpired => 'Süresi dolmuş';
+
+  @override
+  String get kPermitsStatusNone => 'Gerekli değil';
+
+  @override
+  String get kPermitsPermits => 'İzinler';
+
+  @override
+  String get kPermitsExpiresToday => 'Bugün sona eriyor';
+
+  @override
+  String kPermitsExpiresInDayOne(String days) {
+    return '$days gün içinde sona eriyor';
+  }
+
+  @override
+  String kPermitsExpiresInDaysMany(String days) {
+    return '$days gün içinde sona eriyor';
+  }
+
+  @override
+  String get kPermitsPermitValid => 'İzin geçerli';
+
+  @override
+  String kPermitsBypassUntil(String date) {
+    return '$date tarihine kadar muafiyet';
+  }
+
+  @override
+  String get kPermitsPermitExpired => 'İzin süresi doldu';
+
+  @override
+  String get kPermitsWaitingForReview => 'İnceleme bekleniyor';
+
+  @override
+  String get kPermitsNoPermitYet => 'Henüz izin yok';
+
+  @override
+  String kPermitsYourPermitExpiresOn(String permit, String date) {
+    return '$permit izninizin süresi $date tarihinde doluyor.';
+  }
+
+  @override
+  String get kPermitsNewWillAppear => 'Yeni izin burada görünecek.';
+
+  @override
+  String get kPermitsUploadRenewed => 'Yenilenen izni Belgeler\'e yükleyin.';
+
+  @override
+  String kPermitsExpiredCantGoOnline(String permit) {
+    return '$permit süresi doldu: yolculuklar için çevrimiçi olamazsınız.';
+  }
+
+  @override
+  String kPermitsExpiredCantGoOnlineWith(String permit, String plate) {
+    return '$permit süresi doldu: $plate ile yolculuklar için çevrimiçi olamazsınız.';
+  }
+
+  @override
+  String kPermitsMissingCantGoOnline(String permit) {
+    return '$permit yok: yolculuklar için çevrimiçi olamazsınız.';
+  }
+
+  @override
+  String kPermitsMissingCantGoOnlineWith(String permit, String plate) {
+    return '$permit yok: $plate ile yolculuklar için çevrimiçi olamazsınız.';
+  }
+
+  @override
+  String get kPermitsNotifiedWhenUploaded => 'Yüklendiğinde size bildirilecek.';
+
+  @override
+  String get kPermitsUploadInDocuments => 'Belgeler\'e yükleyin.';
+
+  @override
+  String get kRaiseNudgeFewDrivers => 'Yakında az sürücü var';
+
+  @override
+  String kRaiseNudgeNearestDriver(String minutes) {
+    return 'En yakın sürücü yaklaşık $minutes dk uzakta';
+  }
+
+  @override
+  String get kRouteEstimateToll => 'Gişe';
+
+  @override
+  String get kRouteEstimateTollRoad => 'Ücretli yol';
+
+  @override
+  String get kRouteEstimateAi => 'YZ';
+
+  @override
+  String get kRouteEstimateRoad => 'Yol';
+
+  @override
+  String get kRouteEstimateWazeExplainer =>
+      'Mesafe, yolculuk süresi ve geçiş ücretleri Waze canlı trafik verisinden';
+
+  @override
+  String get kRouteEstimateGmapExplainer =>
+      'Mesafe ve yolculuk süresi Google Maps canlı trafik verisinden';
+
+  @override
+  String get kRouteEstimateAppleExplainer =>
+      'Mesafe ve yolculuk süresi Apple Maps\'ten';
+
+  @override
+  String get kRouteEstimateAiExplainer =>
+      'Ücret ve yolculuk süresi YZ tarafından mevcut trafik ve talebe göre hesaplandı';
+
+  @override
+  String get kRouteEstimateRoadExplainer =>
+      'Yol mesafesi ve olağan yolculuk süresi. Bu yolculuk için canlı trafik verisi yoktu';
+
+  @override
+  String get kRouteEstimateWazeSpoken => 'Waze canlı trafik tahmini';
+
+  @override
+  String get kRouteEstimateGmapSpoken => 'Google Maps canlı trafik tahmini';
+
+  @override
+  String get kRouteEstimateAppleSpoken => 'Apple Maps tahmini';
+
+  @override
+  String get kRouteEstimateAiSpoken => 'YZ tahmini';
+
+  @override
+  String get kRouteEstimateRoadSpoken => 'Canlı trafik olmadan yol tahmini';
+
+  @override
+  String kRouteEstimateHeavyTraffic(String minutes) {
+    return 'Şu an trafik yoğun: yolculuk açık yollara göre yaklaşık $minutes dk daha uzun sürüyor.';
+  }
+
+  @override
+  String kRouteEstimateLightTraffic(String minutes) {
+    return 'Şu an trafik hafif: yolculuk her zamankinden yaklaşık $minutes dk daha kısa sürüyor.';
+  }
+
+  @override
+  String get kRouteEstimateHeavierThanUsual =>
+      'Bu güzergâhta şu an trafik her zamankinden yoğun.';
+
+  @override
+  String get kRouteEstimateLighterThanUsual =>
+      'Bu güzergâhta şu an trafik her zamankinden hafif.';
+
+  @override
+  String get kRouteEstimateTrafficUnavailableTitle =>
+      'Güncel trafik durumu alınamıyor';
+
+  @override
+  String get kRouteEstimateTrafficUnavailableMessage =>
+      'Gerçek yolculuk süresi ve mesafe farklı olabilir';
+
+  @override
+  String get kTaxiMeterNoSignal => 'Sinyal yok';
+
+  @override
+  String get kTaxiMeterObdOnly =>
+      'Bu tarife yalnızca aracın OBD-II okuyucusuyla ücretlendirir. Başlamadan önce okuyucuyu bağlayın (OBD-II okuyucu, sağ üstte).';
+
+  @override
+  String get kTaxiMeterNoSignalCaps => 'SİNYAL YOK';
+
+  @override
+  String get kBleOffTurnOn =>
+      'Bluetooth kapalı. Bir Bluetooth cihazı kullanmak için açın.';
+
+  @override
+  String get kBleNotAllowed =>
+      'GET.ride\'ın Bluetooth kullanma izni yok. Telefon ayarlarında bu uygulamaya izin verin.';
+
+  @override
+  String get kBleNoLe => 'Bu cihazda Bluetooth LE yok.';
+
+  @override
+  String get kBleNotReadyYet =>
+      'Bluetooth henüz hazır değil. Birazdan tekrar deneyin.';
+
+  @override
+  String get kBleBrowser =>
+      'Tarayıcı Bluetooth cihazlarına bağlanamaz. Telefon uygulamasını kullanın.';
+
+  @override
+  String get kBleOff => 'Bluetooth kapalı';
+
+  @override
+  String get kBleCantBeFound => 'Bu telefon Bluetooth üzerinden bulunamıyor';
+
+  @override
+  String get kBleNotReady => 'Bluetooth hazır değil';
+
+  @override
+  String get kPaymentsRepositoryInvalidAmount =>
+      'Bu tutar ödenemez. En az ve en çok tutarı kontrol edin.';
+
+  @override
+  String get kPaymentsRepositoryTooMany =>
+      'Son bir saatte çok fazla ödeme. Daha sonra tekrar deneyin.';
+
+  @override
+  String get kPaymentsRepositoryTopUpUnavailable =>
+      'Bakiye yükleme şu anda kullanılamıyor.';
+
+  @override
+  String get kPaymentsRepositorySignIn => 'Ödemek için tekrar giriş yapın.';
+
+  @override
+  String get kPaymentsRepositoryProviderFailed =>
+      'Ödeme sağlayıcısı ödemeyi başlatamadı. Daha sonra tekrar deneyin.';
+
+  @override
+  String get kPaymentsRepositoryNotStarted =>
+      'Ödeme başlatılamadı. Bağlantınızı kontrol edip tekrar deneyin.';
+
+  @override
+  String kRidePaymentBalance(String amount) {
+    return 'Bakiye $amount';
+  }
+
+  @override
+  String get kRidePaymentNotEnoughBalance => 'Bakiye yetersiz';
+
+  @override
+  String get kRidePaymentNotAvailableNow => 'Şu anda kullanılamıyor';
+
+  @override
+  String kRidePaymentCoinsNeeded(String needed, String balance) {
+    return '$needed gerekli · bakiye $balance';
+  }
+
+  @override
+  String get kRidePaymentNotEnoughCoin => 'GET.coin yetersiz';
+
+  @override
+  String get kRidePaymentNotAvailableYet => 'Henüz kullanılamıyor';
+
+  @override
+  String get kRidePaymentTimeout =>
+      'Ödeme zamanında onaylanmadı. Tekrar denemek iki kez ücret almaz.';
+
+  @override
+  String get kRidePaymentInsufficient =>
+      'Bu yolculuğu ödemek için bakiye yetersiz.';
+
+  @override
+  String get kRidePaymentAmountChanged =>
+      'Ödenecek tutar değişti. Kontrol edip tekrar ödeyin.';
+
+  @override
+  String get kRidePaymentCoinUnavailable => 'GET.coin şu anda kullanılamıyor.';
+
+  @override
+  String get kRidePaymentNotComplete => 'Yolculuk henüz tamamlanmadı.';
+
+  @override
+  String get kRidePaymentSignIn =>
+      'Bu yolculuğu ödemek için tekrar giriş yapın.';
+
+  @override
+  String get kRidePaymentNoDriver =>
+      'Bu yolculukta ödeme yapılacak sürücü yok.';
+
+  @override
+  String get kRidePaymentFailed =>
+      'Ödeme gerçekleşmedi. Lütfen tekrar deneyin.';
+
+  @override
+  String kRidePaymentPaidCash(String amount) {
+    return '$amount nakit ödendi';
+  }
+
+  @override
+  String kRidePaymentPaidWallet(String amount) {
+    return '$amount GET.wallet ile ödendi';
+  }
+
+  @override
+  String kRidePaymentPaidCoin(String amount) {
+    return '$amount GET.coin ile ödendi';
+  }
+
+  @override
+  String kRidePaymentChargedBusiness(String amount) {
+    return '$amount işletme hesabından tahsil edildi';
+  }
+
+  @override
+  String kRidePaymentPaid(String amount) {
+    return '$amount ödendi';
+  }
+
+  @override
+  String get kDemoAccountWrongCode => 'Bu demo kodu değil.';
+
+  @override
+  String get kDemoAccountOff =>
+      'Demo hesap şu anda kapalı. Geri dönüp kendi numaranızla giriş yapın.';
+
+  @override
+  String get kDemoAccountTooManyTriesMinute =>
+      'Çok fazla deneme. Bir dakika sonra tekrar deneyin.';
+
+  @override
+  String kDemoAccountTooManyTriesMinutes(String minutes) {
+    return 'Çok fazla deneme. $minutes dakika sonra tekrar deneyin.';
+  }
+
+  @override
+  String get kDemoAccountEnterCode => '6 haneli demo kodunu girin.';
+
+  @override
+  String get kDemoAccountUnreachable =>
+      'Giriş hizmetine ulaşılamadı. Bağlantınızı kontrol edip tekrar deneyin.';
+
+  @override
+  String get kDemoAccountGone =>
+      'Bu hesap sıfırlandı veya kaldırıldı, bu yüzden oturumunuz kapatıldı. Devam etmek için tekrar giriş yapın.';
+
+  @override
+  String kRideStopsStopN(String number) {
+    return '$number. durak';
+  }
+
+  @override
+  String get kStreetHailNoRoute => 'Rota bulunamadı';
+
+  @override
+  String kStreetHailRoute(String km, String minutes) {
+    return '$km km · ~$minutes dk';
+  }
+
+  @override
+  String get kTripChargesTollsNotAmount =>
+      'Geçiş ücretlerini tutar olarak girin, ör. 5.50.';
+
+  @override
+  String get kTripChargesOtherNotAmount =>
+      'Diğer ücretleri tutar olarak girin, ör. 3.00.';
+
+  @override
+  String kTripChargesTooBig(String max) {
+    return 'Bir ücret en fazla $max olabilir.';
+  }
+
+  @override
+  String get kTripChargesSayWhatFor =>
+      'Diğer ücretlerin ne için olduğunu yazın.';
+
+  @override
+  String kTripChargesNoteTooLong(String max) {
+    return 'Notu $max karakterin altında tutun.';
+  }
+
+  @override
+  String get kTripProgressPassengerAgreedCancel =>
+      'Yolcu bu yolculuğun iptal edilmesini kabul etti.';
+
+  @override
+  String get kTripProgressRideCancelled => 'Bu yolculuk iptal edildi.';
+
+  @override
+  String kTripProgressPassengerCancelledWhy(String reason) {
+    return 'Yolcu bu yolculuğu iptal etti: $reason';
+  }
+
+  @override
+  String get kPaymentTypesCash => 'Nakit';
+
+  @override
+  String get kProvidedPermitsWaiting => 'GET.ride\'ın yüklemesi bekleniyor';
+
+  @override
+  String get kProvidedPermitsUploaded => 'GET.ride tarafından yüklendi';
+
+  @override
+  String get kProvidedPermitsVehiclePermit => 'Araç izni';
+
+  @override
+  String kDriverPermitIcMismatch(String permitIc, String profileIc) {
+    return 'Taksi sürücü izninizdeki IC numarası ($permitIc) profilinizle ($profileIc) eşleşmiyor. Eşleşmeleri için belgelerinizi güncelleyin.';
+  }
+
+  @override
+  String get kDriverPermitExpired =>
+      'Taksi sürücü izninizin süresi doldu. Yenileyip yeni izni yükleyin.';
+
+  @override
+  String kDriverPermitPlateMismatch(String plate, String permitPlate) {
+    return 'Kullandığınız araç ($plate) izninizdeki araç ($permitPlate) değil. Eşleşen aracı seçin.';
+  }
+
+  @override
+  String get kDocumentAiDocumentNumberMultiple =>
+      'Belge numarası (birden fazla bulundu)';
+
+  @override
+  String get kDocumentAiDocumentNumber => 'Belge numarası';
+
+  @override
+  String get kDocumentAiStartDate => 'Başlangıç tarihi';
+
+  @override
+  String get kDocumentAiExpiryDate => 'Son geçerlilik tarihi';
+
+  @override
+  String get kDocumentAiInsuranceProvider => 'Sigorta şirketi';
+
+  @override
+  String get kDocumentAiPwdFlag => 'Engelli işareti';
+
+  @override
+  String get kDocumentAiNotSetUp =>
+      'YZ kontrolleri ayarlanmadı. Bir yönetici inceleyecek.';
+
+  @override
+  String get kDocumentAiOff => 'Bir yönetici inceleyecek.';
+
+  @override
+  String get kDocumentAiTooLarge =>
+      'Fotoğraf otomatik kontrol için çok büyük. Bir yönetici inceleyecek.';
+
+  @override
+  String get kDocumentAiNotDeployed =>
+      'YZ kontrolleri henüz kullanılamıyor. Bir yönetici inceleyecek.';
+
+  @override
+  String get kDocumentAiSignedOut =>
+      'Belgeleri otomatik kontrol etmek için tekrar giriş yapın. Bir yönetici inceleyecek.';
+
+  @override
+  String get kDocumentAiFailed =>
+      'Otomatik kontrol edilemedi. Bir yönetici inceleyecek.';
+
+  @override
+  String get kHomeLayoutSearchDefault => 'Nereye ve kaça?';
+
+  @override
+  String get kRideSafetySosReminder =>
+      'Güvenlik bildirimleri günün her saati önce güvenlik ekibine gider. Şu an tehlikede misiniz? SOS\'u kullanın.';
+
+  @override
+  String kRideSafetyCoverLine(String insurer, String policy, String amount) {
+    return '$insurer tarafından yolcu ferdi kaza güvencesi, poliçe $policy, $amount tutarına kadar.';
+  }
+
+  @override
+  String get kRideSafetyClaim =>
+      'Talep için: aşağıdan yolculuğu bildirin. Güvence ayrıntıları yönetici tarafından bölgeye göre belirlenir.';
+
+  @override
+  String kRideSafetyClaimCall(String hotline) {
+    return 'Talep için: aşağıdan yolculuğu bildirin veya $hotline numarasını arayın. Güvence ayrıntıları yönetici tarafından bölgeye göre belirlenir.';
+  }
+
+  @override
+  String kRideSafetyClaimWithinOne(String days) {
+    return 'Talep için: $days gün içinde aşağıdan yolculuğu bildirin. Güvence ayrıntıları yönetici tarafından bölgeye göre belirlenir.';
+  }
+
+  @override
+  String kRideSafetyClaimWithinMany(String days) {
+    return 'Talep için: $days gün içinde aşağıdan yolculuğu bildirin. Güvence ayrıntıları yönetici tarafından bölgeye göre belirlenir.';
+  }
+
+  @override
+  String kRideSafetyClaimCallWithinOne(String hotline, String days) {
+    return 'Talep için: $days gün içinde aşağıdan yolculuğu bildirin veya $hotline numarasını arayın. Güvence ayrıntıları yönetici tarafından bölgeye göre belirlenir.';
+  }
+
+  @override
+  String kRideSafetyClaimCallWithinMany(String hotline, String days) {
+    return 'Talep için: $days gün içinde aşağıdan yolculuğu bildirin veya $hotline numarasını arayın. Güvence ayrıntıları yönetici tarafından bölgeye göre belirlenir.';
+  }
+
+  @override
+  String get kRideSafetyPermit => 'İzin';
+
+  @override
+  String kRideSafetyPermitLine(String permit) {
+    return 'Sürücü lisanslı: $permit.';
+  }
+
+  @override
+  String kRideSafetyPermitLineBy(String issuer, String permit) {
+    return 'Sürücü $issuer tarafından lisanslı: $permit.';
+  }
+
+  @override
+  String kRideSafetyPermitLineUntil(String permit, String date) {
+    return 'Sürücü lisanslı: $permit, $date tarihine kadar geçerli.';
+  }
+
+  @override
+  String kRideSafetyPermitLineByUntil(
+    String issuer,
+    String permit,
+    String date,
+  ) {
+    return 'Sürücü $issuer tarafından lisanslı: $permit, $date tarihine kadar geçerli.';
+  }
+
+  @override
+  String get kRideSafetyThisDriver => 'bu sürücü';
+
+  @override
+  String get kRideSafetyCoveredTitle => 'Bu yolculukta güvence altındaydınız';
+
+  @override
+  String get kRideSafetyPermitTitle => 'Sürücünüzün izni';
+
+  @override
+  String get kRideSafetyReportSent =>
+      'Bildirim gönderildi: destek talebi. Destek, Yardım › Taleplerim bölümünden yanıt verir.';
+
+  @override
+  String kRideSafetyReportSentNumber(String number) {
+    return 'Bildirim gönderildi: #$number numaralı talep. Destek, Yardım › Taleplerim bölümünden yanıt verir.';
+  }
+
+  @override
+  String kRideSafetyReportSentCategory(String category) {
+    return 'Bildirim gönderildi: talep ($category). Destek, Yardım › Taleplerim bölümünden yanıt verir.';
+  }
+
+  @override
+  String kRideSafetyReportSentNumberCategory(String number, String category) {
+    return 'Bildirim gönderildi: #$number numaralı talep ($category). Destek, Yardım › Taleplerim bölümünden yanıt verir.';
+  }
+
+  @override
+  String kRideSafetyDriverBlocked(String driver) {
+    return '$driver engellendi.';
+  }
+
+  @override
+  String kRideSafetyCouldNotBlock(String driver, String error) {
+    return '$driver engellenemedi: $error';
+  }
+
+  @override
+  String kRideSafetyBlockSheet(String driver) {
+    return '$driver ile bir daha eşleşmezsiniz: taleplerinizi görmez, siz de tekliflerini almazsınız. Kendisine bildirilmez. Engeli Ayarlar › Engellenen sürücüler bölümünden kaldırabilirsiniz.';
+  }
+
+  @override
+  String get kRideSafetyDriver => 'Sürücü';
+
+  @override
+  String kRideSafetyBlockedOn(String date) {
+    return '$date engellendi';
+  }
+
+  @override
+  String get kRideSafetySortNewest => 'En yeni';
+
+  @override
+  String get kRideSafetySortPrice => 'Fiyat';
+
+  @override
+  String get kRideSafetySortDistance => 'Mesafe';
+
+  @override
+  String get kRideSafetyAllRequests =>
+      'Yakınınızdaki tüm talepler, en yakın önce';
+
+  @override
+  String kRideSafetyFromFare(String fare) {
+    return '$fare ve üzeri';
+  }
+
+  @override
+  String kRideSafetyWithinKm(String km) {
+    return '$km km içinde';
+  }
+
+  @override
+  String get kRideSafetyNewestFirst => 'en yeni önce';
+
+  @override
+  String get kRideSafetyHighestFareFirst => 'en yüksek ücret önce';
+
+  @override
+  String get kRideSafetyNearestFirst => 'en yakın önce';
+
+  @override
+  String kRideSafetyHiddenOne(String count) {
+    return 'Filtreleriniz $count talebi gizledi';
+  }
+
+  @override
+  String kRideSafetyHiddenMany(String count) {
+    return 'Filtreleriniz $count talebi gizledi';
+  }
+
+  @override
+  String get kTelematicsMon => 'Pzt';
+
+  @override
+  String get kTelematicsTue => 'Sal';
+
+  @override
+  String get kTelematicsWed => 'Çar';
+
+  @override
+  String get kTelematicsThu => 'Per';
+
+  @override
+  String get kTelematicsFri => 'Cum';
+
+  @override
+  String get kTelematicsSat => 'Cmt';
+
+  @override
+  String get kTelematicsSun => 'Paz';
+
+  @override
+  String get kTelematicsJan => 'Oca';
+
+  @override
+  String get kTelematicsFeb => 'Şub';
+
+  @override
+  String get kTelematicsMar => 'Mar';
+
+  @override
+  String get kTelematicsApr => 'Nis';
+
+  @override
+  String get kTelematicsMay => 'May';
+
+  @override
+  String get kTelematicsJun => 'Haz';
+
+  @override
+  String get kTelematicsJul => 'Tem';
+
+  @override
+  String get kTelematicsAug => 'Ağu';
+
+  @override
+  String get kTelematicsSep => 'Eyl';
+
+  @override
+  String get kTelematicsOct => 'Eki';
+
+  @override
+  String get kTelematicsNov => 'Kas';
+
+  @override
+  String get kTelematicsDec => 'Ara';
+
+  @override
+  String kTelematicsWeekOf(String date) {
+    return '$date haftası';
+  }
+
+  @override
+  String get kTelematicsRide => 'Yolculuk';
+
+  @override
+  String get kTelematicsTaxiMeter => 'Taksi (taksimetre)';
+
+  @override
+  String get kTelematicsStandOrder => 'Durak siparişi';
+
+  @override
+  String get kTelematicsAirportQueue => 'Havalimanı sırası';
+
+  @override
+  String get kTelematicsScheduled => 'Planlı';
+
+  @override
+  String get kTelematicsCallCentre => 'Çağrı merkezi';
+
+  @override
+  String get kTelematicsDriver => 'Sürücü';
+
+  @override
+  String get kTelematicsDriverNotRecorded => 'Sürücü kaydedilmedi';
+
+  @override
+  String get kTelematicsVehicleNotRecorded => 'Araç kaydedilmedi';
+
+  @override
+  String get kTelematicsNoPlate => 'Plaka yok';
+
+  @override
+  String get kMygigExtrasHandOver => 'Başka bir sürücüye devret';
+
+  @override
+  String get kMygigExtrasReassign => 'Başka bir sürücüye yeniden ata';
+
+  @override
+  String get kMygigExtrasFirstDriverKeeps => 'yolculuk ilk sürücüde kalır';
+
+  @override
+  String get kMygigExtrasCancelledNoCharge => 'yolculuk ücretsiz iptal edilir';
+
+  @override
+  String get kMygigExtrasDriver => 'Sürücü';
+
+  @override
+  String get kMygigExtrasNewRating => 'Yeni';
+
+  @override
+  String get kMygigExtrasOther => 'Diğer';
+
+  @override
+  String get kMygigExtrasRide => 'myGiG yolculuğu';
+
+  @override
+  String get kMygigExtrasThePickup => 'alış noktası';
+
+  @override
+  String get kMygigExtrasAsDirected => 'Yolcunun tarifine göre';
+
+  @override
+  String get kMygigExtrasTheDropOff => 'bırakış noktası';
+
+  @override
+  String get kMygigExtrasStop => 'Durak';
+
+  @override
+  String get kMygigExtrasNow => 'Şimdi';
+
+  @override
+  String kMygigExtrasNowMeet(String driver) {
+    return 'Şimdi: araç değiştirmek için yolda $driver ile buluşun';
+  }
+
+  @override
+  String kMygigExtrasPassengerOne(String count) {
+    return '$count yolcu';
+  }
+
+  @override
+  String kMygigExtrasPassengerMany(String count) {
+    return '$count yolcu';
+  }
+
+  @override
+  String get kMygigExtrasNoLuggage => 'bagaj yok';
+
+  @override
+  String kMygigExtrasBagOne(String count) {
+    return '$count çanta';
+  }
+
+  @override
+  String kMygigExtrasBagMany(String count) {
+    return '$count çanta';
+  }
+
+  @override
+  String get kMygigExtrasBusinessAccount => 'İşletme hesabı';
+
+  @override
+  String get kMygigExtrasPayByLink => 'Bağlantıyla öde';
+
+  @override
+  String get kMygigExtrasCash => 'Nakit';
+
+  @override
+  String kMygigExtrasMoneyLineMoves(String pay, String amount) {
+    return 'Ödeme: $pay; önceden ödenen $amount size geçer.';
+  }
+
+  @override
+  String kMygigExtrasMoneyLine(String pay) {
+    return 'Ödeme: $pay.';
+  }
+
+  @override
+  String kMygigExtrasPassengerMoneyMoves(
+    String pay,
+    String amount,
+    String driver,
+  ) {
+    return '$pay. Ödediğiniz $amount, $driver kişisine geçer. Başka hiçbir şey değişmez.';
+  }
+
+  @override
+  String kMygigExtrasPassengerMoney(String pay) {
+    return '$pay. Başka hiçbir şey değişmez.';
+  }
+
+  @override
+  String kMygigExtrasStatusDriver(String driver, String amount) {
+    return '$driver kişisine gönderildi. Yolculuğu ve aynı fiyatı, $amount, görür ve anlaşılan fiyattan kabul ettiğini işaretlemesi gerekir.';
+  }
+
+  @override
+  String kMygigExtrasStatusPassenger(String driver, String where) {
+    return '$driver kabul etti. Yolcu bekleniyor: $where. Yolcu $driver sürücüsünü onaylar, sizinle devam eder veya ücretsiz iptal eder.';
+  }
+
+  @override
+  String kMygigExtrasStatusDone(String driver) {
+    return '$driver kişisine devredildi.';
+  }
+
+  @override
+  String kMygigExtrasStatusDoneKept(String driver, String amount) {
+    return '$driver kişisine devredildi. Alış noktasına geldiğiniz için $amount sizde kalır.';
+  }
+
+  @override
+  String kMygigExtrasStatusDeclined(String driver) {
+    return '$driver alamıyor. Yolculuk hâlâ sizin.';
+  }
+
+  @override
+  String get kMygigExtrasStatusKept =>
+      'Yolcu sizinle devam ediyor. Hiçbir şey değişmedi.';
+
+  @override
+  String get kMygigExtrasStatusCancelled =>
+      'Yolcudan ücret alınmadan iptal edildi.';
+
+  @override
+  String get kMygigExtrasStatusExpired =>
+      'Zamanında yanıt gelmedi. Yolculuk hâlâ sizin.';
+
+  @override
+  String get kMygigExtrasStatusStopped =>
+      'Yeniden atamayı durdurdunuz. Yolculuk hâlâ sizin.';
+
+  @override
+  String get kMygigExtrasReachApp => 'get.ride uygulamasında';
+
+  @override
+  String get kMygigExtrasReachSms => 'SMS ile gönderilen bağlantıda';
+
+  @override
+  String get kMygigExtrasReachWhatsapp =>
+      'gönderdiğiniz WhatsApp bağlantısında';
+
+  @override
+  String get kMygigExtrasReachHere => 'telefonunuzda (ona gösterin)';
+
+  @override
+  String get kMygigExtrasAreaNearYou => 'Yakınınızdaki bölge';
+
+  @override
+  String kMygigExtrasHourAm(String hour) {
+    return 'ÖÖ $hour';
+  }
+
+  @override
+  String kMygigExtrasHourPm(String hour) {
+    return 'ÖS $hour';
+  }
+
+  @override
+  String get kMygigExtrasNotEnoughRides =>
+      'Bu gün için burada henüz yeterli myGiG yolculuğu yok.';
+
+  @override
+  String kMygigExtrasBusiestAt(String hours) {
+    return 'En yoğun saatler: $hours.';
+  }
+
+  @override
+  String kMygigExtrasListAnd(String items, String last) {
+    return '$items ve $last';
+  }
+
+  @override
+  String get kMygigExtrasYourDriver => 'sürücünüz';
+
+  @override
+  String get kMygigExtrasAppTitle => 'get.ride uygulamasını edinin';
+
+  @override
+  String kMygigExtrasAppBody(String driver) {
+    return '$driver veya herhangi bir sürücüyü rezerve edin, yolculuklarınızı takip edin ve makbuzlarınızı saklayın.';
+  }
+
+  @override
+  String kMygigExtrasAppBodyCode(String driver, String code) {
+    return '$driver tarafından verilen $code koduyla kaydolun. $driver veya herhangi bir sürücüyü rezerve edin, yolculuklarınızı takip edin ve makbuzlarınızı saklayın.';
+  }
+
+  @override
+  String kMygigExtrasAppBodyCoins(String driver, String code, String coins) {
+    return '$driver tarafından verilen $code koduyla kaydolun ve $coins GET.coin kazanın. $driver veya herhangi bir sürücüyü rezerve edin, yolculuklarınızı takip edin ve makbuzlarınızı saklayın.';
+  }
+
+  @override
+  String get kMygigExtrasEnterTip => 'Bahşiş girin.';
+
+  @override
+  String kMygigExtrasTipMax(String amount) {
+    return 'En yüksek bahşiş $amount.';
+  }
+
+  @override
+  String get kMygigExtrasIdPassport => 'Pasaport';
+
+  @override
+  String get kMygigExtrasIdBrn => 'İşletme tescili';
+
+  @override
+  String get kMygigExtrasIdArmy => 'Asker veya polis kimliği';
+
+  @override
+  String get kMygigExtrasEinvoiceName => 'Faturadaki adı girin.';
+
+  @override
+  String get kMygigExtrasEinvoiceEmail =>
+      'e-Fatura için bir e-posta adresi girin.';
+
+  @override
+  String get kMygigExtrasEinvoiceTinOrId =>
+      'TIN numaranızı veya kimlik ya da pasaport numaranızı girin.';
+
+  @override
+  String get kMygigExtrasEinvoiceTinShape =>
+      'TIN 6 ila 20 harf ve rakamdan oluşur.';
+
+  @override
+  String get kMygigExtrasEinvoiceWholeId =>
+      'Kimlik numarasının tamamını girin.';
+
+  @override
+  String get kMygigExtrasEinvoiceSaved =>
+      'Kaydedildi. get.ride bunu LHDN MyInvois\'e gönderir ve doğrulandığında e-Faturayı size e-postayla iletir.';
+
+  @override
+  String kMygigExtrasUsuallyGoesTo(String place) {
+    return 'Genellikle $place gider';
+  }
+
+  @override
+  String kMygigExtrasRidesWithYouOne(String count) {
+    return 'Sizinle $count myGiG yolculuğu';
+  }
+
+  @override
+  String kMygigExtrasRidesWithYouMany(String count) {
+    return 'Sizinle $count myGiG yolculuğu';
+  }
+
+  @override
+  String kFreightUpToKg(String kg) {
+    return '$kg kg\'a kadar';
+  }
+
+  @override
+  String kFreightSizeCm(String length, String width, String height) {
+    return '$length x $width x $height cm';
+  }
+
+  @override
+  String kFreightSizeM(String length, String width, String height) {
+    return 'uz/gen/yük $length/$width/$height m';
+  }
+
+  @override
+  String get kFreightHelperOne =>
+      'Sürücü yükler ve taşır, parça başına 30 kg\'a kadar';
+
+  @override
+  String get kFreightHelperTwo => 'Sürücü ve bir yardımcı, daha ağır eşyalar';
+
+  @override
+  String get kFreightClosedBody =>
+      'Yalnızca kapalı kamyonet ve kamyonlar, yağmur ve toza karşı';
+
+  @override
+  String get kFreightRideAlong =>
+      'Yükle birlikte seyahat etmeniz için bir koltuk';
+
+  @override
+  String get kFreightFree => 'Ücretsiz';
+
+  @override
+  String get kFreightPickupSoon => '10-20 dk';
+
+  @override
+  String get kFreightPickupWithinHour => '1 saate kadar';
+
+  @override
+  String get kFreightPickupSchedule => 'Planla';
+
+  @override
+  String kFreightSuggested(String low, String high) {
+    return 'Bu yolculuk ve araç için önerilen: $low – $high.';
+  }
+
+  @override
+  String get kFreightEnterFare => 'Ücretinizi girin';
+
+  @override
+  String get kFreightAddPickup => 'Alış noktasını ekleyin.';
+
+  @override
+  String get kFreightAddDestination => 'Varış noktasını ekleyin.';
+
+  @override
+  String get kFreightDescribeCargo => 'Yükünüzü tanımlayın.';
+
+  @override
+  String get kFreightChooseSize => 'Bir araç boyutu seçin.';
+
+  @override
+  String get kFreightEnterValue => 'Eşyalarınızın değerini girin.';
+
+  @override
+  String get kFreightValueOverLimit =>
+      'Eşyalarınızın değeri buradaki sınırı aşıyor.';
+
+  @override
+  String get kFreightConfirmProhibited =>
+      'Yükünüzde yasaklı ürün olmadığını onaylayın.';
+
+  @override
+  String get kFreightOfferFare => 'Ücretinizi teklif edin.';
+
+  @override
+  String get kFreightWaitPhoto =>
+      'Fotoğrafın yüklenmesinin bitmesini bekleyin.';
+
+  @override
+  String get kFreightStatusOpen => 'Sürücüler aranıyor';
+
+  @override
+  String get kFreightStatusAccepted => 'Sürücü yolda';
+
+  @override
+  String get kFreightStatusArrived => 'Sürücü geldi';
+
+  @override
+  String get kFreightStatusOnTrip => 'Varış noktasına gidiliyor';
+
+  @override
+  String get kFreightStatusCompleted => 'Teslim edildi';
+
+  @override
+  String get kFreightStatusCancelled => 'İptal edildi';
+
+  @override
+  String get kFreightStatusExpired => 'Sürücü bulunamadı';
+
+  @override
+  String kFreightMinFree(String minutes) {
+    return '$minutes dk ücretsiz';
+  }
+
+  @override
+  String kFreightMinFreeThen(String minutes, String amount) {
+    return '$minutes dk ücretsiz, sonra dakikası $amount';
+  }
+
+  @override
+  String kFreightValueAtMost(String amount) {
+    return 'Eşyalarınızın değeri burada en fazla $amount olabilir.';
+  }
+
+  @override
+  String get kPartnerReviewGroupDetails => 'Bilgileriniz';
+
+  @override
+  String get kPartnerReviewGroupNationalId => 'Ulusal kimlik';
+
+  @override
+  String get kPartnerReviewGroupCompany => 'Şirketiniz';
+
+  @override
+  String get kPartnerReviewGroupDriverPermit => 'Sürücü izni';
+
+  @override
+  String get kPartnerReviewGroupServices => 'Partner Service türü';
+
+  @override
+  String get kPartnerReviewGroupVehicle => 'Araç';
+
+  @override
+  String get kPartnerReviewGroupVehicleDocs => 'Araç belgeleri';
+
+  @override
+  String get kPartnerReviewGroupServiceDocs => 'Hizmet belgeleri';
+
+  @override
+  String get kPartnerReviewGroupVehiclePermits => 'Araç izinleri';
+
+  @override
+  String kPartnerReviewFilesAdded(String added, String total) {
+    return '$total içinden $added eklendi';
+  }
+
+  @override
+  String kPartnerReviewValidUntil(String date) {
+    return '$date tarihine kadar geçerli';
+  }
+
+  @override
+  String get kPartnerReviewNotUploaded => 'Yüklenmedi';
+
+  @override
+  String get kPartnerReviewUploaded => 'Yüklendi';
+
+  @override
+  String get kPartnerReviewFixed =>
+      'Düzeltildi · başvurunuzla birlikte gönderilecek';
+
+  @override
+  String get kPartnerReviewApproved => 'Onaylandı';
+
+  @override
+  String kPartnerReviewRejected(String note) {
+    return 'Reddedildi: $note';
+  }
+
+  @override
+  String kPartnerReviewChangedByAdmin(String note) {
+    return 'Yönetici değiştirdi: $note';
+  }
+
+  @override
+  String get kPartnerReviewRetakePhoto => 'Fotoğrafı yeniden çek';
+
+  @override
+  String get kPartnerReviewEdit => 'Düzenle';
+
+  @override
+  String get kPartnerReviewUploadAgain => 'Yeniden yükle';
+
+  @override
+  String get kPartnerReviewChangeServices => 'Hizmetleri değiştir';
+
+  @override
+  String get kPartnerReviewView => 'Görüntüle';
+
+  @override
+  String kPartnerReviewFixAgain(String action) {
+    return '$action (tekrar)';
+  }
+
+  @override
+  String get kFamilyRuleNever => 'Hiçbir zaman';
+
+  @override
+  String get kFamilyRuleRide => 'Yolculuk sırasında';
+
+  @override
+  String get kFamilyRuleAlways => 'Her zaman, üye izin verirse';
+
+  @override
+  String get kFamilyMemberLineNever => 'Ailede kimse nerede olduğunuzu görmez.';
+
+  @override
+  String get kFamilyMemberLineRide =>
+      'Yolculuk sırasında Family sahibiniz konumunuzu görür. Bu açıkken her zaman \"Aileyle paylaşılıyor\" etiketi görünür.';
+
+  @override
+  String get kFamilyMemberLineAlways =>
+      'Family sahibiniz konumunuzu her zaman görebilir, ancak yalnızca siz Aileyle paylaş\'ı açtıktan sonra. Bu açıkken her zaman \"Aileyle paylaşılıyor\" etiketi görünür.';
+
+  @override
+  String kFamilyListAnd(String items, String last) {
+    return '$items ve $last';
+  }
+
+  @override
+  String get kFamilyMember => 'Üye';
+
+  @override
+  String get kFamilySomeone => 'Birisi';
+
+  @override
+  String get kFamilyNoServicesYet => 'henüz hiçbir hizmet';
+
+  @override
+  String kFamilyPayWith(String host, String services) {
+    return '$services için $host kişisinin GET.wallet\'ı ile ödeme yapabilirsiniz.';
+  }
+
+  @override
+  String kFamilyPayWithS(String host, String services) {
+    return '$services için $host kişisinin GET.wallet\'ı ile ödeme yapabilirsiniz.';
+  }
+
+  @override
+  String kFamilyPayWithMonth(String host, String month, String services) {
+    return '$services için $host kişisinin GET.wallet\'ı ile ayda $month tutarına kadar ödeme yapabilirsiniz.';
+  }
+
+  @override
+  String kFamilyPayWithMonthS(String host, String month, String services) {
+    return '$services için $host kişisinin GET.wallet\'ı ile ayda $month tutarına kadar ödeme yapabilirsiniz.';
+  }
+
+  @override
+  String kFamilyPayWithTrip(String host, String trip, String services) {
+    return '$services için $host kişisinin GET.wallet\'ı ile yolculuk başına $trip tutarına kadar ödeme yapabilirsiniz.';
+  }
+
+  @override
+  String kFamilyPayWithTripS(String host, String trip, String services) {
+    return '$services için $host kişisinin GET.wallet\'ı ile yolculuk başına $trip tutarına kadar ödeme yapabilirsiniz.';
+  }
+
+  @override
+  String kFamilyPayWithMonthTrip(
+    String host,
+    String month,
+    String trip,
+    String services,
+  ) {
+    return '$services için $host kişisinin GET.wallet\'ı ile ayda $month ve yolculuk başına $trip tutarına kadar ödeme yapabilirsiniz.';
+  }
+
+  @override
+  String kFamilyPayWithMonthTripS(
+    String host,
+    String month,
+    String trip,
+    String services,
+  ) {
+    return '$services için $host kişisinin GET.wallet\'ı ile ayda $month ve yolculuk başına $trip tutarına kadar ödeme yapabilirsiniz.';
+  }
+
+  @override
+  String kFamilyTermsNever(String host) {
+    return '$host konumunuzu görmez. $host ailenin ödediği yolculukları görür.';
+  }
+
+  @override
+  String kFamilyTermsRide(String host) {
+    return '$host, ailenin ödediği bir yolculuk sırasında konumunuzu ve bu yolculukları görür. Bu açıkken her zaman \"Aileyle paylaşılıyor\" etiketi görünür.';
+  }
+
+  @override
+  String kFamilyTermsAlways(String host) {
+    return '$host yolculuk sırasında konumunuzu görür, diğer zamanlarda ise yalnızca siz Aileyle paylaş\'ı açarsanız. Bu açıkken her zaman \"Aileyle paylaşılıyor\" etiketi görünür.';
+  }
+
+  @override
+  String kFamilyTermsPlus(String host) {
+    return '$host kişisinin GET.Plus üyeliği, $host üye olduğu sürece sizi de kapsar: üye fiyatları, öncelikli eşleşme ve ailenin her ay ücretsiz iptalleri.';
+  }
+
+  @override
+  String kFamilyTermsPlusS(String host) {
+    return '$host kişisinin GET.Plus üyeliği, $host üye olduğu sürece sizi de kapsar: üye fiyatları, öncelikli eşleşme ve ailenin her ay ücretsiz iptalleri.';
+  }
+
+  @override
+  String get kFamilyTermsVisibility =>
+      'Sizi kimin görebildiğini her zaman görebilirsiniz. Kimse siz bilmeden sizi izleyemez.';
+
+  @override
+  String get kFamilyTermsLeave =>
+      'İstediğiniz zaman ayrılabilirsiniz; paylaşım hemen durur.';
+
+  @override
+  String kFamilyPayLabel(String host) {
+    return 'Family · GET.wallet ($host)';
+  }
+
+  @override
+  String kFamilyPayLabelS(String host) {
+    return 'Family · GET.wallet ($host)';
+  }
+
+  @override
+  String get kFamilyHost => 'Family sahibi';
+
+  @override
+  String kFamilyLeftThisMonth(String amount) {
+    return 'Bu ay sizin için $amount kaldı';
+  }
+
+  @override
+  String get kFamilyNotAllowedService => 'Bu hizmet için izin verilmiyor';
+
+  @override
+  String kFamilyChildChip(String name) {
+    return '$name (çocuk)';
+  }
+
+  @override
+  String kFamilyViewerHost(String name, String what) {
+    return '$name (Family sahibi): $what.';
+  }
+
+  @override
+  String kFamilyViewer(String name, String what) {
+    return '$name: $what.';
+  }
+
+  @override
+  String get kFamilyLiveLocation => 'canlı konum';
+
+  @override
+  String get kFamilySafetyTeamSees =>
+      'GET.ride güvenlik ekibi: yalnızca bir bildirim veya SOS için açtığında; her bakış kaydedilir ve kaydı görmek isteyebilirsiniz.';
+
+  @override
+  String get kFamilyOnARide => 'Yolculukta';
+
+  @override
+  String kFamilyOnARideRoute(String route) {
+    return 'Yolculukta · $route';
+  }
+
+  @override
+  String kFamilyFromTo(String from, String to) {
+    return '$from – $to';
+  }
+
+  @override
+  String get kFamilySharingLocation => 'Konum paylaşılıyor';
+
+  @override
+  String kFamilyNear(String area) {
+    return '$area yakınında';
+  }
+
+  @override
+  String get kFamilyParent => 'Ebeveyn';
+
+  @override
+  String get kFamilyChild => 'Çocuk';
+
+  @override
+  String kFamilyChildIntro(String name, String bookedBy) {
+    return '$name, rezervasyonu yapan: $bookedBy. Binmeden önce fotoğrafı kontrol edin ve 4 haneli kodu sorun.';
+  }
+
+  @override
+  String kFamilyChildIntroAge(String name, String age, String bookedBy) {
+    return '$name, $age, rezervasyonu yapan: $bookedBy. Binmeden önce fotoğrafı kontrol edin ve 4 haneli kodu sorun.';
+  }
+
+  @override
+  String kFamilyChildIntroAdult(String name, String bookedBy) {
+    return '$name, rezervasyonu yapan: $bookedBy. Binmeden önce fotoğrafı kontrol edin ve 4 haneli kodu sorun (bir yetişkin eşlik ediyor).';
+  }
+
+  @override
+  String kFamilyChildIntroAgeAdult(String name, String age, String bookedBy) {
+    return '$name, $age, rezervasyonu yapan: $bookedBy. Binmeden önce fotoğrafı kontrol edin ve 4 haneli kodu sorun (bir yetişkin eşlik ediyor).';
+  }
+
+  @override
+  String get kFamilySignInAgain => 'Bunu yapmak için tekrar giriş yapın.';
+
+  @override
+  String get kFamilyDidntWork => 'Olmadı. Lütfen tekrar deneyin.';
+
+  @override
+  String get kFamilyErrNotMember =>
+      'Sizin için ödeme yapan bir ailede değilsiniz.';
+
+  @override
+  String get kFamilyErrOff => 'Family bölgenizde kullanılamıyor.';
+
+  @override
+  String get kFamilyErrModuleOff =>
+      'Family ödemesi bu hizmet için kullanılamıyor.';
+
+  @override
+  String get kFamilyErrServiceNotAllowed => 'Family bu hizmeti kapsamıyor.';
+
+  @override
+  String get kFamilyErrRideLimit =>
+      'Bu, tek yolculuk için Family limitini aşıyor.';
+
+  @override
+  String get kFamilyErrLimitReached =>
+      'Bu ayki Family limiti bunu karşılamıyor.';
+
+  @override
+  String get kFamilyErrNotHost =>
+      'Family üyeleri için yalnızca Family sahibi rezervasyon yapar.';
+
+  @override
+  String get kFamilyErrBookForOff =>
+      'Bu hizmette Family üyesi için rezervasyon yapılamıyor.';
+
+  @override
+  String get kFamilyErrChildNotAllowed =>
+      'Bu hizmette çocuklar için rezervasyon yapılamaz.';
+
+  @override
+  String get kFamilyErrChildTooYoung =>
+      'Bu çocuk bir yetişkinle birlikte yolculuk eder.';
+
+  @override
+  String get kFamilyErrChildrenOff =>
+      'Bölgenizde çocuklar için yolculuk yapılamıyor.';
+
+  @override
+  String get kFamilyErrOnlyForMember =>
+      'Family ödemesi yalnızca üyenin kendi yolculuğu içindir.';
+
+  @override
+  String get kFamilyErrWomenDriversOnly =>
+      'Bu bir çocuk yolculuğu: yalnızca kadın sürücüler alabilir.';
+
+  @override
+  String get kFamilyErrPickupCodeNeeded =>
+      'Yolculuğu başlatmak için çocuğun alış kodunu girin.';
+
+  @override
+  String get kFamilyErrFull => 'Family grubunuz dolu. Daha fazla üye isteyin.';
+
+  @override
+  String get kFamilyErrAlreadyInvited => 'Bu numara zaten Family grubunuzda.';
+
+  @override
+  String get kFamilyErrAlreadyMember =>
+      'Zaten bir Family grubundasınız. Önce ondan ayrılın.';
+
+  @override
+  String get kFamilyErrCantInvite => 'Bu numara davet edilemez.';
+
+  @override
+  String get kFamilyErrInviteGone => 'Bu davetin süresi doldu.';
+
+  @override
+  String get kFamilyErrMonthCap =>
+      'Bu aylık limit, bölgenizin izin verdiğinden yüksek.';
+
+  @override
+  String get kFamilyErrPerRideChoice =>
+      'Sunulan yolculuk başı limitlerden birini seçin.';
+
+  @override
+  String get kFamilyErrLocationNotAllowed =>
+      'Bölgeniz bu kadar konum paylaşımına izin vermiyor.';
+
+  @override
+  String get kFamilyErrBadPhone => 'Telefon numarasını girin.';
+
+  @override
+  String get kFamilyErrNameNeeded => 'Bir ad girin.';
+
+  @override
+  String get kFamilyErrChildAge =>
+      'Çocuk 18 yaşından küçük. Bir yetişkini telefonla davet edin.';
+
+  @override
+  String get kFamilyErrCapWanted => 'Şu ankinden daha fazla üye isteyin.';
+
+  @override
+  String get kFamilyErrReasonNeeded => 'Nedeni en az 10 karakterle yazın.';
+
+  @override
+  String get kFamilyErrCodeUsed => 'Çocuk zaten alındı.';
+
+  @override
+  String get kFamilyErrNotFamilyTrip => 'Bu yolculuğu Family ödemiyor.';
+
+  @override
+  String get kFamilyErrGone => 'Bu Family grubu artık yok.';
+
+  @override
+  String get kFamilyErrRequestGone => 'Bu talep zaten karara bağlandı.';
+
+  @override
+  String get kFamilyErrUnknownService => 'Hizmetleri listeden seçin.';
+
+  @override
+  String get kFamilyErrFixed => 'Yolculuğun kimin için olduğu değiştirilemez.';
+
+  @override
+  String get kFamilyErrBusiness => 'İş yolculuğunu Family değil, şirket öder.';
+
+  @override
+  String get kFamilyInvited => 'Davet edildi';
+
+  @override
+  String get kFamilyInviteExpired => 'Davetin süresi doldu';
+
+  @override
+  String get kFamilyInvitedToday => 'Davet edildi · bugün sona eriyor';
+
+  @override
+  String kFamilyInvitedDaysOne(String days) {
+    return 'Davet edildi · $days gün içinde sona eriyor';
+  }
+
+  @override
+  String kFamilyInvitedDaysMany(String days) {
+    return 'Davet edildi · $days gün içinde sona eriyor';
+  }
+
+  @override
+  String get kFamilyOnARideNow => 'Şu an yolculukta';
+
+  @override
+  String get kFamilyChildProfile =>
+      'Çocuk profili · yolculuklarını siz ayarlarsınız';
+
+  @override
+  String get kFamilyOnARideShared => 'Yolculukta · sizinle paylaşıldı';
+
+  @override
+  String kFamilySpentOfLimit(String spent, String limit) {
+    return 'Bu ay $limit limitin $spent kadarı';
+  }
+
+  @override
+  String get kFamilyReasonReport => 'Bir şikâyet';
+
+  @override
+  String get kFamilyReasonSos => 'Bir SOS';
+
+  @override
+  String get kFamilyReasonLegal => 'Yasal bir talep';
+
+  @override
+  String get kFamilyReasonSupport => 'Destek';
+
+  @override
+  String kFamilyYoureIn(String host) {
+    return '$host kişisinin Family grubundasınız';
+  }
+
+  @override
+  String kFamilyYoureInS(String host) {
+    return '$host kişisinin Family grubundasınız';
+  }
+
+  @override
+  String kFamilyJoined(String host) {
+    return '$host kişisinin Family grubuna katıldınız. İstediğiniz zaman ayrılabilirsiniz.';
+  }
+
+  @override
+  String kFamilyJoinedS(String host) {
+    return '$host kişisinin Family grubuna katıldınız. İstediğiniz zaman ayrılabilirsiniz.';
+  }
+
+  @override
+  String kFamilyOwnerGetWallet(String owner) {
+    return '$owner kişisinin GET wallet\'ı';
+  }
+
+  @override
+  String kFamilyOwnerGetWalletS(String owner) {
+    return '$owner kişisinin GET wallet\'ı';
+  }
+
+  @override
+  String get kModelsStatusOpen => 'Sürücü aranıyor';
+
+  @override
+  String get kModelsStatusAccepted => 'Sürücü yolda';
+
+  @override
+  String get kModelsStatusArrived => 'Sürücü geldi';
+
+  @override
+  String get kModelsStatusOnTrip => 'Yolculukta';
+
+  @override
+  String get kModelsStatusCompleted => 'Tamamlandı';
+
+  @override
+  String get kModelsStatusCancelled => 'İptal edildi';
+
+  @override
+  String get kModelsStatusExpired => 'Sürücü bulunamadı';
+
+  @override
+  String get kModelsPassenger => 'Yolcu';
+
+  @override
+  String get kModelsNewDropOff => 'yeni bırakış noktası';
+
+  @override
+  String get kModelsSupport => 'Destek';
+
+  @override
+  String get kDispatchRepositoryCantGiveRole => 'Bu rolü veremezsiniz.';
+
+  @override
+  String get kDispatchRepositoryAlreadyAdmin => 'Orada zaten durak yöneticisi.';
+
+  @override
+  String get kDispatchRepositorySelf =>
+      'Kendinizi personel olarak ekleyemezsiniz.';
+
+  @override
+  String get kDispatchRepositoryCheckNamePhone =>
+      'Adı ve telefon numarasını kontrol edin.';
+
+  @override
+  String kDispatchRepositoryCouldntCreateId(String code) {
+    return 'Kimlik oluşturulamadı ($code). Tekrar deneyin.';
+  }
+
+  @override
+  String get kDispatchRepositoryNoGateway =>
+      'Dağıtım için ödeme sistemi ayarlanmamış: ödemeyi tezgâhta alın.';
+
+  @override
+  String get kDispatchRepositoryFareUnknown =>
+      'Bağlantı, ücret belli olunca oluşturulur.';
+
+  @override
+  String get kDispatchRepositoryAlreadyPaid => 'Bu sipariş zaten ödendi.';
+
+  @override
+  String get kDispatchRepositoryOrderClosed => 'Bu sipariş kapatıldı.';
+
+  @override
+  String get kDispatchRepositoryGatewayNeedsForm =>
+      'Bu ödeme sistemi bağlantı gönderemiyor. Dağıtım ödeme bağlantıları için başka birini seçin.';
+
+  @override
+  String get kDispatchRepositoryNotAuthorized =>
+      'Ödeme bağlantısını yalnızca bu durağın çalışanları gönderebilir.';
+
+  @override
+  String get kDispatchRepositoryLinkFailed =>
+      'Ödeme bağlantısı oluşturulamadı. Tekrar deneyin.';
+
+  @override
+  String get kApproverInboxRepositoryRegistrationDate => 'Tescil tarihi';
+
+  @override
+  String get kApproverInboxRepositoryStartDate => 'Başlangıç tarihi';
+
+  @override
+  String get kApproverInboxRepositoryUser => 'Kullanıcı';
+
+  @override
+  String get kApproverInboxRepositoryDocument => 'Belge';
+
+  @override
+  String get kApproverInboxRepositoryFront => 'Ön';
+
+  @override
+  String get kApproverInboxRepositoryBack => 'Arka';
+
+  @override
+  String get kApproverInboxRepositoryLeft => 'Sol';
+
+  @override
+  String get kApproverInboxRepositoryRight => 'Sağ';
+
+  @override
+  String get kConnectionCheckTooSlow =>
+      'GET.ride çok geç yanıt verdi. Birazdan tekrar deneyin.';
+
+  @override
+  String get kConnectionCheckServerError =>
+      'GET.ride bir hatayla yanıt verdi. Birazdan tekrar deneyin.';
+
+  @override
+  String get kConnectionCheckUnreachable =>
+      'GET.ride\'a ulaşılamadı. Bağlantınızı kontrol edip tekrar deneyin.';
+
+  @override
+  String get kDocCapturedAtUpload => 'Yükleme sırasında';
+
+  @override
+  String get kDocCapturedTypedByPartner => 'İş ortağı tarafından yazıldı';
+
+  @override
+  String get kDocCapturedServerReading => 'Sunucu okuması';
+
+  @override
+  String get kDocCapturedYourScan => 'Sizin taramanız';
+
+  @override
+  String kDocCapturedSummary(String captured, String required) {
+    return '$required zorunlu alanın $captured tanesi alındı';
+  }
+
+  @override
+  String kDocCapturedMismatches(String count) {
+    return '$count eşleşmiyor';
+  }
+
+  @override
+  String kDocCapturedToCheck(String count) {
+    return '$count kontrol edilecek';
+  }
+
+  @override
+  String get kDocCapturedNotReadYet => 'Sunucuda henüz okunmadı.';
+
+  @override
+  String kDocCapturedLastReadBy(String engine) {
+    return 'Sunucuda en son okuyan: $engine';
+  }
+
+  @override
+  String get kDocCapturedTheServer => 'sunucu';
+
+  @override
+  String get kProfileIdentityInvalidEmail => 'Geçerli bir e-posta adresi girin';
+
+  @override
+  String get kProfileIdentityIdLetters =>
+      'Kimliğinizde yazdığı gibi harf ve rakam kullanın';
+
+  @override
+  String get kProfileIdentityIdTooShort =>
+      'Pasaport veya kimlik numarası için çok kısa';
+
+  @override
+  String get kProfileIdentityIdTooLong =>
+      'Pasaport veya kimlik numarası için çok uzun';
+
+  @override
+  String get kOptionChargeNoCharge => 'Ücretsiz';
+
+  @override
+  String kOptionChargePercentOfFare(String percent) {
+    return 'Ücretin %$percent\'i';
+  }
+
+  @override
+  String get kTripHistoryAll => 'Tümü';
+
+  @override
+  String get kTripHistoryOngoing => 'Devam eden';
+
+  @override
+  String get kTripHistoryCompleted => 'Tamamlanan';
+
+  @override
+  String get kTripHistoryCancelled => 'İptal edilen';
+
+  @override
+  String get kIdAutoCheckSelfieMatches =>
+      'Selfie\'niz kimlik fotoğrafınızla eşleşiyor';
+
+  @override
+  String get kIdAutoCheckComparing =>
+      'Selfie\'niz kimlik fotoğrafınızla karşılaştırılıyor';
+
+  @override
+  String get kIdAutoCheckWeakMatch =>
+      'Selfie\'niz kimlik fotoğrafınızla yeterince eşleşmedi';
+
+  @override
+  String get kIdAutoCheckNoMatch =>
+      'Selfie\'niz kimlik fotoğrafınızla eşleştirilemedi';
+
+  @override
+  String get kIdAutoCheckIdMatches => 'Kimlik numarası kartınızla eşleşiyor';
+
+  @override
+  String get kIdAutoCheckIdUnreadable => 'Kimliğiniz net okunamadı';
+
+  @override
+  String get kIdAutoCheckIdMismatch =>
+      'Yazdığınız kimlik numarası kartınızla eşleşmiyor';
+
+  @override
+  String get kIdAutoCheckLivePassed => 'Canlı selfie (göz kırpma) geçti';
+
+  @override
+  String get kIdAutoCheckTakeLiveSelfie =>
+      'Profilinizde canlı selfie (göz kırpma) çekin';
+
+  @override
+  String get kIdAutoCheckVerified => 'Doğrulandınız';
+
+  @override
+  String get kIdAutoCheckTeamWillCheck =>
+      'Teşekkürler. Ekibimiz kimliğinizi kısa süre içinde kontrol edecek.';
+
+  @override
+  String get kHelpAnswerUnknown =>
+      'Üzgünüm, bunun cevabını henüz bilmiyorum. Destek ekibimiz sohbette yardımcı olabilir.';
+
+  @override
+  String get kHelpAnswerNoted =>
+      'Bir cevap ekleyebilmemiz için sorunuzu ilettim.';
+
+  @override
+  String get kHelpAnswerSuggestions => 'Yardımcı olabilecek birkaç şey buldum:';
+
+  @override
+  String get kHelpAnswerTentative => 'Bu yardımcı olabilir:';
+
+  @override
+  String get kRideRatingPoor => 'Kötü';
+
+  @override
+  String get kRideRatingFair => 'Orta';
+
+  @override
+  String get kRideRatingGood => 'İyi';
+
+  @override
+  String get kRideRatingVeryGood => 'Çok iyi';
+
+  @override
+  String get kRideRatingExcellent => 'Mükemmel';
+
+  @override
+  String get kRideRatingTapStar => 'Puanlamak için bir yıldıza dokunun';
+
+  @override
+  String get kRideRatingWhatWentWrong => 'Ne kötü gitti?';
+
+  @override
+  String get kRideRatingWhatWentWell => 'Ne iyi gitti?';
+
+  @override
+  String get kRideRatingNotRated => 'Puanlanmadı.';
+
+  @override
+  String get kRideRatingRatedOne => '1 yıldız verdiniz.';
+
+  @override
+  String kRideRatingRatedMany(String stars) {
+    return '$stars yıldız verdiniz.';
+  }
+
+  @override
+  String get kRideRatingTooLate => 'Bu yolculuğu puanlamak için çok geç.';
+
+  @override
+  String get kRideRatingNotFinished =>
+      'Yolculuk bittikten sonra puanlayabilirsiniz.';
+
+  @override
+  String get kRideRatingChooseStars => '1 ile 5 arasında yıldız seçin.';
+
+  @override
+  String get kRideRatingOnlyPassenger =>
+      'Bu yolculuğu yalnızca yolcu puanlayabilir.';
+
+  @override
+  String get kRideRatingSaveFailed =>
+      'Puanınız kaydedilemedi. Bağlantınızı kontrol edip tekrar deneyin.';
+
+  @override
+  String get kSmsCodeExpired =>
+      'Bu kodun süresi doldu. Yeni bir kod için anahtar kelimeyi tekrar gönderin.';
+
+  @override
+  String get kSmsCodeAlreadyUsed =>
+      'Bu kod zaten kullanıldı. Yeni bir kod için anahtar kelimeyi tekrar gönderin.';
+
+  @override
+  String get kSmsCodeTooManyWrong =>
+      'Çok fazla yanlış kod. Yeni bir kod için anahtar kelimeyi tekrar gönderin.';
+
+  @override
+  String get kSmsCodeNotFound =>
+      'Bu numaraya kod gönderilmedi. Önce bu telefondan anahtar kelimeyi gönderin.';
+
+  @override
+  String get kSmsCodeWrongOneLeft => 'Kod yanlış. 1 deneme hakkı kaldı.';
+
+  @override
+  String kSmsCodeWrongTriesLeft(String count) {
+    return 'Kod yanlış. $count deneme hakkı kaldı.';
+  }
+
+  @override
+  String get kSmsCodeWrong => 'Kod yanlış.';
+
+  @override
+  String get kSmsCodeLockedMinute =>
+      'Çok fazla deneme. Bir dakika sonra tekrar deneyin veya “PIN\'i mi unuttunuz? SMS ile doğrulayın” seçeneğini kullanın.';
+
+  @override
+  String kSmsCodeLockedMinutes(String minutes) {
+    return 'Çok fazla deneme. $minutes dakika sonra tekrar deneyin veya “PIN\'i mi unuttunuz? SMS ile doğrulayın” seçeneğini kullanın.';
+  }
+
+  @override
+  String get kSmsCodeOff =>
+      'Kod için SMS gönderme şu an kapalı. Bunun yerine SMS kodunu kullanın.';
+
+  @override
+  String get kSmsCodeNeedsOtp =>
+      'Bu hesap için size SMS ile gönderdiğimiz bir kod gerekiyor. “PIN\'i mi unuttunuz? SMS ile doğrulayın” seçeneğini kullanın.';
+
+  @override
+  String get kSmsCodeEnterCode => 'SMS\'teki kodu girin.';
+
+  @override
+  String get kSmsCodeCheckFailed =>
+      'Kod şu an kontrol edilemedi. Tekrar deneyin veya size gönderdiğimiz SMS kodunu kullanın.';
+
+  @override
+  String kMeterTripStillToDeclare(String items) {
+    return 'Henüz bildirilecek: $items';
+  }
+
+  @override
+  String get kMeterTripPassengers => 'yolcular';
+
+  @override
+  String get kMeterTripLuggage => 'bagaj';
+
+  @override
+  String get kMeterTripAirport => 'havalimanı';
+
+  @override
+  String get kPlaceFeesPickup => 'alış';
+
+  @override
+  String get kPlaceFeesDropOff => 'bırakış';
+
+  @override
+  String get kPlaceFeesStop => 'durak';
+
+  @override
+  String get kEvWizardChooseModel => 'Model seçin';
+
+  @override
+  String get kEvWizardSpecification => 'Özellikler';
+
+  @override
+  String get kEvWizardOrderFee => 'Sipariş ücreti';
+
+  @override
+  String get kEvWizardOwnership => 'Sahiplik';
+
+  @override
+  String get kEvWizardLicencePlate => 'Plaka';
+
+  @override
+  String get kEvWizardFinancing => 'Finansman';
+
+  @override
+  String get kEvWizardDeliveryAdvisor => 'Teslimat danışmanı';
+
+  @override
+  String get kEvWizardScheduleDelivery => 'Teslimatı planla';
+
+  @override
+  String get kEvWizardDeliveryChecklist => 'Teslimat kontrol listesi';
+
+  @override
+  String get kEvWizardCash => 'Nakit';
+
+  @override
+  String get kEvWizardHirePurchase => 'Taksitli satış';
+
+  @override
+  String get kEvWizardLeasing => 'Finansal kiralama';
+
+  @override
+  String get kEvWizardRental => 'Kiralama';
+
+  @override
+  String get kEvWizardFullBalance => 'Tam ödeme';
+
+  @override
+  String kEvWizardFillIn(String fields) {
+    return 'Lütfen şunları doldurun: $fields.';
+  }
+
+  @override
+  String get kEvWizardFullName => 'ad soyad';
+
+  @override
+  String get kEvWizardIdNumber => 'kimlik numarası';
+
+  @override
+  String get kEvWizardAddress => 'adres';
+
+  @override
+  String get kEvWizardRelationship => 'yakınlık';
+
+  @override
+  String get kEvWizardCompanyName => 'şirket adı';
+
+  @override
+  String get kEvWizardRegistrationNumber => 'sicil numarası';
+
+  @override
+  String get kEvWizardCompanyAddress => 'şirket adresi';
+
+  @override
+  String get kEvWizardCashBalance => 'Nakit bakiye';
+
+  @override
+  String get kEvWizardLeasingAddon => 'Leasing eki';
+
+  @override
+  String get kPartnerOnboardingVerifyIdentity => 'Kimliğinizi doğrulayın';
+
+  @override
+  String get kPartnerOnboardingProfilePhoto => 'Profil fotoğrafı';
+
+  @override
+  String get kPartnerOnboardingServiceArea => 'Hizmet bölgesi';
+
+  @override
+  String get kPartnerOnboardingPartnerType => 'Partner Service türü';
+
+  @override
+  String get kPartnerOnboardingNationalId => 'Ulusal kimlik';
+
+  @override
+  String get kPartnerOnboardingCheckDetails => 'Bilgilerinizi kontrol edin';
+
+  @override
+  String get kPartnerOnboardingYourCompany => 'Şirketiniz';
+
+  @override
+  String get kPartnerOnboardingDriverPermit => 'Sürücü izni';
+
+  @override
+  String get kPartnerOnboardingRegisterVehicle => 'Aracı kaydet';
+
+  @override
+  String get kPartnerOnboardingVehicleDocuments => 'Araç belgeleri';
+
+  @override
+  String get kPartnerOnboardingServiceDocuments => 'Hizmet belgeleri';
+
+  @override
+  String get kPartnerOnboardingPendingApproval => 'Yönetici onayı bekleniyor';
+
+  @override
+  String get kPartnerOnboardingTypesLocked =>
+      'Hesabınız onaylandığı için Partner Service türleriniz burada değiştirilemez. Tür eklemek veya değiştirmek için destekle iletişime geçin: önce bir yönetici inceler.';
+
+  @override
+  String kPartnerOnboardingRequiredFor(String type) {
+    return '$type için gerekli';
+  }
+
+  @override
+  String kPartnerOnboardingRequiredForIn(String type, String region) {
+    return '$region bölgesinde $type için gerekli';
+  }
+
+  @override
+  String kRideAssistanceMore(String names, String count) {
+    return '$names +$count tane daha';
+  }
+
+  @override
+  String get kRideAssistancePickOne => 'En az birini seçin.';
+
+  @override
+  String kRideAssistanceChooseOption(String names) {
+    return '$names için bir seçenek seçin.';
+  }
+
+  @override
+  String get kRegistrationRulesThisService => 'Bu hizmet';
+
+  @override
+  String get kRegistrationRulesYourArea => 'bölgeniz';
+
+  @override
+  String get kRegistrationRulesMalaysianCitizens => 'Malezya vatandaşları';
+
+  @override
+  String kRegistrationRulesCitizensOf(String country) {
+    return '$country vatandaşları';
+  }
+
+  @override
+  String kRegistrationRulesIdPassport(String number) {
+    return 'Kimliğiniz bir pasaport$number.';
+  }
+
+  @override
+  String kRegistrationRulesIdMypr(String number) {
+    return 'Kimliğiniz bir MyPR$number: daimi oturum sahipleri vatandaş değildir.';
+  }
+
+  @override
+  String kRegistrationRulesIdLicence(String number) {
+    return 'Kimliğiniz bir sürücü belgesi$number: sürücü belgesi vatandaşlığı göstermez.';
+  }
+
+  @override
+  String get kRegistrationRulesIdNotCitizen =>
+      'Kimliğiniz vatandaş olmadığınızı gösteriyor.';
+
+  @override
+  String get kRegistrationRulesAddIdFirst => 'Önce ulusal kimliğinizi ekleyin.';
+
+  @override
+  String kRegistrationRulesForCitizensTitle(String type, String citizens) {
+    return '$type, $citizens içindir';
+  }
+
+  @override
+  String kRegistrationRulesMyKadOnlyBody(
+    String type,
+    String place,
+    String idSays,
+  ) {
+    return '$place bölgesinde $type yalnızca MyKad sahibi iş ortaklarını kabul eder. $idSays Başka bir Partner Service türü seçin veya MyKad ile kaydolun.';
+  }
+
+  @override
+  String kRegistrationRulesCitizensOnlyBody(
+    String type,
+    String place,
+    String idSays,
+  ) {
+    return '$place bölgesinde $type yalnızca vatandaşları kabul eder. $idSays Başka bir Partner Service türü seçin veya vatandaşlık kimliğiyle kaydolun.';
+  }
+
+  @override
+  String get kRegistrationRulesServerNote =>
+      'Sunucu tarafından geri gönderildi, bu yüzden tüm uygulama sürümleri için geçerli. Yanıtlarınız saklandı.';
+
+  @override
+  String get kRegistrationRulesChangeType => 'Türü değiştir';
+
+  @override
+  String get kRegistrationRulesRetakeSelfieTitle =>
+      'Selfie\'nizi yeniden çekin';
+
+  @override
+  String kRegistrationRulesLiveSelfieBody(String type, String place) {
+    return '$place bölgesinde $type için canlılık kontrolüyle çekilmiş bir selfie gerekir (iki hareket, ardından düz bir fotoğraf). Profil fotoğrafınızı yeniden çekip tekrar gönderin.';
+  }
+
+  @override
+  String get kRegistrationRulesRetakeSelfie => 'Selfie\'yi yeniden çek';
+
+  @override
+  String get kRegistrationRulesCompanyNumber => 'şirket numarası';
+
+  @override
+  String get kRegistrationRulesRegistrationDocument => 'sicil belgesi';
+
+  @override
+  String get kRegistrationRulesAddCompanyTitle => 'Şirket sicilinizi ekleyin';
+
+  @override
+  String kRegistrationRulesCompanyBodySsm(String type, String place) {
+    return '$place bölgesinde $type için şirket numarası ve sicil belgesi (SSM) gerekir. Bunları ekleyip tekrar gönderin.';
+  }
+
+  @override
+  String kRegistrationRulesCompanyBody(String type, String place) {
+    return '$place bölgesinde $type için şirket numarası ve sicil belgesi gerekir. Bunları ekleyip tekrar gönderin.';
+  }
+
+  @override
+  String kRegistrationRulesMissing(String items) {
+    return 'Eksik: $items.';
+  }
+
+  @override
+  String get kRegistrationRulesAddCompany => 'Şirket ekle';
+
+  @override
+  String get kRegistrationRulesDriverPermitLower => 'sürücü izni';
+
+  @override
+  String get kRegistrationRulesUploadPermitTitle => 'Sürücü izninizi yükleyin';
+
+  @override
+  String kRegistrationRulesUploadPermitTitleNamed(String permit) {
+    return 'Sürücü izninizi yükleyin ($permit)';
+  }
+
+  @override
+  String kRegistrationRulesPermitExpiredOn(String permit, String date) {
+    return '$permit belgenizin süresi $date tarihinde doldu: süresi dolmuş izin eksik sayılır. Yenisini son kullanma tarihi görünecek şekilde yükleyip tekrar gönderin.';
+  }
+
+  @override
+  String kRegistrationRulesPermitExpired(String permit) {
+    return '$permit belgenizin süresi doldu: süresi dolmuş izin eksik sayılır. Yenisini son kullanma tarihi görünecek şekilde yükleyip tekrar gönderin.';
+  }
+
+  @override
+  String kRegistrationRulesPermitNoExpiry(String permit) {
+    return '$permit belgenizin son kullanma tarihini kartta yazdığı gibi girip tekrar gönderin.';
+  }
+
+  @override
+  String kRegistrationRulesPermitNeeded(
+    String type,
+    String place,
+    String permit,
+  ) {
+    return '$place bölgesinde $type için $permit gerekir. Ön yüzünün fotoğrafını son kullanma tarihi görünecek şekilde yükleyip tekrar gönderin.';
+  }
+
+  @override
+  String get kRegistrationRulesSignUpSaved =>
+      'Kaydınızın geri kalanı saklandı.';
+
+  @override
+  String get kRegistrationRulesUpload => 'Yükle';
+
+  @override
+  String get kRegistrationRulesStateDone => 'Tamam';
+
+  @override
+  String get kRegistrationRulesStateNeeded => 'Gerekli';
+
+  @override
+  String get kRegistrationRulesStateLater => 'Sonra';
+
+  @override
+  String get kRegistrationRulesStateNotNeeded => 'Gerekli değil';
+
+  @override
+  String get kRegistrationRulesCitizensOnly => 'Yalnızca vatandaşlar';
+
+  @override
+  String get kRegistrationRulesNotNeededForTypes =>
+      'Bu türler için gerekli değil';
+
+  @override
+  String get kRegistrationRulesYourId => 'kimliğiniz';
+
+  @override
+  String kRegistrationRulesNotCitizenId(String types, String id) {
+    return '$types: $id bir vatandaşlık kimliği değil';
+  }
+
+  @override
+  String get kRegistrationRulesId => 'Kimlik';
+
+  @override
+  String get kRegistrationRulesLiveSelfie => 'Canlı selfie';
+
+  @override
+  String kRegistrationRulesSelfieTaken(String types) {
+    return '$types: canlılık kontrolüyle çekildi';
+  }
+
+  @override
+  String kRegistrationRulesSelfieRetake(String types) {
+    return '$types: selfie\'nizi canlılık kontrolüyle yeniden çekin';
+  }
+
+  @override
+  String get kRegistrationRulesCompanyRegistration => 'Şirket sicili';
+
+  @override
+  String kRegistrationRulesAddThe(String types, String items) {
+    return '$types: $items ekleyin';
+  }
+
+  @override
+  String kRegistrationRulesAnd(String first, String second) {
+    return '$first ve $second';
+  }
+
+  @override
+  String get kRegistrationRulesDriverPermit => 'Sürücü izni';
+
+  @override
+  String kRegistrationRulesDriverPermitNamed(String permit) {
+    return 'Sürücü izni ($permit)';
+  }
+
+  @override
+  String kRegistrationRulesUploadNamed(String type, String permit) {
+    return '$type: $permit yükleyin';
+  }
+
+  @override
+  String get kRegistrationRulesPermitExpiry =>
+      'Sürücü izni son kullanma tarihi';
+
+  @override
+  String get kRegistrationRulesTypeExpiry => 'Son kullanma tarihini girin';
+
+  @override
+  String kRegistrationRulesExpiredUploadNew(String date) {
+    return '$date tarihinde süresi doldu: yenisini yükleyin';
+  }
+
+  @override
+  String kRegistrationRulesValidUntil(String date) {
+    return '$date tarihine kadar geçerli';
+  }
+
+  @override
+  String get kRegistrationRulesVehiclePermit => 'Araç izni';
+
+  @override
+  String kRegistrationRulesVehiclePermitNamed(String permit) {
+    return 'Araç izni ($permit)';
+  }
+
+  @override
+  String kRegistrationRulesAlso(String type, String others) {
+    return '$type, ayrıca $others';
+  }
+
+  @override
+  String kRegistrationRulesPausedUntilUploaded(String types) {
+    return '$types: yüklenene kadar durduruldu';
+  }
+
+  @override
+  String get kRegistrationRulesVehicleAge => 'Araç yaşı';
+
+  @override
+  String get kRegistrationRulesNoAgeLimit => 'Bu türler için yaş sınırı yok';
+
+  @override
+  String get kRegistrationRulesRegisterVehicleFirst =>
+      'Önce aracınızı kaydedin';
+
+  @override
+  String kRegistrationRulesYearsFor(String years, String service) {
+    return '$service için $years yıl';
+  }
+
+  @override
+  String kRegistrationRulesOverPaused(String vehicle, String limits) {
+    return '$vehicle: $limits sınırını aşıyor: durduruldu';
+  }
+
+  @override
+  String kRegistrationRulesCovers(String by, String service) {
+    return ' ($by, $service hizmetini kapsar)';
+  }
+
+  @override
+  String kRegistrationRulesWithin(String vehicle, String years, String covers) {
+    return '$vehicle: $years yıl içinde$covers';
+  }
+
+  @override
+  String kRegistrationRulesLead(String names) {
+    return '$names seçtiniz. Gönderdiğinizde sunucunun kontrol ettiği kurallar bunlar.';
+  }
+
+  @override
+  String kRegistrationRulesIn(String names, String countries) {
+    return '$countries içinde $names';
+  }
+
+  @override
+  String get kUserGuideSectionGettingStarted => 'Başlarken';
+
+  @override
+  String get kUserGuideSigningInTitle => 'Giriş yapma';
+
+  @override
+  String get kUserGuideSigningInBody =>
+      'Cep telefonu numaranızı girin. Hesabınız varsa 6 haneli PIN\'inizle giriş yapın; yoksa SMS ile tek kullanımlık bir kod göndeririz ve bir PIN seçersiniz. 5 yanlış PIN\'den sonra giriş 15 dakika kilitlenir.';
+
+  @override
+  String get kUserGuideForgotYourPINTitle => 'PIN\'inizi unuttuysanız';
+
+  @override
+  String get kUserGuideForgotYourPINBody =>
+      'PIN ekranında bunun yerine SMS ile doğrulamayı seçin, ardından yeni bir PIN belirleyin.';
+
+  @override
+  String get kUserGuideTheTabsTitle => 'Sekmeler';
+
+  @override
+  String get kUserGuideTheTabsBody =>
+      'Yolculuk ile yolculuk ayırtırsınız, Yolculuklar geçmişinizi listeler, Cüzdan bakiyelerinizi tutar, Sürüş iş ortakları içindir, Hesap ise profilinizi, güvenliğinizi ve ayarlarınızı içerir.';
+
+  @override
+  String get kUserGuideSectionRiding => 'Yolculuk yapma';
+
+  @override
+  String get kUserGuideBookingARideTitle => 'Yolculuk ayırtma';
+
+  @override
+  String get kUserGuideBookingARideBody =>
+      'Yolculuk\'ta alış noktasını (varsayılan olarak mevcut konumunuz) ve gideceğiniz yeri belirleyin. Bir yer arayın, son varış noktalarınızdan birini seçin veya haritadan seçin. Bir hizmet, nakit veya cüzdan seçin, isterseniz sürücüye bir not ekleyin ve rezervasyon yapın.';
+
+  @override
+  String get kUserGuideFaresTitle => 'Ücretler';
+
+  @override
+  String get kUserGuideFaresBody =>
+      'Ücret, rotaya ve mümkünse canlı trafiğe göre tahmin edilir. Tahmini geçiş ücretleri ayrı gösterilir ve ücrete dahil değildir.';
+
+  @override
+  String get kUserGuideOffersFromDriversTitle => 'Sürücülerden teklifler';
+
+  @override
+  String get kUserGuideOffersFromDriversBody =>
+      'Tekliflere izin verilen yerlerde sürücü farklı bir fiyat önerebilir. Kabul edin, reddedin veya daha hızlı sürücü bulmak için kendi ücretinizi artırın.';
+
+  @override
+  String get kUserGuideDuringTheTripTitle => 'Yolculuk sırasında';
+
+  @override
+  String get kUserGuideDuringTheTripBody =>
+      'Yolculuk ekranında sürücünüz, aracı ve haritadaki konumu görünür. Sürücü geldiğinde yolculuk kodunuzu söyleyin. 999\'u aramak veya acil durum kişilerinizi konumunuzla uyarmak için SOS · Acil Durum\'u kullanın.';
+
+  @override
+  String get kUserGuideCancellingTitle => 'İptal etme';
+
+  @override
+  String get kUserGuideCancellingBody =>
+      'Bir sürücü kabul edene kadar hemen iptal edebilirsiniz. Sonrasında iptal için sürücünün onayı istenir.';
+
+  @override
+  String get kUserGuideRewardsTitle => 'Ödüller';
+
+  @override
+  String get kUserGuideRewardsBody =>
+      'Tamamlanan yolculuklar GET.coin kazandırabilir. Yolculuk ekranından veya fişten alın.';
+
+  @override
+  String get kUserGuideSectionTrips => 'Yolculuklar';
+
+  @override
+  String get kUserGuideHistoryAndReceiptsTitle => 'Geçmiş ve fişler';
+
+  @override
+  String get kUserGuideHistoryAndReceiptsBody =>
+      'Yolculuklar, ayırttığınız veya sürdüğünüz her yolculuğu listeler. Fişini görmek için birini açın; fişi paylaşabilir veya yazdırabilirsiniz.';
+
+  @override
+  String get kUserGuideSectionWallet => 'Cüzdan';
+
+  @override
+  String get kUserGuideYourBalancesTitle => 'Bakiyeleriniz';
+
+  @override
+  String get kUserGuideYourBalancesBody =>
+      'GET.wallet ana bakiyenizdir. GET.credit iş ortağı komisyonlarını ve uygulama içi hizmetleri öder, GET.wallet\'tan yüklenir. GET.coin, kullanabileceğiniz, takas edebileceğiniz veya gönderebileceğiniz bir ödül coinidir.';
+
+  @override
+  String get kUserGuidePayingAndReceivingTitle => 'Ödeme ve alma';
+
+  @override
+  String get kUserGuidePayingAndReceivingBody =>
+      'GET.wallet\'tan ödemek için bir satıcının veya arkadaşınızın QR\'ını tarayın. Para veya coin almak için kendi QR\'ınızı gösterin.';
+
+  @override
+  String get kUserGuideSendingGETCoinTitle => 'GET.coin gönderme';
+
+  @override
+  String get kUserGuideSendingGETCoinBody =>
+      'Coinleri hesap kimliği veya telefon numarasıyla gönderin. Alıcının kabul etmek için 15 dakikası var; kabul edene kadar hiçbir şey aktarılmaz.';
+
+  @override
+  String get kUserGuideAddingFundsTitle => 'Para ekleme';
+
+  @override
+  String get kUserGuideAddingFundsBody =>
+      'Uygulama içi bakiye yükleme henüz yok. GET.wallet\'a para eklemek için destekle iletişime geçin.';
+
+  @override
+  String get kUserGuideSectionDriving => 'Sürüş';
+
+  @override
+  String get kUserGuideBecomingAPartnerTitle => 'İş ortağı olma';
+
+  @override
+  String get kUserGuideBecomingAPartnerBody =>
+      'Sürüş\'te Başlayın\'a dokunun ve bilgilerinizi, belgelerinizi ve aracınızı ekleyin. Bir yönetici hesabınızı onayladıktan sonra iş alabilirsiniz.';
+
+  @override
+  String get kUserGuideTakingRequestsTitle => 'Talep alma';
+
+  @override
+  String get kUserGuideTakingRequestsBody =>
+      'Açık talepleri en yakından başlayarak görmek için çevrimiçi olun. Birini kabul edin veya yolcu izin veriyorsa kendi fiyatınızı teklif edin. Otomatik kabul yeni talepleri sizin için alır.';
+
+  @override
+  String get kUserGuideDestinationModeTitle => 'Varış noktası modu';
+
+  @override
+  String get kUserGuideDestinationModeBody =>
+      'Gittiğiniz yeri belirleyip açın: sizi en az 2 km yaklaştıran yolculuklar önce listelenir ve otomatik kabul yalnızca bunları alır.';
+
+  @override
+  String get kUserGuideOnATripTitle => 'Yolculuktayken';
+
+  @override
+  String get kUserGuideOnATripBody =>
+      'Yol tarifi, seçtiğiniz navigasyon uygulamasını açar (Ayarlar > Navigasyon uygulaması). Geldiğinizi işaretleyin, yolcunun yolculuk kodunu kontrol edin, yolculuğu başlatıp tamamlayın. Yolculuk tamamlanınca komisyon GET.credit\'ten alınır.';
+
+  @override
+  String get kUserGuideSharedVehiclesTitle => 'Paylaşılan araçlar';
+
+  @override
+  String get kUserGuideSharedVehiclesBody =>
+      'Başka sürücülerle paylaşılan bir aracı sürüyorsanız, Sürüş\'te seçin ve sonraki sürücü kullanabilsin diye bitirince teslim edin.';
+
+  @override
+  String get kUserGuideSectionTEKSIMeter => 'TEKSI taksimetresi';
+
+  @override
+  String get kUserGuideMeterDigitalTitle => 'Meter Digital';
+
+  @override
+  String get kUserGuideMeterDigitalBody =>
+      'TEKSI sürücüleri sokaktan alınan yolcuları uygulama içi taksimetreyle ücretlendirir. Bağlıysa aracın OBD-II okuyucusunu kullanır, tarife izin veriyorsa GPS\'e geçer.';
+
+  @override
+  String get kUserGuideEndingAHireTitle => 'Kiralamayı bitirme';
+
+  @override
+  String get kUserGuideEndingAHireBody =>
+      'BİTİR taksimetreyi durdurur. Ardından yolcuları, bagajı, geçiş ücretlerini ve havalimanı olup olmadığını kaydedin, fişi yazdırın veya paylaşın.';
+
+  @override
+  String get kUserGuideReadersAndPrintersTitle => 'Okuyucular ve yazıcılar';
+
+  @override
+  String get kUserGuideReadersAndPrintersBody =>
+      'Taksimetrenin düğmelerinden bir Wi-Fi veya Bluetooth OBD-II okuyucu ve termal fiş yazıcısı ekleyin. Araç bilgileri, okuyucunun araç hakkında neler söyleyebildiğini gösterir.';
+
+  @override
+  String get kUserGuideSectionSafety => 'Güvenlik';
+
+  @override
+  String get kUserGuideEmergencyContactsAndSOSTitle =>
+      'Acil durum kişileri ve SOS';
+
+  @override
+  String get kUserGuideEmergencyContactsAndSOSBody =>
+      'En fazla 5 güvenilir kişi ekleyin. Acil SOS, hepsine bulunduğunuz yerin harita bağlantısını içeren bir mesaj açar.';
+
+  @override
+  String get kUserGuideVoiceProtectionTitle => 'VoiceProtection';
+
+  @override
+  String get kUserGuideVoiceProtectionBody =>
+      'Açıkken, yolculuk başladığında ses kaydı telefonunuza alınır ve orada 24 saat saklanır. Yalnızca yolculuk bildirilirse ve bir temsilci isterse ekibimize gönderilir. Kayıt sürerken yolcunuz yolculuk ekranında bir uyarı görür.';
+
+  @override
+  String get kUserGuideSectionAccountAndSettings => 'Hesap ve ayarlar';
+
+  @override
+  String get kUserGuideProfileTitle => 'Profil';
+
+  @override
+  String get kUserGuideProfileBody =>
+      'Adınızı, fotoğrafınızı ve bilgilerinizi Hesap\'tan düzenleyin. Telefon numaranızı veya PIN\'inizi Ayarlar\'dan değiştirin.';
+
+  @override
+  String get kUserGuideInviteFriendsTitle => 'Arkadaşlarını davet et';
+
+  @override
+  String get kUserGuideInviteFriendsBody =>
+      'Davet kodunuzu paylaşın. Bu kodla yeni hesap açan bir arkadaşınız ikiniz için de GET.coin kazandırır.';
+
+  @override
+  String get kUserGuideAppearanceTitle => 'Görünüm';
+
+  @override
+  String get kUserGuideAppearanceBody =>
+      'Ayarlar\'dan açık, koyu veya sistem temasını seçin.';
+
+  @override
+  String get kUserGuideHelpTitle => 'Yardım';
+
+  @override
+  String get kUserGuideHelpBody =>
+      'Yardım asistanı sık sorulan soruları hemen yanıtlar. Yardım ve destek ekibimizle bir sohbet açar. Şartlar, gizlilik ve lisanslar Ayarlar > Kurallar ve şartlar altındadır.';
+
+  @override
+  String get kDispatchNoFee => 'Ücret yok';
+
+  @override
+  String kDispatchPerOrder(String amount) {
+    return 'Sipariş başına RM $amount';
+  }
+
+  @override
+  String kDispatchPercentOfFare(String percent) {
+    return 'Ücretin %$percent\'i';
+  }
+
+  @override
+  String kDispatchPaidByCustomer(String amount) {
+    return '$amount, müşteri öder';
+  }
+
+  @override
+  String kDispatchPaidByDriver(String amount) {
+    return '$amount, sürücü öder';
+  }
+
+  @override
+  String get kDispatchNoPlatformFee => 'Platform ücreti yok';
+
+  @override
+  String kDispatchPercentOfStandFee(String percent) {
+    return 'Durak ücretinin %$percent\'i';
+  }
+
+  @override
+  String get kDispatchEnterLimit => 'Limiti girin.';
+
+  @override
+  String kDispatchLimitRange(String max) {
+    return 'Limit RM 0 ile RM $max arasındadır.';
+  }
+
+  @override
+  String get kDispatchCreditTopUp =>
+      'Tezgâhta ödenen siparişleri göndermek için bakiye yükleyin';
+
+  @override
+  String kDispatchCredit(String balance) {
+    return 'GET.credit: RM $balance';
+  }
+
+  @override
+  String kDispatchCreditOfLimit(String balance, String limit) {
+    return 'GET.credit: RM $balance / $limit limit';
+  }
+
+  @override
+  String get kDispatchPhoneCall => 'Telefon araması';
+
+  @override
+  String get kDispatchPhoneCallLower => 'telefon araması';
+
+  @override
+  String get kDispatchClosedGroup => 'Kapalı grup';
+
+  @override
+  String get kDispatchClosedGroupHow => 'Siparişi yalnızca üyeleri alır.';
+
+  @override
+  String get kDispatchOpenGroup => 'Açık grup';
+
+  @override
+  String get kDispatchOpenGroupHow =>
+      'Önce birkaç saniye üyelerine gider, sonra yakındaki herhangi bir sürücü alabilir.';
+
+  @override
+  String get kDispatchFleet => 'Filo';
+
+  @override
+  String get kDispatchFleetHow =>
+      'Filodaki her sürücü alır, nerede olursa olsun.';
+
+  @override
+  String kDispatchMembersFirst(String description, String seconds) {
+    return '$description $seconds sn boyunca önce üyeler.';
+  }
+
+  @override
+  String get kDispatchMall => 'AVM';
+
+  @override
+  String get kDispatchHotel => 'Otel';
+
+  @override
+  String get kDispatchBusTerminal => 'Otogar';
+
+  @override
+  String get kDispatchTrainStation => 'Tren istasyonu';
+
+  @override
+  String get kDispatchAirport => 'Havalimanı';
+
+  @override
+  String get kDispatchHospital => 'Hastane';
+
+  @override
+  String get kDispatchEventVenue => 'Etkinlik alanı';
+
+  @override
+  String get kDispatchOther => 'Diğer';
+
+  @override
+  String get kDispatchCallCentre => 'Çağrı merkezi';
+
+  @override
+  String get kDispatchAssign => 'Ata';
+
+  @override
+  String get kDispatchBroadcast => 'Toplu gönder';
+
+  @override
+  String get kDispatchFixedFare => 'Sabit ücret';
+
+  @override
+  String get kDispatchCancel => 'İptal';
+
+  @override
+  String get kDispatchReassign => 'Yeniden ata';
+
+  @override
+  String get kDispatchSeeReports => 'Raporları gör';
+
+  @override
+  String get kDispatchGiveName => 'Durağa bir ad verin.';
+
+  @override
+  String get kDispatchCodeRule => 'Kısa kod 2 ila 6 harf veya rakamdır.';
+
+  @override
+  String get kDispatchPickOnMap => 'Durağı haritadan seçin.';
+
+  @override
+  String get kDispatchPercentRange => 'Yüzde ücreti 0 ile 100 arasındadır.';
+
+  @override
+  String get kDispatchMeter => 'Taksimetre';
+
+  @override
+  String get kDispatchAppFare => 'Uygulama ücreti';
+
+  @override
+  String get kDispatchFixed => 'Sabit';
+
+  @override
+  String kDispatchMeterFare(String fare) {
+    return 'Taksimetre RM $fare';
+  }
+
+  @override
+  String kDispatchAppFareAmount(String fare) {
+    return 'Uygulama ücreti RM $fare';
+  }
+
+  @override
+  String kDispatchFixedFareAmount(String fare) {
+    return 'Sabit RM $fare';
+  }
+
+  @override
+  String get kDispatchPaidAtCounter => 'Tezgâhta ödendi';
+
+  @override
+  String get kDispatchCashToDriver => 'Sürücüye nakit';
+
+  @override
+  String get kDispatchCardEwallet => 'Kart / e-cüzdan';
+
+  @override
+  String get kDispatchScheduled => 'Planlı';
+
+  @override
+  String get kDispatchWaitingForDriver => 'Sürücü bekleniyor';
+
+  @override
+  String get kDispatchDriverComing => 'Sürücü geliyor';
+
+  @override
+  String get kDispatchOnTheWay => 'Yolda';
+
+  @override
+  String get kDispatchDone => 'Tamamlandı';
+
+  @override
+  String get kDispatchSystem => 'Sistem';
+
+  @override
+  String kDispatchDriverLine(String name) {
+    return 'Sürücü: $name';
+  }
+
+  @override
+  String get kDispatchDriverOnTheWay => 'yolda';
+
+  @override
+  String kDispatchCarLine(String car) {
+    return 'Araç: $car';
+  }
+
+  @override
+  String kDispatchPlateLine(String plate) {
+    return 'Plaka: $plate';
+  }
+
+  @override
+  String kDispatchRoute(String pickup, String drop) {
+    return '$pickup – $drop';
+  }
+
+  @override
+  String get kDispatchDriverConfirmed => 'Sürücü onayladı';
+
+  @override
+  String kDispatchWaitingToConfirm(String driver) {
+    return '$driver onayı bekleniyor';
+  }
+
+  @override
+  String get kDispatchTheDriver => 'sürücü';
+
+  @override
+  String kDispatchGoesOut(String minutes) {
+    return '$minutes dk önce gönderilir';
+  }
+
+  @override
+  String get kDispatchADriver => 'bir sürücü';
+
+  @override
+  String get kDispatchNearbyDrivers => 'yakındaki sürücüler';
+
+  @override
+  String get kDispatchAnyNearbyDriver => 'yakındaki herhangi bir sürücü';
+
+  @override
+  String get kDispatchTheGroup => 'grup';
+
+  @override
+  String kDispatchThenAnyone(String group) {
+    return '$group, sonra yakındaki herkes';
+  }
+
+  @override
+  String get kDispatchNoGateway => 'Ödeme sistemi ayarlı değil · tezgâhta alın';
+
+  @override
+  String get kDispatchPayLinkPaid => 'Ödeme bağlantısı · Ödendi';
+
+  @override
+  String get kDispatchPayLinkTest =>
+      'Ödeme bağlantısı · Test ödemesi (aktarılmaz)';
+
+  @override
+  String get kDispatchPayLinkPending => 'Ödeme bağlantısı · Bekliyor';
+
+  @override
+  String get kDispatchPayLinkAfterMeter =>
+      'Ödeme bağlantısı · taksimetre ücretinden sonra';
+
+  @override
+  String get kDispatchPayLinkNotSent => 'Ödeme bağlantısı · gönderilmedi';
+
+  @override
+  String get kDispatchNoAnswer => 'Yanıt yok · size geri döndü';
+
+  @override
+  String kDispatchSentAgo(String seconds) {
+    return '$seconds sn önce gönderildi';
+  }
+
+  @override
+  String get kDispatchComing => 'Geliyor';
+
+  @override
+  String get kDispatchAtStand => 'Durakta';
+
+  @override
+  String get kDispatchNobodyTookIt => 'Kimse almadı';
+
+  @override
+  String get kDispatchCancelled => 'İptal edildi';
+
+  @override
+  String get kDispatchFree => 'Müsait';
+
+  @override
+  String get kDispatchOnATrip => 'Yolculukta';
+
+  @override
+  String get kDispatchOffline => 'Çevrimdışı';
+
+  @override
+  String get kDispatchSayHowBooked =>
+      'Müşterinin nasıl rezervasyon yaptığını belirtin.';
+
+  @override
+  String get kDispatchFindPickup => 'Alış adresini bulun.';
+
+  @override
+  String get kDispatchPhoneNeedsName =>
+      'Telefonla rezervasyon için müşterinin adı ve telefonu gerekir.';
+
+  @override
+  String kDispatchPickTime(String minutes) {
+    return 'Şu andan en az $minutes dakika sonrası için bir saat seçin.';
+  }
+
+  @override
+  String get kDispatchSayWhere => 'Müşterinin nereye gittiğini belirtin.';
+
+  @override
+  String get kDispatchPassengersRange => 'Yolcu sayısı 1 ile 20 arasındadır.';
+
+  @override
+  String get kDispatchPhoneWrong => 'Telefon numarası doğru görünmüyor.';
+
+  @override
+  String get kDispatchNoFixedFare => 'Burada sabit ücret belirleyemezsiniz.';
+
+  @override
+  String get kDispatchEnterFare => 'Ücreti girin.';
+
+  @override
+  String get kDispatchNoAssign => 'Burada sürücü atayamazsınız.';
+
+  @override
+  String get kDispatchPickDriver => 'Bir sürücü seçin.';
+
+  @override
+  String get kDispatchPickGroup => 'Bir grup seçin.';
+
+  @override
+  String get kDispatchNoBroadcast => 'Burada toplu gönderim yapamazsınız.';
+
+  @override
+  String get kDispatchAssignedToYou => 'Size atandı';
+
+  @override
+  String kDispatchStandOrder(String group) {
+    return 'Durak siparişi · $group';
+  }
+
+  @override
+  String kDispatchTicket(String number) {
+    return 'Bilet $number';
+  }
+
+  @override
+  String get kDispatchAskToJoin => 'Katılma isteği gönder';
+
+  @override
+  String get kDispatchWaitingApproval => 'Onay bekleniyor';
+
+  @override
+  String get kDispatchMember => 'Üye';
+
+  @override
+  String get kDispatchNotApproved => 'Onaylanmadı';
+
+  @override
+  String get kDispatchFleetOwner => 'filo sahibi';
+
+  @override
+  String get kDispatchAnAdmin => 'bir yönetici';
+
+  @override
+  String get wCommonCancel => 'İptal';
+
+  @override
+  String get wCommonTryAgain => 'Tekrar dene';
+
+  @override
+  String get wCommonOk => 'Tamam';
+
+  @override
+  String get wCommonShowDetails => 'Ayrıntıları göster';
+
+  @override
+  String get wCommonHideDetails => 'Ayrıntıları gizle';
+
+  @override
+  String get wCommonSend => 'Gönder';
+
+  @override
+  String wCommonCouldNotOpen(String url) {
+    return '$url açılamadı';
+  }
+
+  @override
+  String get wRouteTitleSignIn => 'Giriş yap';
+
+  @override
+  String get wRouteTitleProfilePhoto => 'Profil fotoğrafı';
+
+  @override
+  String get wRouteTitleTrips => 'Yolculuklar';
+
+  @override
+  String get wRouteTitleTrip => 'Yolculuk';
+
+  @override
+  String get wRouteTitleScheduledRides => 'Planlı yolculuklar';
+
+  @override
+  String get wRouteTitleYourRide => 'Yolculuğunuz';
+
+  @override
+  String get wRouteTitleWallet => 'Cüzdan';
+
+  @override
+  String get wRouteTitleTransactionHistory => 'İşlem geçmişi';
+
+  @override
+  String get wRouteTitleReceive => 'Al';
+
+  @override
+  String get wRouteTitleScanToPay => 'Tara ve öde';
+
+  @override
+  String get wRouteTitleAccount => 'Hesap';
+
+  @override
+  String get wRouteTitleProfile => 'Profil';
+
+  @override
+  String get wRouteTitleEditProfile => 'Profili düzenle';
+
+  @override
+  String get wRouteTitleSettings => 'Ayarlar';
+
+  @override
+  String get wRouteTitleNotifications => 'Bildirimler';
+
+  @override
+  String get wRouteTitleSafety => 'Güvenlik';
+
+  @override
+  String get wRouteTitleEmergencyContacts => 'Acil durum kişileri';
+
+  @override
+  String get wRouteTitleSupport => 'Destek';
+
+  @override
+  String get wRouteTitleHelpAssistant => 'Yardım asistanı';
+
+  @override
+  String get wRouteTitleUserGuide => 'Kullanım kılavuzu';
+
+  @override
+  String get wRouteTitleInviteFriends => 'Arkadaşlarını davet et';
+
+  @override
+  String get wRouteTitleMyQR => 'My QR';
+
+  @override
+  String get wRouteTitleDrive => 'Sürüş';
+
+  @override
+  String get wRouteTitleEarnings => 'Kazançlar';
+
+  @override
+  String get wRouteTitleTripHistory => 'Yolculuk geçmişi';
+
+  @override
+  String get wRouteTitleMyPermit => 'İznim';
+
+  @override
+  String get wRouteTitleServices => 'Hizmetler';
+
+  @override
+  String get wRouteTitleMyRideCode => 'My Ride kodu';
+
+  @override
+  String get wRouteTitleMyGiGSettings => 'myGiG ayarları';
+
+  @override
+  String get wRouteTitleMyGiGPass => 'myGiG kartı';
+
+  @override
+  String get wRouteTitleScheduledMyGiG => 'Planlı myGiG';
+
+  @override
+  String get wRouteTitleReassignTheRide => 'Yolculuğu yeniden ata';
+
+  @override
+  String get wRouteTitleTakeOverThisRide =>
+      'Bu yolculuğu devralmak ister misiniz?';
+
+  @override
+  String get wRouteTitleMyGiGHotspots => 'myGiG yoğun bölgeleri';
+
+  @override
+  String get wRouteTitleMyGiGDelivery => 'myGiG teslimat';
+
+  @override
+  String get wRouteTitleDeliverySettings => 'Teslimat ayarları';
+
+  @override
+  String get wRouteTitleYourDelivery => 'Teslimatınız';
+
+  @override
+  String get wRouteTitleYourDriverIsChanging => 'Sürücünüz değişiyor';
+
+  @override
+  String get wRouteTitleAcceptYourRide => 'Yolculuğunuzu kabul edin';
+
+  @override
+  String get wRouteTitleBecomeAPartner => 'İş ortağı olun';
+
+  @override
+  String get wRouteTitleTaxiPermit => 'Taksi izni';
+
+  @override
+  String get wRouteTitleStatements => 'Hesap dökümleri';
+
+  @override
+  String get wRouteTitleMyRatings => 'Puanlarım';
+
+  @override
+  String get wRouteTitleCurrentTrip => 'Mevcut yolculuk';
+
+  @override
+  String get wRouteTitleMyVehicles => 'Araçlarım';
+
+  @override
+  String get wRouteTitleAddVehicle => 'Araç ekle';
+
+  @override
+  String get wRouteTitleMeter => 'Taksimetre';
+
+  @override
+  String get wRouteTitlePrinter => 'Yazıcı';
+
+  @override
+  String get wRouteTitleOBDReader => 'OBD okuyucu';
+
+  @override
+  String get wRouteTitleVehicleInfo => 'Araç bilgisi';
+
+  @override
+  String get wRouteTitleDestination => 'Varış noktası';
+
+  @override
+  String get wRouteTitleSharedRide => 'Paylaşılan yolculuk';
+
+  @override
+  String get wRouteTitleYourTrip => 'Yolculuğunuz';
+
+  @override
+  String get wRouteTitleVerifyStatement => 'Hesap dökümünü doğrula';
+
+  @override
+  String get wRouteTitleDiagnostics => 'Tanılama';
+
+  @override
+  String get wRouteTitleDeleteYourAccount => 'Hesabınızı silin';
+
+  @override
+  String wCommonDigitCode(String count) {
+    return '$count haneli kod';
+  }
+
+  @override
+  String get wCommonNoConnection =>
+      'GET.ride\'a ulaşılamadı. Bağlantınızı kontrol edip tekrar deneyin.';
+
+  @override
+  String get wCommonTimedOut =>
+      'GET.ride çok geç yanıt verdi. Birazdan tekrar deneyin.';
+
+  @override
+  String get wCommonGenericError => 'Bir sorun oluştu. Tekrar deneyin.';
+
+  @override
+  String get wCommonServerError =>
+      'GET.ride bir hatayla yanıt verdi. Birazdan tekrar deneyin.';
+
+  @override
+  String get wCommonIdNumberTakenTitle => 'Bu kimlik numarası zaten kayıtlı';
+
+  @override
+  String get wCommonIdNumberTakenMessage =>
+      'Bu kimlik numarasını başka bir GET.ride hesabı kullanıyor. O hesaba giriş yapın veya sizin değilse destekle iletişime geçin.\n\nKimlik numaraları yalnızca harf ve rakamlara göre karşılaştırılır: 900101-14-5678 ile 900101145678 aynıdır.';
+
+  @override
+  String get wCommonContactSupport => 'Destekle iletişime geç';
+
+  @override
+  String get wCommonYoureOnline => 'Çevrimiçisiniz';
+
+  @override
+  String get wCommonGoOfflineToBook =>
+      'Yolculuk ayırtmak için çevrimdışı olun.';
+
+  @override
+  String get wCommonSomethingWentWrong => 'Bir sorun oluştu';
+
+  @override
+  String get wCommonRetry => 'Yeniden dene';
+
+  @override
+  String get wSideMenuStyleNew => 'Yeni';
+
+  @override
+  String wSideMenuStyleOn(String name) {
+    return '$name üzerinde GET.ride';
+  }
+
+  @override
+  String wSearchSelectSearchIn(String title) {
+    return '$title içinde ara';
+  }
+
+  @override
+  String get wSearchSelectSearch => 'Ara';
+
+  @override
+  String get wSearchSelectClear => 'Temizle';
+
+  @override
+  String wSearchSelectChoices(String count) {
+    return '$count seçenek';
+  }
+
+  @override
+  String wSearchSelectOf(String shown, String total) {
+    return '$shown / $total';
+  }
+
+  @override
+  String wSearchSelectNothingMatches(String query) {
+    return '\"$query\" ile eşleşen bir şey yok.';
+  }
+
+  @override
+  String get wImageShareCopiedForSharing =>
+      'Kopyalandı – istediğiniz yere yapıştırın';
+
+  @override
+  String get wImageShareNotReady =>
+      'Görsel oluşturulamadı. Lütfen tekrar deneyin.';
+
+  @override
+  String get wImageShareCopiedForPasting =>
+      'Kopyalandı. WhatsApp\'a veya herhangi bir uygulamaya yapıştırın.';
+
+  @override
+  String get wImageShareCouldNotCopy => 'Kopyalanamadı. Lütfen tekrar deneyin.';
+
+  @override
+  String get wImageShareSaved => 'Görsel kaydedildi';
+
+  @override
+  String wImageShareSavedAnd(String copied) {
+    return 'Görsel kaydedildi. $copied';
+  }
+
+  @override
+  String get wImageShareCouldNotShare =>
+      'Görsel paylaşılamadı. Lütfen tekrar deneyin.';
+
+  @override
+  String get wImageShareShare => 'Paylaş';
+
+  @override
+  String get wImageShareDownload => 'İndir';
+
+  @override
+  String get wImageShareSaveImage => 'Görseli kaydet';
+
+  @override
+  String get wInAppPageNotStored =>
+      'Bu dosya GET.ride\'da saklanmıyor, bu yüzden açılmadı.';
+
+  @override
+  String get wInAppPagePayment => 'Ödeme';
+
+  @override
+  String get wInAppPagePhoneApp =>
+      'Bu ödeme yöntemi GET.ride telefon uygulamasında açılır.';
+
+  @override
+  String get wInAppPageOpeningPayment => 'Ödeme sayfası açılıyor…';
+
+  @override
+  String get wInAppPagePictureFailed => 'Bu resim yüklenemedi.';
+
+  @override
+  String get wInAppPageDocumentFailed => 'Bu belge yüklenemedi.';
+
+  @override
+  String get wVoiceNoteCouldNotPlay => 'Sesli not oynatılamadı.';
+
+  @override
+  String get wVoiceNotePause => 'Duraklat';
+
+  @override
+  String get wVoiceNotePlay => 'Sesli notu oynat';
+
+  @override
+  String get wVoiceNoteVoiceNote => 'Sesli not';
+
+  @override
+  String get wVoiceNoteDelete => 'Kaydı sil';
+
+  @override
+  String wVoiceNoteRecordingUpTo(String duration) {
+    return 'Kaydediliyor… en fazla $duration';
+  }
+
+  @override
+  String get wVoiceNoteSend => 'Sesli notu gönder';
+
+  @override
+  String get wDocCameraOpening => 'Kamera açılıyor';
+
+  @override
+  String get wDocCameraHoldStill => 'Sabit tutun';
+
+  @override
+  String get wDocCameraFitPage =>
+      'Sayfanın tamamını çerçeveye sığdırın, sonra fotoğrafı çekin';
+
+  @override
+  String get wDocCameraNoCamera =>
+      'Bu cihazda kullanabileceğimiz bir kamera yok. Bunun yerine galeriden bir fotoğraf seçin.';
+
+  @override
+  String get wDocCameraTakeFailed => 'Fotoğraf çekilemedi. Tekrar deneyin.';
+
+  @override
+  String get wDocCameraTip =>
+      'Sayfayı iyi ışıkta, parlama olmadan düz koyun ve telefonu tam üstünde düz tutun.';
+
+  @override
+  String get wDocCameraTakePhoto => 'Fotoğrafı çek';
+
+  @override
+  String get wDocCameraNoBrowserCheck =>
+      'Sayfa kontrolü tarayıcıda kullanılamıyor.';
+
+  @override
+  String get wConnectionStatusDialogConnected => 'Bağlandı';
+
+  @override
+  String get wConnectionStatusDialogNotConnected => 'Sunucuya bağlı değil';
+
+  @override
+  String get wConnectionStatusDialogConnectedBody =>
+      'Sunucuya başarıyla bağlanıldı.';
+
+  @override
+  String get wConnectionStatusDialogNotConnectedBody =>
+      'Bağlantı geri gelene kadar bazı özellikler çalışmayabilir.';
+
+  @override
+  String get wConnectionStatusDialogRebuild =>
+      'Yeniden derleme gerekli: bu sürümde sunucu adresi veya anahtarı eksik.';
+
+  @override
+  String get wConnectionStatusDialogWhatHappened => 'Ne oldu';
+
+  @override
+  String get wConnectionStatusDialogDiagnose => 'Tanıla';
+
+  @override
+  String get wConnectionStatusDialogContinue => 'Devam';
+
+  @override
+  String get wVehicleColourFieldBodyColour => 'Araç gövde rengi';
+
+  @override
+  String get wVehicleColourFieldMoreThanOne =>
+      'Aracın gövdesi birden fazla renk mi?';
+
+  @override
+  String get wVehicleColourFieldTwo => 'Evet, iki renk';
+
+  @override
+  String get wVehicleColourFieldOne => 'Hayır, tek renk';
+
+  @override
+  String get wVehicleColourFieldPickMain => 'Ana rengi seçin';
+
+  @override
+  String get wVehicleColourFieldPickColour => 'Rengi seçin';
+
+  @override
+  String get wVehicleColourFieldPickSecond => 'İkinci rengi seçin';
+
+  @override
+  String get wVehicleColourFieldColour => 'Renk';
+
+  @override
+  String wVehicleColourFieldWas(String colour) {
+    return 'Önceki: $colour. Listeden seçin.';
+  }
+
+  @override
+  String wVehicleColourFieldNotOnList(String colour) {
+    return '\"$colour\" listede yok. Yeniden seçin.';
+  }
+
+  @override
+  String get wVehicleColourFieldPickA => 'Bir renk seçin';
+
+  @override
+  String get wDropChangePromptChangeQ => 'Bırakış noktası değişsin mi?';
+
+  @override
+  String get wDropChangePromptWantsTo =>
+      'Yolcu bırakış noktasını şuna değiştirmek istiyor:';
+
+  @override
+  String get wDropChangePromptReject => 'Reddet';
+
+  @override
+  String get wDropChangePromptAccept => 'Kabul et';
+
+  @override
+  String get wDropChangePromptChange => 'Bırakış noktasını değiştir';
+
+  @override
+  String wDropChangePromptWas(String place) {
+    return 'önceden $place';
+  }
+
+  @override
+  String get wDropChangePromptSameFareNow =>
+      'Ücret aynı kalır. Bu hemen geçerli olur.';
+
+  @override
+  String get wDropChangePromptSameFareWait =>
+      'Ücret aynı kalır. Önce sürücünüzün yeni bırakış noktasını kabul etmesi gerekir.';
+
+  @override
+  String get wDropChangePromptNow => 'Bu hemen geçerli olur.';
+
+  @override
+  String get wDropChangePromptWait =>
+      'Önce sürücünüzün yeni bırakış noktasını ve ücreti kabul etmesi gerekir.';
+
+  @override
+  String get wDropChangePromptKeep => 'Öncekini koru';
+
+  @override
+  String get wDropChangePromptRequest => 'Değişiklik iste';
+
+  @override
+  String get wLiveSelfieCheckFailedTitle => 'Yüz kontrolü başlatılamadı';
+
+  @override
+  String get wLiveSelfieCheckFailedBody =>
+      'Selfie, ekrandaki hareketleri yaptıktan sonra çekilir ve bu telefonda kontrol edilir. Kamerayı kullanan diğer uygulamaları kapatın, GET.ride\'a kamera izni verin ve tekrar deneyin.';
+
+  @override
+  String get wLiveSelfieLookAtCamera => 'Kameraya bakın, sonra fotoğrafı çekin';
+
+  @override
+  String get wLiveSelfieNoCamera =>
+      'Bu cihazda kullanabileceğimiz bir kamera yok. Yüzünüzün net bir fotoğrafını seçin.';
+
+  @override
+  String get wLiveSelfieCheckFailedHint => 'Yüz kontrolü başlatılamadı.';
+
+  @override
+  String get wLiveSelfieTitle => 'Selfie çekin';
+
+  @override
+  String wLiveSelfieStepLine(String step) {
+    return '$step · Gerçekten siz olduğunuzu göstermek için bu telefonda kontrol edilir.';
+  }
+
+  @override
+  String get wLiveSelfieTakePhoto => 'Fotoğraf çek';
+
+  @override
+  String get wLiveSelfieTip =>
+      'Işığa dönün, telefonu göz hizasında tutun ve yüzünüzün tamamını çerçevede tutun.';
+
+  @override
+  String get wLiveSelfieChoosePhoto => 'Fotoğraf seç';
+
+  @override
+  String get wLiveSelfieNoBrowserCheck =>
+      'Canlılık kontrolü tarayıcıda kullanılamıyor. Fotoğraf kontrol edilmedi olarak işaretlenir.';
+
+  @override
+  String get wLiveSelfiePhoto => 'Fotoğraf';
+
+  @override
+  String wLiveSelfieMoveOf(String n, String total) {
+    return 'Hareket $n / $total';
+  }
+
+  @override
+  String get wRideRatingCardUnavailable => 'Puanlama henüz kullanılamıyor.';
+
+  @override
+  String get wRideRatingCardRateDriver => 'Sürücünüzü puanlayın';
+
+  @override
+  String wRideRatingCardRateName(String name) {
+    return '$name adlı kişiyi puanlayın';
+  }
+
+  @override
+  String get wRideRatingCardYourRating => 'Puanınız ';
+
+  @override
+  String get wRideRatingCardEdit => 'Düzenle';
+
+  @override
+  String get wRideRatingCardHowWas => 'Yolculuğunuz nasıldı?';
+
+  @override
+  String get wRideRatingCardOneStar => '1 yıldız';
+
+  @override
+  String wRideRatingCardStars(String count) {
+    return '$count yıldız';
+  }
+
+  @override
+  String get wRideRatingCardTapStar => 'Bir yıldıza dokunun. Hemen kaydedilir.';
+
+  @override
+  String get wRideRatingCardSkip => 'Atla';
+
+  @override
+  String get wRideRatingCardTagsNote =>
+      'Etiketler dokunduktan kısa süre sonra kaydedilir. Sürücünüz yalnızca toplamları görür, kimin verdiğini asla görmez.';
+
+  @override
+  String get wRideRatingCardComment => 'Yorum (isteğe bağlı)';
+
+  @override
+  String get wRideRatingCardCommentHint =>
+      'Sürücünüzün bilmesi gereken bir şey var mı?';
+
+  @override
+  String get wRideRatingCardSavedAsYouWrite => 'Yazdıkça kaydedilir.';
+
+  @override
+  String get wRideRatingCardSaving => 'Kaydediliyor…';
+
+  @override
+  String get wRideRatingCardSaved => 'Puan kaydedildi';
+
+  @override
+  String get wTripSafetyGetHelp => 'Yardım al';
+
+  @override
+  String get wTripSafetyDriverTold =>
+      'Sürücünüze haber verildi. Yanıtı burada göreceksiniz.';
+
+  @override
+  String get wTripSafetyLeftSomething => 'Bir şey mi unuttunuz?';
+
+  @override
+  String get wTripSafetyTellDriver =>
+      'Araçta ne unuttuğunuzu sürücünüze söyleyin.';
+
+  @override
+  String get wTripSafetyReport => 'Bildir';
+
+  @override
+  String wTripSafetyDriverNote(String note) {
+    return 'Sürücü: $note';
+  }
+
+  @override
+  String get wTripSafetyWhatLeft => 'Ne unuttunuz?';
+
+  @override
+  String get wTripSafetyLostHint => 'örn. siyah şemsiye, arka koltuk';
+
+  @override
+  String get wTripSafetyOnePassengerLeft => 'Bir yolcu bir şey unuttu';
+
+  @override
+  String wTripSafetyPassengersLeft(String count) {
+    return '$count yolcu bir şey unuttu';
+  }
+
+  @override
+  String get wTripSafetyCheckCar => 'Aracınızı kontrol edip yanıt verin.';
+
+  @override
+  String get wTripSafetyNotFound => 'Bulunamadı';
+
+  @override
+  String get wTripSafetyFoundIt => 'Buldum';
+
+  @override
+  String get wTripSafetyReturned => 'İade edildi';
+
+  @override
+  String get wTripSafetyHowGetBack =>
+      'Yolcu bunu nasıl geri alabilir? (isteğe bağlı)';
+
+  @override
+  String get wTripSafetyHowReturned => 'Nasıl iade edildi? (isteğe bağlı)';
+
+  @override
+  String get wAppBuildWidgetsTagline => 'Yolculuğunuz, sizin tarzınız.';
+
+  @override
+  String get wAppBuildWidgetsForIphone => 'iPhone için';
+
+  @override
+  String get wAppBuildWidgetsForAndroid => 'Android için';
+
+  @override
+  String wAppBuildWidgetsInstall(String version) {
+    return '$version sürümünü yükle';
+  }
+
+  @override
+  String get wAppBuildWidgetsOlderPhone =>
+      'Telefonunuz eski mi, yoksa yüklenmiyor mu? 32 bit sürümü indirin';
+
+  @override
+  String get wAppBuildWidgetsNewerPhone =>
+      'Telefonunuz yeni mi? 64 bit sürümü indirin';
+
+  @override
+  String wAppBuildWidgetsDownload(String file) {
+    return '$file dosyasını indir';
+  }
+
+  @override
+  String get wPermitBoardViewCouldNotLoad => 'İzinler yüklenemedi';
+
+  @override
+  String get wPermitBoardViewPending => 'Bekleyen';
+
+  @override
+  String get wPermitBoardViewTemporary => 'Geçici';
+
+  @override
+  String get wPermitBoardViewApproved => 'Onaylanan';
+
+  @override
+  String get wPermitBoardViewSearchHint => 'Plaka, sürücü veya izin ara';
+
+  @override
+  String get wPermitBoardViewNothingMatches => 'Eşleşen bir şey yok.';
+
+  @override
+  String get wPermitBoardViewNoRequests => 'İzin talebi yok';
+
+  @override
+  String get wPermitBoardViewNoRequestsBody =>
+      'Sürücüler eksik araç iznini İznim sayfasından ister. Geçici muafiyeti izin olmadan biten araçlar da burada görünür.';
+
+  @override
+  String get wPermitBoardViewNoTemporary => 'Geçici muafiyet yok';
+
+  @override
+  String get wPermitBoardViewNoTemporaryBody =>
+      'Bir süreliğine izinsiz çevrimiçi olmasına izin verilen araçlar burada görünür.';
+
+  @override
+  String get wPermitBoardViewNoApproved => 'Onaylı izin yok';
+
+  @override
+  String get wPermitBoardViewNoApprovedBody =>
+      'Kayıtlı araç izinleri burada görünür.';
+
+  @override
+  String get wPermitBoardViewTheVehicle => 'araç';
+
+  @override
+  String wPermitBoardViewSaved(String permit) {
+    return '$permit kaydedildi. Sürücüye haber verildi.';
+  }
+
+  @override
+  String get wPermitBoardViewPermit => 'İzin';
+
+  @override
+  String wPermitBoardViewExemptGiven(String vehicle) {
+    return '$vehicle için geçici muafiyet verildi. Sürücüye haber verildi.';
+  }
+
+  @override
+  String wPermitBoardViewExemptGivenUntil(String vehicle, String date) {
+    return '$vehicle için $date tarihine kadar geçici muafiyet verildi. Sürücüye haber verildi.';
+  }
+
+  @override
+  String get wPermitBoardViewEndQ => 'Muafiyet sonlandırılsın mı?';
+
+  @override
+  String wPermitBoardViewEndBody(String vehicle) {
+    return '$vehicle yeniden çevrimiçi olmak için iznine ihtiyaç duyacak. Sürücüye haber verilecek.';
+  }
+
+  @override
+  String get wPermitBoardViewTheVehicleCap => 'Araç';
+
+  @override
+  String get wPermitBoardViewEndExemption => 'Muafiyeti sonlandır';
+
+  @override
+  String get wPermitBoardViewEnded =>
+      'Muafiyet sona erdi. Sürücüye haber verildi.';
+
+  @override
+  String get wPermitBoardViewPermitLower => 'izin';
+
+  @override
+  String wPermitBoardViewRevokeQ(String permit) {
+    return '$permit iptal edilsin mi?';
+  }
+
+  @override
+  String wPermitBoardViewRevokeBody(String vehicle) {
+    return '$vehicle üzerinden kaldırılır. İznin gerekli olduğu yerlerde sürücü, yenisi yüklenene veya muafiyet verilene kadar çevrimiçi olamaz. Sürücüye haber verilecek.';
+  }
+
+  @override
+  String get wPermitBoardViewRevoke => 'İptal et';
+
+  @override
+  String wPermitBoardViewRevokedExempt(String date) {
+    return 'İzin iptal edildi. $date tarihine kadar geçici muafiyet. Sürücüye haber verildi.';
+  }
+
+  @override
+  String get wPermitBoardViewRevoked =>
+      'İzin iptal edildi. Sürücüye haber verildi.';
+
+  @override
+  String get wPermitBoardViewErrSettled => 'Bu talep zaten sonuçlandırıldı.';
+
+  @override
+  String get wPermitBoardViewErrNotExempt => 'Bu araç artık muafiyette değil.';
+
+  @override
+  String get wPermitBoardViewErrNotFound => 'Bu izin artık kayıtlı değil.';
+
+  @override
+  String get wPermitBoardViewErrBadDays => '1 ile 365 gün arasında seçin.';
+
+  @override
+  String get wPermitBoardViewErrScope => 'Bu araç yetki alanınızda değil.';
+
+  @override
+  String get wPermitBoardViewErrNotAllowed => 'Bu araç için bunu yapamazsınız.';
+
+  @override
+  String get wPermitBoardViewErrOther => 'Bu yapılamadı. Tekrar deneyin.';
+
+  @override
+  String get wPermitBoardViewAsked => 'istendi';
+
+  @override
+  String wPermitBoardViewAskedBy(String name) {
+    return '$name istedi';
+  }
+
+  @override
+  String wPermitBoardViewAskedOn(String date) {
+    return '$date tarihinde istendi';
+  }
+
+  @override
+  String wPermitBoardViewAskedByOn(String name, String date) {
+    return '$name, $date tarihinde istedi';
+  }
+
+  @override
+  String wPermitBoardViewExemptionEnded(String name, String date) {
+    return '$name · muafiyet $date tarihinde bitti';
+  }
+
+  @override
+  String get wPermitBoardViewDriver => 'Sürücü';
+
+  @override
+  String wPermitBoardViewExemptUntil(String name, String date) {
+    return '$name · $date tarihine kadar muaf';
+  }
+
+  @override
+  String wPermitBoardViewBy(String name) {
+    return 'veren: $name';
+  }
+
+  @override
+  String wPermitBoardViewNo(String number) {
+    return 'No. $number';
+  }
+
+  @override
+  String wPermitBoardViewExpired(String date) {
+    return '$date tarihinde süresi doldu';
+  }
+
+  @override
+  String wPermitBoardViewValidUntil(String date) {
+    return '$date tarihine kadar geçerli';
+  }
+
+  @override
+  String get wPermitBoardViewTemporaryExemption => 'Geçici muafiyet';
+
+  @override
+  String get wPermitBoardViewVehiclePermit => 'Araç izni';
+
+  @override
+  String get wPermitBoardViewUpload => 'İzin yükle (görsel veya PDF)';
+
+  @override
+  String get wPermitBoardViewChangeDays => 'Muafiyet günlerini değiştir';
+
+  @override
+  String get wPermitBoardViewGiveTemporary => 'Geçici muafiyet ver';
+
+  @override
+  String get wPermitBoardViewCantExempt =>
+      'Bu araç için muafiyet veremezsiniz.';
+
+  @override
+  String get wPermitBoardViewViewPermit => 'İzni görüntüle';
+
+  @override
+  String get wPermitBoardViewRevokeAndExempt => 'İptal et ve muafiyet ver';
+
+  @override
+  String get wPermitBoardViewCantRevoke =>
+      'Bu aracın izinlerini iptal edemezsiniz.';
+
+  @override
+  String wPermitBoardViewRevokeDaysBody(String permit, String vehicle) {
+    return '$permit kaldırılır ve $vehicle şu süre boyunca izinsiz çevrimiçi olabilir:';
+  }
+
+  @override
+  String wPermitBoardViewExemptDaysBody(String vehicle) {
+    return '$vehicle şu süre boyunca izinsiz çevrimiçi olabilir:';
+  }
+
+  @override
+  String get wPermitBoardViewCountryDays => 'Ülkenin gün sayısı';
+
+  @override
+  String wPermitBoardViewCountryDay(String count) {
+    return 'Ülkenin $count günü';
+  }
+
+  @override
+  String wPermitBoardViewCountryDaysN(String count) {
+    return 'Ülkenin $count günü';
+  }
+
+  @override
+  String get wPermitBoardViewCustom => 'Özel';
+
+  @override
+  String get wPermitBoardViewDays => 'Gün';
+
+  @override
+  String get wPermitBoardViewOneTo365 => '1 ila 365';
+
+  @override
+  String get wPermitBoardViewBetween => '1 ile 365 arasında';
+
+  @override
+  String get wPermitBoardViewRevokeAndExemptShort => 'İptal et ve muaf tut';
+
+  @override
+  String get wPermitBoardViewGiveExemption => 'Muafiyet ver';
+
+  @override
+  String get authPasskeyFailureDomainNotAssociated =>
+      'Bu uygulama bu sistemde henüz geçiş anahtarları için ayarlanmadı. Bu sizin yaptığınız bir şey değil, sitedeki bir ayar. Lütfen GET.ride desteğe bildirin ve şimdilik PIN\'inizle giriş yapın.';
+
+  @override
+  String get authPasskeyFailureSiteMismatch =>
+      'Tarayıcınız geçiş anahtarını reddetti: bu sitenin geçiş anahtarı ayarı adresiyle eşleşmiyor. Bu sizin yaptığınız bir şey değil, sitedeki bir ayar. Lütfen GET.ride desteğe bildirin ve şimdilik PIN\'inizle giriş yapın.';
+
+  @override
+  String get authPasskeyFailureAlreadySaved =>
+      'Bu hesap için bir geçiş anahtarı bu cihazda zaten kayıtlı.';
+
+  @override
+  String get authPasskeyFailureBrowserCantSave =>
+      'Bu tarayıcı geçiş anahtarı kaydedemiyor. Başka bir tarayıcı deneyin veya PIN\'inizle giriş yapın.';
+
+  @override
+  String get authPasskeyFailureBrowserCantUse =>
+      'Bu tarayıcı geçiş anahtarı kullanamıyor. Başka bir tarayıcı deneyin veya PIN\'inizle giriş yapın.';
+
+  @override
+  String get authPasskeyFailureNoScreenLockSave =>
+      'Bu cihaz ekran kilidi olmadan geçiş anahtarı kaydedemez. Ekran kilidini veya parmak izini açıp tekrar deneyin.';
+
+  @override
+  String get authPasskeyFailureNoScreenLockUse =>
+      'Bu cihaz ekran kilidi olmadan geçiş anahtarı kullanamaz. Ekran kilidini veya parmak izini açıp tekrar deneyin.';
+
+  @override
+  String authPasskeyFailureBrowserRefusedCreating(String name) {
+    return 'Tarayıcınız geçiş anahtarını reddetti ($name). Tekrar deneyin veya PIN\'inizle giriş yapın.';
+  }
+
+  @override
+  String authPasskeyFailureBrowserRefusedSignIn(String name) {
+    return 'Tarayıcınız geçiş anahtarını reddetti ($name). Bunun yerine PIN\'inizle giriş yapın.';
+  }
+
+  @override
+  String get authPasskeyNotSwitchedOn =>
+      'Geçiş anahtarları bu sistemde henüz açık değil.';
+
+  @override
+  String get authPasskeyNativeNoneSaved =>
+      'Bu cihazda bu hesap için kayıtlı geçiş anahtarı yok. PIN\'inizle giriş yapın, ardından Ayarlar\'dan bir tane kaydedin. Sonra bu düğme burada çalışır.';
+
+  @override
+  String get authPasskeyNativeNoGoogleAccount =>
+      'Android geçiş anahtarlarını Google hesabınıza kaydeder, ancak bu cihazda oturum açmış bir hesap yok. Ayarlar\'dan bir hesap ekleyin veya PIN\'inizle giriş yapın.';
+
+  @override
+  String get authPasskeyNativeSyncUnavailable =>
+      'Android, geçiş anahtarlarını kaydettiği hesaba ulaşamıyor. Bu cihazda Google Şifre Yöneticisi\'nin açık olduğunu kontrol edin veya PIN\'inizle giriş yapın.';
+
+  @override
+  String get authPasskeyNativeUnsupported =>
+      'Bu cihaz geçiş anahtarı kullanamaz. PIN\'inizle giriş yapın.';
+
+  @override
+  String get authPasskeyNativeTimedOut =>
+      'Geçiş anahtarı isteminin süresi doldu. Tekrar deneyin veya PIN\'inizle giriş yapın.';
+
+  @override
+  String get authPasskeyNativeAlreadyHasOne =>
+      'Bu cihazda bu hesap için zaten bir geçiş anahtarı var. Onunla giriş yapın veya başka bir telefon ya da güvenlik anahtarı gibi başka bir yere kaydedin.';
+
+  @override
+  String get authPasskeyNativeDetailChallenge =>
+      'giriş sorgusu beklenen biçimde değildi';
+
+  @override
+  String get authPasskeyNativeDetailCredentialId =>
+      'kayıtlı bir geçiş anahtarı bu uygulamanın okuyamadığı bir biçimde adlandırılmıştı';
+
+  @override
+  String get authPasskeyNativeDetailUserId =>
+      'hesap tanımlayıcısı beklenen biçimde değildi';
+
+  @override
+  String get authPasskeyNativeDetailOptions => 'giriş seçenekleri okunamadı';
+
+  @override
+  String get authPasskeyNativeCouldNotUse =>
+      'Geçiş anahtarı bu cihazda kullanılamadı. Bunun yerine PIN\'inizle giriş yapın.';
+
+  @override
+  String authPasskeyNativeUnreadable(String detail) {
+    return 'Güvenlik kontrolü kurulamadı, çünkü sistem bu uygulamanın okuyamadığı bir şey gönderdi ($detail). Bu sizin yaptığınız bir şey değil, sitedeki bir hata: lütfen GET.ride desteğe bildirin ve şimdilik PIN\'inizle giriş yapın.';
+  }
+
+  @override
+  String get setMapSettingsCardTitle => 'Harita';
+
+  @override
+  String get setMapSettingsCardShowCars =>
+      'Yakınımdaki araçları haritada göster';
+
+  @override
+  String get setMapSettingsCardShowCarsHint =>
+      'Bölgenizde çevrenizdeki müsait araçlar gösterilir. Gizlemek için kapatın.';
+
+  @override
+  String get setMapSettingsCardRememberOverlays =>
+      'Harita katmanları son seçimimi hatırlasın';
+
+  @override
+  String get setMapSettingsCardRememberOverlaysHint =>
+      'Busy areas, My people ve Team bıraktığınız gibi açık kalır.';
+
+  @override
+  String get setRulesTermsCardTitle => 'Kurallar ve şartlar';
+
+  @override
+  String get setRulesTermsCardTerms => 'Şartlar ve koşullar';
+
+  @override
+  String get setRulesTermsCardPrivacy => 'Gizlilik Politikası';
+
+  @override
+  String get setRulesTermsCardLicenses => 'Lisanslar';
+
+  @override
+  String get setNewsOffersCardTurnedOn => 'Haberler ve teklifler açıldı.';
+
+  @override
+  String get setNewsOffersCardTurnedOff => 'Haberler ve teklifler kapatıldı.';
+
+  @override
+  String get setNewsOffersCardNotifications => 'Bildirimler';
+
+  @override
+  String get setNewsOffersCardTitle => 'Haberler ve teklifler';
+
+  @override
+  String get setNewsOffersCardText =>
+      'GET.ride\'dan bildirim ve SMS ile duyurular ve promosyonlar. Siz açmadıkça kapalıdır. Kapatmak için promosyon SMS\'ine STOP yazıp yanıtlayın. Yolculuk, güvenlik, ödeme ve hesap mesajları her zaman gelir.';
+
+  @override
+  String get setNavigationAppCardTitle => 'Navigasyon uygulaması';
+
+  @override
+  String get setNavigationAppCardSubtitle =>
+      'Yolculukta Yol tarifi düğmesiyle açılır.';
+
+  @override
+  String get setNavigationAppCardWazeNotInstalled => 'Yüklü değil';
+
+  @override
+  String get setNavigationAppCardWazeHint =>
+      'Yüklüyse Waze\'i, değilse Waze web sitesini açar.';
+
+  @override
+  String get setShowLocationScreenWhen =>
+      'bir sürücü kabul ettiği andan alışa kadar, GET.ride açıkken';
+
+  @override
+  String setShowLocationScreenExplanation(String when) {
+    return 'Sürücünüz beklediğiniz yeri görebilir: $when. Bu, sizi bulup daha erken almasına yardımcı olur.';
+  }
+
+  @override
+  String get setShowLocationScreenWhoTitle => 'Kimler görür';
+
+  @override
+  String get setShowLocationScreenWhoBody =>
+      'Yalnızca yolculuğunuzu kabul eden sürücü, size gelirken kendi haritasında. Diğer sürücüler ve yolcular bunu asla görmez.';
+
+  @override
+  String get setShowLocationScreenWhenTitle => 'Ne zaman başlar ve durur';
+
+  @override
+  String get setShowLocationScreenWhenBody =>
+      'Bir sürücü kabul edince başlar ve alışta durur. Yalnızca GET.ride açıkken gönderilir; bir dakikadan eski konum gösterilmez.';
+
+  @override
+  String get setShowLocationScreenTripTitle => 'Yolculuk sırasında';
+
+  @override
+  String get setShowLocationScreenTripBody =>
+      'Konumunuz yine de güvenlik kontrolleri için kullanılır (siz ve araç ayrı düşerseniz fark etmek için), ancak sürücü bunu görmez.';
+
+  @override
+  String get setShowLocationScreenKeptTitle => 'Neler saklanır';
+
+  @override
+  String get setShowLocationScreenKeptBody =>
+      'Gönderilen son konum, alış ve bırakış noktaları gibi yolculukla birlikte saklanır. Alıştan önce bunu kapatırsanız hemen yolculuktan silinir.';
+
+  @override
+  String get setShowLocationScreenHowItsShared => 'Nasıl paylaşılır';
+
+  @override
+  String get setShowLocationScreenGotIt => 'Anladım';
+
+  @override
+  String get setShowLocationScreenTileTitle => 'Konumunuzu sürücünüze gösterin';
+
+  @override
+  String get setShowLocationScreenOn => 'Açık';
+
+  @override
+  String get setShowLocationScreenOff => 'Kapalı';
+
+  @override
+  String get setShowLocationScreenTitle => 'Konumu göster';
+
+  @override
+  String setShowLocationScreenShared(String when) {
+    return 'Paylaşılır: $when.';
+  }
+
+  @override
+  String get setShowLocationScreenOffNote =>
+      'Sürücünüz yalnızca alış noktasına gider. Yolculuk sırasında konumunuz güvenlik kontrolleri için kullanılır, sürücüye gösterilmez.';
+
+  @override
+  String get setBlockedDriversScreenTitle => 'Engellenen sürücüler';
+
+  @override
+  String get setBlockedDriversScreenTileSubtitle => 'Taleplerinizi görmezler';
+
+  @override
+  String setBlockedDriversScreenUnblocked(String name) {
+    return '$name engeli kaldırıldı.';
+  }
+
+  @override
+  String setBlockedDriversScreenIntro(String count) {
+    return 'Engellediğiniz bir sürücü taleplerinizi görmez ve size teklif gönderemez. Kendisine haber verilmez. Bir yolculuğun fişinden en fazla $count sürücü engelleyebilirsiniz.';
+  }
+
+  @override
+  String get setBlockedDriversScreenEmptyTitle => 'Engellenen sürücü yok';
+
+  @override
+  String get setBlockedDriversScreenEmptyMessage =>
+      'Bir sürücüyü, onunla yaptığınız yolculuğun fişinden engelleyin.';
+
+  @override
+  String get setBlockedDriversScreenSearch => 'Engellenen sürücülerde ara';
+
+  @override
+  String get setBlockedDriversScreenUnblock => 'Engeli kaldır';
+
+  @override
+  String setBlockedDriversScreenBlockedOn(String date) {
+    return '$date tarihinde engellendi';
+  }
+
+  @override
+  String get setLocationCheckinsCardDisclosureTitle => 'Konum her zaman';
+
+  @override
+  String get setLocationCheckinsCardNotNow => 'Şimdi değil';
+
+  @override
+  String get setLocationCheckinsCardContinue => 'Devam';
+
+  @override
+  String get setLocationCheckinsCardTurnedOn =>
+      'Son konumunuz GET.ride güvenlik ekibiyle paylaşılacak.';
+
+  @override
+  String get setLocationCheckinsCardTurnedOff =>
+      'Durduruldu. Uygulama kapalıyken hiçbir şey paylaşılmaz.';
+
+  @override
+  String get setLocationCheckinsCardTitle =>
+      'Uygulama kapalıyken son konumumu GET.ride güvenlik ekibiyle paylaş';
+
+  @override
+  String get setLocationCheckinsCardSubtitle =>
+      'Siz açmadıkça kapalıdır. Yaklaşık her 15 dakikada bir yaklaşık konumunuz gönderilir; yardıma ihtiyacınız olursa güvenlik ekibimiz en son nerede olduğunuzu görebilir. İstediğiniz zaman kapatın.';
+
+  @override
+  String get setPermissionsCardTitle => 'İzinler';
+
+  @override
+  String get setPermissionsCardIntro =>
+      'GET.ride\'ın tam çalışması için gerekenler. Değiştirmek için birine dokunun.';
+
+  @override
+  String get setPermissionsCardWhy => 'Her birinin ne işe yaradığı, ayrıntılı';
+
+  @override
+  String get setPermissionsCardReadFailed => 'İzinler okunamadı';
+
+  @override
+  String get setPermissionsCardTryAgain => 'Tekrar dene';
+
+  @override
+  String get setPermissionsCardOpenSettings => 'Ayarları aç';
+
+  @override
+  String get permPermissionActionsOpenLocationSettings => 'Konum ayarlarını aç';
+
+  @override
+  String get permPermissionActionsAllowLocation => 'Konuma izin ver';
+
+  @override
+  String get permPermissionActionsContinue => 'Devam';
+
+  @override
+  String get permPermissionActionsOpenSettings => 'Ayarları aç';
+
+  @override
+  String get permPermissionActionsAllowPrecise => 'Hassas konuma izin ver';
+
+  @override
+  String get permPermissionActionsAllowNotifications => 'Bildirimlere izin ver';
+
+  @override
+  String get permPermissionActionsHowToAllow => 'Nasıl izin verilir';
+
+  @override
+  String get permPermissionActionsOk => 'Tamam';
+
+  @override
+  String get permPermissionActionsNotNow => 'Şimdi değil';
+
+  @override
+  String get setAppIconScreenTitle => 'Uygulama simgesi';
+
+  @override
+  String get setAppIconScreenAutomatic => 'Otomatik';
+
+  @override
+  String get setAppIconScreenLocked =>
+      'Uygulama simgesini şimdilik GET.ride seçiyor.';
+
+  @override
+  String setAppIconScreenAutomaticNow(String icon) {
+    return 'Bayramlar, mevsimler ve indirimlerle değişir. Şu an: $icon';
+  }
+
+  @override
+  String setAppIconScreenChosenByUs(String icon) {
+    return 'GET.ride\'ın seçtiği simge: $icon';
+  }
+
+  @override
+  String get setAppIconScreenFestivals => 'Bayramlar ve mevsimler';
+
+  @override
+  String get setAppIconScreenSales => 'İndirimler ve maaş günü';
+
+  @override
+  String get setAppIconScreenIosNote =>
+      'Simge değişince iPhone\'unuz bunu bildirir. Koyu modda simge de koyulaşır.';
+
+  @override
+  String get setAppIconScreenAndroidNote =>
+      'Yeni simge uygulamadan çıkınca ana ekranınızda görünür. Koyu modda simge de koyulaşır.';
+
+  @override
+  String get setConfirmNumberScreenTheNewNumber => 'yeni numara';
+
+  @override
+  String get setConfirmNumberScreenWaitingTitle => 'Yeni numaranızı onaylayın';
+
+  @override
+  String setConfirmNumberScreenWaitingBody(String phone) {
+    return 'Destek, get.ride hesabınızı $phone numarasına taşıyor. Onayladığınızda bu numarayla giriş yaparsınız ve eski numara artık çalışmaz. PIN\'iniz aynı kalır.';
+  }
+
+  @override
+  String get setConfirmNumberScreenConfirmedTitle => 'Numara onaylandı';
+
+  @override
+  String setConfirmNumberScreenConfirmedBody(String phone) {
+    return 'get.ride hesabınıza artık $phone ile giriş yapılıyor.';
+  }
+
+  @override
+  String get setConfirmNumberScreenExpiredTitle =>
+      'Bu bağlantının süresi doldu';
+
+  @override
+  String get setConfirmNumberScreenExpiredBody =>
+      'Destekten yenisini göndermesini isteyin.';
+
+  @override
+  String get setConfirmNumberScreenInvalidTitle => 'Bu bağlantı geçerli değil';
+
+  @override
+  String get setConfirmNumberScreenInvalidBody =>
+      'Aldığınız mesajı kontrol edin veya destekten yenisini göndermesini isteyin.';
+
+  @override
+  String get setConfirmNumberScreenTitle => 'Yeni telefon numarası';
+
+  @override
+  String get setConfirmNumberScreenConfirm => 'Yeni numarayı onayla';
+
+  @override
+  String get setConfirmNumberScreenOpenApp => 'get.ride\'ı aç';
+
+  @override
+  String setChangePhoneScreenChanged(String phone) {
+    return 'Telefon numaranız artık $phone.';
+  }
+
+  @override
+  String get setChangePhoneScreenTitle => 'Telefon numarasını değiştir';
+
+  @override
+  String setChangePhoneScreenCurrent(String phone) {
+    return 'Mevcut numara: $phone';
+  }
+
+  @override
+  String get setChangePhoneScreenEnterNew =>
+      'Yeni numaranızı girin. Onaylamak için ona bir kod göndereceğiz.';
+
+  @override
+  String get setChangePhoneScreenNewNumber => 'Yeni telefon numarası';
+
+  @override
+  String setChangePhoneScreenEnterCode(String phone) {
+    return '$phone numarasına gönderilen 6 haneli kodu girin.';
+  }
+
+  @override
+  String get setChangePhoneScreenCode => 'Kod';
+
+  @override
+  String get setChangePhoneScreenDifferentNumber => 'Başka bir numara kullan';
+
+  @override
+  String get setChangePhoneScreenSendCode => 'Kod gönder';
+
+  @override
+  String get setChangePhoneScreenConfirm => 'Yeni numarayı onayla';
+
+  @override
+  String get setChangePhoneScreenPinSame => 'Giriş PIN\'iniz aynı kalır.';
+
+  @override
+  String get setChangePinScreenSignInAgain =>
+      'PIN\'inizi sıfırlamak için tekrar giriş yapın.';
+
+  @override
+  String get setChangePinScreenCodeSent => 'Kod gönderildi';
+
+  @override
+  String get setChangePinScreenUpdated => 'Yeni PIN güncellendi';
+
+  @override
+  String get setChangePinScreenSet => 'PIN\'iniz belirlendi';
+
+  @override
+  String get setChangePinScreenUseNextTime =>
+      'Bir sonraki girişinizde kullanın.';
+
+  @override
+  String get setChangePinScreenUseNextTimeMayText =>
+      'Bir sonraki girişinizde kullanın. Siz olduğunuzu doğrulamak için bir kez kod gönderebiliriz.';
+
+  @override
+  String get setChangePinScreenClose => 'Kapat';
+
+  @override
+  String get setChangePinScreenChangeTitle => 'PIN\'i değiştir';
+
+  @override
+  String get setChangePinScreenSetTitle => 'PIN belirle';
+
+  @override
+  String get setChangePinScreenForgot =>
+      'PIN\'i mi unuttunuz? SMS ile doğrulayın';
+
+  @override
+  String get setChangePinScreenResend => 'Kodu tekrar gönder';
+
+  @override
+  String get setPasskeysScreenTitle => 'Geçiş anahtarları';
+
+  @override
+  String get setPasskeysScreenTileSubtitle =>
+      'Yüzünüz veya parmak izinizle giriş yapın';
+
+  @override
+  String get setPasskeysScreenSaved =>
+      'Geçiş anahtarı kaydedildi. Bir dahaki sefere onunla giriş yapın.';
+
+  @override
+  String get setPasskeysScreenCouldNotSave =>
+      'Geçiş anahtarı bu cihaza kaydedilemedi.';
+
+  @override
+  String get setPasskeysScreenRemoveTitle =>
+      'Bu geçiş anahtarı kaldırılsın mı?';
+
+  @override
+  String get setPasskeysScreenRemoveBodyThis =>
+      'Bu geçiş anahtarı artık hesabınıza giriş yapamaz. Numaranız ve PIN\'inizle giriş yapmaya devam edebilirsiniz.';
+
+  @override
+  String setPasskeysScreenRemoveBody(String name) {
+    return '$name artık hesabınıza giriş yapamaz. Numaranız ve PIN\'inizle giriş yapmaya devam edebilirsiniz.';
+  }
+
+  @override
+  String get setPasskeysScreenCancel => 'İptal';
+
+  @override
+  String get setPasskeysScreenRemove => 'Kaldır';
+
+  @override
+  String get setPasskeysScreenIntro =>
+      'Geçiş anahtarı, numara ve PIN yerine yüzünüz, parmak iziniz veya ekran kilidinizle giriş yapmanızı sağlar. Cihazınızda (veya Apple ya da Google hesabınızda) kalır ve yalnızca GET.ride için çalışır.';
+
+  @override
+  String setPasskeysScreenOpenHost(String host) {
+    return '$host adresini aç';
+  }
+
+  @override
+  String get setPasskeysScreenSaveOnDevice => 'Bu cihaza geçiş anahtarı kaydet';
+
+  @override
+  String get setPasskeysScreenSavedList => 'Kayıtlı geçiş anahtarları';
+
+  @override
+  String get setPasskeysScreenNoneYet => 'Henüz yok.';
+
+  @override
+  String get setPasskeysScreenPasskey => 'Geçiş anahtarı';
+
+  @override
+  String setPasskeysScreenSavedOn(String date) {
+    return '$date tarihinde kaydedildi';
+  }
+
+  @override
+  String setPasskeysScreenSavedOnLastUsed(String saved, String used) {
+    return '$saved tarihinde kaydedildi · son kullanım $used';
+  }
+
+  @override
+  String get setPasskeysScreenOfferTitle =>
+      'Bir dahaki sefere daha hızlı giriş ister misiniz?';
+
+  @override
+  String get setPasskeysScreenOfferBody =>
+      'Bir geçiş anahtarı kaydedin; numara, PIN veya SMS olmadan yüzünüz ya da parmak izinizle giriş yapın.';
+
+  @override
+  String get setPasskeysScreenOfferSave => 'Geçiş anahtarı kaydet';
+
+  @override
+  String get setPasskeysScreenNotNow => 'Şimdi değil';
+
+  @override
+  String get setDeleteAccountScreenSignInAgain =>
+      'Hesabınızı silmek için tekrar giriş yapın.';
+
+  @override
+  String get setDeleteAccountScreenDeletedTitle => 'Hesabınız silindi';
+
+  @override
+  String get setDeleteAccountScreenDeletedBody =>
+      'GET.ride ile yolculuk ettiğiniz için teşekkürler. Numaranızla istediğiniz zaman yeniden kaydolabilirsiniz.';
+
+  @override
+  String get setDeleteAccountScreenClose => 'Kapat';
+
+  @override
+  String get setDeleteAccountScreenTitle => 'Hesabı sil';
+
+  @override
+  String get setDeleteAccountScreenTryAgain => 'Tekrar dene';
+
+  @override
+  String get setDeleteAccountScreenQuestion =>
+      'GET.ride hesabınız silinsin mi?';
+
+  @override
+  String get setDeleteAccountScreenReason =>
+      'Neden ayrılıyorsunuz? (isteğe bağlı)';
+
+  @override
+  String get setDeleteAccountScreenActiveRide =>
+      'Devam eden bir yolculuğunuz var. Bittikten sonra hesabınızı silebilirsiniz.';
+
+  @override
+  String get setDeleteAccountScreenDeleteMine => 'Hesabımı sil';
+
+  @override
+  String get setDeleteAccountScreenKeepMine => 'Hesabımı koru';
+
+  @override
+  String get setDeleteAccountScreenEnterPin => 'PIN\'inizi girin';
+
+  @override
+  String get setDeleteAccountScreenEnterCode => 'Gönderdiğimiz kodu girin';
+
+  @override
+  String get setDeleteAccountScreenPinBody =>
+      'Hesabınızı silmek için siz olduğunuzu doğrulayın. Bu işlem geri alınamaz.';
+
+  @override
+  String get setDeleteAccountScreenCodeBodyYourNumber =>
+      'Numaranıza 6 haneli bir kod gönderdik. Hesabınızı silmek için girin.';
+
+  @override
+  String setDeleteAccountScreenCodeBody(String phone) {
+    return '$phone numarasına 6 haneli bir kod gönderdik. Hesabınızı silmek için girin.';
+  }
+
+  @override
+  String get setDeleteAccountScreenUseSms => 'Bunun yerine SMS kodu kullan';
+
+  @override
+  String get setDeleteAccountScreenResend => 'Kodu tekrar gönder';
+
+  @override
+  String get setAuthDiagnosticsScreenFullNumber =>
+      'Numaranın tamamını ülke koduyla girin, örn. +60123456789.';
+
+  @override
+  String get setAuthDiagnosticsScreenSendTitle =>
+      'Gerçek bir SMS gönderilsin mi?';
+
+  @override
+  String setAuthDiagnosticsScreenSendBody(String phone) {
+    return '$phone numarasına bir giriş kodu gönderilecek.';
+  }
+
+  @override
+  String get setAuthDiagnosticsScreenCancel => 'İptal';
+
+  @override
+  String get setAuthDiagnosticsScreenSend => 'Gönder';
+
+  @override
+  String get setAuthDiagnosticsScreenCopied => 'Rapor kopyalandı';
+
+  @override
+  String get setAuthDiagnosticsScreenTitle => 'Bağlantı tanılama';
+
+  @override
+  String get setAuthDiagnosticsScreenCopy => 'Raporu kopyala';
+
+  @override
+  String get setAuthDiagnosticsScreenIntro =>
+      'Bu cihaz ile GET.ride sunucusu arasındaki her adımı kontrol eder. Bir şey başarısız olursa raporu kopyalayıp desteğe gönderin.';
+
+  @override
+  String get setAuthDiagnosticsScreenRunAgain => 'Yeniden çalıştır';
+
+  @override
+  String get setAuthDiagnosticsScreenCodeNotArriving =>
+      'Giriş kodu gelmiyor mu?';
+
+  @override
+  String get setAuthDiagnosticsScreenSendsOne =>
+      'Girdiğiniz numaraya bir gerçek SMS gönderir.';
+
+  @override
+  String get setAuthDiagnosticsScreenPhoneLabel =>
+      'Ülke koduyla telefon numarası';
+
+  @override
+  String get setAuthDiagnosticsScreenSendTest => 'Test kodu gönder';
+
+  @override
+  String get setDeleteAccountWebScreenEnterNumber =>
+      'Cep telefonu numaranızı girin.';
+
+  @override
+  String get setDeleteAccountWebScreenKept =>
+      'Hesabınız korundu. Bu sayfada oturumunuz kapatıldı.';
+
+  @override
+  String get setDeleteAccountWebScreenTitle => 'Hesabınızı silin';
+
+  @override
+  String get setDeleteAccountWebScreenHeading => 'GET.ride hesabınızı silin';
+
+  @override
+  String setDeleteAccountWebScreenDeveloper(String developer) {
+    return 'GET.ride, $developer tarafından yapılmış bir araç çağırma uygulamasıdır. Bu sayfada uygulama olmadan GET.ride hesabınızın ve ilgili verilerin silinmesini isteyebilirsiniz.';
+  }
+
+  @override
+  String get setDeleteAccountWebScreenChooseHow => 'Yöntemi seçin';
+
+  @override
+  String get setDeleteAccountWebScreenInApp =>
+      'Burada zaten GET.ride\'a giriş yaptınız mı? Hesap ayarlarınızdan silin';
+
+  @override
+  String get setDeleteAccountWebScreenQuestions => 'Sorular';
+
+  @override
+  String setDeleteAccountWebScreenWriteTo(String contact) {
+    return '$contact adresine yazın. Numaranıza artık SMS alamıyorsanız hesabınızdaki e-postadan bize yazın veya numarayı ve GET.ride\'ı en son ne zaman kullandığınızı bildirin.';
+  }
+
+  @override
+  String get setDeleteAccountWebScreenRetentionTitle =>
+      'Verilerinizi ne kadar süre ve neden saklıyoruz';
+
+  @override
+  String get setDeleteAccountWebScreenSignInWay => 'Giriş yap ve sil';
+
+  @override
+  String get setDeleteAccountWebScreenSignInWayText =>
+      'Numaranız ve SMS koduyla giriş yapın. Hesabınız hemen silinir.';
+
+  @override
+  String get setDeleteAccountWebScreenPhoneWay => 'Telefonla talep et';
+
+  @override
+  String get setDeleteAccountWebScreenPhoneWayText =>
+      'Giriş yapamıyor musunuz? Numaranızı SMS koduyla onaylayın, hesabı sizin için silelim.';
+
+  @override
+  String get setDeleteAccountWebScreenSteps => 'Adımlar';
+
+  @override
+  String get setDeleteAccountWebScreenMobileNumber => 'Cep telefonu numarası';
+
+  @override
+  String get setDeleteAccountWebScreenTextMeCode => 'Bana kod gönder';
+
+  @override
+  String get setDeleteAccountWebScreenReason =>
+      'Neden ayrılıyorsunuz? (isteğe bağlı)';
+
+  @override
+  String get setDeleteAccountWebScreenNewCode => 'Yeni kod gönder';
+
+  @override
+  String get setDeleteAccountWebScreenChangeNumber => 'Numarayı değiştir';
+
+  @override
+  String setDeleteAccountWebScreenSignedInAs(String phone) {
+    return '$phone olarak giriş yaptınız.';
+  }
+
+  @override
+  String get setDeleteAccountWebScreenActiveRide =>
+      'Devam eden bir yolculuğunuz var. Bittikten sonra hesabınızı silebilirsiniz.';
+
+  @override
+  String get setDeleteAccountWebScreenDeleteMine => 'Hesabımı sil';
+
+  @override
+  String get setDeleteAccountWebScreenKeepMine => 'Hesabımı koru';
+
+  @override
+  String get setDeleteAccountWebScreenReceived => 'Talep alındı';
+
+  @override
+  String get setDeleteAccountWebScreenDeleted => 'Hesabınız silindi';
+
+  @override
+  String setDeleteAccountWebScreenDeletedOn(String date) {
+    return 'GET.ride hesabınız $date tarihinde silinecek. Tüm cihazlarda oturumu kapattık. Fikrinizi mi değiştirdiniz? O tarihten önce GET.ride\'a tekrar giriş yaparsanız talep iptal edilir.';
+  }
+
+  @override
+  String setDeleteAccountWebScreenThankYou(String days) {
+    return 'GET.ride ile yolculuk ettiğiniz için teşekkürler. Kişisel bilgileriniz, aşağıda açıklandığı gibi $days sonra silinir.';
+  }
+
+  @override
+  String get mTripsScreenTitle => 'Yolculuklar';
+
+  @override
+  String get mTripsScreenScheduledTab => 'Planlı';
+
+  @override
+  String get mCancelledCountdownClosing => 'Kapanıyor';
+
+  @override
+  String mCancelledCountdownIn(String label, String seconds) {
+    return '$label: $seconds sn';
+  }
+
+  @override
+  String mPickupGuideCardTitle(String door) {
+    return '$door noktasında sürücünüzü nasıl bulursunuz';
+  }
+
+  @override
+  String mPickupGuideCardStep(String n) {
+    return 'Fotoğraflı $n adım';
+  }
+
+  @override
+  String mPickupGuideCardSteps(String n) {
+    return 'Fotoğraflı $n adım';
+  }
+
+  @override
+  String get mPickupGuideCardClose => 'Kapat';
+
+  @override
+  String get mPickupGuideCardDone => 'Tamam';
+
+  @override
+  String get mDriverCodeSheetLabel => 'Sürücü kodu';
+
+  @override
+  String get mDriverCodeSheetHelper =>
+      'My Ride kodu (8 karakter) veya GET.me bağlantısı';
+
+  @override
+  String get mDriverCodeSheetScan => 'QR\'ını tara';
+
+  @override
+  String mCityCancelPartsFeeNoteCourier(String fee) {
+    return 'Kuryeniz alış noktasında: şimdi iptal etmek $fee tutar, bir sonraki talebinize eklenir.';
+  }
+
+  @override
+  String mCityCancelPartsFeeNoteDriver(String fee) {
+    return 'Sürücünüz alış noktasında: şimdi iptal etmek $fee tutar, bir sonraki talebinize eklenir.';
+  }
+
+  @override
+  String mCityCancelPartsFeeNote(String fee) {
+    return 'Şimdi iptal etmek $fee tutar; GET.wallet\'tan sürücünüze ödenir (veya bir sonraki yolculuğunuza eklenir). \"Sürücü hareket etmiyor\" ve \"Araç uyuşmuyor\" her zaman ücretsizdir.';
+  }
+
+  @override
+  String get mCityCancelPartsNoShowTitle => 'Yolcu gelmedi mi?';
+
+  @override
+  String get mCityCancelPartsNoShowBody => 'Yolculuk gelmeme olarak sona erer.';
+
+  @override
+  String mCityCancelPartsNoShowBodyFee(String fee) {
+    return 'Yolculuk gelmeme olarak sona erer. Yolcu $fee gelmeme ücreti öder; komisyon düşülerek size ödenir.';
+  }
+
+  @override
+  String get mCityCancelPartsKeepWaiting => 'Beklemeye devam et';
+
+  @override
+  String get mCityCancelPartsEndNoShow => 'Gelmeme olarak bitir';
+
+  @override
+  String mCityCancelPartsWaitingFor(String name) {
+    return '$name bekleniyor';
+  }
+
+  @override
+  String mCityCancelPartsUnlocksIn(String time) {
+    return '\"Yolcu gelmedi\" $time sonra açılır';
+  }
+
+  @override
+  String get mCityCancelPartsCanEnd => 'Gelmeme olarak bitirebilirsiniz';
+
+  @override
+  String get mCityCancelPartsRiderDidntCome => 'Yolcu gelmedi';
+
+  @override
+  String mCityCancelPartsPausedUntil(String rate, String time) {
+    return '$rate Teklifler $time saatine kadar durduruldu.';
+  }
+
+  @override
+  String mWelcomeBackSheetFor(String name) {
+    return '$name için';
+  }
+
+  @override
+  String get mWelcomeBackSheetContinue => 'Rezervasyona devam et';
+
+  @override
+  String get mWelcomeBackSheetStartOver => 'Baştan başla';
+
+  @override
+  String get mWelcomeBackSheetFareNote =>
+      'Devam ettiğinizde ücret yeniden kontrol edilir.';
+
+  @override
+  String get mWelcomeBackSheetVehicleNote => 'Her durumda Araçlarım\'da kalır.';
+
+  @override
+  String get mWelcomeBackSheetPricesNote =>
+      'Devam ettiğinizde fiyatlar yeniden kontrol edilir.';
+
+  @override
+  String get mWelcomeBackSheetTitle => 'Tekrar hoş geldiniz';
+
+  @override
+  String get mWelcomeBackSheetPickup => 'Alış noktası';
+
+  @override
+  String get mWelcomeBackSheetOneStop => 'Yolda 1 durak';
+
+  @override
+  String mWelcomeBackSheetStops(String n) {
+    return 'Yolda $n durak';
+  }
+
+  @override
+  String get mWelcomeBackSheetDestination => 'Varış noktası';
+
+  @override
+  String mUnavailableSheetPickUpWhereIn(String region) {
+    return 'GET.ride şu an $region bölgesinden yolcu almıyor.';
+  }
+
+  @override
+  String get mUnavailableSheetPickUpThere =>
+      'GET.ride şu an oradan yolcu almıyor.';
+
+  @override
+  String mUnavailableSheetDropOffIn(String region) {
+    return 'GET.ride şu an $region bölgesine bırakmıyor.';
+  }
+
+  @override
+  String get mUnavailableSheetDropOffThere =>
+      'GET.ride şu an oraya bırakmıyor.';
+
+  @override
+  String mUnavailableSheetPausedIn(String region) {
+    return 'GET.ride şu an $region bölgesinde durduruldu.';
+  }
+
+  @override
+  String get mUnavailableSheetPausedThere => 'GET.ride şu an orada durduruldu.';
+
+  @override
+  String mUnavailableSheetOutsideIn(String region) {
+    return 'GET.ride, $region bölgesinin o kısmında henüz hizmet vermiyor.';
+  }
+
+  @override
+  String get mUnavailableSheetNoPickupYet => 'Oradan henüz yolcu almıyoruz.';
+
+  @override
+  String get mUnavailableSheetNoGoYet => 'Oraya henüz gitmiyoruz.';
+
+  @override
+  String get mUnavailableSheetTryStop =>
+      'Durağı kaldırmayı veya değiştirmeyi deneyin.';
+
+  @override
+  String get mUnavailableSheetTryPickup =>
+      'Alış noktanızı değiştirmeyi deneyin.';
+
+  @override
+  String get mUnavailableSheetTryDestination =>
+      'Varış noktanızı değiştirmeyi deneyin.';
+
+  @override
+  String mUnavailableSheetMessage(String why, String next) {
+    return '$why $next';
+  }
+
+  @override
+  String get mUnavailableSheetChangePickup => 'Alış noktasını değiştir';
+
+  @override
+  String get mUnavailableSheetRemoveStop => 'Durağı kaldır';
+
+  @override
+  String get mUnavailableSheetChangeDestination => 'Varış noktasını değiştir';
+
+  @override
+  String get mUnavailableSheetClose => 'Kapat';
+
+  @override
+  String get mUnavailableSheetTitle =>
+      'Maalesef GET.ride şu anda kullanılamıyor';
+
+  @override
+  String get mTripHistoryViewRateRider => 'Yolcuyu puanla';
+
+  @override
+  String get mTripHistoryViewLoadError => 'Yolculuklarınız yüklenemedi';
+
+  @override
+  String get mTripHistoryViewTryAgain => 'Tekrar dene';
+
+  @override
+  String get mTripHistoryViewNoTrips => 'Henüz yolculuk yok';
+
+  @override
+  String mTripHistoryViewNoFilteredTrips(String filter) {
+    return '$filter yolculuk yok';
+  }
+
+  @override
+  String get mTripHistoryViewDriverEmpty =>
+      'Sürdüğünüz yolculuklar burada görünür.';
+
+  @override
+  String get mTripHistoryViewRiderEmpty =>
+      'Ayarladığınız yolculuklar burada görünür.';
+
+  @override
+  String get mTripHistoryViewLoadMore => 'Daha fazla yükle';
+
+  @override
+  String mTripHistoryViewTo(String place) {
+    return '$place adresine';
+  }
+
+  @override
+  String get mTripHistoryViewNotCharged => 'Ücret alınmadı';
+
+  @override
+  String mTripHistoryViewPromo(String code, String amount) {
+    return 'Promosyon $code −$amount';
+  }
+
+  @override
+  String get mBookForSheetTitle => 'Kim yolculuk edecek?';
+
+  @override
+  String get mBookForSheetIntro =>
+      'Sürücü onu karşılayıp arayacak. Yolculuğu buradan takip edebilirsiniz.';
+
+  @override
+  String get mBookForSheetFamily => 'Family grubunuz';
+
+  @override
+  String get mBookForSheetAdult => 'Onunla bir yetişkin yolculuk ediyor';
+
+  @override
+  String mBookForSheetTooYoung(String name) {
+    return '$name tek başına yolculuk etmek için çok küçük.';
+  }
+
+  @override
+  String get mBookForSheetPickupCode =>
+      'Sürücü, uygulamada aldığınız 4 haneli alış kodunu kontrol eder.';
+
+  @override
+  String get mBookForSheetContacts => 'Kişilerden seç';
+
+  @override
+  String get mBookForSheetNoPhone => 'Bu kişinin telefon numarası yok.';
+
+  @override
+  String get mBookForSheetContactsError =>
+      'Kişileriniz açılamadı. Lütfen tekrar deneyin.';
+
+  @override
+  String get mBookForSheetName => 'Yolcunun adı';
+
+  @override
+  String get mBookForSheetPhone => 'Yolcunun telefonu';
+
+  @override
+  String get mBookForSheetDone => 'Tamam';
+
+  @override
+  String get mRiderLivenessFlowPending =>
+      'Canlı selfie\'niz inceleniyor. Onaylandıktan sonra devam edebilirsiniz.';
+
+  @override
+  String get mRiderLivenessFlowTitle => 'Canlı selfie çekin';
+
+  @override
+  String get mRiderLivenessFlowBody =>
+      'Devam etmek için profilinize yeni bir canlı selfie gerekiyor. Birkaç saniye sürer ve doğrulama için bir onaylayıcıya gider.';
+
+  @override
+  String get mRiderLivenessFlowNotNow => 'Şimdi değil';
+
+  @override
+  String get mRiderLivenessFlowTake => 'Selfie çek';
+
+  @override
+  String get mRiderLivenessFlowSendError =>
+      'Selfie\'niz gönderilemedi. Lütfen tekrar deneyin.';
+
+  @override
+  String get mRiderLivenessFlowThanks =>
+      'Teşekkürler – selfie\'niz inceleniyor. Onaylandıktan sonra devam edebilirsiniz.';
+
+  @override
+  String mDriverCardPlate(String plate) {
+    return 'Plaka $plate';
+  }
+
+  @override
+  String get mDriverCardYourDriver => 'Sürücünüz';
+
+  @override
+  String mDriverCardRated(String rating) {
+    return '5 üzerinden $rating puan';
+  }
+
+  @override
+  String get mRouteCheckAlerted =>
+      'Acil durum kişilerinize ve GET.ride desteğe haber verdik.';
+
+  @override
+  String get mRouteCheckOk => 'İyiyim';
+
+  @override
+  String get mRouteCheckSos => 'SOS';
+
+  @override
+  String mRouteCheckNoAnswer(String seconds) {
+    return '$seconds sn içinde yanıt gelmezse acil durum kişilerinize ve desteğe haber veririz.';
+  }
+
+  @override
+  String get mVoiceProtectionControllerMicOff =>
+      'Mikrofon erişimi kapalı, bu yüzden bu yolculuk kaydedilmiyor.';
+
+  @override
+  String get mVoiceProtectionControllerStartFailed =>
+      'Yolculuk kaydı başlatılamadı.';
+
+  @override
+  String get mWebBuildGateUpdated => 'GET.ride güncellendi';
+
+  @override
+  String get mWebBuildGateReloadHint =>
+      'En son sürümü almak için bu sayfayı yeniden yükleyin.';
+
+  @override
+  String get mWebBuildGateLater => 'Sonra';
+
+  @override
+  String get mWebBuildGateReload => 'Yeniden yükle';
+
+  @override
+  String get mMapPlacePickerFinding => 'Adres bulunuyor…';
+
+  @override
+  String get mMapPlacePickerNoFix =>
+      'Konumunuz bulunamadı. Konumu açıp tekrar deneyin.';
+
+  @override
+  String get mMapPlacePickerBack => 'Geri';
+
+  @override
+  String get mMapPlacePickerThisPlace => 'Bu yer';
+
+  @override
+  String get mMapPlacePickerChooseEntrance => 'Bir giriş seçin';
+
+  @override
+  String get mMapPlacePickerDone => 'Tamam';
+
+  @override
+  String get mMapPlacePickerUseMyLocation => 'Konumumu kullan';
+
+  @override
+  String get mLiveRideMapRecenter => 'Yeniden ortala';
+
+  @override
+  String get mLiveRideMapFollowCar => 'Aracı takip et';
+
+  @override
+  String get mLiveRideMapPassengerHere => 'Yolcu burada';
+
+  @override
+  String get mLiveRideMapPassenger => 'Yolcu';
+
+  @override
+  String get mHirePartsAskMoreTime => 'Yolcudan ek süre iste';
+
+  @override
+  String mHirePartsLonger(String time) {
+    return 'Kiralama $time uzadı.';
+  }
+
+  @override
+  String get mHirePartsAsked =>
+      'İstendi. Yolcuya haber verildi, uygulamadan yanıt verecek.';
+
+  @override
+  String mHirePartsTimeUsed(String time) {
+    return 'Kullanılan süre: $time';
+  }
+
+  @override
+  String mHirePartsEndsAt(String time) {
+    return '$time saatinde biter';
+  }
+
+  @override
+  String get mHirePartsTimeUp => 'Ayrılan süre doldu.';
+
+  @override
+  String get mHirePartsNearlyUp => 'Kiralama süresi dolmak üzere.';
+
+  @override
+  String get mHirePartsClockStarts =>
+      'Süre, yolculuğu başlattığınızda işlemeye başlar.';
+
+  @override
+  String mHirePartsKmIncluded(String km, String rate) {
+    return '$km km dahil, sonrası $rate / km';
+  }
+
+  @override
+  String mHirePartsWaitingRider(String time) {
+    return '$time ek süre için yolcunun yanıtı bekleniyor.';
+  }
+
+  @override
+  String mHirePartsRiderAsked(String time) {
+    return 'Yolcu $time daha istedi.';
+  }
+
+  @override
+  String get mHirePartsAskExtend => 'Uzatma iste';
+
+  @override
+  String get mHirePartsEndHire => 'Kiralamayı bitir';
+
+  @override
+  String get mHirePartsEndTitle => 'Kiralamayı bitir';
+
+  @override
+  String mHirePartsKmAreIncluded(String km) {
+    return '$km km dahildir. Fazlası fiyata eklenir.';
+  }
+
+  @override
+  String get mHirePartsKmDriven => 'Bu kiralamada gidilen km';
+
+  @override
+  String get mHirePartsMeasured => 'Uygulama tarafından ölçüldü';
+
+  @override
+  String get mHirePartsKm => 'km';
+
+  @override
+  String get mHirePartsCancel => 'İptal';
+
+  @override
+  String get mHirePartsTakeHire => 'Saatlik kiralama al';
+
+  @override
+  String get mHirePartsTakeHireHint =>
+      'Yolcular sizi ve aracınızı saatlik, sabit fiyatla kiralar. Süre dolana kadar onlarla kalırsınız.';
+
+  @override
+  String get mMultiHirePartsOneDay => '1 gün';
+
+  @override
+  String mMultiHirePartsDays(String n) {
+    return '$n gün';
+  }
+
+  @override
+  String mMultiHirePartsOneWeekDays(String days) {
+    return '1 hafta, $days gün';
+  }
+
+  @override
+  String mMultiHirePartsWeeksDays(String n, String days) {
+    return '$n hafta, $days gün';
+  }
+
+  @override
+  String mMultiHirePartsOneMonthDays(String days) {
+    return '1 ay, $days gün';
+  }
+
+  @override
+  String mMultiHirePartsMonthsDays(String n, String days) {
+    return '$n ay, $days gün';
+  }
+
+  @override
+  String mMultiHirePartsHoursADay(String hours) {
+    return 'günde $hours';
+  }
+
+  @override
+  String mMultiHirePartsKmADay(String km) {
+    return 'günde $km km';
+  }
+
+  @override
+  String get mMultiHirePartsOvernight => 'gece konaklamalı';
+
+  @override
+  String mMultiHirePartsKmAWeek(String km) {
+    return 'haftada $km km';
+  }
+
+  @override
+  String mMultiHirePartsKmAMonth(String km) {
+    return 'ayda $km km';
+  }
+
+  @override
+  String mMultiHirePartsMoreDays(String n, String date) {
+    return 've $n gün daha, $date tarihine kadar';
+  }
+
+  @override
+  String mMultiHirePartsFrom(String place) {
+    return 'Nereden: $place';
+  }
+
+  @override
+  String get mMultiHirePartsFromPickup => 'Alış noktasından';
+
+  @override
+  String mMultiHirePartsTo(String place) {
+    return 'Nereye: $place';
+  }
+
+  @override
+  String mMultiHirePartsTaken(String date) {
+    return '$date tarihinden itibaren her gün sizin. Yolcuya haber verildi.';
+  }
+
+  @override
+  String get mMultiHirePartsTakeEveryDay => 'Her günü al';
+
+  @override
+  String mCourierPartsParcel(String size) {
+    return 'Paket $size';
+  }
+
+  @override
+  String get mCourierPartsEnterCode => 'Onay kodunu girin';
+
+  @override
+  String get mCourierPartsAskRecipient =>
+      'Alıcıdan 4 haneli kodu isteyin. Kod doğruysa paketi teslim edin.';
+
+  @override
+  String get mCourierPartsCancel => 'İptal';
+
+  @override
+  String get mCourierPartsConfirm => 'Onayla';
+
+  @override
+  String get mFreightPartsClosedBody => 'kapalı kasa';
+
+  @override
+  String mFreightPartsDeclaredValue(String amount) {
+    return 'Beyan edilen değer $amount';
+  }
+
+  @override
+  String get mFreightPartsPhotoLocked => 'Fotoğraf, kabul ettiğinizde görünür.';
+
+  @override
+  String get mFreightPartsPhotoTap => 'Büyük görmek için fotoğrafa dokunun.';
+
+  @override
+  String mFreightPartsWaiting(String time) {
+    return 'Bekleme $time';
+  }
+
+  @override
+  String mFreightPartsSoFar(String rule, String fee) {
+    return '$rule · şimdiye kadar $fee';
+  }
+
+  @override
+  String get mFreightPartsCameraError =>
+      'Kamera açılamadı. Ayarlar\'da GET.ride\'ın kamerayı kullanabildiğini kontrol edin.';
+
+  @override
+  String get mFreightPartsPhotoAdded => 'Fotoğraf eklendi.';
+
+  @override
+  String get mFreightPartsAskCancelTitle =>
+      'Göndericiden iptal etmesi istensin mi?';
+
+  @override
+  String mFreightPartsAskCancelParcel(String minutes) {
+    return 'Paket araçta, bu yüzden karar göndericinin. $minutes dk içinde yanıt vermezse talep iptal edilir.';
+  }
+
+  @override
+  String mFreightPartsAskCancelGoods(String minutes) {
+    return 'Yük araçta, bu yüzden karar göndericinin. $minutes dk içinde yanıt vermezse talep iptal edilir.';
+  }
+
+  @override
+  String get mFreightPartsKeepTrip => 'Yolculuğu sürdür';
+
+  @override
+  String get mFreightPartsAskToCancel => 'İptal iste';
+
+  @override
+  String get mFreightPartsSenderAsked => 'Göndericiye soruldu.';
+
+  @override
+  String mFreightPartsAgain(String label) {
+    return '$label (tekrar)';
+  }
+
+  @override
+  String mFreightPartsWaitingFee(String minutes, String fee) {
+    return 'Bekleme $minutes dk: ücrete + $fee';
+  }
+
+  @override
+  String get mFreightPartsPickupPhoto => 'Alış fotoğrafını çek';
+
+  @override
+  String get mFreightPartsDropoffPhoto => 'Teslimat fotoğrafını çek';
+
+  @override
+  String get mFreightPartsCancelAsked =>
+      'Göndericinin iptal isteğinize yanıt vermesi bekleniyor.';
+
+  @override
+  String get mFreightPartsAskSenderCancel => 'Göndericiden iptal iste';
+
+  @override
+  String mCityExtrasPartsTippedAll(String name, String amount) {
+    return '$name $amount bahşiş verdi (tamamı sizin).';
+  }
+
+  @override
+  String mCityExtrasPartsTippedNet(String name, String amount, String net) {
+    return '$name $amount bahşiş verdi (komisyon sonrası $net).';
+  }
+
+  @override
+  String mCityExtrasPartsRiderTippedAll(String amount) {
+    return 'Yolcunuz $amount bahşiş verdi (tamamı sizin).';
+  }
+
+  @override
+  String mCityExtrasPartsRiderTippedNet(String amount, String net) {
+    return 'Yolcunuz $amount bahşiş verdi (komisyon sonrası $net).';
+  }
+
+  @override
+  String get mCityExtrasPartsCashTip =>
+      'Nakit bahşiş aldım (yalnızca kazançlarınız için)';
+
+  @override
+  String get mCityExtrasPartsHowMuch => 'Ne kadar (isteğe bağlı)';
+
+  @override
+  String get mCityExtrasPartsOnlyYou => 'Bunu yalnızca siz görürsünüz';
+
+  @override
+  String get mCityExtrasPartsSave => 'Kaydet';
+
+  @override
+  String get wPdfActionsShare => 'Paylaş';
+
+  @override
+  String get wPdfActionsShareSubtitle =>
+      'WhatsApp, e-posta veya başka bir uygulamayla gönderin';
+
+  @override
+  String get wPdfActionsDownload => 'İndir';
+
+  @override
+  String get wPdfActionsDownloadSubtitle => 'Bu cihaza kaydet';
+
+  @override
+  String wPdfActionsSaved(String filename) {
+    return '$filename kaydedildi';
+  }
+
+  @override
+  String get wChatPhotoTakePhoto => 'Fotoğraf çek';
+
+  @override
+  String get wChatPhotoChooseFromGallery => 'Galeriden seç';
+
+  @override
+  String get wChatPhotoAddCaption => 'Açıklama ekle';
+
+  @override
+  String get wChatPhotoSendPhoto => 'Fotoğraf gönder';
+
+  @override
+  String get wChatPhotoTitle => 'Fotoğraf';
+
+  @override
+  String get wTollBoothsTitle => 'Rotadaki gişeler';
+
+  @override
+  String get wTollBoothsBadge => 'GİŞE';
+
+  @override
+  String wTollBoothsPlaza(String number) {
+    return 'Gişe $number';
+  }
+
+  @override
+  String wTollBoothsEst(String amount) {
+    return 'Tahmini $amount';
+  }
+
+  @override
+  String get wTollBoothsTotal => 'Toplam tahmini geçiş ücreti';
+
+  @override
+  String get wPermissionsNoticeTitle => 'GET.ride telefonunuzdan neler ister';
+
+  @override
+  String get wPermissionsNoticeIntro =>
+      'Uygulama her birine ilk ihtiyaç duyduğunda telefonunuz size sorar. Bunları istediğiniz zaman telefonunuzun Ayarlar\'ından değiştirebilirsiniz. Ne işe yaradığını, kimin gördüğünü ve ne zaman çalıştığını okumak için birine dokunun.';
+
+  @override
+  String get wPermissionsNoticeDriverMode => 'Sürücü modu';
+
+  @override
+  String get wPermissionsNoticeNewsOffers => 'Bana haber ve teklif gönder';
+
+  @override
+  String get wPermissionsNoticeNewsOffersSubtitle =>
+      'Ara sıra duyurular ve promosyonlar, bildirim ve SMS ile. İstediğiniz zaman Ayarlar > Bildirimler > Haberler ve teklifler bölümünden değiştirin veya promosyon SMS\'ine STOP yazıp yanıtlayın.';
+
+  @override
+  String get wPermissionsNoticeOk => 'Tamam';
+
+  @override
+  String get wLiveSelfieGateTitle => 'Önce canlı bir selfie çekin';
+
+  @override
+  String get wLiveSelfieGateBody =>
+      'Bu belgede fotoğrafınız var, bu yüzden onu canlı bir selfie ile eşleştiriyoruz. Telefonu göz hizasında tutun; fotoğraf iki hareketten sonra, kameraya düz baktığınızda çekilir.';
+
+  @override
+  String get wLiveSelfieGateCancel => 'İptal';
+
+  @override
+  String get wLiveSelfieGateTake => 'Selfie çek';
+
+  @override
+  String get wMapRecenterMyLocation => 'Konumum';
+
+  @override
+  String get wMapRecenterPointNorth => 'Kuzeyi göster';
+
+  @override
+  String get wMapRecenterShowWholeRoute => 'Tüm rotayı göster';
+
+  @override
+  String get wMapTrafficHide => 'Trafiği gizle';
+
+  @override
+  String get wMapTrafficShow => 'Trafiği göster';
+
+  @override
+  String get wMapCreditOpen => 'Harita künyesi';
+
+  @override
+  String get wMapCreditClose => 'Harita künyesini kapat';
+
+  @override
+  String get wIdAutoCheckPanelChecking => 'Kimliğiniz kontrol ediliyor';
+
+  @override
+  String get wIdAutoCheckPanelFilledFromId =>
+      'Adınız, doğum tarihiniz, cinsiyetiniz ve adresiniz kimliğinizden dolduruldu.';
+
+  @override
+  String get wIdAutoCheckPanelPassed => 'Geçti';
+
+  @override
+  String get wIdAutoCheckPanelNotPassed => 'Geçmedi';
+
+  @override
+  String wDialCountryPickerSemantics(String dialCode, String country) {
+    return 'Ülke kodu $dialCode, $country';
+  }
+
+  @override
+  String get wDialCountryPickerSearch => 'Ülke veya kod ara';
+
+  @override
+  String get wDialCountryPickerNoneFound => 'Ülke bulunamadı';
+
+  @override
+  String get wCancelRequestPromptTitle => 'Bu yolculuk iptal edilsin mi?';
+
+  @override
+  String get wCancelRequestPromptDecline => 'Reddet';
+
+  @override
+  String get wCancelRequestPromptApprove => 'Onayla';
+
+  @override
+  String get wAppNoticeClose => 'Kapat';
+
+  @override
+  String get wAppNoticeOk => 'Tamam';
+
+  @override
+  String get wAppNoticeClosesByItself => 'Kendiliğinden kapanır';
+
+  @override
+  String get wAppIconChangedTitle => 'Uygulama simgesi güncellendi';
+
+  @override
+  String get wAppIconChangedBody =>
+      'Uygulama simgesi ekip tarafından yenilendi. Yeni görünümün tadını çıkarın!';
+
+  @override
+  String get wAppIconChangedContinue => 'Devam';
+
+  @override
+  String get wPermitViewsViewPermit => 'İzni görüntüle';
+
+  @override
+  String get wPermitViewsClose => 'Kapat';
+
+  @override
+  String wPlateChipSemantics(String plate) {
+    return 'Plaka $plate';
+  }
+
+  @override
+  String wPlateChipRatedStars(String rating) {
+    return '$rating yıldız puan';
+  }
+
+  @override
+  String get wNotificationsOffBannerTitle => 'Bildirimler kapalı';
+
+  @override
+  String get wNotificationsOffBannerText =>
+      'Bildirimler kapalı. GET.ride kapalıyken aramaları veya yeni yolculukları duymazsınız.';
+
+  @override
+  String get wNotificationsOffBannerOpenSettings => 'Ayarları aç';
+
+  @override
+  String get wSideMenuHostCloseMenu => 'Menüyü kapat';
+
+  @override
+  String get wSideMenuHostMenu => 'Menü';
+
+  @override
+  String get wSideMenuTilesComingSoonTitle => 'Çok Yakında';
+
+  @override
+  String get wSideMenuTilesComingSoonBody => 'Bu özellik henüz kullanılamıyor.';
+
+  @override
+  String get wSideMenuTilesOk => 'Tamam';
+
+  @override
+  String get wSideMenuTilesNeedsVehicle => 'Aktif bir araç gerekir';
+
+  @override
+  String get wSideMenuTilesSoon => 'Yakında';
+
+  @override
+  String get wSideMenuTilesNew => 'YENİ';
+
+  @override
+  String get wSideMenuTeksiEv => 'TEKSI EV sipariş et';
+
+  @override
+  String get wSideMenuCity => 'Şehir';
+
+  @override
+  String get wSideMenuRequestHistory => 'Talep geçmişi';
+
+  @override
+  String get wSideMenuScheduledRides => 'İleri Tarihli Yolculuk';
+
+  @override
+  String get wSideMenuMyRide => 'My Ride';
+
+  @override
+  String get wSideMenuMyQr => 'My QR';
+
+  @override
+  String get wSideMenuFamily => 'Family';
+
+  @override
+  String get wSideMenuFreight => 'Yük Taşıma';
+
+  @override
+  String get wSideMenuCourier => 'Kurye';
+
+  @override
+  String get wSideMenuBuySell => 'Al & Sat';
+
+  @override
+  String get wSideMenuGrocery => 'Market alışverişi';
+
+  @override
+  String get wSideMenuCityToCity => 'City to City';
+
+  @override
+  String get wSideMenuFood => 'Yemek';
+
+  @override
+  String get wSideMenuPharmacy => 'Eczane';
+
+  @override
+  String get wSideMenuShopping => 'Alışveriş';
+
+  @override
+  String get wSideMenuMall => 'AVM';
+
+  @override
+  String get wSideMenuFinance => 'Finans';
+
+  @override
+  String get wSideMenuBillsPrepaid => 'Faturalar ve Ön Ödemeli';
+
+  @override
+  String get wSideMenuDineOut => 'Dışarıda Yemek';
+
+  @override
+  String get wSideMenuMart => 'Market';
+
+  @override
+  String get wSideMenuExpress => 'Ekspres';
+
+  @override
+  String get wSideMenuHotel => 'Otel';
+
+  @override
+  String get wSideMenuGift => 'Hediye';
+
+  @override
+  String get wSideMenuLoan => 'Kredi';
+
+  @override
+  String get wSideMenuPayLater => 'Sonra Öde';
+
+  @override
+  String get wSideMenuInsurance => 'Sigorta';
+
+  @override
+  String get wSideMenuWallet => 'Cüzdan';
+
+  @override
+  String get wSideMenuApprover => 'Onaylar';
+
+  @override
+  String get wSideMenuMyTeam => 'Ekibim';
+
+  @override
+  String get wSideMenuTeamLocation => 'Ekip Konumu';
+
+  @override
+  String get wSideMenuNotifications => 'Bildirimler';
+
+  @override
+  String get wSideMenuSafety => 'Güvenlik';
+
+  @override
+  String get wSideMenuSettings => 'Ayarlar';
+
+  @override
+  String get wSideMenuUserGuide => 'Kullanım Kılavuzu';
+
+  @override
+  String get wSideMenuHelpAssistant => 'Yardım asistanı';
+
+  @override
+  String get wSideMenuSupport => 'Destek';
+
+  @override
+  String get wSideMenuEmergencyContacts => 'Acil durum kişileri';
+
+  @override
+  String get wSideMenuInviteFriends => 'Arkadaşlarını davet et';
+
+  @override
+  String get wSideMenuLogout => 'Çıkış';
+
+  @override
+  String get wSideMenuDashboard => 'Pano';
+
+  @override
+  String get wSideMenuMygig => 'myGiG';
+
+  @override
+  String get wSideMenuMygigScheduled => 'Planlı myGiG';
+
+  @override
+  String get wSideMenuMygigHotspots => 'myGiG yoğun bölgeleri';
+
+  @override
+  String get wSideMenuMyRideCode => 'My Ride kodu';
+
+  @override
+  String get wSideMenuEarnings => 'Kazançlar';
+
+  @override
+  String get wSideMenuTelematics => 'Telematik';
+
+  @override
+  String get wSideMenuTripHistory => 'Yolculuk geçmişi';
+
+  @override
+  String get wSideMenuScheduledRidesPartner => 'Planlı yolculuklar';
+
+  @override
+  String get wSideMenuVehicle => 'Araç';
+
+  @override
+  String get wSideMenuServices => 'Hizmetler';
+
+  @override
+  String get wSideMenuMyPermit => 'İznim';
+
+  @override
+  String get wSideMenuStandGroups => 'Durak grupları';
+
+  @override
+  String get wSideMenuVehicleInformation => 'Araç bilgileri';
+
+  @override
+  String get wSideMenuDocuments => 'Belgeler';
+
+  @override
+  String get wSideMenuSignOut => 'Çıkış yap';
+
+  @override
+  String get wSideMenuRide => 'Yolculuk';
+
+  @override
+  String get wSideMenuTrips => 'Yolculuklar';
+
+  @override
+  String get wSideMenuDrive => 'Sürüş';
+
+  @override
+  String get wSideMenuAccount => 'Hesap';
+
+  @override
+  String get wSideMenuPartnerModeButton => 'Ortak Modu';
+
+  @override
+  String get wSideMenuPassengerModeButton => 'Yolcu Modu';
+
+  @override
+  String get kGateSnapOther => 'Diğer';
+
+  @override
+  String get kRideCallYourDriver => 'Sürücünüz';
+
+  @override
+  String get kRideCallYourPassenger => 'Yolcunuz';
+
+  @override
+  String kRideCallRideTo(String place) {
+    return '$place yolculuğu';
+  }
+
+  @override
+  String get kRideCallAlreadyOnCall => 'Bu yolculukta zaten bir arama var.';
+
+  @override
+  String get kRideCallOnlyDuringRide =>
+      'Aramalar yalnızca yolculuk sırasında yapılabilir.';
+
+  @override
+  String get kRideCallCouldNotPlace =>
+      'Arama yapılamadı. Bağlantınızı kontrol edip tekrar deneyin.';
+
+  @override
+  String get kRiderRatingTripOne => '1 yolculuk';
+
+  @override
+  String kRiderRatingTripsMany(String count) {
+    return '$count yolculuk';
+  }
+
+  @override
+  String get kRiderRatingNoRatings => 'Henüz puan yok';
+
+  @override
+  String kRiderRatingFromOne(String rating) {
+    return '1 puandan $rating';
+  }
+
+  @override
+  String kRiderRatingFromMany(String rating, String count) {
+    return '$count puandan $rating';
+  }
+
+  @override
+  String get kRiderRatingTooLate =>
+      'Bu yolculuğu puanlamak için artık çok geç.';
+
+  @override
+  String get kRiderRatingNotFinished =>
+      'Yolcuyu yolculuk bittikten sonra puanlayabilirsiniz.';
+
+  @override
+  String get kRiderRatingSendFailed =>
+      'Puan gönderilemedi. Bağlantınızı kontrol edip tekrar deneyin.';
+
+  @override
+  String get kSearchStageSearchingTitle => 'Sürücü aranıyor';
+
+  @override
+  String get kSearchStageSearchingSubtitle => 'Tüm sürücüler doğrulanmıştır';
+
+  @override
+  String get kSearchStageOfferingTitle => 'Ücretiniz sunuluyor';
+
+  @override
+  String get kSearchStageOfferingSubtitle =>
+      'Yakındaki sürücüler fiyatınızı görüyor';
+
+  @override
+  String get kSearchStageWaitingTitle => 'Yanıtlar bekleniyor';
+
+  @override
+  String get kSearchStageWaitingSubtitle => 'Sürücünüzü siz seçersiniz';
+
+  @override
+  String get kSearchStageFurtherTitle => 'Daha uzakta aranıyor';
+
+  @override
+  String get kSearchStageFurtherSubtitle => 'Arama alanı genişletiliyor';
+
+  @override
+  String get kSearchStageSendingTitle => 'İsteğiniz gönderiliyor';
+
+  @override
+  String get kSearchStageSendingSubtitle =>
+      'Yakındaki sürücüler yolculuğunuzu görüyor';
+
+  @override
+  String get kTripStartWrongCode =>
+      'Bu kod doğru değil. Yolcudan uygulamasında kontrol etmesini isteyin.';
+
+  @override
+  String kTripStartTooManyTries(String minutes) {
+    return 'Çok fazla yanlış kod. $minutes dk sonra tekrar deneyin veya yolcudan destekle iletişime geçmesini isteyin.';
+  }
+
+  @override
+  String get kPartnerDocCheckNotUploaded => 'yüklenmedi';
+
+  @override
+  String get kPartnerDocCheckRejected => 'reddedildi';
+
+  @override
+  String get kPartnerDocCheckExpired => 'süresi doldu';
+
+  @override
+  String kPartnerDocCheckMore(String count) {
+    return '• +$count tane daha';
+  }
+
+  @override
+  String kReferralMessage(String code, String link) {
+    return 'GET.ride\'da bana katılın!\n\n$code davet kodumla kaydolun, ikimiz de yolculuklarda harcamak için bonus GET.coin kazanalım.\n\n$link';
+  }
+
+  @override
+  String get kReferralInvitedToRide => 'Yolculuğa davetlisiniz';
+
+  @override
+  String kReferralNameInviting(String name) {
+    return '$name sizi yolculuğa davet ediyor';
+  }
+
+  @override
+  String kReferralAppliedBonus(String coins) {
+    return 'Davet uygulandı. Hoş geldin bonusu: GET.coin\'inize $coins eklendi.';
+  }
+
+  @override
+  String get kReferralApplied => 'Davet uygulandı.';
+
+  @override
+  String get kReferralNotFound => 'Bu davet kodu bulunamadı.';
+
+  @override
+  String get kReferralOwnCode => 'Kendi davet kodunuzu kullanamazsınız.';
+
+  @override
+  String get kReferralAlreadyApplied =>
+      'Bu hesaba zaten bir davet kodu uygulanmış.';
+
+  @override
+  String get kReferralOff => 'Davet ödülleri şu anda kapalı.';
+
+  @override
+  String get kReferralNewOnly =>
+      'Davet kodları yalnızca yeni bir hesapta kullanılabilir.';
+
+  @override
+  String get kReferralSignInAgain =>
+      'Davet kodunu uygulamak için tekrar giriş yapın.';
+
+  @override
+  String get kReferralCouldNotApply => 'Davet kodu uygulanamadı.';
+
+  @override
+  String kReferralBonusBoth(String friendCoins, String yourCoins) {
+    return 'Bir arkadaşınızı davet edin: kodunuzla kaydolduğunda o $friendCoins, siz $yourCoins kazanırsınız.';
+  }
+
+  @override
+  String kReferralBonusFriend(String coins) {
+    return 'Bir arkadaşınızı davet edin: kodunuzla kaydolduğunda $coins kazanır.';
+  }
+
+  @override
+  String kReferralBonusYou(String coins) {
+    return 'Bir arkadaşınızı davet edin: kodunuzla kaydolduğunda siz $coins kazanırsınız.';
+  }
+
+  @override
+  String kReferralSignupHint(String coins) {
+    return 'Bir arkadaşınız mı davet etti? $coins kazanırsınız.';
+  }
+
+  @override
+  String kHourlyHireHours(String hours) {
+    return '$hours sa';
+  }
+
+  @override
+  String kHourlyHireMinutes(String minutes) {
+    return '$minutes dk';
+  }
+
+  @override
+  String kHourlyHireHoursMinutes(String hours, String minutes) {
+    return '$hours sa $minutes dk';
+  }
+
+  @override
+  String kHourlyHireTitle(String hours) {
+    return 'Saatlik kiralama · $hours';
+  }
+
+  @override
+  String kHourlyHireRateLine(String rate, String km) {
+    return '$rate / sa · $km km dahil';
+  }
+
+  @override
+  String kHourlyHireTermsLine(String overtime, String extraKm) {
+    return 'Fazla mesai $overtime / sa, ek km $extraKm / km, yakıt dahil';
+  }
+
+  @override
+  String get kHourlyHireHire => 'Kiralama';
+
+  @override
+  String kHourlyHireDayHeading(String title, String day, String days) {
+    return '$title · $days günün $day. günü';
+  }
+
+  @override
+  String kHourlyHireUsedOf(String used, String total) {
+    return '$used / $total';
+  }
+
+  @override
+  String kHourlyHireLine(String hours) {
+    return 'Saatlik kiralama $hours';
+  }
+
+  @override
+  String kHourlyHireSpan(String title, String start, String end) {
+    return '$title, $start - $end';
+  }
+
+  @override
+  String get kHourlyHireErrOff => 'Saatlik sürücü kiralama kullanılamıyor.';
+
+  @override
+  String get kHourlyHireErrServiceOff =>
+      'Bu araç burada saatlik kiralanamaz. Başka bir araç seçin.';
+
+  @override
+  String get kHourlyHireErrNoRate =>
+      'Bu aracın burada henüz saatlik fiyatı yok. Başka bir araç seçin.';
+
+  @override
+  String get kHourlyHireErrHours =>
+      'Gösterilen aralıkta bir saat sayısı seçin.';
+
+  @override
+  String get kHourlyHireErrCash =>
+      'Saatlik kiralama uygulamada ödenir. GET.wallet\'ı seçin.';
+
+  @override
+  String get kHourlyHireErrNowOff =>
+      'Saatlik kiralama yalnızca ileri bir zaman için rezerve edilebilir.';
+
+  @override
+  String get kHourlyHireErrLaterOff =>
+      'Saatlik kiralama ileri bir zaman için rezerve edilemez.';
+
+  @override
+  String get kHourlyHireErrBusiness =>
+      'Bu kiralama bir işletme hesabına yansıtılamaz.';
+
+  @override
+  String get kHourlyHireErrBalance =>
+      'GET.wallet\'ınıza bakiye yükleyin: kiralama ücreti kiralama bitene kadar bloke edilir.';
+
+  @override
+  String get kHourlyHireErrExtendPending =>
+      'Yanıt bekleyen bir uzatma zaten var.';
+
+  @override
+  String get kHourlyHireErrExtendGone => 'Bu uzatma zaten yanıtlandı.';
+
+  @override
+  String get kHourlyHireErrExtendChoice => 'Sunulan sürelerden birini seçin.';
+
+  @override
+  String get kHourlyHireErrNotOn => 'Bu kiralama devam etmiyor.';
+
+  @override
+  String get kHourlyHireErrKm => 'Gidilen km\'yi girin (0 - 5000).';
+
+  @override
+  String get kHourlyHireErrDriverOff =>
+      'Saatlik kiralama almak için tercihlerinizden \"Saatlik kiralama al\" seçeneğini açın.';
+
+  @override
+  String get kHourlyHireErrFixedFare => 'Saatlik kiralama sabit fiyatlıdır.';
+
+  @override
+  String get kHourlyHireErrEndUse =>
+      'Saatlik kiralamayı bitirmek için Kiralamayı bitir\'i kullanın.';
+
+  @override
+  String get kHourlyHireEarlyEndBooked =>
+      'Erken bitirseniz de rezerve edilen saatler ödenir.';
+
+  @override
+  String kHourlyHireEarlyEndMinimum(String hours) {
+    return 'Erken bitirirseniz kullanılan saatler ödenir, en az $hours.';
+  }
+
+  @override
+  String get kHourlyHireEarlyEndUsed =>
+      'Erken bitirirseniz kullanılan saatler ödenir.';
+
+  @override
+  String get kMultiDayHireMon => 'Pzt';
+
+  @override
+  String get kMultiDayHireTue => 'Sal';
+
+  @override
+  String get kMultiDayHireWed => 'Çar';
+
+  @override
+  String get kMultiDayHireThu => 'Per';
+
+  @override
+  String get kMultiDayHireFri => 'Cum';
+
+  @override
+  String get kMultiDayHireSat => 'Cmt';
+
+  @override
+  String get kMultiDayHireSun => 'Paz';
+
+  @override
+  String get kMultiDayHireDayOne => '1 gün';
+
+  @override
+  String kMultiDayHireDaysMany(String count) {
+    return '$count gün';
+  }
+
+  @override
+  String get kMultiDayHireWeekOne => '1 hafta';
+
+  @override
+  String kMultiDayHireWeeksMany(String count) {
+    return '$count hafta';
+  }
+
+  @override
+  String get kMultiDayHireMonthOne => '1 ay';
+
+  @override
+  String kMultiDayHireMonthsMany(String count) {
+    return '$count ay';
+  }
+
+  @override
+  String kMultiDayHireLeadHours(String hours) {
+    return 'En az $hours saat önceden rezervasyon yapın.';
+  }
+
+  @override
+  String kMultiDayHireAheadDays(String days) {
+    return 'En fazla $days gün önceden rezervasyon yapın.';
+  }
+
+  @override
+  String get kMultiDayHireMealAllowance => 'Yemek ödeneği';
+
+  @override
+  String get kMultiDayHireOvernightAllowance => 'Konaklama ödeneği';
+
+  @override
+  String get kMultiDayHireStatusEachDay => 'Her gün için sürücü aranıyor';
+
+  @override
+  String get kMultiDayHireStatusEndingEarly => 'Bildirimle erken bitiyor';
+
+  @override
+  String get kMultiDayHireStatusEveryDay => 'Tüm günler için sürücü aranıyor';
+
+  @override
+  String get kMultiDayHireStatusConfirmed => 'Sürücü onaylandı';
+
+  @override
+  String get kMultiDayHireStatusOnTheGo => 'Devam ediyor';
+
+  @override
+  String get kMultiDayHireStatusCompleted => 'Tamamlandı';
+
+  @override
+  String get kMultiDayHireStatusCancelled => 'İptal edildi';
+
+  @override
+  String get kMultiDayHireStatusNoDriver => 'Sürücü bulunamadı';
+
+  @override
+  String get kMultiDayHirePayBusiness =>
+      'İşletme hesabından gün gün tahsil edilir';
+
+  @override
+  String kMultiDayHirePaid(String amount) {
+    return '$amount ödendi';
+  }
+
+  @override
+  String kMultiDayHireDepositPaidBalance(String deposit, String balance) {
+    return '$deposit depozito ödendi, $balance 1. günde';
+  }
+
+  @override
+  String kMultiDayHireDepositPaidDaily(String deposit) {
+    return '$deposit depozito ödendi; kalanı her gün sonunda ödenir';
+  }
+
+  @override
+  String kMultiDayHireDayOf(String day, String days) {
+    return '$days günün $day. günü';
+  }
+
+  @override
+  String kMultiDayHireSpan(
+    String length,
+    String date,
+    String time,
+    String hours,
+  ) {
+    return '$date $time itibarıyla $length · günde $hours';
+  }
+
+  @override
+  String kMultiDayHirePeriodSpan(
+    String length,
+    String date,
+    String time,
+    String weekdays,
+    String hours,
+  ) {
+    return '$date $time itibarıyla $length · $weekdays · günde $hours';
+  }
+
+  @override
+  String get kMultiDayHireNoDay => 'Gün yok';
+
+  @override
+  String get kMultiDayHireEveryDay => 'Her gün';
+
+  @override
+  String kMultiDayHireDayRange(String first, String last) {
+    return '$first - $last';
+  }
+
+  @override
+  String get kMultiDayHireLateDeposit => 'Bundan sonra depozito iade edilmez.';
+
+  @override
+  String kMultiDayHireLatePercent(String percent) {
+    return 'Bundan sonra fiyatın %$percent kadarı iade edilmez.';
+  }
+
+  @override
+  String get kMultiDayHireLateFirstDay =>
+      'Bundan sonra ilk gün ücretlendirilir.';
+
+  @override
+  String get kMultiDayHireErrDays =>
+      'Gösterilen aralıkta bir gün sayısı seçin.';
+
+  @override
+  String get kMultiDayHireErrPeriods =>
+      'Gösterilen aralıkta bir hafta veya ay sayısı seçin.';
+
+  @override
+  String get kMultiDayHireErrWeekdays =>
+      'En az bir iş günü olacak şekilde haftanın günlerini seçin.';
+
+  @override
+  String get kMultiDayHireErrDepositOff =>
+      'Bu kiralama rezervasyon sırasında tamamen ödenir.';
+
+  @override
+  String get kMultiDayHireErrLead => 'Daha geç bir ilk gün seçin.';
+
+  @override
+  String get kMultiDayHireErrAhead => 'Daha yakın bir ilk gün seçin.';
+
+  @override
+  String get kMultiDayHireErrPay =>
+      'Bu kiralama GET.wallet\'tan ödenir veya bir işletme hesabına yansıtılır.';
+
+  @override
+  String get kMultiDayHireErrPrepayOff =>
+      'Kiralamanın tamamını şimdi ödeme seçeneği sunulmuyor. Depozitoyu ödeyin.';
+
+  @override
+  String get kMultiDayHireErrBookingLimit =>
+      'İzin verilen sayıda kiralamayı zaten rezerve ettiniz.';
+
+  @override
+  String get kMultiDayHireErrWholeBooking =>
+      'Bu kiralama tüm günleri için alınır: kiralamanın kartından kabul edin.';
+
+  @override
+  String get kMultiDayHireErrBookingCancel =>
+      'Kiralamayı rezervasyonundan iptal edin: günleri birlikte iptal edilir.';
+
+  @override
+  String kPartnerTypeRulesEnterYear(String type, String years) {
+    return 'Aracın yılını girin: $type araçları en fazla $years yaşında olmalıdır.';
+  }
+
+  @override
+  String kPartnerTypeRulesEnterYearIn(String type, String place, String years) {
+    return 'Aracın yılını girin: $place bölgesinde $type araçları en fazla $years yaşında olmalıdır.';
+  }
+
+  @override
+  String kPartnerTypeRulesTooOld(String type, String years, String age) {
+    return '$type araçları en fazla $years yaşında olmalıdır (bu araç $age yaşında).';
+  }
+
+  @override
+  String kPartnerTypeRulesTooOldIn(
+    String type,
+    String place,
+    String years,
+    String age,
+  ) {
+    return '$place bölgesinde $type araçları en fazla $years yaşında olmalıdır (bu araç $age yaşında).';
+  }
+
+  @override
+  String get kPartnerTypeRulesHailNotOffered =>
+      'Sokaktan çevirme, Partner Service türünüz için burada sunulmuyor. E-hailing işleri için uygulamayı kullanın.';
+
+  @override
+  String kPromoCodesPercentOff(String percent) {
+    return '%$percent indirim';
+  }
+
+  @override
+  String kPromoCodesPercentOffUpTo(String percent, String max) {
+    return '%$percent indirim (en fazla $max)';
+  }
+
+  @override
+  String kPromoCodesAmountOff(String amount) {
+    return '$amount indirim';
+  }
+
+  @override
+  String get kPromoCodesNotValid => 'Bu kod geçerli değil.';
+
+  @override
+  String get kPromoCodesNotActiveYet => 'Bu kod henüz etkin değil.';
+
+  @override
+  String get kPromoCodesExpired => 'Bu kodun süresi doldu.';
+
+  @override
+  String get kPromoCodesRideType => 'Bu kod bu tür yolculukta kullanılamaz.';
+
+  @override
+  String get kPromoCodesNotForYou => 'Bu kod hesabınızda kullanılamıyor.';
+
+  @override
+  String get kPromoCodesFirstRideOnly =>
+      'Bu kod yalnızca ilk yolculuğunuz içindir.';
+
+  @override
+  String get kPromoCodesNotNow => 'Bu kod bu saatte kullanılamaz.';
+
+  @override
+  String get kPromoCodesOutsideArea =>
+      'Bu kod bu alış veya bırakış noktası için geçerli değil.';
+
+  @override
+  String get kPromoCodesService => 'Bu kod bu hizmet için geçerli değil.';
+
+  @override
+  String get kPromoCodesMinFare => 'Ücret, bu kodun alt sınırının altında.';
+
+  @override
+  String get kPromoCodesUsedUp => 'Bu kodun kullanım hakkı doldu.';
+
+  @override
+  String get kPromoCodesUsedByYou => 'Bu kodu zaten kullandınız.';
+
+  @override
+  String get kPromoCodesRateLimited =>
+      'Çok fazla deneme. Lütfen birkaç dakika bekleyip tekrar deneyin.';
+
+  @override
+  String get kPromoCodesEndedEarly =>
+      'Yolculuk erken bittiği için promosyon uygulanmadı.';
+
+  @override
+  String get kPromoCodesCantUse => 'Bu kod bu yolculukta kullanılamaz.';
+
+  @override
+  String kPromoCodesPayAbout(String amount) {
+    return 'Promosyonla yaklaşık $amount ödersiniz';
+  }
+
+  @override
+  String get kRiderAudioDriverLine => 'Ses koruması açık (yolcu)';
+
+  @override
+  String kRiderAudioDays(String days) {
+    return '$days gün';
+  }
+
+  @override
+  String kRiderAudioHours(String hours) {
+    return '$hours sa';
+  }
+
+  @override
+  String kRiderAudioSummary(String keep) {
+    return 'Yolculuk boyunca telefonunuza kaydeder; $keep saklanır, uygulamada asla oynatılmaz; yolculuğu bildirirseniz destek ekibi isteyebilir';
+  }
+
+  @override
+  String get kRiderAudioNotOffered => 'Burada sunulmuyor';
+
+  @override
+  String kRiderAudioConsent(String keep) {
+    return 'Açık olduğunda, yolculuğunuz sürücünüz yolculuğu başlattığı andan yolculuk bitene kadar telefonunuzun mikrofonuyla kaydedilir. Kayıt şifrelenir ve $keep boyunca telefonunuzda kalır, ardından silinir. Kaydı uygulamada oynatamazsınız. Yalnızca bir yolculuk desteğe bildirilirse ve bir temsilci isterse ekibimize gönderilir. Sürücünüz ses korumasının açık olduğunu görür.';
+  }
+
+  @override
+  String get kRiderAudioPrivacyLine =>
+      'Bunu açarak, ses koruması için kişisel verilerin işlenmesini kabul etmiş ve Gizlilik Bildirimi uyarınca sürücünüze yolculuğun kaydedildiğini bildirmiş olursunuz.';
+
+  @override
+  String get kTripHandoverAnotherDriverNearby => 'yakındaki başka bir sürücü';
+
+  @override
+  String get kTripHandoverAnotherDriver => 'başka bir sürücü';
+
+  @override
+  String get kTripHandoverWaitingPassenger => 'Yolcunun onayı bekleniyor';
+
+  @override
+  String get kTripHandoverAskingNearby =>
+      'Yakındaki iş ortaklarına soruluyor: ilk kabul eden alır';
+
+  @override
+  String get kTripHandoverWaitingPartner =>
+      'İş ortağının kabul etmesi bekleniyor';
+
+  @override
+  String kTripHandoverWaitingFor(String name) {
+    return '$name adlı kişinin kabul etmesi bekleniyor';
+  }
+
+  @override
+  String get kTripHandoverAnotherTakingOver =>
+      'Başka bir iş ortağı yolculuğu devralıyor';
+
+  @override
+  String kTripHandoverNameTakingOver(String name) {
+    return '$name yolculuğu devralıyor';
+  }
+
+  @override
+  String get kTripHandoverDeclinedRider =>
+      'Yolcu, yolculuğu sizin bitirmenizi tercih ediyor';
+
+  @override
+  String get kTripHandoverDeclinedDriver =>
+      'Hiçbir iş ortağı almadı. Lütfen devam edin.';
+
+  @override
+  String get kTripHandoverWithdrew => 'Geri çektiniz';
+
+  @override
+  String get kTripHandoverExpired =>
+      'Zamanında yanıt gelmedi. Lütfen devam edin.';
+
+  @override
+  String kTripHandoverShareAdded(String amount) {
+    return 'GET credit\'inize $amount eklendi';
+  }
+
+  @override
+  String get kTripHandoverShareSome =>
+      'Yolculuğun net kazancından pay alacaksınız';
+
+  @override
+  String kTripHandoverSharePercent(String percent) {
+    return 'Yolculuğun net kazancının %$percent kadarını alacaksınız';
+  }
+
+  @override
+  String get kTripHandoverOfferTitle =>
+      'Bir sürücü bir yolculuğu devralmanızı istiyor';
+
+  @override
+  String kTripHandoverOfferTitleName(String name) {
+    return '$name bir yolculuğu devralmanızı istiyor';
+  }
+
+  @override
+  String kTripHandoverTerms(String fare, String percent) {
+    return '$fare ücret · siz tahsil edip netin %$percent kadarını ona aktarırsınız';
+  }
+
+  @override
+  String kTripHandoverTermsName(String fare, String percent, String name) {
+    return '$fare ücret · siz tahsil edip netin %$percent kadarını $name adlı kişiye aktarırsınız';
+  }
+
+  @override
+  String get kTripSafetyInCarTitle => 'Araçta mısınız?';
+
+  @override
+  String get kTripSafetyInCarBody =>
+      'Yolculuğunuz başladı ama telefonunuz sürücünüzle birlikte görünmüyordu.';
+
+  @override
+  String get kTripSafetyInCarOk => 'Evet, araçtayım';
+
+  @override
+  String get kTripSafetyApartTitle => 'Hâlâ yolculukta mısınız?';
+
+  @override
+  String get kTripSafetyApartBody =>
+      'Telefonunuz ile sürücünüzün telefonu birbirinden uzak görünüyor.';
+
+  @override
+  String get kTripSafetyApartOk => 'İyiyim';
+
+  @override
+  String get kTripSafetyLostWaiting => 'Sürücünüz bekleniyor';
+
+  @override
+  String get kTripSafetyLostFound => 'Bulundu';
+
+  @override
+  String get kTripSafetyLostNotFound => 'Bulunamadı';
+
+  @override
+  String get kTripSafetyLostReturned => 'İade edildi';
+
+  @override
+  String get kTripSafetyLostTooLate =>
+      'Bu yolculuğu bildirmek için çok geç — bunun yerine destekle iletişime geçin.';
+
+  @override
+  String get kTripSafetyLostTooMany =>
+      'Bu yolculuğu bugün birkaç kez bildirdiniz. Daha fazla yardım için destekle iletişime geçin.';
+
+  @override
+  String get kTripSafetyLostOff =>
+      'Kayıp eşya bildirimleri şu anda kullanılamıyor.';
+
+  @override
+  String get kTripSafetyLostDescribe => 'Ne unuttuğunuzu yazın.';
+
+  @override
+  String get kTripSafetyLostSendFailed =>
+      'Bildirim gönderilemedi. Bağlantınızı kontrol edip tekrar deneyin.';
+
+  @override
+  String get kTripSafetyOffRouteTitle => 'Aracınız planlanan rotadan çıktı';
+
+  @override
+  String kTripSafetyOffRouteBodyOne(String metres) {
+    return '1 dakikadır rotadan $metres m uzakta. Her şey yolunda mı?';
+  }
+
+  @override
+  String kTripSafetyOffRouteBodyMany(String metres, String minutes) {
+    return '$minutes dakikadır rotadan $metres m uzakta. Her şey yolunda mı?';
+  }
+
+  @override
+  String get kTripSafetyStoppedTitle => 'Aracınız durdu';
+
+  @override
+  String get kTripSafetyStoppedBodyOne =>
+      '1 dakikadır hareket etmedi. Her şey yolunda mı?';
+
+  @override
+  String kTripSafetyStoppedBodyMany(String minutes) {
+    return '$minutes dakikadır hareket etmedi. Her şey yolunda mı?';
+  }
+
+  @override
+  String get kTripSafetyShareAlways => 'Her yolculuk';
+
+  @override
+  String get kTripSafetyShareNight => 'Yalnızca gece (22:00 - 06:00)';
+
+  @override
+  String get kTripSafetyShareNever => 'Asla';
+
+  @override
+  String get kTripReceiptCommission => 'Komisyon';
+
+  @override
+  String kTripReceiptCommissionRate(String rate) {
+    return 'Komisyon (%$rate)';
+  }
+
+  @override
+  String get kTripReceiptBalancePaid => 'Ödenen kalan tutar';
+
+  @override
+  String get kTripReceiptTotal => 'Toplam';
+
+  @override
+  String get kTripReceiptEndedEarly => 'Erken bitti';
+
+  @override
+  String get kTripReceiptCompleted => 'Tamamlandı';
+
+  @override
+  String get kTripReceiptCancelled => 'İptal edildi';
+
+  @override
+  String get kTripReceiptExpired => 'Süresi doldu';
+
+  @override
+  String get kTripReceiptTolls => 'Geçiş ücretleri';
+
+  @override
+  String get kTripReceiptOtherCharges => 'Diğer ücretler';
+
+  @override
+  String kTripReceiptOtherChargesNote(String note) {
+    return 'Diğer ücretler ($note)';
+  }
+
+  @override
+  String get kTripReceiptPaidWithCoin => 'GET.coin ile ödendi';
+
+  @override
+  String get kTripReceiptPromo => 'Promosyon';
+
+  @override
+  String kTripReceiptPromoCode(String code) {
+    return 'Promosyon $code';
+  }
+
+  @override
+  String get kTripReceiptPromoToWallet => 'Promosyon (GET.wallet\'ınıza)';
+
+  @override
+  String kTripReceiptPromoCodeToWallet(String code) {
+    return 'Promosyon $code (GET.wallet\'ınıza)';
+  }
+
+  @override
+  String get kTripReceiptPlusDiscount => 'GET.Plus üye indirimi';
+
+  @override
+  String get kTripReceiptPlusDiscountToWallet =>
+      'GET.Plus üye indirimi (GET.wallet\'ınıza)';
+
+  @override
+  String get kTripReceiptPassenger => 'Yolcu';
+
+  @override
+  String get kTripReceiptDriver => 'Sürücü';
+
+  @override
+  String get kTripReceiptBookingNo => 'Rezervasyon no.';
+
+  @override
+  String get kTripReceiptStatus => 'Durum';
+
+  @override
+  String get kTripReceiptDate => 'Tarih';
+
+  @override
+  String get kTripReceiptService => 'Hizmet';
+
+  @override
+  String get kTripReceiptPickedUp => 'Alınma';
+
+  @override
+  String get kTripReceiptDroppedOff => 'Bırakılma';
+
+  @override
+  String get kTripReceiptTripTime => 'Yolculuk süresi';
+
+  @override
+  String get kTripReceiptDistance => 'Mesafe';
+
+  @override
+  String get kTripReceiptPlannedDistance => 'Planlanan mesafe';
+
+  @override
+  String get kTripReceiptVehicle => 'Araç';
+
+  @override
+  String get kTripReceiptPayment => 'Ödeme';
+
+  @override
+  String get kTripReceiptReason => 'Neden';
+
+  @override
+  String get kTripReceiptTripFare => 'Yolculuk ücreti';
+
+  @override
+  String get kTripReceiptWaitingCharge => 'Bekleme ücreti';
+
+  @override
+  String kTripReceiptWaitingLine(String minutes, String free, String rate) {
+    return 'Bekleme $minutes dk ($free ücretsiz), dakikası $rate';
+  }
+
+  @override
+  String get kCityToCityStatusOpen => 'Teklif bekleniyor';
+
+  @override
+  String get kCityToCityStatusOffered => 'Teklifler geldi';
+
+  @override
+  String get kCityToCityStatusRequested => 'Sürücü bekleniyor';
+
+  @override
+  String get kCityToCityStatusBooked => 'Rezerve edildi';
+
+  @override
+  String get kCityToCityStatusDriverArriving => 'Sürücü yolda';
+
+  @override
+  String get kCityToCityStatusOnTrip => 'Yolculukta';
+
+  @override
+  String get kCityToCityStatusCompleted => 'Tamamlandı';
+
+  @override
+  String get kCityToCityStatusCancelled => 'İptal edildi';
+
+  @override
+  String get kCityToCityStatusExpired => 'Süresi doldu';
+
+  @override
+  String get kCityToCityStatusDeclined => 'Reddedildi';
+
+  @override
+  String get kCityToCityLuggageNone => 'Bagaj yok';
+
+  @override
+  String get kCityToCityLuggageSmall => 'Küçük çantalar';
+
+  @override
+  String get kCityToCityLuggageSuitcases => '1-2 valiz';
+
+  @override
+  String get kCityToCityLuggageMany => '3+ valiz';
+
+  @override
+  String get kCityToCityPayInApp => 'Uygulamada';
+
+  @override
+  String get kCityToCityPayCash => 'Nakit';
+
+  @override
+  String get kCityToCityPayWayMix => 'Önce coin, sonra GET.wallet';
+
+  @override
+  String kCityToCityCancelFreeOneHour(String fee) {
+    return '1 saat öncesine kadar ücretsiz iptal, sonrasında $fee.';
+  }
+
+  @override
+  String kCityToCityCancelFreeHours(String hours, String fee) {
+    return '$hours saat öncesine kadar ücretsiz iptal, sonrasında $fee.';
+  }
+
+  @override
+  String get kCityToCityCancelFreeAnyTime =>
+      'İstediğiniz zaman ücretsiz iptal.';
+
+  @override
+  String kCityToCityRoute(String from, String to) {
+    return '$from - $to';
+  }
+
+  @override
+  String get kCityToCityDriver => 'Sürücü';
+
+  @override
+  String get kCityToCityNewDriver => 'Yeni sürücü';
+
+  @override
+  String get kCityToCityTripOne => '1 yolculuk';
+
+  @override
+  String kCityToCityTripsMany(String count) {
+    return '$count yolculuk';
+  }
+
+  @override
+  String kCityToCityRatingTripOne(String rating) {
+    return '$rating (1 yolculuk)';
+  }
+
+  @override
+  String kCityToCityRatingTripsMany(String rating, String count) {
+    return '$rating ($count yolculuk)';
+  }
+
+  @override
+  String get kCityToCityYourFare => 'Ücretiniz';
+
+  @override
+  String kCityToCityCancelUntilOneHour(String time, String fee) {
+    return '1 saat öncesine kadar ($time) ücretsiz iptal, sonrasında $fee. Ücret sürücüye gider.';
+  }
+
+  @override
+  String kCityToCityCancelUntilHours(String hours, String time, String fee) {
+    return '$hours saat öncesine kadar ($time) ücretsiz iptal, sonrasında $fee. Ücret sürücüye gider.';
+  }
+
+  @override
+  String kCityToCityFixedFareOf(String fare) {
+    return 'Bu güzergâhın sabit ücreti $fare.';
+  }
+
+  @override
+  String kCityToCityFareBetween(String low, String high) {
+    return 'Ücretiniz $low ile $high arasında olmalı.';
+  }
+
+  @override
+  String get kCityToCityLeaveOneHour =>
+      'En az 1 saat sonrası için çıkış seçin.';
+
+  @override
+  String get kCityToCityBookAheadOneDay =>
+      'Bu güzergâhta en fazla 1 gün önceden rezervasyon yapın.';
+
+  @override
+  String kCityToCityBookAheadDays(String days) {
+    return 'Bu güzergâhta en fazla $days gün önceden rezervasyon yapın.';
+  }
+
+  @override
+  String kCityToCityQuoteFixed(String fare) {
+    return 'Bu güzergâhta sabit ücret $fare';
+  }
+
+  @override
+  String kCityToCityQuoteCard(String fare) {
+    return 'Ücret tablosu: önerilen $fare';
+  }
+
+  @override
+  String kCityToCityQuoteCardAddOn(String fare, String addOn, String total) {
+    return 'Ücret tablosu $fare + City to City $addOn = önerilen $total';
+  }
+
+  @override
+  String kCityToCityDriversTake(String fare, String route) {
+    return 'Sürücüler $route için $fare alıyor.';
+  }
+
+  @override
+  String kCityToCityMostDriversAccept(String low, String high, String route) {
+    return 'Çoğu sürücü $route için $low ile $high arasını kabul ediyor.';
+  }
+
+  @override
+  String kCityToCityLeaveAt(String date, String time) {
+    return 'Çıkış $date, $time';
+  }
+
+  @override
+  String kCityToCityFlexible(String from, String to) {
+    return 'Esnek, $from - $to';
+  }
+
+  @override
+  String get kCityToCityExactTime => 'Tam saat';
+
+  @override
+  String get kCityToCityCarLineOne => 'Tüm araç, 1 yolcu';
+
+  @override
+  String kCityToCityCarLineMany(String count) {
+    return 'Tüm araç, $count yolcu';
+  }
+
+  @override
+  String get kCityToCityPassengerHintMpv =>
+      'Kimler seyahat ediyor. 5 veya 6: bir MPV eşleştirilir';
+
+  @override
+  String get kCityToCityPassengerHint => 'Siz dahil kimler seyahat ediyor';
+
+  @override
+  String kCityToCityTripLineOne(String luggage) {
+    return 'Tüm araç · 1 yolcu · $luggage';
+  }
+
+  @override
+  String kCityToCityTripLineMany(String count, String luggage) {
+    return 'Tüm araç · $count yolcu · $luggage';
+  }
+
+  @override
+  String get kCityToCityLessThanMinute => 'bir dakikadan az';
+
+  @override
+  String kCityToCityMinutes(String minutes) {
+    return '$minutes dk';
+  }
+
+  @override
+  String kCityToCityHoursMinutes(String hours, String minutes) {
+    return '$hours sa $minutes dk';
+  }
+
+  @override
+  String kCityToCityDaysHours(String days, String hours) {
+    return '$days g $hours sa';
+  }
+
+  @override
+  String get kCityToCityNoOffers =>
+      'Henüz teklif yok. Yolculuğu yapabilecek sürücüler şimdi görüyor.';
+
+  @override
+  String kCityToCityNoOffersOpen(String left) {
+    return 'Henüz teklif yok. Yolculuğu yapabilecek sürücüler şimdi görüyor. İstek $left daha açık.';
+  }
+
+  @override
+  String get kCityToCityOfferOne => '1 teklif.';
+
+  @override
+  String kCityToCityOfferOneOpen(String left) {
+    return '1 teklif. İstek $left daha açık.';
+  }
+
+  @override
+  String kCityToCityOffersMany(String count) {
+    return '$count teklif.';
+  }
+
+  @override
+  String kCityToCityOffersManyOpen(String count, String left) {
+    return '$count teklif. İstek $left daha açık.';
+  }
+
+  @override
+  String kCityToCityArriveAbout(String time) {
+    return 'Yaklaşık varış $time';
+  }
+
+  @override
+  String kCityToCityHours(String hours) {
+    return '$hours sa';
+  }
+
+  @override
+  String kCityToCityTripSize(String km, String time) {
+    return '$km km, yaklaşık $time.';
+  }
+
+  @override
+  String get kCityToCityErrNotAvailable =>
+      'City to City bu alış noktasından henüz kullanılamıyor.';
+
+  @override
+  String get kCityToCityErrBadTrip =>
+      'Mesafe adreslerle uyuşmuyor. Adresleri tekrar seçin.';
+
+  @override
+  String get kCityToCityErrTooSoon => 'En az 1 saat sonrası için çıkış seçin.';
+
+  @override
+  String get kCityToCityErrTooFarAhead =>
+      'Bu güzergâh için çok ileri bir tarih.';
+
+  @override
+  String get kCityToCityErrFareOutOfRange =>
+      'Ücretiniz bu güzergâhın aralığının dışında.';
+
+  @override
+  String get kCityToCityErrPaymentNotAllowed =>
+      'Bu ödeme yöntemi City to City için sunulmuyor.';
+
+  @override
+  String get kCityToCityErrTooMany =>
+      'Devam eden 3 City to City yolculuğunuz var. Önce birini bitirin veya iptal edin.';
+
+  @override
+  String get kCityToCityErrOfferGone => 'Bu teklif artık geçerli değil.';
+
+  @override
+  String get kCityToCityErrNotOpen =>
+      'Bu yolculuğun zaten bir sürücüsü var veya iptal edildi.';
+
+  @override
+  String get kCityToCityErrExpired =>
+      'Bu isteğin süresi doldu. Yolculuğu yeniden planlayın.';
+
+  @override
+  String get kCityToCityErrDriverBusy =>
+      'Bu sürücü az önce o saatte başka bir yolculuk için rezerve edildi.';
+
+  @override
+  String get kCityToCityErrOnTrip =>
+      'Yolculuk başladı. Sürücünüzle konuşun veya destekle iletişime geçin.';
+
+  @override
+  String get kCityToCityErrRated => 'Bu yolculuğu zaten puanladınız.';
+
+  @override
+  String get kCityToCityErrOwnTrip =>
+      'Kendi yolculuğunuza teklif veremezsiniz.';
+
+  @override
+  String get kCityToCityErrNotForYou =>
+      'Bu yolculuk hizmet bölgenizin dışında başlıyor.';
+
+  @override
+  String get kCityToCityErrDriverNotEligible =>
+      'Bu güzergâhı henüz alamazsınız.';
+
+  @override
+  String get kCityToCityErrLeaveOutOfWindow =>
+      'Bu saat yolcunun zaman aralığının dışında.';
+
+  @override
+  String get kCityToCityErrBadStep => 'Bu yolculuk şu anda o adıma geçemez.';
+
+  @override
+  String get kCityToCityErrTooLate =>
+      'Çıkış saati geçti. Bu yolculuğu iptal etmek için destekle iletişime geçin.';
+
+  @override
+  String get kCityToCityErrDrivingSinceSet =>
+      'Sürüş başlangıç tarihiniz zaten kayıtlı. Değiştirmek için destekten yardım isteyin.';
+
+  @override
+  String get kCityToCityErrBadDate =>
+      'Ehliyetinizin ilk verildiği tarihi girin.';
+
+  @override
+  String get kCityToCityErrWalletShort =>
+      'GET wallet\'ınızda yeterli bakiye yok. Bakiye yükleyin veya bu yolculuğu nakde çevirin.';
+
+  @override
+  String get kCityToCityErrAmountChanged =>
+      'Tutar değişti. Kontrol edip tekrar deneyin.';
+
+  @override
+  String get kCityToCityErrPayWay =>
+      'Bu ödeme şekli burada sunulmuyor. Başka birini seçin.';
+
+  @override
+  String get kCityToCityErrFeesOwed =>
+      'Önce borçlu olduğunuz iptal ücretini ödeyin. Ödemek için Cüzdan\'ı açın.';
+
+  @override
+  String get kCityToCityErrNothingToPay =>
+      'Bu yolculuk için uygulamada ödenecek bir şey yok.';
+
+  @override
+  String get kCityToCityErrNotDone => 'Yolculuk tamamlandığında ödeyin.';
+
+  @override
+  String get kCityToCityErrDefaultRule => 'Varsayılan kural kaldırılamaz.';
+
+  @override
+  String get kCityToCityErrSeatsOff =>
+      'Koltuk başı yolculuklar burada henüz sunulmuyor.';
+
+  @override
+  String get kCityToCityErrNotADriver =>
+      'Yalnızca onaylı sürücüler yolculuk yayınlayabilir.';
+
+  @override
+  String get kCityToCityErrBookingClosed =>
+      'Bu yolculuk için rezervasyon kapandı.';
+
+  @override
+  String get kCityToCityErrNoSeats => 'Bu yolculukta yeterli koltuk kalmadı.';
+
+  @override
+  String get kCityToCityErrTooManySeats =>
+      'Bu, bir rezervasyonun alabileceğinden fazla koltuk.';
+
+  @override
+  String get kCityToCityErrWomenOnly =>
+      'Bu yolculuk yalnızca kadınlar içindir.';
+
+  @override
+  String get kCityToCityErrDoorOff =>
+      'Bu yolculukta kapıdan alış yok. Bir buluşma noktası seçin.';
+
+  @override
+  String get kCityToCityErrDoorTooFar =>
+      'Adresiniz rotaya çok uzak. Bir buluşma noktası seçin.';
+
+  @override
+  String get kCityToCityErrNoParcels => 'Bu yolculuk o paketi alamaz.';
+
+  @override
+  String get kCityToCityErrNoRepeat => 'Bu tekrar seçeneği burada sunulmuyor.';
+
+  @override
+  String get kCityToCityErrNames =>
+      'Her yolcunun adını girin, koltuk başına bir kişi.';
+
+  @override
+  String get kCityToCityErrAlreadyBooked =>
+      'Bu yolculukta zaten koltuğunuz var.';
+
+  @override
+  String get kCityToCityErrSeatTrip =>
+      'Yayınlanan yolculuğu iptal edin veya isteği reddedin.';
+
+  @override
+  String get kCityToCityErrDriverBlocked =>
+      'Bu sürücüyü engellediniz. Rezervasyon için Ayarlar › Engellenen sürücüler bölümünden engeli kaldırın.';
+
+  @override
+  String get kCityToCityYearDrivingOne => '1 yıllık sürüş';
+
+  @override
+  String kCityToCityYearsDriving(String years) {
+    return '$years yıllık sürüş';
+  }
+
+  @override
+  String get kCityToCityCantTakeYet => 'Bu güzergâhı henüz alamazsınız';
+
+  @override
+  String kCityToCityNeeds(String needs) {
+    return 'Gerekenler: $needs';
+  }
+
+  @override
+  String get kCityToCityAddLicenceDate =>
+      'Ehliyetinizin ilk verildiği tarihi ekleyin.';
+
+  @override
+  String get kCityToCityYouHaveOneYear => '1 yıllık sürüş deneyiminiz var.';
+
+  @override
+  String kCityToCityYouHaveYears(String years) {
+    return '$years yıllık sürüş deneyiminiz var.';
+  }
+
+  @override
+  String get kCityToCityRider => 'Yolcu';
+
+  @override
+  String get kCityToCityOpensWhenApproved =>
+      'City to City, iş ortağı hesabınız onaylandığında açılır.';
+
+  @override
+  String get kCityToCityNoServiceArea =>
+      'Hizmet bölgeniz ayarlanmamış. Destekten sürdüğünüz eyaletleri eklemesini isteyin.';
+
+  @override
+  String get kCityToCityPersonOne => '1 kişi';
+
+  @override
+  String kCityToCityPeopleMany(String count) {
+    return '$count kişi';
+  }
+
+  @override
+  String kCityToCityNewRider(String name) {
+    return '$name, yeni yolcu';
+  }
+
+  @override
+  String kCityToCityRequestWhenFlexible(String time, String people) {
+    return '$time (± 30 dk), $people';
+  }
+
+  @override
+  String kCityToCityBookedWhen(String time, String people) {
+    return '$time, tüm araç, $people';
+  }
+
+  @override
+  String kCityToCityCommission(String percent) {
+    return 'Komisyon %$percent';
+  }
+
+  @override
+  String kCityToCityCommissionRange(String low, String high) {
+    return 'Komisyon %$low - %$high';
+  }
+
+  @override
+  String kCityToCityKeepLine(String price, String keep, String percent) {
+    return '$price, %$percent sonrası size $keep kalır';
+  }
+
+  @override
+  String kCityToCityOfferBetween(String low, String high) {
+    return '$low ile $high arasında teklif verin.';
+  }
+
+  @override
+  String kCityToCityOfferSent(String price) {
+    return '$price teklifi gönderildi. Yolcu bekleniyor.';
+  }
+
+  @override
+  String get kCityToCityOnMyWay => 'Yoldayım';
+
+  @override
+  String get kCityToCityRiderPickedUp => 'Yolcu alındı';
+
+  @override
+  String get kCityToCityCompleteTrip => 'Yolculuğu tamamla';
+
+  @override
+  String get kCityToCityTagOffered => 'Teklif verildi';
+
+  @override
+  String get kCityToCityTagRequest => 'İstek';
+
+  @override
+  String get kCityToCityTagOnTheWay => 'Yolda';
+
+  @override
+  String get kCityToCityTagDone => 'Bitti';
+
+  @override
+  String get kCityToCityMyTrips => 'Yolculuklarım';
+
+  @override
+  String kCityToCityMyTripsCount(String count) {
+    return 'Yolculuklarım ($count)';
+  }
+
+  @override
+  String get kCityToCityDriverDropped =>
+      'İsteğiniz yeniden sürücülere açık ve herhangi bir ücret alınmaz.';
+
+  @override
+  String get kCityToCityGiveUpFree => 'Bu yolculuktan vazgeçmek ücretsiz.';
+
+  @override
+  String kCityToCityGiveUpCosts(String fee) {
+    return 'Bu yolculuktan vazgeçmenin bedeli $fee.';
+  }
+
+  @override
+  String kCityToCityGiveUpFreeOneHour(String fee) {
+    return 'Çıkıştan 1 saat öncesine kadar ücretsiz, sonrasında $fee.';
+  }
+
+  @override
+  String kCityToCityGiveUpFreeHours(String hours, String fee) {
+    return 'Çıkıştan $hours saat öncesine kadar ücretsiz, sonrasında $fee.';
+  }
+
+  @override
+  String kCityToCityWayMix(String coins, String value, String wallet) {
+    return '$coins coin ($value) + cüzdandan $wallet';
+  }
+
+  @override
+  String kCityToCityWayNoCoins(String wallet) {
+    return 'Coin yok: cüzdandan $wallet';
+  }
+
+  @override
+  String kCityToCityWayBalance(String balance) {
+    return 'Bakiye $balance';
+  }
+
+  @override
+  String kCityToCityWayCoinsShort(String coins, String value) {
+    return '$coins coin = $value: yetersiz';
+  }
+
+  @override
+  String kCityToCityWayCoins(String coins) {
+    return '$coins coin';
+  }
+
+  @override
+  String get kCityToCityPayTripFare => 'Yolculuk ücreti';
+
+  @override
+  String get kCityToCityPayCancelFeeOwed => 'Borçlu olunan iptal ücreti';
+
+  @override
+  String get kCityToCityPayFromCoins => 'Coin\'den';
+
+  @override
+  String get kCityToCityPayShortBy => 'Eksik tutar';
+
+  @override
+  String get kCityToCityPayPaidInCoins => 'Coin ile ödendi';
+
+  @override
+  String get kCityToCityPayHeldInCoins => 'Coin olarak bloke edildi';
+
+  @override
+  String get kCityToCityPayYouPayNow => 'Şimdi ödeyeceğiniz';
+
+  @override
+  String get kCityToCityPayHeldFromWallet => 'GET.wallet\'tan bloke edildi';
+
+  @override
+  String kCityToCityTopUp(String amount) {
+    return '$amount yükle';
+  }
+
+  @override
+  String kCityToCityPayAmount(String amount) {
+    return '$amount öde';
+  }
+
+  @override
+  String kCityToCityAcceptAndHold(String amount) {
+    return 'Kabul et ve $amount bloke et';
+  }
+
+  @override
+  String kCityToCityDuesOne(String amount, String trips) {
+    return '$trips için borçlu olduğunuz $amount iptal ücretini içerir.';
+  }
+
+  @override
+  String kCityToCityDuesMany(String amount, String trips) {
+    return '$trips için borçlu olduğunuz $amount iptal ücretlerini içerir.';
+  }
+
+  @override
+  String kCityToCityCollectInCash(String amount) {
+    return '$amount nakit tahsil edin';
+  }
+
+  @override
+  String get kCityToCityDriverPaidHeld => 'Uygulamada ödendi, bloke edildi';
+
+  @override
+  String get kCityToCityDriverPaid => 'Uygulamada ödendi';
+
+  @override
+  String get kCityToCityDriverPaidRefunded => 'Uygulamada ödendi, iade edildi';
+
+  @override
+  String get kCityToCityDriverPaidAfter =>
+      'Uygulamada, yolculuktan sonra ödenir';
+
+  @override
+  String get kCityToCityDriverRiderPaysInApp => 'yolcu uygulamada öder';
+
+  @override
+  String get kCityToCityRiderInAppHeld => 'Uygulamada, bloke edildi';
+
+  @override
+  String get kCityToCityRiderInAppPaid => 'Uygulamada, ödendi';
+
+  @override
+  String get kCityToCityRiderInAppAfter => 'Uygulamada, yolculuktan sonra';
+
+  @override
+  String kCityToCityAlsoCollect(String amount) {
+    return 'Yolcunun iptal edilen bir yolculuk için borçlu olduğu $amount tutarı da tahsil edin.';
+  }
+
+  @override
+  String get kCityToCityOwedFromTopup =>
+      'bir sonraki bakiye yüklemenizden alınır';
+
+  @override
+  String get kCityToCityOwedNextInApp =>
+      'bir sonraki uygulama içi ödemenize eklenir';
+
+  @override
+  String get kCityToCityOwedNextCash =>
+      'bir sonraki nakit yolculuğunuzun sürücüsü tarafından tahsil edilir';
+
+  @override
+  String kCityToCityOwedOtherwise(String ways) {
+    return 'Aksi halde $ways.';
+  }
+
+  @override
+  String kCityToCityOwedOr(String first, String second) {
+    return '$first veya $second';
+  }
+
+  @override
+  String get kCityToCityOwedBlock =>
+      'Ödendikten sonra yeni City to City yolculukları rezerve edilebilir.';
+
+  @override
+  String get kDelPageRetention1 =>
+      'Hesabınız silindiğinde hemen kapatılır ve gizlenir: tüm cihazlarda oturumunuz kapatılır, kimse hesaba giriş yapamaz veya telefon numaranızla onu bulamaz, açık yolculuk talepleri ve yaklaşan rezervasyonlar iptal edilir ve numaranız yeni bir hesap için kullanılabilir hâle gelir.';
+
+  @override
+  String kDelPageRetention2(String days) {
+    return 'Ardından kapatılan hesabı $days boyunca saklarız. Bu süre içinde yolculuklarınızı, makbuzlarınızı ve ödemelerinizi, GET.wallet, GET.credit ve GET.coin kayıtlarınızı, güvenlik bildirimlerini ve destek yazışmalarını, bunlara ait kişisel bilgilerle birlikte saklarız.';
+  }
+
+  @override
+  String get kDelPageRetention3 =>
+      'Bunları saklarız çünkü yasa vergi ve mali kayıtları saklamamızı zorunlu kılar, güvenlik bildirimlerini ve dolandırıcılığı inceleyebilmemiz gerekir ve yolculuklar ile ödemelerle ilgili anlaşmazlıkları çözebilmemiz gerekir.';
+
+  @override
+  String kDelPageRetention4(String days) {
+    return '$days sonra kişisel bilgileriniz hesabınızdan silinir. Bundan sonra yolculuk ve ödeme kayıtları yalnızca adınız ve telefon numaranız olmadan saklanır. Destek kayıtlarındaki ve yedeklerdeki kopyalar güvenli şekilde saklanır ve başka hiçbir amaçla kullanılmaz.';
+  }
+
+  @override
+  String get kDelPageOneDay => '1 gün';
+
+  @override
+  String kDelPageDays(int count) {
+    return '$count gün';
+  }
+
+  @override
+  String get kDelPageSignInStep1 =>
+      'Cep telefonu numaranızı girin ve Bana kod gönder\'e dokunun.';
+
+  @override
+  String get kDelPageSignInStep2 =>
+      'SMS ile gönderdiğimiz 6 haneli kodu girin. Böylece giriş yaparsınız.';
+
+  @override
+  String get kDelPageSignInStep3 =>
+      'Neler olacağını okuyun, ardından Hesabımı sil\'e dokunun. Hesap hemen silinir.';
+
+  @override
+  String get kDelPagePhoneStep1 =>
+      'Hesabınızın cep telefonu numarasını girin ve Bana kod gönder\'e dokunun.';
+
+  @override
+  String kDelPagePhoneStep2(int minutes) {
+    return 'SMS ile gönderdiğimiz 6 haneli kodu girin ($minutes dakika geçerlidir).';
+  }
+
+  @override
+  String get kDelPagePhoneStepNow => 'Hesabınız hemen silinir.';
+
+  @override
+  String kDelPagePhoneStepLater(String days) {
+    return 'Tüm cihazlarda oturumunuzu kapatır ve hesabınızı $days sonra sileriz. Fikrinizi değiştirirseniz, o zamandan önce GET.ride\'a tekrar giriş yapmanız yeterli.';
+  }
+
+  @override
+  String get kDelPageDeleted1 =>
+      'Tüm cihazlarda oturumunuz kapatılır ve bu hesaba tekrar giriş yapamazsınız.';
+
+  @override
+  String get kDelPageDeleted2 =>
+      'Telefon numaranız serbest bırakılır. Bu numarayla yeniden kaydolmak yeni bir hesap oluşturur.';
+
+  @override
+  String get kDelPageDeleted3 =>
+      'Hâlâ sürücü arayan bir yolculuk talebi ve yaklaşan planlı yolculuklarınız ücretsiz olarak iptal edilir.';
+
+  @override
+  String get kDelPageDeleted4 =>
+      'Sürücüler: haritadan kaldırılırsınız, iş ortağı profiliniz kapatılır ve aldığınız rezervasyonlar başka bir sürücüye geçer.';
+
+  @override
+  String get kDelPageDeleted5 =>
+      'Cihazlarınızın bildirim token\'ları kaldırılır.';
+
+  @override
+  String get kDelPageWiped1 =>
+      'Adınız, e-postanız, kimlik numaranız, adresiniz, doğum tarihiniz, cinsiyetiniz ve uyruğunuz.';
+
+  @override
+  String get kDelPageWiped2 =>
+      'Profil fotoğrafınız, kimlik fotoğraflarınız ve PIN\'iniz.';
+
+  @override
+  String get kDelPageWiped3 =>
+      'İş ortağı belgeleri (ehliyet, izinler, sigorta, araç belgeleri) ve dosyaları.';
+
+  @override
+  String get kDelPageWiped4 =>
+      'Acil durum kişileri, kayıtlı yerler, favori sürücüler, kişisel QR kodlar ve bildirimler.';
+
+  @override
+  String get kDelPageWiped5 => 'Konum geçmişiniz ve VoiceProtection kayıtları.';
+
+  @override
+  String get kDelPageWiped6 =>
+      'Geçmiş yolculuklarda ve güvenlik bildirimlerinde adınız ve numaranız. Bunların yerine \"Silinmiş kullanıcı\" yazar.';
+
+  @override
+  String get kDelPageKept1 =>
+      'Yolculuklar ve makbuzlar (saatler, yerler, ücretler) ile ödemeler: vergi ve mali kayıt tutma yasası bunları zorunlu kılar. Adınız ve numaranız kaldırılır.';
+
+  @override
+  String get kDelPageKept2 =>
+      'GET.wallet, GET.credit ve GET.coin hesap dökümü ile bir iş ortağının hâlâ borçlu olduğu tutarlar: aynı nedenle. Hesabı sildiğinizde bakiyeler dondurulur, bu yüzden önce bunları kullanın veya kapatın.';
+
+  @override
+  String get kDelPageKept3 =>
+      'Puanlar ve destek yazışmaları, adınız olmadan: anlaşmazlıkları çözmek ve yolcuları ile sürücüleri güvende tutmak için.';
+
+  @override
+  String get kDelPageKept4 =>
+      'Hesabın silindiğine ve ne zaman silindiğine dair bir kayıt: istediğinizi yaptığımızı göstermek için.';
+
+  @override
+  String get kDelPageDeletedTitle => 'Hemen silinenler';
+
+  @override
+  String get kDelPageDeletedIntro => 'Hesabınız silindiğinde:';
+
+  @override
+  String kDelPageWipedTitle(String days) {
+    return '$days sonra silinenler';
+  }
+
+  @override
+  String kDelPageWipedIntro(String days) {
+    return 'O zamana kadar silinen hesap dondurulmuş olarak saklanır; böylece anlaşmazlıklara yanıt verebilir ve isterseniz geçmişinizi yeni bir hesaba taşıyabiliriz. $days sonra ekibimiz şunları siler:';
+  }
+
+  @override
+  String get kDelPageKeptTitle => 'Neleri saklıyoruz ve neden';
+
+  @override
+  String get kDelPageHowLongTitle => 'Ne kadar süre';
+
+  @override
+  String kDelPageHowLongPhone(String wait) {
+    return 'Telefonla talep: $wait.';
+  }
+
+  @override
+  String get kDelPageNoWaiting => 'beklemeden';
+
+  @override
+  String kDelPageToChangeMind(String days) {
+    return 'fikrinizi değiştirmek için $days';
+  }
+
+  @override
+  String kDelPageHowLongFrozen(String days) {
+    return 'Silinen hesap, dondurulmuş olarak: $days, ardından kişisel bilgiler silinir.';
+  }
+
+  @override
+  String get kDelPageHowLongLocation =>
+      'Konum geçmişi: en fazla 90 gün, hesap silinsin ya da silinmesin.';
+
+  @override
+  String get kDelPageHowLongNotifications => 'Bildirimler: en fazla 90 gün.';
+
+  @override
+  String kDelPageHowLongFinancial(String period) {
+    return 'Anonimleştirilmiş yolculuklar, ödemeler ve cüzdan hesap dökümü: $period.';
+  }
+
+  @override
+  String kDelPageHowLongSupport(String period) {
+    return 'Destek yazışmaları ve arama kayıtları: $period.';
+  }
+
+  @override
+  String kDelPageHowLongBackups(String period) {
+    return 'Yedek kopyalar: $period. Hesabı geri getirmek için kullanılmaz.';
+  }
+
+  @override
+  String get kDelPageFinancialPeriod =>
+      'süresiz olarak, adınız ve telefon numaranız olmadan saklanır';
+
+  @override
+  String get kDelPageNoEndDate => 'süresiz olarak saklanır';
+
+  @override
+  String get kDelPageWrongCode =>
+      'Bu kod yanlış veya süresi dolmuş. Kontrol edin ya da yeni bir kod isteyin.';
+
+  @override
+  String get kDelPageSendFailed =>
+      'Talebiniz gönderilemedi. Lütfen tekrar deneyin.';
+
+  @override
+  String kDelPageCodeSent(String phone) {
+    return '$phone numarasının bir GET.ride hesabı varsa, ona 6 haneli bir kod gönderdik. Bir dakika sonra hâlâ SMS gelmedi mi? Numarayı kontrol edin ya da yeni bir kod isteyin.';
+  }
+
+  @override
+  String kRemoteActionTapToConfirm(String prompt) {
+    return '$prompt. Onaylamak için dokunun';
+  }
+
+  @override
+  String get kRemoteActionConfirm => 'Onayla';
+
+  @override
+  String get kSavedPlaceHome => 'Ev';
+
+  @override
+  String get kSavedPlaceWork => 'İş';
 }

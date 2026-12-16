@@ -916,23 +916,31 @@ class OpenHireBookingCard extends ConsumerWidget {
             Expanded(
               child: Text(
                   '${b.title} · ${switch (b.periods) {
-                    null => b.days == 1 ? '1 day' : '${b.days} days',
-                    final p => '${p == 1 ? '1' : '$p'} ${b.package == hirePackageMonthly ? 'month' : 'week'}${p == 1 ? '' : 's'}, ${b.days} days',
+                    null => b.days == 1 ? context.t.mMultiHirePartsOneDay : context.t.mMultiHirePartsDays('${b.days}'),
+                    final p when b.package == hirePackageMonthly => p == 1
+                        ? context.t.mMultiHirePartsOneMonthDays('${b.days}')
+                        : context.t.mMultiHirePartsMonthsDays('$p', '${b.days}'),
+                    final p => p == 1
+                        ? context.t.mMultiHirePartsOneWeekDays('${b.days}')
+                        : context.t.mMultiHirePartsWeeksDays('$p', '${b.days}'),
                   }}',
                   style: t.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
             ),
             Text(money(b.fare), style: t.textTheme.titleSmall),
           ]),
           Text(
-            '${b.service} · ${hireHoursText(b.hoursPerDay)} a day'
-            '${b.kmPerDay == null ? '' : ' · ${b.kmPerDay!.round()} km a day'}'
-            '${b.overnight ? ' · overnight' : ''}',
+            [
+              b.service,
+              context.t.mMultiHirePartsHoursADay(hireHoursText(b.hoursPerDay)),
+              if (b.kmPerDay != null) context.t.mMultiHirePartsKmADay('${b.kmPerDay!.round()}'),
+              if (b.overnight) context.t.mMultiHirePartsOvernight,
+            ].join(' · '),
             style: muted,
           ),
           if (b.periods != null)
             Text(
               '${hireWeekdaysText(b.weekdays)}'
-              '${b.kmPerPeriod == null ? '' : ' · ${b.kmPerPeriod!.round()} km a ${b.package == hirePackageMonthly ? 'month' : 'week'}'}',
+              '${b.kmPerPeriod == null ? '' : ' · ${b.package == hirePackageMonthly ? context.t.mMultiHirePartsKmAMonth('${b.kmPerPeriod!.round()}') : context.t.mMultiHirePartsKmAWeek('${b.kmPerPeriod!.round()}')}'}',
               key: ValueKey('open-hire-weekdays-${b.id}'),
               style: muted,
             ),
@@ -941,10 +949,10 @@ class OpenHireBookingCard extends ConsumerWidget {
             Text('${hireDayText(d.day, b.days)} · ${hireDate(d.at)}, ${hireClock(d.at)} · ${money(d.fare)}',
                 key: ValueKey('open-hire-day-${b.id}-${d.day}'), style: t.textTheme.bodySmall),
           if (b.dayList.length > 7)
-            Text('and ${b.dayList.length - 7} more days, to ${hireDate(b.dayList.last.at)}', style: t.textTheme.bodySmall),
+            Text(context.t.mMultiHirePartsMoreDays('${b.dayList.length - 7}', hireDate(b.dayList.last.at)), style: t.textTheme.bodySmall),
           const SizedBox(height: 4),
-          Text('From ${b.pickupAddress ?? 'pickup'}', maxLines: 2, overflow: TextOverflow.ellipsis),
-          if (b.dropAddress != null) Text('To ${b.dropAddress}', maxLines: 2, overflow: TextOverflow.ellipsis, style: muted),
+          Text(b.pickupAddress == null ? context.t.mMultiHirePartsFromPickup : context.t.mMultiHirePartsFrom(b.pickupAddress!), maxLines: 2, overflow: TextOverflow.ellipsis),
+          if (b.dropAddress != null) Text(context.t.mMultiHirePartsTo(b.dropAddress!), maxLines: 2, overflow: TextOverflow.ellipsis, style: muted),
           const SizedBox(height: 8),
           Align(
             alignment: AlignmentDirectional.centerEnd,
@@ -955,13 +963,13 @@ class OpenHireBookingCard extends ConsumerWidget {
                   await ref.read(hourlyHireRepositoryProvider).acceptBooking(b.id);
                   ref.invalidate(openHireBookingsProvider);
                   if (context.mounted) {
-                    showInfo(context, 'Every day is yours, from ${hireDate(b.firstAt)}. The passenger is told.');
+                    showInfo(context, context.t.mMultiHirePartsTaken(hireDate(b.firstAt)));
                   }
                 } catch (e) {
                   if (context.mounted) showError(context, e);
                 }
               },
-              child: const Text('Take every day'),
+              child: Text(context.t.mMultiHirePartsTakeEveryDay),
             ),
           ),
         ]),

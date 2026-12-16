@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../my_ride/my_ride_screen.dart' show MyRideScanScreen;
 import '../../widgets/page_style_host.dart';
+import '../../l10n/l10n.dart';
 
 /// The code, or null when closed. The server works out which kind it is.
 Future<String?> askDriverCode(
@@ -71,9 +72,9 @@ class _DriverCodeSheetState extends State<_DriverCodeSheet> {
               autofocus: true,
               autocorrect: false,
               textCapitalization: TextCapitalization.characters,
-              decoration: const InputDecoration(
-                labelText: "Driver's code",
-                helperText: 'Their My Ride code (8 characters), or their GET.me link',
+              decoration: InputDecoration(
+                labelText: context.t.mDriverCodeSheetLabel,
+                helperText: context.t.mDriverCodeSheetHelper,
               ),
               onChanged: (_) => setState(() {}),
               onSubmitted: _done,
@@ -87,7 +88,7 @@ class _DriverCodeSheetState extends State<_DriverCodeSheet> {
                 OutlinedButton.icon(
                   key: const ValueKey('driver-code-scan'),
                   icon: const Icon(Icons.qr_code_scanner),
-                  label: const Text('Scan their QR'),
+                  label: Text(context.t.mDriverCodeSheetScan),
                   onPressed: _scan,
                 ),
                 FilledButton(

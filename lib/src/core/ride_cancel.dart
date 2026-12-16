@@ -1,7 +1,11 @@
 // The rider's cancel flow (Expo `ride-tracking.tsx`): the reasons offered,
 // how a stored reason reads back, when a pending request was declined, and
 // when the rider's own position is shared with the driver. Pure.
+import 'package:flutter/widgets.dart' show Locale;
+
 import '../data/models.dart';
+import '../l10n/gen/app_localizations.dart' show AppLocalizations, lookupAppLocalizations;
+import '../l10n/l10n.dart' show appText;
 
 /// A reason the rider can pick. [id] is what is stored in `cancel_reason`,
 /// exactly as Expo stores it, so both apps read each other's rows.
@@ -9,37 +13,43 @@ typedef CancelReason = ({String id, String label});
 
 const otherCancelReason = 'other';
 
-const _all = <CancelReason>[
-  (id: 'driver_too_long', label: 'Driver taking too long'),
-  (id: 'driver_not_moving', label: "Driver isn't moving"),
+List<CancelReason> _riderReasons(AppLocalizations t) => [
+  (id: 'driver_too_long', label: t.kRideCancelDriverTooLong),
+  (id: 'driver_not_moving', label: t.kRideCancelDriverNotMoving),
   // A safety reason (0269): like "Driver isn't moving", always free.
-  (id: 'wrong_car', label: "Car doesn't match"),
-  (id: 'changed_plans', label: 'Changed my plans'),
-  (id: 'booked_by_mistake', label: 'Booked by mistake'),
-  (id: 'driver_asked_cancel', label: 'Driver asked me to cancel'),
-  (id: otherCancelReason, label: 'Other'),
+  (id: 'wrong_car', label: t.kRideCancelWrongCar),
+  (id: 'changed_plans', label: t.kRideCancelChangedPlans),
+  (id: 'booked_by_mistake', label: t.kRideCancelBookedByMistake),
+  (id: 'driver_asked_cancel', label: t.kRideCancelDriverAskedCancel),
+  (id: otherCancelReason, label: t.kRideCancelOther),
 ];
+
+List<CancelReason> get _all => _riderReasons(appText);
 
 /// Why a rider withdraws a request still looking for a driver (inDrive's
 /// "Why do you want to cancel?"). Optional: the sheet can be skipped.
-const searchCancelReasons = <CancelReason>[
-  (id: 'drivers_too_far', label: 'Drivers are too far away'),
-  (id: 'high_fares', label: 'High fares'),
-  (id: 'accidental_request', label: 'Accidental request'),
-  (id: 'wrong_points', label: 'Wrong pickup or destination point'),
-  (id: 'no_offers', label: 'No offers from drivers'),
-  (id: 'better_alternative', label: 'Better alternative found'),
+List<CancelReason> get searchCancelReasons => _searchReasons(appText);
+
+List<CancelReason> _searchReasons(AppLocalizations t) => [
+  (id: 'drivers_too_far', label: t.kRideCancelDriversTooFar),
+  (id: 'high_fares', label: t.kRideCancelHighFares),
+  (id: 'accidental_request', label: t.kRideCancelAccidentalRequest),
+  (id: 'wrong_points', label: t.kRideCancelWrongPoints),
+  (id: 'no_offers', label: t.kRideCancelNoOffers),
+  (id: 'better_alternative', label: t.kRideCancelBetterAlternative),
 ];
 
 /// The reasons a driver gives for cancelling before pickup, exactly as
 /// Expo's ride-running screen stores them.
-const driverCancelReasons = <CancelReason>[
-  (id: 'passenger_no_show', label: 'Passenger no-show'),
-  (id: 'wrong_address', label: 'Wrong pickup address'),
-  (id: 'passenger_cancelled', label: 'Passenger asked to cancel'),
-  (id: 'traffic_too_far', label: 'Too far / heavy traffic'),
-  (id: 'vehicle_issue', label: 'Vehicle issue'),
-  (id: otherCancelReason, label: 'Other'),
+List<CancelReason> get driverCancelReasons => _driverReasons(appText);
+
+List<CancelReason> _driverReasons(AppLocalizations t) => [
+  (id: 'passenger_no_show', label: t.kRideCancelPassengerNoShow),
+  (id: 'wrong_address', label: t.kRideCancelWrongAddress),
+  (id: 'passenger_cancelled', label: t.kRideCancelPassengerCancelled),
+  (id: 'traffic_too_far', label: t.kRideCancelTrafficTooFar),
+  (id: 'vehicle_issue', label: t.kRideCancelVehicleIssue),
+  (id: otherCancelReason, label: t.kRideCancelOther),
 ];
 
 /// A driver may cancel only before the passenger is on board (migration
@@ -55,7 +65,7 @@ bool cancelledByDriver(RideRequest r) => r.status == RideStatus.cancelled && r.c
 /// What the passenger is told when their driver cancels.
 String driverCancelNotice(RideRequest r) {
   final why = cancelReasonLabel(r.cancelReason);
-  return why == null ? 'Your driver cancelled this ride.' : 'Your driver cancelled this ride: $why';
+  return why == null ? appText.kRideCancelDriverCancelled : appText.kRideCancelDriverCancelledWhy(why);
 }
 
 /// Reasons that blame a driver make no sense before one has accepted.
@@ -78,11 +88,13 @@ String? cancelReasonValue(String? id, String otherText) {
 }
 
 /// A stored reason as people read it: a known id becomes its label, and
-/// anything else (free text, older rows) is shown as written.
-String? cancelReasonLabel(String? stored) {
+/// anything else (free text, older rows) is shown as written. [english] for
+/// text drawn with the PDF's Latin font (the receipt).
+String? cancelReasonLabel(String? stored, {bool english = false}) {
   final s = stored?.trim() ?? '';
   if (s.isEmpty) return null;
-  for (final r in [..._all, ...driverCancelReasons, ...searchCancelReasons]) {
+  final t = english ? lookupAppLocalizations(const Locale('en')) : appText;
+  for (final r in [..._riderReasons(t), ..._driverReasons(t), ..._searchReasons(t)]) {
     if (r.id == s) return r.label;
   }
   return s;
@@ -110,9 +122,9 @@ String? cancelledBy(RideRequest r) {
 String? cancelledLine(RideRequest r, {required bool asRider}) {
   if (r.status != RideStatus.cancelled) return null;
   final who = switch (cancelledBy(r)) {
-    'rider' => asRider ? 'Cancelled by you' : 'Cancelled by passenger',
-    'partner' => asRider ? 'Cancelled by driver' : 'Cancelled by you',
-    _ => 'Cancelled',
+    'rider' => asRider ? appText.kRideCancelByYou : appText.kRideCancelByPassenger,
+    'partner' => asRider ? appText.kRideCancelByDriver : appText.kRideCancelByYou,
+    _ => appText.kRideCancelCancelled,
   };
   final why = cancelReasonLabel(r.cancelReason);
   return why == null || r.cancelReason?.trim() == otherCancelReason ? who : '$who · $why';

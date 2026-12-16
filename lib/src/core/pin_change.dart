@@ -4,6 +4,7 @@
 library;
 
 import 'auth_utils.dart';
+import '../l10n/l10n.dart' show appText;
 
 enum PinChangeStep {
   /// Type the current PIN.
@@ -35,20 +36,20 @@ PinChangeStep? previousPinChangeStep(PinChangeStep step, {required bool hasPin})
 /// Expo's step titles and lines.
 ({String title, String subtitle}) pinChangeCopy(PinChangeStep step, {required bool hasPin, String? phone}) =>
     switch (step) {
-      PinChangeStep.verify => (title: 'Enter your current PIN', subtitle: 'Verify your identity to change your PIN'),
-      PinChangeStep.code => (title: 'Enter the code', subtitle: 'We sent a 6-digit code to ${phone ?? 'your phone'}'),
+      PinChangeStep.verify => (title: appText.kPinChangeVerifyTitle, subtitle: appText.kPinChangeVerifySubtitle),
+      PinChangeStep.code => (title: appText.kPinChangeCodeTitle, subtitle: appText.kPinChangeCodeSubtitle(phone ?? appText.kPinChangeYourPhone)),
       PinChangeStep.create => (
-        title: hasPin ? 'Create your new PIN' : 'Create your PIN',
-        subtitle: 'Choose a 6-digit PIN to sign in with',
+        title: hasPin ? appText.kPinChangeCreateNewTitle : appText.kPinChangeCreateTitle,
+        subtitle: appText.kPinChangeCreateSubtitle,
       ),
-      PinChangeStep.confirm => (title: 'Confirm your new PIN', subtitle: 'Almost done! Enter it once more'),
+      PinChangeStep.confirm => (title: appText.kPinChangeConfirmTitle, subtitle: appText.kPinChangeConfirmSubtitle),
     };
 
 /// Why the confirmed [pin] can't be saved, or null when it can. [current]
 /// is the PIN proven on the first step (null when it was skipped).
 String? newPinProblem(String pin, String confirm, {String? current}) {
-  if (!isValidPin(pin)) return 'PIN must be 6 digits.';
-  if (pin != confirm) return 'PINs do not match. Please try again.';
-  if (current != null && pin == current) return 'New PIN must be different from current PIN.';
+  if (!isValidPin(pin)) return appText.kPinChangeMustBe6;
+  if (pin != confirm) return appText.kPinChangeMismatch;
+  if (current != null && pin == current) return appText.kPinChangeSameAsCurrent;
   return null;
 }

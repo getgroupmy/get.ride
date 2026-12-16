@@ -12,7 +12,7 @@ import '../core/installed_app.dart';
 import '../core/phone_rules.dart';
 import '../core/sms_code.dart';
 import '../features/auth/passkey/passkey.dart' as pk;
-import '../l10n/l10n.dart' show currentAppLanguageCode;
+import '../l10n/l10n.dart' show appText, currentAppLanguageCode;
 import 'meter_session_store.dart';
 import 'session_guard.dart';
 import 'function_region.dart';
@@ -60,7 +60,7 @@ class PinSignInNeedsOtp extends PinSignInResult {
 class PhoneLookupFailed implements Exception {
   const PhoneLookupFailed();
   @override
-  String toString() => 'Could not verify number. Please try again.';
+  String toString() => appText.kAuthRepositoryLookupFailed;
 }
 
 class PinSignInError extends PinSignInResult {
@@ -170,7 +170,7 @@ class AuthRepository {
   Future<void> verifyOtp(String phone, String code) async {
     final res = await _db.auth.verifyOTP(type: OtpType.sms, phone: phone, token: code);
     if (res.session == null) {
-      throw const AuthException('Verification failed — no session returned.');
+      throw AuthException(appText.kAuthRepositoryNoSession);
     }
     await guard.claim();
     offerPasskeyAfterSignIn = true;
@@ -199,7 +199,7 @@ class AuthRepository {
       case PinLoginNeedsOtp():
         return const PinSignInNeedsOtp();
       case PinLoginUnavailable():
-        return const PinSignInError("Couldn't reach sign-in. Check your connection, or sign in with an SMS code.");
+        return PinSignInError(appText.kAuthRepositoryPinUnavailable);
     }
   }
 
@@ -353,18 +353,18 @@ class AuthRepository {
   Future<String?> checkCurrentPin(String pin) async {
     final user = _db.auth.currentUser;
     final phone = user?.phone ?? '';
-    if (user == null || phone.isEmpty) return 'Sign in again to change your PIN.';
+    if (user == null || phone.isEmpty) return appText.kAuthRepositorySignInToChangePin;
     try {
       final id = await _db.rpc('verify_pin_for_login', params: {'p_phone': normalizeE164(phone), 'p_pin': pin});
-      return id != null && '$id' == user.id ? null : 'Incorrect PIN. Please try again.';
+      return id != null && '$id' == user.id ? null : appText.kAuthRepositoryIncorrectPin;
     } on PostgrestException catch (pe) {
       final lock = parsePinLockSeconds(pe.message);
       if (lock != null) return pinLockMessage(lock);
       final wait = parseRateLimitSeconds(pe.message);
       if (wait != null) return rateLimitMessage(wait);
-      return "Couldn't check your PIN. Please try again.";
+      return appText.kAuthRepositoryCouldNotCheckPin;
     } catch (_) {
-      return "Couldn't check your PIN. Please try again.";
+      return appText.kAuthRepositoryCouldNotCheckPin;
     }
   }
 
@@ -459,13 +459,13 @@ class AuthRepository {
       });
     } on PostgrestException catch (e) {
       if (e.message.contains('PIN_PROOF_REQUIRED')) {
-        throw const AuthException('Confirm it\'s you first: enter your current PIN, or use "Forgot PIN?".');
+        throw AuthException(appText.kAuthRepositoryProofRequired);
       }
       final lock = parsePinLockSeconds(e.message);
       if (lock != null) throw AuthException(pinLockMessage(lock));
       rethrow;
     }
-    if (ok == false) throw const AuthException('Incorrect current PIN. Please try again.');
+    if (ok == false) throw AuthException(appText.kAuthRepositoryIncorrectCurrentPin);
     await retireDerivedPassword();
     return true;
   }

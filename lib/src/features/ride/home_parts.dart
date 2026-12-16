@@ -345,11 +345,11 @@ class _VehicleTypeBarState extends State<VehicleTypeBar> {
 
 /// "Where to & for how much?" (Expo `searchBar`).
 class HomeSearchPill extends StatelessWidget {
-  const HomeSearchPill({super.key, required this.onTap, this.text = homeSearchDefaultText});
+  const HomeSearchPill({super.key, required this.onTap, this.text});
   final VoidCallback onTap;
 
-  /// Admin → Display Settings → Home page → Search bar's words.
-  final String text;
+  /// Admin → Display Settings → Home page → Search bar's words; null for the default.
+  final String? text;
 
   @override
   Widget build(BuildContext context) {
@@ -372,7 +372,7 @@ class HomeSearchPill extends StatelessWidget {
               const SizedBox(width: 12),
               Expanded(
                 child: Text(
-                  text,
+                  text ?? homeSearchDefaultText,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: t.textTheme.titleMedium?.copyWith(

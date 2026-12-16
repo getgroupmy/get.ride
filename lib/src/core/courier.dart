@@ -7,6 +7,7 @@
 /// delivery) and the confirmation code the courier enters at drop-off. Pure.
 library;
 
+import '../l10n/l10n.dart' show appText;
 import 'freight.dart';
 
 /// Where the home Couriers box goes when there is a vehicle to book.
@@ -38,12 +39,17 @@ enum ParcelSize {
 
 /// Who pays for the delivery.
 enum CourierPayer {
-  sender('sender', 'Me'),
-  recipient('recipient', 'Recipient');
+  sender('sender'),
+  recipient('recipient');
 
-  const CourierPayer(this.id, this.label);
+  const CourierPayer(this.id);
   final String id;
-  final String label;
+
+  /// As the Courier page's "Who pays" shows it.
+  String get label => switch (this) {
+    CourierPayer.sender => appText.kCourierPayerMe,
+    CourierPayer.recipient => appText.kCourierPayerRecipient,
+  };
 
   static CourierPayer of(Object? id) => id == 'recipient' ? recipient : sender;
 }
@@ -142,7 +148,7 @@ String courierChannelLabel(String c) => switch (c) {
 };
 
 /// "S · up to 5 kg".
-String parcelSizeText(ParcelSize p, CourierConfig c) => '${p.id} · up to ${trimKg(c.kgOf(p))} kg';
+String parcelSizeText(ParcelSize p, CourierConfig c) => appText.kCourierParcelSizeUpTo(p.id, trimKg(c.kgOf(p)));
 
 String trimKg(double kg) => kg == kg.roundToDouble() ? kg.round().toString() : kg.toStringAsFixed(1);
 
@@ -185,17 +191,17 @@ class CourierDraft {
 
 /// The first thing missing before the request can go out; null when ready.
 String? courierDraftProblem(CourierDraft d, CourierConfig c) {
-  if (!d.pickup) return 'Add where to pick up.';
-  if (!d.drop) return 'Add where to deliver.';
-  if (d.recipientPhone.trim().isEmpty) return "Add the recipient's phone number.";
-  if (!recipientPhoneOk(d.recipientPhone)) return 'Enter a phone number, such as +60 12 345 6789.';
-  if (d.size == null) return 'Choose the parcel size.';
-  if (d.vehicle == null) return 'Choose a vehicle.';
-  if (!courierCarries(d.vehicle!, d.size!, c)) return 'This parcel is too heavy for a ${d.vehicle!.shortName}.';
-  if (d.declaredValue == null || d.declaredValue! < 0) return 'Enter the value of your items.';
-  if (d.declaredValue! > d.declaredCap) return 'The value of your items is over the limit here.';
-  if (!d.prohibitedAck) return 'Confirm that your parcel has none of the prohibited items.';
-  if (d.offer == null || d.offer! <= 0) return 'Offer your price.';
+  if (!d.pickup) return appText.kCourierAddPickup;
+  if (!d.drop) return appText.kCourierAddDrop;
+  if (d.recipientPhone.trim().isEmpty) return appText.kCourierAddRecipientPhone;
+  if (!recipientPhoneOk(d.recipientPhone)) return appText.kCourierPhoneExample;
+  if (d.size == null) return appText.kCourierChooseSize;
+  if (d.vehicle == null) return appText.kCourierChooseVehicle;
+  if (!courierCarries(d.vehicle!, d.size!, c)) return appText.kCourierTooHeavy(d.vehicle!.shortName);
+  if (d.declaredValue == null || d.declaredValue! < 0) return appText.kCourierEnterValue;
+  if (d.declaredValue! > d.declaredCap) return appText.kCourierValueOverLimit;
+  if (!d.prohibitedAck) return appText.kCourierConfirmProhibited;
+  if (d.offer == null || d.offer! <= 0) return appText.kCourierOfferPrice;
   return null;
 }
 
@@ -214,13 +220,13 @@ String courierNote({required String items, required ParcelSize size, CourierPaye
 
 /// A delivery's status on My deliveries.
 String courierStatusLabel(String status) => switch (status) {
-  'open' => 'Looking for couriers',
-  'accepted' => 'Courier on the way',
-  'arrived' => 'Courier at the pickup',
-  'on_trip' => 'On the way to the recipient',
-  'completed' => 'Delivered',
-  'cancelled' => 'Cancelled',
-  'expired' => 'No courier found',
+  'open' => appText.kCourierStatusOpen,
+  'accepted' => appText.kCourierStatusAccepted,
+  'arrived' => appText.kCourierStatusArrived,
+  'on_trip' => appText.kCourierStatusOnTrip,
+  'completed' => appText.kCourierStatusCompleted,
+  'cancelled' => appText.kCourierStatusCancelled,
+  'expired' => appText.kCourierStatusExpired,
   _ => status,
 };
 
@@ -231,13 +237,13 @@ String deliveryStatusLabel(DeliveryKind kind, String status) =>
 /// What courier_code_check answered, for the courier; null when it passed.
 String? courierCodeMessage(String outcome) {
   if (outcome == 'ok') return null;
-  if (outcome == 'wrong_code') return "That code isn't right. Ask the recipient again.";
+  if (outcome == 'wrong_code') return appText.kCourierCodeWrong;
   if (outcome.startsWith('rate_limited:')) {
     final s = int.tryParse(outcome.substring('rate_limited:'.length)) ?? 60;
     final min = (s / 60).ceil();
-    return 'Too many tries. Try again in $min min.';
+    return appText.kCourierCodeTooManyTries('$min');
   }
-  return "Couldn't check the code. Try again.";
+  return appText.kCourierCodeCheckFailed;
 }
 
 /// Whether [code] is four digits.
@@ -249,15 +255,13 @@ String courierCodeHelp(CourierConfig c) {
     if (c.messageChannels.contains('sms')) 'SMS',
     if (c.messageChannels.contains('whatsapp')) 'WhatsApp',
   ];
-  if (sent.isEmpty) return 'Give this code to the recipient. The courier enters it to finish the delivery.';
-  final how = sent.join(' and ');
-  return c.codeChannels.contains('sender')
-      ? 'We also send it to the recipient by $how. The courier enters it to finish the delivery.'
-      : 'We send it to the recipient by $how. The courier enters it to finish the delivery.';
+  if (sent.isEmpty) return appText.kCourierCodeGive;
+  final how = sent.length == 2 ? appText.kCourierSmsAndWhatsApp : sent.single;
+  return c.codeChannels.contains('sender') ? appText.kCourierCodeAlsoSent(how) : appText.kCourierCodeSent(how);
 }
 
 /// "Recipient pays RM 10.00 in cash on delivery."
-String recipientPaysText(String amount) => 'Recipient pays $amount in cash on delivery.';
+String recipientPaysText(String amount) => appText.kCourierRecipientPays(amount);
 
 /// For the courier: "Collect RM 10.00 in cash from the recipient."
-String collectFromRecipientText(String amount) => 'Collect $amount in cash from the recipient.';
+String collectFromRecipientText(String amount) => appText.kCourierCollectFromRecipient(amount);

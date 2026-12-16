@@ -6,6 +6,8 @@
 
 import 'dart:math' as math;
 
+import '../l10n/l10n.dart' show appText;
+
 /// The admin's Bluetooth switches, kept in the reliability-messaging row
 /// beside the others (read the same way server-side by reliability_ble()).
 class BleSettings {
@@ -368,15 +370,15 @@ enum BleHandshakePhase {
 /// One line for the badge; null when nothing is shown.
 String? bleHandshakeLabel(BleHandshakePhase phase, {required bool driver}) => switch (phase) {
   BleHandshakePhase.idle => null,
-  BleHandshakePhase.unavailable => 'Bluetooth is off — use the trip code',
-  BleHandshakePhase.searching => driver ? 'Looking for the passenger\'s phone…' : 'Looking for your driver\'s phone…',
-  BleHandshakePhase.nearby => driver ? 'Passenger\'s phone nearby…' : 'Your driver\'s phone is nearby…',
+  BleHandshakePhase.unavailable => appText.kBleHandshakeBluetoothOff,
+  BleHandshakePhase.searching => driver ? appText.kBleHandshakeSearchingDriver : appText.kBleHandshakeSearchingRider,
+  BleHandshakePhase.nearby => driver ? appText.kBleHandshakeNearbyDriver : appText.kBleHandshakeNearbyRider,
   BleHandshakePhase.detectedOffline =>
-    driver ? 'The passenger is detected around you' : 'The provider is detected around you',
-  BleHandshakePhase.countdown => 'Passenger found — starting the trip',
-  BleHandshakePhase.matched => driver ? '✓ Right passenger' : '✓ Correct car',
-  BleHandshakePhase.started => 'Trip started by Bluetooth',
-  BleHandshakePhase.cancelled => 'Use the trip code',
+    driver ? appText.kBleHandshakeDetectedDriver : appText.kBleHandshakeDetectedRider,
+  BleHandshakePhase.countdown => appText.kBleHandshakeCountdown,
+  BleHandshakePhase.matched => driver ? appText.kBleHandshakeMatchedDriver : appText.kBleHandshakeMatchedRider,
+  BleHandshakePhase.started => appText.kBleHandshakeStarted,
+  BleHandshakePhase.cancelled => appText.kBleHandshakeUseCode,
 };
 
 /// Whether the driver's phone counts down before reporting: only where the
@@ -480,8 +482,8 @@ int bleSmoothRssi(int? previous, int rssi) => previous == null ? rssi : (previou
 /// The distance as the badge shows it: "right next to you" under 2 m, the
 /// nearest metre under 10, the nearest 5 m after, "30+ m" beyond that.
 String bleDistanceLabel(double m) {
-  if (m < 2) return 'right next to you';
-  if (m < 10) return '~${m.round()} m';
-  if (m < 30) return '~${(m / 5).round() * 5} m';
-  return '30+ m away';
+  if (m < 2) return appText.kBleHandshakeNextToYou;
+  if (m < 10) return appText.kBleHandshakeAboutMetres('${m.round()}');
+  if (m < 30) return appText.kBleHandshakeAboutMetres('${(m / 5).round() * 5}');
+  return appText.kBleHandshakeOver30m;
 }

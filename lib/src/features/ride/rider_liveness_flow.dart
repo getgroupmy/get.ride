@@ -14,6 +14,7 @@ import '../../providers.dart' show supabaseProvider;
 import '../../widgets/common.dart' show showInfo, showError;
 import '../../widgets/live_selfie.dart' show LiveSelfie, takeLiveSelfie;
 import '../../widgets/page_style_host.dart';
+import '../../l10n/l10n.dart';
 
 /// The server's refusal when a booking needs a fresh live selfie first (0401).
 bool isLivenessRequired(Object error) => '$error'.contains('LIVENESS_REQUIRED');
@@ -44,7 +45,7 @@ Future<bool> ensureLivenessOk(BuildContext context, WidgetRef ref) async {
       return true;
     case _Liveness.pending:
       if (context.mounted) {
-        showInfo(context, 'Your live selfie is being reviewed. You can continue once it is approved.');
+        showInfo(context, context.t.mRiderLivenessFlowPending);
       }
       return false;
     case _Liveness.capture:
@@ -70,16 +71,14 @@ Future<bool> _capture(BuildContext context, WidgetRef ref) async {
     // context would dismiss the page under the dialog (a blank screen)
     // instead of the dialog itself.
     builder: (dialogContext) => AlertDialog(
-      title: const Text('Take a live selfie'),
-      content: const Text(
-          'Your profile needs a fresh live selfie before you can continue. It '
-          'takes a few seconds and goes to an approver to verify.'),
+      title: Text(dialogContext.t.mRiderLivenessFlowTitle),
+      content: Text(dialogContext.t.mRiderLivenessFlowBody),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(dialogContext), child: const Text('Not now')),
+        TextButton(onPressed: () => Navigator.pop(dialogContext), child: Text(dialogContext.t.mRiderLivenessFlowNotNow)),
         FilledButton(
           key: const ValueKey('liveness-intro-go'),
           onPressed: () => Navigator.pop(dialogContext, true),
-          child: const Text('Take selfie')),
+          child: Text(dialogContext.t.mRiderLivenessFlowTake)),
       ],
     ),
   );
@@ -92,12 +91,11 @@ Future<bool> _capture(BuildContext context, WidgetRef ref) async {
   try {
     await ref.read(identityRepositoryProvider).sendSelfie(selfie, recheck: true);
   } catch (_) {
-    if (context.mounted) showError(context, "We couldn't send your selfie. Please try again.");
+    if (context.mounted) showError(context, context.t.mRiderLivenessFlowSendError);
     return false;
   }
   if (context.mounted) {
-    showInfo(context,
-        'Thanks — your selfie is being reviewed. You can continue once it is approved.');
+    showInfo(context, context.t.mRiderLivenessFlowThanks);
   }
   // Still blocked until an approver verifies it.
   return false;

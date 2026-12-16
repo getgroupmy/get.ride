@@ -6,6 +6,7 @@ import 'dart:math' as math;
 import 'package:latlong2/latlong.dart';
 
 import '../data/models.dart';
+import '../l10n/l10n.dart' show appText;
 
 /// Where the driver is going now: the pickup until they arrive, the
 /// drop-off on the trip, nowhere otherwise (waiting at the pickup, or done).
@@ -70,8 +71,8 @@ String etaLabel({
   final at = now.add(Duration(minutes: mins));
   final clock = '${at.hour.toString().padLeft(2, '0')}:${at.minute.toString().padLeft(2, '0')}';
   final dist = '${km.toStringAsFixed(1)} km';
-  if (!withClock) return toPickup ? 'Arriving in $mins min · $dist' : '$mins min · $dist';
-  return toPickup ? 'Arriving in $mins min · $clock · $dist' : 'Arrive at $clock · $mins min · $dist';
+  if (!withClock) return toPickup ? appText.kLiveEtaArrivingNarrow('$mins', dist) : appText.kLiveEtaTripNarrow('$mins', dist);
+  return toPickup ? appText.kLiveEtaArriving('$mins', clock, dist) : appText.kLiveEtaTrip(clock, '$mins', dist);
 }
 
 /// Below this width the trip map's ETA pill drops its clock time and keeps

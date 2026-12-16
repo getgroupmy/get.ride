@@ -6,6 +6,7 @@
 library;
 
 import 'format.dart';
+import '../l10n/l10n.dart' show appText;
 
 /// Admin page id for myGiG (settings, access, places), grantable to sub-admins.
 const mygigAdminPage = 'admin-mygig';
@@ -64,9 +65,13 @@ class MygigFee {
 
   /// "No charge", "RM1.00 a trip", "5% of each fare", "RM30.00 a month".
   String get text => switch (mode) {
-    MygigFeeMode.none => 'No charge',
-    MygigFeeMode.trip => percent ? '${_trim(amount)}% of each fare' : '${mygigMoney(amount)} a trip',
-    _ => '${mygigMoney(amount)} ${mygigPeriodText(mode)}',
+    MygigFeeMode.none => appText.kMygigNoCharge,
+    MygigFeeMode.trip => percent ? appText.kMygigPctOfFare(_trim(amount)) : appText.kMygigPerTrip(mygigMoney(amount)),
+    MygigFeeMode.day => appText.kMygigPerDay(mygigMoney(amount)),
+    MygigFeeMode.week => appText.kMygigPerWeek(mygigMoney(amount)),
+    MygigFeeMode.month => appText.kMygigPerMonth(mygigMoney(amount)),
+    MygigFeeMode.half => appText.kMygigPerHalf(mygigMoney(amount)),
+    MygigFeeMode.year => appText.kMygigPerYear(mygigMoney(amount)),
   };
 
   /// The per-trip fee on a fare of [total].
@@ -80,21 +85,21 @@ String _trim(double v) => v == v.roundToDouble() ? v.toStringAsFixed(0) : v.toSt
 
 /// "a day", "a week", "every 6 months".
 String mygigPeriodText(MygigFeeMode m) => switch (m) {
-  MygigFeeMode.day => 'a day',
-  MygigFeeMode.week => 'a week',
-  MygigFeeMode.month => 'a month',
-  MygigFeeMode.half => 'every 6 months',
-  MygigFeeMode.year => 'a year',
+  MygigFeeMode.day => appText.kMygigADay,
+  MygigFeeMode.week => appText.kMygigAWeek,
+  MygigFeeMode.month => appText.kMygigAMonth,
+  MygigFeeMode.half => appText.kMygigEveryHalf,
+  MygigFeeMode.year => appText.kMygigAYear,
   _ => '',
 };
 
 /// "today", "1 week", "6 months": how long a pass lasts.
 String mygigPassLength(MygigFeeMode m) => switch (m) {
-  MygigFeeMode.day => 'today',
-  MygigFeeMode.week => '1 week',
-  MygigFeeMode.month => '1 month',
-  MygigFeeMode.half => '6 months',
-  MygigFeeMode.year => '1 year',
+  MygigFeeMode.day => appText.kMygigLenToday,
+  MygigFeeMode.week => appText.kMygigLenWeek,
+  MygigFeeMode.month => appText.kMygigLenMonth,
+  MygigFeeMode.half => appText.kMygigLenHalf,
+  MygigFeeMode.year => appText.kMygigLenYear,
   _ => '',
 };
 
@@ -130,9 +135,9 @@ class MygigPass {
 
 /// The line under the myGiG sheet and in myGiG settings.
 String mygigPlanLine(MygigFee fee, MygigPass? pass) {
-  if (fee.mode == MygigFeeMode.none) return 'No myGiG charge for you.';
-  if (fee.mode == MygigFeeMode.trip) return 'myGiG fee: ${fee.text}, from your GET.credit when each ride ends.';
-  return pass != null ? 'myGiG pass active until ${formatDayDate(pass.endsAt)}.' : 'myGiG pass needed: ${fee.text}.';
+  if (fee.mode == MygigFeeMode.none) return appText.kMygigPlanNone;
+  if (fee.mode == MygigFeeMode.trip) return appText.kMygigPlanTrip(fee.text);
+  return pass != null ? appText.kMygigPlanPassUntil(formatDayDate(pass.endsAt)) : appText.kMygigPlanPassNeeded(fee.text);
 }
 
 /// Thu 30 Oct 2026.
@@ -349,7 +354,7 @@ class MygigConfig {
   bool get offForDriver => code == 'NOBODY' || code == 'NOT_SELECTED' || code == 'BLOCKED';
 
   /// "myGiG today: 3 of 10" (no limit: just the count).
-  String get todayText => limit > 0 ? 'myGiG today: $today of $limit' : 'myGiG today: $today';
+  String get todayText => limit > 0 ? appText.kMygigTodayOf('$today', '$limit') : appText.kMygigToday('$today');
 }
 
 /// What a typed number is (mygig_lookup_phone).
@@ -411,12 +416,13 @@ class MygigLookup {
   /// The line under the phone box.
   String get note => switch (state) {
     MygigLookupState.latest =>
-      'Registered · get.ride ${version ?? ''} (latest). No name needed. You can send the fare to their app.'.replaceAll('  ', ' '),
-    MygigLookupState.old =>
-      'Registered · get.ride ${version ?? 'an older version'}, not the latest${latest == null ? '' : ' ($latest)'}. No name needed. Send the trip link by WhatsApp or SMS.',
-    MygigLookupState.none => 'Enter their name. Send the trip link by WhatsApp or SMS.',
-    MygigLookupState.blocked => 'Unblock it in myGiG settings to take rides from it again.',
-    MygigLookupState.short => 'Checking when the number is complete…',
+      appText.kMygigNoteLatest(version ?? '').replaceAll('  ', ' '),
+    MygigLookupState.old => latest == null
+        ? appText.kMygigNoteOld(version ?? appText.kMygigOlderVersion)
+        : appText.kMygigNoteOldLatest(version ?? appText.kMygigOlderVersion, latest!),
+    MygigLookupState.none => appText.kMygigNoteNone,
+    MygigLookupState.blocked => appText.kMygigNoteBlocked,
+    MygigLookupState.short => appText.kMygigNoteShort,
   };
 }
 
@@ -456,16 +462,16 @@ enum MygigWay { app, whatsapp, sms, here }
 
 extension MygigWayText on MygigWay {
   String get label => switch (this) {
-    MygigWay.app => 'Send to their app',
-    MygigWay.whatsapp => 'Send a WhatsApp link',
-    MygigWay.sms => 'Send an SMS link',
-    MygigWay.here => 'Show on this phone',
+    MygigWay.app => appText.kMygigWayApp,
+    MygigWay.whatsapp => appText.kMygigWayWhatsapp,
+    MygigWay.sms => appText.kMygigWaySms,
+    MygigWay.here => appText.kMygigWayHere,
   };
 
   String get sub => switch (this) {
-    MygigWay.app => 'They accept in get.ride and follow the ride there',
-    MygigWay.whatsapp || MygigWay.sms => 'Trip link to accept the fare and follow the ride',
-    MygigWay.here => 'Turn your phone to the passenger',
+    MygigWay.app => appText.kMygigWayAppSub,
+    MygigWay.whatsapp || MygigWay.sms => appText.kMygigWayLinkSub,
+    MygigWay.here => appText.kMygigWayHereSub,
   };
 }
 
@@ -500,11 +506,11 @@ List<MygigPay> mygigPayOptions(MygigLookup l) => [
 ];
 
 String mygigPayName(MygigPay p, {String? familyHost, String? business}) => switch (p) {
-  MygigPay.cash => 'Cash',
+  MygigPay.cash => appText.kMygigPayCash,
   MygigPay.wallet => 'GET.wallet',
-  MygigPay.link => 'Pay by link',
-  MygigPay.family => 'Family · ${familyHost ?? 'host'}’s GET.wallet',
-  MygigPay.business => 'Business · ${business ?? 'account'}',
+  MygigPay.link => appText.kMygigPayLink,
+  MygigPay.family => appText.kMygigPayFamily(familyHost ?? appText.kMygigHost),
+  MygigPay.business => appText.kMygigPayBusiness(business ?? appText.kMygigAccount),
 };
 
 /// The line under Payment: whether a cancellation or no-show fee can apply.
@@ -513,15 +519,16 @@ String mygigPayName(MygigPay p, {String? familyHost, String? business}) => switc
 String? mygigFeeNote(MygigLookup l, MygigPay pay, {required double cancelFee, required double noShowFee, required int freeMin}) {
   if (l.state == MygigLookupState.short || l.state == MygigLookupState.blocked) return null;
   if (!l.registered) {
-    return 'Not registered: cash or pay by link. No cancellation or no-show fee for this ride: there is no account to charge after the fact.';
+    return appText.kMygigFeeNoteNotRegistered;
   }
   if (!pay.inApp) {
-    return 'Paying by ${pay == MygigPay.cash ? 'cash' : 'link'}: no cancellation or no-show fee. Choose GET.wallet'
-        '${l.familyHost != null ? ', Family' : ''}${l.businesses.isNotEmpty ? ', business' : ''} to cover them.';
+    final more = '${l.familyHost != null ? appText.kMygigFeeNoteFamily : ''}'
+        '${l.businesses.isNotEmpty ? appText.kMygigFeeNoteBusiness : ''}';
+    return pay == MygigPay.cash ? appText.kMygigFeeNoteCash(more) : appText.kMygigFeeNoteLink(more);
   }
-  final cx = cancelFee > 0 ? '${mygigMoney(cancelFee)} cancellation fee' : 'no cancellation fee';
-  final ns = noShowFee > 0 ? '${mygigMoney(noShowFee)} no-show fee' : 'no no-show fee';
-  return 'If they cancel after accepting (after $freeMin min) or don’t come: $cx, $ns.';
+  final cx = cancelFee > 0 ? appText.kMygigCancelFee(mygigMoney(cancelFee)) : appText.kMygigNoCancelFee;
+  final ns = noShowFee > 0 ? appText.kMygigNoShowFee(mygigMoney(noShowFee)) : appText.kMygigNoNoShowFee;
+  return appText.kMygigFeeNoteTerms('$freeMin', cx, ns);
 }
 
 /// One line of a price.
@@ -564,43 +571,50 @@ class MygigQuote {
 
   /// The lines, as the driver set the price to show.
   List<MygigLine> lines({required String what, Map<String, int> bags = const {}}) => [
-    (label: 'Fare · $what · ${km.toStringAsFixed(1)} km', amount: fare, fee: false, struck: false, was: null),
-    if (busy > 0) (label: 'Busy time · ${busyLabel ?? ''}'.trim(), amount: busy, fee: false, struck: false, was: null),
-    if (luggage > 0) (label: 'Luggage · ${mygigBagsText(bags)}', amount: luggage, fee: false, struck: false, was: null),
+    (label: appText.kMygigLineFare(what, km.toStringAsFixed(1)), amount: fare, fee: false, struck: false, was: null),
+    if (busy > 0) (label: appText.kMygigLineBusy(busyLabel ?? '').trim(), amount: busy, fee: false, struck: false, was: null),
+    if (luggage > 0) (label: appText.kMygigLineLuggage(mygigBagsText(bags)), amount: luggage, fee: false, struck: false, was: null),
     if (approachFull > 0)
       (
-        label: 'Coming to the pickup · ${approachKm.toStringAsFixed(1)} km${approachWaived ? ' (waived)' : ''}',
+        label: approachWaived
+            ? appText.kMygigLineApproachWaived(approachKm.toStringAsFixed(1))
+            : appText.kMygigLineApproach(approachKm.toStringAsFixed(1)),
         amount: approach,
         fee: false,
         struck: approachWaived,
         was: approachWaived ? approachFull : null,
       ),
-    if (pickupFee > 0) (label: '${pickupFeeName ?? 'Place fee'} · pickup', amount: pickupFee, fee: true, struck: false, was: null),
-    if (dropFee > 0) (label: '${dropFeeName ?? 'Place fee'} · drop-off', amount: dropFee, fee: true, struck: false, was: null),
-    if (showTax && tax > 0) (label: taxName ?? 'Service tax', amount: tax, fee: false, struck: false, was: null),
-    if (rounded > 0) (label: 'Rounded up', amount: rounded, fee: false, struck: false, was: null),
+    if (pickupFee > 0) (label: appText.kMygigLinePickupFee(pickupFeeName ?? appText.kMygigPlaceFee), amount: pickupFee, fee: true, struck: false, was: null),
+    if (dropFee > 0) (label: appText.kMygigLineDropFee(dropFeeName ?? appText.kMygigPlaceFee), amount: dropFee, fee: true, struck: false, was: null),
+    if (showTax && tax > 0) (label: taxName ?? appText.kMygigServiceTax, amount: tax, fee: false, struck: false, was: null),
+    if (rounded > 0) (label: appText.kMygigRoundedUp, amount: rounded, fee: false, struck: false, was: null),
   ];
 
   /// Under the lines when the tax is in one price.
-  String? get taxNote => !showTax && tax > 0 ? 'Price includes service tax' : null;
+  String? get taxNote => !showTax && tax > 0 ? appText.kMygigTaxIncluded : null;
 }
 
 /// "1 small, 2 medium bags" / "No luggage".
 String mygigBagsText(Map<String, int> bags) {
   final parts = [
     for (final s in const ['small', 'medium', 'large'])
-      if ((bags[s] ?? 0) > 0) '${bags[s]} $s',
+      if ((bags[s] ?? 0) > 0)
+        switch (s) {
+          'small' => appText.kMygigBagsSmall('${bags[s]}'),
+          'medium' => appText.kMygigBagsMedium('${bags[s]}'),
+          _ => appText.kMygigBagsLarge('${bags[s]}'),
+        },
   ];
-  if (parts.isEmpty) return 'No luggage';
+  if (parts.isEmpty) return appText.kMygigNoLuggage;
   final n = bags.values.fold<int>(0, (a, b) => a + b);
-  return '${parts.join(', ')} ${n == 1 ? 'bag' : 'bags'}';
+  return n == 1 ? appText.kMygigBagsOne(parts.join(', ')) : appText.kMygigBagsMany(parts.join(', '));
 }
 
 /// The luggage sizes.
-const mygigBagSizes = <(String, String, String)>[
-  ('small', 'Small', 'Backpack, handbag'),
-  ('medium', 'Medium', 'Cabin bag up to 56 cm'),
-  ('large', 'Large', 'Check-in suitcase, box'),
+List<(String, String, String)> get mygigBagSizes => [
+  ('small', appText.kMygigSizeSmall, appText.kMygigSizeSmallHint),
+  ('medium', appText.kMygigSizeMedium, appText.kMygigSizeMediumHint),
+  ('large', appText.kMygigSizeLarge, appText.kMygigSizeLargeHint),
 ];
 
 /// A myGiG ride's terms (ride_requests.mygig).
@@ -669,9 +683,9 @@ class MygigRide {
 
   /// "Following in their app" and so on, on the driver's trip screen.
   String get following => switch (way) {
-    MygigWay.app => 'Following in their app',
-    MygigWay.here => phone == null ? 'Not shared' : 'Trip link sent',
-    _ => 'Following on the trip link',
+    MygigWay.app => appText.kMygigFollowingApp,
+    MygigWay.here => phone == null ? appText.kMygigNotShared : appText.kMygigTripLinkSent,
+    _ => appText.kMygigFollowingLink,
   };
 }
 
@@ -685,22 +699,22 @@ class MygigRide {
 
 /// Why the server refused (its MYGIG_* code), in words when it gave none.
 String mygigRefusalText(String code) => switch (code) {
-  'MYGIG_NOBODY' => 'get.ride has switched myGiG off for now. You can still take ride requests as usual.',
-  'MYGIG_NOT_SELECTED' => 'myGiG is open to selected drivers only. Contact get.ride support to ask for it.',
-  'MYGIG_BLOCKED' => 'get.ride has turned off myGiG for your account. Contact support to find out why.',
-  'MYGIG_LIMIT' => 'You reached today’s myGiG limit.',
-  'MYGIG_PASS_NEEDED' => 'Get a myGiG pass to take myGiG rides.',
-  'MYGIG_OFFLINE' => 'Go online to take a myGiG ride.',
-  'MYGIG_NO_VEHICLE' => 'myGiG needs an active vehicle. Choose the vehicle you are driving first.',
-  'MYGIG_ENDED' => 'This request has ended. Send it again.',
-  _ => 'myGiG isn’t available right now.',
+  'MYGIG_NOBODY' => appText.kMygigRefNobody,
+  'MYGIG_NOT_SELECTED' => appText.kMygigRefNotSelected,
+  'MYGIG_BLOCKED' => appText.kMygigRefBlocked,
+  'MYGIG_LIMIT' => appText.kMygigRefLimit,
+  'MYGIG_PASS_NEEDED' => appText.kMygigRefPassNeeded,
+  'MYGIG_OFFLINE' => appText.kMygigRefOffline,
+  'MYGIG_NO_VEHICLE' => appText.kMygigRefNoVehicle,
+  'MYGIG_ENDED' => appText.kMygigRefEnded,
+  _ => appText.kMygigRefUnavailable,
 };
 
 /// The dialog title and text when the myGiG button can't go on.
 ({String title, String message})? mygigBlockedDialog(MygigConfig c) {
-  if (c.offForDriver) return (title: 'myGiG is off for you', message: c.message ?? mygigRefusalText('MYGIG_${c.code}'));
-  if (c.atLimit) return (title: 'Daily myGiG limit reached', message: c.message ?? mygigRefusalText('MYGIG_LIMIT'));
-  if (c.code == 'ACTIVE_TRIP') return (title: 'You are on a ride', message: c.message ?? 'Finish the ride you are on first.');
+  if (c.offForDriver) return (title: appText.kMygigOffForYou, message: c.message ?? mygigRefusalText('MYGIG_${c.code}'));
+  if (c.atLimit) return (title: appText.kMygigLimitReached, message: c.message ?? mygigRefusalText('MYGIG_LIMIT'));
+  if (c.code == 'ACTIVE_TRIP') return (title: appText.kMygigOnARide, message: c.message ?? appText.kMygigFinishRideFirst);
   return null;
 }
 

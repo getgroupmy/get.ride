@@ -5,8 +5,9 @@
 // server works the same out (premium_plus_rules_at, premium_driver_check,
 // plus_settle_ride) and is the one that enforces and charges;
 // supabase/tests/premium_getplus_0316.sql checks it on the same cases.
+import '../l10n/l10n.dart' show appText;
 import 'commission.dart' show Geo;
-import 'family.dart' show possessive;
+import 'family.dart' show familyHostSentence;
 import 'format.dart' show formatMoney;
 
 /// The admin page's key (grantable to sub-admins).
@@ -367,14 +368,19 @@ class PremiumTerms {
 String? premiumRuleLine(PremiumTerms t) {
   if (!t.on) return null;
   final parts = <String>[
-    if (t.maxCarAge > 0) 'Cars ${t.maxCarAge} ${t.maxCarAge == 1 ? 'year' : 'years'} or newer',
-    if (t.modelsListed) t.maxCarAge > 0 ? 'listed models' : 'Listed car models',
+    if (t.maxCarAge > 0)
+      t.maxCarAge == 1
+          ? appText.kPremiumPlusCarsYearOne('${t.maxCarAge}')
+          : appText.kPremiumPlusCarsYearsMany('${t.maxCarAge}'),
+    if (t.modelsListed) t.maxCarAge > 0 ? appText.kPremiumPlusListedModels : appText.kPremiumPlusListedCarModels,
   ];
   final driver = [
-    if (t.minRating > 0) 'rated ${_trim(t.minRating)}+',
-    if (t.minTrips > 0) 'with ${t.minTrips}+ trips',
+    if (t.minRating > 0) appText.kPremiumPlusRatedAtLeast(_trim(t.minRating)),
+    if (t.minTrips > 0) appText.kPremiumPlusWithTrips('${t.minTrips}'),
   ].join(' ');
-  if (driver.isNotEmpty) parts.add(parts.isEmpty ? 'Drivers $driver' : 'drivers $driver');
+  if (driver.isNotEmpty) {
+    parts.add(parts.isEmpty ? appText.kPremiumPlusDriversFirst(driver) : appText.kPremiumPlusDriversAfter(driver));
+  }
   return parts.isEmpty ? null : parts.join(', ');
 }
 
@@ -413,13 +419,17 @@ class PlusOffer {
 }
 
 enum PlusStatus {
-  active('Active'),
-  grace('Payment due'),
-  ended('Ended'),
-  expired('Expired');
+  active,
+  grace,
+  ended,
+  expired;
 
-  const PlusStatus(this.label);
-  final String label;
+  String get label => switch (this) {
+    PlusStatus.active => appText.kPremiumPlusStatusActive,
+    PlusStatus.grace => appText.kPremiumPlusStatusPaymentDue,
+    PlusStatus.ended => appText.kPremiumPlusStatusEnded,
+    PlusStatus.expired => appText.kPremiumPlusStatusExpired,
+  };
 
   static PlusStatus parse(Object? s) => values.where((v) => v.name == s).firstOrNull ?? PlusStatus.ended;
 }
@@ -529,21 +539,26 @@ double plusMemberPrice(double fare, {required double pct, double maxDiscount = 0
 /// priority matching, 2 free cancels left this month".
 String plusBannerLine(PlusBenefits b) {
   final parts = <String>[
-    if (b.pct > 0) '${_trim(b.pct)}% off${b.maxDiscount > 0 ? ' (up to ${formatMoney(b.maxDiscount, 'MYR')})' : ''}',
-    if (b.priority) 'priority matching',
+    if (b.pct > 0)
+      b.maxDiscount > 0
+          ? appText.kPremiumPlusOffUpTo(_trim(b.pct), formatMoney(b.maxDiscount, 'MYR'))
+          : appText.kPremiumPlusOff(_trim(b.pct)),
+    if (b.priority) appText.kPremiumPlusPriorityMatching,
     if (b.freeCancels > 0)
       b.freeCancelsLeft <= 0
-          ? 'no free cancels left this month'
-          : '${b.freeCancelsLeft} free ${b.freeCancelsLeft == 1 ? 'cancel' : 'cancels'} left this month',
+          ? appText.kPremiumPlusNoFreeCancelsLeft
+          : b.freeCancelsLeft == 1
+          ? appText.kPremiumPlusFreeCancelLeftOne('${b.freeCancelsLeft}')
+          : appText.kPremiumPlusFreeCancelsLeftMany('${b.freeCancelsLeft}'),
   ];
-  final who = b.family ? 'GET.Plus · ${plusFamilyLine(b.hostName)}' : 'GET.Plus member';
+  final who = b.family ? 'GET.Plus · ${plusFamilyLine(b.hostName)}' : appText.kPremiumPlusMember;
   return parts.isEmpty ? who : '$who: ${parts.join(', ')}';
 }
 
 /// "Covered by Karpal's family plan" (a family host's GET.Plus, 0323).
 String plusFamilyLine(String? hostName) {
   final host = hostName?.trim() ?? '';
-  return host.isEmpty ? 'Covered by your family plan' : 'Covered by ${possessive(host)} family plan';
+  return host.isEmpty ? appText.kPremiumPlusCoveredByYourFamily : familyHostSentence(host, appText.kPremiumPlusCoveredByHost, appText.kPremiumPlusCoveredByHostS);
 }
 
 /// premium_plus_terms: the rules at a place and the caller's membership.
@@ -754,7 +769,7 @@ String? premiumRefusalReason(Object e) {
   final hint = RegExp(r'hint: (.+?)\)?$').firstMatch(s)?.group(1)?.trim();
   return hint != null && hint.startsWith('You can')
       ? hint
-      : 'You can\'t take Premium requests yet. See Services for what Premium needs.';
+      : appText.kPremiumPlusCantTakePremium;
 }
 
 /// A join or a cancel the server refused, in words.
@@ -762,13 +777,13 @@ String plusError(Object e, {double? price}) {
   final s = '$e';
   if (s.contains('insufficient_balance')) {
     return price == null
-        ? 'Top up GET.wallet to join GET.Plus.'
-        : 'Top up GET.wallet: GET.Plus is ${formatMoney(price, 'MYR')} a month.';
+        ? appText.kPremiumPlusTopUpToJoin
+        : appText.kPremiumPlusTopUpPrice(formatMoney(price, 'MYR'));
   }
-  if (s.contains('PLUS_PRICE_CHANGED')) return 'The price of GET.Plus just changed. Check it and try again.';
-  if (s.contains('PLUS_OFF')) return 'GET.Plus isn\'t offered here yet.';
-  if (s.contains('PLUS_NOT_MEMBER')) return 'You aren\'t a GET.Plus member.';
-  return 'Couldn\'t do that. Check your connection and try again.';
+  if (s.contains('PLUS_PRICE_CHANGED')) return appText.kPremiumPlusPriceChanged;
+  if (s.contains('PLUS_OFF')) return appText.kPremiumPlusNotOffered;
+  if (s.contains('PLUS_NOT_MEMBER')) return appText.kPremiumPlusNotMember;
+  return appText.kPremiumPlusFailed;
 }
 
 /// Queue order for drivers: GET.Plus members' requests first, the rest in

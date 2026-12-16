@@ -1,6 +1,7 @@
 // What the app asks the phone for, and where each stands: Settings →
 // Permissions, and the driver's check before going online. Pure.
 import 'package:flutter/foundation.dart';
+import '../l10n/l10n.dart' show appText;
 
 /// Where one permission stands. [limited] is location allowed only while
 /// the app is open; [notAsked] has never been asked; [unknown] is a phone
@@ -9,19 +10,30 @@ enum PermState { granted, limited, denied, notAsked, unknown }
 
 /// The permissions the app uses, in the order Settings lists them.
 enum AppPermission {
-  notifications('Notifications', 'Ride requests, calls and trip updates while GET.ride is closed.'),
-  location('Location', 'Finding pickups, and sharing where you are while online or on a trip.'),
-  microphone(
-    'Microphone',
-    'Calls with your driver, passenger or support, voice notes, and trip audio recording if you turn it on.',
-  ),
-  camera('Camera', 'Scanning QR codes and photographing your documents.'),
-  bluetooth('Bluetooth', 'OBD-II readers and receipt printers for Meter Digital.'),
-  fullScreenCalls('Full-screen calls', 'Ringing calls over the lock screen.');
+  notifications,
+  location,
+  microphone,
+  camera,
+  bluetooth,
+  fullScreenCalls;
 
-  const AppPermission(this.title, this.why);
-  final String title;
-  final String why;
+  String get title => switch (this) {
+    notifications => appText.kAppPermissionsNotificationsTitle,
+    location => appText.kAppPermissionsLocationTitle,
+    microphone => appText.kAppPermissionsMicrophoneTitle,
+    camera => appText.kAppPermissionsCameraTitle,
+    bluetooth => appText.kAppPermissionsBluetoothTitle,
+    fullScreenCalls => appText.kAppPermissionsFullScreenCallsTitle,
+  };
+
+  String get why => switch (this) {
+    notifications => appText.kAppPermissionsNotificationsWhy,
+    location => appText.kAppPermissionsLocationWhy,
+    microphone => appText.kAppPermissionsMicrophoneWhy,
+    camera => appText.kAppPermissionsCameraWhy,
+    bluetooth => appText.kAppPermissionsBluetoothWhy,
+    fullScreenCalls => appText.kAppPermissionsFullScreenCallsWhy,
+  };
 }
 
 /// The permissions that apply on [platform] (full-screen calls are
@@ -48,11 +60,11 @@ PermState permStateOf(Object? raw) => switch (raw) {
 
 /// The words beside a permission in Settings.
 String permStateLabel(AppPermission p, PermState s) => switch (s) {
-  PermState.granted => p == AppPermission.location ? 'Always' : 'Allowed',
-  PermState.limited => 'While using the app',
-  PermState.denied => 'Off',
-  PermState.notAsked => 'Not asked yet',
-  PermState.unknown => 'Unknown',
+  PermState.granted => p == AppPermission.location ? appText.kAppPermissionsStateAlways : appText.kAppPermissionsStateAllowed,
+  PermState.limited => appText.kAppPermissionsStateWhileUsing,
+  PermState.denied => appText.kAppPermissionsStateOff,
+  PermState.notAsked => appText.kAppPermissionsStateNotAsked,
+  PermState.unknown => appText.kAppPermissionsStateUnknown,
 };
 
 /// Which checks one audience is held to (Admin → App Settings →
@@ -237,34 +249,41 @@ bool backgroundCheckinsAllowed({
 /// What must change before going on: one entry for each check that holds
 /// someone up.
 enum PermissionBlock {
-  serviceOff('Turn on Location', 'Location is switched off on this phone.'),
-  locationNotAsked('Allow location', 'GET.ride needs your location to find your pickup and the drivers near you.'),
-  locationOff('Allow location in Settings', 'Location is off for GET.ride. Turn it on in Settings.'),
+  serviceOff,
+  locationNotAsked,
+  locationOff,
   // The prominent disclosure for background location (Google Play, and
   // Apple's "Always"): what is collected, when, what for and who sees it,
   // shown to riders and drivers alike before the phone is asked.
-  notAlways('Location all the time', backgroundLocationDisclosure),
-  notAllTheTime('Location all the time', backgroundLocationDisclosure),
+  notAlways,
+  notAllTheTime,
   // Location is allowed, but only an approximate one (Admin → App Settings →
   // Permissions → Precise location, off unless the admin turns it on).
-  notPrecise(
-    'Precise location',
-    'GET.ride is only allowed your approximate location, which can be a few kilometres from where you are. That is '
-        'too rough to find your pickup, show the cars near you or follow a trip. Allow your precise location.',
-  ),
-  notificationsNotAsked(
-    'Allow notifications',
-    'So you hear ride requests, calls and trip updates when GET.ride is not on screen.',
-  ),
-  notificationsOff(
-    'Turn on notifications',
-    "Notifications are off for GET.ride, so you wouldn't hear ride requests, calls or trip updates. Turn them on in "
-        'Settings.',
-  );
+  notPrecise,
+  notificationsNotAsked,
+  notificationsOff;
 
-  const PermissionBlock(this.title, this.message);
-  final String title;
-  final String message;
+  String get title => switch (this) {
+    serviceOff => appText.kAppPermissionsBlockServiceOffTitle,
+    locationNotAsked => appText.kAppPermissionsBlockLocationNotAskedTitle,
+    locationOff => appText.kAppPermissionsBlockLocationOffTitle,
+    notAlways => appText.kAppPermissionsBlockAllTheTimeTitle,
+    notAllTheTime => appText.kAppPermissionsBlockAllTheTimeTitle,
+    notPrecise => appText.kAppPermissionsBlockNotPreciseTitle,
+    notificationsNotAsked => appText.kAppPermissionsBlockNotificationsNotAskedTitle,
+    notificationsOff => appText.kAppPermissionsBlockNotificationsOffTitle,
+  };
+
+  String get message => switch (this) {
+    serviceOff => appText.kAppPermissionsBlockServiceOffMessage,
+    locationNotAsked => appText.kAppPermissionsBlockLocationNotAskedMessage,
+    locationOff => appText.kAppPermissionsBlockLocationOffMessage,
+    notAlways => appText.kAppPermissionsBackgroundDisclosure,
+    notAllTheTime => appText.kAppPermissionsBackgroundDisclosure,
+    notPrecise => appText.kAppPermissionsBlockNotPreciseMessage,
+    notificationsNotAsked => appText.kAppPermissionsBlockNotificationsNotAskedMessage,
+    notificationsOff => appText.kAppPermissionsBlockNotificationsOffMessage,
+  };
 
   bool get isLocation => index <= notPrecise.index;
 
@@ -273,13 +292,13 @@ enum PermissionBlock {
 
   /// Where in the phone's Settings it is changed, when that is the way.
   String? get settingsPath => switch (this) {
-    notAlways || locationOff => 'Settings > GET.ride > Location > Always',
-    notAllTheTime => 'Settings > Apps > GET.ride > Permissions > Location > Allow all the time',
+    notAlways || locationOff => appText.kAppPermissionsPathIosAlways,
+    notAllTheTime => appText.kAppPermissionsPathAndroidAllTheTime,
     notPrecise =>
       defaultTargetPlatform == TargetPlatform.iOS
-          ? 'Settings > GET.ride > Location > Precise Location'
-          : 'Settings > Apps > GET.ride > Permissions > Location > Use precise location',
-    notificationsOff => 'Settings > GET.ride > Notifications > Allow',
+          ? appText.kAppPermissionsPathIosPrecise
+          : appText.kAppPermissionsPathAndroidPrecise,
+    notificationsOff => appText.kAppPermissionsPathIosNotifications,
     _ => null,
   };
 }

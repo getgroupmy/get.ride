@@ -3,6 +3,8 @@
 // `auto_check` by document-auto-check; the database approves the document
 // when nothing is waiting and Auto-approve is on.
 
+
+import '../l10n/l10n.dart' show appText;
 /// One reason in the admin's words.
 String autoCheckReasonText(String reason) => switch (reason) {
   'not_read' => 'Could not be read.',
@@ -114,28 +116,27 @@ String autoApproveRuleText({
 /// One reason in the partner's words, or null when it is nothing for them to
 /// fix (the team checks it, or the check is still running).
 String? autoCheckPartnerText(String reason) => switch (reason) {
-  'not_read' => "We couldn't read it. Take a sharp photo in good light, with all four corners in view.",
-  'not_a_photo' => "We couldn't read this file. Upload a photo of the document.",
-  'too_big' => 'The file is too large. Upload a smaller photo.',
-  'no_file' => "We couldn't open the file. Upload it again.",
-  'not_a_document' => "This doesn't look like a document.",
-  'wrong_document' => 'This looks like a different document, not the one asked for.',
-  'expired' => 'This document has expired. Upload the renewed one.',
-  'no_expiry_read' => "We couldn't read the expiry date.",
-  'expiry_differs' => "We couldn't read the expiry date clearly.",
-  'no_plate_read' => "We couldn't read the plate number.",
-  'plate_differs' => "The plate number on it isn't this vehicle's.",
-  'plate_not_yours' =>
-    "The vehicle number on it isn't one of your vehicles. Add the taxi first, or ask its owner to give you access.",
-  'owner_id_differs' || 'owner_name_differs' => "The owner on it doesn't match the vehicle's grant.",
-  'no_owner_read' => "We couldn't read the owner's name or ID number.",
-  'id_differs' => "The ID number on it isn't yours.",
-  'no_id_read' => "We couldn't read the ID number on it.",
-  'name_differs' => "The name on it isn't yours.",
-  'no_name_read' => "We couldn't read the name on it.",
-  'face_selfie' => "The photo on it doesn't match your selfie.",
-  'face_id' => "The photo on it doesn't match your ID photo.",
-  'no_plate_photo' => 'None of your vehicle photos shows the plate clearly.',
+  'not_read' => appText.kDocAutoCheckNotRead,
+  'not_a_photo' => appText.kDocAutoCheckNotAPhoto,
+  'too_big' => appText.kDocAutoCheckTooBig,
+  'no_file' => appText.kDocAutoCheckNoFile,
+  'not_a_document' => appText.kDocAutoCheckNotADocument,
+  'wrong_document' => appText.kDocAutoCheckWrongDocument,
+  'expired' => appText.kDocAutoCheckExpired,
+  'no_expiry_read' => appText.kDocAutoCheckNoExpiryRead,
+  'expiry_differs' => appText.kDocAutoCheckExpiryDiffers,
+  'no_plate_read' => appText.kDocAutoCheckNoPlateRead,
+  'plate_differs' => appText.kDocAutoCheckPlateDiffers,
+  'plate_not_yours' => appText.kDocAutoCheckPlateNotYours,
+  'owner_id_differs' || 'owner_name_differs' => appText.kDocAutoCheckOwnerDiffers,
+  'no_owner_read' => appText.kDocAutoCheckNoOwnerRead,
+  'id_differs' => appText.kDocAutoCheckIdDiffers,
+  'no_id_read' => appText.kDocAutoCheckNoIdRead,
+  'name_differs' => appText.kDocAutoCheckNameDiffers,
+  'no_name_read' => appText.kDocAutoCheckNoNameRead,
+  'face_selfie' => appText.kDocAutoCheckFaceSelfie,
+  'face_id' => appText.kDocAutoCheckFaceId,
+  'no_plate_photo' => appText.kDocAutoCheckNoPlatePhoto,
   _ => null,
 };
 
@@ -193,13 +194,13 @@ List<(String, String, String)> docReadLines(Map<String, dynamic> doc) {
   String s(Object? v) => v == null ? '' : '$v'.trim();
   String first(Object? a, Object? b) => s(a).isNotEmpty ? s(a) : s(b);
   return [
-    ('number', 'Document number', first(doc['document_number'], r['number'])),
-    ('start', 'Start date', first(doc['start_date'], r['start'])),
-    ('expiry', 'Expiry date', first(doc['expiry_date'], r['expiry'])),
-    ('insurer', 'Insurer', first(doc['insurance_provider_name'], r['insurer'])),
-    ('plate', 'Vehicle plate', s(r['plate'])),
-    ('name', 'Name', _list(r['names']).join(', ')),
-    ('id_number', 'ID number', _list(r['ids']).join(', ')),
+    ('number', appText.kDocAutoCheckFieldDocumentNumber, first(doc['document_number'], r['number'])),
+    ('start', appText.kDocAutoCheckFieldStartDate, first(doc['start_date'], r['start'])),
+    ('expiry', appText.kDocAutoCheckFieldExpiryDate, first(doc['expiry_date'], r['expiry'])),
+    ('insurer', appText.kDocAutoCheckFieldInsurer, first(doc['insurance_provider_name'], r['insurer'])),
+    ('plate', appText.kDocAutoCheckFieldVehiclePlate, s(r['plate'])),
+    ('name', appText.kDocAutoCheckFieldName, _list(r['names']).join(', ')),
+    ('id_number', appText.kDocAutoCheckFieldIdNumber, _list(r['ids']).join(', ')),
   ].where((e) => e.$3.isNotEmpty).toList();
 }
 
@@ -212,14 +213,14 @@ List<(String, String, String)> docEntryFields(Map<String, dynamic> doc) {
   final read = {for (final (f, _, v) in docReadLines(doc)) f: v};
   final e = doc['partner_entered'];
   final typed = e is Map && e['fields'] is Map ? e['fields'] as Map : const {};
-  const labels = {
-    'number': 'Document number',
-    'start': 'Start date',
-    'expiry': 'Expiry date',
-    'insurer': 'Insurer',
-    'plate': 'Vehicle plate',
-    'name': 'Name',
-    'id_number': 'ID number',
+  final labels = {
+    'number': appText.kDocAutoCheckFieldDocumentNumber,
+    'start': appText.kDocAutoCheckFieldStartDate,
+    'expiry': appText.kDocAutoCheckFieldExpiryDate,
+    'insurer': appText.kDocAutoCheckFieldInsurer,
+    'plate': appText.kDocAutoCheckFieldVehiclePlate,
+    'name': appText.kDocAutoCheckFieldName,
+    'id_number': appText.kDocAutoCheckFieldIdNumber,
   };
   return [
     for (final MapEntry(key: f, value: label) in labels.entries)

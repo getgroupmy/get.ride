@@ -10,6 +10,7 @@ import 'package:printing/printing.dart';
 
 import 'common.dart';
 import 'page_style_host.dart';
+import '../l10n/l10n.dart';
 
 enum PdfAction { share, download }
 
@@ -29,15 +30,15 @@ Future<PdfAction?> askPdfAction(BuildContext context, {required String title}) =
         ListTile(
           key: const ValueKey('pdf-share'),
           leading: const Icon(Icons.ios_share),
-          title: const Text('Share'),
-          subtitle: const Text('Send it by WhatsApp, email or another app'),
+          title: Text(c.t.wPdfActionsShare),
+          subtitle: Text(c.t.wPdfActionsShareSubtitle),
           onTap: () => Navigator.pop(c, PdfAction.share),
         ),
         ListTile(
           key: const ValueKey('pdf-download'),
           leading: const Icon(Icons.download_outlined),
-          title: const Text('Download'),
-          subtitle: const Text('Save it to this device'),
+          title: Text(c.t.wPdfActionsDownload),
+          subtitle: Text(c.t.wPdfActionsDownloadSubtitle),
           onTap: () => Navigator.pop(c, PdfAction.download),
         ),
         const SizedBox(height: 8),
@@ -71,7 +72,7 @@ Future<void> sharePdfOrDownload(
           type: FileType.custom,
           allowedExtensions: const ['pdf'],
         );
-        if (saved != null && context.mounted) showInfo(context, 'Saved $filename');
+        if (saved != null && context.mounted) showInfo(context, context.t.wPdfActionsSaved(filename));
       } catch (_) {
         await Printing.sharePdf(bytes: bytes, filename: filename);
       }

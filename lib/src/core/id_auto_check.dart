@@ -5,6 +5,8 @@
 // own Edit profile. Pure.
 library;
 
+import '../l10n/l10n.dart' show appText;
+
 /// One recorded check (a profile_id_auto_checks row).
 class IdAutoCheck {
   const IdAutoCheck({
@@ -63,33 +65,33 @@ List<IdAutoCheckLine> idAutoCheckLines(IdAutoCheck c, {required bool forAdmin}) 
   final score = c.faceScore == null ? null : '${c.faceScore!.round()}%';
   final String faceText;
   if (c.faceOk) {
-    faceText = forAdmin ? 'Selfie matches the ID photo ($score)' : 'Your selfie matches your ID photo';
+    faceText = forAdmin ? 'Selfie matches the ID photo ($score)' : appText.kIdAutoCheckSelfieMatches;
   } else if (c.reasons.contains('face_pending') || c.faceState == null || c.faceState == 'pending') {
-    faceText = forAdmin ? 'Selfie vs ID photo: not compared yet' : 'Comparing your selfie with your ID photo';
+    faceText = forAdmin ? 'Selfie vs ID photo: not compared yet' : appText.kIdAutoCheckComparing;
   } else if (c.faceState == 'match' && score != null) {
     faceText = forAdmin
         ? 'Selfie vs ID photo: $score (needs ${c.needScore}). Compare the two photos.'
-        : "Your selfie wasn't a strong enough match with your ID photo";
+        : appText.kIdAutoCheckWeakMatch;
   } else {
     faceText = forAdmin
         ? 'Selfie vs ID photo: ${idAutoFaceText(c.faceState)}'
-        : "Your selfie couldn't be matched with your ID photo";
+        : appText.kIdAutoCheckNoMatch;
   }
   final String icText;
   if (c.icMatch) {
-    icText = forAdmin ? 'ID number typed matches the card' : 'ID number matches your card';
+    icText = forAdmin ? 'ID number typed matches the card' : appText.kIdAutoCheckIdMatches;
   } else if (c.reasons.contains('id_not_read')) {
-    icText = forAdmin ? "The card couldn't be read" : "Your ID couldn't be read clearly";
+    icText = forAdmin ? "The card couldn't be read" : appText.kIdAutoCheckIdUnreadable;
   } else {
-    icText = forAdmin ? "ID number typed doesn't match the card" : "The ID number you typed doesn't match your card";
+    icText = forAdmin ? "ID number typed doesn't match the card" : appText.kIdAutoCheckIdMismatch;
   }
   return [
     IdAutoCheckLine(c.icMatch, icText),
     IdAutoCheckLine(
       c.liveness,
       c.liveness
-          ? (forAdmin ? 'Selfie passed the blink check' : 'Live selfie (blink) passed')
-          : (forAdmin ? 'No selfie that passed the blink check' : 'Take a live selfie (blink) in your profile'),
+          ? (forAdmin ? 'Selfie passed the blink check' : appText.kIdAutoCheckLivePassed)
+          : (forAdmin ? 'No selfie that passed the blink check' : appText.kIdAutoCheckTakeLiveSelfie),
     ),
     IdAutoCheckLine(c.faceOk, faceText),
   ];
@@ -111,11 +113,11 @@ String idAutoFaceText(String? state) => switch (state) {
 
 /// The headline: verified automatically, or why not.
 String idAutoCheckTitle(IdAutoCheck c, {required bool forAdmin}) {
-  if (c.verified) return forAdmin ? 'Verified automatically' : "You're verified";
+  if (c.verified) return forAdmin ? 'Verified automatically' : appText.kIdAutoCheckVerified;
   if (forAdmin) {
     return c.reasons.contains('auto_off')
         ? 'All checks passed (automatic approval is off)'
         : 'Not approved automatically';
   }
-  return 'Thanks. Our team will check your ID shortly.';
+  return appText.kIdAutoCheckTeamWillCheck;
 }
