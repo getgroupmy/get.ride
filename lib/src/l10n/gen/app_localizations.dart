@@ -35805,6 +35805,1080 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Check code'**
   String get familyCheckCode;
+
+  /// Title of the rider's Trips screen and its first tab (past trips).
+  ///
+  /// In en, this message translates to:
+  /// **'Trips'**
+  String get mTripsScreenTitle;
+
+  /// Tab: the rider's scheduled (booked ahead) rides.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled'**
+  String get mTripsScreenScheduledTab;
+
+  /// Default label of the countdown bar on a cancelled trip: the screen is closing.
+  ///
+  /// In en, this message translates to:
+  /// **'Closing'**
+  String get mCancelledCountdownClosing;
+
+  /// Countdown on a cancelled trip. {label} is what happens at the end (e.g. "Closing", "Back to requests"); {seconds} is a number of seconds.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} in {seconds}s'**
+  String mCancelledCountdownIn(String label, String seconds);
+
+  /// {door} is the name of a pickup door or gate at an airport or place.
+  ///
+  /// In en, this message translates to:
+  /// **'How to find your driver at {door}'**
+  String mPickupGuideCardTitle(String door);
+
+  /// Exactly one step in the walking guide; {n} is 1.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} step with photos'**
+  String mPickupGuideCardStep(String n);
+
+  /// Number of steps in the walking guide; {n} is the count.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} steps with photos'**
+  String mPickupGuideCardSteps(String n);
+
+  /// No description provided for @mPickupGuideCardClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get mPickupGuideCardClose;
+
+  /// No description provided for @mPickupGuideCardDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get mPickupGuideCardDone;
+
+  /// No description provided for @mDriverCodeSheetLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver\'s code'**
+  String get mDriverCodeSheetLabel;
+
+  /// My Ride and GET.me are product names.
+  ///
+  /// In en, this message translates to:
+  /// **'Their My Ride code (8 characters), or their GET.me link'**
+  String get mDriverCodeSheetHelper;
+
+  /// No description provided for @mDriverCodeSheetScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan their QR'**
+  String get mDriverCodeSheetScan;
+
+  /// Cancel dialog for a courier booking. {fee} is an amount of money, e.g. RM 5.00.
+  ///
+  /// In en, this message translates to:
+  /// **'Your courier is at the pickup: cancelling now costs {fee}, added to your next request.'**
+  String mCityCancelPartsFeeNoteCourier(String fee);
+
+  /// Cancel dialog for a freight booking. {fee} is an amount of money, e.g. RM 5.00.
+  ///
+  /// In en, this message translates to:
+  /// **'Your driver is at the pickup: cancelling now costs {fee}, added to your next request.'**
+  String mCityCancelPartsFeeNoteDriver(String fee);
+
+  /// Cancel dialog. {fee} is an amount of money. The quoted reasons are cancel reasons the rider can pick; GET.wallet is a product name.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelling now costs {fee}, paid to your driver from GET.wallet (or added to your next trip). \"Driver isn\'t moving\" and \"Car doesn\'t match\" are always free.'**
+  String mCityCancelPartsFeeNote(String fee);
+
+  /// No description provided for @mCityCancelPartsNoShowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rider didn\'t come?'**
+  String get mCityCancelPartsNoShowTitle;
+
+  /// No description provided for @mCityCancelPartsNoShowBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The ride ends as a no-show.'**
+  String get mCityCancelPartsNoShowBody;
+
+  /// Driver's no-show dialog. {fee} is an amount of money.
+  ///
+  /// In en, this message translates to:
+  /// **'The ride ends as a no-show. The rider pays a no-show fee of {fee}, paid to you less commission.'**
+  String mCityCancelPartsNoShowBodyFee(String fee);
+
+  /// No description provided for @mCityCancelPartsKeepWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep waiting'**
+  String get mCityCancelPartsKeepWaiting;
+
+  /// No description provided for @mCityCancelPartsEndNoShow.
+  ///
+  /// In en, this message translates to:
+  /// **'End as no-show'**
+  String get mCityCancelPartsEndNoShow;
+
+  /// {name} is the rider's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for {name}'**
+  String mCityCancelPartsWaitingFor(String name);
+
+  /// {time} is a countdown like 1:42 (minutes:seconds). The quoted part is the button label.
+  ///
+  /// In en, this message translates to:
+  /// **'\"Rider didn\'t come\" unlocks in {time}'**
+  String mCityCancelPartsUnlocksIn(String time);
+
+  /// No description provided for @mCityCancelPartsCanEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'You can end it as a no-show'**
+  String get mCityCancelPartsCanEnd;
+
+  /// Driver's button: the rider did not show up at the pickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Rider didn\'t come'**
+  String get mCityCancelPartsRiderDidntCome;
+
+  /// {rate} is a sentence about the driver's cancel rate; {time} is a clock time like 14:05.
+  ///
+  /// In en, this message translates to:
+  /// **'{rate} Offers are paused until {time}.'**
+  String mCityCancelPartsPausedUntil(String rate, String time);
+
+  /// Part of a line like "Car · for Aisha": the ride is booked for {name}.
+  ///
+  /// In en, this message translates to:
+  /// **'for {name}'**
+  String mWelcomeBackSheetFor(String name);
+
+  /// No description provided for @mWelcomeBackSheetContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue booking'**
+  String get mWelcomeBackSheetContinue;
+
+  /// No description provided for @mWelcomeBackSheetStartOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Start over'**
+  String get mWelcomeBackSheetStartOver;
+
+  /// No description provided for @mWelcomeBackSheetFareNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The fare is checked again when you continue.'**
+  String get mWelcomeBackSheetFareNote;
+
+  /// My vehicles is the name of a page in the app.
+  ///
+  /// In en, this message translates to:
+  /// **'It stays in My vehicles either way.'**
+  String get mWelcomeBackSheetVehicleNote;
+
+  /// No description provided for @mWelcomeBackSheetPricesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Prices are checked again when you continue.'**
+  String get mWelcomeBackSheetPricesNote;
+
+  /// No description provided for @mWelcomeBackSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back'**
+  String get mWelcomeBackSheetTitle;
+
+  /// Label: where the rider is picked up.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup'**
+  String get mWelcomeBackSheetPickup;
+
+  /// No description provided for @mWelcomeBackSheetOneStop.
+  ///
+  /// In en, this message translates to:
+  /// **'1 stop on the way'**
+  String get mWelcomeBackSheetOneStop;
+
+  /// {n} is a number of stops (2 or more).
+  ///
+  /// In en, this message translates to:
+  /// **'{n} stops on the way'**
+  String mWelcomeBackSheetStops(String n);
+
+  /// No description provided for @mWelcomeBackSheetDestination.
+  ///
+  /// In en, this message translates to:
+  /// **'Destination'**
+  String get mWelcomeBackSheetDestination;
+
+  /// {region} is a region name, e.g. Selangor.
+  ///
+  /// In en, this message translates to:
+  /// **'GET.ride doesn\'t pick up in {region} right now.'**
+  String mUnavailableSheetPickUpWhereIn(String region);
+
+  /// No description provided for @mUnavailableSheetPickUpThere.
+  ///
+  /// In en, this message translates to:
+  /// **'GET.ride doesn\'t pick up there right now.'**
+  String get mUnavailableSheetPickUpThere;
+
+  /// {region} is a region name.
+  ///
+  /// In en, this message translates to:
+  /// **'GET.ride doesn\'t drop off in {region} right now.'**
+  String mUnavailableSheetDropOffIn(String region);
+
+  /// No description provided for @mUnavailableSheetDropOffThere.
+  ///
+  /// In en, this message translates to:
+  /// **'GET.ride doesn\'t drop off there right now.'**
+  String get mUnavailableSheetDropOffThere;
+
+  /// {region} is a region name.
+  ///
+  /// In en, this message translates to:
+  /// **'GET.ride is paused in {region} right now.'**
+  String mUnavailableSheetPausedIn(String region);
+
+  /// No description provided for @mUnavailableSheetPausedThere.
+  ///
+  /// In en, this message translates to:
+  /// **'GET.ride is paused there right now.'**
+  String get mUnavailableSheetPausedThere;
+
+  /// {region} is a region name.
+  ///
+  /// In en, this message translates to:
+  /// **'GET.ride doesn\'t run in that part of {region} yet.'**
+  String mUnavailableSheetOutsideIn(String region);
+
+  /// No description provided for @mUnavailableSheetNoPickupYet.
+  ///
+  /// In en, this message translates to:
+  /// **'We don\'t pick up there yet.'**
+  String get mUnavailableSheetNoPickupYet;
+
+  /// No description provided for @mUnavailableSheetNoGoYet.
+  ///
+  /// In en, this message translates to:
+  /// **'We don\'t go there yet.'**
+  String get mUnavailableSheetNoGoYet;
+
+  /// No description provided for @mUnavailableSheetTryStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Try removing or changing the stop.'**
+  String get mUnavailableSheetTryStop;
+
+  /// No description provided for @mUnavailableSheetTryPickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Try changing your pickup.'**
+  String get mUnavailableSheetTryPickup;
+
+  /// No description provided for @mUnavailableSheetTryDestination.
+  ///
+  /// In en, this message translates to:
+  /// **'Try changing your destination.'**
+  String get mUnavailableSheetTryDestination;
+
+  /// Two sentences joined: {why} says why the trip can't be served, {next} what to try.
+  ///
+  /// In en, this message translates to:
+  /// **'{why} {next}'**
+  String mUnavailableSheetMessage(String why, String next);
+
+  /// No description provided for @mUnavailableSheetChangePickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Change pickup'**
+  String get mUnavailableSheetChangePickup;
+
+  /// No description provided for @mUnavailableSheetRemoveStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove stop'**
+  String get mUnavailableSheetRemoveStop;
+
+  /// No description provided for @mUnavailableSheetChangeDestination.
+  ///
+  /// In en, this message translates to:
+  /// **'Change destination'**
+  String get mUnavailableSheetChangeDestination;
+
+  /// No description provided for @mUnavailableSheetClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get mUnavailableSheetClose;
+
+  /// GET.ride is the product name.
+  ///
+  /// In en, this message translates to:
+  /// **'Unfortunately, GET.ride is currently unavailable'**
+  String get mUnavailableSheetTitle;
+
+  /// No description provided for @mTripHistoryViewRateRider.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate rider'**
+  String get mTripHistoryViewRateRider;
+
+  /// No description provided for @mTripHistoryViewLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your trips'**
+  String get mTripHistoryViewLoadError;
+
+  /// No description provided for @mTripHistoryViewTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get mTripHistoryViewTryAgain;
+
+  /// No description provided for @mTripHistoryViewNoTrips.
+  ///
+  /// In en, this message translates to:
+  /// **'No trips yet'**
+  String get mTripHistoryViewNoTrips;
+
+  /// {filter} is a lowercase status filter name, e.g. "completed" or "cancelled".
+  ///
+  /// In en, this message translates to:
+  /// **'No {filter} trips'**
+  String mTripHistoryViewNoFilteredTrips(String filter);
+
+  /// No description provided for @mTripHistoryViewDriverEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Trips you drive will show up here.'**
+  String get mTripHistoryViewDriverEmpty;
+
+  /// No description provided for @mTripHistoryViewRiderEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Rides you book will show up here.'**
+  String get mTripHistoryViewRiderEmpty;
+
+  /// No description provided for @mTripHistoryViewLoadMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Load more'**
+  String get mTripHistoryViewLoadMore;
+
+  /// Second line of a trip row: the drop-off. {place} is an address.
+  ///
+  /// In en, this message translates to:
+  /// **'to {place}'**
+  String mTripHistoryViewTo(String place);
+
+  /// A cancelled or expired trip: the rider was not billed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not charged'**
+  String get mTripHistoryViewNotCharged;
+
+  /// {code} is a promo code, {amount} the discount in money.
+  ///
+  /// In en, this message translates to:
+  /// **'Promo {code} −{amount}'**
+  String mTripHistoryViewPromo(String code, String amount);
+
+  /// No description provided for @mBookForSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Who\'s riding?'**
+  String get mBookForSheetTitle;
+
+  /// No description provided for @mBookForSheetIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'The driver will meet and call them. You can follow the ride here.'**
+  String get mBookForSheetIntro;
+
+  /// No description provided for @mBookForSheetFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Your family'**
+  String get mBookForSheetFamily;
+
+  /// No description provided for @mBookForSheetAdult.
+  ///
+  /// In en, this message translates to:
+  /// **'An adult rides with them'**
+  String get mBookForSheetAdult;
+
+  /// {name} is a child's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is too young to ride alone.'**
+  String mBookForSheetTooYoung(String name);
+
+  /// No description provided for @mBookForSheetPickupCode.
+  ///
+  /// In en, this message translates to:
+  /// **'The driver checks a 4-digit pickup code you get in the app.'**
+  String get mBookForSheetPickupCode;
+
+  /// No description provided for @mBookForSheetContacts.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from contacts'**
+  String get mBookForSheetContacts;
+
+  /// No description provided for @mBookForSheetNoPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'That contact has no phone number.'**
+  String get mBookForSheetNoPhone;
+
+  /// No description provided for @mBookForSheetContactsError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open your contacts. Please try again.'**
+  String get mBookForSheetContactsError;
+
+  /// No description provided for @mBookForSheetName.
+  ///
+  /// In en, this message translates to:
+  /// **'Passenger\'s name'**
+  String get mBookForSheetName;
+
+  /// No description provided for @mBookForSheetPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Passenger\'s phone'**
+  String get mBookForSheetPhone;
+
+  /// No description provided for @mBookForSheetDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get mBookForSheetDone;
+
+  /// No description provided for @mRiderLivenessFlowPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Your live selfie is being reviewed. You can continue once it is approved.'**
+  String get mRiderLivenessFlowPending;
+
+  /// No description provided for @mRiderLivenessFlowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a live selfie'**
+  String get mRiderLivenessFlowTitle;
+
+  /// No description provided for @mRiderLivenessFlowBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile needs a fresh live selfie before you can continue. It takes a few seconds and goes to an approver to verify.'**
+  String get mRiderLivenessFlowBody;
+
+  /// No description provided for @mRiderLivenessFlowNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get mRiderLivenessFlowNotNow;
+
+  /// No description provided for @mRiderLivenessFlowTake.
+  ///
+  /// In en, this message translates to:
+  /// **'Take selfie'**
+  String get mRiderLivenessFlowTake;
+
+  /// No description provided for @mRiderLivenessFlowSendError.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t send your selfie. Please try again.'**
+  String get mRiderLivenessFlowSendError;
+
+  /// No description provided for @mRiderLivenessFlowThanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks — your selfie is being reviewed. You can continue once it is approved.'**
+  String get mRiderLivenessFlowThanks;
+
+  /// Screen reader label. {plate} is a vehicle registration number.
+  ///
+  /// In en, this message translates to:
+  /// **'Number plate {plate}'**
+  String mDriverCardPlate(String plate);
+
+  /// No description provided for @mDriverCardYourDriver.
+  ///
+  /// In en, this message translates to:
+  /// **'Your driver'**
+  String get mDriverCardYourDriver;
+
+  /// Screen reader label. {rating} is a star rating like 4.8.
+  ///
+  /// In en, this message translates to:
+  /// **'Rated {rating} out of 5'**
+  String mDriverCardRated(String rating);
+
+  /// GET.ride is the product name.
+  ///
+  /// In en, this message translates to:
+  /// **'We told your emergency contacts and GET.ride support.'**
+  String get mRouteCheckAlerted;
+
+  /// Button: the rider says they are safe.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m OK'**
+  String get mRouteCheckOk;
+
+  /// Emergency button. Keep as SOS unless your language uses another common emergency word.
+  ///
+  /// In en, this message translates to:
+  /// **'SOS'**
+  String get mRouteCheckSos;
+
+  /// {seconds} is a number of seconds counting down.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer in {seconds} s: we tell your emergency contacts and support.'**
+  String mRouteCheckNoAnswer(String seconds);
+
+  /// No description provided for @mVoiceProtectionControllerMicOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Microphone access is off, so this trip is not being recorded.'**
+  String get mVoiceProtectionControllerMicOff;
+
+  /// No description provided for @mVoiceProtectionControllerStartFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip recording could not start.'**
+  String get mVoiceProtectionControllerStartFailed;
+
+  /// GET.ride is the product name; the website has a newer version.
+  ///
+  /// In en, this message translates to:
+  /// **'GET.ride has been updated'**
+  String get mWebBuildGateUpdated;
+
+  /// No description provided for @mWebBuildGateReloadHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Reload this page to get the latest version.'**
+  String get mWebBuildGateReloadHint;
+
+  /// No description provided for @mWebBuildGateLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get mWebBuildGateLater;
+
+  /// Button: reload the web page.
+  ///
+  /// In en, this message translates to:
+  /// **'Reload'**
+  String get mWebBuildGateReload;
+
+  /// No description provided for @mMapPlacePickerFinding.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding address…'**
+  String get mMapPlacePickerFinding;
+
+  /// No description provided for @mMapPlacePickerNoFix.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t find your location. Turn location on and try again.'**
+  String get mMapPlacePickerNoFix;
+
+  /// No description provided for @mMapPlacePickerBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get mMapPlacePickerBack;
+
+  /// No description provided for @mMapPlacePickerThisPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'This place'**
+  String get mMapPlacePickerThisPlace;
+
+  /// An entrance or gate of an airport, mall or other place.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an entrance'**
+  String get mMapPlacePickerChooseEntrance;
+
+  /// No description provided for @mMapPlacePickerDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get mMapPlacePickerDone;
+
+  /// No description provided for @mMapPlacePickerUseMyLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Use my location'**
+  String get mMapPlacePickerUseMyLocation;
+
+  /// No description provided for @mLiveRideMapRecenter.
+  ///
+  /// In en, this message translates to:
+  /// **'Recenter'**
+  String get mLiveRideMapRecenter;
+
+  /// No description provided for @mLiveRideMapFollowCar.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow the car'**
+  String get mLiveRideMapFollowCar;
+
+  /// Screen reader label for the passenger's position on the driver's map.
+  ///
+  /// In en, this message translates to:
+  /// **'Passenger is here'**
+  String get mLiveRideMapPassengerHere;
+
+  /// Short label under the passenger's marker on the map.
+  ///
+  /// In en, this message translates to:
+  /// **'Passenger'**
+  String get mLiveRideMapPassenger;
+
+  /// No description provided for @mHirePartsAskMoreTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the rider for more time'**
+  String get mHirePartsAskMoreTime;
+
+  /// {time} is a duration like "30 min" or "1 h".
+  ///
+  /// In en, this message translates to:
+  /// **'The hire is {time} longer.'**
+  String mHirePartsLonger(String time);
+
+  /// No description provided for @mHirePartsAsked.
+  ///
+  /// In en, this message translates to:
+  /// **'Asked. The rider is told and answers in the app.'**
+  String get mHirePartsAsked;
+
+  /// {time} is the hire time used so far, e.g. "1 h 20 min".
+  ///
+  /// In en, this message translates to:
+  /// **'Time used: {time}'**
+  String mHirePartsTimeUsed(String time);
+
+  /// {time} is a clock time like 14:05.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends at {time}'**
+  String mHirePartsEndsAt(String time);
+
+  /// No description provided for @mHirePartsTimeUp.
+  ///
+  /// In en, this message translates to:
+  /// **'The booked time is up.'**
+  String get mHirePartsTimeUp;
+
+  /// No description provided for @mHirePartsNearlyUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Hire time nearly up.'**
+  String get mHirePartsNearlyUp;
+
+  /// No description provided for @mHirePartsClockStarts.
+  ///
+  /// In en, this message translates to:
+  /// **'The clock starts when you start the trip.'**
+  String get mHirePartsClockStarts;
+
+  /// {km} is a number of kilometres; {rate} an amount of money per km.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km included, then {rate} / km'**
+  String mHirePartsKmIncluded(String km, String rate);
+
+  /// The driver asked for {time} more (a duration); the rider has not answered yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the rider on {time} more.'**
+  String mHirePartsWaitingRider(String time);
+
+  /// {time} is a duration like "30 min".
+  ///
+  /// In en, this message translates to:
+  /// **'The rider asked for {time} more.'**
+  String mHirePartsRiderAsked(String time);
+
+  /// No description provided for @mHirePartsAskExtend.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask to extend'**
+  String get mHirePartsAskExtend;
+
+  /// Driver's button: end the hourly hire.
+  ///
+  /// In en, this message translates to:
+  /// **'End hire'**
+  String get mHirePartsEndHire;
+
+  /// No description provided for @mHirePartsEndTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'End the hire'**
+  String get mHirePartsEndTitle;
+
+  /// {km} is a number of kilometres.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km are included. Km past that are added to the price.'**
+  String mHirePartsKmAreIncluded(String km);
+
+  /// No description provided for @mHirePartsKmDriven.
+  ///
+  /// In en, this message translates to:
+  /// **'Km driven on this hire'**
+  String get mHirePartsKmDriven;
+
+  /// No description provided for @mHirePartsMeasured.
+  ///
+  /// In en, this message translates to:
+  /// **'Measured by the app'**
+  String get mHirePartsMeasured;
+
+  /// Unit: kilometres.
+  ///
+  /// In en, this message translates to:
+  /// **'km'**
+  String get mHirePartsKm;
+
+  /// No description provided for @mHirePartsCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get mHirePartsCancel;
+
+  /// No description provided for @mHirePartsTakeHire.
+  ///
+  /// In en, this message translates to:
+  /// **'Take hourly hire'**
+  String get mHirePartsTakeHire;
+
+  /// No description provided for @mHirePartsTakeHireHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Riders hire you and your car by the hour, at a fixed price. You stay with them until the time is up.'**
+  String get mHirePartsTakeHireHint;
+
+  /// No description provided for @mMultiHirePartsOneDay.
+  ///
+  /// In en, this message translates to:
+  /// **'1 day'**
+  String get mMultiHirePartsOneDay;
+
+  /// {n} is a number of days (2 or more).
+  ///
+  /// In en, this message translates to:
+  /// **'{n} days'**
+  String mMultiHirePartsDays(String n);
+
+  /// A weekly hire package of one week; {days} is the number of hire days in it.
+  ///
+  /// In en, this message translates to:
+  /// **'1 week, {days} days'**
+  String mMultiHirePartsOneWeekDays(String days);
+
+  /// {n} weeks (2 or more) of a weekly hire package; {days} is the number of hire days.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} weeks, {days} days'**
+  String mMultiHirePartsWeeksDays(String n, String days);
+
+  /// A monthly hire package of one month; {days} is the number of hire days in it.
+  ///
+  /// In en, this message translates to:
+  /// **'1 month, {days} days'**
+  String mMultiHirePartsOneMonthDays(String days);
+
+  /// {n} months (2 or more) of a monthly hire package; {days} is the number of hire days.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} months, {days} days'**
+  String mMultiHirePartsMonthsDays(String n, String days);
+
+  /// {hours} is a number of hours like "8 h".
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} a day'**
+  String mMultiHirePartsHoursADay(String hours);
+
+  /// {km} is a number of kilometres.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km a day'**
+  String mMultiHirePartsKmADay(String km);
+
+  /// The hire includes overnight stays (lowercase, part of a list).
+  ///
+  /// In en, this message translates to:
+  /// **'overnight'**
+  String get mMultiHirePartsOvernight;
+
+  /// {km} is a number of kilometres.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km a week'**
+  String mMultiHirePartsKmAWeek(String km);
+
+  /// {km} is a number of kilometres.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km a month'**
+  String mMultiHirePartsKmAMonth(String km);
+
+  /// {n} is a number of days; {date} the last day's date.
+  ///
+  /// In en, this message translates to:
+  /// **'and {n} more days, to {date}'**
+  String mMultiHirePartsMoreDays(String n, String date);
+
+  /// {place} is the pickup address.
+  ///
+  /// In en, this message translates to:
+  /// **'From {place}'**
+  String mMultiHirePartsFrom(String place);
+
+  /// No description provided for @mMultiHirePartsFromPickup.
+  ///
+  /// In en, this message translates to:
+  /// **'From pickup'**
+  String get mMultiHirePartsFromPickup;
+
+  /// {place} is the drop-off address.
+  ///
+  /// In en, this message translates to:
+  /// **'To {place}'**
+  String mMultiHirePartsTo(String place);
+
+  /// {date} is the first day of the hire.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day is yours, from {date}. The passenger is told.'**
+  String mMultiHirePartsTaken(String date);
+
+  /// No description provided for @mMultiHirePartsTakeEveryDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Take every day'**
+  String get mMultiHirePartsTakeEveryDay;
+
+  /// {size} is the parcel size, e.g. "Small (up to 5 kg)".
+  ///
+  /// In en, this message translates to:
+  /// **'Parcel {size}'**
+  String mCourierPartsParcel(String size);
+
+  /// No description provided for @mCourierPartsEnterCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the confirmation code'**
+  String get mCourierPartsEnterCode;
+
+  /// No description provided for @mCourierPartsAskRecipient.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the recipient for the 4-digit code. Hand over the parcel once it is right.'**
+  String get mCourierPartsAskRecipient;
+
+  /// No description provided for @mCourierPartsCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get mCourierPartsCancel;
+
+  /// No description provided for @mCourierPartsConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get mCourierPartsConfirm;
+
+  /// A lorry/van with an enclosed cargo area (lowercase, in a list).
+  ///
+  /// In en, this message translates to:
+  /// **'closed body'**
+  String get mFreightPartsClosedBody;
+
+  /// {amount} is the money value the sender declared for the goods.
+  ///
+  /// In en, this message translates to:
+  /// **'Declared value {amount}'**
+  String mFreightPartsDeclaredValue(String amount);
+
+  /// No description provided for @mFreightPartsPhotoLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'The photo shows once you accept.'**
+  String get mFreightPartsPhotoLocked;
+
+  /// No description provided for @mFreightPartsPhotoTap.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the photo to see it larger.'**
+  String get mFreightPartsPhotoTap;
+
+  /// The driver has waited {time} at the pickup, e.g. "5:30".
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting {time}'**
+  String mFreightPartsWaiting(String time);
+
+  /// {rule} is the waiting-fee rule text; {fee} the waiting fee charged so far.
+  ///
+  /// In en, this message translates to:
+  /// **'{rule} · {fee} so far'**
+  String mFreightPartsSoFar(String rule, String fee);
+
+  /// GET.ride is the product name; Settings is the phone's settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the camera. Check that GET.ride may use it in Settings.'**
+  String get mFreightPartsCameraError;
+
+  /// No description provided for @mFreightPartsPhotoAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo added.'**
+  String get mFreightPartsPhotoAdded;
+
+  /// No description provided for @mFreightPartsAskCancelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the sender to cancel?'**
+  String get mFreightPartsAskCancelTitle;
+
+  /// {minutes} is a number of minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'The parcel is on board, so the sender decides. If they don\'t answer in {minutes} min, the request is cancelled.'**
+  String mFreightPartsAskCancelParcel(String minutes);
+
+  /// {minutes} is a number of minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'The goods are on board, so the sender decides. If they don\'t answer in {minutes} min, the request is cancelled.'**
+  String mFreightPartsAskCancelGoods(String minutes);
+
+  /// No description provided for @mFreightPartsKeepTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the trip'**
+  String get mFreightPartsKeepTrip;
+
+  /// No description provided for @mFreightPartsAskToCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask to cancel'**
+  String get mFreightPartsAskToCancel;
+
+  /// No description provided for @mFreightPartsSenderAsked.
+  ///
+  /// In en, this message translates to:
+  /// **'The sender has been asked.'**
+  String get mFreightPartsSenderAsked;
+
+  /// A button that was already used once; {label} is its label, e.g. "Take the pickup photo".
+  ///
+  /// In en, this message translates to:
+  /// **'{label} (again)'**
+  String mFreightPartsAgain(String label);
+
+  /// {minutes} is a number of minutes; {fee} an amount of money.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting {minutes} min: + {fee} on the fare'**
+  String mFreightPartsWaitingFee(String minutes, String fee);
+
+  /// No description provided for @mFreightPartsPickupPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the pickup photo'**
+  String get mFreightPartsPickupPhoto;
+
+  /// No description provided for @mFreightPartsDropoffPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the drop-off photo'**
+  String get mFreightPartsDropoffPhoto;
+
+  /// No description provided for @mFreightPartsCancelAsked.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the sender to answer your cancel request.'**
+  String get mFreightPartsCancelAsked;
+
+  /// No description provided for @mFreightPartsAskSenderCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the sender to cancel'**
+  String get mFreightPartsAskSenderCancel;
+
+  /// {name} is the rider's first name; {amount} the tip. The driver keeps all of it.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} tipped {amount} (all yours).'**
+  String mCityExtrasPartsTippedAll(String name, String amount);
+
+  /// {name} is the rider's first name; {amount} the tip; {net} what the driver keeps after commission.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} tipped {amount} ({net} after commission).'**
+  String mCityExtrasPartsTippedNet(String name, String amount, String net);
+
+  /// {amount} is the tip. The driver keeps all of it.
+  ///
+  /// In en, this message translates to:
+  /// **'Your rider tipped {amount} (all yours).'**
+  String mCityExtrasPartsRiderTippedAll(String amount);
+
+  /// {amount} is the tip; {net} what the driver keeps after commission.
+  ///
+  /// In en, this message translates to:
+  /// **'Your rider tipped {amount} ({net} after commission).'**
+  String mCityExtrasPartsRiderTippedNet(String amount, String net);
+
+  /// No description provided for @mCityExtrasPartsCashTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Got a cash tip (for your earnings only)'**
+  String get mCityExtrasPartsCashTip;
+
+  /// No description provided for @mCityExtrasPartsHowMuch.
+  ///
+  /// In en, this message translates to:
+  /// **'How much (optional)'**
+  String get mCityExtrasPartsHowMuch;
+
+  /// No description provided for @mCityExtrasPartsOnlyYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you see this'**
+  String get mCityExtrasPartsOnlyYou;
+
+  /// No description provided for @mCityExtrasPartsSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get mCityExtrasPartsSave;
 }
 
 class _AppLocalizationsDelegate

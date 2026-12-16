@@ -12,6 +12,7 @@ import '../../data/rider_audio_repository.dart';
 import '../../data/voice_protection_repository.dart';
 import '../../providers.dart';
 import '../ride/ride_tracking_screen.dart' show rideStreamProvider;
+import '../../l10n/l10n.dart';
 
 class RiderAudioState {
   const RiderAudioState({this.enabled = false, this.loaded = false, this.recordingRideId, this.error});
@@ -141,7 +142,7 @@ class RiderAudioController extends Notifier<RiderAudioState> {
     try {
       if (!await recorder.hasPermission()) {
         _recordingId = null;
-        if (ref.mounted) state = state.copyWith(error: 'Microphone access is off, so this trip is not being recorded.');
+        if (ref.mounted) state = state.copyWith(error: appText.mVoiceProtectionControllerMicOff);
         return;
       }
       var keep = riderAudioDefaultHours;
@@ -166,7 +167,7 @@ class RiderAudioController extends Notifier<RiderAudioState> {
       if (ref.mounted) state = state.copyWith(recordingRideId: () => r.id);
     } catch (_) {
       _recordingId = null;
-      if (ref.mounted) state = state.copyWith(recordingRideId: () => null, error: 'Trip recording could not start.');
+      if (ref.mounted) state = state.copyWith(recordingRideId: () => null, error: appText.mVoiceProtectionControllerStartFailed);
     }
   }
 

@@ -7,6 +7,7 @@ import '../../widgets/offline_strip.dart';
 import '../../widgets/side_menu_host.dart';
 import 'scheduled_rides_screen.dart' show ScheduledRidesList;
 import 'trip_history_view.dart';
+import '../../l10n/l10n.dart';
 
 /// Trips, on the user side: the requests this person made as a rider, and
 /// (while scheduled rides are on) a Scheduled tab with their bookings. The
@@ -19,7 +20,7 @@ class TripsScreen extends ConsumerWidget {
     final scheduled = ref.watch(scheduledRidesConfigProvider).value?.enabled ?? false;
     if (!scheduled) {
       return Scaffold(
-        appBar: AppBar(leading: sideMenuLeading(context), title: const Text('Trips')),
+        appBar: AppBar(leading: sideMenuLeading(context), title: Text(context.t.mTripsScreenTitle)),
         body: OfflineStrip.over(const TripHistoryView(role: TripHistoryRole.rider)),
       );
     }
@@ -28,11 +29,11 @@ class TripsScreen extends ConsumerWidget {
       child: Scaffold(
         appBar: AppBar(
           leading: sideMenuLeading(context),
-          title: const Text('Trips'),
-          bottom: const TabBar(
+          title: Text(context.t.mTripsScreenTitle),
+          bottom: TabBar(
             tabs: [
-              Tab(key: ValueKey('trips-tab-history'), text: 'Trips'),
-              Tab(key: ValueKey('trips-tab-scheduled'), text: 'Scheduled'),
+              Tab(key: ValueKey('trips-tab-history'), text: context.t.mTripsScreenTitle),
+              Tab(key: ValueKey('trips-tab-scheduled'), text: context.t.mTripsScreenScheduledTab),
             ],
           ),
         ),

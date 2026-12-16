@@ -17,6 +17,7 @@ import '../../data/models.dart';
 import '../../data/trip_history_repository.dart';
 import '../../widgets/common.dart';
 import '../../widgets/edge_fade_scroll.dart';
+import '../../l10n/l10n.dart';
 
 class TripHistoryView extends ConsumerStatefulWidget {
   const TripHistoryView({super.key, required this.role});
@@ -91,7 +92,7 @@ class _TripHistoryViewState extends ConsumerState<TripHistoryView> {
           child: TextButton.icon(
             key: ValueKey('trip-rate-rider-${r.id}'),
             icon: const Icon(Icons.star_outline_rounded),
-            label: const Text('Rate rider'),
+            label: Text(context.t.mTripHistoryViewRateRider),
             onPressed: () => showRateRiderSheet(context, r),
           ),
         ),
@@ -128,9 +129,9 @@ class _TripHistoryViewState extends ConsumerState<TripHistoryView> {
         children: [
           EmptyState(
             icon: Icons.cloud_off_outlined,
-            title: "Couldn't load your trips",
+            title: context.t.mTripHistoryViewLoadError,
             message: errorText(_error!),
-            action: OutlinedButton(onPressed: () => unawaited(_reload()), child: const Text('Try again')),
+            action: OutlinedButton(onPressed: () => unawaited(_reload()), child: Text(context.t.mTripHistoryViewTryAgain)),
           ),
         ],
       );
@@ -139,8 +140,10 @@ class _TripHistoryViewState extends ConsumerState<TripHistoryView> {
         children: [
           EmptyState(
             icon: partner ? Icons.drive_eta_outlined : Icons.receipt_long,
-            title: _filter == TripHistoryFilter.all ? 'No trips yet' : 'No ${_filter.label.toLowerCase()} trips',
-            message: partner ? 'Trips you drive will show up here.' : 'Rides you book will show up here.',
+            title: _filter == TripHistoryFilter.all
+                ? context.t.mTripHistoryViewNoTrips
+                : context.t.mTripHistoryViewNoFilteredTrips(_filter.label.toLowerCase()),
+            message: partner ? context.t.mTripHistoryViewDriverEmpty : context.t.mTripHistoryViewRiderEmpty,
           ),
         ],
       );
@@ -158,7 +161,7 @@ class _TripHistoryViewState extends ConsumerState<TripHistoryView> {
                     : OutlinedButton(
                         key: const ValueKey('trip-history-more'),
                         onPressed: () => unawaited(_load()),
-                        child: const Text('Load more'),
+                        child: Text(context.t.mTripHistoryViewLoadMore),
                       ),
               ),
             );
@@ -176,7 +179,7 @@ class _TripHistoryViewState extends ConsumerState<TripHistoryView> {
                 subtitle: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('to ${r.dropLabel}', maxLines: 2, overflow: TextOverflow.ellipsis),
+                    Text(context.t.mTripHistoryViewTo(r.dropLabel), maxLines: 2, overflow: TextOverflow.ellipsis),
                     // Two lines at large (and bold) text rather than cut.
                     Text(
                       formatInZone(r.createdAt, r.timezone),
@@ -238,7 +241,7 @@ String tripStatusLine(RideRequest r, {required bool asRider}) {
 }
 
 /// What a cancelled or expired trip's row shows for its fare.
-const notChargedLabel = 'Not charged';
+String get notChargedLabel => appText.mTripHistoryViewNotCharged;
 
 /// The amount a trip row shows: the fare with two decimals on every row
 /// (RM4.00, RM57.00), or "Not charged" for a trip that was cancelled or
@@ -251,5 +254,5 @@ String tripListFare(RideRequest r) {
 /// "Promo RIDE5 −RM5.00" on a completed trip a promo was settled on, else null.
 String? tripListPromo(RideRequest r) =>
     r.status == RideStatus.completed && r.promoDiscount > 0
-        ? 'Promo ${r.promo?.code ?? ''} −${formatMoney(r.promoDiscount, r.currency)}'.replaceAll('  ', ' ')
+        ? appText.mTripHistoryViewPromo(r.promo?.code ?? '', formatMoney(r.promoDiscount, r.currency)).replaceAll('  ', ' ')
         : null;

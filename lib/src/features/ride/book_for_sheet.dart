@@ -10,6 +10,7 @@ import '../../providers.dart' show profileProvider;
 import '../../widgets/app_notice.dart';
 import '../profile/emergency_contacts_screen.dart' show contactPickerProvider;
 import '../../widgets/page_style_host.dart';
+import '../../l10n/l10n.dart';
 
 /// "Someone else": the passenger's name and phone, typed (or picked from
 /// the contacts) in a modal rather than on the confirm sheet. Null when it
@@ -91,16 +92,16 @@ class _BookForSheetState extends ConsumerState<_BookForSheet> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text("Who's riding?", style: t.textTheme.titleLarge),
+              Text(context.t.mBookForSheetTitle, style: t.textTheme.titleLarge),
               const SizedBox(height: 4),
               Text(
-                'The driver will meet and call them. You can follow the ride here.',
+                context.t.mBookForSheetIntro,
                 style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
               ),
               const SizedBox(height: 16),
               // Family (0317): the members and children this service allows.
               if (family.isNotEmpty) ...[
-                Text('Your family', style: t.textTheme.titleSmall),
+                Text(context.t.mBookForSheetFamily, style: t.textTheme.titleSmall),
                 const SizedBox(height: 6),
                 Wrap(spacing: 6, runSpacing: 6, children: [
                   for (final p in family)
@@ -122,10 +123,10 @@ class _BookForSheetState extends ConsumerState<_BookForSheet> {
                   SwitchListTile(
                     key: const ValueKey('book-for-family-adult'),
                     contentPadding: EdgeInsets.zero,
-                    title: const Text('An adult rides with them'),
+                    title: Text(context.t.mBookForSheetAdult),
                     subtitle: Text(picked.needsAdult
-                        ? '${picked.name.split(' ').first} is too young to ride alone.'
-                        : 'The driver checks a 4-digit pickup code you get in the app.'),
+                        ? context.t.mBookForSheetTooYoung(picked.name.split(' ').first)
+                        : context.t.mBookForSheetPickupCode),
                     value: _withAdult,
                     onChanged: (v) => setState(() => _withAdult = v),
                   ),
@@ -139,7 +140,7 @@ class _BookForSheetState extends ConsumerState<_BookForSheet> {
                   key: const ValueKey('book-for-contact'),
                   style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
                   icon: const Icon(Icons.contacts_outlined),
-                  label: const Text('Choose from contacts'),
+                  label: Text(context.t.mBookForSheetContacts),
                   onPressed: () async {
                     try {
                       final c = await pick();
@@ -152,7 +153,7 @@ class _BookForSheetState extends ConsumerState<_BookForSheet> {
                         unawaited(showAppNotice(
                           id: 'notice.book-for',
                           context: context,
-                          message: 'That contact has no phone number.',
+                          message: context.t.mBookForSheetNoPhone,
                         ));
                       }
                     } catch (_) {
@@ -160,7 +161,7 @@ class _BookForSheetState extends ConsumerState<_BookForSheet> {
                         unawaited(showAppNotice(
                           id: 'notice.book-for',
                           context: context,
-                          message: "Couldn't open your contacts. Please try again.",
+                          message: context.t.mBookForSheetContactsError,
                           kind: NoticeKind.error,
                         ));
                       }
@@ -176,7 +177,7 @@ class _BookForSheetState extends ConsumerState<_BookForSheet> {
                 maxLength: 80,
                 textCapitalization: TextCapitalization.words,
                 textInputAction: TextInputAction.next,
-                decoration: const InputDecoration(labelText: "Passenger's name", counterText: ''),
+                decoration: InputDecoration(labelText: context.t.mBookForSheetName, counterText: ''),
                 onChanged: (_) => setState(() => _familyId = null),
               ),
               const SizedBox(height: 12),
@@ -184,7 +185,7 @@ class _BookForSheetState extends ConsumerState<_BookForSheet> {
                 key: const ValueKey('book-for-phone'),
                 controller: _phone,
                 keyboardType: TextInputType.phone,
-                decoration: const InputDecoration(labelText: "Passenger's phone"),
+                decoration: InputDecoration(labelText: context.t.mBookForSheetPhone),
                 onChanged: (_) => setState(() => _familyId = null),
                 onSubmitted: (_) {
                   if (ready != null) _done(ready, picked);
@@ -195,7 +196,7 @@ class _BookForSheetState extends ConsumerState<_BookForSheet> {
                 key: const ValueKey('book-for-done'),
                 style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(50)),
                 onPressed: ready == null ? null : () => _done(ready, picked),
-                child: const Text('Done'),
+                child: Text(context.t.mBookForSheetDone),
               ),
             ],
           ),

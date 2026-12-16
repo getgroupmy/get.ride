@@ -21339,4 +21339,684 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get familyCheckCode => 'Kodu kontrol et';
+
+  @override
+  String get mTripsScreenTitle => 'Trips';
+
+  @override
+  String get mTripsScreenScheduledTab => 'Scheduled';
+
+  @override
+  String get mCancelledCountdownClosing => 'Closing';
+
+  @override
+  String mCancelledCountdownIn(String label, String seconds) {
+    return '$label in ${seconds}s';
+  }
+
+  @override
+  String mPickupGuideCardTitle(String door) {
+    return 'How to find your driver at $door';
+  }
+
+  @override
+  String mPickupGuideCardStep(String n) {
+    return '$n step with photos';
+  }
+
+  @override
+  String mPickupGuideCardSteps(String n) {
+    return '$n steps with photos';
+  }
+
+  @override
+  String get mPickupGuideCardClose => 'Close';
+
+  @override
+  String get mPickupGuideCardDone => 'Done';
+
+  @override
+  String get mDriverCodeSheetLabel => 'Driver\'s code';
+
+  @override
+  String get mDriverCodeSheetHelper =>
+      'Their My Ride code (8 characters), or their GET.me link';
+
+  @override
+  String get mDriverCodeSheetScan => 'Scan their QR';
+
+  @override
+  String mCityCancelPartsFeeNoteCourier(String fee) {
+    return 'Your courier is at the pickup: cancelling now costs $fee, added to your next request.';
+  }
+
+  @override
+  String mCityCancelPartsFeeNoteDriver(String fee) {
+    return 'Your driver is at the pickup: cancelling now costs $fee, added to your next request.';
+  }
+
+  @override
+  String mCityCancelPartsFeeNote(String fee) {
+    return 'Cancelling now costs $fee, paid to your driver from GET.wallet (or added to your next trip). \"Driver isn\'t moving\" and \"Car doesn\'t match\" are always free.';
+  }
+
+  @override
+  String get mCityCancelPartsNoShowTitle => 'Rider didn\'t come?';
+
+  @override
+  String get mCityCancelPartsNoShowBody => 'The ride ends as a no-show.';
+
+  @override
+  String mCityCancelPartsNoShowBodyFee(String fee) {
+    return 'The ride ends as a no-show. The rider pays a no-show fee of $fee, paid to you less commission.';
+  }
+
+  @override
+  String get mCityCancelPartsKeepWaiting => 'Keep waiting';
+
+  @override
+  String get mCityCancelPartsEndNoShow => 'End as no-show';
+
+  @override
+  String mCityCancelPartsWaitingFor(String name) {
+    return 'Waiting for $name';
+  }
+
+  @override
+  String mCityCancelPartsUnlocksIn(String time) {
+    return '\"Rider didn\'t come\" unlocks in $time';
+  }
+
+  @override
+  String get mCityCancelPartsCanEnd => 'You can end it as a no-show';
+
+  @override
+  String get mCityCancelPartsRiderDidntCome => 'Rider didn\'t come';
+
+  @override
+  String mCityCancelPartsPausedUntil(String rate, String time) {
+    return '$rate Offers are paused until $time.';
+  }
+
+  @override
+  String mWelcomeBackSheetFor(String name) {
+    return 'for $name';
+  }
+
+  @override
+  String get mWelcomeBackSheetContinue => 'Continue booking';
+
+  @override
+  String get mWelcomeBackSheetStartOver => 'Start over';
+
+  @override
+  String get mWelcomeBackSheetFareNote =>
+      'The fare is checked again when you continue.';
+
+  @override
+  String get mWelcomeBackSheetVehicleNote =>
+      'It stays in My vehicles either way.';
+
+  @override
+  String get mWelcomeBackSheetPricesNote =>
+      'Prices are checked again when you continue.';
+
+  @override
+  String get mWelcomeBackSheetTitle => 'Welcome back';
+
+  @override
+  String get mWelcomeBackSheetPickup => 'Pickup';
+
+  @override
+  String get mWelcomeBackSheetOneStop => '1 stop on the way';
+
+  @override
+  String mWelcomeBackSheetStops(String n) {
+    return '$n stops on the way';
+  }
+
+  @override
+  String get mWelcomeBackSheetDestination => 'Destination';
+
+  @override
+  String mUnavailableSheetPickUpWhereIn(String region) {
+    return 'GET.ride doesn\'t pick up in $region right now.';
+  }
+
+  @override
+  String get mUnavailableSheetPickUpThere =>
+      'GET.ride doesn\'t pick up there right now.';
+
+  @override
+  String mUnavailableSheetDropOffIn(String region) {
+    return 'GET.ride doesn\'t drop off in $region right now.';
+  }
+
+  @override
+  String get mUnavailableSheetDropOffThere =>
+      'GET.ride doesn\'t drop off there right now.';
+
+  @override
+  String mUnavailableSheetPausedIn(String region) {
+    return 'GET.ride is paused in $region right now.';
+  }
+
+  @override
+  String get mUnavailableSheetPausedThere =>
+      'GET.ride is paused there right now.';
+
+  @override
+  String mUnavailableSheetOutsideIn(String region) {
+    return 'GET.ride doesn\'t run in that part of $region yet.';
+  }
+
+  @override
+  String get mUnavailableSheetNoPickupYet => 'We don\'t pick up there yet.';
+
+  @override
+  String get mUnavailableSheetNoGoYet => 'We don\'t go there yet.';
+
+  @override
+  String get mUnavailableSheetTryStop => 'Try removing or changing the stop.';
+
+  @override
+  String get mUnavailableSheetTryPickup => 'Try changing your pickup.';
+
+  @override
+  String get mUnavailableSheetTryDestination =>
+      'Try changing your destination.';
+
+  @override
+  String mUnavailableSheetMessage(String why, String next) {
+    return '$why $next';
+  }
+
+  @override
+  String get mUnavailableSheetChangePickup => 'Change pickup';
+
+  @override
+  String get mUnavailableSheetRemoveStop => 'Remove stop';
+
+  @override
+  String get mUnavailableSheetChangeDestination => 'Change destination';
+
+  @override
+  String get mUnavailableSheetClose => 'Close';
+
+  @override
+  String get mUnavailableSheetTitle =>
+      'Unfortunately, GET.ride is currently unavailable';
+
+  @override
+  String get mTripHistoryViewRateRider => 'Rate rider';
+
+  @override
+  String get mTripHistoryViewLoadError => 'Couldn\'t load your trips';
+
+  @override
+  String get mTripHistoryViewTryAgain => 'Try again';
+
+  @override
+  String get mTripHistoryViewNoTrips => 'No trips yet';
+
+  @override
+  String mTripHistoryViewNoFilteredTrips(String filter) {
+    return 'No $filter trips';
+  }
+
+  @override
+  String get mTripHistoryViewDriverEmpty =>
+      'Trips you drive will show up here.';
+
+  @override
+  String get mTripHistoryViewRiderEmpty => 'Rides you book will show up here.';
+
+  @override
+  String get mTripHistoryViewLoadMore => 'Load more';
+
+  @override
+  String mTripHistoryViewTo(String place) {
+    return 'to $place';
+  }
+
+  @override
+  String get mTripHistoryViewNotCharged => 'Not charged';
+
+  @override
+  String mTripHistoryViewPromo(String code, String amount) {
+    return 'Promo $code −$amount';
+  }
+
+  @override
+  String get mBookForSheetTitle => 'Who\'s riding?';
+
+  @override
+  String get mBookForSheetIntro =>
+      'The driver will meet and call them. You can follow the ride here.';
+
+  @override
+  String get mBookForSheetFamily => 'Your family';
+
+  @override
+  String get mBookForSheetAdult => 'An adult rides with them';
+
+  @override
+  String mBookForSheetTooYoung(String name) {
+    return '$name is too young to ride alone.';
+  }
+
+  @override
+  String get mBookForSheetPickupCode =>
+      'The driver checks a 4-digit pickup code you get in the app.';
+
+  @override
+  String get mBookForSheetContacts => 'Choose from contacts';
+
+  @override
+  String get mBookForSheetNoPhone => 'That contact has no phone number.';
+
+  @override
+  String get mBookForSheetContactsError =>
+      'Couldn\'t open your contacts. Please try again.';
+
+  @override
+  String get mBookForSheetName => 'Passenger\'s name';
+
+  @override
+  String get mBookForSheetPhone => 'Passenger\'s phone';
+
+  @override
+  String get mBookForSheetDone => 'Done';
+
+  @override
+  String get mRiderLivenessFlowPending =>
+      'Your live selfie is being reviewed. You can continue once it is approved.';
+
+  @override
+  String get mRiderLivenessFlowTitle => 'Take a live selfie';
+
+  @override
+  String get mRiderLivenessFlowBody =>
+      'Your profile needs a fresh live selfie before you can continue. It takes a few seconds and goes to an approver to verify.';
+
+  @override
+  String get mRiderLivenessFlowNotNow => 'Not now';
+
+  @override
+  String get mRiderLivenessFlowTake => 'Take selfie';
+
+  @override
+  String get mRiderLivenessFlowSendError =>
+      'We couldn\'t send your selfie. Please try again.';
+
+  @override
+  String get mRiderLivenessFlowThanks =>
+      'Thanks — your selfie is being reviewed. You can continue once it is approved.';
+
+  @override
+  String mDriverCardPlate(String plate) {
+    return 'Number plate $plate';
+  }
+
+  @override
+  String get mDriverCardYourDriver => 'Your driver';
+
+  @override
+  String mDriverCardRated(String rating) {
+    return 'Rated $rating out of 5';
+  }
+
+  @override
+  String get mRouteCheckAlerted =>
+      'We told your emergency contacts and GET.ride support.';
+
+  @override
+  String get mRouteCheckOk => 'I\'m OK';
+
+  @override
+  String get mRouteCheckSos => 'SOS';
+
+  @override
+  String mRouteCheckNoAnswer(String seconds) {
+    return 'No answer in $seconds s: we tell your emergency contacts and support.';
+  }
+
+  @override
+  String get mVoiceProtectionControllerMicOff =>
+      'Microphone access is off, so this trip is not being recorded.';
+
+  @override
+  String get mVoiceProtectionControllerStartFailed =>
+      'Trip recording could not start.';
+
+  @override
+  String get mWebBuildGateUpdated => 'GET.ride has been updated';
+
+  @override
+  String get mWebBuildGateReloadHint =>
+      'Reload this page to get the latest version.';
+
+  @override
+  String get mWebBuildGateLater => 'Later';
+
+  @override
+  String get mWebBuildGateReload => 'Reload';
+
+  @override
+  String get mMapPlacePickerFinding => 'Finding address…';
+
+  @override
+  String get mMapPlacePickerNoFix =>
+      'Can\'t find your location. Turn location on and try again.';
+
+  @override
+  String get mMapPlacePickerBack => 'Back';
+
+  @override
+  String get mMapPlacePickerThisPlace => 'This place';
+
+  @override
+  String get mMapPlacePickerChooseEntrance => 'Choose an entrance';
+
+  @override
+  String get mMapPlacePickerDone => 'Done';
+
+  @override
+  String get mMapPlacePickerUseMyLocation => 'Use my location';
+
+  @override
+  String get mLiveRideMapRecenter => 'Recenter';
+
+  @override
+  String get mLiveRideMapFollowCar => 'Follow the car';
+
+  @override
+  String get mLiveRideMapPassengerHere => 'Passenger is here';
+
+  @override
+  String get mLiveRideMapPassenger => 'Passenger';
+
+  @override
+  String get mHirePartsAskMoreTime => 'Ask the rider for more time';
+
+  @override
+  String mHirePartsLonger(String time) {
+    return 'The hire is $time longer.';
+  }
+
+  @override
+  String get mHirePartsAsked =>
+      'Asked. The rider is told and answers in the app.';
+
+  @override
+  String mHirePartsTimeUsed(String time) {
+    return 'Time used: $time';
+  }
+
+  @override
+  String mHirePartsEndsAt(String time) {
+    return 'Ends at $time';
+  }
+
+  @override
+  String get mHirePartsTimeUp => 'The booked time is up.';
+
+  @override
+  String get mHirePartsNearlyUp => 'Hire time nearly up.';
+
+  @override
+  String get mHirePartsClockStarts =>
+      'The clock starts when you start the trip.';
+
+  @override
+  String mHirePartsKmIncluded(String km, String rate) {
+    return '$km km included, then $rate / km';
+  }
+
+  @override
+  String mHirePartsWaitingRider(String time) {
+    return 'Waiting for the rider on $time more.';
+  }
+
+  @override
+  String mHirePartsRiderAsked(String time) {
+    return 'The rider asked for $time more.';
+  }
+
+  @override
+  String get mHirePartsAskExtend => 'Ask to extend';
+
+  @override
+  String get mHirePartsEndHire => 'End hire';
+
+  @override
+  String get mHirePartsEndTitle => 'End the hire';
+
+  @override
+  String mHirePartsKmAreIncluded(String km) {
+    return '$km km are included. Km past that are added to the price.';
+  }
+
+  @override
+  String get mHirePartsKmDriven => 'Km driven on this hire';
+
+  @override
+  String get mHirePartsMeasured => 'Measured by the app';
+
+  @override
+  String get mHirePartsKm => 'km';
+
+  @override
+  String get mHirePartsCancel => 'Cancel';
+
+  @override
+  String get mHirePartsTakeHire => 'Take hourly hire';
+
+  @override
+  String get mHirePartsTakeHireHint =>
+      'Riders hire you and your car by the hour, at a fixed price. You stay with them until the time is up.';
+
+  @override
+  String get mMultiHirePartsOneDay => '1 day';
+
+  @override
+  String mMultiHirePartsDays(String n) {
+    return '$n days';
+  }
+
+  @override
+  String mMultiHirePartsOneWeekDays(String days) {
+    return '1 week, $days days';
+  }
+
+  @override
+  String mMultiHirePartsWeeksDays(String n, String days) {
+    return '$n weeks, $days days';
+  }
+
+  @override
+  String mMultiHirePartsOneMonthDays(String days) {
+    return '1 month, $days days';
+  }
+
+  @override
+  String mMultiHirePartsMonthsDays(String n, String days) {
+    return '$n months, $days days';
+  }
+
+  @override
+  String mMultiHirePartsHoursADay(String hours) {
+    return '$hours a day';
+  }
+
+  @override
+  String mMultiHirePartsKmADay(String km) {
+    return '$km km a day';
+  }
+
+  @override
+  String get mMultiHirePartsOvernight => 'overnight';
+
+  @override
+  String mMultiHirePartsKmAWeek(String km) {
+    return '$km km a week';
+  }
+
+  @override
+  String mMultiHirePartsKmAMonth(String km) {
+    return '$km km a month';
+  }
+
+  @override
+  String mMultiHirePartsMoreDays(String n, String date) {
+    return 'and $n more days, to $date';
+  }
+
+  @override
+  String mMultiHirePartsFrom(String place) {
+    return 'From $place';
+  }
+
+  @override
+  String get mMultiHirePartsFromPickup => 'From pickup';
+
+  @override
+  String mMultiHirePartsTo(String place) {
+    return 'To $place';
+  }
+
+  @override
+  String mMultiHirePartsTaken(String date) {
+    return 'Every day is yours, from $date. The passenger is told.';
+  }
+
+  @override
+  String get mMultiHirePartsTakeEveryDay => 'Take every day';
+
+  @override
+  String mCourierPartsParcel(String size) {
+    return 'Parcel $size';
+  }
+
+  @override
+  String get mCourierPartsEnterCode => 'Enter the confirmation code';
+
+  @override
+  String get mCourierPartsAskRecipient =>
+      'Ask the recipient for the 4-digit code. Hand over the parcel once it is right.';
+
+  @override
+  String get mCourierPartsCancel => 'Cancel';
+
+  @override
+  String get mCourierPartsConfirm => 'Confirm';
+
+  @override
+  String get mFreightPartsClosedBody => 'closed body';
+
+  @override
+  String mFreightPartsDeclaredValue(String amount) {
+    return 'Declared value $amount';
+  }
+
+  @override
+  String get mFreightPartsPhotoLocked => 'The photo shows once you accept.';
+
+  @override
+  String get mFreightPartsPhotoTap => 'Tap the photo to see it larger.';
+
+  @override
+  String mFreightPartsWaiting(String time) {
+    return 'Waiting $time';
+  }
+
+  @override
+  String mFreightPartsSoFar(String rule, String fee) {
+    return '$rule · $fee so far';
+  }
+
+  @override
+  String get mFreightPartsCameraError =>
+      'Couldn\'t open the camera. Check that GET.ride may use it in Settings.';
+
+  @override
+  String get mFreightPartsPhotoAdded => 'Photo added.';
+
+  @override
+  String get mFreightPartsAskCancelTitle => 'Ask the sender to cancel?';
+
+  @override
+  String mFreightPartsAskCancelParcel(String minutes) {
+    return 'The parcel is on board, so the sender decides. If they don\'t answer in $minutes min, the request is cancelled.';
+  }
+
+  @override
+  String mFreightPartsAskCancelGoods(String minutes) {
+    return 'The goods are on board, so the sender decides. If they don\'t answer in $minutes min, the request is cancelled.';
+  }
+
+  @override
+  String get mFreightPartsKeepTrip => 'Keep the trip';
+
+  @override
+  String get mFreightPartsAskToCancel => 'Ask to cancel';
+
+  @override
+  String get mFreightPartsSenderAsked => 'The sender has been asked.';
+
+  @override
+  String mFreightPartsAgain(String label) {
+    return '$label (again)';
+  }
+
+  @override
+  String mFreightPartsWaitingFee(String minutes, String fee) {
+    return 'Waiting $minutes min: + $fee on the fare';
+  }
+
+  @override
+  String get mFreightPartsPickupPhoto => 'Take the pickup photo';
+
+  @override
+  String get mFreightPartsDropoffPhoto => 'Take the drop-off photo';
+
+  @override
+  String get mFreightPartsCancelAsked =>
+      'Waiting for the sender to answer your cancel request.';
+
+  @override
+  String get mFreightPartsAskSenderCancel => 'Ask the sender to cancel';
+
+  @override
+  String mCityExtrasPartsTippedAll(String name, String amount) {
+    return '$name tipped $amount (all yours).';
+  }
+
+  @override
+  String mCityExtrasPartsTippedNet(String name, String amount, String net) {
+    return '$name tipped $amount ($net after commission).';
+  }
+
+  @override
+  String mCityExtrasPartsRiderTippedAll(String amount) {
+    return 'Your rider tipped $amount (all yours).';
+  }
+
+  @override
+  String mCityExtrasPartsRiderTippedNet(String amount, String net) {
+    return 'Your rider tipped $amount ($net after commission).';
+  }
+
+  @override
+  String get mCityExtrasPartsCashTip =>
+      'Got a cash tip (for your earnings only)';
+
+  @override
+  String get mCityExtrasPartsHowMuch => 'How much (optional)';
+
+  @override
+  String get mCityExtrasPartsOnlyYou => 'Only you see this';
+
+  @override
+  String get mCityExtrasPartsSave => 'Save';
 }

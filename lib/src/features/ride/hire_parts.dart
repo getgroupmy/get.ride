@@ -831,7 +831,7 @@ class _DriverHireCardState extends ConsumerState<DriverHireCard> with _MinuteTic
       hire: h,
       choices: widget.config.extendChoices,
       money: widget.money,
-      title: 'Ask the rider for more time',
+      title: context.t.mHirePartsAskMoreTime,
     );
     if (m == null || !mounted) return;
     try {
@@ -839,7 +839,7 @@ class _DriverHireCardState extends ConsumerState<DriverHireCard> with _MinuteTic
       if (mounted) {
         showInfo(
           context,
-          e.approved ? 'The hire is ${hireMinutesText(m)} longer.' : 'Asked. The rider is told and answers in the app.',
+          e.approved ? context.t.mHirePartsLonger(hireMinutesText(m)) : context.t.mHirePartsAsked,
         );
       }
     } catch (e) {
@@ -876,22 +876,22 @@ class _DriverHireCardState extends ConsumerState<DriverHireCard> with _MinuteTic
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Text(h.heading, style: t.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
           if (h.started) ...[
-            Text('Time used: ${h.usedText(now)}', key: const ValueKey('driver-hire-used')),
-            if (h.endsAt != null) Text('Ends at ${hireClock(h.endsAt!)}'),
+            Text(context.t.mHirePartsTimeUsed(h.usedText(now)), key: const ValueKey('driver-hire-used')),
+            if (h.endsAt != null) Text(context.t.mHirePartsEndsAt(hireClock(h.endsAt!))),
             if (nearEnd)
               Text(
-                left.isNegative ? 'The booked time is up.' : 'Hire time nearly up.',
+                left.isNegative ? context.t.mHirePartsTimeUp : context.t.mHirePartsNearlyUp,
                 key: const ValueKey('driver-hire-near-end'),
                 style: t.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
               ),
           ] else
-            const Text('The clock starts when you start the trip.'),
-          Text('${h.kmIncluded.round()} km included, then ${widget.money(h.extraKmRate)} / km'),
+            Text(context.t.mHirePartsClockStarts),
+          Text(context.t.mHirePartsKmIncluded('${h.kmIncluded.round()}', widget.money(h.extraKmRate))),
           if (h.pending case final p?)
             Text(
               p.askedBy == 'driver'
-                  ? 'Waiting for the rider on ${hireMinutesText(p.minutes)} more.'
-                  : 'The rider asked for ${hireMinutesText(p.minutes)} more.',
+                  ? context.t.mHirePartsWaitingRider(hireMinutesText(p.minutes))
+                  : context.t.mHirePartsRiderAsked(hireMinutesText(p.minutes)),
               style: t.textTheme.bodySmall,
             ),
           if (onTrip) ...[
@@ -901,14 +901,14 @@ class _DriverHireCardState extends ConsumerState<DriverHireCard> with _MinuteTic
                 key: const ValueKey('driver-hire-extend'),
                 onPressed: h.pending == null ? () => _ask(h) : null,
                 icon: const Icon(Icons.more_time),
-                label: const Text('Ask to extend'),
+                label: Text(context.t.mHirePartsAskExtend),
               ),
               if (widget.showEnd)
                 FilledButton.icon(
                 key: const ValueKey('driver-hire-end'),
                 onPressed: () => _end(h),
                 icon: const Icon(Icons.flag),
-                label: const Text('End hire'),
+                label: Text(context.t.mHirePartsEndHire),
               ),
             ]),
           ],
@@ -951,28 +951,28 @@ class _HireEndDialogState extends State<_HireEndDialog> {
     final km = double.tryParse(_text.text.trim());
     final ok = km != null && km >= 0 && km <= 5000;
     return AlertDialog(
-      title: const Text('End the hire'),
+      title: Text(context.t.mHirePartsEndTitle),
       content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text('${widget.kmIncluded.round()} km are included. Km past that are added to the price.'),
+        Text(context.t.mHirePartsKmAreIncluded('${widget.kmIncluded.round()}')),
         const SizedBox(height: 12),
         TextField(
           key: const ValueKey('hire-end-km'),
           controller: _text,
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
           decoration: InputDecoration(
-            labelText: 'Km driven on this hire',
-            helperText: widget.measuredKm == null ? null : 'Measured by the app',
-            suffixText: 'km',
+            labelText: context.t.mHirePartsKmDriven,
+            helperText: widget.measuredKm == null ? null : context.t.mHirePartsMeasured,
+            suffixText: context.t.mHirePartsKm,
           ),
           onChanged: (_) => setState(() {}),
         ),
       ]),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+        TextButton(onPressed: () => Navigator.pop(context), child: Text(context.t.mHirePartsCancel)),
         FilledButton(
           key: const ValueKey('hire-end-confirm'),
           onPressed: ok ? () => Navigator.pop(context, km) : null,
-          child: const Text('End hire'),
+          child: Text(context.t.mHirePartsEndHire),
         ),
       ],
     );
@@ -1013,8 +1013,8 @@ class _TakeHourlyHireTileState extends ConsumerState<TakeHourlyHireTile> {
       child: SwitchListTile(
         key: const ValueKey('take-hourly-hire'),
         secondary: const Icon(Icons.schedule),
-        title: const Text('Take hourly hire'),
-        subtitle: const Text('Riders hire you and your car by the hour, at a fixed price. You stay with them until the time is up.'),
+        title: Text(context.t.mHirePartsTakeHire),
+        subtitle: Text(context.t.mHirePartsTakeHireHint),
         value: on,
         onChanged: _pending == null ? _set : null,
       ),

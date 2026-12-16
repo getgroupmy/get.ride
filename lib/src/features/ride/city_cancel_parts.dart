@@ -13,6 +13,7 @@ import '../../data/models.dart';
 import '../../widgets/busy.dart';
 import '../../widgets/common.dart';
 import '../../widgets/page_style_host.dart';
+import '../../l10n/l10n.dart';
 
 /// The time now (overridden in tests).
 final cityCancelClockProvider = Provider<DateTime Function()>((ref) => DateTime.now);
@@ -106,11 +107,10 @@ String? cancelFeeNote(CancelTerms? terms, RideRequest r, DateTime now) {
   final fee = cancelFeeFor(terms, r, now);
   if (fee <= 0) return null;
   if (terms.freight) {
-    return 'Your ${r.isCourier ? 'courier' : 'driver'} is at the pickup: cancelling now costs ${formatMoney(fee, r.currency)}, added to your next '
-        'request.';
+    final f = formatMoney(fee, r.currency);
+    return r.isCourier ? appText.mCityCancelPartsFeeNoteCourier(f) : appText.mCityCancelPartsFeeNoteDriver(f);
   }
-  return 'Cancelling now costs ${formatMoney(fee, r.currency)}, paid to your driver from GET.wallet (or added to '
-      'your next trip). "Driver isn\'t moving" and "Car doesn\'t match" are always free.';
+  return appText.mCityCancelPartsFeeNote(formatMoney(fee, r.currency));
 }
 
 /// The driver at the pickup: how long they have waited, when "Rider didn't
@@ -132,17 +132,18 @@ class _NoShowPanelState extends ConsumerState<NoShowPanel> with _Ticking {
       id: 'driver.no-show',
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Rider didn\'t come?'),
+        title: Text(context.t.mCityCancelPartsNoShowTitle),
         content: Text(
-          'The ride ends as a no-show.${fee > 0 && !(terms?.scheduled ?? false) ? ' The rider pays a no-show fee of '
-              '${formatMoney(fee, r.currency)}, paid to you less commission.' : ''}',
+          fee > 0 && !(terms?.scheduled ?? false)
+              ? context.t.mCityCancelPartsNoShowBodyFee(formatMoney(fee, r.currency))
+              : context.t.mCityCancelPartsNoShowBody,
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Keep waiting')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(context.t.mCityCancelPartsKeepWaiting)),
           FilledButton(
             key: const ValueKey('no-show-confirm'),
             onPressed: () => Navigator.pop(c, true),
-            child: const Text('End as no-show'),
+            child: Text(context.t.mCityCancelPartsEndNoShow),
           ),
         ],
       ),
@@ -176,7 +177,7 @@ class _NoShowPanelState extends ConsumerState<NoShowPanel> with _Ticking {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text('Waiting for ${r.passengerName}', style: t.textTheme.titleSmall),
+            Text(context.t.mCityCancelPartsWaitingFor(r.passengerName), style: t.textTheme.titleSmall),
             Text(
               minSec(waited.isNegative ? Duration.zero : waited),
               key: const ValueKey('no-show-waited'),
@@ -184,7 +185,7 @@ class _NoShowPanelState extends ConsumerState<NoShowPanel> with _Ticking {
               style: t.textTheme.displaySmall?.copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
             ),
             Text(
-              left > Duration.zero ? '"Rider didn\'t come" unlocks in ${minSec(left)}' : 'You can end it as a no-show',
+              left > Duration.zero ? context.t.mCityCancelPartsUnlocksIn(minSec(left)) : context.t.mCityCancelPartsCanEnd,
               key: const ValueKey('no-show-left'),
               textAlign: TextAlign.center,
               style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
@@ -194,7 +195,7 @@ class _NoShowPanelState extends ConsumerState<NoShowPanel> with _Ticking {
               key: const ValueKey('no-show'),
               icon: const Icon(Icons.person_off_outlined),
               onPressed: left > Duration.zero ? null : _noShow,
-              child: const Text('Rider didn\'t come'),
+              child: Text(context.t.mCityCancelPartsRiderDidntCome),
             ),
           ],
         ),
@@ -227,7 +228,7 @@ class DriverCancelRateNote extends ConsumerWidget {
           Expanded(
             child: Text(
               paused
-                  ? '${s.describe()} Offers are paused until ${formatClock(s.pausedUntil!.toLocal())}.'
+                  ? context.t.mCityCancelPartsPausedUntil(s.describe(), formatClock(s.pausedUntil!.toLocal()))
                   : s.describe(),
               style: t.textTheme.bodySmall?.copyWith(color: warn ? t.colorScheme.error : t.colorScheme.onSurfaceVariant),
             ),
