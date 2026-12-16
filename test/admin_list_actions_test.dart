@@ -39,7 +39,8 @@ class _Admin extends AdminRepository {
   Future<RowsPage> users({int limit = adminPeoplePageSize, String query = ''}) async => (
     rows: [
       {'id': 'u1', 'name': 'Una', 'phone': '+60 12-345 6789', 'profile_status': 'approved'},
-      {'id': 'u2', 'name': 'Wan', 'phone': '+60123', 'profile_status': 'unapproved'},
+      {'id': 'u2', 'name': 'Wan', 'phone': '+60123', 'profile_status': 'unapproved', 'id_image': 'u2/id.jpg'},
+      {'id': 'u4', 'name': 'Noid', 'phone': '+60124', 'profile_status': 'unapproved'},
       {'id': 'u3', 'name': 'Nophone', 'profile_status': 'deleted'},
     ],
     more: false,
@@ -197,6 +198,12 @@ void main() {
         await tester.tap(find.byKey(const ValueKey('quick-approved-u2')));
         await tester.pumpAndSettle();
         expect(admin.statuses, [('u2', 'approved')]);
+
+        // No ID on record: Approve is there but greyed out; Reject still works.
+        final noId = tester.widget<ButtonStyleButton>(find.byKey(const ValueKey('quick-approved-u4')));
+        expect(noId.enabled, isFalse);
+        expect(find.byTooltip('No ID on record'), findsOneWidget);
+        expect(tester.widget<ButtonStyleButton>(find.byKey(const ValueKey('quick-rejected-u4'))).enabled, isTrue);
 
         // Block asks first; Cancel leaves it.
         await closeNotice(tester);
