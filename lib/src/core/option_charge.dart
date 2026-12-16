@@ -5,6 +5,8 @@ library;
 
 import 'dart:math' as math;
 
+import '../l10n/l10n.dart' show appText;
+
 enum OptionChargeKind { fixed, percent }
 
 class OptionCharge {
@@ -43,7 +45,7 @@ class OptionCharge {
 
   /// "RM5", "10%" (with [money] for an amount); "No charge" for none.
   String describe(String Function(double amount) money) =>
-      isZero ? 'No charge' : (isPercent ? '${trimNumber(value)}% of the fare' : money(value));
+      isZero ? appText.kOptionChargeNoCharge : (isPercent ? appText.kOptionChargePercentOfFare(trimNumber(value)) : money(value));
 
   @override
   bool operator ==(Object other) => other is OptionCharge && other.kind == kind && other.value == value;

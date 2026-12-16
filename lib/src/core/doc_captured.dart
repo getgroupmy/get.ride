@@ -4,6 +4,7 @@
 // file. The approver's "Captured details" screen shows it; Re-read and Rescan
 // fill it again.
 import 'doc_kinds.dart';
+import '../l10n/l10n.dart' show appText;
 
 /// Where a captured value came from, the newest winning.
 /// [vision]: the server's reading, from GET.ocr Vision's second look (the
@@ -13,12 +14,12 @@ import 'doc_kinds.dart';
 enum CapturedFrom { upload, partner, server, ocr, vision, scan }
 
 String capturedFromText(CapturedFrom f) => switch (f) {
-  CapturedFrom.upload => 'At upload',
-  CapturedFrom.partner => 'Typed by the partner',
-  CapturedFrom.server => 'Server reading',
+  CapturedFrom.upload => appText.kDocCapturedAtUpload,
+  CapturedFrom.partner => appText.kDocCapturedTypedByPartner,
+  CapturedFrom.server => appText.kDocCapturedServerReading,
   CapturedFrom.ocr => 'Read by GET.ocr',
   CapturedFrom.vision => 'Read by GET.ocr Vision',
-  CapturedFrom.scan => 'Your scan',
+  CapturedFrom.scan => appText.kDocCapturedYourScan,
 };
 
 class CapturedRow {
@@ -52,14 +53,14 @@ class CapturedDoc {
   String get summary {
     int n(FieldVerdict v) => rows.where((r) => r.row.verdict == v).length;
     return [
-      '$captured of ${required.length} required fields captured',
-      if (n(FieldVerdict.mismatch) > 0) "${n(FieldVerdict.mismatch)} doesn't match",
-      if (n(FieldVerdict.check) > 0) '${n(FieldVerdict.check)} to check',
+      appText.kDocCapturedSummary('$captured', '${required.length}'),
+      if (n(FieldVerdict.mismatch) > 0) appText.kDocCapturedMismatches('${n(FieldVerdict.mismatch)}'),
+      if (n(FieldVerdict.check) > 0) appText.kDocCapturedToCheck('${n(FieldVerdict.check)}'),
     ].join(' · ');
   }
 
   /// "Last read by GET.ocr" (the time is shown by the screen).
-  String get readingText => engine == null ? 'Not read on the server yet.' : 'Last read on the server by $engine';
+  String get readingText => engine == null ? appText.kDocCapturedNotReadYet : appText.kDocCapturedLastReadBy(engine!);
 }
 
 Map<String, String> _strings(Object? m) => {
@@ -73,7 +74,7 @@ String? _engineName(Object? e) => switch (e) {
   'get.ocr' => 'GET.ocr',
   'get.ekyc' => 'GET.eKYC',
   null => null,
-  _ => 'the server',
+  _ => appText.kDocCapturedTheServer,
 };
 
 /// The kind [reading] (approver_document_reading) is read as: the Required

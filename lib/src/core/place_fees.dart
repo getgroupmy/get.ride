@@ -10,6 +10,8 @@ library;
 
 import 'dart:math' as math;
 
+import '../l10n/l10n.dart' show appText;
+
 /// Which end of the trip a fee is for.
 enum PlaceFeeEnd { pickup, dropoff, either, each }
 
@@ -463,9 +465,9 @@ class PlaceFeeLine {
 
   /// "pickup", "drop-off", "stop"; empty for a fee charged once.
   String get endText => switch (end) {
-    'pick' => 'pickup',
-    'drop' => 'drop-off',
-    'stop' => 'stop',
+    'pick' => appText.kPlaceFeesPickup,
+    'drop' => appText.kPlaceFeesDropOff,
+    'stop' => appText.kPlaceFeesStop,
     _ => '',
   };
 

@@ -3,6 +3,7 @@
 // history) the trips they took. Someone who is both sees each list in its
 // own mode, never mixed. Pure.
 import '../data/models.dart';
+import '../l10n/l10n.dart' show appText;
 
 /// Which side of a request the list is for.
 enum TripHistoryRole {
@@ -17,13 +18,17 @@ enum TripHistoryRole {
 
 /// The chips above the list.
 enum TripHistoryFilter {
-  all('All'),
-  ongoing('Ongoing'),
-  completed('Completed'),
-  cancelled('Cancelled');
+  all,
+  ongoing,
+  completed,
+  cancelled;
 
-  const TripHistoryFilter(this.label);
-  final String label;
+  String get label => switch (this) {
+    all => appText.kTripHistoryAll,
+    ongoing => appText.kTripHistoryOngoing,
+    completed => appText.kTripHistoryCompleted,
+    cancelled => appText.kTripHistoryCancelled,
+  };
 
   /// The `ride_requests.status` values it shows; null for all of them.
   List<String>? get statuses => switch (this) {
