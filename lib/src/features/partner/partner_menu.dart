@@ -37,6 +37,7 @@ import 'driver_online.dart';
 import '../mygig/mygig_entry.dart' show mygigButtonShows;
 import '../mygig/mygig_vehicle.dart' show mygigMenuAfterVehicle, mygigRowLocked;
 import '../../widgets/page_style_host.dart';
+import '../../l10n/l10n.dart';
 
 /// The driver menu (Expo `PartnerSideSheet`), arranged by Admin → Display
 /// Settings → Side Menus → Partner. Vehicle information shows only while an
@@ -142,10 +143,10 @@ bool partnerMenuAction(BuildContext context, WidgetRef ref, String id, {required
     showAppDialog<bool>(id: 'partner-menu.partner-menu-action',
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Sign out?'),
+        title: Text(c.t.drvHomeSignOutQ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
-          FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Sign out')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(c.t.drvHomeCancel)),
+          FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(c.t.drvHomeSignOut)),
         ],
       ),
     ).then((ok) {

@@ -17,6 +17,7 @@ import '../../widgets/common.dart';
 import '../../widgets/doc_authenticity_notice.dart' show DocAuthToDoCard;
 import '../../widgets/page_style_host.dart';
 import 'changes_needed.dart';
+import '../../l10n/l10n.dart';
 
 class PartnerStatusPanel extends ConsumerWidget {
   const PartnerStatusPanel({super.key, required this.partner, required this.onOpenApplication});
@@ -33,21 +34,19 @@ class PartnerStatusPanel extends ConsumerWidget {
   };
 
   Future<void> _resubmit(BuildContext context, WidgetRef ref) async {
+    final l = context.t;
     final ok = await showAppDialog<bool>(id: 'partner-status-panel.resubmit',
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Send for review again?'),
-        content: const Text(
-          'Make sure you have fixed what the admin pointed out and updated your documents. '
-          'Your application goes back to the admin to review.',
-        ),
+        title: Text(l.drvHomeSendForReviewAgainQ),
+        content: Text(l.drvHomeResubmitBody),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Not yet')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(l.drvHomeNotYet)),
           FilledButton(
             key: const ValueKey('partner-resubmit-confirm'),
             style: FilledButton.styleFrom(minimumSize: const Size(0, 40)),
             onPressed: () => Navigator.pop(c, true),
-            child: const Text('Send'),
+            child: Text(l.drvHomeSend),
           ),
         ],
       ),
@@ -56,7 +55,7 @@ class PartnerStatusPanel extends ConsumerWidget {
     try {
       await ref.read(partnerOnboardingRepositoryProvider).requestReview();
       ref.invalidate(partnerProvider);
-      if (context.mounted) await showNotice(context, message: 'Sent. An admin will review your application again.');
+      if (context.mounted) await showNotice(context, message: l.drvHomeResubmitSent);
     } catch (e) {
       if (context.mounted) await showErrorNotice(context, e);
     }
@@ -65,6 +64,7 @@ class PartnerStatusPanel extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = Theme.of(context);
+    final l = context.t;
     final v = partnerStatusView(partner.raw);
     // Sent back line by line (0289): the lines and their fixes.
     if (v.kind == PartnerStatusKind.changesNeeded) return ChangesNeededPanel(partner: partner);
@@ -73,7 +73,7 @@ class PartnerStatusPanel extends ConsumerWidget {
       key: const ValueKey('partner-status-support'),
       style: OutlinedButton.styleFrom(minimumSize: const Size(0, 44)),
       icon: const Icon(Icons.support_agent),
-      label: const Text('Contact support'),
+      label: Text(l.drvHomeContactSupport),
       onPressed: () => context.push('/account/support'),
     );
     final progress = v.kind == PartnerStatusKind.incomplete
@@ -84,19 +84,19 @@ class PartnerStatusPanel extends ConsumerWidget {
         PartnerStatusKind.incomplete => FilledButton(
           style: FilledButton.styleFrom(minimumSize: const Size(0, 44)),
           onPressed: onOpenApplication,
-          child: Text(progress == null ? 'Continue' : 'Continue: ${progress.label}'),
+          child: Text(progress == null ? l.drvHomeContinue : l.drvHomeContinueStep(progress.label)),
         ),
         PartnerStatusKind.blocked => support,
         PartnerStatusKind.rejected || PartnerStatusKind.docsNeeded => FilledButton.icon(
           style: FilledButton.styleFrom(minimumSize: const Size(0, 44)),
           icon: const Icon(Icons.upload_file),
           onPressed: onOpenApplication,
-          label: const Text('Update documents'),
+          label: Text(l.drvHomeUpdateDocuments),
         ),
         _ => OutlinedButton(
           style: OutlinedButton.styleFrom(minimumSize: const Size(0, 44)),
           onPressed: onOpenApplication,
-          child: const Text('View application'),
+          child: Text(l.drvHomeViewApplication),
         ),
       },
       if (v.canResubmit)
@@ -104,7 +104,7 @@ class PartnerStatusPanel extends ConsumerWidget {
           key: const ValueKey('partner-resubmit'),
           icon: const Icon(Icons.send),
           onPressed: () => _resubmit(context, ref),
-          child: const Text('Send for review again'),
+          child: Text(l.drvHomeSendForReviewAgain),
         ),
       if (v.kind == PartnerStatusKind.rejected || v.kind == PartnerStatusKind.docsNeeded) support,
     ];
@@ -133,7 +133,7 @@ class PartnerStatusPanel extends ConsumerWidget {
               if (progress != null) ...[
                 const SizedBox(height: 16),
                 Text(
-                  'Step ${progress.step} of ${progress.of} · ${progress.label}',
+                  l.drvHomeStepOfLabel('${progress.step}', '${progress.of}', progress.label),
                   key: const ValueKey('partner-onboarding-progress'),
                   textAlign: TextAlign.center,
                   style: t.textTheme.labelLarge,
@@ -144,8 +144,8 @@ class PartnerStatusPanel extends ConsumerWidget {
                   child: LinearProgressIndicator(
                     value: progress.done,
                     minHeight: 6,
-                    semanticsLabel: 'Partner application',
-                    semanticsValue: 'Step ${progress.step} of ${progress.of}',
+                    semanticsLabel: l.drvHomePartnerApplication,
+                    semanticsValue: l.drvHomeStepOf('${progress.step}', '${progress.of}'),
                   ),
                 ),
               ],
@@ -160,7 +160,7 @@ class PartnerStatusPanel extends ConsumerWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Reason from the admin',
+                          l.drvHomeReasonFromAdmin,
                           style: t.textTheme.labelLarge?.copyWith(color: t.colorScheme.onErrorContainer),
                         ),
                         const SizedBox(height: 4),
@@ -173,7 +173,7 @@ class PartnerStatusPanel extends ConsumerWidget {
               if (v.resubmittedAt != null) ...[
                 const SizedBox(height: 8),
                 Text(
-                  'Sent for review on ${DateFormat('d MMM yyyy, h:mm a').format(v.resubmittedAt!.toLocal())}',
+                  l.drvHomeSentForReviewOn(DateFormat('d MMM yyyy, h:mm a').format(v.resubmittedAt!.toLocal())),
                   textAlign: TextAlign.center,
                   style: t.textTheme.bodySmall,
                 ),

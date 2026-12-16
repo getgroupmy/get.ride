@@ -17,6 +17,7 @@ import '../../core/driver_services.dart' show HailGate;
 import '../../data/driver_services_repository.dart' show myDriverServicesProvider;
 import '../../data/geo_service.dart';
 import '../../data/vehicle_assignment_repository.dart';
+import '../../l10n/l10n.dart';
 import '../../providers.dart';
 import '../../widgets/common.dart';
 import '../meter/hail_destination_screen.dart';
@@ -65,21 +66,19 @@ Future<bool> teksiPermitCleared(BuildContext context, WidgetRef ref) async {
       context: context,
       builder: (c) => AlertDialog(
         key: const ValueKey('teksi-plate-mismatch'),
-        title: Text(again ? "Still doesn't match" : 'Vehicle mismatch'),
+        title: Text(again ? context.t.drvTripStillNoMatch : context.t.drvTripVehicleMismatch),
         content: Text(
           again
-              ? 'The vehicle you picked ($plate) is not the one on your permit (${permit.vehiclePlate}).'
-              : 'The selected vehicle does not match your permit.\n\n'
-                    'Permit vehicle: ${permit.vehiclePlate}\nSelected vehicle: $plate\n\n'
-                    'Please select the vehicle that matches your permit.',
+              ? context.t.drvTripPickedNotPermit('$plate', '${permit.vehiclePlate}')
+              : context.t.drvTripMismatchBody('${permit.vehiclePlate}', '$plate'),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(context.t.drvTripCancel)),
           FilledButton(
             key: const ValueKey('teksi-select-vehicle'),
             style: FilledButton.styleFrom(minimumSize: const Size(0, 40)),
             onPressed: () => Navigator.pop(c, true),
-            child: Text(again ? 'Choose another' : 'Select vehicle'),
+            child: Text(again ? context.t.drvTripChooseAnother : context.t.drvTripSelectVehicle),
           ),
         ],
       ),
@@ -141,10 +140,10 @@ Future<TeksiTariff?> showTariffPicker(BuildContext context) => showAppSheet<Teks
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text('Select tariff', style: t.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
+            Text(c.t.drvTripSelectTariff, style: t.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
             const SizedBox(height: 2),
             Text(
-              'Choose the fare structure for this pickup.',
+              c.t.drvTripTariffHint,
               style: t.textTheme.bodyMedium?.copyWith(color: t.colorScheme.onSurfaceVariant),
             ),
             const SizedBox(height: 16),
@@ -302,9 +301,9 @@ Future<void> planTeksiTrip(BuildContext context, WidgetRef ref, TeksiTariff tari
               Navigator.pop(c);
               context.push('/drive/services');
             },
-            child: const Text('Services'),
+            child: Text(context.t.drvTripServices),
           ),
-          FilledButton(onPressed: () => Navigator.pop(c), child: const Text('OK')),
+          FilledButton(onPressed: () => Navigator.pop(c), child: Text(context.t.drvTripOk)),
         ],
       ),
     );
@@ -322,7 +321,7 @@ Future<void> planTeksiTrip(BuildContext context, WidgetRef ref, TeksiTariff tari
       tariff: tariff,
       card: card,
       destination: dest,
-      pickupName: here?.name ?? 'Current location',
+      pickupName: here?.name ?? context.t.drvTripCurrentLocation,
       pickupAddress: here?.address,
       estimate: hailEstimate(rates, dest),
     );
@@ -359,7 +358,7 @@ class TeksiTripSummary extends StatelessWidget {
     return AlertDialog(
       key: const ValueKey('trip-summary'),
       icon: Icon(Icons.check_circle, color: t.colorScheme.primary, size: 40),
-      title: const Text('Trip summary'),
+      title: Text(context.t.drvTripSummary),
       content: SizedBox(
         width: 380,
         child: Column(
@@ -367,7 +366,7 @@ class TeksiTripSummary extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              'Heading to ${plan.headingTo}',
+              context.t.drvTripHeadingTo(plan.headingTo),
               textAlign: TextAlign.center,
               style: t.textTheme.bodyMedium?.copyWith(color: t.colorScheme.onSurfaceVariant),
             ),
@@ -375,11 +374,11 @@ class TeksiTripSummary extends StatelessWidget {
             Row(
               children: [
                 Expanded(
-                  child: _Stat(value: _km(d), label: 'Distance'),
+                  child: _Stat(value: _km(d), label: context.t.drvTripDistance),
                 ),
                 const SizedBox(width: 10),
                 Expanded(
-                  child: _Stat(value: _min(d), label: 'Duration'),
+                  child: _Stat(value: _min(d), label: context.t.drvTripDuration),
                 ),
               ],
             ),
@@ -392,13 +391,13 @@ class TeksiTripSummary extends StatelessWidget {
         TextButton(
           key: const ValueKey('trip-summary-edit'),
           onPressed: () => Navigator.pop(context, false),
-          child: const Text('Edit'),
+          child: Text(context.t.drvTripEdit),
         ),
         FilledButton(
           key: const ValueKey('trip-summary-start'),
           style: FilledButton.styleFrom(minimumSize: const Size(0, 44)),
           onPressed: () => Navigator.pop(context, true),
-          child: const Text('Start driving'),
+          child: Text(context.t.drvTripStartDriving),
         ),
       ],
     );
@@ -441,7 +440,7 @@ class _FareCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Estimated fare', style: t.textTheme.labelLarge?.copyWith(color: on)),
+          Text(context.t.drvTripEstimatedFare, style: t.textTheme.labelLarge?.copyWith(color: on)),
           Text(
             plan.fareText,
             style: (large ? t.textTheme.displaySmall : t.textTheme.headlineMedium)?.copyWith(
@@ -481,7 +480,7 @@ class ConfirmTeksiTripScreen extends StatelessWidget {
       key: const ValueKey('confirm-trip'),
       appBar: AppBar(
         leading: IconButton(
-          tooltip: 'Back',
+          tooltip: context.t.drvTripBack,
           icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.pop(context, false),
         ),
@@ -500,7 +499,7 @@ class ConfirmTeksiTripScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         Text(
-                          'READY TO ROLL',
+                          context.t.drvTripReadyToRoll,
                           style: t.textTheme.labelLarge?.copyWith(
                             color: t.colorScheme.primary,
                             fontWeight: FontWeight.w800,
@@ -508,21 +507,21 @@ class ConfirmTeksiTripScreen extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          'Confirm your trip',
+                          context.t.drvTripConfirmTrip,
                           style: t.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w800),
                         ),
-                        Text('Heading to ${plan.headingTo}', style: t.textTheme.bodyMedium?.copyWith(color: muted)),
+                        Text(context.t.drvTripHeadingTo(plan.headingTo), style: t.textTheme.bodyMedium?.copyWith(color: muted)),
                         const SizedBox(height: 16),
                         _FareCard(plan: plan, large: true),
                         const SizedBox(height: 10),
                         Row(
                           children: [
                             Expanded(
-                              child: _Stat(value: _km(d), label: 'Distance'),
+                              child: _Stat(value: _km(d), label: context.t.drvTripDistance),
                             ),
                             const SizedBox(width: 10),
                             Expanded(
-                              child: _Stat(value: _min(d), label: 'Duration'),
+                              child: _Stat(value: _min(d), label: context.t.drvTripDuration),
                             ),
                           ],
                         ),
@@ -532,9 +531,9 @@ class ConfirmTeksiTripScreen extends StatelessWidget {
                             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                             child: Column(
                               children: [
-                                end('PICKUP', plan.pickupName, plan.pickupAddress, Icons.my_location),
+                                end(context.t.drvTripPickupCaps, plan.pickupName, plan.pickupAddress, Icons.my_location),
                                 const Divider(height: 1),
-                                end('DROP-OFF', d.name, d.address, Icons.flag),
+                                end(context.t.drvTripDropoffCaps, d.name, d.address, Icons.flag),
                               ],
                             ),
                           ),
@@ -547,7 +546,7 @@ class ConfirmTeksiTripScreen extends StatelessWidget {
                             const SizedBox(width: 8),
                             Expanded(
                               child: Text(
-                                'Drive safely. Fare is an estimate; the meter bills the actual route and traffic.',
+                                context.t.drvTripDriveSafely,
                                 style: t.textTheme.bodySmall?.copyWith(color: muted),
                               ),
                             ),
@@ -567,7 +566,7 @@ class ConfirmTeksiTripScreen extends StatelessWidget {
                   key: const ValueKey('confirm-trip-start'),
                   onPressed: () => Navigator.pop(context, true),
                   icon: const Icon(Icons.play_arrow),
-                  label: const Text('Start'),
+                  label: Text(context.t.drvTripStart),
                 ),
               ),
             ),

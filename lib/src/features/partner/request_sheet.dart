@@ -38,6 +38,7 @@ import '../../core/delivery_addons.dart' show RideAddons;
 import '../ride/pet_parts.dart' show RidePetsView;
 import '../ride/assistance_parts.dart' show OptionChargesLine, RideAssistanceView;
 import '../../core/ride_option_settings.dart' show RideOptionKind;
+import '../../l10n/l10n.dart';
 
 /// A new ride request on a phone, as inDrive's: a sheet up from the bottom
 /// with the route on a map ("Ride request" over it, the time and distance
@@ -244,7 +245,7 @@ class _RideRequestSheetState extends ConsumerState<RideRequestSheet> {
   }
 
   /// "13 min" or "1 h 19 min".
-  static String _minutes(num m) => m < 60 ? '${m.round()} min' : formatDuration(m);
+  static String _minutes(AppLocalizations tx, num m) => m < 60 ? tx.drvHomeMinutesShort('${m.round()}') : formatDuration(m);
 
   /// The "To pickup" chip: Apple Maps' driving distance + traffic ETA where it
   /// answered (iOS), else the straight-line + fixed-speed heuristic (awayKm).
@@ -252,7 +253,8 @@ class _RideRequestSheetState extends ConsumerState<RideRequestSheet> {
     final eta = _pickupEta;
     final mins = eta?.minutes ?? pickupMinutes(widget.awayKm!);
     final km = eta?.km ?? widget.awayKm!;
-    return 'To pickup\n${_minutes(mins)} · ${formatDistance(km)}';
+    final tx = context.t;
+    return tx.drvHomeToPickupChip(_minutes(tx, mins), formatDistance(km));
   }
 
   /// "Trip\n13 min · 6.0 km" (or "To pickup\n…") standing just above a point's mark, which reaches
@@ -293,7 +295,7 @@ class _RideRequestSheetState extends ConsumerState<RideRequestSheet> {
   Widget? _map0;
   List<Object?>? _map0Deps;
   Widget _cachedMap(BuildContext context) {
-    final deps = [widget.request, widget.me, widget.awayKm, _pickup, _drop, _trip, _toPickup, _pickupEta];
+    final deps = [Localizations.maybeLocaleOf(context), widget.request, widget.me, widget.awayKm, _pickup, _drop, _trip, _toPickup, _pickupEta];
     if (_map0 == null || !listEquals(deps, _map0Deps)) {
       _map0Deps = deps;
       _map0 = _mapPart(context);
@@ -304,21 +306,22 @@ class _RideRequestSheetState extends ConsumerState<RideRequestSheet> {
   Widget _mapPart(BuildContext context) {
     final r = widget.request;
     final a = _pickup, b = _drop;
+    final tx = context.t;
     // "Ride request" on a solid band above the map (161), so large text never
     // lands on the tiles or the pickup chip.
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      const ColoredBox(
-        key: ValueKey('request-title-band'),
-        color: Color(0xFF151515),
+      ColoredBox(
+        key: const ValueKey('request-title-band'),
+        color: const Color(0xFF151515),
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
           child: Text(
-            'Ride request',
-            key: ValueKey('request-sheet-title'),
+            tx.drvHomeRideRequest,
+            key: const ValueKey('request-sheet-title'),
             textAlign: TextAlign.center,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w800),
+            style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w800),
           ),
         ),
       ),
@@ -351,7 +354,7 @@ class _RideRequestSheetState extends ConsumerState<RideRequestSheet> {
               _chip(
                 b,
                 RideRequestSheet.trip,
-                'Trip\n${[if (r.durationMin != null) _minutes(r.durationMin!), formatDistance(r.distanceKm)].join(' · ')}',
+                tx.drvHomeTripChip([if (r.durationMin != null) _minutes(tx, r.durationMin!), formatDistance(r.distanceKm)].join(' · ')),
                 'request-chip-trip',
                 over: confirmDropTop,
               ),
@@ -373,9 +376,9 @@ class _RideRequestSheetState extends ConsumerState<RideRequestSheet> {
         top: 0,
         bottom: 0,
         child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-          _round(Icons.add, 'Zoom in', () => _zoom(1)),
+          _round(Icons.add, tx.drvHomeZoomIn, () => _zoom(1)),
           const SizedBox(height: 12),
-          _round(Icons.remove, 'Zoom out', () => _zoom(-1)),
+          _round(Icons.remove, tx.drvHomeZoomOut, () => _zoom(-1)),
         ]),
       ),
     ]))),
@@ -423,11 +426,12 @@ class _RideRequestSheetState extends ConsumerState<RideRequestSheet> {
   /// How long ago the request was made: "37 s ago", "2 min ago" or "just
   /// now" (not time left: that stands on the countdown bar).
   String _age() {
+    final tx = context.t;
     final made = widget.request.createdAt;
-    if (made == null) return 'just now';
+    if (made == null) return tx.drvHomeJustNow;
     final s = widget.now.difference(made).inSeconds;
-    if (s < 5) return 'just now';
-    return s < 60 ? '$s s ago' : '${s ~/ 60} min ago';
+    if (s < 5) return tx.drvHomeJustNow;
+    return s < 60 ? tx.drvHomeSecondsAgo('$s') : tx.drvHomeMinutesAgo('${s ~/ 60}');
   }
 
   Widget _rider(BuildContext context) {
@@ -445,7 +449,7 @@ class _RideRequestSheetState extends ConsumerState<RideRequestSheet> {
           children: [
             if (r.isForOthers)
               Tooltip(
-                message: 'Booked for someone else',
+                message: context.t.drvHomeBookedForSomeoneElse,
                 child: Icon(Icons.group_outlined, key: const ValueKey('request-for-others'), size: 12, color: muted),
               ),
             Flexible(
@@ -466,7 +470,7 @@ class _RideRequestSheetState extends ConsumerState<RideRequestSheet> {
         // "New" or "Low", and the rider's trips (0269).
         RiderBadgeChip(ride: r, compact: true),
         if (r.riderTrips case final n?)
-          Text('$n\u00A0${n == 1 ? 'trip' : 'trips'}',
+          Text(n == 1 ? context.t.drvHomeRiderTripOne('$n') : context.t.drvHomeRiderTrips('$n'),
               key: const ValueKey('request-rider-trips'), maxLines: 1, style: t.textTheme.labelSmall?.copyWith(color: muted)),
         Text(_age(), key: const ValueKey('request-age'), style: t.textTheme.labelSmall?.copyWith(color: muted)),
       ]),
@@ -484,6 +488,7 @@ class _RideRequestSheetState extends ConsumerState<RideRequestSheet> {
     final offer = hire != null ? null : widget.onOffer;
     final off = widget.busy;
     final h = MediaQuery.sizeOf(context).height;
+    final tx = context.t;
     final details = SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(12, 12, 16, 0),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -512,7 +517,7 @@ class _RideRequestSheetState extends ConsumerState<RideRequestSheet> {
             ]),
             if (hire != null)
               Text(
-                '${hireTitle(hire.hours)} · ${hire.kmIncluded.round()} km included',
+                tx.drvHomeHireKmIncluded(hireTitle(hire.hours), '${hire.kmIncluded.round()}'),
                 key: const ValueKey('request-hire'),
                 style: t.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
               ),
@@ -526,7 +531,7 @@ class _RideRequestSheetState extends ConsumerState<RideRequestSheet> {
                 [
                   for (final l in r.chargeLines)
                     '+ ${l.label} ${formatMoney(l.amount, r.currency)}'
-                        '${!l.isTax && passedOnPlaceFeeNames(r.raw['charges']).contains(l.label) ? ' (passed on)' : ''}',
+                        '${!l.isTax && passedOnPlaceFeeNames(r.raw['charges']).contains(l.label) ? tx.drvHomePassedOn : ''}',
                 ].join(' · '),
                 key: const ValueKey('request-charges'),
                 style: t.textTheme.bodySmall?.copyWith(color: muted),
@@ -536,8 +541,7 @@ class _RideRequestSheetState extends ConsumerState<RideRequestSheet> {
               OptionChargesLine(lines: r.optionCharges, money: (v) => formatMoney(v, r.currency)),
             if (widget.raisedFrom case final was?)
               Text(
-                'The passenger raised the fare from ${r.fareText(was)} '
-                'to ${r.fareText(fare)}.',
+                tx.drvHomePassengerRaisedFare(r.fareText(was), r.fareText(fare)),
                 key: const ValueKey('request-alert-raised'),
                 style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.primary, fontWeight: FontWeight.w600),
               ),
@@ -549,23 +553,24 @@ class _RideRequestSheetState extends ConsumerState<RideRequestSheet> {
               padding: const EdgeInsetsDirectional.only(start: 28, top: 4),
             ),
             // The door the rider chose at an airport (0249).
-            if (r.pickupDoor case final door?) _doorLine(context, 'Pickup door: $door', 'request-pickup-door'),
+            if (r.pickupDoor case final door?) _doorLine(context, tx.drvHomePickupDoor(door), 'request-pickup-door'),
             _end(context, 'B', RideRequestSheet.trip,
-                _place(hire != null && r.dropLat == null ? 'No drop-off set' : r.dropLabel, null)),
+                _place(hire != null && r.dropLat == null ? tx.drvHomeNoDropOffSet : r.dropLabel, null)),
             RidePlaceTypeTag(
               key: const ValueKey('request-drop-type'),
               typeKey: r.dropPlaceType,
               padding: const EdgeInsetsDirectional.only(start: 28, top: 4),
             ),
-            if (r.dropDoor case final door?) _doorLine(context, 'Drop-off door: $door', 'request-drop-door'),
+            if (r.dropDoor case final door?) _doorLine(context, tx.drvHomeDropOffDoor(door), 'request-drop-door'),
             const SizedBox(height: 6),
             Text(
               [
                 r.paymentMode,
-                '${r.passengers} pax',
-                if ((r.luggage ?? 0) > 0) '${r.luggage} ${r.luggage == 1 ? 'bag' : 'bags'}',
-                if (r.stops.isNotEmpty) '${r.stops.length} stop${r.stops.length == 1 ? '' : 's'}',
-                if (widget.towardDestination) 'Toward your destination',
+                tx.drvHomePax('${r.passengers}'),
+                if ((r.luggage ?? 0) > 0) r.luggage == 1 ? tx.drvHomeBagOne('${r.luggage}') : tx.drvHomeBags('${r.luggage}'),
+                if (r.stops.isNotEmpty)
+                  r.stops.length == 1 ? tx.drvHomeStopOne('${r.stops.length}') : tx.drvHomeStops('${r.stops.length}'),
+                if (widget.towardDestination) tx.drvHomeTowardDestination,
               ].join(' · '),
               style: t.textTheme.bodySmall?.copyWith(color: muted),
             ),
@@ -632,7 +637,7 @@ class _RideRequestSheetState extends ConsumerState<RideRequestSheet> {
         ),
         const SizedBox(width: 8),
         Text(
-          '${requestAlertSecondsLeft(widget.shown)}s',
+          tx.drvHomeSecondsShort('${requestAlertSecondsLeft(widget.shown)}'),
           key: const ValueKey('request-alert-seconds-left'),
           style: t.textTheme.labelMedium?.copyWith(color: muted, fontFeatures: const [FontFeature.tabularFigures()]),
         ),
@@ -768,16 +773,17 @@ class RequestAnswerButtons extends StatelessWidget {
     final muted = mutedTextColor(t);
     final offer = onOffer;
     final presets = fare == null ? const <double>[] : counterOfferPresets(fare);
+    final tx = context.t;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       BusyButton.filled(
         key: const ValueKey('request-alert-accept'),
         style: _acceptStyle(context),
         onPressed: busy ? null : onAccept,
-        child: Text('Accept for ${r.fareText(fare)}', style: const TextStyle(fontSize: 17)),
+        child: Text(tx.drvHomeAcceptFor(r.fareText(fare)), style: const TextStyle(fontSize: 17)),
       ),
       if (offer != null && presets.isNotEmpty) ...[
         const SizedBox(height: 12),
-        Text('Offer your fare', textAlign: TextAlign.center, style: t.textTheme.bodyMedium?.copyWith(color: muted)),
+        Text(tx.drvHomeOfferYourFare, textAlign: TextAlign.center, style: t.textTheme.bodyMedium?.copyWith(color: muted)),
         const SizedBox(height: 8),
         // The fares whole, never shrunk to nothing (three 47-wide boxes in a
         // phone on its side showed no text, 139): one row where they fit,
@@ -829,7 +835,7 @@ class RequestAnswerButtons extends StatelessWidget {
                 ),
                 onPressed: busy ? null : () => offer(presets[i]),
                 child: Semantics(
-                  label: 'Offer ${full[i]}',
+                  label: tx.drvHomeOfferAmount(full[i]),
                   excludeSemantics: true,
                   child: Text(labels[i], maxLines: 1, softWrap: false, overflow: TextOverflow.visible),
                 ),
@@ -842,12 +848,12 @@ class RequestAnswerButtons extends StatelessWidget {
               container: true,
               button: true,
               enabled: !busy,
-              label: 'Offer another fare',
+              label: tx.drvHomeOfferAnotherFare,
               onTap: busy ? null : () => offer(null),
               excludeSemantics: true,
               child: IconButton.filled(
               key: const ValueKey('request-offer-custom'),
-              tooltip: 'Offer another fare',
+              tooltip: tx.drvHomeOfferAnotherFare,
               style: _offerStyle(context).copyWith(
                 padding: const WidgetStatePropertyAll(EdgeInsets.zero),
                 minimumSize: const WidgetStatePropertyAll(Size(48, 48)),
@@ -874,7 +880,7 @@ class RequestAnswerButtons extends StatelessWidget {
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         ),
         onPressed: busy ? null : onSkip,
-        child: const Text('Skip', style: TextStyle(fontSize: 17)),
+        child: Text(tx.drvHomeSkip, style: const TextStyle(fontSize: 17)),
       ),
     ]);
   }

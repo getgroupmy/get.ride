@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/trip_handover.dart';
 import '../../data/models.dart';
 import '../../data/trip_handover_repository.dart';
+import '../../l10n/l10n.dart';
 import '../../widgets/offer_motion.dart';
 import '../../widgets/busy.dart';
 import '../../widgets/common.dart';
@@ -41,7 +42,7 @@ class TripHandoverPanel extends ConsumerWidget {
       child: OutlinedButton.icon(
         key: const ValueKey('trip-handover'),
         icon: const Icon(Icons.swap_horiz),
-        label: const Text('Hand over trip'),
+        label: Text(context.t.drvTripHandover),
         onPressed: () => _ask(context, ref, c),
       ),
     );
@@ -59,16 +60,16 @@ class TripHandoverPanel extends ConsumerWidget {
     if (how == HandoverAsk.code) {
       code = await askDriverCode(
         context,
-        title: 'Hand over to a partner',
-        message: "Scan their QR, or type their My Ride code. They'll be asked once the passenger approves.",
-        action: 'Ask them',
+        title: context.t.drvTripHandoverToPartner,
+        message: context.t.drvTripHandoverCodeBody,
+        action: context.t.drvTripAskThem,
       );
       if (code == null || !context.mounted) return;
     }
     try {
       await ref.read(tripHandoverRepositoryProvider).request(ride.id, code: code, note: note.isEmpty ? null : note);
       ref.invalidate(rideHandoversProvider(ride.id));
-      if (context.mounted) showInfo(context, 'Asked the passenger to approve.');
+      if (context.mounted) showInfo(context, context.t.drvTripAskedPassenger);
     } catch (e) {
       if (context.mounted) showError(context, e);
     }
@@ -110,12 +111,10 @@ class _HandoverAskSheetState extends State<HandoverAskSheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text('Hand over this trip', style: t.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
+            Text(context.t.drvTripHandoverThis, style: t.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
             const SizedBox(height: 6),
             Text(
-              'The passenger approves first. The partner who takes over meets you where the car is, '
-              'collects the fare and pays the commission, and passes you a share of the net earnings '
-              'as GET credit when the trip ends.',
+              context.t.drvTripHandoverExplain,
               style: t.textTheme.bodyMedium?.copyWith(color: t.colorScheme.onSurfaceVariant),
             ),
             const SizedBox(height: 12),
@@ -123,7 +122,7 @@ class _HandoverAskSheetState extends State<HandoverAskSheet> {
               key: const ValueKey('handover-note'),
               controller: _note,
               maxLength: 200,
-              decoration: const InputDecoration(labelText: 'Reason (optional)', hintText: 'e.g. car trouble'),
+              decoration: InputDecoration(labelText: context.t.drvTripReasonOptional, hintText: context.t.drvTripReasonHint),
             ),
             Card(
               margin: EdgeInsets.zero,
@@ -132,8 +131,8 @@ class _HandoverAskSheetState extends State<HandoverAskSheet> {
                   ListTile(
                     key: const ValueKey('handover-by-code'),
                     leading: const Icon(Icons.qr_code_scanner),
-                    title: const Text('A partner I choose'),
-                    subtitle: const Text('Scan their QR or enter their code'),
+                    title: Text(context.t.drvTripPartnerIChoose),
+                    subtitle: Text(context.t.drvTripScanOrEnter),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () => _pick(HandoverAsk.code),
                   ),
@@ -141,8 +140,8 @@ class _HandoverAskSheetState extends State<HandoverAskSheet> {
                   ListTile(
                     key: const ValueKey('handover-nearby'),
                     leading: const Icon(Icons.near_me_outlined),
-                    title: const Text('Partners nearby'),
-                    subtitle: Text('Online within $km km · the first to accept takes it'),
+                    title: Text(context.t.drvTripPartnersNearby),
+                    subtitle: Text(context.t.drvTripNearbyWithin(km)),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () => _pick(HandoverAsk.nearby),
                   ),
@@ -187,7 +186,7 @@ class _WaitingCard extends ConsumerWidget {
             ),
             const SizedBox(height: 4),
             Text(
-              'Keep driving until another partner takes over.',
+              context.t.drvTripKeepDriving,
               style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSecondaryContainer),
             ),
             Align(
@@ -202,7 +201,7 @@ class _WaitingCard extends ConsumerWidget {
                     if (context.mounted) showError(context, e);
                   }
                 },
-                child: const Text('Withdraw'),
+                child: Text(context.t.drvTripWithdraw),
               ),
             ),
           ],
@@ -232,14 +231,14 @@ class _MeetCard extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              'Meet ${handover.fromName ?? 'the driver'} and ${ride.passengerName} where the car is',
+              context.t.drvTripMeetAt(handover.fromName ?? context.t.drvTripTheDriver, ride.passengerName),
               style: t.textTheme.titleSmall?.copyWith(color: t.colorScheme.onTertiaryContainer),
             ),
             const SizedBox(height: 4),
             Text(
-              'You collect the fare and pay the commission. '
-              '${handover.sharePercent == null ? 'A share' : '${_pct(handover.sharePercent!)}%'} of the net '
-              'goes to ${handover.fromName ?? 'them'} as GET credit when the trip ends.',
+              handover.sharePercent == null
+                  ? context.t.drvTripMeetShareSome(handover.fromName ?? context.t.drvTripThem)
+                  : context.t.drvTripMeetSharePct(_pct(handover.sharePercent!), handover.fromName ?? context.t.drvTripThem),
               style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onTertiaryContainer),
             ),
             const SizedBox(height: 12),
@@ -253,7 +252,7 @@ class _MeetCard extends ConsumerWidget {
                   if (context.mounted) showError(context, e);
                 }
               },
-              child: const Text('The passenger is with me'),
+              child: Text(context.t.drvTripPassengerWithMe),
             ),
           ],
         ),
@@ -283,14 +282,13 @@ class HandedOverView extends StatelessWidget {
           Icon(Icons.handshake_outlined, size: 48, color: t.colorScheme.primary),
           const SizedBox(height: 12),
           Text(
-            'Trip handed over',
+            context.t.drvTripHandedOver,
             textAlign: TextAlign.center,
             style: t.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 8),
           Text(
-            '${handover.toName ?? 'Another partner'} is taking ${ride.passengerName} the rest of the way. '
-            'Wait with the passenger until they arrive.',
+            context.t.drvTripHandedOverBody(handover.toName ?? context.t.drvTripAnotherPartner, ride.passengerName),
             textAlign: TextAlign.center,
             style: t.textTheme.bodyMedium,
           ),
@@ -304,7 +302,7 @@ class HandedOverView extends StatelessWidget {
           FilledButton(
             key: const ValueKey('trip-handed-over-done'),
             onPressed: onDone,
-            child: const Text('Back to requests'),
+            child: Text(context.t.drvTripBackToRequests),
           ),
         ],
       ),
@@ -359,7 +357,7 @@ class _OfferCard extends ConsumerWidget {
             const SizedBox(height: 6),
             if (offer.dropAddress != null)
               Text(
-                'To ${offer.dropAddress}',
+                context.t.drvTripToAddress(offer.dropAddress!),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(color: on),
@@ -371,7 +369,7 @@ class _OfferCard extends ConsumerWidget {
                 style: t.textTheme.bodySmall?.copyWith(color: on, fontStyle: FontStyle.italic),
               ),
             Text(
-              'Meet them where the car is · answer by ${_clock(offer.answerBy)}',
+              context.t.drvTripMeetAnswerBy(_clock(offer.answerBy)),
               style: t.textTheme.bodySmall?.copyWith(color: on),
             ),
             const SizedBox(height: 4),
@@ -389,7 +387,7 @@ class _OfferCard extends ConsumerWidget {
                       if (context.mounted) showError(context, e);
                     }
                   },
-                  child: const Text('Decline'),
+                  child: Text(context.t.drvTripDecline),
                 ),
                 BusyButton.filled(
                   key: ValueKey('handover-offer-accept-${offer.id}'),
@@ -403,7 +401,7 @@ class _OfferCard extends ConsumerWidget {
                       if (context.mounted) showError(context, e);
                     }
                   },
-                  child: const Text('Take over'),
+                  child: Text(context.t.drvTripTakeOver),
                 ),
               ],
             ),

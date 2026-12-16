@@ -9,6 +9,7 @@ import '../../widgets/busy.dart';
 import '../../widgets/common.dart';
 import '../../widgets/page_style_host.dart';
 import '../../widgets/search_select.dart';
+import '../../l10n/l10n.dart';
 
 /// What the card's Select / Change runs for a vehicle picked from the
 /// driver's list: null once it is theirs, else what the card shows. Support's
@@ -84,11 +85,11 @@ class _CurrentVehicleCardState extends ConsumerState<CurrentVehicleCard> {
     final ok = await showAppDialog<bool>(id: 'vehicle-picker.hand-back',
       context: context,
       builder: (c) => AlertDialog(
-        title: Text('Hand back ${v.plate}?'),
-        content: const Text('You stop driving this vehicle, so another assigned driver can take it.'),
+        title: Text(context.t.drvVehHandBackQ(v.plate)),
+        content: Text(context.t.drvVehHandBackBody),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
-          FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Hand back')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(context.t.drvVehCancel)),
+          FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(context.t.drvVehHandBack)),
         ],
       ),
     );
@@ -115,14 +116,14 @@ class _CurrentVehicleCardState extends ConsumerState<CurrentVehicleCard> {
     final Widget subtitle;
     final List<Widget> actions;
     if (list == null) {
-      subtitle = Text(async.hasError ? "Couldn't load your vehicles" : 'Loading…');
+      subtitle = Text(async.hasError ? context.t.drvVehCouldntLoadVehicles : context.t.drvVehLoading);
       actions = [
         if (async.hasError)
-          TextButton(onPressed: () => ref.invalidate(assignableVehiclesProvider), child: const Text('Retry')),
+          TextButton(onPressed: () => ref.invalidate(assignableVehiclesProvider), child: Text(context.t.drvVehRetry)),
       ];
     } else if (list.isEmpty) {
-      subtitle = const Text('No vehicles yet. Add yours, or ask an admin to assign you to one.');
-      actions = [TextButton(onPressed: () => context.push('/drive/vehicles'), child: const Text('My vehicles'))];
+      subtitle = Text(context.t.drvVehPickerNoVehicles);
+      actions = [TextButton(onPressed: () => context.push('/drive/vehicles'), child: Text(context.t.drvVehMyVehicles))];
     } else if (current != null) {
       subtitle = Text('${current.plate} · ${current.title} · ${vehicleRoleLabel(current.role)}');
       actions = [
@@ -131,20 +132,20 @@ class _CurrentVehicleCardState extends ConsumerState<CurrentVehicleCard> {
           TextButton(
             key: const ValueKey('current-vehicle-services'),
             onPressed: () => context.push('/drive/services'),
-            child: const Text('Services'),
+            child: Text(context.t.drvVehServices),
           ),
-        BusyButton.text(onPressed: _busy ? null : () => _pick(list), child: const Text('Change')),
-        BusyButton.text(onPressed: _busy ? null : () => _handBack(current), child: const Text('Hand back')),
+        BusyButton.text(onPressed: _busy ? null : () => _pick(list), child: Text(context.t.drvVehChange)),
+        BusyButton.text(onPressed: _busy ? null : () => _handBack(current), child: Text(context.t.drvVehHandBack)),
       ];
     } else {
-      subtitle = const Text('No vehicle selected');
+      subtitle = Text(context.t.drvVehNoVehicleSelected);
       actions = [
         BusyButton.tonal(
           key: const ValueKey('select-vehicle'),
           // The theme makes filled buttons full width; this one sits in a row.
           style: FilledButton.styleFrom(minimumSize: const Size(96, 40)),
           onPressed: _busy ? null : () => _pick(list),
-          child: const Text('Select'),
+          child: Text(context.t.drvVehSelect),
         ),
       ];
     }
@@ -155,7 +156,7 @@ class _CurrentVehicleCardState extends ConsumerState<CurrentVehicleCard> {
           leading: _busy
               ? const SizedBox.square(dimension: 24, child: CircularProgressIndicator(strokeWidth: 2))
               : Icon(current != null ? Icons.directions_car : Icons.directions_car_outlined),
-          title: Text(current != null ? 'Driving' : 'Vehicle'),
+          title: Text(current != null ? context.t.drvVehDriving : context.t.drvVehVehicle),
           subtitle: subtitle,
         ),
         // The actions get a row of their own, so the plate and model keep the
@@ -191,10 +192,10 @@ class VehiclePickerSheet extends StatelessWidget {
           shrinkWrap: true,
           children: [
             ListTile(
-              title: Text('Choose a vehicle', style: t.textTheme.titleMedium),
-              subtitle: const Text('Only one driver can use a vehicle at a time.'),
+              title: Text(context.t.drvVehChooseVehicle, style: t.textTheme.titleMedium),
+              subtitle: Text(context.t.drvVehOneDriverAtATime),
             ),
-            ListSearchFilter(count: vehicles.length, hint: 'Search plate or model', builder: (context, q) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+            ListSearchFilter(count: vehicles.length, hint: context.t.drvVehSearchPlateModel, builder: (context, q) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
   for (final v in vehicles)
     if (q.isEmpty || searchSelectMatches('${v.plate} ${v.title}', q) || v.inUseByMe)
       ListTile(
@@ -219,8 +220,8 @@ class VehiclePickerSheet extends StatelessWidget {
 ])),
             ListTile(
               leading: const Icon(Icons.add),
-              title: const Text('My vehicles'),
-              subtitle: const Text('Add a vehicle or finish setting one up'),
+              title: Text(context.t.drvVehMyVehicles),
+              subtitle: Text(context.t.drvVehAddOrFinish),
               onTap: () {
                 Navigator.pop(context);
                 context.push('/drive/vehicles');

@@ -10,6 +10,7 @@ import 'package:qr_flutter/qr_flutter.dart';
 import '../../core/image_share.dart';
 import '../../core/my_ride.dart';
 import '../../data/my_ride_repository.dart';
+import '../../l10n/l10n.dart';
 import '../../providers.dart' show partnerProvider;
 import '../../widgets/common.dart';
 import '../../widgets/image_share.dart';
@@ -17,20 +18,20 @@ import '../../widgets/back_or_go_button.dart';
 import '../../widgets/page_style_host.dart';
 
 /// What a passenger is told the code is for.
-const myRideCodeExplainer = 'Passengers scan this or type the code in My Ride to add you as their driver.';
+String get myRideCodeExplainer => appText.drvTripMyRideExplainer;
 
 /// The text shared with the QR image.
 String myRideShareText(String code) =>
-    'Add me as your driver on GET.ride: open My Ride and enter my code ${formatMyRideCode(code)}.\n'
+    '${appText.drvTripMyRideShare(formatMyRideCode(code))}\n'
     '${myRideQrPayload(code)}';
 
 /// "Added 3 Oct 2026 · 4 rides together".
 String favouriteRiderSubtitle(FavouriteRider r) => [
-  if (r.addedAt != null) 'Added ${DateFormat('d MMM yyyy').format(r.addedAt!.toLocal())}',
+  if (r.addedAt != null) appText.drvTripRiderAdded(DateFormat('d MMM yyyy').format(r.addedAt!.toLocal())),
   switch (r.ridesTogether) {
-    0 => 'No rides together yet',
-    1 => '1 ride together',
-    final n => '$n rides together',
+    0 => appText.drvTripNoRidesTogether,
+    1 => appText.drvTripOneRideTogether,
+    final n => appText.drvTripRidesTogether('$n'),
   },
 ].join(' · ');
 
@@ -52,7 +53,7 @@ class _MyRideCodeScreenState extends ConsumerState<MyRideCodeScreen> {
 
   Future<void> _copy(String code) async {
     await Clipboard.setData(ClipboardData(text: code));
-    if (mounted) showInfo(context, 'Code copied');
+    if (mounted) showInfo(context, context.t.drvTripCodeCopied);
   }
 
   Future<void> _rotate() async {
@@ -60,17 +61,14 @@ class _MyRideCodeScreenState extends ConsumerState<MyRideCodeScreen> {
       context: context,
       builder: (c) => AlertDialog(
         key: const ValueKey('my-ride-rotate-confirm'),
-        title: const Text('Change your code?'),
-        content: const Text(
-          'Your current code and QR stop working, so new passengers will need the new one.\n\n'
-          'Passengers who already added you keep you: they are linked to you, not to the code.',
-        ),
+        title: Text(context.t.drvTripChangeCodeTitle),
+        content: Text(context.t.drvTripChangeCodeBody),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(context.t.drvTripCancel)),
           FilledButton(
             key: const ValueKey('my-ride-rotate-ok'),
             onPressed: () => Navigator.pop(c, true),
-            child: const Text('Change code'),
+            child: Text(context.t.drvTripChangeCode),
           ),
         ],
       ),
@@ -81,12 +79,12 @@ class _MyRideCodeScreenState extends ConsumerState<MyRideCodeScreen> {
       final next = await ref.read(myRideRepositoryProvider).rotateCode();
       if (!mounted) return;
       if (next == null) {
-        showInfo(context, "My Ride isn't available yet.");
+        showInfo(context, context.t.drvTripMyRideNotYet);
         return;
       }
       setState(() => _rotated = next);
       ref.invalidate(myRideCodeProvider);
-      showInfo(context, 'Your new code is ${formatMyRideCode(next)}');
+      showInfo(context, context.t.drvTripNewCode(formatMyRideCode(next)));
     } catch (e) {
       if (mounted) showError(context, e);
     } finally {
@@ -100,18 +98,14 @@ class _MyRideCodeScreenState extends ConsumerState<MyRideCodeScreen> {
         context: context,
         builder: (c) => AlertDialog(
           key: const ValueKey('my-ride-hide-confirm'),
-          title: Text('Hide ${r.name}?'),
-          content: const Text(
-            "Their requests won't be sent to you first and won't be starred for you. "
-            "They aren't told: you just show as unavailable to them.\n\n"
-            'You can unhide them here at any time.',
-          ),
+          title: Text(context.t.drvTripHideTitle(r.name)),
+          content: Text(context.t.drvTripHideBody),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
+            TextButton(onPressed: () => Navigator.pop(c, false), child: Text(context.t.drvTripCancel)),
             FilledButton(
               key: const ValueKey('my-ride-hide-ok'),
               onPressed: () => Navigator.pop(c, true),
-              child: const Text('Hide'),
+              child: Text(context.t.drvTripHide),
             ),
           ],
         ),
@@ -123,11 +117,11 @@ class _MyRideCodeScreenState extends ConsumerState<MyRideCodeScreen> {
       final done = await ref.read(myRideRepositoryProvider).hideRider(r.riderId, hidden: hidden);
       if (!mounted) return;
       if (done == null) {
-        showInfo(context, "My Ride isn't available yet.");
+        showInfo(context, context.t.drvTripMyRideNotYet);
       } else if (!done) {
-        showInfo(context, 'This passenger no longer has you as a favourite.');
+        showInfo(context, context.t.drvTripNoLongerFavourite);
       } else {
-        showInfo(context, hidden ? '${r.name} is hidden' : '${r.name} can find you again');
+        showInfo(context, hidden ? context.t.drvTripRiderHidden(r.name) : context.t.drvTripRiderUnhidden(r.name));
       }
       ref.invalidate(myFavouriteRidersProvider);
       ref.invalidate(favouriteRiderIdsProvider);
@@ -142,7 +136,7 @@ class _MyRideCodeScreenState extends ConsumerState<MyRideCodeScreen> {
   Widget build(BuildContext context) {
     final code = ref.watch(myRideCodeProvider);
     return Scaffold(
-      appBar: AppBar(leading: const BackOrGoButton(fallback: '/drive'), title: const Text('My Ride code')),
+      appBar: AppBar(leading: const BackOrGoButton(fallback: '/drive'), title: Text(context.t.drvTripMyRideCodeTitle)),
       body: AsyncView<String?>(
         value: code,
         onRetry: () => ref.invalidate(myRideCodeProvider),
@@ -150,19 +144,19 @@ class _MyRideCodeScreenState extends ConsumerState<MyRideCodeScreen> {
           final c = _rotated ?? fetched;
           // Riders can't add a driver who isn't approved yet: no code to show.
           if (!(ref.watch(partnerProvider).value?.approved ?? true)) {
-            return const EmptyState(
-              key: ValueKey('my-ride-after-approval'),
+            return EmptyState(
+              key: const ValueKey('my-ride-after-approval'),
               icon: Icons.qr_code_2,
-              title: 'Available after approval',
-              message: 'Your My Ride code appears here once an admin approves your partner account.',
+              title: context.t.drvTripAfterApproval,
+              message: context.t.drvTripAfterApprovalBody,
             );
           }
           if (c == null) {
-            return const EmptyState(
-              key: ValueKey('my-ride-unavailable'),
+            return EmptyState(
+              key: const ValueKey('my-ride-unavailable'),
               icon: Icons.qr_code_2,
-              title: 'My Ride is not available yet',
-              message: 'Your My Ride code will appear here once it is switched on for your account.',
+              title: context.t.drvTripMyRideOff,
+              message: context.t.drvTripMyRideOffBody,
             );
           }
           return ListView(
@@ -224,7 +218,7 @@ class _MyRideCodeScreenState extends ConsumerState<MyRideCodeScreen> {
               },
             ),
             const SizedBox(height: 16),
-            Text('YOUR CODE', textAlign: TextAlign.center, style: t.textTheme.labelSmall?.copyWith(letterSpacing: 1.5)),
+            Text(context.t.drvTripYourCode, textAlign: TextAlign.center, style: t.textTheme.labelSmall?.copyWith(letterSpacing: 1.5)),
             const SizedBox(height: 4),
             FittedBox(
               fit: BoxFit.scaleDown,
@@ -242,16 +236,19 @@ class _MyRideCodeScreenState extends ConsumerState<MyRideCodeScreen> {
             const SizedBox(height: 16),
             ShareSaveImageButtons(
               keyPrefix: 'my-ride',
-              image: (origin) async => ShareableImage(
-                png: await ref.read(qrPngRendererProvider)(
-                  myRideQrPayload(code),
-                  caption: 'My Ride code ${formatMyRideCode(code)}',
-                ),
-                fileName: pngFileName('getride-my-ride-$code'),
-                text: myRideShareText(code),
-                subject: 'My GET.ride code',
-                origin: origin,
-              ),
+              image: (origin) async {
+                final l = context.t;
+                return ShareableImage(
+                  png: await ref.read(qrPngRendererProvider)(
+                    myRideQrPayload(code),
+                    caption: l.drvTripQrCaption(formatMyRideCode(code)),
+                  ),
+                  fileName: pngFileName('getride-my-ride-$code'),
+                  text: myRideShareText(code),
+                  subject: l.drvTripShareSubject,
+                  origin: origin,
+                );
+              },
             ),
             const SizedBox(height: 8),
             Wrap(
@@ -262,14 +259,14 @@ class _MyRideCodeScreenState extends ConsumerState<MyRideCodeScreen> {
                 OutlinedButton.icon(
                   key: const ValueKey('my-ride-copy'),
                   icon: const Icon(Icons.copy_outlined),
-                  label: const Text('Copy code'),
+                  label: Text(context.t.drvTripCopyCode),
                   onPressed: () => _copy(code),
                 ),
                 // Not a busy button: it would spin behind the confirm dialog.
                 OutlinedButton.icon(
                   key: const ValueKey('my-ride-rotate'),
                   icon: const Icon(Icons.autorenew),
-                  label: const Text('Change code'),
+                  label: Text(context.t.drvTripChangeCode),
                   onPressed: _rotating ? null : _rotate,
                 ),
               ],
@@ -289,8 +286,8 @@ class _MyRideCodeScreenState extends ConsumerState<MyRideCodeScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           ListTile(
-            title: Text('Passengers who added you', style: t.textTheme.titleMedium),
-            subtitle: const Text("Hide one and their requests aren't sent to you first or starred."),
+            title: Text(context.t.drvTripRidersTitle, style: t.textTheme.titleMedium),
+            subtitle: Text(context.t.drvTripRidersHint),
           ),
           ...riders.when(
             skipLoadingOnReload: true,
@@ -303,20 +300,20 @@ class _MyRideCodeScreenState extends ConsumerState<MyRideCodeScreen> {
             error: (e, _) => [
               ListTile(
                 leading: const Icon(Icons.cloud_off),
-                title: const Text("Couldn't load your passengers"),
+                title: Text(context.t.drvTripRidersLoadFailed),
                 trailing: TextButton(
                   onPressed: () => ref.invalidate(myFavouriteRidersProvider),
-                  child: const Text('Retry'),
+                  child: Text(context.t.drvTripRetry),
                 ),
               ),
             ],
             data: (list) => list == null || list.isEmpty
                 ? [
-                    const ListTile(
-                      key: ValueKey('my-ride-no-riders'),
-                      leading: Icon(Icons.people_outline),
-                      title: Text('No passengers yet'),
-                      subtitle: Text('Share your code and they will show here once they add you.'),
+                    ListTile(
+                      key: const ValueKey('my-ride-no-riders'),
+                      leading: const Icon(Icons.people_outline),
+                      title: Text(context.t.drvTripNoRiders),
+                      subtitle: Text(context.t.drvTripNoRidersBody),
                     ),
                   ]
                 : [for (final r in list) _riderTile(r)],
@@ -334,12 +331,12 @@ class _MyRideCodeScreenState extends ConsumerState<MyRideCodeScreen> {
       leading: CircleAvatar(child: Icon(r.hidden ? Icons.visibility_off_outlined : Icons.person_outline)),
       title: Text(r.name, maxLines: 1, overflow: TextOverflow.ellipsis),
       subtitle: Text(
-        r.hidden ? 'Hidden · ${favouriteRiderSubtitle(r)}' : favouriteRiderSubtitle(r),
+        r.hidden ? context.t.drvTripRiderHiddenLine(favouriteRiderSubtitle(r)) : favouriteRiderSubtitle(r),
         style: r.hidden ? t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant) : null,
       ),
       // On: hidden.
       trailing: Tooltip(
-        message: r.hidden ? 'Unhide ${r.name}' : 'Hide ${r.name}',
+        message: r.hidden ? context.t.drvTripUnhideName(r.name) : context.t.drvTripHideName(r.name),
         child: Switch(
           key: ValueKey('my-ride-hide-${r.riderId}'),
           value: r.hidden,

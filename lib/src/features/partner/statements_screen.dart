@@ -12,6 +12,7 @@ import '../../core/format.dart';
 import '../../core/partner_statement.dart';
 import '../../data/approver_inbox_repository.dart' show PayoutProvider, payoutProvidersProvider;
 import '../../data/partner_statement_repository.dart';
+import '../../l10n/l10n.dart';
 import '../../providers.dart' show partnerProvider;
 import '../../widgets/common.dart';
 import '../../widgets/pdf_actions.dart';
@@ -26,6 +27,20 @@ final statementPdfOpenerProvider =
           (context, bytes, fileName, title) =>
               sharePdfOrDownload(context, filename: fileName, title: title, build: () async => bytes),
     );
+
+/// [type]'s name on screen: "Weekly".
+String statementTypeLabel(AppLocalizations l, StatementType type) => switch (type) {
+  StatementType.weekly => l.drvMoneyTypeWeekly,
+  StatementType.monthly => l.drvMoneyTypeMonthly,
+  StatementType.annual => l.drvMoneyTypeAnnual,
+};
+
+/// [status]'s name on screen: "Provisional", "Final", "Revised".
+String statementStatusLabel(AppLocalizations l, StatementStatus status) => switch (status) {
+  StatementStatus.provisional => l.drvMoneyStatusProvisional,
+  StatementStatus.finalised => l.drvMoneyStatusFinal,
+  StatementStatus.revised => l.drvMoneyStatusRevised,
+};
 
 /// The statement language, remembered on this device.
 final statementLangProvider = NotifierProvider<StatementLangNotifier, StatementLang>(StatementLangNotifier.new);
@@ -57,15 +72,16 @@ class StatementsScreen extends ConsumerWidget {
     final lang = ref.watch(statementLangProvider);
     final showBank = ref.watch(statementSettingsProvider).value?.showBank ?? false;
     final taxYear = taxSeasonYear(DateTime.now());
+    final l = context.t;
     return DefaultTabController(
       length: StatementType.values.length,
       child: Scaffold(
         appBar: AppBar(
           leading: const BackOrGoButton(fallback: '/drive'),
-          title: const Text('Statements'),
+          title: Text(l.drvMoneyStatements),
           bottom: TabBar(
             key: const ValueKey('statements-tabs'),
-            tabs: [for (final t in StatementType.values) Tab(text: t.label)],
+            tabs: [for (final t in StatementType.values) Tab(text: statementTypeLabel(l, t))],
           ),
         ),
         body: Column(
@@ -108,7 +124,12 @@ class StatementsScreen extends ConsumerWidget {
 Future<void> openStatement(BuildContext context, WidgetRef ref, StatementPeriod p, StatementLang lang) async {
   final repo = ref.read(partnerStatementRepositoryProvider);
   final opener = ref.read(statementPdfOpenerProvider);
-  final title = '${p.type.label} statement · ${p.label}';
+  final l = context.t;
+  final title = switch (p.type) {
+    StatementType.weekly => l.drvMoneyStatementTitleWeekly(p.label),
+    StatementType.monthly => l.drvMoneyStatementTitleMonthly(p.label),
+    StatementType.annual => l.drvMoneyStatementTitleAnnual(p.label),
+  };
   Uint8List bytes;
   var fileName = 'getride-statement-${p.type.name}-${isoDate(p.start)}-${lang.name}.pdf';
   try {
@@ -122,7 +143,7 @@ Future<void> openStatement(BuildContext context, WidgetRef ref, StatementPeriod 
       return;
     }
     bytes = cached;
-    if (context.mounted) showInfo(context, 'Couldn\'t reach GET.ride: this is the copy saved on this device.');
+    if (context.mounted) showInfo(context, l.drvMoneyStatementOfflineCopy);
   }
   if (context.mounted) await opener(context, bytes, fileName, title);
 }
@@ -142,7 +163,7 @@ class _StatusChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
       decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(8)),
-      child: Text(status.label, style: Theme.of(context).textTheme.labelSmall?.copyWith(color: fg)),
+      child: Text(statementStatusLabel(context.t, status), style: Theme.of(context).textTheme.labelSmall?.copyWith(color: fg)),
     );
   }
 }
@@ -217,16 +238,17 @@ class _PeriodListState extends ConsumerState<_PeriodList> with AutomaticKeepAliv
   Widget build(BuildContext context) {
     super.build(context);
     final t = Theme.of(context);
+    final l = context.t;
     if (_periods.isEmpty && _loading) return const Center(child: CircularProgressIndicator());
     if (_periods.isEmpty && _error != null) {
       // Not approved yet: there is nothing to load, so no error and no retry.
       final partner = ref.watch(partnerProvider).value;
       if (partner != null && !partner.approved) {
-        return const EmptyState(
-          key: ValueKey('statements-not-approved'),
+        return EmptyState(
+          key: const ValueKey('statements-not-approved'),
           icon: Icons.description_outlined,
-          title: 'No statements yet',
-          message: 'Statements start from your first week as an approved driver.',
+          title: l.drvMoneyNoStatementsYet,
+          message: l.drvMoneyStatementsNotApproved,
         );
       }
       // In the same column as the tabs and the language switch above.
@@ -235,21 +257,21 @@ class _PeriodListState extends ConsumerState<_PeriodList> with AutomaticKeepAliv
         child: EmptyState(
           key: const ValueKey('statements-error'),
           icon: Icons.cloud_off_outlined,
-          title: 'Couldn\'t load your statements',
+          title: l.drvMoneyStatementsLoadError,
           message: errorText(_error!),
           action: FilledButton(
             style: FilledButton.styleFrom(minimumSize: const Size(0, 44)),
             onPressed: () => _load(reset: true),
-            child: const Text('Try again'),
+            child: Text(l.drvMoneyTryAgain),
           ),
         ),
       );
     }
     if (_periods.isEmpty) {
-      return const EmptyState(
+      return EmptyState(
         icon: Icons.description_outlined,
-        title: 'No statements yet',
-        message: 'Statements start from the week you joined as a driver.',
+        title: l.drvMoneyNoStatementsYet,
+        message: l.drvMoneyStatementsEmpty,
       );
     }
     return RefreshIndicator(
@@ -266,7 +288,7 @@ class _PeriodListState extends ConsumerState<_PeriodList> with AutomaticKeepAliv
                   : TextButton(
                       key: const ValueKey('statements-more'),
                       onPressed: _load,
-                      child: const Text('Show earlier'),
+                      child: Text(l.drvMoneyShowEarlier),
                     ),
             );
           }
@@ -289,7 +311,7 @@ class _PeriodListState extends ConsumerState<_PeriodList> with AutomaticKeepAliv
                   ],
                 ),
                 subtitle: Text(
-                  '${p.trips == 1 ? '1 trip' : '${p.trips} trips'} · net ${formatMoney(p.net)}',
+                  '${p.trips == 1 ? l.drvMoneyOneTrip : l.drvMoneyTrips('${p.trips}')} · ${l.drvMoneyNetAmount(formatMoney(p.net))}',
                   style: TextStyle(color: t.colorScheme.onSurfaceVariant),
                 ),
                 trailing: busy
@@ -333,9 +355,9 @@ class _TaxPinState extends ConsumerState<_TaxPin> {
       color: c.secondaryContainer,
       child: ListTile(
         leading: Icon(Icons.push_pin_outlined, color: c.onSecondaryContainer),
-        title: Text('${widget.year} annual statement', style: TextStyle(color: c.onSecondaryContainer)),
+        title: Text(context.t.drvMoneyAnnualStatementYear('${widget.year}'), style: TextStyle(color: c.onSecondaryContainer)),
         subtitle: Text(
-          'For your income tax return (Borang B/BE)',
+          context.t.drvMoneyTaxPinSubtitle,
           style: TextStyle(color: c.onSecondaryContainer.withValues(alpha: 0.8)),
         ),
         trailing: _busy
@@ -367,8 +389,8 @@ class _PayoutAccountTile extends ConsumerWidget {
       key: const ValueKey('statements-payout'),
       child: ListTile(
         leading: const Icon(Icons.account_balance_outlined),
-        title: Text(a == null ? 'Add your payout account' : '${a.bank} ****$last4'),
-        subtitle: const Text('Shown on your statements'),
+        title: Text(a == null ? context.t.drvMoneyAddPayoutAccount : '${a.bank} ****$last4'),
+        subtitle: Text(context.t.drvMoneyShownOnStatements),
         trailing: const Icon(Icons.edit_outlined),
         onTap: () => _edit(context, ref, a),
       ),
@@ -429,7 +451,8 @@ class _PayoutAccountDialogState extends ConsumerState<_PayoutAccountDialog> {
 
   @override
   Widget build(BuildContext context) {
-    String? required(String? v) => (v ?? '').trim().isEmpty ? 'Required' : null;
+    final l = context.t;
+    String? required(String? v) => (v ?? '').trim().isEmpty ? l.drvMoneyRequired : null;
     final providers = ref.watch(payoutProvidersProvider).value ?? const <PayoutProvider>[];
     // Providers for the chosen type; keep the current one even if unlisted.
     final names = <String>{
@@ -440,7 +463,7 @@ class _PayoutAccountDialogState extends ConsumerState<_PayoutAccountDialog> {
     // (e.g. a database without migration 0361), so the editor still works.
     final fromList = names.isNotEmpty;
     return AlertDialog(
-      title: const Text('Payout account'),
+      title: Text(l.drvMoneyPayoutAccount),
       content: Form(
         key: _form,
         child: Column(
@@ -451,13 +474,13 @@ class _PayoutAccountDialogState extends ConsumerState<_PayoutAccountDialog> {
               children: [
                 ChoiceChip(
                   key: const ValueKey('payout-type-bank'),
-                  label: const Text('Bank'),
+                  label: Text(l.drvMoneyBank),
                   selected: _type == 'bank',
                   onSelected: _saving ? null : (_) => setState(() => _type = 'bank'),
                 ),
                 ChoiceChip(
                   key: const ValueKey('payout-type-ewallet'),
-                  label: const Text('e-Wallet'),
+                  label: Text(l.drvMoneyEwallet),
                   selected: _type == 'ewallet',
                   onSelected: _saving ? null : (_) => setState(() => _type = 'ewallet'),
                 ),
@@ -469,40 +492,40 @@ class _PayoutAccountDialogState extends ConsumerState<_PayoutAccountDialog> {
                 key: const ValueKey('payout-provider'),
                 initialValue: names.contains(_provider) ? _provider : null,
                 isExpanded: true,
-                decoration: InputDecoration(labelText: _type == 'ewallet' ? 'e-Wallet' : 'Bank'),
+                decoration: InputDecoration(labelText: _type == 'ewallet' ? l.drvMoneyEwallet : l.drvMoneyBank),
                 items: [for (final n in names) DropdownMenuItem(value: n, child: Text(n))],
-                validator: (v) => (v ?? '').trim().isEmpty ? 'Required' : null,
+                validator: required,
                 onChanged: _saving ? null : (v) => setState(() => _provider = v),
               )
             else
               TextFormField(
                 key: const ValueKey('payout-bank'),
                 controller: _bank,
-                decoration: InputDecoration(labelText: _type == 'ewallet' ? 'e-Wallet' : 'Bank'),
+                decoration: InputDecoration(labelText: _type == 'ewallet' ? l.drvMoneyEwallet : l.drvMoneyBank),
                 validator: required,
               ),
             TextFormField(
               key: const ValueKey('payout-account'),
               controller: _account,
-              decoration: const InputDecoration(labelText: 'Account number'),
+              decoration: InputDecoration(labelText: l.drvMoneyAccountNumber),
               keyboardType: TextInputType.number,
-              validator: (v) => payoutAccountError(v ?? ''),
+              validator: (v) => payoutAccountError(v ?? '') == null ? null : l.drvMoneyAccountNumberInvalid,
             ),
             TextFormField(
               key: const ValueKey('payout-holder'),
               controller: _holder,
-              decoration: const InputDecoration(labelText: 'Account holder'),
+              decoration: InputDecoration(labelText: l.drvMoneyAccountHolder),
               validator: required,
             ),
           ],
         ),
       ),
       actions: [
-        TextButton(onPressed: _saving ? null : () => Navigator.pop(context), child: const Text('Cancel')),
+        TextButton(onPressed: _saving ? null : () => Navigator.pop(context), child: Text(l.drvMoneyCancel)),
         FilledButton(
             key: const ValueKey('payout-save'),
             onPressed: _saving ? null : () => _save(fromList),
-            child: const Text('Save')),
+            child: Text(l.drvMoneySave)),
       ],
     );
   }

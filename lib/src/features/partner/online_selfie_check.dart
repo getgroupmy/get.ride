@@ -19,6 +19,7 @@ import '../identity/ekyc_check.dart' show EkycSelfieEnd, runEkycSelfie;
 import '../../widgets/common.dart';
 import '../../widgets/live_selfie.dart';
 import '../../widgets/page_style_host.dart';
+import '../../l10n/l10n.dart';
 
 /// How long the "is a check due" question may take before going online
 /// carries on without it (the server still holds a due check).
@@ -86,7 +87,11 @@ Future<bool> ensureOnlineSelfie(
   if (due.blocked) {
     final why = due.message ?? 'A selfie check is waiting on your phone.';
     onRefusal?.call(why);
-    await showNotice(context, title: 'Selfie check on your phone', message: why);
+    await showNotice(
+      context,
+      title: context.t.drvHomeSelfieOnYourPhone,
+      message: due.message ?? context.t.drvHomeSelfieWaitingOnPhone,
+    );
     return false;
   }
   if (!due.due || due.id == null) return true;
@@ -99,8 +104,8 @@ Future<bool> ensureOnlineSelfie(
     if (context.mounted) {
       await showNotice(
         context,
-        title: 'Time is up',
-        message: "You didn't take the selfie in time, so you stay offline. Tap Go online to try again.",
+        title: context.t.drvHomeTimeIsUp,
+        message: context.t.drvHomeSelfieTimeUpBody,
       );
     }
     return false;
@@ -156,8 +161,8 @@ Future<bool> ensureOnlineSelfie(
     onRefusal?.call("The selfie couldn't be sent.");
     await showErrorNotice(
       context,
-      sent?.error ?? StateError("The selfie couldn't be sent. Try again."),
-      title: "Couldn't send the selfie",
+      sent?.error ?? StateError(context.t.drvHomeSelfieNotSentTryAgain),
+      title: context.t.drvHomeCouldntSendSelfie,
     );
     return false;
   }
@@ -217,6 +222,7 @@ class _OnlineSelfieAskDialogState extends State<OnlineSelfieAskDialog> {
   Widget build(BuildContext context) {
     final t = Theme.of(context);
     final muted = t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant);
+    final l = context.t;
     return PopScope(
       // Back is "Not now".
       canPop: false,
@@ -230,14 +236,14 @@ class _OnlineSelfieAskDialogState extends State<OnlineSelfieAskDialog> {
           widget.due.newPhone ? Icons.phonelink_lock : Icons.verified_user_outlined,
           color: t.colorScheme.primary,
         ),
-        title: const Text('Selfie check'),
+        title: Text(l.drvHomeSelfieCheck),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(onlineSelfiePrompt(widget.due.reason), key: const ValueKey('online-selfie-reason')),
             const SizedBox(height: 12),
-            Text("Live check: follow the arrows, then look straight at the camera. Photos from a file can't be used.", style: muted),
+            Text(l.drvHomeSelfieLiveHint, style: muted),
             const SizedBox(height: 12),
             Row(
               children: [
@@ -245,7 +251,7 @@ class _OnlineSelfieAskDialogState extends State<OnlineSelfieAskDialog> {
                 const SizedBox(width: 6),
                 Expanded(
                   child: Text(
-                    '${answerClock(_left)} left to answer, then you stay offline',
+                    l.drvHomeSelfieTimeLeft(answerClock(_left)),
                     key: const ValueKey('online-selfie-time'),
                     style: muted,
                   ),
@@ -258,12 +264,12 @@ class _OnlineSelfieAskDialogState extends State<OnlineSelfieAskDialog> {
           TextButton(
             key: const ValueKey('online-selfie-later'),
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Not now (stay offline)'),
+            child: Text(l.drvHomeNotNowStayOffline),
           ),
           FilledButton(
             key: const ValueKey('online-selfie-take'),
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Take selfie'),
+            child: Text(l.drvHomeTakeSelfie),
           ),
         ],
       ),
@@ -303,15 +309,15 @@ class _SendingDialogState extends State<_SendingDialog> {
   }
 
   @override
-  Widget build(BuildContext context) => const PopScope(
+  Widget build(BuildContext context) => PopScope(
     canPop: false,
     child: AlertDialog(
-      key: ValueKey('online-selfie-sending'),
+      key: const ValueKey('online-selfie-sending'),
       content: Row(
         children: [
-          SizedBox(width: 28, height: 28, child: CircularProgressIndicator(strokeWidth: 3)),
-          SizedBox(width: 16),
-          Expanded(child: Text('Checking your selfie…')),
+          const SizedBox(width: 28, height: 28, child: CircularProgressIndicator(strokeWidth: 3)),
+          const SizedBox(width: 16),
+          Expanded(child: Text(context.t.drvHomeCheckingSelfie)),
         ],
       ),
     ),
@@ -328,15 +334,16 @@ class OnlineSelfieResultDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = Theme.of(context);
     final cs = t.colorScheme;
+    final l = context.t;
     final (icon, label, fg, bg) = switch (outcome) {
       OnlineSelfieOutcome.match => (
         Icons.check_circle,
-        score == null ? 'It is you' : '${score!.round()}% match',
+        score == null ? l.drvHomeItIsYou : l.drvHomePercentMatch('${score!.round()}'),
         cs.onPrimaryContainer,
         cs.primaryContainer,
       ),
-      OnlineSelfieOutcome.low => (Icons.error_outline, 'Low match', cs.onErrorContainer, cs.errorContainer),
-      OnlineSelfieOutcome.notChecked => (Icons.help_outline, 'Not checked', cs.onSurface, cs.surfaceContainerHighest),
+      OnlineSelfieOutcome.low => (Icons.error_outline, l.drvHomeLowMatch, cs.onErrorContainer, cs.errorContainer),
+      OnlineSelfieOutcome.notChecked => (Icons.help_outline, l.drvHomeNotChecked, cs.onSurface, cs.surfaceContainerHighest),
     };
     return AlertDialog(
       key: ValueKey('online-selfie-result-${outcome.name}'),
@@ -366,7 +373,7 @@ class OnlineSelfieResultDialog extends StatelessWidget {
         FilledButton(
           key: const ValueKey('online-selfie-start'),
           onPressed: () => Navigator.pop(context),
-          child: const Text('Start driving'),
+          child: Text(l.drvHomeStartDriving),
         ),
       ],
     );

@@ -19,6 +19,7 @@ import '../../core/demo/demo_script.dart';
 import '../../widgets/page_style_host.dart';
 import '../store_review/demo_contact.dart' show openDemoCall, openDemoChat, showDemoSos;
 import '../store_review/demo_wallet.dart' show demoWalletProvider;
+import '../../l10n/l10n.dart';
 
 /// While a driver is online with Admin → Demo → mock incoming requests on:
 /// a demo request every 6–14 s, each waiting 30–45 s for an answer (Expo
@@ -66,8 +67,8 @@ class _DemoJobFeedState extends State<DemoJobFeed> {
       builder: (c) => SafeArea(
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           ListTile(
-            title: const Text('Offer your fare'),
-            subtitle: Text('${job.passenger} asked ${formatMoney(job.fare, AppConfig.currency)}. Demo: nothing is sent.'),
+            title: Text(c.t.drvHomeOfferYourFare),
+            subtitle: Text(c.t.drvHomeDemoAskedNothingSent(job.passenger, formatMoney(job.fare, AppConfig.currency))),
           ),
           for (final a in demoCounterAmounts(job.fare))
             ListTile(
@@ -160,6 +161,7 @@ class _DemoJobFeedState extends State<DemoJobFeed> {
     if (job == null || at == null) return const SizedBox.shrink();
     final t = Theme.of(context);
     final left = 1 - DateTime.now().difference(at).inMilliseconds / job.timeout.inMilliseconds;
+    final l = context.t;
     return Card(
       key: const ValueKey('demo-job'),
       color: t.colorScheme.tertiaryContainer,
@@ -182,9 +184,9 @@ class _DemoJobFeedState extends State<DemoJobFeed> {
               ],
             ),
             const SizedBox(height: 4),
-            Text('${job.pickupName} to ${job.dropName}', style: t.textTheme.bodyMedium),
+            Text(l.drvHomePlaceToPlace(job.pickupName, job.dropName), style: t.textTheme.bodyMedium),
             Text(
-              '${job.km.toStringAsFixed(1)} km · ${job.minutes} min · ${job.payment} · ${job.pax} pax · ${job.luggage} bags',
+              l.drvHomeDemoJobFacts(job.km.toStringAsFixed(1), '${job.minutes}', job.payment, '${job.pax}', '${job.luggage}'),
               style: t.textTheme.bodySmall,
             ),
             const SizedBox(height: 8),
@@ -195,8 +197,8 @@ class _DemoJobFeedState extends State<DemoJobFeed> {
                 padding: const EdgeInsets.only(bottom: 8),
                 child: Text(
                   _declined
-                      ? '${job.passenger} declined ${formatMoney(o, AppConfig.currency)} (demo).'
-                      : 'You offered ${formatMoney(o, AppConfig.currency)}. Waiting for ${job.passenger}…',
+                      ? l.drvHomeDemoDeclined(job.passenger, formatMoney(o, AppConfig.currency))
+                      : l.drvHomeDemoOfferedWaiting(formatMoney(o, AppConfig.currency), job.passenger),
                   key: const ValueKey('demo-counter-status'),
                   style: t.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
                 ),
@@ -208,13 +210,13 @@ class _DemoJobFeedState extends State<DemoJobFeed> {
                   key: const ValueKey('demo-job-counter'),
                   onPressed: () => _counter(job),
                   icon: const Icon(Icons.sell_outlined),
-                  label: const Text('Offer a fare'),
+                  label: Text(l.drvHomeOfferAFare),
                 ),
               ),
             Row(
               children: [
                 Expanded(
-                  child: OutlinedButton(onPressed: _dismiss, child: const Text('Decline')),
+                  child: OutlinedButton(onPressed: _dismiss, child: Text(l.drvHomeDecline)),
                 ),
                 const SizedBox(width: 8),
                 Expanded(
@@ -222,7 +224,7 @@ class _DemoJobFeedState extends State<DemoJobFeed> {
                     key: const ValueKey('demo-job-accept'),
                     style: FilledButton.styleFrom(minimumSize: const Size(0, 44)),
                     onPressed: () => _accept(job),
-                    child: const Text('Accept'),
+                    child: Text(l.drvHomeAccept),
                   ),
                 ),
               ],
@@ -304,16 +306,17 @@ class _DemoJobScreenState extends ConsumerState<DemoJobScreen> {
       _JobPhase.onTrip => sim ? alongRoute(_trip, frac(demoJobTripFor)) : j.pickup,
       _JobPhase.atDrop || _JobPhase.done => j.drop,
     };
+    final l = context.t;
     final (title, action, next) = switch (_phase) {
-      _JobPhase.toPickup => ('Heading to ${j.pickupName}', sim ? null : 'Arrived at pickup', _JobPhase.atPickup),
-      _JobPhase.atPickup => ('Waiting for ${j.passenger}', 'Start trip', _JobPhase.onTrip),
-      _JobPhase.onTrip => ('Driving to ${j.dropName}', sim ? null : 'Arrived at destination', _JobPhase.atDrop),
-      _JobPhase.atDrop => ('Arrived at ${j.dropName}', 'Complete trip', _JobPhase.done),
-      _JobPhase.done => ('Trip complete', null, _JobPhase.done),
+      _JobPhase.toPickup => (l.drvHomeHeadingTo(j.pickupName), sim ? null : l.drvHomeArrivedAtPickup, _JobPhase.atPickup),
+      _JobPhase.atPickup => (l.drvHomeWaitingFor(j.passenger), l.drvHomeStartTrip, _JobPhase.onTrip),
+      _JobPhase.onTrip => (l.drvHomeDrivingTo(j.dropName), sim ? null : l.drvHomeArrivedAtDestination, _JobPhase.atDrop),
+      _JobPhase.atDrop => (l.drvHomeArrivedAt(j.dropName), l.drvHomeCompleteTrip, _JobPhase.done),
+      _JobPhase.done => (l.drvHomeTripComplete, null, _JobPhase.done),
     };
     return Scaffold(
       appBar: AppBar(
-        title: const Row(mainAxisSize: MainAxisSize.min, children: [Text('Demo job'), SizedBox(width: 8), DemoChip()]),
+        title: Row(mainAxisSize: MainAxisSize.min, children: [Text(l.drvHomeDemoJob), const SizedBox(width: 8), const DemoChip()]),
       ),
       body: MapSheetLayout(
         map: RideMap(
@@ -351,7 +354,7 @@ class _DemoJobScreenState extends ConsumerState<DemoJobScreen> {
                 '${j.passenger} · ${j.payment} · ${formatMoney(j.fare, AppConfig.currency)}',
                 style: t.textTheme.bodyMedium,
               ),
-              Text('A demo job: there is no passenger and nothing is paid.', style: t.textTheme.bodySmall),
+              Text(l.drvHomeDemoJobNote, style: t.textTheme.bodySmall),
               // The store review account (0333): chat, call and SOS, simulated.
               if (ref.watch(storeReviewProvider) && _phase != _JobPhase.done) ...[
                 const SizedBox(height: 8),
@@ -361,22 +364,22 @@ class _DemoJobScreenState extends ConsumerState<DemoJobScreen> {
                       key: const ValueKey('demo-job-chat'),
                       onPressed: () => openDemoChat(context, peer: DemoPeer.passenger, name: j.passenger),
                       icon: const Icon(Icons.chat_bubble_outline),
-                      label: const Text('Chat'),
+                      label: Text(l.drvHomeChat),
                     ),
                   ),
                   const SizedBox(width: 8),
                   Expanded(
                     child: OutlinedButton.icon(
                       key: const ValueKey('demo-job-call'),
-                      onPressed: () => openDemoCall(context, name: j.passenger, role: 'Passenger'),
+                      onPressed: () => openDemoCall(context, name: j.passenger, role: l.drvHomePassenger),
                       icon: const Icon(Icons.call_outlined),
-                      label: const Text('Call'),
+                      label: Text(l.drvHomeCall),
                     ),
                   ),
                   const SizedBox(width: 8),
                   IconButton.filled(
                     key: const ValueKey('demo-job-sos'),
-                    tooltip: 'SOS · Emergency',
+                    tooltip: l.drvHomeSosEmergency,
                     style: IconButton.styleFrom(backgroundColor: const Color(0xFFE53935), foregroundColor: Colors.white),
                     onPressed: () => showDemoSos(context, ref),
                     icon: const Icon(Icons.sos),
@@ -397,7 +400,7 @@ class _DemoJobScreenState extends ConsumerState<DemoJobScreen> {
                   child: Text(action),
                 ),
               if (_phase == _JobPhase.done)
-                FilledButton(onPressed: () => context.pop(), child: const Text('Back to Drive')),
+                FilledButton(onPressed: () => context.pop(), child: Text(l.drvHomeBackToDrive)),
             ],
           ),
         ),

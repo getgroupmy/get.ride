@@ -24,6 +24,7 @@ import 'package:go_router/go_router.dart';
 import '../family/family_trip_parts.dart' show DriverChildCheck;
 import '../../core/city_to_city.dart';
 import '../../core/navigation_app.dart' show navigationUri;
+import '../../l10n/l10n.dart';
 import '../../data/city_to_city_repository.dart';
 import '../../providers.dart' show currentUserIdProvider, navigationAppProvider;
 import '../../widgets/busy.dart';
@@ -58,10 +59,10 @@ class C2cDriverTripScreen extends ConsumerWidget {
     final b = booking.value;
     final mine = b != null && me != null && b.driverId == me;
     final title = request != null
-        ? 'Trip request'
+        ? context.t.drvCityTripRequest
         : mine && b.status == C2cStatus.completed
-        ? 'Trip done'
-        : 'Your trip';
+        ? context.t.drvCityTripDone
+        : context.t.drvCityYourTrip;
     return Scaffold(
       appBar: AppBar(title: Text(title)),
       body: SafeArea(
@@ -73,11 +74,11 @@ class C2cDriverTripScreen extends ConsumerWidget {
                 value: booking,
                 onRetry: () => ref.invalidate(c2cBookingProvider(bookingId)),
                 data: (b) => b == null || me == null || b.driverId != me
-                    ? const EmptyState(
-                        key: ValueKey('c2c-driver-gone'),
+                    ? EmptyState(
+                        key: const ValueKey('c2c-driver-gone'),
                         icon: Icons.route,
-                        title: 'This request is no longer open',
-                        message: 'Another driver was picked, or the rider cancelled it.',
+                        title: context.t.drvCityGoneTitle,
+                        message: context.t.drvCityGoneBody,
                       )
                     : b.status.withDriver
                     ? _BookedView(booking: b)
@@ -126,7 +127,7 @@ class _Summary extends StatelessWidget {
           Text(c2cTripSize(b.distanceKm, b.durationMin), style: t.textTheme.bodySmall?.copyWith(color: look.mutedOnBox)),
         if (b.note != null) ...[
           const SizedBox(height: 4),
-          Text('Note: ${b.note}', style: t.textTheme.bodySmall?.copyWith(color: look.onBox)),
+          Text(context.t.drvCityNote('${b.note}'), style: t.textTheme.bodySmall?.copyWith(color: look.onBox)),
         ],
       ]),
     );
@@ -152,9 +153,9 @@ class _RequestView extends ConsumerWidget {
     final lock = c2cLockLine(r.eligibility);
     final years = c2cYearsLine(r.eligibility);
     final fareLine = fixed
-        ? 'Fixed fare ${c2cMoney(q!.suggested, b.currency)} on this route.'
+        ? context.t.drvCityFixedFareLine(c2cMoney(q!.suggested, b.currency))
         : q?.low != null && q?.high != null
-        ? 'Offer between ${c2cMoney(q!.low!, b.currency)} and ${c2cMoney(q.high!, b.currency)}.'
+        ? context.t.drvCityOfferBetween(c2cMoney(q!.low!, b.currency), c2cMoney(q.high!, b.currency))
         : null;
     return Column(children: [
       Expanded(
@@ -167,7 +168,7 @@ class _RequestView extends ConsumerWidget {
                 Text(c2cMoney(b.fare, b.currency),
                     key: const ValueKey('c2c-driver-fare'),
                     style: t.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700)),
-                Text("Rider's fare", style: t.textTheme.bodySmall?.copyWith(color: look.muted)),
+                Text(context.t.drvCityRidersFare, style: t.textTheme.bodySmall?.copyWith(color: look.muted)),
               ]),
             ]),
             const SizedBox(height: 10),
@@ -203,7 +204,7 @@ class _RequestView extends ConsumerWidget {
                         style: OutlinedButton.styleFrom(foregroundColor: look.onWarn),
                         onPressed: () => context.push('/drive/permits'),
                         icon: const Icon(Icons.upload_file),
-                        label: const Text('Upload permit'),
+                        label: Text(context.t.drvCityUploadPermit),
                       ),
                     if (!r.eligibility.experienceOk && feed.canSetDrivingSince)
                       OutlinedButton.icon(
@@ -211,7 +212,7 @@ class _RequestView extends ConsumerWidget {
                         style: OutlinedButton.styleFrom(foregroundColor: look.onWarn),
                         onPressed: () => askC2cDrivingSince(context, ref),
                         icon: const Icon(Icons.event),
-                        label: const Text('Add date'),
+                        label: Text(context.t.drvCityAddDate),
                       ),
                   ]),
                 ]),
@@ -221,7 +222,7 @@ class _RequestView extends ConsumerWidget {
                 Text(fareLine, key: const ValueKey('c2c-driver-range'), style: t.textTheme.bodyMedium),
               const SizedBox(height: 4),
               Text(
-                'At ${c2cKeepLine(mine?.price ?? b.fare, r.commissionRate, b.currency)}.',
+                context.t.drvCityAtKeep(c2cKeepLine(mine?.price ?? b.fare, r.commissionRate, b.currency)),
                 key: const ValueKey('c2c-driver-keep'),
                 style: t.textTheme.bodySmall?.copyWith(color: look.muted),
               ),
@@ -231,7 +232,7 @@ class _RequestView extends ConsumerWidget {
                   key: const ValueKey('c2c-driver-sent'),
                   icon: Icons.hourglass_top,
                   title: c2cOfferSentLine(mine.price, b.currency),
-                  line: 'You can leave at ${c2cClock(mine.leaveAt)}.',
+                  line: context.t.drvCityCanLeaveAt(c2cClock(mine.leaveAt)),
                   fill: look.chosen,
                   ink: look.onChosen,
                 ),
@@ -251,7 +252,7 @@ class _RequestView extends ConsumerWidget {
                   child: BusyButton.outlined(
                     key: const ValueKey('c2c-driver-withdraw'),
                     onPressed: () => withdrawC2cOffer(context, ref, mine.id),
-                    child: const Text('Withdraw offer'),
+                    child: Text(context.t.drvCityWithdrawOffer),
                   ),
                 ),
               ),
@@ -262,7 +263,7 @@ class _RequestView extends ConsumerWidget {
                   child: FilledButton(
                     key: const ValueKey('c2c-driver-change'),
                     onPressed: () => makeC2cOffer(context, ref, b, price: mine.price, leaveAt: mine.leaveAt),
-                    child: const Text('Change offer'),
+                    child: Text(context.t.drvCityChangeOffer),
                   ),
                 ),
               ),
@@ -274,7 +275,7 @@ class _RequestView extends ConsumerWidget {
                     child: OutlinedButton(
                       key: const ValueKey('c2c-driver-make-offer'),
                       onPressed: () => makeC2cOffer(context, ref, b),
-                      child: const Text('Make offer'),
+                      child: Text(context.t.drvCityMakeOffer),
                     ),
                   ),
                 ),
@@ -287,7 +288,7 @@ class _RequestView extends ConsumerWidget {
                     key: const ValueKey('c2c-driver-accept'),
                     style: FilledButton.styleFrom(backgroundColor: look.hero, foregroundColor: look.onHero),
                     onPressed: () => acceptC2cFare(context, ref, b),
-                    child: Text('Accept ${c2cMoney(fixed ? c2cOfferStart(b) : b.fare, b.currency)}'),
+                    child: Text(context.t.drvCityAccept(c2cMoney(fixed ? c2cOfferStart(b) : b.fare, b.currency))),
                   ),
                 ),
               ),
@@ -342,7 +343,7 @@ class _C2cOfferSheetState extends State<C2cOfferSheet> {
       child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Text('Your offer', style: t.textTheme.titleLarge),
+          Text(context.t.drvCityYourOffer, style: t.textTheme.titleLarge),
           Text(b.route, style: t.textTheme.bodyMedium?.copyWith(color: look.muted)),
           const SizedBox(height: 14),
           Row(children: [
@@ -350,7 +351,7 @@ class _C2cOfferSheetState extends State<C2cOfferSheet> {
               C2cRoundButton(
                 key: const ValueKey('c2c-offer-down'),
                 icon: Icons.remove,
-                tooltip: 'Lower by ${c2cMoney(5, b.currency)}',
+                tooltip: context.t.drvCityLowerBy(c2cMoney(5, b.currency)),
                 onPressed: q.low == null || _price > q.low! ? () => setState(() => _price = c2cStepFare(_price, -1, q)) : null,
               ),
             Expanded(
@@ -363,7 +364,7 @@ class _C2cOfferSheetState extends State<C2cOfferSheet> {
               C2cRoundButton(
                 key: const ValueKey('c2c-offer-up'),
                 icon: Icons.add,
-                tooltip: 'Raise by ${c2cMoney(5, b.currency)}',
+                tooltip: context.t.drvCityRaiseBy(c2cMoney(5, b.currency)),
                 filled: true,
                 onPressed: q.high == null || _price < q.high! ? () => setState(() => _price = c2cStepFare(_price, 1, q)) : null,
               ),
@@ -371,8 +372,8 @@ class _C2cOfferSheetState extends State<C2cOfferSheet> {
           const SizedBox(height: 4),
           Text(
             fixed
-                ? 'This route has a fixed fare.'
-                : "${c2cOfferDiff(_price, b.fare, b.currency)} on the rider's ${c2cMoney(b.fare, b.currency)}",
+                ? context.t.drvCityFixedFareRoute
+                : context.t.drvCityDiffOnRiders(c2cOfferDiff(_price, b.fare, b.currency), c2cMoney(b.fare, b.currency)),
             textAlign: TextAlign.center,
             style: t.textTheme.bodySmall?.copyWith(color: look.muted),
           ),
@@ -381,7 +382,7 @@ class _C2cOfferSheetState extends State<C2cOfferSheet> {
             Text(problem, textAlign: TextAlign.center, style: t.textTheme.bodySmall?.copyWith(color: look.drop)),
           ],
           const SizedBox(height: 16),
-          Text('When can you leave?', style: t.textTheme.titleSmall),
+          Text(context.t.drvCityWhenLeave, style: t.textTheme.titleSmall),
           const SizedBox(height: 6),
           Wrap(spacing: 8, runSpacing: 8, children: [
             for (final x in _times)
@@ -394,7 +395,7 @@ class _C2cOfferSheetState extends State<C2cOfferSheet> {
           ]),
           const SizedBox(height: 4),
           Text(
-            b.flexible ? 'The rider is fine with 30 minutes either side.' : 'The rider needs this exact time.',
+            b.flexible ? context.t.drvCityFlexible : context.t.drvCityExactTime,
             style: t.textTheme.bodySmall?.copyWith(color: look.muted),
           ),
           const SizedBox(height: 18),
@@ -403,7 +404,7 @@ class _C2cOfferSheetState extends State<C2cOfferSheet> {
             child: FilledButton(
               key: const ValueKey('c2c-offer-send'),
               onPressed: problem != null ? null : () => Navigator.pop<C2cOfferPick>(context, (price: _price, leaveAt: _leave)),
-              child: Text('Send offer ${c2cMoney(_price, b.currency)}'),
+              child: Text(context.t.drvCitySendOffer(c2cMoney(_price, b.currency))),
             ),
           ),
         ]),
@@ -423,7 +424,7 @@ Future<void> askC2cDrivingSince(BuildContext context, WidgetRef ref) async {
   try {
     await ref.read(cityToCityRepositoryProvider).setDrivingSince(since);
     ref.invalidate(c2cDriverFeedProvider);
-    if (context.mounted) showInfo(context, 'Saved. Routes that need more years of driving open as you reach them.');
+    if (context.mounted) showInfo(context, context.t.drvCityDrivingSinceSaved);
   } catch (e) {
     if (context.mounted) showError(context, e);
   }
@@ -443,26 +444,26 @@ class _DrivingSinceDialogState extends State<_DrivingSinceDialog> {
   Widget build(BuildContext context) {
     final today = DateUtils.dateOnly(DateTime.now());
     return AlertDialog(
-      title: const Text('When did you start driving?'),
+      title: Text(context.t.drvCityDrivingSinceTitle),
       content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        const Text('The date your driving licence was first issued. You can set it once; support can change it.'),
+        Text(context.t.drvCityDrivingSinceBody),
         const SizedBox(height: 12),
         DateBoxesField(
           key: const ValueKey('c2c-driving-since'),
-          label: 'Licence first issued',
+          label: context.t.drvCityLicenceIssued,
           firstDate: DateTime(1930),
           lastDate: today,
-          afterLastText: "The date can't be in the future",
+          afterLastText: context.t.drvCityDateNotFuture,
           isRequired: true,
           onChanged: (d) => setState(() => _date = d),
         ),
       ]),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(context), child: const Text('Not now')),
+        TextButton(onPressed: () => Navigator.pop(context), child: Text(context.t.drvCityNotNow)),
         FilledButton(
           key: const ValueKey('c2c-driving-since-save'),
           onPressed: _date == null || _date!.isAfter(today) ? null : () => Navigator.pop(context, _date),
-          child: const Text('Save'),
+          child: Text(context.t.drvCitySave),
         ),
       ],
     );
@@ -480,7 +481,7 @@ class _BookedView extends ConsumerWidget {
       final c = await ref.read(cityToCityRepositoryProvider).contact(booking.id);
       final phone = c?.phone;
       if (!context.mounted) return;
-      if (phone == null) return showInfo(context, "The rider's phone number isn't available.");
+      if (phone == null) return showInfo(context, context.t.drvCityNoPhone);
       await ref.read(c2cLauncherProvider)(Uri(scheme: scheme, path: phone));
     } catch (e) {
       if (context.mounted) showError(context, e);
@@ -496,16 +497,16 @@ class _BookedView extends ConsumerWidget {
         id: 'driver.city-to-city-complete',
         context: context,
         builder: (c) => AlertDialog(
-          title: const Text('Complete this trip?'),
+          title: Text(c.t.drvCityCompleteTitle),
           content: Text(booking.payment == C2cPayment.cash
-              ? 'Collect ${c2cMoney(booking.price, booking.currency)} in cash from the rider first.'
-              : 'The rider is at the drop-off.'),
+              ? c.t.drvCityCollectCash(c2cMoney(booking.price, booking.currency))
+              : c.t.drvCityAtDropOff),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Not yet')),
+            TextButton(onPressed: () => Navigator.pop(c, false), child: Text(c.t.drvCityNotYet)),
             FilledButton(
               key: const ValueKey('c2c-driver-complete-confirm'),
               onPressed: () => Navigator.pop(c, true),
-              child: const Text('Complete trip'),
+              child: Text(c.t.drvCityCompleteTrip),
             ),
           ],
         ),
@@ -526,8 +527,8 @@ class _BookedView extends ConsumerWidget {
       _refresh(ref, booking.id);
       if (context.mounted) {
         showInfo(context, v > 0
-            ? 'Marked collected: ${c2cMoney(v, booking.currency)} is charged to your GET.credit, as you hold it in cash.'
-            : 'Nothing left to collect: the rider has already paid it.');
+            ? context.t.drvCityMarkedCollected(c2cMoney(v, booking.currency))
+            : context.t.drvCityNothingToCollect);
       }
     } catch (e) {
       if (context.mounted) showError(context, e);
@@ -542,8 +543,8 @@ class _BookedView extends ConsumerWidget {
       context: context,
       builder: (_) => _GiveUpDialog(
         feeLine: fee > 0
-            ? 'You pay ${c2cMoney(fee, booking.currency)} from your GET wallet for giving it up now.'
-            : 'There is no fee.',
+            ? context.t.drvCityGiveUpFee(c2cMoney(fee, booking.currency))
+            : context.t.drvCityNoFee,
       ),
     );
     if (why == null || !context.mounted) return;
@@ -553,7 +554,7 @@ class _BookedView extends ConsumerWidget {
       if (!context.mounted) return;
       final nav = Navigator.of(context);
       await nav.maybePop();
-      if (nav.mounted) showInfo(nav.context, 'Trip given up. The rider can pick another driver.');
+      if (nav.mounted) showInfo(nav.context, nav.context.t.drvCityGivenUp);
     } catch (e) {
       if (context.mounted) showError(context, e);
     }
@@ -570,9 +571,9 @@ class _BookedView extends ConsumerWidget {
     final giveUp = c2cRegionRuleFor(rules, b.pickupPlace);
     final collect = c2cCollectLine(b);
     final (title, icon) = switch (b.status) {
-      C2cStatus.driverArriving => ('On your way to the pickup', Icons.directions_car),
-      C2cStatus.onTrip => ('Rider on board', Icons.route),
-      _ => ('Booked', Icons.check_circle),
+      C2cStatus.driverArriving => (context.t.drvCityOnWay, Icons.directions_car),
+      C2cStatus.onTrip => (context.t.drvCityRiderOnBoard, Icons.route),
+      _ => (context.t.drvCityBookedStatus, Icons.check_circle),
     };
     final goTo = b.status == C2cStatus.onTrip
         ? (b.dropLat, b.dropLng)
@@ -586,7 +587,7 @@ class _BookedView extends ConsumerWidget {
               key: const ValueKey('c2c-driver-banner'),
               icon: icon,
               title: title,
-              line: 'Booking ${b.ref} · whole car · ${c2cKeepLine(b.price, b.commissionRate, b.currency)}',
+              line: context.t.drvCityBannerLine(b.ref, c2cKeepLine(b.price, b.commissionRate, b.currency)),
               fill: look.good,
               ink: look.onGood,
             ),
@@ -597,7 +598,7 @@ class _BookedView extends ConsumerWidget {
               icon: Icons.trip_origin,
               color: look.accent,
               text: b.pickupLine,
-              sub: 'Pickup at the address',
+              sub: context.t.drvCityPickupAtAddress,
               style: t.textTheme.titleSmall,
             ),
             C2cIconLine(
@@ -615,7 +616,7 @@ class _BookedView extends ConsumerWidget {
             ),
             if (b.note != null) ...[
               const SizedBox(height: 4),
-              Text('Note: ${b.note}', style: t.textTheme.bodySmall),
+              Text(context.t.drvCityNote('${b.note}'), style: t.textTheme.bodySmall),
             ],
             if (collect != null) ...[
               const SizedBox(height: 10),
@@ -630,7 +631,7 @@ class _BookedView extends ConsumerWidget {
                     key: const ValueKey('c2c-driver-collected'),
                     style: TextButton.styleFrom(foregroundColor: look.onWarn),
                     onPressed: () => _collected(context, ref),
-                    child: const Text('Collected'),
+                    child: Text(context.t.drvCityCollected),
                   ),
                 ]),
               ),
@@ -644,25 +645,25 @@ class _BookedView extends ConsumerWidget {
                   key: const ValueKey('c2c-driver-navigate'),
                   onPressed: () => _navigate(ref, goTo.$1!, goTo.$2!),
                   icon: const Icon(Icons.navigation_outlined),
-                  label: Text(b.status == C2cStatus.onTrip ? 'Navigate to drop-off' : 'Navigate to pickup'),
+                  label: Text(b.status == C2cStatus.onTrip ? context.t.drvCityNavigateDrop : context.t.drvCityNavigatePickup),
                 ),
               OutlinedButton.icon(
                 key: const ValueKey('c2c-driver-call'),
                 onPressed: () => _contact(context, ref, 'tel'),
                 icon: const Icon(Icons.call),
-                label: const Text('Call'),
+                label: Text(context.t.drvCityCall),
               ),
               OutlinedButton.icon(
                 key: const ValueKey('c2c-driver-chat'),
                 onPressed: () => openC2cChat(context, b.id, driver: true),
                 icon: const Icon(Icons.chat),
-                label: const Text('Chat'),
+                label: Text(context.t.drvCityChat),
               ),
             ]),
             if (c2cDriverCanCancel(b, now)) ...[
               const SizedBox(height: 16),
-              Text("Can't make it?", style: t.textTheme.titleSmall),
-              Text('Give the trip up before the time to leave. It goes back to drivers in the area.',
+              Text(context.t.drvCityCantMakeIt, style: t.textTheme.titleSmall),
+              Text(context.t.drvCityGiveUpHint,
                   style: t.textTheme.bodySmall?.copyWith(color: look.muted)),
               const SizedBox(height: 2),
               Text(c2cGiveUpLine(giveUp, b.currency),
@@ -673,7 +674,7 @@ class _BookedView extends ConsumerWidget {
                   key: const ValueKey('c2c-driver-give-up'),
                   style: TextButton.styleFrom(foregroundColor: look.drop),
                   onPressed: () => _giveUp(context, ref, giveUp),
-                  child: const Text('Give up trip'),
+                  child: Text(context.t.drvCityGiveUpTrip),
                 ),
               ),
             ],
@@ -723,12 +724,11 @@ class _GiveUpDialogState extends State<_GiveUpDialog> {
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     return AlertDialog(
-      title: const Text('Give up this trip?'),
+      title: Text(context.t.drvCityGiveUpTitle),
       content: SingleChildScrollView(
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           Text(
-            'The request goes back to drivers in the area so the rider can pick another, and the rider is told. '
-            '${widget.feeLine}',
+            context.t.drvCityGiveUpBody(widget.feeLine),
             key: const ValueKey('c2c-driver-cancel-fee'),
           ),
           const SizedBox(height: 10),
@@ -736,17 +736,17 @@ class _GiveUpDialogState extends State<_GiveUpDialog> {
             key: const ValueKey('c2c-driver-cancel-reason'),
             controller: _reason,
             maxLength: 300,
-            decoration: const InputDecoration(labelText: 'Why? (optional)'),
+            decoration: InputDecoration(labelText: context.t.drvCityWhyOptional),
           ),
         ]),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(context), child: const Text('Keep trip')),
+        TextButton(onPressed: () => Navigator.pop(context), child: Text(context.t.drvCityKeepTrip)),
         FilledButton(
           key: const ValueKey('c2c-driver-cancel-confirm'),
           style: FilledButton.styleFrom(backgroundColor: cs.error, foregroundColor: cs.onError),
           onPressed: () => Navigator.pop(context, _reason.text.trim()),
-          child: const Text('Give up trip'),
+          child: Text(context.t.drvCityGiveUpTrip),
         ),
       ],
     );
@@ -773,16 +773,19 @@ class _DoneView extends StatelessWidget {
         C2cBanner(
           key: const ValueKey('c2c-driver-done'),
           icon: done ? Icons.check_circle : Icons.cancel,
-          title: done ? 'Trip completed' : c2cDriverTag(b.status),
+          title: done ? context.t.drvCityTripCompleted : c2cDriverTag(b.status),
           line: done
               ? [
-                  'Booking ${b.ref} · ${c2cMoney(b.price, b.currency)} '
-                      '${b.payment == C2cPayment.cash ? 'in cash' : 'in the app'}',
+                  b.payment == C2cPayment.cash
+                      ? context.t.drvCityDoneCash(b.ref, c2cMoney(b.price, b.currency))
+                      : context.t.drvCityDoneApp(b.ref, c2cMoney(b.price, b.currency)),
                   if (commission != null && commission > 0)
-                    'Commission ${c2cMoney(commission, b.currency)}, you keep '
-                        '${c2cMoney(c2cRound2(b.price - commission), b.currency)}',
+                    context.t.drvCityDoneCommission(
+                      c2cMoney(commission, b.currency),
+                      c2cMoney(c2cRound2(b.price - commission), b.currency),
+                    ),
                 ].join('. ')
-              : 'Booking ${b.ref}',
+              : context.t.drvCityBookingRef(b.ref),
           fill: done ? look.good : look.box,
           ink: done ? look.onGood : look.onBox,
         ),
@@ -791,7 +794,7 @@ class _DoneView extends StatelessWidget {
         if (stars != null) ...[
           const SizedBox(height: 12),
           Row(children: [
-            Text('The rider rated you', style: t.textTheme.titleSmall),
+            Text(context.t.drvCityRiderRated, style: t.textTheme.titleSmall),
             const SizedBox(width: 8),
             for (var i = 1; i <= 5; i++) Icon(i <= stars ? Icons.star : Icons.star_border, size: 20, color: look.star),
           ]),

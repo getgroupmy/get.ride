@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/ride_rating.dart';
 import '../../data/ride_rating_repository.dart';
+import '../../l10n/l10n.dart';
 import '../../widgets/back_or_go_button.dart';
 import '../../widgets/common.dart';
 
@@ -21,11 +22,11 @@ class DriverRatingsScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         leading: const BackOrGoButton(fallback: '/drive/earnings'),
-        title: const Text('My ratings'),
+        title: Text(context.t.drvMoneyMyRatings),
       ),
       body: AsyncView<DriverTagTotals>(
         value: totals,
-        errorTitle: "Couldn't load your ratings",
+        errorTitle: context.t.drvMoneyRatingsLoadError,
         onRetry: () => ref.invalidate(myDriverTagTotalsProvider(driverRatingsDays)),
         data: (d) => _Body(d),
       ),
@@ -44,6 +45,7 @@ class _Body extends StatelessWidget {
     final good = dark ? const Color(0xFF5FD3A5) : const Color(0xFF0B7A55);
     final low = dark ? const Color(0xFFF2A86B) : const Color(0xFF9A4A00);
     final muted = mutedTextColor(t);
+    final l = context.t;
     return ListView(
       key: const ValueKey('driver-ratings'),
       padding: const EdgeInsets.all(16),
@@ -66,7 +68,9 @@ class _Body extends StatelessWidget {
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         if (d.rating != null) _Stars(d.rating!),
                         Text(
-                          'From ${d.rated} rated trip${d.rated == 1 ? '' : 's'} · last ${d.days} days',
+                          d.rated == 1
+                              ? l.drvMoneyRatedFromOne('${d.rated}', '${d.days}')
+                              : l.drvMoneyRatedFromMany('${d.rated}', '${d.days}'),
                           key: const ValueKey('driver-ratings-rated'),
                           style: t.textTheme.bodySmall?.copyWith(color: muted),
                         ),
@@ -78,25 +82,25 @@ class _Body extends StatelessWidget {
               const SizedBox(height: 14),
               _TagCard(
                 key: const ValueKey('driver-ratings-liked'),
-                title: 'What riders liked',
+                title: l.drvMoneyRidersLiked,
                 rows: d.liked,
                 color: good,
-                empty: 'No tags yet.',
+                empty: l.drvMoneyNoTagsYet,
               ),
               const SizedBox(height: 14),
               _TagCard(
                 key: const ValueKey('driver-ratings-work-on'),
-                title: 'To work on',
+                title: l.drvMoneyToWorkOn,
                 rows: d.toWorkOn,
                 color: low,
-                empty: 'Nothing here. Keep it up.',
+                empty: l.drvMoneyNothingToWorkOn,
               ),
               const SizedBox(height: 14),
               Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Icon(Icons.lock_outline, size: 16, color: muted),
                 const SizedBox(width: 6),
                 Expanded(
-                  child: Text('Totals only. Riders and trips behind them are never shown.',
+                  child: Text(l.drvMoneyTotalsOnly,
                       style: t.textTheme.bodySmall?.copyWith(color: muted)),
                 ),
               ]),

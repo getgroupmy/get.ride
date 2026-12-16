@@ -25,6 +25,7 @@ import '../../data/live_tables.dart';
 import '../../data/partner_doc_check.dart' show serviceReadinessProvider;
 import '../../data/partner_onboarding_repository.dart';
 import '../../data/vehicle_onboarding_repository.dart';
+import '../../l10n/l10n.dart';
 import '../../providers.dart';
 import '../../widgets/busy.dart';
 import '../../widgets/common.dart';
@@ -355,20 +356,19 @@ class _PartnerOnboardingScreenState extends ConsumerState<PartnerOnboardingScree
   Widget _identityStep(OnboardingState s) {
     final verified = '${s.profile?['id_verified'] ?? ''}' == 'Verified';
     return _section(
-      title: 'Verify your identity',
-      subtitle: 'Before you register, confirm who you are with your ID and a quick selfie. '
-          'It takes a minute, and you will not be asked for your ID again later.',
+      title: context.t.drvRegVerifyIdentity,
+      subtitle: context.t.drvRegVerifyIdentitySub,
       children: [
         if (verified) ...[
-          const RegNotice(
-            key: ValueKey('identity-verified'),
+          RegNotice(
+            key: const ValueKey('identity-verified'),
             icon: Icons.verified_user,
             tone: NoticeTone.done,
-            children: [Text('Your identity is verified.')],
+            children: [Text(context.t.drvRegIdentityVerified)],
           ),
           const SizedBox(height: 12),
         ],
-        _continue(_verifyIdentity, label: verified ? 'Continue' : 'Verify my identity'),
+        _continue(_verifyIdentity, label: verified ? context.t.drvRegContinue : context.t.drvRegVerifyMyIdentity),
       ],
     );
   }
@@ -406,17 +406,17 @@ class _PartnerOnboardingScreenState extends ConsumerState<PartnerOnboardingScree
 
   Future<void> _saveArea() async {
     if (!_area.complete) {
-      return showNotice(context, message: 'Please select at least one country, state and city you will serve.');
+      return showNotice(context, message: context.t.drvRegSelectArea);
     }
     await save((s) async => s.copyWith(partner: await _repo.patchPartner(s, _area.toRow())));
   }
 
   Future<void> _saveTypes() async {
-    if (_types.isEmpty) return showNotice(context, message: 'Please select at least one Partner Service type.');
+    if (_types.isEmpty) return showNotice(context, message: context.t.drvRegSelectServiceType);
     final unavailable =
         _types.where((t) => !EffectiveTypeRules.of(t, typeValues).availableIn(ServiceArea.fromRow(_s!.partner))).toList();
     if (unavailable.isNotEmpty) {
-      return showNotice(context, message: '${unavailable.join(', ')} is not offered in your service area.');
+      return showNotice(context, message: context.t.drvRegNotOfferedInArea(unavailable.join(', ')));
     }
     // Citizens-only pick: if the partner's ID does not prove citizenship, send
     // them through the identity gate to verify a citizen ID (updating their
@@ -447,7 +447,7 @@ class _PartnerOnboardingScreenState extends ConsumerState<PartnerOnboardingScree
 
   Future<void> _vehicleDocsDone() async {
     if (!_vehicleDocsComplete) {
-      return showNotice(context, message: 'Please upload every compulsory vehicle document first.');
+      return showNotice(context, message: context.t.drvRegUploadVehicleDocsFirst);
     }
     await save((s) async => s.copyWith(partner: await _repo.patchPartner(s, withRegistrationStep(s.partner, regStepVehicleDocs))));
   }
@@ -457,7 +457,7 @@ class _PartnerOnboardingScreenState extends ConsumerState<PartnerOnboardingScree
   /// permit) is said in its own modal, with the way to the step that fixes it.
   Future<void> _submit() async {
     if (!_docsComplete) {
-      return showNotice(context, message: 'Please upload every compulsory document before submitting.');
+      return showNotice(context, message: context.t.drvRegUploadDocsBeforeSubmit);
     }
     List<RuleProblem> refused = const [];
     await save((s) async {
@@ -544,9 +544,9 @@ class _PartnerOnboardingScreenState extends ConsumerState<PartnerOnboardingScree
     } else if (_loadError != null) {
       body = EmptyState(
         icon: Icons.cloud_off,
-        title: 'Could not load your partner profile',
+        title: context.t.drvRegCouldNotLoad,
         message: errorText(_loadError!),
-        action: BusyButton.filled(onPressed: _load, child: const Text('Try again')),
+        action: BusyButton.filled(onPressed: _load, child: Text(context.t.drvRegTryAgain)),
       );
     } else if (s == null) {
       // Said in words, and after 10 s a way to try again.
@@ -556,7 +556,7 @@ class _PartnerOnboardingScreenState extends ConsumerState<PartnerOnboardingScree
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
             Text(
-              'Loading your application…',
+              context.t.drvRegLoadingApplication,
               key: const ValueKey('onboarding-loading'),
               textAlign: TextAlign.center,
               style: TextStyle(color: mutedTextColor(Theme.of(context))),
@@ -564,11 +564,11 @@ class _PartnerOnboardingScreenState extends ConsumerState<PartnerOnboardingScree
             if (_slow) ...[
               const SizedBox(height: 8),
               Text(
-                'This is taking longer than usual.',
+                context.t.drvRegTakingLonger,
                 textAlign: TextAlign.center,
                 style: TextStyle(color: mutedTextColor(Theme.of(context))),
               ),
-              TextButton(key: const ValueKey('onboarding-retry'), onPressed: _load, child: const Text('Retry')),
+              TextButton(key: const ValueKey('onboarding-retry'), onPressed: _load, child: Text(context.t.drvRegRetry)),
             ],
           ]),
         ),
@@ -591,7 +591,7 @@ class _PartnerOnboardingScreenState extends ConsumerState<PartnerOnboardingScree
     return Scaffold(
       appBar: AppBar(
         leading: sideMenuLeading(context),
-        title: Text(s != null && _reached(s) == OnboardingStep.done ? 'Partner application' : 'Become a partner'),
+        title: Text(s != null && _reached(s) == OnboardingStep.done ? context.t.drvRegPartnerApplication : context.t.drvRegBecomePartner),
       ),
       body: body,
     );
@@ -603,8 +603,8 @@ class _PartnerOnboardingScreenState extends ConsumerState<PartnerOnboardingScree
     final reachedIndex = reached == OnboardingStep.done ? steps.length : steps.indexOf(reached).clamp(0, steps.length);
     final showingIndex = steps.indexOf(showing);
     final label = reached == OnboardingStep.done
-        ? 'All steps complete'
-        : 'Step ${(showingIndex < 0 ? reachedIndex : showingIndex) + 1} of ${steps.length} · ${showing.label}';
+        ? context.t.drvRegAllStepsComplete
+        : context.t.drvRegStepOf('${(showingIndex < 0 ? reachedIndex : showingIndex) + 1}', '${steps.length}', showing.label);
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Text(label, key: const ValueKey('onboarding-progress'), style: t.textTheme.labelLarge),
       const SizedBox(height: 8),
@@ -623,7 +623,7 @@ class _PartnerOnboardingScreenState extends ConsumerState<PartnerOnboardingScree
             Semantics(
               container: true,
               button: true,
-              label: '${step.label}, ${i < reachedIndex ? 'done' : 'current step'}',
+              label: i < reachedIndex ? context.t.drvRegStepDoneSemantics(step.label) : context.t.drvRegStepCurrentSemantics(step.label),
               excludeSemantics: true,
               onTap: !_busy ? () => setState(() => _viewing = step == reached ? null : step) : null,
               child: ChoiceChip(
@@ -633,7 +633,7 @@ class _PartnerOnboardingScreenState extends ConsumerState<PartnerOnboardingScree
               // tick (the chip's own checkmark put one on the current step).
               showCheckmark: false,
               label: Text(step.label),
-              tooltip: i < reachedIndex ? 'Done: open to review' : 'Current step',
+              tooltip: i < reachedIndex ? context.t.drvRegDoneOpenToReview : context.t.drvRegCurrentStep,
               selected: step == showing,
               onSelected: !_busy ? (_) => setState(() => _viewing = step == reached ? null : step) : null,
             ),
@@ -648,26 +648,24 @@ class _PartnerOnboardingScreenState extends ConsumerState<PartnerOnboardingScree
         OnboardingStep.identity => _identityStep(s),
         OnboardingStep.avatar => _avatarStep(s),
         OnboardingStep.serviceArea => _section(
-            title: 'Where will you work?',
-            subtitle: 'Choose every country, state and city you will take jobs in. Your service area decides which '
-                'services you can join on the next screen.',
+            title: context.t.drvRegWhereWork,
+            subtitle: context.t.drvRegWhereWorkSub,
             children: [
               if (_areaFromLocation)
-                const RegNotice(
-                  key: ValueKey('area-from-location'),
+                RegNotice(
+                  key: const ValueKey('area-from-location'),
                   icon: Icons.my_location,
                   tone: NoticeTone.done,
-                  children: [Text('Filled in from your current location. Change it if you will work somewhere else.')],
+                  children: [Text(context.t.drvRegAreaFromLocation)],
                 ),
               ServiceAreaField(value: _area, options: _geo, enabled: !_busy, onChanged: (a) => setState(() => _area = a)),
               const SizedBox(height: 16),
-              _continue(_saveArea, label: 'Continue'),
+              _continue(_saveArea, label: context.t.drvRegContinue),
             ],
           ),
         OnboardingStep.partnerType => _section(
-            title: 'Choose your Partner Service type',
-            subtitle: 'Offered in ${_areaText(ServiceArea.fromRow(s.partner))}. Pick every service you will offer. '
-                'Services marked Vehicle service add the vehicle steps.',
+            title: context.t.drvRegChooseServiceType,
+            subtitle: context.t.drvRegChooseServiceTypeSub(_areaText(ServiceArea.fromRow(s.partner))),
             children: [
               // Nothing offered where they chose: say so, and the way back,
               // rather than a Continue that can only refuse.
@@ -680,18 +678,18 @@ class _PartnerOnboardingScreenState extends ConsumerState<PartnerOnboardingScree
                       Icon(Icons.explore_off_outlined, size: 40, color: Theme.of(context).colorScheme.onSurfaceVariant),
                       const SizedBox(height: 8),
                       Text(
-                        'No services offered in ${_areaText(ServiceArea.fromRow(s.partner))} yet',
+                        context.t.drvRegNoServicesIn(_areaText(ServiceArea.fromRow(s.partner))),
                         textAlign: TextAlign.center,
                         style: Theme.of(context).textTheme.titleMedium,
                       ),
                       const SizedBox(height: 4),
-                      const Text('Pick another area to see what you can drive for there.', textAlign: TextAlign.center),
+                      Text(context.t.drvRegPickAnotherArea, textAlign: TextAlign.center),
                       const SizedBox(height: 12),
                       FilledButton(
                         key: const ValueKey('partner-type-change-area'),
                         style: FilledButton.styleFrom(minimumSize: const Size(0, 44)),
                         onPressed: _busy ? null : () => goTo(OnboardingStep.serviceArea),
-                        child: const Text('Change area'),
+                        child: Text(context.t.drvRegChangeArea),
                       ),
                     ]),
                   ),
@@ -710,7 +708,7 @@ class _PartnerOnboardingScreenState extends ConsumerState<PartnerOnboardingScree
                 onChanged: (v) => setState(() => _types = v),
               ),
               const SizedBox(height: 16),
-              _continue(_saveTypes, label: 'Continue'),
+              _continue(_saveTypes, label: context.t.drvRegContinue),
               ],
             ],
           ),
@@ -733,7 +731,7 @@ class _PartnerOnboardingScreenState extends ConsumerState<PartnerOnboardingScree
     final names = [...a.cities.map(areaLabel)];
     if (names.isEmpty) names.addAll(a.states.map(areaLabel));
     if (names.isEmpty) names.addAll(a.countries);
-    return names.isEmpty ? 'your area' : names.join(', ');
+    return names.isEmpty ? context.t.drvRegYourArea : names.join(', ');
   }
 
   Widget _section({required String title, required String subtitle, required List<Widget> children}) {
@@ -747,8 +745,8 @@ class _PartnerOnboardingScreenState extends ConsumerState<PartnerOnboardingScree
     ]);
   }
 
-  Widget _continue(BusyAction onPressed, {String label = 'Save and continue'}) =>
-      BusyButton.filled(onPressed: _busy ? null : onPressed, child: Text(label));
+  Widget _continue(BusyAction onPressed, {String? label}) =>
+      BusyButton.filled(onPressed: _busy ? null : onPressed, child: Text(label ?? context.t.drvRegSaveAndContinue));
 
   /// The vehicle permits GET.ride provides (never the driver), read-only, so
   /// the Documents page lists the same admin-provided permits the review
@@ -765,12 +763,11 @@ class _PartnerOnboardingScreenState extends ConsumerState<PartnerOnboardingScree
           Row(children: [
             Icon(Icons.verified_user_outlined, color: t.colorScheme.primary),
             const SizedBox(width: 8),
-            Expanded(child: Text('Permits GET.ride provides', style: t.textTheme.titleSmall)),
+            Expanded(child: Text(context.t.drvRegPermitsGetRideProvides, style: t.textTheme.titleSmall)),
           ]),
           const SizedBox(height: 4),
           Text(
-            'You never upload these — GET.ride uploads them for your vehicle. '
-            'They show here so you can see what each service is waiting for.',
+            context.t.drvRegProvidedPermitsNote,
             style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
           ),
           for (final p in permits)
@@ -781,10 +778,10 @@ class _PartnerOnboardingScreenState extends ConsumerState<PartnerOnboardingScree
                 p.waiting ? Icons.hourglass_top : Icons.check_circle_outline,
                 color: p.waiting ? t.colorScheme.tertiary : t.colorScheme.primary,
               ),
-              title: Text('${p.name} for ${p.service}'),
+              title: Text(context.t.drvRegPermitForService(p.name, p.service)),
               subtitle: Text(p.waiting
-                  ? 'GET.ride uploads it for your vehicle after approval. ${p.service} turns on once it is in.'
-                  : 'On file — uploaded by GET.ride.'),
+                  ? context.t.drvRegProvidedPermitWaiting(p.service)
+                  : context.t.drvRegProvidedPermitOnFile),
             ),
         ]),
       ),
@@ -808,12 +805,11 @@ class _PartnerOnboardingScreenState extends ConsumerState<PartnerOnboardingScree
           Row(children: [
             Icon(Icons.checklist_rtl, color: t.colorScheme.primary),
             const SizedBox(width: 8),
-            Expanded(child: Text('Your services', style: t.textTheme.titleSmall)),
+            Expanded(child: Text(context.t.drvRegYourServices, style: t.textTheme.titleSmall)),
           ]),
           const SizedBox(height: 4),
           Text(
-            'Each service turns on by itself once its own documents are approved — the others keep waiting, '
-            'they don’t hold it up.',
+            context.t.drvRegServicesReadinessNote,
             style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
           ),
           for (final r in readiness)
@@ -826,8 +822,8 @@ class _PartnerOnboardingScreenState extends ConsumerState<PartnerOnboardingScree
               ),
               title: Text(r.type),
               subtitle: Text(r.ready
-                  ? 'Ready — its documents are approved.'
-                  : 'Waiting on your documents:\n${summarizeDocIssues(r.blocking)}'),
+                  ? context.t.drvRegServiceReady
+                  : context.t.drvRegWaitingOnDocs(summarizeDocIssues(r.blocking))),
               isThreeLine: !r.ready && r.blocking.length > 1,
             ),
         ]),
@@ -841,10 +837,8 @@ class _PartnerOnboardingScreenState extends ConsumerState<PartnerOnboardingScree
         .firstWhere((v) => v.isNotEmpty, orElse: () => '');
     final needsLive = url.isNotEmpty && _onPhone && s.partner['selfie_liveness'] != 'passed';
     return _section(
-      title: 'Add a profile photo',
-      subtitle: needsLive
-          ? 'Partners need a live selfie: the photo is taken after two moves, when you look straight at the camera. Riders see it before pickup.'
-          : 'Partners need a clear photo of their face. Riders see it before pickup.',
+      title: context.t.drvRegAddProfilePhoto,
+      subtitle: needsLive ? context.t.drvRegLiveSelfieNeeded : context.t.drvRegClearPhotoNeeded,
       children: [
         Center(
           child: NetAvatar(url: url, radius: 56, fallback: const Icon(Icons.person, size: 56)),
@@ -853,11 +847,11 @@ class _PartnerOnboardingScreenState extends ConsumerState<PartnerOnboardingScree
         BusyButton.filled(
           onPressed: _busy ? null : _pickAvatar,
           icon: const Icon(Icons.photo_camera_outlined),
-          child: Text(url.isEmpty ? 'Take a selfie' : 'Take a new selfie'),
+          child: Text(url.isEmpty ? context.t.drvRegTakeSelfie : context.t.drvRegTakeNewSelfie),
         ),
         if (url.isNotEmpty && !needsLive && _viewing == OnboardingStep.avatar) ...[
           const SizedBox(height: 8),
-          OutlinedButton(onPressed: () => setState(() => _viewing = null), child: const Text('Keep this photo')),
+          OutlinedButton(onPressed: () => setState(() => _viewing = null), child: Text(context.t.drvRegKeepThisPhoto)),
         ],
       ],
     );
@@ -867,15 +861,15 @@ class _PartnerOnboardingScreenState extends ConsumerState<PartnerOnboardingScree
     final v = _vehicle;
     if (v == null) {
       return _section(
-        title: 'Upload vehicle documents',
-        subtitle: 'Register your vehicle first.',
-        children: [OutlinedButton(onPressed: () => goTo(OnboardingStep.vehicle), child: const Text('Register vehicle'))],
+        title: context.t.drvRegUploadVehicleDocs,
+        subtitle: context.t.drvRegRegisterVehicleFirst,
+        children: [OutlinedButton(onPressed: () => goTo(OnboardingStep.vehicle), child: Text(context.t.drvRegRegisterVehicleButton))],
       );
     }
     final docs = _vehicleDocs(s);
     return _section(
-      title: 'Upload vehicle documents',
-      subtitle: 'For ${v['plate'] ?? 'your vehicle'}. Tap each document to upload it.',
+      title: context.t.drvRegUploadVehicleDocs,
+      subtitle: context.t.drvRegForVehicleTapEach('${v['plate'] ?? context.t.drvRegYourVehicleLower}'),
       children: [
         PartnerDocsUploader(
           key: ValueKey('veh:${v['id']}:${docs.map((d) => d.id).join(',')}'),
@@ -883,14 +877,14 @@ class _PartnerOnboardingScreenState extends ConsumerState<PartnerOnboardingScree
           vehicleId: v['id'] as String,
           docs: docs,
           authUserId: s.partner['auth_user_id'] as String?,
-          title: 'Vehicle documents',
+          title: context.t.drvRegVehicleDocuments,
           onUploads: (uploads) {
             final complete = compulsoryDocsComplete(docs, uploads);
             if (mounted && complete != _vehicleDocsComplete) setState(() => _vehicleDocsComplete = complete);
           },
         ),
         const SizedBox(height: 16),
-        _continue(_vehicleDocsDone, label: _vehicleDocsComplete ? 'Continue' : 'Upload every compulsory document'),
+        _continue(_vehicleDocsDone, label: _vehicleDocsComplete ? context.t.drvRegContinue : context.t.drvRegUploadEveryCompulsory),
       ],
     );
   }
@@ -899,16 +893,17 @@ class _PartnerOnboardingScreenState extends ConsumerState<PartnerOnboardingScree
     final docs = _docsFor(s);
     final types = parseStringList(s.partner['partner_types']);
     return _section(
-      title: 'Upload service documents',
-      subtitle: 'What your chosen services need: ${types.join(', ')}.'
-          '${docs.isEmpty ? ' Nothing is set up for these services yet, so you can submit straight away.' : ''}',
+      title: context.t.drvRegUploadServiceDocs,
+      subtitle: docs.isEmpty
+          ? context.t.drvRegServicesNeedNothing(types.join(', '))
+          : context.t.drvRegServicesNeed(types.join(', ')),
       children: [
         PartnerDocsUploader(
           key: ValueKey('${s.partnerId}:${docs.map((d) => d.id).join(',')}'),
           partnerId: s.partnerId,
           docs: docs,
           authUserId: s.partner['auth_user_id'] as String?,
-          title: 'Service documents',
+          title: context.t.drvRegServiceDocuments,
           onUploads: (uploads) {
             final complete = compulsoryDocsComplete(docs, uploads);
             if (mounted && complete != _docsComplete) setState(() => _docsComplete = complete);
@@ -927,7 +922,7 @@ class _PartnerOnboardingScreenState extends ConsumerState<PartnerOnboardingScree
           enabled: !_busy,
           onFix: goTo,
           onSubmitAnyway: _submit,
-          submit: _continue(_submit, label: _docsComplete ? 'Submit for review' : 'Upload every compulsory document'),
+          submit: _continue(_submit, label: _docsComplete ? context.t.drvRegSubmitForReview : context.t.drvRegUploadEveryCompulsory),
         ),
       ],
     );
@@ -952,17 +947,16 @@ class _PartnerOnboardingScreenState extends ConsumerState<PartnerOnboardingScree
             Icon(Icons.hourglass_top, size: 30, color: t.colorScheme.primary),
             Text(
               switch (status) {
-                'unapproved' => 'Pending admin approval',
-                'changes-needed' => 'Changes needed',
-                _ => 'Application submitted',
+                'unapproved' => context.t.drvRegPendingApproval,
+                'changes-needed' => context.t.drvRegChangesNeeded,
+                _ => context.t.drvRegApplicationSubmitted,
               },
               style: t.textTheme.titleLarge,
             ),
             Text(switch (status) {
-              'unapproved' =>
-                'An admin is checking your ID, documents${hasVehicle ? ' and vehicle' : ''}. We will notify you when it is done.',
-              'changes-needed' => 'An admin asked for some changes. Go back to Drive to see each one and fix it.',
-              _ => 'Account status: $status.',
+              'unapproved' => hasVehicle ? context.t.drvRegAdminCheckingWithVehicle : context.t.drvRegAdminChecking,
+              'changes-needed' => context.t.drvRegAdminAskedChanges,
+              _ => context.t.drvRegAccountStatus(status),
             }),
           ]),
         ),
@@ -981,9 +975,8 @@ class _PartnerOnboardingScreenState extends ConsumerState<PartnerOnboardingScree
           key: ValueKey('pending-paused-${r['service']}'),
           child: ListTile(
             leading: Icon(Icons.pause_circle, color: t.colorScheme.error),
-            title: Text('${r['service']} not active'),
-            subtitle: Text('Your vehicle is over the ${r['max_age_years'] ?? ''}-year limit. Add a newer vehicle any time '
-                'from My vehicles to turn it on.'),
+            title: Text(context.t.drvRegServiceNotActive('${r['service']}')),
+            subtitle: Text(context.t.drvRegVehicleOverAge('${r['max_age_years'] ?? ''}')),
           ),
         ),
       if (providedPermits(_vehicleStatuses).isNotEmpty) ...[
@@ -994,8 +987,7 @@ class _PartnerOnboardingScreenState extends ConsumerState<PartnerOnboardingScree
       Padding(
         padding: const EdgeInsets.symmetric(vertical: 8),
         child: Text(
-          'Drive stays locked until approved. '
-          '${hasVehicle ? 'Partner and vehicle are reviewed together.' : 'No vehicle needed for these services.'}',
+          hasVehicle ? context.t.drvRegDriveLockedWithVehicle : context.t.drvRegDriveLockedNoVehicle,
           style: t.textTheme.bodyMedium,
         ),
       ),
@@ -1004,24 +996,23 @@ class _PartnerOnboardingScreenState extends ConsumerState<PartnerOnboardingScree
         partnerId: s.partnerId,
         docs: docs,
         authUserId: s.partner['auth_user_id'] as String?,
-        title: 'Your documents',
+        title: context.t.drvRegYourDocuments,
         renewalLock: true,
         actionSummary: true,
       ),
       const SizedBox(height: 8),
       Text(
-        "You can update any document that isn't approved. Approved documents with an expiry date can be renewed "
-        'in the $renewalWindowDays days before they expire; uploading a new file moves it back to Pending Review.',
+        context.t.drvRegRenewNote('$renewalWindowDays'),
         style: t.textTheme.bodySmall,
       ),
       const SizedBox(height: 16),
       FilledButton.icon(
         onPressed: () => context.push('/drive/vehicles'),
         icon: const Icon(Icons.directions_car_outlined),
-        label: const Text('Add or manage your vehicles'),
+        label: Text(context.t.drvRegAddManageVehicles),
       ),
       const SizedBox(height: 8),
-      OutlinedButton(onPressed: () => context.go('/drive'), child: const Text('Back to Drive')),
+      OutlinedButton(onPressed: () => context.go('/drive'), child: Text(context.t.drvRegBackToDrive)),
     ]);
   }
 }
@@ -1040,7 +1031,7 @@ class _LockedStep extends StatelessWidget {
     final muted = mutedTextColor(t);
     return Semantics(
       container: true,
-      label: '$label, ${next ? 'next' : 'locked'}. Opens once the steps before it are done',
+      label: next ? context.t.drvRegStepNextSemantics(label) : context.t.drvRegStepLockedSemantics(label),
       excludeSemantics: true,
       child: Padding(
         // About a chip's height, so the row lines up.
@@ -1048,7 +1039,7 @@ class _LockedStep extends StatelessWidget {
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           Icon(Icons.lock_outline, size: 14, color: muted),
           const SizedBox(width: 4),
-          Flexible(child: Text(next ? '$label · next' : label, style: t.textTheme.labelLarge?.copyWith(color: muted))),
+          Flexible(child: Text(next ? context.t.drvRegStepNext(label) : label, style: t.textTheme.labelLarge?.copyWith(color: muted))),
         ]),
       ),
     );

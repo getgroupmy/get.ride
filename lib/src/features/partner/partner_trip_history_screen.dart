@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/trip_history.dart';
+import '../../l10n/l10n.dart';
 import '../../widgets/back_or_go_button.dart';
 import '../ride/trip_history_view.dart';
 
@@ -11,7 +12,7 @@ class PartnerTripHistoryScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(leading: const BackOrGoButton(fallback: '/drive'), title: const Text('Trip history')),
+    appBar: AppBar(leading: const BackOrGoButton(fallback: '/drive'), title: Text(context.t.drvTripHistoryTitle)),
     body: const TripHistoryView(role: TripHistoryRole.partner),
   );
 }

@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/rider_rating.dart';
 import '../../data/city_ride_repository.dart';
 import '../../data/models.dart';
+import '../../l10n/l10n.dart';
 import '../../widgets/common.dart';
 import '../../widgets/page_style_host.dart';
 import '../../widgets/ride_rating_card.dart' show RatingSavedChip;
@@ -103,10 +104,10 @@ class _RateRiderFormState extends ConsumerState<RateRiderForm> {
       key: const ValueKey('rate-rider'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text('Rate $name', textAlign: TextAlign.center, style: t.textTheme.titleLarge),
+        Text(context.t.drvTripRateName(name), textAlign: TextAlign.center, style: t.textTheme.titleLarge),
         const SizedBox(height: 2),
         Text(
-          '${r.pickupLabel} to ${r.dropLabel} · ${r.fareText(r.effectiveFare)}',
+          context.t.drvTripRateRoute(r.pickupLabel, r.dropLabel, r.fareText(r.effectiveFare)),
           textAlign: TextAlign.center,
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
@@ -122,7 +123,7 @@ class _RateRiderFormState extends ConsumerState<RateRiderForm> {
               for (var i = 1; i <= 5; i++)
                 IconButton(
                   key: ValueKey('rate-rider-star-$i'),
-                  tooltip: '$i ${i == 1 ? 'star' : 'stars'}',
+                  tooltip: i == 1 ? context.t.drvTripOneStar : context.t.drvTripStars('$i'),
                   iconSize: 40,
                   constraints: const BoxConstraints(minWidth: 52, minHeight: 52),
                   icon: Icon(i <= _stars ? Icons.star_rounded : Icons.star_outline_rounded,
@@ -136,7 +137,7 @@ class _RateRiderFormState extends ConsumerState<RateRiderForm> {
         Center(
           child: _saved
               ? RatingSavedChip(key: const ValueKey('rate-rider-saved'), busy: _busy)
-              : Text('Tap a star. It saves straight away.', style: t.textTheme.bodySmall),
+              : Text(context.t.drvTripTapStar, style: t.textTheme.bodySmall),
         ),
         const SizedBox(height: 8),
         if (_stars > 0)
@@ -161,14 +162,14 @@ class _RateRiderFormState extends ConsumerState<RateRiderForm> {
           FilledButton(
             key: const ValueKey('rate-rider-done'),
             onPressed: () => widget.onDone?.call(true),
-            child: const Text('Done'),
+            child: Text(context.t.drvTripDone),
           ),
         ],
         if (widget.showSkip && _stars == 0)
           TextButton(
             key: const ValueKey('rate-rider-skip'),
             onPressed: () => widget.onDone?.call(false),
-            child: const Text('Skip'),
+            child: Text(context.t.drvTripSkip),
           ),
       ],
     );

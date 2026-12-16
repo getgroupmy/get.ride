@@ -8,6 +8,7 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/partner_statement.dart';
+import '../../l10n/l10n.dart';
 
 /// Whether week [i] of [count] gets its date under the bar: all of them up
 /// to six weeks; beyond, every other one counted back from the newest, so
@@ -71,6 +72,7 @@ class _WeeklyEarningsChartState extends State<WeeklyEarningsChart> {
     final t = Theme.of(context);
     final muted = t.colorScheme.onSurfaceVariant;
     final weeks = widget.weeks;
+    final l = context.t;
     if (weeks.isEmpty) return const SizedBox.shrink();
     // Nothing earned in any week: the header and a line, not 150 of empty
     // bars over the "No completed trips" below.
@@ -83,10 +85,10 @@ class _WeeklyEarningsChartState extends State<WeeklyEarningsChart> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Last ${weeks.length} weeks', style: t.textTheme.titleSmall),
+              Text(l.drvMoneyLastWeeks('${weeks.length}'), style: t.textTheme.titleSmall),
               const SizedBox(height: 2),
               Text(
-                'No earnings in the last ${weeks.length} weeks',
+                l.drvMoneyNoEarningsLastWeeks('${weeks.length}'),
                 key: const ValueKey('earnings-weekly-empty'),
                 style: t.textTheme.bodyMedium?.copyWith(color: muted),
               ),
@@ -104,11 +106,15 @@ class _WeeklyEarningsChartState extends State<WeeklyEarningsChart> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Last ${weeks.length} weeks', style: t.textTheme.titleSmall),
+            Text(l.drvMoneyLastWeeks('${weeks.length}'), style: t.textTheme.titleSmall),
             const SizedBox(height: 2),
             // The read-out: text in text colours, never the bar colour.
             Text(
-              'Week of ${_day(w.start)} · ${widget.money(w.totals.net)} · ${trips == 1 ? '1 trip' : '$trips trips'}',
+              l.drvMoneyWeekReadout(
+                _day(w.start),
+                widget.money(w.totals.net),
+                trips == 1 ? l.drvMoneyOneTrip : l.drvMoneyTrips('$trips'),
+              ),
               key: const ValueKey('earnings-week-readout'),
               style: t.textTheme.bodyMedium?.copyWith(color: muted),
             ),
@@ -140,9 +146,11 @@ class _WeeklyEarningsChartState extends State<WeeklyEarningsChart> {
                               child: Semantics(
                                 button: true,
                                 selected: i == _selected,
-                                label:
-                                    'Week of ${_day(weeks[i].start)}: ${widget.money(weeks[i].totals.net)}, '
-                                    '${weeks[i].totals.trips} trips',
+                                label: l.drvMoneyWeekSemantics(
+                                  _day(weeks[i].start),
+                                  widget.money(weeks[i].totals.net),
+                                  '${weeks[i].totals.trips}',
+                                ),
                                 child: GestureDetector(
                                   key: ValueKey('earnings-week-$i'),
                                   behavior: HitTestBehavior.opaque,

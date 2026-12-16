@@ -12,6 +12,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/document_text.dart' show IdDocType;
 import '../../core/partner_id_gate.dart';
 import '../../core/rider_id_gate.dart' show RiderIdGateRule;
+import '../../l10n/l10n.dart';
 import '../../providers.dart';
 import '../../widgets/common.dart' show showError;
 import '../../widgets/page_style_host.dart';
@@ -65,7 +66,7 @@ Future<bool> ensurePartnerIdVerified(
     // Unreadable profile: don't let them past without knowing whether they
     // are verified (fail closed); they can try again once it reads.
     if (context.mounted) {
-      showError(context, "We couldn't check your identity just now. Please check your connection and try again.");
+      showError(context, context.t.drvRegIdCheckFailed);
     }
     return false;
   }
@@ -87,7 +88,7 @@ Future<bool> ensurePartnerIdVerified(
     if (!context.mounted) return false;
     final held = await offerHeldMykadReread(context, ref);
     if (held == true) return true;
-    if (held == null && context.mounted) await showIdUnderReview(context, 'carry on with your partner registration');
+    if (held == null && context.mounted) await showIdUnderReview(context, context.t.drvRegIdReviewWhat);
     return false;
   }
   if (!context.mounted) return false;
@@ -109,9 +110,8 @@ Future<bool> ensurePartnerIdVerified(
     context,
     ref,
     RiderIdGateRule.standard,
-    verifiedMessage: 'Identity verified. You can continue your registration.',
-    pendingMessage: "Thanks. Your ID is with our team for review. We'll let you know once it's approved, "
-        'and then you can carry on with your registration.',
+    verifiedMessage: context.t.drvRegIdVerifiedMsg,
+    pendingMessage: context.t.drvRegIdPendingMsg,
   );
   // Only an approved ID lets an unverified partner go on (approved by itself
   // or by the team); one sent for review waits. An already-verified partner
@@ -154,29 +154,28 @@ class _PartnerIdVerifyIntro extends StatelessWidget {
     return AlertDialog(
       key: const ValueKey('partner-id-verify-intro'),
       icon: Icon(Icons.verified_user_outlined, color: t.colorScheme.primary),
-      title: Text(citizenReverify ? 'Verify your citizen ID' : 'Verify your identity to register'),
+      title: Text(citizenReverify ? context.t.drvRegVerifyCitizenId : context.t.drvRegVerifyIdToRegister),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(
             citizenReverify
-                ? 'A service you picked is for citizens only. Verify a national ID that shows you are a '
-                    'citizen to take it on. It takes a minute.'
-                : 'We need to confirm who you are before you register. It takes a minute, once.',
+                ? context.t.drvRegCitizenReverifyBody
+                : context.t.drvRegVerifyIdBody,
             textAlign: TextAlign.center,
             style: t.textTheme.bodyMedium,
           ),
           const SizedBox(height: 12),
-          _line(context, Icons.badge_outlined, 'Scan your ID'),
-          _line(context, Icons.face_retouching_natural_outlined, 'Take a quick selfie, matched to your ID'),
+          _line(context, Icons.badge_outlined, context.t.drvRegScanId),
+          _line(context, Icons.face_retouching_natural_outlined, context.t.drvRegQuickSelfie),
         ],
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(context), child: const Text('Not now')),
+        TextButton(onPressed: () => Navigator.pop(context), child: Text(context.t.drvRegNotNow)),
         FilledButton(
           key: const ValueKey('partner-id-verify-start'),
           onPressed: () => Navigator.pop(context, true),
-          child: const Text('Verify'),
+          child: Text(context.t.drvRegVerify),
         ),
       ],
     );

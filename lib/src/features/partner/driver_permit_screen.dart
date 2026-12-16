@@ -16,6 +16,7 @@ import '../../widgets/net_image.dart';
 import 'teksi_pickup.dart';
 import '../../widgets/back_or_go_button.dart';
 import '../../widgets/page_style_host.dart';
+import '../../l10n/l10n.dart';
 
 /// The signed-in partner's taxi driver permit, read from their uploads.
 final driverPermitProvider = FutureProvider.autoDispose<DriverPermit>((ref) async {
@@ -65,7 +66,7 @@ class DriverPermitScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
-      appBar: AppBar(leading: const BackOrGoButton(fallback: '/drive'), title: const Text('Driver permit')),
+      appBar: AppBar(leading: const BackOrGoButton(fallback: '/drive'), title: Text(context.t.drvVehDriverPermit)),
       body: RefreshIndicator(
         onRefresh: () async {
           ref.invalidate(driverPermitProvider);
@@ -128,14 +129,14 @@ class _PermitBody extends StatelessWidget {
                     const SizedBox(width: 12),
                     Expanded(
                       child: Text(
-                        p.hasDocument ? 'Your permit is waiting for approval' : 'No taxi driver permit uploaded',
+                        p.hasDocument ? context.t.drvVehPermitWaiting : context.t.drvVehNoPermit,
                         style: t.textTheme.titleMedium?.copyWith(color: t.colorScheme.onSecondaryContainer),
                       ),
                     ),
                   ]),
                   const SizedBox(height: 8),
                   Text(
-                    'Your permit shows here, with Start pickup, once an admin approves your partner account.',
+                    context.t.drvVehPermitShowsOnceApproved,
                     style: t.textTheme.bodyMedium?.copyWith(color: t.colorScheme.onSecondaryContainer),
                   ),
                   const SizedBox(height: 12),
@@ -143,7 +144,7 @@ class _PermitBody extends StatelessWidget {
                     key: const ValueKey('permit-update-documents'),
                     icon: const Icon(Icons.upload_file),
                     onPressed: () => context.push(permitDocumentsRoute),
-                    label: const Text('Update documents'),
+                    label: Text(context.t.drvVehUpdateDocuments),
                   ),
                 ],
               ),
@@ -156,7 +157,7 @@ class _PermitBody extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          'DRIVER PERMIT',
+          context.t.drvVehDriverPermitCaps,
           style: t.textTheme.labelLarge?.copyWith(
             color: t.colorScheme.primary,
             fontWeight: FontWeight.w800,
@@ -164,7 +165,7 @@ class _PermitBody extends StatelessWidget {
           ),
         ),
         Text(
-          "Review your active permit details below, then start your pickup when you're ready to drive.",
+          context.t.drvVehPermitIntro,
           style: t.textTheme.bodyMedium?.copyWith(color: t.colorScheme.onSurfaceVariant),
         ),
         const SizedBox(height: 12),
@@ -173,8 +174,8 @@ class _PermitBody extends StatelessWidget {
             color: t.colorScheme.secondaryContainer,
             child: ListTile(
               leading: const Icon(Icons.upload_file),
-              title: const Text('No taxi driver permit uploaded'),
-              subtitle: const Text('Upload your permit with your partner documents to show it here.'),
+              title: Text(context.t.drvVehNoPermit),
+              subtitle: Text(context.t.drvVehUploadPermitHint),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => context.push(permitDocumentsRoute),
             ),
@@ -194,7 +195,7 @@ class _PermitBody extends StatelessWidget {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        'TAXI DRIVER PERMIT · ${p.company}',
+                        context.t.drvVehTaxiPermitCompany(p.company),
                         style: const TextStyle(color: Colors.black, fontWeight: FontWeight.w800),
                       ),
                     ),
@@ -203,9 +204,9 @@ class _PermitBody extends StatelessWidget {
                         key: const ValueKey('permit-verified'),
                         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                         decoration: BoxDecoration(color: Colors.black, borderRadius: BorderRadius.circular(6)),
-                        child: const Text(
-                          'VERIFIED',
-                          style: TextStyle(color: Color(0xFFF5B301), fontSize: 11, fontWeight: FontWeight.w800),
+                        child: Text(
+                          context.t.drvVehVerified,
+                          style: const TextStyle(color: Color(0xFFF5B301), fontSize: 11, fontWeight: FontWeight.w800),
                         ),
                       ),
                   ],
@@ -225,13 +226,13 @@ class _PermitBody extends StatelessWidget {
                           Text(p.name ?? '—', style: t.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
                           if (p.driverType != null) Text(p.driverType!, style: t.textTheme.bodySmall),
                           const SizedBox(height: 8),
-                          _field(t, 'IC no.', p.icNumber),
-                          _field(t, 'Permit no.', p.permitNumber),
-                          _field(t, 'Vehicle', p.vehiclePlate),
-                          _field(t, 'Class', p.licenceClass),
-                          _field(t, 'Valid from', p.issueDate == null ? null : formatDateForUser(p.issueDate)),
-                          _field(t, 'Valid to', p.expiryDate == null ? null : formatDateForUser(p.expiryDate)),
-                          _field(t, 'Address', p.address),
+                          _field(t, context.t.drvVehIcNo, p.icNumber),
+                          _field(t, context.t.drvVehPermitNo, p.permitNumber),
+                          _field(t, context.t.drvVehVehicle, p.vehiclePlate),
+                          _field(t, context.t.drvVehClass, p.licenceClass),
+                          _field(t, context.t.drvVehValidFrom, p.issueDate == null ? null : formatDateForUser(p.issueDate)),
+                          _field(t, context.t.drvVehValidTo, p.expiryDate == null ? null : formatDateForUser(p.expiryDate)),
+                          _field(t, context.t.drvVehAddress, p.address),
                         ],
                       ),
                     ),
@@ -256,10 +257,10 @@ class _PermitBody extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('SCAN TO VERIFY', style: t.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w800)),
+                            Text(context.t.drvVehScanToVerify, style: t.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w800)),
                             const SizedBox(height: 4),
                             Text(
-                              'Authorities can scan this to check your permit number, IC, vehicle and expiry.',
+                              context.t.drvVehScanBody,
                               style: t.textTheme.bodySmall,
                             ),
                           ],
@@ -275,22 +276,22 @@ class _PermitBody extends StatelessWidget {
           Card(
             child: ListTile(
               leading: Icon(_statusIcon(p.documentStatus!), color: _statusColor(t, p.documentStatus!)),
-              title: Text('Review: ${p.documentStatus}'),
+              title: Text(context.t.drvVehReviewStatus('${p.documentStatus}')),
               subtitle: p.documentName == null ? null : Text(p.documentName!),
             ),
           ),
         if (days != null && days < 0)
-          _warning(t, Icons.event_busy, 'Expired ${-days} day${days == -1 ? '' : 's'} ago', error: true)
+          _warning(t, Icons.event_busy, days == -1 ? context.t.drvVehExpiredDayAgo : context.t.drvVehExpiredDaysAgo('${-days}'), error: true)
         else if (days != null && days <= 30)
-          _warning(t, Icons.event, days == 0 ? 'Expires today' : 'Expires in $days day${days == 1 ? '' : 's'}'),
+          _warning(t, Icons.event, days == 0 ? context.t.drvVehExpiresToday : days == 1 ? context.t.drvVehExpiresInDay : context.t.drvVehExpiresInDays('$days')),
         if (block != null)
           _warning(t, Icons.block, permitBlockMessage(block, p, vehiclePlate: plate), error: true)
         else if (p.hasDocument)
           Card(
             child: ListTile(
               leading: const Icon(Icons.verified_outlined, color: Colors.green),
-              title: const Text('Ready to drive'),
-              subtitle: Text(plate == null ? 'No vehicle selected yet' : 'Driving $plate'),
+              title: Text(context.t.drvVehReadyToDrive),
+              subtitle: Text(plate == null ? context.t.drvVehNoVehicleYet : context.t.drvVehDrivingPlate(plate!)),
             ),
           ),
         const SizedBox(height: 8),
@@ -298,7 +299,7 @@ class _PermitBody extends StatelessWidget {
           builder: (context, ref, _) => FilledButton.icon(
             key: const ValueKey('permit-start-pickup'),
             icon: const Icon(Icons.local_taxi),
-            label: const Text('Start Pickup'),
+            label: Text(context.t.drvVehStartPickup),
             onPressed: () => startTeksiPickup(context, ref),
           ),
         ),
@@ -311,19 +312,19 @@ class _PermitBody extends StatelessWidget {
             if (p.fileUrl != null)
               BusyButton.outlined(
                 icon: const Icon(Icons.description_outlined),
-                child: const Text('View uploaded permit'),
-                onPressed: () => openInApp(context, p.fileUrl!, title: 'Driver permit'),
+                child: Text(context.t.drvVehViewPermit),
+                onPressed: () => openInApp(context, p.fileUrl!, title: context.t.drvVehDriverPermit),
               ),
             OutlinedButton.icon(
               icon: const Icon(Icons.upload_file),
-              label: const Text('Update documents'),
+              label: Text(context.t.drvVehUpdateDocuments),
               onPressed: () => context.push(permitDocumentsRoute),
             ),
             FilledButton.tonalIcon(
               key: const ValueKey('permit-open-meter'),
               style: FilledButton.styleFrom(minimumSize: const Size(0, 44)),
               icon: const Icon(Icons.speed),
-              label: const Text('Meter Digital'),
+              label: Text(context.t.drvVehMeterDigital),
               onPressed: () => _openMeter(context, block),
             ),
           ],
@@ -381,13 +382,13 @@ Future<void> showPermitBlock(BuildContext context, PermitBlock block, DriverPerm
       builder: (c) => AlertDialog(
         key: const ValueKey('permit-block'),
         title: Text(switch (block) {
-          PermitBlock.icMismatch => 'IC number mismatch',
-          PermitBlock.expired => 'Permit expired',
-          PermitBlock.plateMismatch => 'Vehicle mismatch',
+          PermitBlock.icMismatch => context.t.drvVehIcMismatch,
+          PermitBlock.expired => context.t.drvVehPermitExpired,
+          PermitBlock.plateMismatch => context.t.drvVehVehicleMismatch,
         }),
         content: Text(permitBlockMessage(block, permit, vehiclePlate: plate)),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c), child: const Text('Close')),
+          TextButton(onPressed: () => Navigator.pop(c), child: Text(context.t.drvVehClose)),
           FilledButton(
             style: FilledButton.styleFrom(minimumSize: const Size(0, 40)),
             onPressed: () {
@@ -398,7 +399,7 @@ Future<void> showPermitBlock(BuildContext context, PermitBlock block, DriverPerm
                 context.push(permitDocumentsRoute);
               }
             },
-            child: Text(block == PermitBlock.plateMismatch ? 'Choose vehicle' : 'Update documents'),
+            child: Text(block == PermitBlock.plateMismatch ? context.t.drvVehChooseVehicleBtn : context.t.drvVehUpdateDocuments),
           ),
         ],
       ),

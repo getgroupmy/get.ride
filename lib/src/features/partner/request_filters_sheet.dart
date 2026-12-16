@@ -9,6 +9,7 @@ import '../../core/format.dart';
 import '../../core/ride_safety.dart';
 import '../../data/ride_safety_repository.dart';
 import '../../widgets/page_style_host.dart';
+import '../../l10n/l10n.dart';
 
 /// The row on the driver's online card: "Filters on", what they do, and how
 /// many requests they hide now.
@@ -26,7 +27,7 @@ class RequestFiltersTile extends ConsumerWidget {
     return ListTile(
       key: const ValueKey('queue-filters'),
       leading: const Icon(Icons.tune),
-      title: Text(f.active ? 'Filters on' : 'Request filters'),
+      title: Text(f.active ? context.t.drvHomeFiltersOn : context.t.drvHomeRequestFilters),
       subtitle: Text([f.summary(settings.currency), if (hidden > 0) hiddenRequestsLine(hidden)].join('\n')),
       trailing: const Icon(Icons.chevron_right),
       onTap: () => showRequestFilters(context),
@@ -66,6 +67,7 @@ class _RequestFiltersSheetState extends ConsumerState<RequestFiltersSheet> {
     final s = ref.watch(rideSafetySettingsProvider).value ?? const RideSafetySettings();
     final cur = s.currency;
     final maxKm = _f.maxKm;
+    final l = context.t;
     Widget stepper({
       required String label,
       required String hint,
@@ -93,16 +95,16 @@ class _RequestFiltersSheetState extends ConsumerState<RequestFiltersSheet> {
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 20),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
-        Text('Filter requests', style: t.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600)),
+        Text(l.drvHomeFilterRequests, style: t.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600)),
         const SizedBox(height: 12),
         if (s.minFareOn) ...[
           stepper(
-            label: 'Minimum fare',
-            hint: 'Admin allows up to ${formatMoney(s.minFareCap, cur, 0)}',
-            value: _f.minFare <= 0 ? 'Any' : formatMoney(_f.minFare, cur, 0),
+            label: l.drvHomeMinimumFare,
+            hint: l.drvHomeAdminAllowsUpTo(formatMoney(s.minFareCap, cur, 0)),
+            value: _f.minFare <= 0 ? l.drvHomeAny : formatMoney(_f.minFare, cur, 0),
             valueKey: const ValueKey('filter-min-fare'),
-            downTip: 'Lower',
-            upTip: 'Raise',
+            downTip: l.drvHomeLower,
+            upTip: l.drvHomeRaise,
             onDown: _f.minFare <= 0
                 ? null
                 : () => setState(() => _f = _f.copyWith(minFare: (_f.minFare - requestFareStep).clamp(0, s.minFareCap).toDouble())),
@@ -114,12 +116,12 @@ class _RequestFiltersSheetState extends ConsumerState<RequestFiltersSheet> {
         ],
         if (s.distanceOn) ...[
           stepper(
-            label: 'Max pickup distance',
-            hint: 'Admin allows ${_km(s.distanceMinKm)} to ${_km(s.distanceMaxKm)}',
-            value: maxKm == null ? 'Any' : _km(maxKm),
+            label: l.drvHomeMaxPickupDistance,
+            hint: l.drvHomeAdminAllowsRange(_km(s.distanceMinKm), _km(s.distanceMaxKm)),
+            value: maxKm == null ? l.drvHomeAny : _km(maxKm),
             valueKey: const ValueKey('filter-max-km'),
-            downTip: 'Closer',
-            upTip: 'Further',
+            downTip: l.drvHomeCloser,
+            upTip: l.drvHomeFurther,
             onDown: maxKm != null && maxKm <= s.distanceMinKm
                 ? null
                 : () => setState(() => _f = _f.copyWith(
@@ -137,7 +139,7 @@ class _RequestFiltersSheetState extends ConsumerState<RequestFiltersSheet> {
           const SizedBox(height: 8),
         ],
         if (s.sortOn) ...[
-          Text('Sort by', style: t.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w500)),
+          Text(l.drvHomeSortBy, style: t.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w500)),
           const SizedBox(height: 6),
           SegmentedButton<RequestSort>(
             key: const ValueKey('filter-sort'),
@@ -152,8 +154,7 @@ class _RequestFiltersSheetState extends ConsumerState<RequestFiltersSheet> {
           const SizedBox(height: 8),
         ],
         Text(
-          'Filters only hide requests from your list; your acceptance rate doesn\'t count hidden ones. '
-          'Saved on this phone and your account.',
+          l.drvHomeFiltersNote,
           style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
         ),
         const SizedBox(height: 12),
@@ -163,7 +164,7 @@ class _RequestFiltersSheetState extends ConsumerState<RequestFiltersSheet> {
               key: const ValueKey('filter-reset'),
               style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
               onPressed: () => setState(() => _f = RequestFilters.none),
-              child: const Text('Reset'),
+              child: Text(l.drvHomeReset),
             ),
           ),
           const SizedBox(width: 8),
@@ -173,7 +174,7 @@ class _RequestFiltersSheetState extends ConsumerState<RequestFiltersSheet> {
               key: const ValueKey('filter-done'),
               style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48)),
               onPressed: _done,
-              child: const Text('Show requests'),
+              child: Text(l.drvHomeShowRequests),
             ),
           ),
         ]),

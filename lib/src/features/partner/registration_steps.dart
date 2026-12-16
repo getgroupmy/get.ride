@@ -25,6 +25,7 @@ import '../../core/vehicle_onboarding.dart';
 import '../../data/document_text_reader.dart';
 import '../../data/partner_onboarding_repository.dart';
 import '../../data/vehicle_onboarding_repository.dart';
+import '../../l10n/l10n.dart';
 import '../../widgets/app_notice.dart';
 import '../../widgets/busy.dart';
 import '../../widgets/common.dart';
@@ -81,6 +82,15 @@ Widget _title(BuildContext context, String title, [String? subtitle]) {
   );
 }
 
+/// A vehicle photo slot ('front', 'left', 'right', 'back') as shown.
+String _slotLabel(BuildContext context, String slot) => switch (slot) {
+      'front' => context.t.drvRegPhotoFront,
+      'left' => context.t.drvRegPhotoLeft,
+      'right' => context.t.drvRegPhotoRight,
+      'back' => context.t.drvRegPhotoBack,
+      _ => '${slot[0].toUpperCase()}${slot.substring(1)}',
+    };
+
 Widget _section(BuildContext context, String label) => Padding(
       padding: const EdgeInsets.only(top: 4, bottom: 8),
       child: Text(label.toUpperCase(),
@@ -104,7 +114,7 @@ Future<PickedPeopleFile?> pickRegistrationDocument(BuildContext context, WidgetR
     }
     final png = await tools.firstPagePng(file.bytes);
     if (png == null) {
-      if (context.mounted) await showNotice(context, message: "That PDF couldn't be opened. Take a photo of it instead.");
+      if (context.mounted) await showNotice(context, message: context.t.drvRegPdfNotOpened);
       return null;
     }
     return (bytes: png, name: pdfPreviewName(file.name));
@@ -148,11 +158,11 @@ class _NationalIdStepState extends ConsumerState<NationalIdStep> {
     final n = _cleanNumber;
     String? problem;
     if (n.isEmpty) {
-      problem = 'Type your ${_type.label} number.';
+      problem = context.t.drvRegTypeIdNumber(_type.label);
     } else if (_type != IdDocType.passport && !RegExp(r'^\d{12}$').hasMatch(idKey(n))) {
-      problem = 'A ${_type.label} number has 12 digits, like 900101-14-5678.';
+      problem = context.t.drvRegIdNumber12Digits(_type.label);
     } else if (_type == IdDocType.passport && !RegExp(r'^[A-Z0-9]{5,12}$').hasMatch(idKey(n))) {
-      problem = 'A passport number has 5 to 12 letters and digits.';
+      problem = context.t.drvRegPassportNumberRule;
     }
     if (problem != null) return showNotice(context, message: problem);
     setState(() {
@@ -219,7 +229,7 @@ class _NationalIdStepState extends ConsumerState<NationalIdStep> {
     switch (_phase) {
       case _IdPhase.enter:
         return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          _title(context, 'Your national ID number'),
+          _title(context, context.t.drvRegNationalIdNumber),
           SegmentedButton<IdDocType>(
             key: const ValueKey('id-type'),
             segments: [for (final x in IdDocType.values) ButtonSegment(value: x, label: Text(x.label))],
@@ -238,48 +248,48 @@ class _NationalIdStepState extends ConsumerState<NationalIdStep> {
               LengthLimitingTextInputFormatter(14),
             ],
             style: const TextStyle(fontFamily: 'monospace', fontSize: 18, letterSpacing: 1),
-            decoration: InputDecoration(labelText: '${_type.label} number', border: const OutlineInputBorder()),
+            decoration: InputDecoration(labelText: context.t.drvRegIdTypeNumber(_type.label), border: const OutlineInputBorder()),
           ),
           const SizedBox(height: 8),
-          Text('${_type.hint} Type the number exactly as it is on your ID. It is used to check your ID photos.',
+          Text(context.t.drvRegTypeExactly(_type.hint),
               style: t.textTheme.bodySmall),
           const SizedBox(height: 16),
-          BusyButton.filled(key: const ValueKey('id-continue'), onPressed: busy ? null : _continue, child: const Text('Continue')),
+          BusyButton.filled(key: const ValueKey('id-continue'), onPressed: busy ? null : _continue, child: Text(context.t.drvRegContinue)),
         ]);
       case _IdPhase.confirm:
         return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          _title(context, 'Is this your ID number?'),
+          _title(context, context.t.drvRegIsThisYourIdNumber),
           RegNotice(icon: Icons.badge_outlined, children: [
-            Text('${_type.label} number', style: t.textTheme.labelMedium),
+            Text(context.t.drvRegIdTypeNumber(_type.label), style: t.textTheme.labelMedium),
             Text(_cleanNumber, key: const ValueKey('id-confirm-number'), style: mono),
           ]),
-          Text('Check every digit. Your ID photos must show this number.', style: t.textTheme.bodyMedium),
+          Text(context.t.drvRegCheckEveryDigit, style: t.textTheme.bodyMedium),
           const SizedBox(height: 16),
           BusyButton.filled(
             key: const ValueKey('id-confirm-yes'),
             onPressed: busy ? null : _confirm,
-            child: const Text('Yes, this is correct'),
+            child: Text(context.t.drvRegYesCorrect),
           ),
           const SizedBox(height: 8),
           OutlinedButton(
             key: const ValueKey('id-confirm-edit'),
             onPressed: busy ? null : () => setState(() => _phase = _IdPhase.enter),
-            child: const Text('Edit number'),
+            child: Text(context.t.drvRegEditNumber),
           ),
         ]);
       case _IdPhase.photos:
         final (front, back) = _type.photoSides;
         final hasFront = _t(_profile['id_image']).isNotEmpty, hasBack = _t(_profile['id_image_back']).isNotEmpty;
         return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          _title(context, 'Take photos of your ID'),
+          _title(context, context.t.drvRegTakeIdPhotos),
           Card(
             child: ListTile(
-              title: Text('${_type.label} number (confirmed)'),
+              title: Text(context.t.drvRegIdNumberConfirmed(_type.label)),
               subtitle: Text(_t(_profile['ic']), style: const TextStyle(fontFamily: 'monospace', fontSize: 16)),
               trailing: TextButton(
                 key: const ValueKey('id-change'),
                 onPressed: busy ? null : () => setState(() => _phase = _IdPhase.enter),
-                child: const Text('Change'),
+                child: Text(context.t.drvRegChange),
               ),
             ),
           ),
@@ -287,7 +297,7 @@ class _NationalIdStepState extends ConsumerState<NationalIdStep> {
           UploadTile(
             key: const ValueKey('id-front'),
             label: front,
-            subtitle: hasFront ? 'Added' : 'Required',
+            subtitle: hasFront ? context.t.drvRegAdded : context.t.drvRegRequired,
             done: hasFront,
             busy: _uploading == 'front',
             onTap: busy ? null : () => _upload('front'),
@@ -295,21 +305,20 @@ class _NationalIdStepState extends ConsumerState<NationalIdStep> {
           UploadTile(
             key: const ValueKey('id-back'),
             label: back,
-            subtitle: hasBack ? 'Added' : 'Required',
+            subtitle: hasBack ? context.t.drvRegAdded : context.t.drvRegRequired,
             done: hasBack,
             busy: _uploading == 'back',
             onTap: busy ? null : () => _upload('back'),
           ),
           Text(
-            'Both photos are required. The next screen checks the number on the card against the one you confirmed, '
-            'and shows the other details we read.',
+            context.t.drvRegBothPhotosRequired,
             style: t.textTheme.bodySmall,
           ),
           const SizedBox(height: 16),
           BusyButton.filled(
             key: const ValueKey('id-read'),
             onPressed: busy || !hasFront || !hasBack ? null : _read,
-            child: const Text('Read my ID'),
+            child: Text(context.t.drvRegReadMyId),
           ),
         ]);
     }
@@ -392,7 +401,7 @@ class _DetailsStepState extends ConsumerState<DetailsStep> {
 
   Future<void> _correctNumber() async {
     final c = TextEditingController(text: _typed);
-    final next = await _correctNumberDialog(context, c, '${_type?.label ?? 'ID'} number');
+    final next = await _correctNumberDialog(context, c, context.t.drvRegIdTypeNumber(_type?.label ?? context.t.drvRegIdShort));
     c.dispose();
     if (next != null && next.trim().isNotEmpty && mounted) {
       setState(() => _typed = _type == IdDocType.passport ? next.trim().toUpperCase() : formatMyKad(next));
@@ -413,17 +422,16 @@ class _DetailsStepState extends ConsumerState<DetailsStep> {
     // ("Enter the year as 4 digits"), not a plain "Enter your date of birth".
     final dobProblem = birth == null ? _dobBoxes.currentState?.problem : null;
     if (problem != null) {
-      return showNotice(context, message: dobProblem != null && _dob.text.isNotEmpty ? 'Date of birth: $dobProblem.' : problem);
+      return showNotice(context, message: dobProblem != null && _dob.text.isNotEmpty ? context.t.drvRegDobProblem(dobProblem) : problem);
     }
     if (_mismatch) {
       final keep = await askRegistration(
         context,
         id: 'partner-registration.id-mismatch',
-        title: "The number on your ID doesn't match the one you typed",
-        message: 'You typed $_typed; the card reads $_readNumber. Retake the photo or correct the number. If the number '
-            'you typed is right, keep it: an admin will check it against your ID photo.',
-        yes: 'Keep it as typed',
-        no: 'Go back',
+        title: context.t.drvRegIdNumberMismatch,
+        message: context.t.drvRegIdMismatchBody(_typed, _readNumber),
+        yes: context.t.drvRegKeepAsTyped,
+        no: context.t.drvRegGoBack,
       );
       if (!keep || !mounted) return;
     }
@@ -464,29 +472,29 @@ class _DetailsStepState extends ConsumerState<DetailsStep> {
   Widget build(BuildContext context) {
     final t = Theme.of(context);
     final busy = widget.host.busy || _reading;
-    final label = _type?.label ?? 'ID';
+    final label = _type?.label ?? context.t.drvRegIdShort;
     final mono = t.textTheme.titleMedium?.copyWith(fontFamily: 'monospace');
     final nonCitizen = idShowsNonCitizen(_type, _nationality.text);
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      _title(context, 'Check your details'),
+      _title(context, context.t.drvRegCheckYourDetails),
       if (_reading)
-        const RegNotice(icon: Icons.document_scanner_outlined, children: [Text('Reading your ID…')])
+        RegNotice(icon: Icons.document_scanner_outlined, children: [Text(context.t.drvRegReadingId)])
       else if (_read == true)
         RegNotice(
           icon: Icons.document_scanner_outlined,
           tone: NoticeTone.done,
-          children: [Text('Read from your $label. Check each line, then confirm.')],
+          children: [Text(context.t.drvRegReadFromId(label))],
         )
       else
-        const RegNotice(
-          key: ValueKey('details-unread'),
+        RegNotice(
+          key: const ValueKey('details-unread'),
           icon: Icons.edit_note,
-          children: [Text("We couldn't read your ID. Type your details exactly as they are on it.")],
+          children: [Text(context.t.drvRegIdUnread)],
         ),
-      const RegNotice(
-        key: ValueKey('details-face-match'),
+      RegNotice(
+        key: const ValueKey('details-face-match'),
         icon: Icons.verified_user_outlined,
-        children: [Text('Your selfie is matched to the photo on your ID, so your account is really you.')],
+        children: [Text(context.t.drvRegFaceMatchNote)],
       ),
       Card(
         key: const ValueKey('details-number'),
@@ -497,20 +505,20 @@ class _DetailsStepState extends ConsumerState<DetailsStep> {
         child: Padding(
           padding: const EdgeInsets.all(12),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, spacing: 4, children: [
-            Text('$label number', style: t.textTheme.labelMedium),
+            Text(context.t.drvRegIdTypeNumber(label), style: t.textTheme.labelMedium),
             Row(children: [
-              SizedBox(width: 96, child: Text('You typed', style: t.textTheme.bodySmall)),
+              SizedBox(width: 96, child: Text(context.t.drvRegYouTyped, style: t.textTheme.bodySmall)),
               Expanded(child: Text(_typed, style: mono)),
             ]),
             Row(children: [
-              SizedBox(width: 96, child: Text('On the card', style: t.textTheme.bodySmall)),
-              Expanded(child: Text(_readNumber.isEmpty ? 'Not read' : _readNumber, style: mono)),
+              SizedBox(width: 96, child: Text(context.t.drvRegOnTheCard, style: t.textTheme.bodySmall)),
+              Expanded(child: Text(_readNumber.isEmpty ? context.t.drvRegNotRead : _readNumber, style: mono)),
               if (_readNumber.isNotEmpty)
                 Icon(_mismatch ? Icons.error : Icons.verified, color: _mismatch ? t.colorScheme.error : t.colorScheme.primary),
             ]),
             if (_readNumber.isNotEmpty)
               Text(
-                _mismatch ? "The number on your ID doesn't match the one you typed" : 'Matches',
+                _mismatch ? context.t.drvRegIdNumberMismatch : context.t.drvRegMatches,
                 key: const ValueKey('details-number-state'),
                 style: t.textTheme.bodySmall?.copyWith(color: _mismatch ? t.colorScheme.error : t.colorScheme.primary),
               ),
@@ -519,26 +527,26 @@ class _DetailsStepState extends ConsumerState<DetailsStep> {
                 TextButton(
                   key: const ValueKey('details-retake'),
                   onPressed: busy ? null : () => widget.host.goTo(OnboardingStep.id),
-                  child: const Text('Retake photo'),
+                  child: Text(context.t.drvRegRetakePhoto),
                 ),
                 TextButton(
                   key: const ValueKey('details-correct'),
                   onPressed: busy ? null : _correctNumber,
-                  child: const Text('Correct the number'),
+                  child: Text(context.t.drvRegCorrectTheNumber),
                 ),
               ]),
           ]),
         ),
       ),
       const SizedBox(height: 12),
-      RegField(controller: _nationality, label: 'Nationality', enabled: !busy, caps: false),
+      RegField(controller: _nationality, label: context.t.drvRegNationality, enabled: !busy, caps: false),
       if (nonCitizen)
         Card(
           key: const ValueKey('details-eligibility'),
           child: ListTile(
             leading: Icon(Icons.warning_amber, color: t.colorScheme.tertiary),
-            title: const Text('You may not be eligible for some services'),
-            subtitle: const Text('Tap to see which'),
+            title: Text(context.t.drvRegMayNotBeEligibleSome),
+            subtitle: Text(context.t.drvRegTapToSeeWhich),
             trailing: const Icon(Icons.chevron_right),
             onTap: () async {
               final h = widget.host;
@@ -555,10 +563,10 @@ class _DetailsStepState extends ConsumerState<DetailsStep> {
             },
           ),
         ),
-      RegField(controller: _name, label: 'Full name (as on ID)', enabled: !busy),
+      RegField(controller: _name, label: context.t.drvRegFullNameAsOnId, enabled: !busy),
       DateBoxesField(
         key: _dobBoxes,
-        label: 'Date of birth',
+        label: context.t.drvRegDateOfBirth,
         controller: _dob,
         enabled: !busy,
         firstDate: DateTime(1900),
@@ -568,7 +576,7 @@ class _DetailsStepState extends ConsumerState<DetailsStep> {
       const SizedBox(height: 12),
       RegField(
         controller: _address,
-        label: _addressFromId ? 'Address (from your verified ID)' : 'Address (as on ID)',
+        label: _addressFromId ? context.t.drvRegAddressFromId : context.t.drvRegAddressAsOnId,
         enabled: !busy && !_addressFromId,
         maxLines: 3,
       ),
@@ -576,18 +584,18 @@ class _DetailsStepState extends ConsumerState<DetailsStep> {
       RegField(
         key: const ValueKey('details-current-address'),
         controller: _currentAddress,
-        label: 'Current address, if different (optional)',
+        label: context.t.drvRegCurrentAddress,
         enabled: !busy,
         maxLines: 3,
       ),
       Text(
-        'The ID number, full name and date of birth are what the admin checks against the ID photo.'
-        '${_type == IdDocType.mykad || _type == IdDocType.mypr ? ' For a ${_type!.label}, the date of birth must match the first six digits of the number.' : ''}'
-        ' If a line was read wrongly, correct it here.',
+        _type == IdDocType.mykad || _type == IdDocType.mypr
+            ? context.t.drvRegDetailsNoteDob(_type!.label)
+            : context.t.drvRegDetailsNote,
         style: t.textTheme.bodySmall,
       ),
       const SizedBox(height: 16),
-      BusyButton.filled(key: const ValueKey('details-confirm'), onPressed: busy ? null : _confirm, child: const Text('Confirm details')),
+      BusyButton.filled(key: const ValueKey('details-confirm'), onPressed: busy ? null : _confirm, child: Text(context.t.drvRegConfirmDetails)),
     ]);
   }
 }
@@ -597,7 +605,7 @@ Future<String?> _correctNumberDialog(BuildContext context, TextEditingController
       id: 'partner-registration.correct-number',
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Correct the number'),
+        title: Text(ctx.t.drvRegCorrectNumberTitle),
         content: TextField(
           key: const ValueKey('correct-number-field'),
           controller: c,
@@ -606,11 +614,11 @@ Future<String?> _correctNumberDialog(BuildContext context, TextEditingController
           decoration: InputDecoration(labelText: label, border: const OutlineInputBorder()),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(ctx.t.drvRegCancel)),
           FilledButton(
             key: const ValueKey('correct-number-save'),
             onPressed: () => Navigator.pop(ctx, c.text),
-            child: const Text('Save'),
+            child: Text(ctx.t.drvRegSave),
           ),
         ],
       ),
@@ -698,7 +706,7 @@ class _CompanyStepState extends ConsumerState<CompanyStep> {
 
   Future<void> _confirm() async {
     if (_name.text.trim().isEmpty || _reg.text.trim().isEmpty) {
-      return showNotice(context, message: 'Enter the company name and its registration number.');
+      return showNotice(context, message: context.t.drvRegEnterCompanyNameReg);
     }
     final director = _isDirector;
     await widget.host.save((s) async {
@@ -731,18 +739,17 @@ class _CompanyStepState extends ConsumerState<CompanyStep> {
     final need = RegNotice(
       icon: Icons.apartment,
       tone: NoticeTone.warn,
-      children: [Text('${why.join(', ')} ${why.length == 1 ? 'needs' : 'need'} a registered business in your area.')],
+      children: [Text(why.length == 1 ? context.t.drvRegNeedsBusinessOne(why.join(', ')) : context.t.drvRegNeedsBusinessMany(why.join(', ')))],
     );
     if (!_check) {
       return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        _title(context, 'Your company registration',
-            'Upload your company registration or company profile. We read your company details from it and add them to your partner profile.'),
+        _title(context, context.t.drvRegCompanyRegistration, context.t.drvRegCompanyRegistrationSub),
         need,
-        Text('SSM certificate / company profile (Form 9, Section 17, or e-Info printout)', style: t.textTheme.bodyMedium),
+        Text(context.t.drvRegSsmDocs, style: t.textTheme.bodyMedium),
         const SizedBox(height: 8),
         UploadTile(
           key: const ValueKey('company-photo'),
-          label: 'Photo of the document',
+          label: context.t.drvRegPhotoOfDocument,
           done: false,
           busy: _reading,
           icon: Icons.upload_file,
@@ -750,7 +757,7 @@ class _CompanyStepState extends ConsumerState<CompanyStep> {
         ),
         UploadTile(
           key: const ValueKey('company-pdf'),
-          label: 'Or upload the PDF',
+          label: context.t.drvRegOrUploadPdf,
           done: false,
           icon: Icons.picture_as_pdf_outlined,
           onTap: busy ? null : () => _upload(pdf: true),
@@ -759,42 +766,42 @@ class _CompanyStepState extends ConsumerState<CompanyStep> {
     }
     final directors = _people();
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      _title(context, 'Check your company details'),
+      _title(context, context.t.drvRegCheckCompanyDetails),
       RegNotice(
         icon: _read == false ? Icons.edit_note : Icons.document_scanner_outlined,
         tone: _read == false ? NoticeTone.info : NoticeTone.done,
         children: [
           Text(_read == false
-              ? "We couldn't read the document. Type the details as they are on it."
-              : 'Read from your company document. These go on your partner profile.'),
+              ? context.t.drvRegCompanyUnread
+              : context.t.drvRegCompanyRead),
         ],
       ),
       Card(
         child: ListTile(
           leading: const Icon(Icons.description_outlined),
-          title: const Text('Company document'),
-          subtitle: const Text('Saved to your partner profile'),
+          title: Text(context.t.drvRegCompanyDocument),
+          subtitle: Text(context.t.drvRegSavedToPartnerProfile),
           trailing: TextButton(
             key: const ValueKey('company-replace'),
             onPressed: busy ? null : () => setState(() => _check = false),
-            child: const Text('Replace'),
+            child: Text(context.t.drvRegReplace),
           ),
         ),
       ),
       const SizedBox(height: 8),
-      RegField(controller: _name, label: 'Company name', enabled: !busy),
-      RegField(controller: _reg, label: 'Registration no. (SSM)', enabled: !busy),
-      RegField(controller: _type, label: 'Type', enabled: !busy, caps: false),
+      RegField(controller: _name, label: context.t.drvRegCompanyName, enabled: !busy),
+      RegField(controller: _reg, label: context.t.drvRegRegistrationNoSsm, enabled: !busy),
+      RegField(controller: _type, label: context.t.drvRegCompanyType, enabled: !busy, caps: false),
       DateBoxesField(
         key: const ValueKey('company-date'),
-        label: 'Registered on',
+        label: context.t.drvRegRegisteredOnLabel,
         controller: _date,
         enabled: !busy,
         firstDate: DateTime(1900),
         lastDate: DateTime.now(),
       ),
       const SizedBox(height: 12),
-      RegField(controller: _address, label: 'Business address', enabled: !busy, maxLines: 3),
+      RegField(controller: _address, label: context.t.drvRegBusinessAddress, enabled: !busy, maxLines: 3),
       Padding(
         padding: const EdgeInsets.only(bottom: 12),
         child: TextField(
@@ -803,10 +810,10 @@ class _CompanyStepState extends ConsumerState<CompanyStep> {
           enabled: !busy,
           textCapitalization: TextCapitalization.characters,
           onChanged: (_) => setState(() {}),
-          decoration: const InputDecoration(
-            labelText: 'Directors / owners',
-            helperText: 'Separate names with commas',
-            border: OutlineInputBorder(),
+          decoration: InputDecoration(
+            labelText: context.t.drvRegDirectorsOwners,
+            helperText: context.t.drvRegSeparateWithCommas,
+            border: const OutlineInputBorder(),
           ),
         ),
       ),
@@ -817,11 +824,11 @@ class _CompanyStepState extends ConsumerState<CompanyStep> {
           tone: _isDirector ? NoticeTone.done : NoticeTone.warn,
           children: [
             Text(_isDirector
-                ? 'You are listed as a director.'
-                : "You aren't listed as a director or owner. The admin checks how you drive for this company."),
+                ? context.t.drvRegListedAsDirector
+                : context.t.drvRegNotListedAsDirector),
           ],
         ),
-      BusyButton.filled(key: const ValueKey('company-confirm'), onPressed: busy ? null : _confirm, child: const Text('Confirm company')),
+      BusyButton.filled(key: const ValueKey('company-confirm'), onPressed: busy ? null : _confirm, child: Text(context.t.drvRegConfirmCompany)),
     ]);
   }
 }
@@ -954,20 +961,19 @@ class _DriverPermitStepState extends ConsumerState<DriverPermitStep> {
   }
 
   Future<void> _confirm() async {
-    if (_card.text.trim().isEmpty) return showNotice(context, message: 'Enter the permit card number.');
+    if (_card.text.trim().isEmpty) return showNotice(context, message: context.t.drvRegEnterPermitCardNo);
     final checks = _checks();
     final blocking = checks.where((c) => c.blocking && !c.ok).toList();
-    if (blocking.isNotEmpty) return showNotice(context, title: "This permit can't be submitted", message: blocking.first.text);
+    if (blocking.isNotEmpty) return showNotice(context, title: context.t.drvRegPermitCantSubmit, message: blocking.first.text);
     final flags = permitFlags(checks);
     if (flags.isNotEmpty) {
       final go = await askRegistration(
         context,
         id: 'partner-registration.permit-checks',
-        title: "Some checks didn't pass",
-        message: '${checks.where((c) => !c.ok).map((c) => c.text).join('\n')}\n\nLook again at what was read. If it is right, '
-            'confirm it: the admin checks it when reviewing your application.',
-        yes: 'Confirm anyway',
-        no: 'Look again',
+        title: context.t.drvRegSomeChecksFailed,
+        message: context.t.drvRegChecksFailedBody(checks.where((c) => !c.ok).map((c) => c.text).join('\n')),
+        yes: context.t.drvRegConfirmAnyway,
+        no: context.t.drvRegLookAgain,
       );
       if (!go || !mounted) return;
     }
@@ -999,60 +1005,60 @@ class _DriverPermitStepState extends ConsumerState<DriverPermitStep> {
     final t = Theme.of(context);
     final busy = widget.host.busy || _reading;
     final need = _need;
-    final permitName = need == null || need.name.isEmpty ? 'Driver permit' : need.name;
-    final issuer = need == null || need.issuer.isEmpty ? '' : ' issued by ${need.issuer}';
+    final permitName = need == null || need.name.isEmpty ? context.t.drvRegDriverPermit : need.name;
+    final issuer = need == null || need.issuer.isEmpty ? '' : context.t.drvRegIssuedBy(need.issuer);
     final hasFront = _t(_pa['driver_permit_front_url']).isNotEmpty, hasBack = _t(_pa['driver_permit_back_url']).isNotEmpty;
     if (!_check) {
       return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        _title(context, 'Upload your driver permit', 'We read the permit and add its details to your driver profile.'),
+        _title(context, context.t.drvRegUploadPermit, context.t.drvRegUploadPermitSub),
         RegNotice(
           icon: Icons.badge_outlined,
           tone: NoticeTone.warn,
-          children: [Text('${need?.type ?? 'Your service'} needs a driver permit in your area: $permitName$issuer.')],
+          children: [Text(context.t.drvRegNeedsPermit(need?.type ?? context.t.drvRegYourService, permitName, issuer))],
         ),
         UploadTile(
           key: const ValueKey('permit-front'),
-          label: 'Front',
-          subtitle: hasFront ? 'Added' : 'Required',
+          label: context.t.drvRegDocFront,
+          subtitle: hasFront ? context.t.drvRegAdded : context.t.drvRegRequired,
           done: hasFront,
           busy: _uploading == 'front',
           onTap: busy ? null : () => _upload('front'),
         ),
         UploadTile(
           key: const ValueKey('permit-back'),
-          label: 'Back',
-          subtitle: hasBack ? 'Added' : 'Required',
+          label: context.t.drvRegDocBack,
+          subtitle: hasBack ? context.t.drvRegAdded : context.t.drvRegRequired,
           done: hasBack,
           busy: _uploading == 'back',
           onTap: busy ? null : () => _upload('back'),
         ),
-        Text('A printout of the permit is fine. Photograph it in good light so every line can be read.',
+        Text(context.t.drvRegPermitPrintoutFine,
             style: t.textTheme.bodySmall),
         const SizedBox(height: 16),
         BusyButton.filled(
           key: const ValueKey('permit-read'),
           onPressed: busy || !hasFront || !hasBack ? null : _readPermit,
-          child: const Text('Read my permit'),
+          child: Text(context.t.drvRegReadMyPermit),
         ),
       ]);
     }
     final checks = _checks();
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      _title(context, 'Check your permit details'),
+      _title(context, context.t.drvRegCheckPermitDetails),
       RegNotice(
         icon: _read == false ? Icons.edit_note : Icons.document_scanner_outlined,
         tone: _read == false ? NoticeTone.info : NoticeTone.done,
         children: [
           Text(_read == false
-              ? "We couldn't read the permit. Type the details as they are on it."
-              : 'Read from your $permitName. These go on your driver profile.'),
+              ? context.t.drvRegPermitUnread
+              : context.t.drvRegReadFromPermit(permitName)),
         ],
       ),
-      _section(context, 'Card'),
-      RegField(controller: _card, label: '$permitName number', enabled: !busy),
+      _section(context, context.t.drvRegSectionCard),
+      RegField(controller: _card, label: context.t.drvRegPermitNumber(permitName), enabled: !busy),
       DateBoxesField(
         key: const ValueKey('permit-from'),
-        label: 'Valid from',
+        label: context.t.drvRegValidFrom,
         controller: _from,
         enabled: !busy,
         firstDate: DateTime(2000),
@@ -1061,55 +1067,54 @@ class _DriverPermitStepState extends ConsumerState<DriverPermitStep> {
       const SizedBox(height: 12),
       DateBoxesField(
         key: const ValueKey('permit-until'),
-        label: 'Valid until',
+        label: context.t.drvRegValidUntil,
         controller: _until,
         enabled: !busy,
         isRequired: true,
         firstDate: DateTime(2000),
         lastDate: DateTime(2100),
-        helperText: 'An expired permit can\'t be submitted',
+        helperText: context.t.drvRegExpiredPermitHelper,
       ),
       const SizedBox(height: 12),
-      RegField(controller: _service, label: 'Service type', enabled: !busy, caps: false),
-      RegField(controller: _issuer, label: 'Issued by', enabled: !busy, caps: false),
-      _section(context, 'Driver'),
-      RegField(controller: _name, label: 'Name', enabled: !busy),
-      RegField(controller: _ic, label: 'MyKad number', enabled: !busy, mono: true),
-      _section(context, 'Operator'),
-      RegField(controller: _operator, label: 'Company / operator', enabled: !busy),
-      RegField(controller: _licence, label: 'Operator licence (permit) number', enabled: !busy),
-      _section(context, 'Vehicle'),
-      RegField(controller: _plate, label: 'Vehicle registration number', enabled: !busy),
+      RegField(controller: _service, label: context.t.drvRegServiceType, enabled: !busy, caps: false),
+      RegField(controller: _issuer, label: context.t.drvRegIssuedByLabel, enabled: !busy, caps: false),
+      _section(context, context.t.drvRegSectionDriver),
+      RegField(controller: _name, label: context.t.drvRegName, enabled: !busy),
+      RegField(controller: _ic, label: context.t.drvRegMyKadNumber, enabled: !busy, mono: true),
+      _section(context, context.t.drvRegSectionOperator),
+      RegField(controller: _operator, label: context.t.drvRegCompanyOperator, enabled: !busy),
+      RegField(controller: _licence, label: context.t.drvRegOperatorLicence, enabled: !busy),
+      _section(context, context.t.drvRegSectionVehicle),
+      RegField(controller: _plate, label: context.t.drvRegVehicleRegNumber, enabled: !busy),
       Padding(
         padding: const EdgeInsets.only(bottom: 12),
         child: SearchableDropdownFormField<int>(
           key: ValueKey('permit-position-$_position'),
           initialValue: _position,
           isExpanded: true,
-          decoration: const InputDecoration(labelText: 'Driver for this vehicle', border: OutlineInputBorder()),
+          decoration: InputDecoration(labelText: context.t.drvRegDriverForVehicle, border: const OutlineInputBorder()),
           items: [for (var i = 1; i <= 5; i++) DropdownMenuItem(value: i, child: Text(driverPositionLabel(i)))],
           onChanged: busy ? null : (v) => setState(() => _position = v),
         ),
       ),
-      _section(context, 'Checks'),
+      _section(context, context.t.drvRegSectionChecks),
       RegNotice(
         key: const ValueKey('permit-checks'),
         icon: Icons.fact_check_outlined,
         children: [for (final c in checks) CheckLine(ok: c.ok, text: c.text)],
       ),
       Text(
-        'A failed check asks you to look again; if you confirm it anyway, the admin checks it. An expired card '
-        "can't be submitted.",
+        context.t.drvRegChecksNote,
         style: t.textTheme.bodySmall,
       ),
       const SizedBox(height: 8),
       OutlinedButton(
         key: const ValueKey('permit-reupload'),
         onPressed: busy ? null : () => setState(() => _check = false),
-        child: const Text('Upload the permit again'),
+        child: Text(context.t.drvRegUploadPermitAgain),
       ),
       const SizedBox(height: 8),
-      BusyButton.filled(key: const ValueKey('permit-confirm'), onPressed: busy ? null : _confirm, child: const Text('Confirm permit')),
+      BusyButton.filled(key: const ValueKey('permit-confirm'), onPressed: busy ? null : _confirm, child: Text(context.t.drvRegConfirmPermit)),
     ]);
   }
 }
@@ -1304,12 +1309,12 @@ class _VehicleRegistrationStepState extends ConsumerState<VehicleRegistrationSte
     }
     final plate = normalizePlate(_plate.text);
     if (plate.isEmpty || _make.text.trim().isEmpty || _model.text.trim().isEmpty) {
-      return showNotice(context, message: 'Enter the plate number, make and model.');
+      return showNotice(context, message: context.t.drvRegEnterPlateMakeModel);
     }
     final yearProblem = vehicleYearColorProblem(_year.text, _colour.text);
     if (yearProblem != null) return showNotice(context, message: yearProblem);
-    if (_registered.text.trim().isEmpty) return showNotice(context, message: 'Enter the date the vehicle was registered.');
-    if (_owner.text.trim().isEmpty) return showNotice(context, message: "Enter the registered owner's name.");
+    if (_registered.text.trim().isEmpty) return showNotice(context, message: context.t.drvRegEnterRegisteredDate);
+    if (_owner.text.trim().isEmpty) return showNotice(context, message: context.t.drvRegEnterOwnerName);
     final statuses = _statuses();
     final match = _ownerMatch;
     var rows = _catalogue;
@@ -1416,11 +1421,10 @@ class _VehicleRegistrationStepState extends ConsumerState<VehicleRegistrationSte
       id: 'notice.vehicle-plate-photo',
       context: context,
       key: const ValueKey('plate-photo-notice'),
-      title: 'Show the number plate',
-      message: 'None of the four photos shows the number plate ${_t(v['plate'])}. '
-          'Retake the front or back photo with the plate clear and straight on, so your vehicle can be approved automatically.',
-      closeLabel: 'Retake a photo',
-      actionLabel: 'Continue anyway',
+      title: context.t.drvRegShowPlate,
+      message: context.t.drvRegShowPlateBody(_t(v['plate'])),
+      closeLabel: context.t.drvRegRetakeAPhoto,
+      actionLabel: context.t.drvRegContinueAnyway,
       onAction: () => go = true,
     );
     return go;
@@ -1429,10 +1433,10 @@ class _VehicleRegistrationStepState extends ConsumerState<VehicleRegistrationSte
   Future<void> _finish() async {
     final v = _v!;
     if (vehiclePhotoSlots.any((s) => _t(v['image_$s']).isEmpty)) {
-      return showNotice(context, message: 'Add all four photos of the vehicle.');
+      return showNotice(context, message: context.t.drvRegAddAllFourPhotos);
     }
     if (OwnerMatch.parse(v['owner_match']) == OwnerMatch.other && _t(v['authorisation_letter_url']).isEmpty) {
-      return showNotice(context, message: "Add the owner's authorisation letter.");
+      return showNotice(context, message: context.t.drvRegAddAuthorisationLetter);
     }
     if (!await _platePhotoShown(v) || !mounted) return;
     await widget.host.save((s) async {
@@ -1448,62 +1452,61 @@ class _VehicleRegistrationStepState extends ConsumerState<VehicleRegistrationSte
     switch (_phase) {
       case _VehiclePhase.grant:
         return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          _title(context, 'Register your vehicle',
-              'Start with your vehicle grant. We keep it on your vehicle record and fill in the vehicle details from it.'),
-          Text('Vehicle grant (geran kenderaan) / VOC', style: t.textTheme.bodyMedium),
+          _title(context, context.t.drvRegRegisterVehicle, context.t.drvRegRegisterVehicleSub),
+          Text(context.t.drvRegGrantVoc, style: t.textTheme.bodyMedium),
           const SizedBox(height: 4),
-          Text('Take a photo of each page (up to 2) or upload the PDF. We read it for you.', style: t.textTheme.bodySmall),
+          Text(context.t.drvRegGrantHowTo, style: t.textTheme.bodySmall),
           const SizedBox(height: 16),
           BusyButton.filled(
             key: const ValueKey('grant-add'),
             icon: const Icon(Icons.document_scanner_outlined),
             onPressed: busy || _uploading != null ? null : _addGrant,
             child: Text(_uploading == 'front'
-                ? 'Adding page 1…'
+                ? context.t.drvRegAddingPage1
                 : _uploading == 'back'
-                    ? 'Adding page 2…'
+                    ? context.t.drvRegAddingPage2
                     : _reading
-                        ? 'Reading your grant…'
-                        : 'Add your vehicle grant'),
+                        ? context.t.drvRegReadingGrant
+                        : context.t.drvRegAddVehicleGrant),
           ),
           if (_reading || _uploading != null) ...[
             const SizedBox(height: 12),
             const LinearProgressIndicator(),
           ],
           const SizedBox(height: 8),
-          Text('Photograph the whole page in good light so every line can be read.', style: t.textTheme.bodySmall),
+          Text(context.t.drvRegPhotographWholePage, style: t.textTheme.bodySmall),
         ]);
       case _VehiclePhase.details:
         final st = _statuses();
         final match = _ownerMatch;
         final hasCompany = _t(_s.partner['company_name']).isNotEmpty;
         return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          _title(context, 'Check your vehicle details'),
+          _title(context, context.t.drvRegCheckVehicleDetails),
           RegNotice(
             icon: _read == false ? Icons.edit_note : Icons.document_scanner_outlined,
             tone: _read == false ? NoticeTone.info : NoticeTone.done,
             children: [
               Text(_read == false
-                  ? "We couldn't read the grant. Type the details as they are on it."
-                  : 'Read from your vehicle grant. Check each line, then continue.'),
+                  ? context.t.drvRegGrantUnread
+                  : context.t.drvRegGrantRead),
             ],
           ),
           Card(
             child: ListTile(
               leading: const Icon(Icons.description_outlined),
-              title: const Text('Vehicle grant (geran kenderaan)'),
-              subtitle: const Text("Saved to this vehicle's record"),
+              title: Text(context.t.drvRegVehicleGrant),
+              subtitle: Text(context.t.drvRegSavedToVehicleRecord),
               trailing: TextButton(
                 key: const ValueKey('grant-replace'),
                 onPressed: busy ? null : () => setState(() => _phase = _VehiclePhase.grant),
-                child: const Text('Replace'),
+                child: Text(context.t.drvRegReplace),
               ),
             ),
           ),
           const SizedBox(height: 8),
-          RegField(controller: _plate, label: 'Plate number', enabled: !busy),
-          RegField(controller: _make, label: 'Make', enabled: !busy),
-          RegField(controller: _model, label: 'Model', enabled: !busy),
+          RegField(controller: _plate, label: context.t.drvRegPlateNumber, enabled: !busy),
+          RegField(controller: _make, label: context.t.drvRegMake, enabled: !busy),
+          RegField(controller: _model, label: context.t.drvRegModel, enabled: !busy),
           VehicleServiceField(
             key: const ValueKey('vehicle-service'),
             mapped: _mapped,
@@ -1515,13 +1518,13 @@ class _VehicleRegistrationStepState extends ConsumerState<VehicleRegistrationSte
               _serviceError = null;
             }),
           ),
-          RegField(controller: _year, label: 'Year made', enabled: !busy, keyboard: TextInputType.number),
+          RegField(controller: _year, label: context.t.drvRegYearMade, enabled: !busy, keyboard: TextInputType.number),
           VehicleColourField(controller: _colour, enabled: !busy),
-          RegField(controller: _engine, label: 'Engine number', enabled: !busy),
-          RegField(controller: _chassis, label: 'Chassis number', enabled: !busy),
+          RegField(controller: _engine, label: context.t.drvRegEngineNumber, enabled: !busy),
+          RegField(controller: _chassis, label: context.t.drvRegChassisNumber, enabled: !busy),
           DateBoxesField(
             key: const ValueKey('vehicle-registered'),
-            label: 'Registered on',
+            label: context.t.drvRegRegisteredOnLabel,
             controller: _registered,
             enabled: !busy,
             isRequired: true,
@@ -1530,10 +1533,10 @@ class _VehicleRegistrationStepState extends ConsumerState<VehicleRegistrationSte
             onChanged: (_) => setState(() {}),
           ),
           const SizedBox(height: 12),
-          RegField(controller: _cc, label: 'Engine capacity (cc)', enabled: !busy, keyboard: TextInputType.number),
+          RegField(controller: _cc, label: context.t.drvRegEngineCc, enabled: !busy, keyboard: TextInputType.number),
           VehicleServiceStatusBlocks(
             statuses: st,
-            regLabel: 'Registered ${_day(_registered.text)?.year ?? ''}'.trim(),
+            regLabel: context.t.drvRegRegisteredYear('${_day(_registered.text)?.year ?? ''}').trim(),
             registered: _day(_registered.text),
             now: widget.now,
           ),
@@ -1545,12 +1548,12 @@ class _VehicleRegistrationStepState extends ConsumerState<VehicleRegistrationSte
               enabled: !busy,
               textCapitalization: TextCapitalization.characters,
               onChanged: (_) => setState(() {}),
-              decoration: const InputDecoration(labelText: 'Registered owner', border: OutlineInputBorder()),
+              decoration: InputDecoration(labelText: context.t.drvRegRegisteredOwner, border: const OutlineInputBorder()),
             ),
           ),
           RegField(
             controller: _ownerId,
-            label: "Owner's ID or company number (No. ID)",
+            label: context.t.drvRegOwnerIdNumber,
             enabled: !busy,
             onChanged: (_) => setState(() {}),
           ),
@@ -1560,8 +1563,8 @@ class _VehicleRegistrationStepState extends ConsumerState<VehicleRegistrationSte
             tone: match == OwnerMatch.other ? NoticeTone.warn : NoticeTone.done,
             children: [
               Text(switch (match) {
-                OwnerMatch.driver => 'Owner matches your ID. Nothing more is needed.',
-                OwnerMatch.company => 'Owner matches your company. Nothing more is needed.',
+                OwnerMatch.driver => context.t.drvRegOwnerMatchesId,
+                OwnerMatch.company => context.t.drvRegOwnerMatchesCompany,
                 OwnerMatch.other => ownerMismatchText(
                     owner: _owner.text,
                     ownerId: _ownerId.text,
@@ -1572,20 +1575,20 @@ class _VehicleRegistrationStepState extends ConsumerState<VehicleRegistrationSte
               }),
             ],
           ),
-          BusyButton.filled(key: const ValueKey('vehicle-save'), onPressed: busy ? null : _saveVehicle, child: const Text('Save vehicle')),
+          BusyButton.filled(key: const ValueKey('vehicle-save'), onPressed: busy ? null : _saveVehicle, child: Text(context.t.drvRegSaveVehicle)),
         ]);
       case _VehiclePhase.missing:
         Widget field(String key) => switch (key) {
-              'plate' => RegField(controller: _plate, label: 'Plate number', enabled: !busy),
-              'make' => RegField(controller: _make, label: 'Make', enabled: !busy),
-              'model' => RegField(controller: _model, label: 'Model', enabled: !busy),
-              'year' => RegField(controller: _year, label: 'Year made', enabled: !busy, keyboard: TextInputType.number),
+              'plate' => RegField(controller: _plate, label: context.t.drvRegPlateNumber, enabled: !busy),
+              'make' => RegField(controller: _make, label: context.t.drvRegMake, enabled: !busy),
+              'model' => RegField(controller: _model, label: context.t.drvRegModel, enabled: !busy),
+              'year' => RegField(controller: _year, label: context.t.drvRegYearMade, enabled: !busy, keyboard: TextInputType.number),
               'colour' => VehicleColourField(controller: _colour, enabled: !busy),
               'registered' => Padding(
                   padding: const EdgeInsets.only(bottom: 12),
                   child: DateBoxesField(
                     key: const ValueKey('vehicle-missing-registered'),
-                    label: 'Registered on',
+                    label: context.t.drvRegRegisteredOnLabel,
                     controller: _registered,
                     enabled: !busy,
                     isRequired: true,
@@ -1594,25 +1597,25 @@ class _VehicleRegistrationStepState extends ConsumerState<VehicleRegistrationSte
                     onChanged: (_) => setState(() {}),
                   ),
                 ),
-              _ => RegField(controller: _owner, label: 'Registered owner', enabled: !busy),
+              _ => RegField(controller: _owner, label: context.t.drvRegRegisteredOwner, enabled: !busy),
             };
         return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           _title(
             context,
-            _missing.length == 1 ? 'One detail is not on your grant' : 'Some details are not on your grant',
-            'Key in what is missing, as it is on your vehicle, then save.',
+            _missing.length == 1 ? context.t.drvRegOneDetailMissing : context.t.drvRegSomeDetailsMissing,
+            context.t.drvRegKeyInMissing,
           ),
           for (final k in _missing) field(k),
           BusyButton.filled(
             key: const ValueKey('vehicle-save-missing'),
             onPressed: busy ? null : _saveVehicle,
-            child: const Text('Save vehicle'),
+            child: Text(context.t.drvRegSaveVehicle),
           ),
           const SizedBox(height: 8),
           TextButton(
             key: const ValueKey('vehicle-missing-back'),
             onPressed: busy ? null : () => setState(() => _phase = _VehiclePhase.details),
-            child: const Text('Back to the details'),
+            child: Text(context.t.drvRegBackToDetails),
           ),
         ]);
       case _VehiclePhase.finish:
@@ -1622,10 +1625,10 @@ class _VehicleRegistrationStepState extends ConsumerState<VehicleRegistrationSte
         return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           _title(
             context,
-            'Your vehicle',
+            context.t.drvRegYourVehicle,
             vehiclePhotoSlots.every((slot) => _t(v['image_$slot']).isNotEmpty)
-                ? 'All photos added. Continue to finish registering it.'
-                : 'Add the photos to finish registering it.',
+                ? context.t.drvRegAllPhotosAdded
+                : context.t.drvRegAddPhotosToFinish,
           ),
           Card(
             child: ListTile(
@@ -1634,7 +1637,7 @@ class _VehicleRegistrationStepState extends ConsumerState<VehicleRegistrationSte
               subtitle: Text([
                 if (_t(v['year']).isNotEmpty) _t(v['year']),
                 if (_t(v['color']).isNotEmpty) _t(v['color']),
-                if (_t(v['registration_date']).isNotEmpty) 'Registered ${formatStoredDateForUser(v['registration_date'])}',
+                if (_t(v['registration_date']).isNotEmpty) context.t.drvRegRegisteredOn(formatStoredDateForUser(v['registration_date'])),
               ].join(' · ')),
               trailing: TextButton(
                 key: const ValueKey('vehicle-edit'),
@@ -1644,24 +1647,24 @@ class _VehicleRegistrationStepState extends ConsumerState<VehicleRegistrationSte
                           _fromVehicle(v);
                           _phase = _VehiclePhase.details;
                         }),
-                child: const Text('Edit'),
+                child: Text(context.t.drvRegEdit),
               ),
             ),
           ),
           const SizedBox(height: 8),
           VehicleServiceStatusBlocks(
             statuses: st,
-            regLabel: 'Registered ${_day(_registered.text)?.year ?? ''}'.trim(),
+            regLabel: context.t.drvRegRegisteredYear('${_day(_registered.text)?.year ?? ''}').trim(),
             registered: _day(_registered.text),
             now: widget.now,
           ),
           if (other) ...[
             UploadTile(
               key: const ValueKey('vehicle-authorisation'),
-              label: 'Authorisation letter from the owner',
+              label: context.t.drvRegAuthorisationLetter,
               subtitle: _t(v['authorisation_letter_url']).isEmpty
-                  ? 'Required · on letterhead, naming you and plate ${_t(v['plate'])}'
-                  : 'Uploaded',
+                  ? context.t.drvRegAuthorisationLetterHint(_t(v['plate']))
+                  : context.t.drvRegUploaded,
               done: _t(v['authorisation_letter_url']).isNotEmpty,
               icon: Icons.upload_file,
               busy: _uploading == 'authorisation_letter_url',
@@ -1669,20 +1672,20 @@ class _VehicleRegistrationStepState extends ConsumerState<VehicleRegistrationSte
             ),
             UploadTile(
               key: const ValueKey('vehicle-agreement'),
-              label: 'Rental / hire-purchase agreement',
-              subtitle: _t(v['hire_agreement_url']).isEmpty ? 'Optional' : 'Uploaded',
+              label: context.t.drvRegHireAgreement,
+              subtitle: _t(v['hire_agreement_url']).isEmpty ? context.t.drvRegOptional : context.t.drvRegUploaded,
               done: _t(v['hire_agreement_url']).isNotEmpty,
               icon: Icons.upload_file,
               busy: _uploading == 'hire_agreement_url',
               onTap: busy ? null : () => _uploadVehicleFile('hire_agreement_url', 'agreement'),
             ),
           ],
-          _section(context, 'Photos of the vehicle'),
+          _section(context, context.t.drvRegPhotosOfVehicle),
           for (final slot in vehiclePhotoSlots)
             UploadTile(
               key: ValueKey('vehicle-photo-$slot'),
-              label: '${slot[0].toUpperCase()}${slot.substring(1)}',
-              subtitle: _t(v['image_$slot']).isEmpty ? 'Required' : 'Added',
+              label: _slotLabel(context, slot),
+              subtitle: _t(v['image_$slot']).isEmpty ? context.t.drvRegRequired : context.t.drvRegAdded,
               done: _t(v['image_$slot']).isNotEmpty,
               busy: _uploading == 'image_$slot',
               onTap: busy ? null : () => _uploadVehicleFile('image_$slot', 'photos'),
@@ -1691,7 +1694,7 @@ class _VehicleRegistrationStepState extends ConsumerState<VehicleRegistrationSte
           BusyButton.filled(
             key: const ValueKey('vehicle-continue'),
             onPressed: busy ? null : _finish,
-            child: Text(_checkingPlate ? 'Checking the photos for the plate…' : 'Continue'),
+            child: Text(_checkingPlate ? context.t.drvRegCheckingPlate : context.t.drvRegContinue),
           ),
         ]);
     }

@@ -21,6 +21,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/city_to_city.dart';
 import '../../core/city_to_city_seats.dart' show C2cTrip, C2cTripStatus;
 import '../../data/city_to_city_repository.dart';
+import '../../l10n/l10n.dart';
 import '../../providers.dart' show partnerProvider;
 import '../../widgets/back_or_go_button.dart';
 import '../../widgets/busy.dart';
@@ -59,7 +60,7 @@ class _CityToCityDriverScreenState extends ConsumerState<CityToCityDriverScreen>
     return Scaffold(
       appBar: AppBar(
         leading: const BackOrGoButton(fallback: '/drive'),
-        title: const Text('City to City'),
+        title: Text(context.t.drvCityTitle),
         actions: [
           if (header != null)
             Padding(
@@ -157,12 +158,16 @@ class _Tabs extends StatelessWidget {
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(color: look.box, borderRadius: BorderRadius.circular(24)),
       child: Row(children: [
-        pill(C2cDriverTab.requests, 'Requests'),
+        pill(C2cDriverTab.requests, context.t.drvCityRequests),
         const SizedBox(width: 4),
         pill(C2cDriverTab.trips, tripsLabel),
         const SizedBox(width: 4),
-        pill(C2cDriverTab.post, 'Post a trip',
-            sub: seatRequests == 0 ? null : '$seatRequests ${seatRequests == 1 ? 'request' : 'requests'}'),
+        pill(C2cDriverTab.post, context.t.drvCityPostATrip,
+            sub: seatRequests == 0
+                ? null
+                : seatRequests == 1
+                ? context.t.drvCityRequestCountOne('$seatRequests')
+                : context.t.drvCityRequestCountMany('$seatRequests')),
       ]),
     );
   }
@@ -192,7 +197,7 @@ class _RequestsTab extends ConsumerWidget {
                 EmptyState(
                   key: const ValueKey('c2c-driver-blocked'),
                   icon: Icons.lock_outline,
-                  title: "You can't take City to City trips yet",
+                  title: context.t.drvCityBlockedTitle,
                   message: block,
                 )
               else ...[
@@ -204,7 +209,7 @@ class _RequestsTab extends ConsumerWidget {
                   Icon(Icons.check_circle, size: 18, color: look.onGood),
                   const SizedBox(width: 6),
                   Expanded(
-                    child: Text('Skip any request: no penalty',
+                    child: Text(context.t.drvCitySkipNoPenalty,
                         style: t.textTheme.bodySmall?.copyWith(color: look.onGood)),
                   ),
                 ]),
@@ -215,8 +220,8 @@ class _RequestsTab extends ConsumerWidget {
                     child: EmptyState(
                       key: const ValueKey('c2c-driver-no-requests'),
                       icon: Icons.route,
-                      title: 'No City to City requests right now',
-                      message: 'Requests from your service area show here as riders send them.',
+                      title: context.t.drvCityNoRequestsTitle,
+                      message: context.t.drvCityNoRequestsBody,
                     ),
                   ),
                 // Kept mounted while empty, so the last card still slides out.
@@ -273,8 +278,8 @@ class C2cRequestCard extends ConsumerWidget {
                   const SizedBox(height: 2),
                   Text(c2cRequestWhen(b), style: t.textTheme.bodySmall?.copyWith(color: look.muted)),
                   const SizedBox(height: 2),
-                  _SmallLine(icon: Icons.trip_origin, color: look.accent, text: 'Pickup: ${c2cAreaLine(b.pickupPlace, b.pickupName)}'),
-                  _SmallLine(icon: Icons.location_on, color: look.drop, text: 'Drop-off: ${c2cAreaLine(b.dropPlace, b.dropName)}'),
+                  _SmallLine(icon: Icons.trip_origin, color: look.accent, text: context.t.drvCityPickupArea(c2cAreaLine(b.pickupPlace, b.pickupName))),
+                  _SmallLine(icon: Icons.location_on, color: look.drop, text: context.t.drvCityDropArea(c2cAreaLine(b.dropPlace, b.dropName))),
                 ]),
               ),
               const SizedBox(width: 8),
@@ -301,14 +306,14 @@ class C2cRequestCard extends ConsumerWidget {
                     key: ValueKey('c2c-upload-permit-${r.id}'),
                     onPressed: () => _openPermits(context),
                     icon: const Icon(Icons.upload_file),
-                    label: const Text('Upload permit'),
+                    label: Text(context.t.drvCityUploadPermit),
                   )
                 else if (!r.eligibility.experienceOk && feed.canSetDrivingSince)
                   OutlinedButton.icon(
                     key: ValueKey('c2c-add-driving-since-${r.id}'),
                     onPressed: () => askC2cDrivingSince(context, ref),
                     icon: const Icon(Icons.event),
-                    label: const Text('Add date'),
+                    label: Text(context.t.drvCityAddDate),
                   ),
               ])
             else if (mine != null)
@@ -323,7 +328,7 @@ class C2cRequestCard extends ConsumerWidget {
                 BusyButton.text(
                   key: ValueKey('c2c-withdraw-${r.id}'),
                   onPressed: () => withdrawC2cOffer(context, ref, mine.id),
-                  child: const Text('Withdraw'),
+                  child: Text(context.t.drvCityWithdraw),
                 ),
               ])
             else
@@ -335,7 +340,7 @@ class C2cRequestCard extends ConsumerWidget {
                       child: OutlinedButton(
                         key: ValueKey('c2c-offer-${r.id}'),
                         onPressed: () => makeC2cOffer(context, ref, b, price: start),
-                        child: Text(fixed ? 'Pick a time' : 'Offer ${c2cMoney(start, b.currency)}'),
+                        child: Text(fixed ? context.t.drvCityPickATime : context.t.drvCityOfferAmount(c2cMoney(start, b.currency))),
                       ),
                     ),
                   ),
@@ -348,7 +353,7 @@ class C2cRequestCard extends ConsumerWidget {
                       key: ValueKey('c2c-accept-${r.id}'),
                       style: FilledButton.styleFrom(backgroundColor: look.hero, foregroundColor: look.onHero),
                       onPressed: () => acceptC2cFare(context, ref, b),
-                      child: Text('Accept ${c2cMoney(fixed ? start : b.fare, b.currency)}'),
+                      child: Text(context.t.drvCityAccept(c2cMoney(fixed ? start : b.fare, b.currency))),
                     ),
                   ),
                 ),
@@ -373,7 +378,7 @@ class _RouteTitle extends StatelessWidget {
     final style = t.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w500);
     return Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 4, children: [
       Text(b.pickupPlace.city ?? b.pickupPlace.state ?? b.pickupName, style: style),
-      Icon(Icons.arrow_forward, size: 18, color: look.muted, semanticLabel: 'to'),
+      Icon(Icons.arrow_forward, size: 18, color: look.muted, semanticLabel: context.t.drvCityRouteTo),
       Text(b.dropPlace.city ?? b.dropPlace.state ?? b.dropName, style: style),
     ]);
   }
@@ -414,7 +419,7 @@ class _DrivingSinceCard extends ConsumerWidget {
         Icon(Icons.badge_outlined, color: look.onWarn),
         const SizedBox(width: 10),
         Expanded(
-          child: Text('Most routes need a few years of driving. Add when your licence was first issued.',
+          child: Text(context.t.drvCityDrivingSinceCard,
               style: t.textTheme.bodySmall?.copyWith(color: look.onWarn)),
         ),
         const SizedBox(width: 8),
@@ -422,7 +427,7 @@ class _DrivingSinceCard extends ConsumerWidget {
           key: const ValueKey('c2c-driving-since-open'),
           style: TextButton.styleFrom(foregroundColor: look.onWarn),
           onPressed: () => askC2cDrivingSince(context, ref),
-          child: const Text('Add date'),
+          child: Text(context.t.drvCityAddDate),
         ),
       ]),
     );
@@ -490,40 +495,40 @@ class _TripsTab extends ConsumerWidget {
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
         children: [
           if (empty)
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: 24),
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 24),
               child: EmptyState(
-                key: ValueKey('c2c-driver-no-trips'),
+                key: const ValueKey('c2c-driver-no-trips'),
                 icon: Icons.event_outlined,
-                title: 'No City to City trips yet',
-                message: 'Offer on a request. When the rider picks you, the trip shows here.',
+                title: context.t.drvCityNoTripsTitle,
+                message: context.t.drvCityNoTripsBody,
               ),
             ),
           if (g.today.isNotEmpty) ...[
-            heading('Today'),
+            heading(context.t.drvCityToday),
             for (final b in g.today) _TripRow(booking: b),
           ],
           if (g.later.isNotEmpty) ...[
-            heading('Booked'),
+            heading(context.t.drvCityBookedHeading),
             for (final b in g.later) _TripRow(booking: b),
           ],
           if (offered.isNotEmpty) ...[
-            heading('Offered'),
+            heading(context.t.drvCityOfferedHeading),
             for (final r in offered)
               _TripRow(
                 booking: r.booking,
-                tag: 'Offered',
+                tag: context.t.drvCityOfferedTag,
                 when: c2cRequestWhen(r.booking),
                 money: c2cKeepLine(r.myOffer!.price, r.commissionRate, r.booking.currency),
               ),
           ],
           if (g.done.isNotEmpty) ...[
-            heading('Done'),
+            heading(context.t.drvCityDoneHeading),
             for (final b in g.done) _TripRow(booking: b),
           ],
           if (!empty) ...[
             const SizedBox(height: 8),
-            Text('Riders see your car and plate once booked.',
+            Text(context.t.drvCityCarPlateNote,
                 style: t.textTheme.bodySmall?.copyWith(color: look.muted)),
           ],
         ],
@@ -604,11 +609,17 @@ class PartnerCityToCityCard extends ConsumerWidget {
       child: ListTile(
         leading: const Icon(Icons.route),
         title: Text(
-          ['City to City', if (open.isNotEmpty) '${open.length} ${open.length == 1 ? 'request' : 'requests'}'].join(' · '),
+          [
+            context.t.drvCityTitle,
+            if (open.isNotEmpty)
+              open.length == 1
+                  ? context.t.drvCityRequestCountOne('${open.length}')
+                  : context.t.drvCityRequestCountMany('${open.length}'),
+          ].join(' · '),
           style: const TextStyle(fontWeight: FontWeight.w600),
         ),
         subtitle: Text(
-          next == null ? 'Whole-car trips to other cities' : 'Next: ${next.route}, ${c2cDayTime(next.leaves)}',
+          next == null ? context.t.drvCityCardSub : context.t.drvCityNextTrip(next.route, c2cDayTime(next.leaves)),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: t.textTheme.bodySmall,

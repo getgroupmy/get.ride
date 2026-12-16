@@ -1430,7 +1430,10 @@ class _GetRideAppState extends ConsumerState<GetRideApp> {
       routerConfig: router,
       // The phone's text size is honoured up to [maxAppTextScale]: beyond it
       // rows of buttons and switches no longer fit a phone's width.
-      builder: (_, child) => MediaQuery.withClampedTextScaling(
+      builder: (context, child) {
+        // Helpers with no BuildContext write in the same language (appText).
+        setAppTextLocale(Localizations.localeOf(context));
+        return MediaQuery.withClampedTextScaling(
         maxScaleFactor: maxAppTextScale,
         child: MapAppearanceScope(
           appearance: maps,
@@ -1500,7 +1503,8 @@ class _GetRideAppState extends ConsumerState<GetRideApp> {
             ),
           ),
         ),
-      ),
+      );
+      },
     );
   }
 }
