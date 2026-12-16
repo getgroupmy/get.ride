@@ -14,6 +14,8 @@ library;
 import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/date_symbol_data_local.dart' show initializeDateFormatting;
+import 'package:intl/intl.dart' show DateFormat, Intl;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../providers.dart' show profileProvider, supabaseProvider;
@@ -107,13 +109,35 @@ AppLocalizations _appText = lookupAppLocalizations(const Locale('en'));
 AppLocalizations get appText => _appText;
 
 /// Set by the app (MaterialApp.builder) to the language on screen.
+/// Dates (month and day names) follow it too: [Intl.defaultLocale] is set
+/// to the same language once its date names are loaded.
 void setAppTextLocale(Locale locale) {
   try {
     _appText = lookupAppLocalizations(locale);
   } catch (_) {
     _appText = lookupAppLocalizations(const Locale('en'));
   }
+  _setDateLocale(_appText.localeName);
 }
+
+bool _dateNamesLoaded = false;
+
+void _setDateLocale(String name) {
+  void apply() {
+    final tag = Intl.canonicalizedLocale(name);
+    Intl.defaultLocale = name == 'en' || !DateFormat.localeExists(tag) ? null : tag;
+  }
+
+  if (_dateNamesLoaded) return apply();
+  initializeDateFormatting().then((_) {
+    _dateNamesLoaded = true;
+    apply();
+  });
+}
+
+/// Runs [build] with dates in English: the PDF receipts and invoices, whose
+/// font has Latin letters only.
+T pdfInEnglish<T>(T Function() build) => Intl.withLocale('en', build);
 
 extension AppText on BuildContext {
   /// The app's text in the current language; English where the app has no

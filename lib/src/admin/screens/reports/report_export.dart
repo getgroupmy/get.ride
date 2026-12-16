@@ -17,6 +17,7 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../../core/ai_report.dart';
 import '../../../platform/web_download.dart';
+import '../../../l10n/l10n.dart' show pdfInEnglish;
 
 export '../../../core/ai_report_xlsx.dart' show reportXlsx;
 
@@ -43,7 +44,7 @@ Future<Uint8List> buildReportPdf(
   required String period,
   required String madeAt,
   Uint8List? logo,
-}) {
+}) => pdfInEnglish(() {
   final doc = pw.Document(title: _latin1(title), author: 'GET.ride', creator: 'GET.ride');
   const ink = PdfColor.fromInt(0xff17202b);
   const muted = PdfColor.fromInt(0xff5d6b7b);
@@ -139,7 +140,7 @@ Future<Uint8List> buildReportPdf(
     ),
   );
   return doc.save();
-}
+});
 
 /// The app's icon for the PDF's top; null where it can't be read.
 Future<Uint8List?> reportLogo() async {

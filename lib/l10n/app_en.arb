@@ -39882,5 +39882,288 @@
       }
     }
   },
-  "kCityToCityOwedBlock": "New City to City trips can be booked once it is paid."
+  "kCityToCityOwedBlock": "New City to City trips can be booked once it is paid.",
+  "kDelPageRetention1": "When your account is deleted, it is closed and hidden at once: you are signed out on every device, nobody can sign in to it or find it by your phone number, open ride requests and upcoming bookings are cancelled, and your number is free to use for a new account.",
+  "@kDelPageRetention1": {
+    "description": "Public \"Delete your GET.ride account\" page (getride.my/delete-account)."
+  },
+  "kDelPageRetention2": "We then keep the closed account for {days}. During that time we keep your trips, receipts and payments, your GET.wallet, GET.credit and GET.coin records, safety reports and support conversations, with the personal details that go with them.",
+  "@kDelPageRetention2": {
+    "description": "Public \"Delete your GET.ride account\" page (getride.my/delete-account).",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "kDelPageRetention3": "We keep them because the law requires us to keep tax and financial records, because we must be able to look into safety reports and fraud, and so we can settle disputes about trips and payments.",
+  "@kDelPageRetention3": {
+    "description": "Public \"Delete your GET.ride account\" page (getride.my/delete-account)."
+  },
+  "kDelPageRetention4": "After {days} your personal details are wiped from your account. Trip and payment records are then kept only without your name and phone number. Copies in support records and backups are kept securely and are not used for anything else.",
+  "@kDelPageRetention4": {
+    "description": "Public \"Delete your GET.ride account\" page (getride.my/delete-account).",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "kDelPageOneDay": "1 day",
+  "@kDelPageOneDay": {
+    "description": "Public \"Delete your GET.ride account\" page (getride.my/delete-account)."
+  },
+  "kDelPageDays": "{count} days",
+  "@kDelPageDays": {
+    "description": "Public \"Delete your GET.ride account\" page (getride.my/delete-account).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "kDelPageSignInStep1": "Enter your mobile number and tap Text me a code.",
+  "@kDelPageSignInStep1": {
+    "description": "Public \"Delete your GET.ride account\" page (getride.my/delete-account)."
+  },
+  "kDelPageSignInStep2": "Enter the 6-digit code we text you. This signs you in.",
+  "@kDelPageSignInStep2": {
+    "description": "Public \"Delete your GET.ride account\" page (getride.my/delete-account)."
+  },
+  "kDelPageSignInStep3": "Read what happens, then tap Delete my account. It is deleted straight away.",
+  "@kDelPageSignInStep3": {
+    "description": "Public \"Delete your GET.ride account\" page (getride.my/delete-account)."
+  },
+  "kDelPagePhoneStep1": "Enter the mobile number of your account and tap Text me a code.",
+  "@kDelPagePhoneStep1": {
+    "description": "Public \"Delete your GET.ride account\" page (getride.my/delete-account)."
+  },
+  "kDelPagePhoneStep2": "Enter the 6-digit code we text you (it works for {minutes} minutes).",
+  "@kDelPagePhoneStep2": {
+    "description": "Public \"Delete your GET.ride account\" page (getride.my/delete-account).",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "kDelPagePhoneStepNow": "Your account is deleted straight away.",
+  "@kDelPagePhoneStepNow": {
+    "description": "Public \"Delete your GET.ride account\" page (getride.my/delete-account)."
+  },
+  "kDelPagePhoneStepLater": "We sign you out on every device and delete your account after {days}. To change your mind, just sign in to GET.ride again before then.",
+  "@kDelPagePhoneStepLater": {
+    "description": "Public \"Delete your GET.ride account\" page (getride.my/delete-account).",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "kDelPageDeleted1": "You are signed out on every device and can't sign in to this account again.",
+  "@kDelPageDeleted1": {
+    "description": "Public \"Delete your GET.ride account\" page (getride.my/delete-account)."
+  },
+  "kDelPageDeleted2": "Your phone number is released. Signing up with it again makes a new account.",
+  "@kDelPageDeleted2": {
+    "description": "Public \"Delete your GET.ride account\" page (getride.my/delete-account)."
+  },
+  "kDelPageDeleted3": "A ride request still looking for a driver, and your upcoming scheduled rides, are cancelled with no fee.",
+  "@kDelPageDeleted3": {
+    "description": "Public \"Delete your GET.ride account\" page (getride.my/delete-account)."
+  },
+  "kDelPageDeleted4": "Drivers: you are taken off the map, your partner profile is closed, and bookings you took go to another driver.",
+  "@kDelPageDeleted4": {
+    "description": "Public \"Delete your GET.ride account\" page (getride.my/delete-account)."
+  },
+  "kDelPageDeleted5": "The notification tokens of your devices are removed.",
+  "@kDelPageDeleted5": {
+    "description": "Public \"Delete your GET.ride account\" page (getride.my/delete-account)."
+  },
+  "kDelPageWiped1": "Your name, email, ID number, address, date of birth, gender and nationality.",
+  "@kDelPageWiped1": {
+    "description": "Public \"Delete your GET.ride account\" page (getride.my/delete-account)."
+  },
+  "kDelPageWiped2": "Your profile photo, ID photos and PIN.",
+  "@kDelPageWiped2": {
+    "description": "Public \"Delete your GET.ride account\" page (getride.my/delete-account)."
+  },
+  "kDelPageWiped3": "Partner documents (licence, permits, insurance, vehicle papers) and their files.",
+  "@kDelPageWiped3": {
+    "description": "Public \"Delete your GET.ride account\" page (getride.my/delete-account)."
+  },
+  "kDelPageWiped4": "Emergency contacts, saved places, favourite drivers, personal QR codes and notifications.",
+  "@kDelPageWiped4": {
+    "description": "Public \"Delete your GET.ride account\" page (getride.my/delete-account)."
+  },
+  "kDelPageWiped5": "Your location history and Voice Protection recordings.",
+  "@kDelPageWiped5": {
+    "description": "Public \"Delete your GET.ride account\" page (getride.my/delete-account)."
+  },
+  "kDelPageWiped6": "Your name and number on past trips and safety reports. They then read \"Deleted user\".",
+  "@kDelPageWiped6": {
+    "description": "Public \"Delete your GET.ride account\" page (getride.my/delete-account)."
+  },
+  "kDelPageKept1": "Trips and receipts (times, places, fares) and payments: tax and financial record-keeping law requires them. Your name and number are removed.",
+  "@kDelPageKept1": {
+    "description": "Public \"Delete your GET.ride account\" page (getride.my/delete-account)."
+  },
+  "kDelPageKept2": "The GET.wallet, GET.credit and GET.coin ledger, and any amount a partner still owes: the same reason. Balances are frozen when you delete, so use or settle them first.",
+  "@kDelPageKept2": {
+    "description": "Public \"Delete your GET.ride account\" page (getride.my/delete-account)."
+  },
+  "kDelPageKept3": "Ratings and support conversations, without your name: to settle disputes and keep riders and drivers safe.",
+  "@kDelPageKept3": {
+    "description": "Public \"Delete your GET.ride account\" page (getride.my/delete-account)."
+  },
+  "kDelPageKept4": "A record that the account was deleted, and when: to show we did what you asked.",
+  "@kDelPageKept4": {
+    "description": "Public \"Delete your GET.ride account\" page (getride.my/delete-account)."
+  },
+  "kDelPageDeletedTitle": "What is deleted straight away",
+  "@kDelPageDeletedTitle": {
+    "description": "Public \"Delete your GET.ride account\" page (getride.my/delete-account)."
+  },
+  "kDelPageDeletedIntro": "When your account is deleted:",
+  "@kDelPageDeletedIntro": {
+    "description": "Public \"Delete your GET.ride account\" page (getride.my/delete-account)."
+  },
+  "kDelPageWipedTitle": "What is wiped after {days}",
+  "@kDelPageWipedTitle": {
+    "description": "Public \"Delete your GET.ride account\" page (getride.my/delete-account).",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "kDelPageWipedIntro": "Until then the deleted account is kept, frozen, so we can answer disputes and, if you ask, move your history to a new account. After {days} our team wipes:",
+  "@kDelPageWipedIntro": {
+    "description": "Public \"Delete your GET.ride account\" page (getride.my/delete-account).",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "kDelPageKeptTitle": "What we keep and why",
+  "@kDelPageKeptTitle": {
+    "description": "Public \"Delete your GET.ride account\" page (getride.my/delete-account)."
+  },
+  "kDelPageHowLongTitle": "How long",
+  "@kDelPageHowLongTitle": {
+    "description": "Public \"Delete your GET.ride account\" page (getride.my/delete-account)."
+  },
+  "kDelPageHowLongPhone": "A request by phone: {wait}.",
+  "@kDelPageHowLongPhone": {
+    "description": "Public \"Delete your GET.ride account\" page (getride.my/delete-account).",
+    "placeholders": {
+      "wait": {
+        "type": "String"
+      }
+    }
+  },
+  "kDelPageNoWaiting": "no waiting",
+  "@kDelPageNoWaiting": {
+    "description": "Public \"Delete your GET.ride account\" page (getride.my/delete-account)."
+  },
+  "kDelPageToChangeMind": "{days} to change your mind",
+  "@kDelPageToChangeMind": {
+    "description": "Public \"Delete your GET.ride account\" page (getride.my/delete-account).",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "kDelPageHowLongFrozen": "The deleted account, frozen: {days}, then personal details are wiped.",
+  "@kDelPageHowLongFrozen": {
+    "description": "Public \"Delete your GET.ride account\" page (getride.my/delete-account).",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "kDelPageHowLongLocation": "Location history: at most 90 days, deleted or not.",
+  "@kDelPageHowLongLocation": {
+    "description": "Public \"Delete your GET.ride account\" page (getride.my/delete-account)."
+  },
+  "kDelPageHowLongNotifications": "Notifications: at most 90 days.",
+  "@kDelPageHowLongNotifications": {
+    "description": "Public \"Delete your GET.ride account\" page (getride.my/delete-account)."
+  },
+  "kDelPageHowLongFinancial": "Anonymised trips, payments and the wallet ledger: {period}.",
+  "@kDelPageHowLongFinancial": {
+    "description": "Public \"Delete your GET.ride account\" page (getride.my/delete-account).",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "kDelPageHowLongSupport": "Support conversations and call records: {period}.",
+  "@kDelPageHowLongSupport": {
+    "description": "Public \"Delete your GET.ride account\" page (getride.my/delete-account).",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "kDelPageHowLongBackups": "Backup copies: {period}. They are not used to bring the account back.",
+  "@kDelPageHowLongBackups": {
+    "description": "Public \"Delete your GET.ride account\" page (getride.my/delete-account).",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "kDelPageFinancialPeriod": "kept with no end date, without your name and phone number",
+  "@kDelPageFinancialPeriod": {
+    "description": "Public \"Delete your GET.ride account\" page (getride.my/delete-account)."
+  },
+  "kDelPageNoEndDate": "kept with no end date",
+  "@kDelPageNoEndDate": {
+    "description": "Public \"Delete your GET.ride account\" page (getride.my/delete-account)."
+  },
+  "kDelPageWrongCode": "That code is wrong or has expired. Check it, or ask for a new one.",
+  "@kDelPageWrongCode": {
+    "description": "Public \"Delete your GET.ride account\" page (getride.my/delete-account)."
+  },
+  "kDelPageSendFailed": "Couldn't send your request. Please try again.",
+  "@kDelPageSendFailed": {
+    "description": "Public \"Delete your GET.ride account\" page (getride.my/delete-account)."
+  },
+  "kDelPageCodeSent": "If {phone} has a GET.ride account, we have texted it a 6-digit code. No text after a minute? Check the number, or ask for a new code.",
+  "@kDelPageCodeSent": {
+    "description": "Public \"Delete your GET.ride account\" page (getride.my/delete-account).",
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "kRemoteActionTapToConfirm": "{prompt}. Tap to confirm",
+  "@kRemoteActionTapToConfirm": {
+    "description": "Driver phone: support asked for an action ({prompt}, e.g. \"Support asked you to go online\"); the driver taps Confirm to do it.",
+    "placeholders": {
+      "prompt": {
+        "type": "String"
+      }
+    }
+  },
+  "kRemoteActionConfirm": "Confirm",
+  "@kRemoteActionConfirm": {
+    "description": "Button on that notice."
+  },
+  "kSavedPlaceHome": "Home",
+  "@kSavedPlaceHome": {
+    "description": "A rider's saved place: their home."
+  },
+  "kSavedPlaceWork": "Work",
+  "@kSavedPlaceWork": {
+    "description": "A rider's saved place: their workplace."
+  }
 }

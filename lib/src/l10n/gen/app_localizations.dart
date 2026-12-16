@@ -60225,6 +60225,306 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New City to City trips can be booked once it is paid.'**
   String get kCityToCityOwedBlock;
+
+  /// Public "Delete your GET.ride account" page (getride.my/delete-account).
+  ///
+  /// In en, this message translates to:
+  /// **'When your account is deleted, it is closed and hidden at once: you are signed out on every device, nobody can sign in to it or find it by your phone number, open ride requests and upcoming bookings are cancelled, and your number is free to use for a new account.'**
+  String get kDelPageRetention1;
+
+  /// Public "Delete your GET.ride account" page (getride.my/delete-account).
+  ///
+  /// In en, this message translates to:
+  /// **'We then keep the closed account for {days}. During that time we keep your trips, receipts and payments, your GET.wallet, GET.credit and GET.coin records, safety reports and support conversations, with the personal details that go with them.'**
+  String kDelPageRetention2(String days);
+
+  /// Public "Delete your GET.ride account" page (getride.my/delete-account).
+  ///
+  /// In en, this message translates to:
+  /// **'We keep them because the law requires us to keep tax and financial records, because we must be able to look into safety reports and fraud, and so we can settle disputes about trips and payments.'**
+  String get kDelPageRetention3;
+
+  /// Public "Delete your GET.ride account" page (getride.my/delete-account).
+  ///
+  /// In en, this message translates to:
+  /// **'After {days} your personal details are wiped from your account. Trip and payment records are then kept only without your name and phone number. Copies in support records and backups are kept securely and are not used for anything else.'**
+  String kDelPageRetention4(String days);
+
+  /// Public "Delete your GET.ride account" page (getride.my/delete-account).
+  ///
+  /// In en, this message translates to:
+  /// **'1 day'**
+  String get kDelPageOneDay;
+
+  /// Public "Delete your GET.ride account" page (getride.my/delete-account).
+  ///
+  /// In en, this message translates to:
+  /// **'{count} days'**
+  String kDelPageDays(int count);
+
+  /// Public "Delete your GET.ride account" page (getride.my/delete-account).
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your mobile number and tap Text me a code.'**
+  String get kDelPageSignInStep1;
+
+  /// Public "Delete your GET.ride account" page (getride.my/delete-account).
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-digit code we text you. This signs you in.'**
+  String get kDelPageSignInStep2;
+
+  /// Public "Delete your GET.ride account" page (getride.my/delete-account).
+  ///
+  /// In en, this message translates to:
+  /// **'Read what happens, then tap Delete my account. It is deleted straight away.'**
+  String get kDelPageSignInStep3;
+
+  /// Public "Delete your GET.ride account" page (getride.my/delete-account).
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the mobile number of your account and tap Text me a code.'**
+  String get kDelPagePhoneStep1;
+
+  /// Public "Delete your GET.ride account" page (getride.my/delete-account).
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-digit code we text you (it works for {minutes} minutes).'**
+  String kDelPagePhoneStep2(int minutes);
+
+  /// Public "Delete your GET.ride account" page (getride.my/delete-account).
+  ///
+  /// In en, this message translates to:
+  /// **'Your account is deleted straight away.'**
+  String get kDelPagePhoneStepNow;
+
+  /// Public "Delete your GET.ride account" page (getride.my/delete-account).
+  ///
+  /// In en, this message translates to:
+  /// **'We sign you out on every device and delete your account after {days}. To change your mind, just sign in to GET.ride again before then.'**
+  String kDelPagePhoneStepLater(String days);
+
+  /// Public "Delete your GET.ride account" page (getride.my/delete-account).
+  ///
+  /// In en, this message translates to:
+  /// **'You are signed out on every device and can\'t sign in to this account again.'**
+  String get kDelPageDeleted1;
+
+  /// Public "Delete your GET.ride account" page (getride.my/delete-account).
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone number is released. Signing up with it again makes a new account.'**
+  String get kDelPageDeleted2;
+
+  /// Public "Delete your GET.ride account" page (getride.my/delete-account).
+  ///
+  /// In en, this message translates to:
+  /// **'A ride request still looking for a driver, and your upcoming scheduled rides, are cancelled with no fee.'**
+  String get kDelPageDeleted3;
+
+  /// Public "Delete your GET.ride account" page (getride.my/delete-account).
+  ///
+  /// In en, this message translates to:
+  /// **'Drivers: you are taken off the map, your partner profile is closed, and bookings you took go to another driver.'**
+  String get kDelPageDeleted4;
+
+  /// Public "Delete your GET.ride account" page (getride.my/delete-account).
+  ///
+  /// In en, this message translates to:
+  /// **'The notification tokens of your devices are removed.'**
+  String get kDelPageDeleted5;
+
+  /// Public "Delete your GET.ride account" page (getride.my/delete-account).
+  ///
+  /// In en, this message translates to:
+  /// **'Your name, email, ID number, address, date of birth, gender and nationality.'**
+  String get kDelPageWiped1;
+
+  /// Public "Delete your GET.ride account" page (getride.my/delete-account).
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile photo, ID photos and PIN.'**
+  String get kDelPageWiped2;
+
+  /// Public "Delete your GET.ride account" page (getride.my/delete-account).
+  ///
+  /// In en, this message translates to:
+  /// **'Partner documents (licence, permits, insurance, vehicle papers) and their files.'**
+  String get kDelPageWiped3;
+
+  /// Public "Delete your GET.ride account" page (getride.my/delete-account).
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency contacts, saved places, favourite drivers, personal QR codes and notifications.'**
+  String get kDelPageWiped4;
+
+  /// Public "Delete your GET.ride account" page (getride.my/delete-account).
+  ///
+  /// In en, this message translates to:
+  /// **'Your location history and Voice Protection recordings.'**
+  String get kDelPageWiped5;
+
+  /// Public "Delete your GET.ride account" page (getride.my/delete-account).
+  ///
+  /// In en, this message translates to:
+  /// **'Your name and number on past trips and safety reports. They then read \"Deleted user\".'**
+  String get kDelPageWiped6;
+
+  /// Public "Delete your GET.ride account" page (getride.my/delete-account).
+  ///
+  /// In en, this message translates to:
+  /// **'Trips and receipts (times, places, fares) and payments: tax and financial record-keeping law requires them. Your name and number are removed.'**
+  String get kDelPageKept1;
+
+  /// Public "Delete your GET.ride account" page (getride.my/delete-account).
+  ///
+  /// In en, this message translates to:
+  /// **'The GET.wallet, GET.credit and GET.coin ledger, and any amount a partner still owes: the same reason. Balances are frozen when you delete, so use or settle them first.'**
+  String get kDelPageKept2;
+
+  /// Public "Delete your GET.ride account" page (getride.my/delete-account).
+  ///
+  /// In en, this message translates to:
+  /// **'Ratings and support conversations, without your name: to settle disputes and keep riders and drivers safe.'**
+  String get kDelPageKept3;
+
+  /// Public "Delete your GET.ride account" page (getride.my/delete-account).
+  ///
+  /// In en, this message translates to:
+  /// **'A record that the account was deleted, and when: to show we did what you asked.'**
+  String get kDelPageKept4;
+
+  /// Public "Delete your GET.ride account" page (getride.my/delete-account).
+  ///
+  /// In en, this message translates to:
+  /// **'What is deleted straight away'**
+  String get kDelPageDeletedTitle;
+
+  /// Public "Delete your GET.ride account" page (getride.my/delete-account).
+  ///
+  /// In en, this message translates to:
+  /// **'When your account is deleted:'**
+  String get kDelPageDeletedIntro;
+
+  /// Public "Delete your GET.ride account" page (getride.my/delete-account).
+  ///
+  /// In en, this message translates to:
+  /// **'What is wiped after {days}'**
+  String kDelPageWipedTitle(String days);
+
+  /// Public "Delete your GET.ride account" page (getride.my/delete-account).
+  ///
+  /// In en, this message translates to:
+  /// **'Until then the deleted account is kept, frozen, so we can answer disputes and, if you ask, move your history to a new account. After {days} our team wipes:'**
+  String kDelPageWipedIntro(String days);
+
+  /// Public "Delete your GET.ride account" page (getride.my/delete-account).
+  ///
+  /// In en, this message translates to:
+  /// **'What we keep and why'**
+  String get kDelPageKeptTitle;
+
+  /// Public "Delete your GET.ride account" page (getride.my/delete-account).
+  ///
+  /// In en, this message translates to:
+  /// **'How long'**
+  String get kDelPageHowLongTitle;
+
+  /// Public "Delete your GET.ride account" page (getride.my/delete-account).
+  ///
+  /// In en, this message translates to:
+  /// **'A request by phone: {wait}.'**
+  String kDelPageHowLongPhone(String wait);
+
+  /// Public "Delete your GET.ride account" page (getride.my/delete-account).
+  ///
+  /// In en, this message translates to:
+  /// **'no waiting'**
+  String get kDelPageNoWaiting;
+
+  /// Public "Delete your GET.ride account" page (getride.my/delete-account).
+  ///
+  /// In en, this message translates to:
+  /// **'{days} to change your mind'**
+  String kDelPageToChangeMind(String days);
+
+  /// Public "Delete your GET.ride account" page (getride.my/delete-account).
+  ///
+  /// In en, this message translates to:
+  /// **'The deleted account, frozen: {days}, then personal details are wiped.'**
+  String kDelPageHowLongFrozen(String days);
+
+  /// Public "Delete your GET.ride account" page (getride.my/delete-account).
+  ///
+  /// In en, this message translates to:
+  /// **'Location history: at most 90 days, deleted or not.'**
+  String get kDelPageHowLongLocation;
+
+  /// Public "Delete your GET.ride account" page (getride.my/delete-account).
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications: at most 90 days.'**
+  String get kDelPageHowLongNotifications;
+
+  /// Public "Delete your GET.ride account" page (getride.my/delete-account).
+  ///
+  /// In en, this message translates to:
+  /// **'Anonymised trips, payments and the wallet ledger: {period}.'**
+  String kDelPageHowLongFinancial(String period);
+
+  /// Public "Delete your GET.ride account" page (getride.my/delete-account).
+  ///
+  /// In en, this message translates to:
+  /// **'Support conversations and call records: {period}.'**
+  String kDelPageHowLongSupport(String period);
+
+  /// Public "Delete your GET.ride account" page (getride.my/delete-account).
+  ///
+  /// In en, this message translates to:
+  /// **'Backup copies: {period}. They are not used to bring the account back.'**
+  String kDelPageHowLongBackups(String period);
+
+  /// Public "Delete your GET.ride account" page (getride.my/delete-account).
+  ///
+  /// In en, this message translates to:
+  /// **'kept with no end date, without your name and phone number'**
+  String get kDelPageFinancialPeriod;
+
+  /// Public "Delete your GET.ride account" page (getride.my/delete-account).
+  ///
+  /// In en, this message translates to:
+  /// **'kept with no end date'**
+  String get kDelPageNoEndDate;
+
+  /// Public "Delete your GET.ride account" page (getride.my/delete-account).
+  ///
+  /// In en, this message translates to:
+  /// **'That code is wrong or has expired. Check it, or ask for a new one.'**
+  String get kDelPageWrongCode;
+
+  /// Public "Delete your GET.ride account" page (getride.my/delete-account).
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t send your request. Please try again.'**
+  String get kDelPageSendFailed;
+
+  /// Public "Delete your GET.ride account" page (getride.my/delete-account).
+  ///
+  /// In en, this message translates to:
+  /// **'If {phone} has a GET.ride account, we have texted it a 6-digit code. No text after a minute? Check the number, or ask for a new code.'**
+  String kDelPageCodeSent(String phone);
+
+  /// Driver phone: support asked for an action ({prompt}, e.g. "Support asked you to go online"); the driver taps Confirm to do it.
+  ///
+  /// In en, this message translates to:
+  /// **'{prompt}. Tap to confirm'**
+  String kRemoteActionTapToConfirm(String prompt);
+
+  /// Button on that notice.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get kRemoteActionConfirm;
 }
 
 class _AppLocalizationsDelegate

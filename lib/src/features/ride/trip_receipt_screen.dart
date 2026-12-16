@@ -473,7 +473,7 @@ class _ReceiptBody extends StatelessWidget {
 
 /// The receipt as an A4 (or [format]) PDF page. Text is kept to the base
 /// font's character set, so the route is written "A to B".
-Future<Uint8List> buildTripReceiptPdf(TripReceipt receipt, {PdfPageFormat format = PdfPageFormat.a4}) {
+Future<Uint8List> buildTripReceiptPdf(TripReceipt receipt, {PdfPageFormat format = PdfPageFormat.a4}) => pdfInEnglish(() {
   final rc = receipt.inEnglish;
   final doc = pw.Document(title: 'GET.ride receipt ${rc.bookingNo}', author: 'GET.ride');
   pw.Widget row(String k, String v, {bool bold = false}) => pw.Padding(
@@ -520,4 +520,4 @@ Future<Uint8List> buildTripReceiptPdf(TripReceipt receipt, {PdfPageFormat format
     ),
   );
   return doc.save();
-}
+});

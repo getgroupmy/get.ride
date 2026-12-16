@@ -7,6 +7,8 @@
 // text below holds a placeholder the owner fills in ([ownerFill]).
 import 'package:flutter/foundation.dart';
 
+import '../l10n/l10n.dart' show appText;
+
 /// Marks text the owner has to write before the page goes to Google Play.
 const ownerFill = 'to be filled in by GET.ride';
 
@@ -15,14 +17,14 @@ const deletionPageDeveloper = 'PUNCAK NIAGA BERSAMA SDN. BHD. (202201025129 (147
 
 /// How long anonymised trip, payment and wallet records are kept. The code
 /// keeps them with no end date (0194: "financial records stay, anonymised").
-const deletionPageFinancialPeriod = 'kept with no end date, without your name and phone number';
+String get deletionPageFinancialPeriod => appText.kDelPageFinancialPeriod;
 
 /// How long support conversations and call records are kept. No end date in the code.
-const deletionPageSupportPeriod = 'kept with no end date';
+String get deletionPageSupportPeriod => appText.kDelPageNoEndDate;
 
 /// How long backups hold a deleted account's data. The office backup keeps
 /// nightly copies and monthly copies for an admin-set number of months (0318).
-const deletionPageBackupPeriod = 'kept with no end date';
+String get deletionPageBackupPeriod => appText.kDelPageNoEndDate;
 
 /// Where people write with questions (as on the privacy page).
 const deletionPageContact = 'support@getride.my';
@@ -38,17 +40,10 @@ const deletionPageInAppPath = '/account/settings/delete';
 /// account is closed and hidden at once, what is kept for [AccountDeletionInfo.retentionDays]
 /// and why, then wiped. The same words go in the privacy policy.
 List<String> deletionRetentionStatement(AccountDeletionInfo i) => [
-  'When your account is deleted, it is closed and hidden at once: you are signed out on every device, '
-      'nobody can sign in to it or find it by your phone number, open ride requests and upcoming bookings '
-      'are cancelled, and your number is free to use for a new account.',
-  'We then keep the closed account for ${dayCount(i.retentionDays)}. During that time we keep your trips, '
-      'receipts and payments, your GET.wallet, GET.credit and GET.coin records, safety reports and support '
-      'conversations, with the personal details that go with them.',
-  'We keep them because the law requires us to keep tax and financial records, because we must be able to '
-      'look into safety reports and fraud, and so we can settle disputes about trips and payments.',
-  'After ${dayCount(i.retentionDays)} your personal details are wiped from your account. Trip and payment '
-      'records are then kept only without your name and phone number. Copies in support records and backups '
-      'are kept securely and are not used for anything else.',
+  appText.kDelPageRetention1,
+  appText.kDelPageRetention2(dayCount(i.retentionDays)),
+  appText.kDelPageRetention3,
+  appText.kDelPageRetention4(dayCount(i.retentionDays)),
 ];
 
 /// Every placeholder on the page, for the owner's checklist.
@@ -80,7 +75,7 @@ class AccountDeletionInfo {
   }
 }
 
-String dayCount(int n) => n == 1 ? '1 day' : '$n days';
+String dayCount(int n) => n == 1 ? appText.kDelPageOneDay : appText.kDelPageDays(n);
 
 /// A titled list on the page.
 @immutable
@@ -92,62 +87,55 @@ class DeletionPageSection {
 }
 
 /// The steps for "Sign in and delete".
-const signInDeleteSteps = [
-  'Enter your mobile number and tap Text me a code.',
-  'Enter the 6-digit code we text you. This signs you in.',
-  'Read what happens, then tap Delete my account. It is deleted straight away.',
+List<String> get signInDeleteSteps => [
+  appText.kDelPageSignInStep1,
+  appText.kDelPageSignInStep2,
+  appText.kDelPageSignInStep3,
 ];
 
 /// The steps for "Request by phone".
 List<String> phoneRequestSteps(AccountDeletionInfo i) => [
-  'Enter the mobile number of your account and tap Text me a code.',
-  'Enter the 6-digit code we text you (it works for ${i.codeMinutes} minutes).',
-  i.graceDays == 0
-      ? 'Your account is deleted straight away.'
-      : 'We sign you out on every device and delete your account after ${dayCount(i.graceDays)}. '
-            'To change your mind, just sign in to GET.ride again before then.',
+  appText.kDelPagePhoneStep1,
+  appText.kDelPagePhoneStep2(i.codeMinutes),
+  i.graceDays == 0 ? appText.kDelPagePhoneStepNow : appText.kDelPagePhoneStepLater(dayCount(i.graceDays)),
 ];
 
 /// What is deleted, what is kept and why, and for how long: what 0194 and
 /// 0334 do, in plain words.
 List<DeletionPageSection> deletionPageSections(AccountDeletionInfo i) => [
-  const DeletionPageSection('What is deleted straight away', [
-    'You are signed out on every device and can\'t sign in to this account again.',
-    'Your phone number is released. Signing up with it again makes a new account.',
-    'A ride request still looking for a driver, and your upcoming scheduled rides, are cancelled with no fee.',
-    'Drivers: you are taken off the map, your partner profile is closed, and bookings you took go to another driver.',
-    'The notification tokens of your devices are removed.',
-  ], intro: 'When your account is deleted:'),
+  DeletionPageSection(appText.kDelPageDeletedTitle, [
+    appText.kDelPageDeleted1,
+    appText.kDelPageDeleted2,
+    appText.kDelPageDeleted3,
+    appText.kDelPageDeleted4,
+    appText.kDelPageDeleted5,
+  ], intro: appText.kDelPageDeletedIntro),
   DeletionPageSection(
-    'What is wiped after ${dayCount(i.retentionDays)}',
-    const [
-      'Your name, email, ID number, address, date of birth, gender and nationality.',
-      'Your profile photo, ID photos and PIN.',
-      'Partner documents (licence, permits, insurance, vehicle papers) and their files.',
-      'Emergency contacts, saved places, favourite drivers, personal QR codes and notifications.',
-      'Your location history and Voice Protection recordings.',
-      'Your name and number on past trips and safety reports. They then read "Deleted user".',
+    appText.kDelPageWipedTitle(dayCount(i.retentionDays)),
+    [
+    appText.kDelPageWiped1,
+    appText.kDelPageWiped2,
+    appText.kDelPageWiped3,
+    appText.kDelPageWiped4,
+    appText.kDelPageWiped5,
+    appText.kDelPageWiped6,
     ],
-    intro:
-        'Until then the deleted account is kept, frozen, so we can answer disputes and, if you ask, '
-        'move your history to a new account. After ${dayCount(i.retentionDays)} our team wipes:',
+    intro: appText.kDelPageWipedIntro(dayCount(i.retentionDays)),
   ),
-  DeletionPageSection('What we keep and why', const [
-    'Trips and receipts (times, places, fares) and payments: tax and financial record-keeping law requires them. '
-        'Your name and number are removed.',
-    'The GET.wallet, GET.credit and GET.coin ledger, and any amount a partner still owes: the same reason. '
-        'Balances are frozen when you delete, so use or settle them first.',
-    'Ratings and support conversations, without your name: to settle disputes and keep riders and drivers safe.',
-    'A record that the account was deleted, and when: to show we did what you asked.',
+  DeletionPageSection(appText.kDelPageKeptTitle, [
+    appText.kDelPageKept1,
+    appText.kDelPageKept2,
+    appText.kDelPageKept3,
+    appText.kDelPageKept4,
   ]),
-  DeletionPageSection('How long', [
-    'A request by phone: ${i.graceDays == 0 ? 'no waiting' : '${dayCount(i.graceDays)} to change your mind'}.',
-    'The deleted account, frozen: ${dayCount(i.retentionDays)}, then personal details are wiped.',
-    'Location history: at most 90 days, deleted or not.',
-    'Notifications: at most 90 days.',
-    'Anonymised trips, payments and the wallet ledger: $deletionPageFinancialPeriod.',
-    'Support conversations and call records: $deletionPageSupportPeriod.',
-    'Backup copies: $deletionPageBackupPeriod. They are not used to bring the account back.',
+  DeletionPageSection(appText.kDelPageHowLongTitle, [
+    appText.kDelPageHowLongPhone(i.graceDays == 0 ? appText.kDelPageNoWaiting : appText.kDelPageToChangeMind(dayCount(i.graceDays))),
+    appText.kDelPageHowLongFrozen(dayCount(i.retentionDays)),
+    appText.kDelPageHowLongLocation,
+    appText.kDelPageHowLongNotifications,
+    appText.kDelPageHowLongFinancial(deletionPageFinancialPeriod),
+    appText.kDelPageHowLongSupport(deletionPageSupportPeriod),
+    appText.kDelPageHowLongBackups(deletionPageBackupPeriod),
   ]),
 ];
 
@@ -155,8 +143,8 @@ List<DeletionPageSection> deletionPageSections(AccountDeletionInfo i) => [
 String? deletionRequestProblem(Object? result) {
   if (result is Map && result['ok'] == true) return null;
   return switch (result is Map ? result['error'] : null) {
-    'wrong_code' => 'That code is wrong or has expired. Check it, or ask for a new one.',
-    _ => 'Couldn\'t send your request. Please try again.',
+    'wrong_code' => appText.kDelPageWrongCode,
+    _ => appText.kDelPageSendFailed,
   };
 }
 
@@ -165,9 +153,7 @@ DateTime? deletionRequestDeleteAfter(Object? result) =>
     result is Map ? DateTime.tryParse('${result['deleteAfter'] ?? ''}')?.toLocal() : null;
 
 /// What the page says once a code is sent. Never whether the number has an account.
-String deletionCodeSentText(String phone) =>
-    'If $phone has a GET.ride account, we have texted it a 6-digit code. No text after a minute? '
-    'Check the number, or ask for a new code.';
+String deletionCodeSentText(String phone) => appText.kDelPageCodeSent(phone);
 
 /// A request as the admin reads it (admin_account_deletion_requests).
 @immutable

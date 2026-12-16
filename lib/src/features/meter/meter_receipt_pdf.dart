@@ -6,6 +6,7 @@ import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
 
 import '../../core/meter_trip.dart';
+import '../../l10n/l10n.dart' show pdfInEnglish;
 import '../partner/driver_permit_screen.dart' show driverPermitProvider;
 
 /// The meter receipt as a PDF, for the phone's own print service (Expo
@@ -18,7 +19,7 @@ Future<Uint8List> buildMeterReceiptPdf(
   PdfPageFormat format = PdfPageFormat.roll80,
   String title = 'GET TAXI METER',
   String? subtitle,
-}) {
+}) => pdfInEnglish(() {
   final doc = pw.Document(title: '$title receipt', author: 'GET.ride');
   pw.Widget row(ReceiptLine l) => pw.Padding(
     padding: const pw.EdgeInsets.symmetric(vertical: 2),
@@ -67,7 +68,7 @@ Future<Uint8List> buildMeterReceiptPdf(
     ),
   );
   return doc.save();
-}
+});
 
 /// Sends a meter receipt to the phone's print service; answers whether it
 /// was printed. A seam so tests don't open the platform dialog.

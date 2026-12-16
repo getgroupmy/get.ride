@@ -36499,4 +36499,208 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get kCityToCityOwedBlock =>
       'Новые поездки City to City можно будет бронировать после оплаты.';
+
+  @override
+  String get kDelPageRetention1 =>
+      'When your account is deleted, it is closed and hidden at once: you are signed out on every device, nobody can sign in to it or find it by your phone number, open ride requests and upcoming bookings are cancelled, and your number is free to use for a new account.';
+
+  @override
+  String kDelPageRetention2(String days) {
+    return 'We then keep the closed account for $days. During that time we keep your trips, receipts and payments, your GET.wallet, GET.credit and GET.coin records, safety reports and support conversations, with the personal details that go with them.';
+  }
+
+  @override
+  String get kDelPageRetention3 =>
+      'We keep them because the law requires us to keep tax and financial records, because we must be able to look into safety reports and fraud, and so we can settle disputes about trips and payments.';
+
+  @override
+  String kDelPageRetention4(String days) {
+    return 'After $days your personal details are wiped from your account. Trip and payment records are then kept only without your name and phone number. Copies in support records and backups are kept securely and are not used for anything else.';
+  }
+
+  @override
+  String get kDelPageOneDay => '1 day';
+
+  @override
+  String kDelPageDays(int count) {
+    return '$count days';
+  }
+
+  @override
+  String get kDelPageSignInStep1 =>
+      'Enter your mobile number and tap Text me a code.';
+
+  @override
+  String get kDelPageSignInStep2 =>
+      'Enter the 6-digit code we text you. This signs you in.';
+
+  @override
+  String get kDelPageSignInStep3 =>
+      'Read what happens, then tap Delete my account. It is deleted straight away.';
+
+  @override
+  String get kDelPagePhoneStep1 =>
+      'Enter the mobile number of your account and tap Text me a code.';
+
+  @override
+  String kDelPagePhoneStep2(int minutes) {
+    return 'Enter the 6-digit code we text you (it works for $minutes minutes).';
+  }
+
+  @override
+  String get kDelPagePhoneStepNow => 'Your account is deleted straight away.';
+
+  @override
+  String kDelPagePhoneStepLater(String days) {
+    return 'We sign you out on every device and delete your account after $days. To change your mind, just sign in to GET.ride again before then.';
+  }
+
+  @override
+  String get kDelPageDeleted1 =>
+      'You are signed out on every device and can\'t sign in to this account again.';
+
+  @override
+  String get kDelPageDeleted2 =>
+      'Your phone number is released. Signing up with it again makes a new account.';
+
+  @override
+  String get kDelPageDeleted3 =>
+      'A ride request still looking for a driver, and your upcoming scheduled rides, are cancelled with no fee.';
+
+  @override
+  String get kDelPageDeleted4 =>
+      'Drivers: you are taken off the map, your partner profile is closed, and bookings you took go to another driver.';
+
+  @override
+  String get kDelPageDeleted5 =>
+      'The notification tokens of your devices are removed.';
+
+  @override
+  String get kDelPageWiped1 =>
+      'Your name, email, ID number, address, date of birth, gender and nationality.';
+
+  @override
+  String get kDelPageWiped2 => 'Your profile photo, ID photos and PIN.';
+
+  @override
+  String get kDelPageWiped3 =>
+      'Partner documents (licence, permits, insurance, vehicle papers) and their files.';
+
+  @override
+  String get kDelPageWiped4 =>
+      'Emergency contacts, saved places, favourite drivers, personal QR codes and notifications.';
+
+  @override
+  String get kDelPageWiped5 =>
+      'Your location history and Voice Protection recordings.';
+
+  @override
+  String get kDelPageWiped6 =>
+      'Your name and number on past trips and safety reports. They then read \"Deleted user\".';
+
+  @override
+  String get kDelPageKept1 =>
+      'Trips and receipts (times, places, fares) and payments: tax and financial record-keeping law requires them. Your name and number are removed.';
+
+  @override
+  String get kDelPageKept2 =>
+      'The GET.wallet, GET.credit and GET.coin ledger, and any amount a partner still owes: the same reason. Balances are frozen when you delete, so use or settle them first.';
+
+  @override
+  String get kDelPageKept3 =>
+      'Ratings and support conversations, without your name: to settle disputes and keep riders and drivers safe.';
+
+  @override
+  String get kDelPageKept4 =>
+      'A record that the account was deleted, and when: to show we did what you asked.';
+
+  @override
+  String get kDelPageDeletedTitle => 'What is deleted straight away';
+
+  @override
+  String get kDelPageDeletedIntro => 'When your account is deleted:';
+
+  @override
+  String kDelPageWipedTitle(String days) {
+    return 'What is wiped after $days';
+  }
+
+  @override
+  String kDelPageWipedIntro(String days) {
+    return 'Until then the deleted account is kept, frozen, so we can answer disputes and, if you ask, move your history to a new account. After $days our team wipes:';
+  }
+
+  @override
+  String get kDelPageKeptTitle => 'What we keep and why';
+
+  @override
+  String get kDelPageHowLongTitle => 'How long';
+
+  @override
+  String kDelPageHowLongPhone(String wait) {
+    return 'A request by phone: $wait.';
+  }
+
+  @override
+  String get kDelPageNoWaiting => 'no waiting';
+
+  @override
+  String kDelPageToChangeMind(String days) {
+    return '$days to change your mind';
+  }
+
+  @override
+  String kDelPageHowLongFrozen(String days) {
+    return 'The deleted account, frozen: $days, then personal details are wiped.';
+  }
+
+  @override
+  String get kDelPageHowLongLocation =>
+      'Location history: at most 90 days, deleted or not.';
+
+  @override
+  String get kDelPageHowLongNotifications => 'Notifications: at most 90 days.';
+
+  @override
+  String kDelPageHowLongFinancial(String period) {
+    return 'Anonymised trips, payments and the wallet ledger: $period.';
+  }
+
+  @override
+  String kDelPageHowLongSupport(String period) {
+    return 'Support conversations and call records: $period.';
+  }
+
+  @override
+  String kDelPageHowLongBackups(String period) {
+    return 'Backup copies: $period. They are not used to bring the account back.';
+  }
+
+  @override
+  String get kDelPageFinancialPeriod =>
+      'kept with no end date, without your name and phone number';
+
+  @override
+  String get kDelPageNoEndDate => 'kept with no end date';
+
+  @override
+  String get kDelPageWrongCode =>
+      'That code is wrong or has expired. Check it, or ask for a new one.';
+
+  @override
+  String get kDelPageSendFailed =>
+      'Couldn\'t send your request. Please try again.';
+
+  @override
+  String kDelPageCodeSent(String phone) {
+    return 'If $phone has a GET.ride account, we have texted it a 6-digit code. No text after a minute? Check the number, or ask for a new code.';
+  }
+
+  @override
+  String kRemoteActionTapToConfirm(String prompt) {
+    return '$prompt. Tap to confirm';
+  }
+
+  @override
+  String get kRemoteActionConfirm => 'Confirm';
 }

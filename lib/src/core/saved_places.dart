@@ -28,10 +28,11 @@ class SavedPlace {
   /// Where to wait at the place ("Gate B", "Lobby"); empty for none.
   final String entrance;
 
-  /// What the list shows: Home and Work by their kind, the rest by name.
+  /// What the list shows: Home and Work by their kind (in the app's
+  /// language), the rest by name.
   String get title => switch (kind) {
-    SavedPlaceKind.home => 'Home',
-    SavedPlaceKind.work => 'Work',
+    SavedPlaceKind.home => appText.kSavedPlaceHome,
+    SavedPlaceKind.work => appText.kSavedPlaceWork,
     SavedPlaceKind.other => name,
   };
 
@@ -63,7 +64,13 @@ class SavedPlace {
   Map<String, dynamic> toRow() => {
     'kind': kind.name,
     // Home and Work are stored by their kind's name when none is given.
-    'name': name.trim().isNotEmpty ? name.trim() : (kind == SavedPlaceKind.other ? 'Saved place' : title),
+    'name': name.trim().isNotEmpty
+        ? name.trim()
+        : switch (kind) {
+            SavedPlaceKind.home => 'Home',
+            SavedPlaceKind.work => 'Work',
+            SavedPlaceKind.other => 'Saved place',
+          },
     'address': address.trim(),
     'lat': point.latitude,
     'lng': point.longitude,
