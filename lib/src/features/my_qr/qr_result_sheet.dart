@@ -31,6 +31,7 @@ import '../my_ride/my_ride_parts.dart'
 import '../my_ride/my_ride_screen.dart' show showAddFavouriteSheet;
 import 'direct_booking.dart';
 import '../../widgets/page_style_host.dart';
+import '../../l10n/l10n.dart';
 
 /// A driver's code opened while signed out: where to come back to once
 /// signed in (the router sends the first signed-in landing there).
@@ -62,7 +63,7 @@ Future<void> openScannedGetQr(BuildContext context, WidgetRef ref, String raw) a
       await showAddFavouriteSheet(context, code: code);
     case WalletCodeScan(:final account):
       if (account.userId == ref.read(currentUserIdProvider)) {
-        showInfo(context, 'That is your own code.');
+        showInfo(context, context.t.myQrYourOwnCode);
         return;
       }
       final q = {'to': account.userId, if (account.amount != null) 'amt': account.amount!.toStringAsFixed(2)};
@@ -70,7 +71,7 @@ Future<void> openScannedGetQr(BuildContext context, WidgetRef ref, String raw) a
     case ReferralLinkScan(:final code):
       await showReferralCodeSheet(context, code);
     case OtherQrScan():
-      showInfo(context, "That isn't a GET.ride code.");
+      showInfo(context, context.t.myQrNotGetrideCode);
   }
 }
 
@@ -109,11 +110,11 @@ class QrResultView extends ConsumerWidget {
       loading: () => const LoadingSkeleton(rows: 2),
       error: (_, _) => QrResultMessage(
         icon: Icons.cloud_off,
-        message: "Couldn't read this code. Check your connection and try again.",
+        message: context.t.myQrCouldNotRead,
         action: OutlinedButton(
           key: const ValueKey('qr-result-retry'),
           onPressed: () => ref.invalidate(qrResolutionProvider(scan.token)),
-          child: const Text('Try again'),
+          child: Text(context.t.myQrTryAgain),
         ),
       ),
       data: (r) => switch (r) {
@@ -137,7 +138,7 @@ class QrResultView extends ConsumerWidget {
               close();
               router.go('/login');
             },
-            child: const Text('Sign in to continue'),
+            child: Text(context.t.myQrSignInToContinue),
           ),
         ),
         QrExpired() => QrResultMessage(
@@ -150,7 +151,7 @@ class QrResultView extends ConsumerWidget {
           icon: Icons.hourglass_empty,
           message: retryAfter == null
               ? qrResolutionMessage(r)
-              : 'Too many codes tried. Try again in ${myRideWait(retryAfter)}.',
+              : context.t.myQrTooManyCodes(myRideWait(retryAfter)),
         ),
         QrUnknown() || QrNotAvailable() => QrResultMessage(
           key: const ValueKey('qr-result-unknown'),
@@ -223,7 +224,7 @@ class _QrReferralResultState extends ConsumerState<QrReferralResult> {
       });
       if (r.ok) HapticFeedback.mediumImpact();
     } catch (_) {
-      if (mounted) setState(() => _result = "The referral code couldn't be applied.");
+      if (mounted) setState(() => _result = context.t.myQrReferralNotApplied);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -243,10 +244,10 @@ class _QrReferralResultState extends ConsumerState<QrReferralResult> {
     final signedIn = ref.watch(currentUserIdProvider) != null;
     final name = widget.ownerName?.trim();
     if (code == null || code.isEmpty) {
-      return const QrResultMessage(
+      return QrResultMessage(
         key: ValueKey('qr-result-unknown'),
         icon: Icons.card_giftcard,
-        message: "This referral code can't be read. Ask your friend to share it again.",
+        message: context.t.myQrReferralUnreadable,
       );
     }
     return Column(
@@ -259,10 +260,10 @@ class _QrReferralResultState extends ConsumerState<QrReferralResult> {
         Text(QrKind.referral.label, textAlign: TextAlign.center, style: t.textTheme.titleMedium),
         Text(
           widget.own
-              ? 'This is your own referral code.'
+              ? context.t.myQrOwnReferral
               : name == null || name.isEmpty
-              ? "You're invited to GET.ride"
-              : '$name invited you to GET.ride',
+              ? context.t.myQrInvited
+              : context.t.myQrInvitedBy(name),
           key: const ValueKey('qr-referral-headline'),
           textAlign: TextAlign.center,
           style: t.textTheme.bodyLarge,
@@ -283,12 +284,12 @@ class _QrReferralResultState extends ConsumerState<QrReferralResult> {
         ),
         const SizedBox(height: 16),
         if (widget.own)
-          OutlinedButton(onPressed: widget.close, child: const Text('Close'))
+          OutlinedButton(onPressed: widget.close, child: Text(context.t.myQrClose))
         else if (!signedIn)
           FilledButton(
             key: const ValueKey('qr-referral-signup'),
             onPressed: () => _signUp(code),
-            child: const Text('Sign up with this code'),
+            child: Text(context.t.myQrSignUpWithCode),
           )
         else ...[
           if (_result != null) ...[
@@ -301,18 +302,18 @@ class _QrReferralResultState extends ConsumerState<QrReferralResult> {
             const SizedBox(height: 12),
           ],
           if (_applied)
-            FilledButton(onPressed: widget.close, child: const Text('Done'))
+            FilledButton(onPressed: widget.close, child: Text(context.t.myQrDone))
           else
             FilledButton(
               key: const ValueKey('qr-referral-apply'),
               onPressed: _busy ? null : () => _apply(code),
               child: _busy
                   ? const SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2))
-                  : const Text('Apply referral code'),
+                  : Text(context.t.myQrApplyReferral),
             ),
           const SizedBox(height: 4),
           Text(
-            'Referral codes can only be used while an account is new.',
+            context.t.myQrReferralNewOnly,
             textAlign: TextAlign.center,
             style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
           ),
@@ -375,7 +376,7 @@ class _DriverResultState extends ConsumerState<_DriverResult> {
     unawaited(showAppNotice(
       id: 'notice.qr-result',
       context: context,
-      message: 'Choose your pickup and destination to book ${booking.driverName}.',
+      message: context.t.myQrChoosePickup(booking.driverName),
     ));
     widget.close();
     router.go('/');
@@ -387,14 +388,14 @@ class _DriverResultState extends ConsumerState<_DriverResult> {
     final r = _r;
     final d = r.driver;
     final now = r.kind == QrKind.now;
-    final name = d?.name.trim().isNotEmpty == true ? d!.name.trim() : 'This driver';
+    final name = d?.name.trim().isNotEmpty == true ? d!.name.trim() : context.t.myQrThisDriverCap;
     String? note;
     if (r.own) {
-      note = 'This is your own ${r.kind.label} code.';
+      note = context.t.myQrOwnKind(r.kind.label);
     } else if (!r.available) {
-      note = now ? "$name can't take rides right now." : "$name can't be added to My Ride right now.";
+      note = now ? context.t.myQrCantTakeRides(name) : context.t.myQrCantAddMyRide(name);
     } else if (now && !r.online) {
-      note = "$name isn't online right now, so they may not see your request in time.";
+      note = context.t.myQrNotOnline(name);
     }
     final blocked = r.own || !r.available;
     return Column(
@@ -404,7 +405,7 @@ class _DriverResultState extends ConsumerState<_DriverResult> {
       children: [
         Text(r.kind.label, style: t.textTheme.titleMedium),
         Text(
-          now ? 'Book this driver directly' : 'Add this driver to My Ride',
+          now ? context.t.myQrBookDirectly : context.t.myQrAddToMyRideDriver,
           style: t.textTheme.bodyMedium?.copyWith(color: t.colorScheme.onSurfaceVariant),
         ),
         const SizedBox(height: 12),
@@ -412,7 +413,7 @@ class _DriverResultState extends ConsumerState<_DriverResult> {
           margin: EdgeInsets.zero,
           clipBehavior: Clip.antiAlias,
           child: d == null
-              ? const ListTile(leading: Icon(Icons.person), title: Text('GET.ride driver'))
+              ? ListTile(leading: const Icon(Icons.person), title: Text(context.t.myQrGetrideDriver))
               : FavouriteDriverTile(key: const ValueKey('qr-driver-card'), driver: d, dimmed: !r.available),
         ),
         if (note != null) ...[
@@ -439,7 +440,7 @@ class _DriverResultState extends ConsumerState<_DriverResult> {
             key: const ValueKey('qr-now-book'),
             onPressed: blocked ? null : _book,
             icon: const Icon(Icons.local_taxi_outlined),
-            label: const Text('Book this driver'),
+            label: Text(context.t.myQrBookThisDriver),
           )
         else if (_added)
           Row(
@@ -447,7 +448,7 @@ class _DriverResultState extends ConsumerState<_DriverResult> {
             children: [
               Icon(Icons.check_circle, color: t.colorScheme.primary),
               const SizedBox(width: 8),
-              Expanded(child: Text('$name added to My Ride', style: t.textTheme.titleSmall)),
+              Expanded(child: Text(context.t.myQrAddedToMyRide(name), style: t.textTheme.titleSmall)),
             ],
           )
         else
@@ -457,11 +458,11 @@ class _DriverResultState extends ConsumerState<_DriverResult> {
             icon: Icon(r.alreadyFavourite ? Icons.favorite : Icons.favorite_border),
             label: _busy
                 ? const SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2))
-                : Text(r.alreadyFavourite ? 'Already in My Ride' : 'Add to My Ride'),
+                : Text(r.alreadyFavourite ? context.t.myQrAlreadyInMyRide : context.t.myQrAddToMyRide),
           ),
         if (_added) ...[
           const SizedBox(height: 12),
-          FilledButton(key: const ValueKey('qr-me-done'), onPressed: widget.close, child: const Text('Done')),
+          FilledButton(key: const ValueKey('qr-me-done'), onPressed: widget.close, child: Text(context.t.myQrDone)),
         ],
       ],
     );

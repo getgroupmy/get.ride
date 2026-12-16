@@ -27,6 +27,7 @@ import '../../widgets/date_boxes.dart';
 import '../../widgets/doc_camera.dart' show docCameraProvider;
 import '../../widgets/page_style_host.dart';
 import '../profile/current_address.dart';
+import '../../l10n/l10n.dart';
 
 /// How the person answered.
 enum IdReadAnswer {
@@ -89,13 +90,13 @@ Future<IdReadAnswer?> showIdReadConfirm(BuildContext context, IdCheckRead read, 
 /// The lines shown, in order: the field's key, its label and the value read,
 /// empty ones left out.
 List<(String, String, String)> idReadLines(IdCheckRead r) => [
-  ('name', 'Name', r.name),
+  ('name', appText.identName, r.name),
   ('id_number', r.idNumberLabel, r.idNumber),
-  ('birth', 'Date of birth', r.birth == null ? null : formatStoredDateForUser(r.birth)),
-  ('gender', 'Gender', genderLabel(r.gender)),
-  ('nationality', 'Nationality', nationalityLabel(r.nationality)),
-  ('address', 'Address', r.address),
-  ('expiry', 'ID expires', r.expiry == null ? null : formatStoredDateForUser(r.expiry)),
+  ('birth', appText.identDateOfBirth, r.birth == null ? null : formatStoredDateForUser(r.birth)),
+  ('gender', appText.identGender, genderLabel(r.gender)),
+  ('nationality', appText.identNationality, nationalityLabel(r.nationality)),
+  ('address', appText.identAddress, r.address),
+  ('expiry', appText.identIdExpires, r.expiry == null ? null : formatStoredDateForUser(r.expiry)),
 ].where((e) => (e.$3 ?? '').trim().isNotEmpty).map((e) => (e.$1, e.$2, e.$3!)).toList();
 
 /// The rows shown, in order: label and value.
@@ -182,21 +183,19 @@ class _IdReadConfirmScreenState extends State<IdReadConfirmScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         icon: const Icon(Icons.science_outlined),
-        title: const Text('Test data for this ID', key: ValueKey('id-read-test-override-title')),
-        content: Text('${number == null ? 'This ID' : 'The ID number $number'} is on test data from an earlier '
-            'test check. Override deletes that test data, here and at GET.eKYC: the earlier ID and selfie photos, '
-            'their checks and the ID details on the test accounts. Then the identity check runs again.'),
+        title: Text(context.t.identTestDataTitle, key: ValueKey('id-read-test-override-title')),
+        content: Text(number == null ? context.t.identTestDataThisId : context.t.identTestDataNumber(number)),
         actions: [
           TextButton(
             key: const ValueKey('id-read-test-override-no'),
             onPressed: () => Navigator.of(ctx).pop(false),
-            child: const Text('Not now'),
+            child: Text(context.t.identNotNow),
           ),
           FilledButton(
             key: const ValueKey('id-read-test-override-yes'),
             style: FilledButton.styleFrom(minimumSize: const Size(0, 40)),
             onPressed: () => Navigator.of(ctx).pop(true),
-            child: const Text('Override'),
+            child: Text(context.t.identOverride),
           ),
         ],
       ),
@@ -208,7 +207,7 @@ class _IdReadConfirmScreenState extends State<IdReadConfirmScreen> {
     } catch (e) {
       if (mounted) {
         setState(() => _overriding = false);
-        showError(context, "We couldn't clear the test data. Please contact the admin team.");
+        showError(context, context.t.identCouldNotClear);
       }
       return;
     }
@@ -252,14 +251,14 @@ class _IdReadConfirmScreenState extends State<IdReadConfirmScreen> {
       if (_currentAddress != null)
         Padding(
           padding: const EdgeInsets.only(top: 8),
-          child: Text('Current address: $_currentAddress', key: const ValueKey('id-read-current-address'), style: muted),
+          child: Text(context.t.identCurrentAddress('$_currentAddress'), key: const ValueKey('id-read-current-address'), style: muted),
         ),
       Align(
         alignment: Alignment.centerLeft,
         child: TextButton.icon(
           key: const ValueKey('id-read-current-address-button'),
           icon: const Icon(Icons.add_location_alt_outlined),
-          label: Text(_currentAddress == null ? 'Live somewhere else? Add current address' : 'Change current address'),
+          label: Text(_currentAddress == null ? context.t.identAddCurrentAddress : context.t.identChangeCurrentAddress),
           onPressed: _addCurrentAddress,
         ),
       ),
@@ -294,7 +293,7 @@ class _IdReadConfirmScreenState extends State<IdReadConfirmScreen> {
     Uint8List? photo;
     if (newPhoto) {
       final shot = await ProviderScope.containerOf(context, listen: false)
-          .read(docCameraProvider)(context, 'MyKad · front', expect: 'mykad');
+          .read(docCameraProvider)(context, context.t.identMyKadFront, expect: 'mykad');
       if (shot == null || !mounted) return;
       photo = shot.bytes;
     }
@@ -305,7 +304,7 @@ class _IdReadConfirmScreenState extends State<IdReadConfirmScreen> {
     } catch (e) {
       if (mounted) {
         setState(() => _rereading = false);
-        showError(context, "We couldn't read your card just now. Please try again.");
+        showError(context, context.t.identCouldNotReadCard);
       }
       return;
     }
@@ -336,16 +335,15 @@ class _IdReadConfirmScreenState extends State<IdReadConfirmScreen> {
             children: [
               Text(
                 (_read.name ?? '').trim().isEmpty && (_read.address ?? '').trim().isEmpty
-                    ? "We couldn't read your name and address"
+                    ? context.t.identNoNameAddress
                     : (_read.name ?? '').trim().isEmpty
-                    ? "We couldn't read your name"
-                    : "We couldn't read your address",
+                    ? context.t.identNoName
+                    : context.t.identNoAddress,
                 style: t.textTheme.titleMedium,
               ),
               const SizedBox(height: 4),
               Text(
-                'Your MyKad needs both before your ID can be approved. Read your card again, or take a new photo of '
-                'the front.',
+                context.t.identMyKadNeedsBoth,
                 style: muted,
               ),
               const SizedBox(height: 12),
@@ -355,14 +353,14 @@ class _IdReadConfirmScreenState extends State<IdReadConfirmScreen> {
                 FilledButton.tonalIcon(
                   key: const ValueKey('id-read-reread'),
                   icon: const Icon(Icons.refresh),
-                  label: const Text('Read my card again'),
+                  label: Text(context.t.identReadAgain),
                   onPressed: () => _rereadCard(newPhoto: false),
                 ),
                 const SizedBox(height: 8),
                 OutlinedButton.icon(
                   key: const ValueKey('id-read-new-photo'),
                   icon: const Icon(Icons.photo_camera_outlined),
-                  label: const Text('Take a new photo of the front'),
+                  label: Text(context.t.identNewFrontPhoto),
                   onPressed: () => _rereadCard(newPhoto: true),
                 ),
               ],
@@ -392,13 +390,13 @@ class _IdReadConfirmScreenState extends State<IdReadConfirmScreen> {
       child: Scaffold(
         appBar: AppBar(
           title: Text(_duplicate
-              ? 'Already registered'
+              ? context.t.identAlreadyRegistered
               : _verified
-                  ? 'Saved to your profile'
-                  : 'Check your details'),
+                  ? context.t.identSavedToProfile
+                  : context.t.identCheckDetails),
           leading: IconButton(
             key: const ValueKey('id-read-close'),
-            tooltip: 'Close',
+            tooltip: context.t.identClose,
             icon: const Icon(Icons.close),
             onPressed: () => _close(),
           ),
@@ -456,20 +454,19 @@ class _IdReadConfirmScreenState extends State<IdReadConfirmScreen> {
     Icon(Icons.verified, size: 56, color: t.colorScheme.primary),
     const SizedBox(height: 8),
     Text(
-      "You're verified",
+      context.t.identVerified,
       key: const ValueKey('id-read-verified'),
       textAlign: TextAlign.center,
       style: t.textTheme.headlineSmall,
     ),
     const SizedBox(height: 8),
-    Text('We saved these details from your ID to your profile.', textAlign: TextAlign.center, style: muted),
+    Text(context.t.identSavedDetails, textAlign: TextAlign.center, style: muted),
     const SizedBox(height: 16),
     _details(muted),
     ..._currentAddressRow(muted),
     const SizedBox(height: 8),
     Text(
-      "If something isn't right, tell us. Your details stay saved and you stay verified while our team checks "
-      'your ID and corrects it.',
+      context.t.identTellUs,
       style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
     ),
     const SizedBox(height: 20),
@@ -479,41 +476,40 @@ class _IdReadConfirmScreenState extends State<IdReadConfirmScreen> {
         _stopCountdown();
         _close(IdReadAnswer.confirmed);
       },
-      child: Text(_timer == null ? 'OK' : 'OK ($_left)'),
+      child: Text(_timer == null ? context.t.identOk : context.t.identOkCountdown('$_left')),
     ),
     const SizedBox(height: 8),
-    TextButton(key: const ValueKey('id-read-wrong'), onPressed: _wrong, child: const Text("Something's wrong")),
+    TextButton(key: const ValueKey('id-read-wrong'), onPressed: _wrong, child: Text(context.t.identSomethingWrong)),
   ];
 
   List<Widget> _confirmView(ThemeData t, TextStyle? muted) => [
-    Text('Is this right?', key: const ValueKey('id-read-title'), style: t.textTheme.headlineSmall),
+    Text(context.t.identIsThisRight, key: const ValueKey('id-read-title'), style: t.textTheme.headlineSmall),
     const SizedBox(height: 8),
-    Text('We read these from your ID. Check each one before we save them to your profile.', style: muted),
+    Text(context.t.identWeRead, style: muted),
     const SizedBox(height: 16),
     ..._rereadBox(t, muted),
     _details(muted),
     ..._currentAddressRow(muted),
     const SizedBox(height: 8),
     Text(
-      'Your ID is still checked by our team. Booking and driving open once it is approved, '
-      "and we'll let you know.",
+      context.t.identStillChecked,
       style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
     ),
     const SizedBox(height: 20),
     BusyButton.filled(
       key: const ValueKey('id-read-confirm'),
       onPressed: () => _send(confirm: true),
-      child: const Text('Yes, save and continue'),
+      child: Text(context.t.identYesSave),
     ),
     const SizedBox(height: 8),
-    TextButton(key: const ValueKey('id-read-wrong'), onPressed: _wrong, child: const Text("Something's wrong")),
+    TextButton(key: const ValueKey('id-read-wrong'), onPressed: _wrong, child: Text(context.t.identSomethingWrong)),
   ];
 
   List<Widget> _duplicateView(ThemeData t, TextStyle? muted) => [
     Icon(Icons.badge_outlined, size: 64, color: t.colorScheme.error),
     const SizedBox(height: 8),
     Text(
-      _read.duplicateFace ? 'You already have an account' : 'This ID is already registered',
+      _read.duplicateFace ? context.t.identAlreadyAccount : context.t.identIdRegistered,
       key: const ValueKey('id-read-duplicate'),
       textAlign: TextAlign.center,
       style: t.textTheme.headlineSmall,
@@ -521,17 +517,14 @@ class _IdReadConfirmScreenState extends State<IdReadConfirmScreen> {
     const SizedBox(height: 8),
     Text(
       _read.duplicateFace
-          ? "Your face matches another GET.ride account, so we can't continue. Please contact our admin team to "
-                'sort it out.'
-          : '${_read.idNumber == null ? 'This ID number' : 'The ID number ${_read.idNumber}'} is already '
-                "used by another GET.ride account, so we can't continue. Please contact our admin team to sort it out.",
+          ? context.t.identFaceMatches
+          : _read.idNumber == null ? context.t.identIdNumberUsed : context.t.identIdNumberUsedNumber(_read.idNumber!),
       textAlign: TextAlign.center,
       style: t.textTheme.bodyLarge,
     ),
     const SizedBox(height: 8),
     Text(
-      "We haven't saved anything from this check. Once the admin team has helped you, start the identity check "
-      'again.',
+      context.t.identNothingSaved,
       textAlign: TextAlign.center,
       style: muted,
     ),
@@ -539,10 +532,10 @@ class _IdReadConfirmScreenState extends State<IdReadConfirmScreen> {
     FilledButton(
       key: const ValueKey('id-read-contact-admin'),
       onPressed: _contactAdmin,
-      child: const Text('Contact admin'),
+      child: Text(context.t.identContactAdmin),
     ),
     const SizedBox(height: 8),
-    TextButton(key: const ValueKey('id-read-duplicate-ok'), onPressed: () => _close(), child: const Text('OK')),
+    TextButton(key: const ValueKey('id-read-duplicate-ok'), onPressed: () => _close(), child: Text(context.t.identOk)),
     if (_canOverride) ...[
       const SizedBox(height: 8),
       _overriding
@@ -551,7 +544,7 @@ class _IdReadConfirmScreenState extends State<IdReadConfirmScreen> {
               key: const ValueKey('id-read-test-override-again'),
               onPressed: _offerOverride,
               icon: const Icon(Icons.science_outlined),
-              label: const Text('This is test data: override'),
+              label: Text(context.t.identTestOverride),
             ),
     ],
   ];
@@ -602,13 +595,13 @@ class _WrongDialogState extends State<_WrongDialog> {
     return switch (field) {
       'birth' || 'expiry' => DateBoxesField(
           key: ValueKey('id-read-fix-$field-value'),
-          label: 'It should be',
+          label: context.t.identItShouldBe,
           controller: _c(field),
           firstDate: field == 'birth' ? DateTime(now.year - 120) : DateTime(now.year - 20),
           lastDate: field == 'birth' ? now : DateTime(now.year + 30),
         ),
       'gender' => Wrap(spacing: 8, children: [
-          for (final (v, l) in const [('male', 'Male'), ('female', 'Female')])
+          for (final (v, l) in [('male', context.t.identMale), ('female', context.t.identFemale)])
             ChoiceChip(
               key: ValueKey('id-read-fix-gender-$v'),
               label: Text(l),
@@ -622,7 +615,7 @@ class _WrongDialogState extends State<_WrongDialog> {
           maxLength: 300,
           maxLines: field == 'address' ? 3 : 1,
           textCapitalization: TextCapitalization.characters,
-          decoration: const InputDecoration(labelText: 'It should be', hintText: 'As on your ID'),
+          decoration: InputDecoration(labelText: context.t.identItShouldBe, hintText: context.t.identAsOnId),
         ),
     };
   }
@@ -632,16 +625,14 @@ class _WrongDialogState extends State<_WrongDialog> {
     final t = Theme.of(context);
     return AlertDialog(
       scrollable: true,
-      title: const Text("What's wrong?"),
+      title: Text(context.t.identWhatsWrong),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(widget.verified
-              ? 'Tick each line that is wrong and tell us what it should be. You stay verified; our team checks '
-                  'your ID and corrects it.'
-              : 'Tick each line that is wrong and tell us what it should be. We save your details as read; our '
-                  'team checks your ID and corrects them.'),
+              ? context.t.identTickVerified
+              : context.t.identTickSaved),
           const SizedBox(height: 8),
           for (final (field, label, value) in widget.lines) ...[
             CheckboxListTile(
@@ -662,17 +653,17 @@ class _WrongDialogState extends State<_WrongDialog> {
             controller: _note,
             maxLength: 500,
             maxLines: 3,
-            decoration: const InputDecoration(labelText: 'Anything else (optional)'),
+            decoration: InputDecoration(labelText: context.t.identAnythingElse),
             onChanged: (_) => setState(() {}),
           ),
         ],
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+        TextButton(onPressed: () => Navigator.pop(context), child: Text(context.t.identCancel)),
         FilledButton(
           key: const ValueKey('id-read-wrong-send'),
           onPressed: _canSend ? _send : null,
-          child: const Text('Send to the team'),
+          child: Text(context.t.identSendToTeam),
         ),
       ],
     );

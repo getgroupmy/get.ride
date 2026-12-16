@@ -21,6 +21,7 @@ import '../../widgets/in_app_page.dart' show webViewSupported;
 import '../../widgets/live_selfie.dart' show LiveSelfie;
 import '../../widgets/page_style_host.dart';
 import 'id_read_confirm_screen.dart';
+import '../../l10n/l10n.dart';
 
 /// How a GET.eKYC check ended: [sent] when the person finished it, [verified]
 /// when the server already verified them (riders, 0343), and [unavailable]
@@ -39,7 +40,7 @@ Future<EkycCheckEnd> runEkycCheck(BuildContext context, WidgetRef ref, String pu
   final repo = ref.read(ekycRepositoryProvider);
   final ({String url, String sessionId}) started;
   try {
-    started = await _working(context, 'Starting the identity check…', () => repo.start(purpose));
+    started = await _working(context, context.t.identStartingCheck, () => repo.start(purpose));
   } catch (e) {
     if (context.mounted && !canFallBack) showError(context, ekycStartError(e));
     return (sent: false, verified: false, unavailable: true);
@@ -73,7 +74,7 @@ Future<EkycCheckEnd> runEkycCheck(BuildContext context, WidgetRef ref, String pu
   if (sent) {
     // The webhook usually lands within seconds of the page closing; GET.eKYC
     // may take a little longer to decide, so wait up to 45 seconds.
-    final state = await _working(context, 'Reading your ID…',
+    final state = await _working(context, context.t.identReadingId,
         () => repo.waitForResult(started.sessionId, timeout: const Duration(seconds: 45)));
     if (state == 'completed' && purpose == 'rider_gate') {
       ref.invalidate(profileProvider);
@@ -137,7 +138,7 @@ Future<EkycSelfieEnd> runEkycSelfie(BuildContext context, WidgetRef ref, String 
   final repo = ref.read(ekycRepositoryProvider);
   final ({String url, String sessionId}) started;
   try {
-    started = await _working(context, 'Starting the selfie check…', () => repo.start(purpose, checkId: checkId));
+    started = await _working(context, context.t.identStartingSelfie, () => repo.start(purpose, checkId: checkId));
   } catch (_) {
     return fallBack;
   }
@@ -156,7 +157,7 @@ Future<EkycSelfieEnd> runEkycSelfie(BuildContext context, WidgetRef ref, String 
         ))
       : await _inBrowserTab(context, repo, (url: pageUrl, sessionId: started.sessionId));
   if (!(result?.sent ?? false) || !context.mounted) return (selfie: null, fallBack: false);
-  final state = await _working(context, 'Checking your selfie…',
+  final state = await _working(context, context.t.identCheckingSelfie,
       () => repo.waitForResult(started.sessionId, timeout: const Duration(seconds: 45)));
   if (state == 'completed') return (selfie: LiveSelfie.ekyc(started.sessionId), fallBack: false);
   // No result came through: the app's own camera, so nobody is stuck.
@@ -164,8 +165,8 @@ Future<EkycSelfieEnd> runEkycSelfie(BuildContext context, WidgetRef ref, String 
     await showAppNotice(
       context: context,
       id: 'notice.ekyc-selfie-fallback',
-      title: "The check didn't come through",
-      message: "Take the selfie with the app's camera instead.",
+      title: context.t.identCheckFailed,
+      message: context.t.identUseAppCamera,
     );
   }
   return fallBack;
@@ -252,14 +253,12 @@ String? idReadEndMessage(IdReadAnswer? answer, {bool verified = false}) => switc
       // Verified: the page showed "You're verified" and what was saved.
       IdReadAnswer.confirmed => verified
           ? null
-          : "Saved to your profile. Our team is checking your ID and we'll let you know once it's approved.",
+          : appText.identSavedChecking,
       // The page itself told them to contact the admin.
       IdReadAnswer.duplicate || IdReadAnswer.overridden => null,
       IdReadAnswer.wrong => verified
-          ? "Thanks. You're verified and your details are saved. Our team will check your ID, correct what's "
-              'wrong and let you know. You can follow it in Help, My tickets.'
-          : "Thanks. Your details are saved. Our team will check your ID, correct what's wrong and let you know. "
-              'You can follow it in Help, My tickets.',
+          ? appText.identThanksVerified
+          : appText.identThanksSaved,
       null => null,
     };
 
@@ -276,7 +275,7 @@ Future<EkycResult?> _inBrowserTab(
   } catch (_) {}
   if (!context.mounted) return null;
   if (!opened) {
-    showError(context, "The identity check page didn't open. Allow pop-ups for this site and try again.");
+    showError(context, context.t.identPopupBlocked);
     return null;
   }
   final done = await showAppDialog<bool>(
@@ -285,17 +284,16 @@ Future<EkycResult?> _inBrowserTab(
     barrierDismissible: false,
     builder: (ctx) => AlertDialog(
       icon: const Icon(Icons.open_in_new),
-      title: const Text('Finish in the new tab'),
-      content: const Text('Complete the identity check in the tab that just opened. When it says "All done", '
-          'come back here and tap Done.'),
+      title: Text(context.t.identFinishNewTab),
+      content: Text(context.t.identCompleteInTab),
       actions: [
-        TextButton(onPressed: () => Navigator.of(ctx).pop(false), child: const Text('Cancel')),
-        FilledButton(onPressed: () => Navigator.of(ctx).pop(true), child: const Text('Done')),
+        TextButton(onPressed: () => Navigator.of(ctx).pop(false), child: Text(context.t.identCancel)),
+        FilledButton(onPressed: () => Navigator.of(ctx).pop(true), child: Text(context.t.identDone)),
       ],
     ),
   );
   if (done != true || !context.mounted) return const EkycResult(EkycOutcome.cancelled);
-  final state = await _working(context, 'Checking your ID…',
+  final state = await _working(context, context.t.identCheckingId,
       () => repo.waitForResult(started.sessionId, timeout: const Duration(seconds: 15)));
   return EkycResult(state == 'completed' ? EkycOutcome.submitted : EkycOutcome.cancelled);
 }

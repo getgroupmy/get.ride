@@ -14,6 +14,7 @@ import '../../data/dispatch_repository.dart';
 import '../../widgets/common.dart';
 import '../../widgets/search_select.dart';
 import 'dispatch_console.dart' show dispatchErrorText;
+import '../../l10n/l10n.dart';
 
 /// The stand's statement for the last [days] days.
 final standStatementProvider = FutureProvider.autoDispose.family<StandStatement, ({String stand, int days})>((ref, k) {
@@ -92,11 +93,11 @@ class _StandChargesViewState extends ConsumerState<StandChargesView> {
     final fee = _current;
     if ((fee.type == FeeType.percent && fee.value > 100) ||
         (fee.platformType == FeeType.percent && fee.platformValue > 100)) {
-      showError(context, 'A percentage is 0 to 100.');
+      showError(context, context.t.dispPercentRange);
       return;
     }
     if (_limit.text.trim().isNotEmpty && fee.creditLimit == null) {
-      showError(context, 'Enter the limit as an amount.');
+      showError(context, context.t.dispEnterLimitAmount);
       return;
     }
     final limitProblem = _canLimit
@@ -119,7 +120,7 @@ class _StandChargesViewState extends ConsumerState<StandChargesView> {
       }
       ref.invalidate(dispatchRolesProvider);
       widget.onSaved?.call();
-      if (mounted) showInfo(context, 'Charges saved');
+      if (mounted) showInfo(context, context.t.dispChargesSaved);
     } catch (e) {
       if (mounted) showError(context, dispatchErrorText(e));
     } finally {
@@ -164,14 +165,14 @@ class _StandChargesViewState extends ConsumerState<StandChargesView> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(widget.admin ? 'Stand fee' : 'Stand fee · ${_stand.shortName}', style: t.textTheme.titleMedium),
+            Text(widget.admin ? 'Stand fee' : context.t.dispStandFeeAt(_stand.shortName), style: t.textTheme.titleMedium),
             const SizedBox(height: 8),
             if (widget.stands.length > 1)
               SearchableDropdownFormField<String>(
                 key: const ValueKey('charges-stand'),
                 initialValue: _standId,
                 isExpanded: true,
-                decoration: const InputDecoration(labelText: 'Stand', border: OutlineInputBorder(), isDense: true),
+                decoration: InputDecoration(labelText: context.t.dispStand, border: OutlineInputBorder(), isDense: true),
                 items: [for (final s in widget.stands) DropdownMenuItem(value: s.id, child: Text(s.name))],
                 onChanged: (v) => v == null ? null : _pick(v),
               ),
@@ -202,9 +203,9 @@ class _StandChargesViewState extends ConsumerState<StandChargesView> {
                 style: muted,
               ),
             ] else
-              Text(canFee ? "You set your stand's fee." : 'Your fee is set by the admin.', style: muted),
+              Text(canFee ? context.t.dispYouSetFee : context.t.dispFeeSetByAdmin, style: muted),
             const SizedBox(height: 10),
-            Text('Fee per order', style: muted),
+            Text(context.t.dispFeePerOrder, style: muted),
             Wrap(
               spacing: 6,
               runSpacing: 6,
@@ -214,9 +215,9 @@ class _StandChargesViewState extends ConsumerState<StandChargesView> {
                   ChoiceChip(
                     key: ValueKey('fee-${ft.name}'),
                     label: Text(switch (ft) {
-                      FeeType.none => 'None',
-                      FeeType.fixed => 'Fixed',
-                      FeeType.percent => '% of fare',
+                      FeeType.none => context.t.dispNone,
+                      FeeType.fixed => context.t.dispFixed,
+                      FeeType.percent => context.t.dispPercentOfFare,
                     }),
                     selected: _fee.type == ft,
                     onSelected: canFee ? (_) => setState(() => _fee = _copy(type: ft)) : null,
@@ -224,7 +225,7 @@ class _StandChargesViewState extends ConsumerState<StandChargesView> {
                 if (_fee.type != FeeType.none)
                   amountField(
                     _amount,
-                    'Stand fee',
+                    context.t.dispStandFee,
                     canFee,
                     percent: _fee.type == FeeType.percent,
                     key: const ValueKey('fee-amount'),
@@ -232,20 +233,20 @@ class _StandChargesViewState extends ConsumerState<StandChargesView> {
               ],
             ),
             const SizedBox(height: 10),
-            Text('Who pays it', style: muted),
+            Text(context.t.dispWhoPays, style: muted),
             Wrap(
               spacing: 6,
               runSpacing: 6,
               children: [
                 ChoiceChip(
                   key: const ValueKey('payer-customer'),
-                  label: const Text('Customer (added to the fare)'),
+                  label: Text(context.t.dispCustomerAddedToFare),
                   selected: _fee.payer == FeePayer.customer,
                   onSelected: canFee ? (_) => setState(() => _fee = _copy(payer: FeePayer.customer)) : null,
                 ),
                 ChoiceChip(
                   key: const ValueKey('payer-driver'),
-                  label: const Text('Driver (taken from their earnings)'),
+                  label: Text(context.t.dispDriverFromEarnings),
                   selected: _fee.payer == FeePayer.driver,
                   onSelected: canFee ? (_) => setState(() => _fee = _copy(payer: FeePayer.driver)) : null,
                 ),
@@ -263,9 +264,9 @@ class _StandChargesViewState extends ConsumerState<StandChargesView> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('Platform fee from the stand', style: t.textTheme.titleMedium),
+            Text(context.t.dispPlatformFeeFromStand, style: t.textTheme.titleMedium),
             const SizedBox(height: 4),
-            Text("What GET.ride takes from the stand for each order, out of the stand's fee.", style: muted),
+            Text(context.t.dispPlatformFeeHelp, style: muted),
             const SizedBox(height: 8),
             Wrap(
               spacing: 6,
@@ -274,26 +275,26 @@ class _StandChargesViewState extends ConsumerState<StandChargesView> {
               children: [
                 ChoiceChip(
                   key: const ValueKey('platform-percent'),
-                  label: const Text('% of the stand fee'),
+                  label: Text(context.t.dispPercentOfStandFee),
                   selected: _fee.platformType == FeeType.percent,
                   onSelected: canPlatform ? (_) => setState(() => _fee = _copy(platformType: FeeType.percent)) : null,
                 ),
                 ChoiceChip(
                   key: const ValueKey('platform-fixed'),
-                  label: const Text('Fixed per order'),
+                  label: Text(context.t.dispFixedPerOrder),
                   selected: _fee.platformType == FeeType.fixed,
                   onSelected: canPlatform ? (_) => setState(() => _fee = _copy(platformType: FeeType.fixed)) : null,
                 ),
                 amountField(
                   _platform,
-                  'Platform fee',
+                  context.t.dispPlatformFee,
                   canPlatform,
                   percent: _fee.platformType == FeeType.percent,
                   key: const ValueKey('platform-amount'),
                 ),
               ],
             ),
-            if (!widget.admin) Text('Set by the admin.', style: muted),
+            if (!widget.admin) Text(context.t.dispSetByAdmin, style: muted),
             const SizedBox(height: 10),
             DecoratedBox(
               decoration: BoxDecoration(
@@ -307,17 +308,17 @@ class _StandChargesViewState extends ConsumerState<StandChargesView> {
                   children: [
                     Row(
                       children: [
-                        const Text('Example, fare '),
-                        amountField(_example, 'Fare', true, percent: false, key: const ValueKey('example-fare')),
+                        Text(context.t.dispExampleFare),
+                        amountField(_example, context.t.dispFare, true, percent: false, key: const ValueKey('example-fare')),
                       ],
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      'Customer pays ${rm(split.customer)} · driver gets ${rm(split.driver)}',
+                      context.t.dispCustomerPays(rm(split.customer), rm(split.driver)),
                       key: const ValueKey('example-split'),
                     ),
                     Text(
-                      'Stand fee ${rm(split.fee)}: the platform takes ${rm(split.platform)}, stand keeps ${rm(split.stand)}',
+                      context.t.dispFeeSplit(rm(split.fee), rm(split.platform), rm(split.stand)),
                     ),
                   ],
                 ),
@@ -325,8 +326,7 @@ class _StandChargesViewState extends ConsumerState<StandChargesView> {
             ),
             const SizedBox(height: 6),
             Text(
-              "Stand earnings and platform fees show on the stand's statement; the driver's commission still applies "
-              'as usual.',
+              context.t.dispEarningsHelp,
               style: muted,
             ),
           ],
@@ -341,11 +341,10 @@ class _StandChargesViewState extends ConsumerState<StandChargesView> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('Credit limit', style: t.textTheme.titleMedium),
+            Text(context.t.dispCreditLimit, style: t.textTheme.titleMedium),
             const SizedBox(height: 4),
             Text(
-              "How far below zero the stand's GET.credit may go with orders paid at the counter. Past it, the "
-              'console sends only Cash to driver orders until the stand tops up.',
+              context.t.dispCreditLimitHelp,
               style: muted,
             ),
             if (widget.admin) ...[
@@ -379,7 +378,7 @@ class _StandChargesViewState extends ConsumerState<StandChargesView> {
               runSpacing: 10,
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                amountField(_limit, 'Limit', canLimit, percent: false, key: const ValueKey('credit-limit')),
+                amountField(_limit, context.t.dispLimit, canLimit, percent: false, key: const ValueKey('credit-limit')),
                 if (widget.admin && _fee.creditLimitByStand)
                   amountField(_cap, 'Stand admin up to', canPlatform, percent: false, key: const ValueKey('credit-cap')),
               ],
@@ -391,8 +390,8 @@ class _StandChargesViewState extends ConsumerState<StandChargesView> {
                         ? 'Empty: no limit.'
                         : 'The stand may reach RM -${_limit.text.trim()}.')
                   : canLimit
-                  ? 'You choose RM 0 to RM ${_num(_fee.creditLimitMax)}.'
-                  : 'Set by the admin.',
+                  ? context.t.dispYouChooseLimit(_num(_fee.creditLimitMax))
+                  : context.t.dispSetByAdmin,
               key: const ValueKey('credit-limit-help'),
               style: muted,
             ),
@@ -427,7 +426,7 @@ class _StandChargesViewState extends ConsumerState<StandChargesView> {
             child: FilledButton(
               key: const ValueKey('charges-save'),
               onPressed: _busy || !(canPlatform || canFee || canLimit) ? null : _save,
-              child: const Text('Save charges'),
+              child: Text(context.t.dispSaveCharges),
             ),
           ),
           const SizedBox(height: 16),
@@ -470,21 +469,26 @@ class StandStatementCard extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('Statement · last $days days', style: t.textTheme.titleMedium),
+            Text(context.t.dispStatementDays('$days'), style: t.textTheme.titleMedium),
             if (async.isLoading && s == null) const LinearProgressIndicator(),
-            if (async.hasError && s == null) Text("You can't see this stand's statement.", style: muted),
+            if (async.hasError && s == null) Text(context.t.dispCantSeeStatement, style: muted),
             if (s != null) ...[
               const SizedBox(height: 6),
               Text(
-                '${s.total('orders').round()} orders · fares ${rm(s.total('fares'))} · stand fees ${rm(s.total('fees'))} · '
-                'platform ${rm(s.total('platform'))} · stand keeps ${rm(s.total('stand'))}',
+                context.t.dispStatementTotals(
+                  '${s.total('orders').round()}',
+                  rm(s.total('fares')),
+                  rm(s.total('fees')),
+                  rm(s.total('platform')),
+                  rm(s.total('stand')),
+                ),
                 key: const ValueKey('statement-totals'),
               ),
-              Text('Taken at the counter: ${rm(s.total('counter'))}', style: muted),
+              Text(context.t.dispTakenAtCounter(rm(s.total('counter'))), style: muted),
               const SizedBox(height: 6),
               ListSearchFilter(
                 count: s.orders.length,
-                hint: 'Search tickets',
+                hint: context.t.dispSearchTickets,
                 fieldKey: const ValueKey('statement-search'),
                 builder: (_, q) => Column(
                   mainAxisSize: MainAxisSize.min,
@@ -496,8 +500,11 @@ class StandStatementCard extends ConsumerWidget {
                           contentPadding: EdgeInsets.zero,
                           title: Text('${o['ticket_no']} · ${o['driver'] ?? ''}'),
                           subtitle: Text(
-                            'Fare ${rm((o['fare'] as num? ?? 0).toDouble())} · fee ${rm((o['fee'] as num? ?? 0).toDouble())} · '
-                            'platform ${rm((o['platform'] as num? ?? 0).toDouble())}',
+                            context.t.dispStatementLine(
+                              rm((o['fare'] as num? ?? 0).toDouble()),
+                              rm((o['fee'] as num? ?? 0).toDouble()),
+                              rm((o['platform'] as num? ?? 0).toDouble()),
+                            ),
                           ),
                           trailing: Text(rm((o['stand'] as num? ?? 0).toDouble())),
                         ),

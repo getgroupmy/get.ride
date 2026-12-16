@@ -6,6 +6,7 @@ import 'package:latlong2/latlong.dart';
 import '../../admin/screens/meterapp/meter_logic.dart';
 import '../../core/street_hail.dart';
 import '../../data/geo_service.dart';
+import '../../l10n/l10n.dart';
 import '../../providers.dart';
 import '../../widgets/busy.dart';
 import '../../widgets/map_sheet_layout.dart';
@@ -68,7 +69,7 @@ class _HailDestinationScreenState extends ConsumerState<HailDestinationScreen> {
   }
 
   Future<void> _search() async {
-    final pick = await showPlaceSearch(context, title: 'Where to?', near: widget.args.origin);
+    final pick = await showPlaceSearch(context, title: context.t.meterWhereTo, near: widget.args.origin);
     final place = pick?.place;
     if (place != null && mounted) await _choose(place.point, place: place);
   }
@@ -109,7 +110,7 @@ class _HailDestinationScreenState extends ConsumerState<HailDestinationScreen> {
     if (recent.isEmpty) return const [];
     return [
       const SizedBox(height: 12),
-      Text('Recent destinations', style: t.textTheme.titleSmall),
+      Text(context.t.meterRecentDestinations, style: t.textTheme.titleSmall),
       for (final (i, r) in recent.indexed)
         ListTile(
           key: ValueKey('hail-recent-$i'),
@@ -131,7 +132,7 @@ class _HailDestinationScreenState extends ConsumerState<HailDestinationScreen> {
     mainAxisSize: MainAxisSize.min,
     children: [
       Text(
-        _busy ? 'Finding the route…' : 'Search, or tap the map where the passenger is going.',
+        _busy ? context.t.meterFindingRoute : context.t.meterHailSearchHint,
         style: t.textTheme.bodyLarge,
       ),
       ..._recentTiles(t),
@@ -144,7 +145,7 @@ class _HailDestinationScreenState extends ConsumerState<HailDestinationScreen> {
     final d = _dest;
     final estimate = d == null ? null : hailEstimate(widget.args.rates, d, multiplier: widget.args.multiplier);
     return Scaffold(
-      appBar: AppBar(title: const Text('Destination')),
+      appBar: AppBar(title: Text(context.t.meterDestination)),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -154,7 +155,7 @@ class _HailDestinationScreenState extends ConsumerState<HailDestinationScreen> {
               key: const ValueKey('hail-search'),
               onPressed: _search,
               icon: const Icon(Icons.search),
-              child: const Align(alignment: Alignment.centerLeft, child: Text('Where to?')),
+              child: Align(alignment: Alignment.centerLeft, child: Text(context.t.meterWhereTo)),
             ),
           ),
           Expanded(
@@ -191,33 +192,33 @@ class _HailDestinationScreenState extends ConsumerState<HailDestinationScreen> {
                               children: [
                                 Expanded(
                                   child: Text(
-                                    _busy ? 'Finding the route…' : describeHailRoute(d),
+                                    _busy ? context.t.meterFindingRoute : describeHailRoute(d),
                                     key: const ValueKey('hail-route'),
                                   ),
                                 ),
                                 Flexible(child: Text(
                                   estimate == null
-                                      ? 'No estimate'
-                                      : 'Est. ${widget.args.currency} ${estimate.toStringAsFixed(2)}',
+                                      ? context.t.meterNoEstimate
+                                      : context.t.meterEstimate(widget.args.currency, estimate.toStringAsFixed(2)),
                                   key: const ValueKey('hail-estimate'),
                                   style: t.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
                                 )),
                               ],
                             ),
-                            Text('The meter bills what it measures; this is a quote.', style: t.textTheme.bodySmall),
+                            Text(context.t.meterHailQuoteNote, style: t.textTheme.bodySmall),
                             const SizedBox(height: 12),
                             FilledButton.icon(
                               key: const ValueKey('hail-set'),
                               onPressed: _busy ? null : () => context.pop(d),
                               icon: const Icon(Icons.flag_outlined),
-                              label: const Text('Set destination'),
+                              label: Text(context.t.meterSetDestination),
                             ),
                             if (widget.args.canClear && widget.args.current != null)
                               TextButton.icon(
                                 key: const ValueKey('hail-clear'),
                                 onPressed: _busy ? null : () => context.pop(hailDestinationCleared),
                                 icon: const Icon(Icons.close),
-                                label: const Text('Clear destination'),
+                                label: Text(context.t.meterClearDestination),
                               ),
                             ..._recentTiles(t),
                           ],

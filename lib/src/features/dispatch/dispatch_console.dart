@@ -20,6 +20,7 @@ import '../../widgets/date_boxes.dart';
 import '../ride/map_place_picker.dart';
 import '../ride/place_search.dart' show PlaceSearchMode, showPlaceSearch;
 import 'dispatch_ticket.dart';
+import '../../l10n/l10n.dart';
 
 /// The board of one stand (null: every stand the caller may see), live.
 final dispatchBoardProvider = StreamProvider.autoDispose.family<List<DispatchOrder>, String?>(
@@ -232,9 +233,9 @@ class _NewOrderFormState extends ConsumerState<NewOrderForm> {
   Future<void> _findPickup() async {
     final pick = await showPlaceSearch(
       context,
-      title: 'Pickup',
+      title: context.t.dispPickup,
       mode: PlaceSearchMode.address,
-      fieldLabel: 'Pickup address',
+      fieldLabel: context.t.dispPickupAddress,
       initialQuery: _pickup.text,
     );
     if (pick == null || !mounted) return;
@@ -279,10 +280,10 @@ class _NewOrderFormState extends ConsumerState<NewOrderForm> {
   Future<void> _pickOnMap() async {
     final pick = await showPlaceSearch(
       context,
-      title: 'Destination',
+      title: context.t.dispDestination,
       near: _from,
       mode: PlaceSearchMode.address,
-      fieldLabel: 'Destination',
+      fieldLabel: context.t.dispDestination,
       initialQuery: _dest.text,
     );
     if (pick == null || !mounted) return;
@@ -320,7 +321,7 @@ class _NewOrderFormState extends ConsumerState<NewOrderForm> {
 
   Future<void> _send() async {
     if (_later && _pickupAt == null) {
-      setState(() => _error = 'Enter the pickup date and time.');
+      setState(() => _error = context.t.dispEnterPickupDateTime);
       return;
     }
     final o = _order;
@@ -398,9 +399,9 @@ class _NewOrderFormState extends ConsumerState<NewOrderForm> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text('New order', style: t.textTheme.titleMedium),
+        Text(context.t.dispNewOrder, style: t.textTheme.titleMedium),
         if (widget.stands.length > 1) ...[
-          label('Pickup'),
+          label(context.t.dispPickup),
           SearchableDropdownFormField<String>(
             key: const ValueKey('order-stand'),
             initialValue: stand.id,
@@ -418,10 +419,10 @@ class _NewOrderFormState extends ConsumerState<NewOrderForm> {
         ] else
           Padding(
             padding: const EdgeInsets.only(top: 4),
-            child: Text('Pickup: ${stand.name}', style: muted),
+            child: Text(context.t.dispPickupAt(stand.name), style: muted),
           ),
         if (stand.isCallCentre) ...[
-          label('Booked by'),
+          label(context.t.dispBookedBy),
           Wrap(
             spacing: 6,
             runSpacing: 6,
@@ -435,7 +436,7 @@ class _NewOrderFormState extends ConsumerState<NewOrderForm> {
                 ),
             ],
           ),
-          label('Pickup address'),
+          label(context.t.dispPickupAddress),
           TextField(
             key: const ValueKey('order-pickup'),
             controller: _pickup,
@@ -444,9 +445,9 @@ class _NewOrderFormState extends ConsumerState<NewOrderForm> {
             decoration: InputDecoration(
               border: const OutlineInputBorder(),
               isDense: true,
-              hintText: 'Search the address, or drop a pin',
+              hintText: context.t.dispSearchAddressOrPin,
               suffixIcon: IconButton(
-                tooltip: 'Find the pickup',
+                tooltip: context.t.dispFindPickup,
                 icon: const Icon(Icons.search),
                 onPressed: _findPickup,
               ),
@@ -454,12 +455,12 @@ class _NewOrderFormState extends ConsumerState<NewOrderForm> {
           ),
           if (_pickupAddress != null && _pickupAddress != _pickup.text) Text(_pickupAddress!, style: muted),
         ],
-        label('When'),
+        label(context.t.dispWhen),
         SegmentedButton<bool>(
           key: const ValueKey('order-when'),
-          segments: const [
-            ButtonSegment(value: false, label: Text('Now')),
-            ButtonSegment(value: true, label: Text('Schedule')),
+          segments: [
+            ButtonSegment(value: false, label: Text(context.t.dispNow)),
+            ButtonSegment(value: true, label: Text(context.t.dispSchedule)),
           ],
           selected: {_later},
           onSelectionChanged: (v) => setState(() => _later = v.first),
@@ -473,7 +474,7 @@ class _NewOrderFormState extends ConsumerState<NewOrderForm> {
                 flex: 3,
                 child: DateBoxesField(
                   key: const ValueKey('order-date'),
-                  label: 'Pickup date',
+                  label: context.t.dispPickupDate,
                   controller: _date,
                   firstDate: DateUtils.dateOnly(DateTime.now()),
                   lastDate: DateUtils.dateOnly(DateTime.now()).add(const Duration(days: 30)),
@@ -488,8 +489,8 @@ class _NewOrderFormState extends ConsumerState<NewOrderForm> {
                   key: const ValueKey('order-time'),
                   controller: _time,
                   onChanged: (_) => setState(() {}),
-                  decoration: const InputDecoration(
-                    labelText: 'Time',
+                  decoration: InputDecoration(
+                    labelText: context.t.dispTime,
                     hintText: '14:30',
                     border: OutlineInputBorder(),
                     isDense: true,
@@ -499,7 +500,7 @@ class _NewOrderFormState extends ConsumerState<NewOrderForm> {
             ],
           ),
           const SizedBox(height: 6),
-          Text('Send to drivers', style: muted),
+          Text(context.t.dispSendToDrivers, style: muted),
           Wrap(
             spacing: 6,
             runSpacing: 6,
@@ -507,19 +508,18 @@ class _NewOrderFormState extends ConsumerState<NewOrderForm> {
               for (final m in dispatchLeadMinutes)
                 ChoiceChip(
                   key: ValueKey('lead-$m'),
-                  label: Text('$m min before'),
+                  label: Text(context.t.dispMinBefore('$m')),
                   selected: _lead == m,
                   onSelected: (_) => setState(() => _lead = m),
                 ),
             ],
           ),
           Text(
-            'Like scheduled rides in the app: an assigned driver is asked to confirm now and reminded before '
-            'pickup; a broadcast goes out at the time chosen above.',
+            context.t.dispScheduledHelp,
             style: muted,
           ),
         ],
-        label('Destination'),
+        label(context.t.dispDestination),
         TextField(
           key: const ValueKey('order-dest'),
           controller: _dest,
@@ -527,22 +527,22 @@ class _NewOrderFormState extends ConsumerState<NewOrderForm> {
           decoration: InputDecoration(
             border: const OutlineInputBorder(),
             isDense: true,
-            hintText: 'Where to?',
+            hintText: context.t.dispWhereTo,
             suffixIcon: IconButton(
-              tooltip: 'Pick on the map',
+              tooltip: context.t.dispPickOnMap,
               icon: const Icon(Icons.map_outlined),
               onPressed: _pickOnMap,
             ),
           ),
         ),
-        if (_km != null) Text('${_km!.toStringAsFixed(1)} km · ${_min ?? 0} min', style: muted),
+        if (_km != null) Text(context.t.dispKmMin(_km!.toStringAsFixed(1), '${_min ?? 0}'), style: muted),
         Row(
           children: [
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  label(stand.isCallCentre ? 'Customer name' : 'Customer name (optional)'),
+                  label(stand.isCallCentre ? context.t.dispCustomerName : context.t.dispCustomerNameOptional),
                   TextField(
                     key: const ValueKey('order-name'),
                     controller: _name,
@@ -556,7 +556,7 @@ class _NewOrderFormState extends ConsumerState<NewOrderForm> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  label(stand.isCallCentre ? 'Phone' : 'Phone (optional)'),
+                  label(stand.isCallCentre ? context.t.dispPhone : context.t.dispPhoneOptional),
                   TextField(
                     key: const ValueKey('order-phone'),
                     controller: _phone,
@@ -573,10 +573,8 @@ class _NewOrderFormState extends ConsumerState<NewOrderForm> {
             padding: const EdgeInsets.only(top: 6),
             child: Text(
               _account!.found
-                  ? 'Found a GET.ride account: ${_account!.name ?? 'customer'}. The ride is booked on their account, so it '
-                        'shows in their app with live tracking.'
-                  : "No GET.ride account for this number. The ride is booked as a guest; they get the driver's details "
-                        'and a tracking link by SMS.',
+                  ? context.t.dispFoundAccount(_account!.name ?? context.t.dispCustomer)
+                  : context.t.dispNoAccount,
               key: const ValueKey('order-account'),
               style: muted,
             ),
@@ -588,12 +586,12 @@ class _NewOrderFormState extends ConsumerState<NewOrderForm> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  label('Service'),
+                  label(context.t.dispService),
                   SearchableDropdownFormField<String>(
                     key: const ValueKey('order-service'),
                     initialValue: _service,
                     isExpanded: true,
-                    hint: const Text('Any'),
+                    hint: Text(context.t.dispAny),
                     decoration: const InputDecoration(border: OutlineInputBorder(), isDense: true),
                     items: [for (final s in services) DropdownMenuItem(value: s, child: Text(s))],
                     onChanged: (v) => setState(() => _service = v),
@@ -606,7 +604,7 @@ class _NewOrderFormState extends ConsumerState<NewOrderForm> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  label('Passengers'),
+                  label(context.t.dispPassengers),
                   TextField(
                     key: const ValueKey('order-pax'),
                     controller: _pax,
@@ -618,7 +616,7 @@ class _NewOrderFormState extends ConsumerState<NewOrderForm> {
             ),
           ],
         ),
-        label('Fare'),
+        label(context.t.dispFare),
         Wrap(
           spacing: 6,
           runSpacing: 6,
@@ -647,9 +645,9 @@ class _NewOrderFormState extends ConsumerState<NewOrderForm> {
               border: const OutlineInputBorder(),
               isDense: true,
               prefixText: 'RM ',
-              labelText: _fareMode == FareMode.fixed ? 'Fixed fare' : 'App fare',
+              labelText: _fareMode == FareMode.fixed ? context.t.dispFixedFare : context.t.dispAppFare,
               helperText: _fareMode == FareMode.estimate
-                  ? 'Worked out like a normal booking; pick the place on the map.'
+                  ? context.t.dispEstimateHelp
                   : null,
             ),
           ),
@@ -657,9 +655,9 @@ class _NewOrderFormState extends ConsumerState<NewOrderForm> {
         if (stand.fee.type != FeeType.none && stand.fee.value > 0)
           Padding(
             padding: const EdgeInsets.only(top: 4),
-            child: Text('Stand fee: ${stand.fee.label}', style: muted),
+            child: Text(context.t.dispStandFeeIs(stand.fee.label), style: muted),
           ),
-        label('Payment'),
+        label(context.t.dispPayment),
         if (credit != null && credit.applies)
           Padding(
             padding: const EdgeInsets.only(bottom: 6),
@@ -692,7 +690,7 @@ class _NewOrderFormState extends ConsumerState<NewOrderForm> {
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    '$standCreditTopUpText. Cash to driver orders still go out.',
+                    context.t.dispCreditOrdersStillGo(standCreditTopUpText),
                     style: TextStyle(color: t.colorScheme.onErrorContainer),
                   ),
                 ),
@@ -724,13 +722,13 @@ class _NewOrderFormState extends ConsumerState<NewOrderForm> {
             padding: const EdgeInsets.only(top: 4),
             child: Text(
               payLinks
-                  ? 'The customer gets a card / e-wallet payment link by SMS once the fare is known.'
-                  : 'No payment gateway set: card / e-wallet is taken at the counter.',
+                  ? context.t.dispPayLinkNote
+                  : context.t.dispNoGateway,
               key: const ValueKey('pay-app-note'),
               style: muted,
             ),
           ),
-        label('Note for the driver'),
+        label(context.t.dispNoteForDriver),
         TextField(
           key: const ValueKey('order-note'),
           controller: _note,
@@ -741,9 +739,9 @@ class _NewOrderFormState extends ConsumerState<NewOrderForm> {
         if (modes.length == 2)
           SegmentedButton<DispatchMode>(
             key: const ValueKey('order-mode'),
-            segments: const [
-              ButtonSegment(value: DispatchMode.broadcast, label: Text('Broadcast')),
-              ButtonSegment(value: DispatchMode.assign, label: Text('Assign a driver')),
+            segments: [
+              ButtonSegment(value: DispatchMode.broadcast, label: Text(context.t.dispBroadcast)),
+              ButtonSegment(value: DispatchMode.assign, label: Text(context.t.dispAssignDriver)),
             ],
             selected: {_mode == DispatchMode.nearby ? DispatchMode.broadcast : _mode},
             onSelectionChanged: (s) => setState(() {
@@ -752,11 +750,11 @@ class _NewOrderFormState extends ConsumerState<NewOrderForm> {
           )
         else if (modes.length == 1)
           Text(
-            'Your access: ${modes.first == DispatchMode.assign ? 'assign a driver' : 'broadcast'} only',
+            modes.first == DispatchMode.assign ? context.t.dispAccessAssignOnly : context.t.dispAccessBroadcastOnly,
             style: muted,
           )
         else
-          Text("Your access doesn't include sending orders. Ask your stand admin.", style: muted),
+          Text(context.t.dispNoSendAccess, style: muted),
         const SizedBox(height: 8),
         if (modes.contains(DispatchMode.broadcast) && _mode != DispatchMode.assign)
           _GroupPicker(
@@ -791,11 +789,11 @@ class _NewOrderFormState extends ConsumerState<NewOrderForm> {
         FilledButton(
           key: const ValueKey('order-send'),
           onPressed: _busy || modes.isEmpty ? null : _send,
-          child: Text(_mode == DispatchMode.assign ? 'Assign order' : 'Broadcast order'),
+          child: Text(_mode == DispatchMode.assign ? context.t.dispAssignOrder : context.t.dispBroadcastOrder),
         ),
         Padding(
           padding: const EdgeInsets.only(top: 6),
-          child: Text('A ticket is shown (and sent by SMS when there is a phone) for the customer.', style: muted),
+          child: Text(context.t.dispTicketShown, style: muted),
         ),
       ],
     );
@@ -826,16 +824,16 @@ class _GroupPicker extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = Theme.of(context);
     final muted = t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant);
-    if (groups.isEmpty && !nearby) return Text('This stand has no groups yet.', style: muted);
+    if (groups.isEmpty && !nearby) return Text(context.t.dispNoGroups, style: muted);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text('Send to', style: muted),
+        Text(context.t.dispSendTo, style: muted),
         const SizedBox(height: 4),
         ListSearchFilter(
           count: groups.length,
-          hint: 'Search groups',
+          hint: context.t.dispSearchGroups,
           fieldKey: const ValueKey('group-search'),
           builder: (_, q) => Wrap(
             spacing: 6,
@@ -844,7 +842,7 @@ class _GroupPicker extends StatelessWidget {
               if (nearby)
                 ChoiceChip(
                   key: const ValueKey('group-nearby'),
-                  label: const Text('Nearby drivers · normal booking'),
+                  label: Text(context.t.dispNearbyDriversNormal),
                   selected: nearbySelected,
                   onSelected: (_) => onNearby?.call(),
                 ),
@@ -863,7 +861,7 @@ class _GroupPicker extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(top: 6),
             child: Text(
-              'Goes to nearby drivers exactly like a booking made in the app (same fare, same dispatch rules).',
+              context.t.dispNearbyHelp,
               style: muted,
             ),
           ),
@@ -871,7 +869,7 @@ class _GroupPicker extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(top: 6),
             child: Text(
-              '${describe!.howItWorks} ${describe!.members} driver${describe!.members == 1 ? '' : 's'} in it.',
+              describe!.members == 1 ? context.t.dispGroupOneDriver(describe!.howItWorks) : context.t.dispGroupDrivers(describe!.howItWorks, '${describe!.members}'),
               style: muted,
             ),
           ),
@@ -900,23 +898,23 @@ class _DriverPicker extends ConsumerWidget {
       children: [
         Row(
           children: [
-            Expanded(child: Text('Driver (nearest first)', style: muted)),
+            Expanded(child: Text(context.t.dispDriverNearestFirst, style: muted)),
             IconButton(
-              tooltip: 'Refresh',
+              tooltip: context.t.dispRefresh,
               icon: const Icon(Icons.refresh, size: 20),
               onPressed: () => ref.invalidate(dispatchDriversProvider(standId)),
             ),
           ],
         ),
         if (async.isLoading && async.value == null) const LinearProgressIndicator(),
-        if (async.hasError) Text('Could not load drivers.', style: TextStyle(color: t.colorScheme.error)),
-        if (async.hasValue && drivers.isEmpty) Text('No driver is online nearby.', style: muted),
+        if (async.hasError) Text(context.t.dispCouldNotLoadDrivers, style: TextStyle(color: t.colorScheme.error)),
+        if (async.hasValue && drivers.isEmpty) Text(context.t.dispNoDriverNearby, style: muted),
         ConstrainedBox(
           constraints: const BoxConstraints(maxHeight: 240),
           child: SingleChildScrollView(
             child: ListSearchFilter(
               count: drivers.length,
-              hint: 'Search drivers',
+              hint: context.t.dispSearchDrivers,
               fieldKey: const ValueKey('driver-search'),
               builder: (_, q) => Column(
                 mainAxisSize: MainAxisSize.min,
@@ -930,8 +928,7 @@ class _DriverPicker extends ConsumerWidget {
           ),
         ),
         Text(
-          "The driver gets the order straight away and must accept it. If they decline or don't answer in "
-          '${assignWindow.inSeconds} s, it comes back to you.',
+          context.t.dispAssignHelp('${assignWindow.inSeconds}'),
           style: muted,
         ),
       ],
@@ -1009,11 +1006,11 @@ class _DriverRow extends StatelessWidget {
 String dispatchErrorText(Object e) {
   final s = '$e';
   final hint = RegExp(r'hint: ([^,)]+)').firstMatch(s)?.group(1);
-  if (s.contains('not_authorized') || s.contains('NO_PERMISSION')) return hint ?? "You can't do that here.";
-  if (s.contains('STAND_CREDIT_LIMIT')) return hint ?? '$standCreditTopUpText. Cash to driver still works.';
-  if (s.contains('WRONG_STATUS')) return hint ?? 'The order has moved on; the board shows it as it is now.';
-  if (s.contains('DISPATCH_')) return hint ?? 'Check the order and try again.';
-  return "Couldn't reach the server. Try again.";
+  if (s.contains('not_authorized') || s.contains('NO_PERMISSION')) return hint ?? appText.dispCantDoThat;
+  if (s.contains('STAND_CREDIT_LIMIT')) return hint ?? appText.dispCashStillWorks(standCreditTopUpText);
+  if (s.contains('WRONG_STATUS')) return hint ?? appText.dispOrderMovedOn;
+  if (s.contains('DISPATCH_')) return hint ?? appText.dispCheckOrder;
+  return appText.dispCouldNotReach;
 }
 
 // ---- The board ---------------------------------------------------------------------------
@@ -1072,14 +1069,14 @@ class _OrderBoardState extends ConsumerState<OrderBoard> {
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(
-          widget.standId == null ? 'Orders · all stands' : 'Orders at ${stand?.shortName ?? 'this stand'}',
+          widget.standId == null ? context.t.dispOrdersAllStands : context.t.dispOrdersAt(stand?.shortName ?? context.t.dispThisStand),
           style: t.textTheme.titleMedium,
         ),
         if (reports && widget.standId != null) _ReportLine(standId: widget.standId!),
         const SizedBox(height: 8),
         if (async.hasError && async.value == null)
           Text(
-            'Could not load the orders. ${dispatchErrorText(async.error!)}',
+            context.t.dispCouldNotLoadOrders(dispatchErrorText(async.error!)),
             style: TextStyle(color: t.colorScheme.error),
           ),
         if (async.isLoading && async.value == null) const LinearProgressIndicator(),
@@ -1108,8 +1105,7 @@ class _OrderBoardState extends ConsumerState<OrderBoard> {
         ),
         const SizedBox(height: 8),
         Text(
-          'Waiting orders show who they went to and for how long. Re-send widens a broadcast or picks another '
-          "driver. Every action is logged with the person's name.",
+          context.t.dispBoardHelp,
           style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
         ),
       ],
@@ -1130,8 +1126,7 @@ class _ReportLine extends ConsumerWidget {
     return Padding(
       padding: const EdgeInsets.only(top: 4),
       child: Text(
-        'Today: ${n('orders')} orders · ${n('done')} done · ${n('cancelled')} cancelled · '
-        'fares RM ${n('fares').toStringAsFixed(2)} · stand fees RM ${n('fees').toStringAsFixed(2)}',
+        context.t.dispReportToday('${n('orders')}', '${n('done')}', '${n('cancelled')}', n('fares').toStringAsFixed(2), n('fees').toStringAsFixed(2)),
         key: const ValueKey('dispatch-report'),
         style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
       ),
@@ -1170,7 +1165,7 @@ class _BoardColumnView extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 6),
-        if (orders.isEmpty) Text('None', style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant)),
+        if (orders.isEmpty) Text(context.t.dispNone, style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant)),
         for (final o in orders)
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
@@ -1202,7 +1197,7 @@ class OrderCard extends ConsumerWidget {
     try {
       final r = await ref.read(dispatchRepositoryProvider).payLink(order.id);
       ref.invalidate(dispatchBoardProvider);
-      if (context.mounted) showInfo(context, 'Payment link for RM ${r.amount.toStringAsFixed(2)} sent to the customer');
+      if (context.mounted) showInfo(context, context.t.dispPayLinkSent(r.amount.toStringAsFixed(2)));
     } on DispatchPayLinkError catch (e) {
       if (context.mounted) showError(context, e.message);
     } catch (_) {
@@ -1244,15 +1239,15 @@ class OrderCard extends ConsumerWidget {
       id: 'dispatch.cancel',
       context: context,
       builder: (c) => AlertDialog(
-        title: Text('Cancel ${order.ticketNo}?'),
+        title: Text(context.t.dispCancelTicket(order.ticketNo)),
         content: Text(
           order.hasDriver
-              ? '${order.driverName ?? 'The driver'} is told the order is cancelled.'
-              : 'The drivers stop seeing it.',
+              ? context.t.dispDriverToldCancelled(order.driverName ?? context.t.dispTheDriver)
+              : context.t.dispDriversStopSeeing,
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Keep it')),
-          FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Cancel order')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(context.t.dispKeepIt)),
+          FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(context.t.dispCancelOrder)),
         ],
       ),
     );
@@ -1336,7 +1331,7 @@ class OrderCard extends ConsumerWidget {
           ),
           if (order.bookedVia != null)
             Text(
-              'Booked by ${order.bookedVia!.inLine}${order.riderAccount ? ' · on their account' : ''}',
+              order.riderAccount ? context.t.dispBookedByOnAccount(order.bookedVia!.inLine) : context.t.dispBookedByVia(order.bookedVia!.inLine),
               key: ValueKey('order-via-${order.id}'),
               style: muted,
             ),
@@ -1360,14 +1355,14 @@ class OrderCard extends ConsumerWidget {
               for (final (i, line) in order.driverLines.indexed)
                 Text(line, key: ValueKey('order-driver-$i-${order.id}'), style: muted)
             else
-              Text('To: ${order.sentTo(now)}', style: muted),
+              Text(context.t.dispSentTo(order.sentTo(now)), style: muted),
           ] else if (order.hasDriver || order.status == 'completed')
             for (final (i, line) in order.driverLines.indexed)
               Text(line, key: ValueKey('order-driver-$i-${order.id}'), style: muted)
           else
-            Text('To: ${order.sentTo(now)}', style: muted),
+            Text(context.t.dispSentTo(order.sentTo(now)), style: muted),
           if (showStand) Text(order.standName, style: muted),
-          if (order.createdByName != null) Text('By ${order.createdByName}', style: muted),
+          if (order.createdByName != null) Text(context.t.dispBy(order.createdByName!), style: muted),
           const SizedBox(height: 4),
           Wrap(
             spacing: 4,
@@ -1376,54 +1371,54 @@ class OrderCard extends ConsumerWidget {
               if (a.sendNow)
                 _SmallButton(
                   key: ValueKey('send-now-${order.id}'),
-                  label: 'Send now',
+                  label: context.t.dispSendNow,
                   onPressed: () => _scheduled(context, ref, 'release'),
                 ),
               if (a.editTime)
                 _SmallButton(
                   key: ValueKey('edit-time-${order.id}'),
-                  label: 'Edit time',
+                  label: context.t.dispEditTime,
                   onPressed: () => _editTime(context, ref),
                 ),
               if (a.resend)
                 _SmallButton(
                   key: ValueKey('resend-${order.id}'),
-                  label: 'Re-send',
+                  label: context.t.dispResend,
                   onPressed: () => _resend(context, ref, reassign: false),
                 ),
               if (a.pickedUp)
                 _SmallButton(
                   key: ValueKey('picked-${order.id}'),
-                  label: 'Picked up',
+                  label: context.t.dispPickedUp,
                   onPressed: () => _act(context, ref, 'picked_up'),
                 ),
               if (a.reassign)
                 _SmallButton(
                   key: ValueKey('reassign-${order.id}'),
-                  label: 'Reassign',
+                  label: context.t.dispReassign,
                   onPressed: () => _resend(context, ref, reassign: true),
                 ),
               if (a.complete)
                 _SmallButton(
                   key: ValueKey('complete-${order.id}'),
-                  label: 'Complete',
+                  label: context.t.dispComplete,
                   onPressed: () => _complete(context, ref),
                 ),
               if (a.cancel)
                 _SmallButton(
                   key: ValueKey('cancel-${order.id}'),
-                  label: 'Cancel',
+                  label: context.t.dispCancel,
                   onPressed: () => _cancel(context, ref),
                 ),
               if (order.canSendPayLink)
                 _SmallButton(
                   key: ValueKey('pay-link-${order.id}'),
-                  label: order.payUrl == null ? 'Pay link' : 'Resend pay link',
+                  label: order.payUrl == null ? context.t.dispPayLink : context.t.dispResendPayLink,
                   onPressed: () => _payLink(context, ref),
                 ),
               _SmallButton(
                 key: ValueKey('ticket-${order.id}'),
-                label: 'Ticket',
+                label: context.t.dispTicket,
                 onPressed: () => showDispatchTicket(context, order),
               ),
             ],
@@ -1476,14 +1471,14 @@ class _ResendSheet extends ConsumerWidget {
         shrinkWrap: true,
         padding: const EdgeInsets.all(16),
         children: [
-          Text(reassign ? 'Reassign ${order.ticketNo}' : 'Re-send ${order.ticketNo}', style: t.textTheme.titleMedium),
+          Text(reassign ? context.t.dispReassignTicket(order.ticketNo) : context.t.dispResendTicket(order.ticketNo), style: t.textTheme.titleMedium),
           const SizedBox(height: 8),
           if (!reassign && perms.broadcast)
             ListTile(
               key: const ValueKey('resend-widen'),
               leading: const Icon(Icons.wifi_tethering),
-              title: const Text('Any nearby driver'),
-              subtitle: const Text('Widen it beyond the group, like a normal booking'),
+              title: Text(context.t.dispAnyNearbyDriver),
+              subtitle: Text(context.t.dispWidenBeyondGroup),
               onTap: () => Navigator.pop(context, const _Resend(widen: true)),
             ),
           if (perms.broadcast)
@@ -1499,14 +1494,14 @@ class _ResendSheet extends ConsumerWidget {
             ListTile(
               key: const ValueKey('resend-driver'),
               leading: const Icon(Icons.person_search_outlined),
-              title: const Text('Pick a driver'),
-              subtitle: const Text('Nearest first'),
+              title: Text(context.t.dispPickADriver),
+              subtitle: Text(context.t.dispNearestFirst),
               onTap: () async {
                 final drivers = sortNearest(await ref.read(dispatchDriversProvider(order.standId).future));
                 if (!context.mounted) return;
                 final id = await showSearchPicker<String>(
                   context,
-                  title: 'Pick a driver',
+                  title: context.t.dispPickADriver,
                   choices: [
                     for (final d in drivers)
                       (value: d.id, label: d.name, subtitle: [?d.carLine, d.subtitle].join('\n'), leading: null),
@@ -1541,26 +1536,26 @@ class MeterFareDialogState extends State<MeterFareDialog> {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-    title: const Text('Meter fare'),
+    title: Text(context.t.dispMeterFare),
     content: TextField(
       key: const ValueKey('meter-fare'),
       controller: _c,
       autofocus: true,
       keyboardType: const TextInputType.numberWithOptions(decimal: true),
-      decoration: InputDecoration(prefixText: 'RM ', errorText: _error, labelText: 'What the meter shows'),
+      decoration: InputDecoration(prefixText: 'RM ', errorText: _error, labelText: context.t.dispWhatMeterShows),
     ),
     actions: [
-      TextButton(onPressed: () => Navigator.pop(context), child: const Text('Back')),
+      TextButton(onPressed: () => Navigator.pop(context), child: Text(context.t.dispBack)),
       FilledButton(
         onPressed: () {
           final v = double.tryParse(_c.text.trim());
           if (v == null || v <= 0) {
-            setState(() => _error = 'Enter the fare');
+            setState(() => _error = context.t.dispEnterTheFare);
             return;
           }
           Navigator.pop(context, v);
         },
-        child: const Text('Complete'),
+        child: Text(context.t.dispComplete),
       ),
     ],
   );
@@ -1601,7 +1596,7 @@ class _EditPickupTimeDialogState extends State<EditPickupTimeDialog> {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-    title: const Text('Edit pickup time'),
+    title: Text(context.t.dispEditPickupTime),
     content: SizedBox(
       width: 380,
       child: SingleChildScrollView(
@@ -1610,7 +1605,7 @@ class _EditPickupTimeDialogState extends State<EditPickupTimeDialog> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             DateBoxesField(
-              label: 'Pickup date',
+              label: context.t.dispPickupDate,
               controller: _date,
               firstDate: DateUtils.dateOnly(DateTime.now()),
               lastDate: DateUtils.dateOnly(DateTime.now()).add(const Duration(days: 30)),
@@ -1620,7 +1615,7 @@ class _EditPickupTimeDialogState extends State<EditPickupTimeDialog> {
             TextField(
               key: const ValueKey('edit-time-field'),
               controller: _time,
-              decoration: const InputDecoration(labelText: 'Time', hintText: '14:30', border: OutlineInputBorder()),
+              decoration: InputDecoration(labelText: context.t.dispTime, hintText: '14:30', border: OutlineInputBorder()),
             ),
             const SizedBox(height: 8),
             Wrap(
@@ -1628,7 +1623,7 @@ class _EditPickupTimeDialogState extends State<EditPickupTimeDialog> {
               children: [
                 for (final m in dispatchLeadMinutes)
                   ChoiceChip(
-                    label: Text('$m min before'),
+                    label: Text(context.t.dispMinBefore('$m')),
                     selected: _lead == m,
                     onSelected: (_) => setState(() => _lead = m),
                   ),
@@ -1644,18 +1639,18 @@ class _EditPickupTimeDialogState extends State<EditPickupTimeDialog> {
       ),
     ),
     actions: [
-      TextButton(onPressed: () => Navigator.pop(context), child: const Text('Back')),
+      TextButton(onPressed: () => Navigator.pop(context), child: Text(context.t.dispBack)),
       FilledButton(
         key: const ValueKey('edit-time-save'),
         onPressed: () {
           final at = parsePickupAt(_date.text, _time.text);
           if (at == null || at.isBefore(DateTime.now().add(Duration(minutes: _lead + 5)))) {
-            setState(() => _error = 'Pick a time at least ${_lead + 5} minutes from now.');
+            setState(() => _error = context.t.dispPickTimeAhead('${_lead + 5}'));
             return;
           }
           Navigator.pop(context, (at: at, lead: _lead));
         },
-        child: const Text('Save'),
+        child: Text(context.t.dispSave),
       ),
     ],
   );

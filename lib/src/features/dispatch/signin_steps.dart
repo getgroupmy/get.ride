@@ -24,6 +24,7 @@ import '../../widgets/live_selfie.dart';
 import '../../widgets/live_selfie/on_device.dart' as on_device;
 import '../../widgets/page_style_host.dart';
 import '../identity/ekyc_check.dart' show runEkycCheck, takeSelfieThroughEkyc;
+import '../../l10n/l10n.dart';
 
 typedef TakeSelfie = Future<LiveSelfie?> Function(BuildContext context);
 typedef PickIdPhoto = Future<PickedImage?> Function(BuildContext context);
@@ -53,15 +54,15 @@ class SignInStepsView extends ConsumerWidget {
     final body = switch (step) {
       SignInStep.pin => _StepCard(
         icon: Icons.pin_outlined,
-        title: 'Set your PIN',
-        text: 'Choose the 6-digit PIN you sign in with.',
+        title: context.t.dispSetYourPin,
+        text: context.t.dispChoosePin,
         child: FilledButton(
           key: const ValueKey('step-pin'),
           onPressed: () {
             AuthRepository.pinSetupPending = true;
             context.go('/login/set-pin');
           },
-          child: const Text('Set your PIN'),
+          child: Text(context.t.dispSetYourPin),
         ),
       ),
       SignInStep.selfie => _SelfieStep(checks: checks, takeSelfie: takeSelfie),
@@ -84,7 +85,7 @@ class SignInStepsView extends ConsumerWidget {
                     key: const ValueKey('steps-paused'),
                     icon: Icons.pause_circle_outline,
                     color: t.colorScheme.error,
-                    text: 'Your $role role is paused: not verified. Finish the steps below to open it.',
+                    text: context.t.dispRolePaused(role),
                   ),
                 )
               else if (step != SignInStep.pending)
@@ -92,8 +93,8 @@ class SignInStepsView extends ConsumerWidget {
                   padding: const EdgeInsets.only(bottom: 12),
                   child: Text(
                     left == null
-                        ? 'Before you use your $role role'
-                        : 'Before you use your $role role. ${left == 1 ? '1 day' : '$left days'} left to finish.',
+                        ? context.t.dispBeforeRole(role)
+                        : left == 1 ? context.t.dispBeforeRoleOneDay(role) : context.t.dispBeforeRoleDays(role, '$left'),
                     style: t.textTheme.titleSmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
                   ),
                 ),
@@ -115,7 +116,7 @@ class _UserModeButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     void go() => context.go('/');
-    const label = Text('Go to user mode');
+    final label = Text(context.t.dispGoToUserMode);
     return filled
         ? FilledButton(key: const ValueKey('go-user-mode'), onPressed: go, child: label)
         : TextButton(key: const ValueKey('go-user-mode'), onPressed: go, child: label);
@@ -162,7 +163,7 @@ class RejectedBanner extends StatelessWidget {
       key: const ValueKey('step-rejected'),
       icon: Icons.error_outline,
       color: Theme.of(context).colorScheme.error,
-      text: "Your $what wasn't accepted: $reason",
+      text: context.t.dispNotAccepted(what, reason),
     ),
   );
 }
@@ -241,16 +242,16 @@ class _SelfieStepState extends ConsumerState<_SelfieStep> {
     final rejected = c.selfie.state == RecordState.rejected ? c.selfie.rejection : null;
     return _StepCard(
       icon: Icons.face_outlined,
-      title: c.recheckOnly ? 'New phone: take a selfie' : 'Take a selfie',
+      title: c.recheckOnly ? context.t.dispNewPhoneSelfie : context.t.dispTakeSelfie,
       text: c.recheckOnly
-          ? "You're signed in on a phone we haven't seen before. Take a selfie to show it's you."
-          : 'A live photo of you, with the front camera. You will be asked to make two moves, then look straight at the camera.',
-      top: rejected == null ? null : RejectedBanner(what: 'photo', reason: rejected),
+          ? context.t.dispNewPhoneHelp
+          : context.t.dispSelfieHelp,
+      top: rejected == null ? null : RejectedBanner(what: context.t.dispWhatPhoto, reason: rejected),
       child: BusyButton.filled(
         key: const ValueKey('step-selfie'),
         onPressed: _busy ? null : _take,
         icon: const Icon(Icons.photo_camera_front_outlined),
-        child: Text(_busy ? 'Sending' : 'Open camera'),
+        child: Text(_busy ? context.t.dispSending : context.t.dispOpenCamera),
       ),
     );
   }
@@ -319,11 +320,11 @@ class _IdUploadFormState extends ConsumerState<IdUploadForm> {
   Future<void> _send() async {
     final expiry = _expiry.text.trim();
     String? problem;
-    if (_front == null || _back == null) problem = 'Add a photo of the front and the back.';
-    if (problem == null && _type == 'passport' && expiry.isEmpty) problem = "Add the passport's expiry date.";
+    if (_front == null || _back == null) problem = context.t.dispAddFrontBack;
+    if (problem == null && _type == 'passport' && expiry.isEmpty) problem = context.t.dispAddPassportExpiry;
     final day = DateTime.tryParse(expiry);
     if (problem == null && day != null && day.isBefore(DateUtils.dateOnly(DateTime.now()))) {
-      problem = 'This ID has run out. Use one that is still valid.';
+      problem = context.t.dispIdRunOutUseValid;
     }
     setState(() => _error = problem);
     if (problem != null) return;
@@ -412,16 +413,16 @@ class _IdUploadFormState extends ConsumerState<IdUploadForm> {
     if (ref.watch(ekycConfigProvider).value?.uses('first') ?? false) {
       return _StepCard(
         icon: Icons.badge_outlined,
-        title: renew || expired ? 'Check a new ID' : 'Check your ID',
+        title: renew || expired ? context.t.dispCheckNewId : context.t.dispCheckYourId,
         text: renew && c.id.expiry != null
-            ? 'Your ID runs out on ${formatDateForUser(c.id.expiry)}. Check a new one so your role keeps working.'
-            : 'Your MyKad or passport: photos of the card and a short selfie with a head turn, inside the app.',
-        top: rejected == null ? null : RejectedBanner(what: 'ID', reason: rejected),
+            ? context.t.dispIdRunsOutCheck(formatDateForUser(c.id.expiry))
+            : context.t.dispEkycHelp,
+        top: rejected == null ? null : RejectedBanner(what: context.t.dispWhatId, reason: rejected),
         child: FilledButton.icon(
           key: const ValueKey('id-ekyc'),
           onPressed: _busy ? null : _runEkyc,
           icon: const Icon(Icons.verified_user_outlined),
-          label: const Text('Start ID check'),
+          label: Text(context.t.dispStartIdCheck),
         ),
       );
     }
@@ -429,21 +430,21 @@ class _IdUploadFormState extends ConsumerState<IdUploadForm> {
     final today = DateUtils.dateOnly(DateTime.now());
     return _StepCard(
       icon: Icons.badge_outlined,
-      title: renew || expired ? 'Upload a new ID' : 'Upload your ID',
+      title: renew || expired ? context.t.dispUploadNewId : context.t.dispUploadYourId,
       text: renew && c.id.expiry != null
-          ? 'Your ID runs out on ${formatDateForUser(c.id.expiry)}. Send a new one so your role keeps working.'
+          ? context.t.dispIdRunsOutSend(formatDateForUser(c.id.expiry))
           : expired
-          ? 'Your ID has run out. Send one that is still valid.'
-          : 'Your MyKad or passport: a clear photo of the front and the back.',
-      top: rejected == null ? null : RejectedBanner(what: 'ID', reason: rejected),
+          ? context.t.dispIdRunOutSend
+          : context.t.dispIdPhotoHelp,
+      top: rejected == null ? null : RejectedBanner(what: context.t.dispWhatId, reason: rejected),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           SegmentedButton<String>(
             key: const ValueKey('id-type'),
-            segments: const [
+            segments: [
               ButtonSegment(value: 'mykad', label: Text('MyKad')),
-              ButtonSegment(value: 'passport', label: Text('Passport')),
+              ButtonSegment(value: 'passport', label: Text(context.t.dispPassport)),
             ],
             selected: {_type},
             onSelectionChanged: _busy ? null : (v) => setState(() => _type = v.first),
@@ -451,21 +452,21 @@ class _IdUploadFormState extends ConsumerState<IdUploadForm> {
           const SizedBox(height: 12),
           Row(
             children: [
-              _slot('Front', _front, true),
+              _slot(context.t.dispFront, _front, true),
               const SizedBox(width: 12),
-              _slot('Back', _back, false),
+              _slot(context.t.dispBack2, _back, false),
             ],
           ),
           const SizedBox(height: 8),
           Text(
-            'Send a clear photo — do not write, stamp or mark over the name, number or address, or it cannot be read.',
+            context.t.dispCleanPhotoHint,
             key: const ValueKey('id-clean-hint'),
             style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
           ),
           if (read != null && (read.name != null || read.ic != null)) ...[
             const SizedBox(height: 10),
             Text(
-              'Read from the card: ${[read.name, read.ic].whereType<String>().join(' · ')}',
+              context.t.dispReadFromCard([read.name, read.ic].whereType<String>().join(' · ')),
               key: const ValueKey('id-read'),
               style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
             ),
@@ -474,13 +475,13 @@ class _IdUploadFormState extends ConsumerState<IdUploadForm> {
             const SizedBox(height: 12),
             DateBoxesField(
               key: const ValueKey('id-expiry'),
-              label: 'Expiry date',
+              label: context.t.dispExpiryDate,
               controller: _expiry,
               isRequired: true,
               firstDate: today,
               lastDate: DateTime(today.year + 20, 12, 31),
-              afterLastText: 'Check the year.',
-              beforeFirstText: 'This passport has run out.',
+              afterLastText: context.t.dispCheckYear,
+              beforeFirstText: context.t.dispPassportRunOut,
             ),
           ],
           if (_error != null) ...[
@@ -492,7 +493,7 @@ class _IdUploadFormState extends ConsumerState<IdUploadForm> {
             key: const ValueKey('id-send'),
             onPressed: _busy ? null : _send,
             icon: const Icon(Icons.upload_outlined),
-            child: Text(_busy ? 'Sending' : 'Send for review'),
+            child: Text(_busy ? context.t.dispSending : context.t.dispSendForReview),
           ),
         ],
       ),
@@ -525,13 +526,12 @@ class WaitingForApproval extends StatelessWidget {
                   children: [
                     Icon(Icons.hourglass_top_outlined, color: t.colorScheme.primary),
                     const SizedBox(width: 10),
-                    Expanded(child: Text('Waiting for approval', style: t.textTheme.titleLarge)),
+                    Expanded(child: Text(context.t.dispWaitingApproval, style: t.textTheme.titleLarge)),
                   ],
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'We check your ID, usually within a day. Your ${roleWord(checks.kinds)} role opens once it is '
-                  'approved, and we let you know.',
+                  context.t.dispWeCheckId(roleWord(checks.kinds)),
                   style: t.textTheme.bodyMedium,
                 ),
                 const SizedBox(height: 12),
@@ -562,7 +562,7 @@ Future<void> openRenewIdPage(BuildContext context, DispatchChecks checks) => Nav
   AppPageRoute(
     id: 'dispatch.renew-id',
     builder: (ctx) => Scaffold(
-      appBar: AppBar(title: const Text('New ID')),
+      appBar: AppBar(title: Text(context.t.dispNewId)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -596,14 +596,15 @@ class _RenewIdNoticeState extends State<RenewIdNotice> {
     super.initState();
     final checks = widget.checks;
     if (!_renewIdShown.add('${checks.id.expiry}')) return;
-    final when = checks.id.expiry == null ? 'soon' : 'on ${formatDateForUser(checks.id.expiry)}';
+    final l = appText; // initState: no inherited widgets yet.
+    final when = checks.id.expiry == null ? l.dispIdRunsOutSoon : l.dispIdRunsOutOn(formatDateForUser(checks.id.expiry));
     unawaited(showAppNotice(
       id: 'notice.dispatch-renew-id',
       context: context,
       key: const ValueKey('renew-id'),
-      title: 'Your ID runs out $when',
-      message: 'Send a new one so you can keep working.',
-      actionLabel: 'Upload new ID',
+      title: when,
+      message: l.dispSendNewKeepWorking,
+      actionLabel: l.dispUploadNewIdBtn,
       onAction: () {
         if (mounted) openRenewIdPage(context, checks);
       },

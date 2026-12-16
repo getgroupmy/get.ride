@@ -11,6 +11,7 @@ import '../../data/ble.dart';
 import '../../data/obd/obd_session.dart' show obdAdapterStoreProvider;
 import '../../data/printer/classic_bluetooth.dart';
 import '../../data/printer/printer_service.dart';
+import '../../l10n/l10n.dart';
 import '../../widgets/app_notice.dart';
 import '../../widgets/back_or_go_button.dart';
 import '../../widgets/page_add_action.dart';
@@ -75,24 +76,24 @@ class _PrinterScreenState extends ConsumerState<PrinterScreen> {
 
   void _say(String message) => unawaited(showAppNotice(id: 'notice.printer', context: context, message: message));
 
-  Future<void> _test(SavedPrinter p) => _print(p, buildTestPrintEscpos(paper: p.paper), 'Test page sent to ${p.name}.');
+  Future<void> _test(SavedPrinter p) => _print(p, buildTestPrintEscpos(paper: p.paper), context.t.meterTestPageSent(p.name));
 
   Future<void> _printLast(SavedPrinter p) async {
     final trips = await ref.read(meterTripsStoreProvider).load();
     if (!mounted) return;
-    if (trips.isEmpty) return _say('No hires on this device yet.');
-    await _print(p, buildMeterReceiptEscpos(trips.first, paper: p.paper), 'Last receipt sent to ${p.name}.');
+    if (trips.isEmpty) return _say(context.t.meterNoHires);
+    await _print(p, buildMeterReceiptEscpos(trips.first, paper: p.paper), context.t.meterLastReceiptSent(p.name));
   }
 
   Future<void> _delete(SavedPrinter p) async {
     final ok = await showAppDialog<bool>(id: 'printer.delete',
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Remove printer?'),
-        content: Text('${p.name} will be removed from this phone.'),
+        title: Text(context.t.meterRemovePrinterQuestion),
+        content: Text(context.t.meterReaderWillBeRemoved(p.name)),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
-          TextButton(onPressed: () => Navigator.pop(c, true), child: const Text('Remove')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(context.t.meterCancel)),
+          TextButton(onPressed: () => Navigator.pop(c, true), child: Text(context.t.meterRemove)),
         ],
       ),
     );
@@ -109,27 +110,27 @@ class _PrinterScreenState extends ConsumerState<PrinterScreen> {
       context: context,
       builder: (c) => SafeArea(
         child: SingleChildScrollView(child: Column(mainAxisSize: MainAxisSize.min, children: [
-          const ListTile(title: Text('How does the printer connect?')),
+          ListTile(title: Text(context.t.meterHowPrinterConnects)),
           ListTile(
             leading: const Icon(Icons.bluetooth),
-            title: const Text('Bluetooth LE printer'),
-            subtitle: const Text('A mini printer beside the driver; found with a scan'),
+            title: Text(context.t.meterBlePrinter),
+            subtitle: Text(context.t.meterBlePrinterHint),
             onTap: () => Navigator.pop(c, 'bluetooth'),
           ),
           ListTile(
             key: const ValueKey('add-classic-printer'),
             enabled: classic.available,
             leading: const Icon(Icons.bluetooth_connected),
-            title: const Text('Bluetooth (classic / paired)'),
+            title: Text(context.t.meterClassicPrinter),
             subtitle: Text(classic.available
-                ? 'A printer paired in Android Bluetooth settings; not found by a scan'
-                : classic.reason ?? 'Not available on this device'),
+                ? context.t.meterClassicPrinterHint
+                : classic.reason ?? context.t.meterNotAvailableOnDevice),
             onTap: () => Navigator.pop(c, classicPrinterTransport),
           ),
           ListTile(
             leading: const Icon(Icons.wifi),
-            title: const Text('Wi-Fi printer'),
-            subtitle: const Text('On the same Wi-Fi as this phone; added by its IP address'),
+            title: Text(context.t.meterWifiPrinter),
+            subtitle: Text(context.t.meterWifiPrinterHint),
             onTap: () => Navigator.pop(c, 'wifi'),
           ),
         ])),
@@ -161,13 +162,12 @@ class _PrinterScreenState extends ConsumerState<PrinterScreen> {
       context: context,
       isScrollControlled: true,
       builder: (_) => BleScanSheet(
-        title: 'Bluetooth printers nearby',
+        title: context.t.meterPrintersNearby,
         // A printer always advertises a name; nameless devices are beacons.
         filter: (d) => (d.name ?? '').trim().isNotEmpty && !isObdReaderDevice(d.deviceId, readers),
-        showAllHint: 'Include devices that advertise no name',
-        looking: 'Looking for printers… Switch the printer on and keep it close to this phone.',
-        nothingFound: 'No printer found. Check it is switched on and not connected to another phone, '
-            'then scan again.',
+        showAllHint: context.t.meterPrintersShowAllHint,
+        looking: context.t.meterLookingForPrinters,
+        nothingFound: context.t.meterNoPrinterFound,
       ),
     );
     if (d == null || !mounted) return null;
@@ -201,11 +201,11 @@ class _PrinterScreenState extends ConsumerState<PrinterScreen> {
     // A floating Add on a phone; beside the title from 600 wide.
     final add = kIsWeb
         ? null
-        : PageAddAction(key: const ValueKey('printer-add'), onPressed: _add, label: const Text('Add printer'));
+        : PageAddAction(key: const ValueKey('printer-add'), onPressed: _add, label: Text(context.t.meterAddPrinter));
     return Scaffold(
       appBar: AppBar(
         leading: const BackOrGoButton(fallback: '/meter'),
-        title: const Text('Receipt printer'),
+        title: Text(context.t.meterReceiptPrinter),
         actions: pageAddActions(context, add),
       ),
       floatingActionButton: pageAddFab(context, add),
@@ -213,26 +213,21 @@ class _PrinterScreenState extends ConsumerState<PrinterScreen> {
         padding: EdgeInsets.fromLTRB(16, 16, 16, add == null ? 16 : addActionListBottomPadding(context)),
         children: [
           if (kIsWeb)
-            const Card(
+            Card(
               child: ListTile(
-                leading: Icon(Icons.info_outline),
-                title: Text('Use the phone app'),
-                subtitle: Text('A browser cannot print to a receipt printer. Open GET.ride on the phone in the car.'),
+                leading: const Icon(Icons.info_outline),
+                title: Text(context.t.meterUsePhoneApp),
+                subtitle: Text(context.t.meterBrowserNoPrinter),
               ),
             ),
-          const Text(
-            'Receipts print straight to the selected mini thermal (ESC/POS) printer, with no print dialog. '
-            'A Bluetooth printer must be switched on and close by; a Wi-Fi printer must be on the same Wi-Fi as '
-            'this phone. A classic Bluetooth printer is paired in the phone\'s Bluetooth settings first.',
-          ),
+          Text(context.t.meterPrinterIntro),
           const SizedBox(height: 8),
           if (_loaded && _printers.isEmpty)
-            const Card(
+            Card(
               child: ListTile(
-                leading: Icon(Icons.print_outlined),
-                title: Text('No printer yet'),
-                subtitle: Text('Switch the printer on and add it here. A Wi-Fi printer needs its IP address, which is '
-                    "on its self-test page (usually printed by holding the feed button as it powers on)."),
+                leading: const Icon(Icons.print_outlined),
+                title: Text(context.t.meterNoPrinterYet),
+                subtitle: Text(context.t.meterNoPrinterYetHint),
               ),
             ),
           for (final p in _printers) _printerCard(p),
@@ -252,11 +247,11 @@ class _PrinterScreenState extends ConsumerState<PrinterScreen> {
           BusyListTile(
             leading: Icon(selected ? Icons.radio_button_checked : Icons.radio_button_unchecked),
             title: Text(p.name),
-            subtitle: Text(selected ? '${describePrinter(p)}\nReceipts print here' : describePrinter(p)),
+            subtitle: Text(selected ? '${describePrinter(p)}\n${context.t.meterReceiptsPrintHere}' : describePrinter(p)),
             isThreeLine: selected,
             onTap: () => _select(p),
             trailing: BusyIconButton(
-              tooltip: 'Remove ${p.name}',
+              tooltip: context.t.meterRemoveNamed(p.name),
               icon: const Icon(Icons.delete_outline),
               onPressed: busy ? null : () => _delete(p),
             ),
@@ -267,12 +262,12 @@ class _PrinterScreenState extends ConsumerState<PrinterScreen> {
               BusyButton.outlined(
                 onPressed: idle ? () => _test(p) : null,
                 icon: const Icon(Icons.print_outlined),
-                child: const Text('Test print'),
+                child: Text(context.t.meterTestPrint),
               ),
               BusyButton.outlined(
                 onPressed: idle ? () => _printLast(p) : null,
                 icon: const Icon(Icons.receipt_long_outlined),
-                child: const Text('Print last receipt'),
+                child: Text(context.t.meterPrintLastReceipt),
               ),
             ]),
           ),
@@ -320,28 +315,28 @@ class _AddWifiPrinterDialogState extends State<_AddWifiPrinterDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text('Add Wi-Fi printer'),
+      title: Text(context.t.meterAddWifiPrinter),
       content: SingleChildScrollView(
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
           TextField(
             controller: _name,
             textInputAction: TextInputAction.next,
-            decoration: const InputDecoration(labelText: 'Name (optional)'),
+            decoration: InputDecoration(labelText: context.t.meterNameOptional),
           ),
           TextField(
             controller: _host,
             keyboardType: TextInputType.url,
             textInputAction: TextInputAction.next,
-            decoration: const InputDecoration(labelText: 'IP address', hintText: '192.168.0.50'),
+            decoration: InputDecoration(labelText: context.t.meterIpAddress, hintText: '192.168.0.50'),
           ),
           TextField(
             controller: _port,
             keyboardType: TextInputType.number,
             textInputAction: TextInputAction.done,
-            decoration: const InputDecoration(labelText: 'Port', hintText: '$printerWifiPort'),
+            decoration: InputDecoration(labelText: context.t.meterPort, hintText: '$printerWifiPort'),
           ),
           const SizedBox(height: 16),
-          const Text('Paper width'),
+          Text(context.t.meterPaperWidth),
           const SizedBox(height: 8),
           SegmentedButton<PaperWidth>(
             segments: [for (final w in PaperWidth.values) ButtonSegment(value: w, label: Text(w.label))],
@@ -355,8 +350,8 @@ class _AddWifiPrinterDialogState extends State<_AddWifiPrinterDialog> {
         ]),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
-        FilledButton(onPressed: _save, child: const Text('Save')),
+        TextButton(onPressed: () => Navigator.pop(context), child: Text(context.t.meterCancel)),
+        FilledButton(onPressed: _save, child: Text(context.t.meterSave)),
       ],
     );
   }
@@ -412,17 +407,17 @@ class _BluetoothPrinterDialogState extends State<_BluetoothPrinterDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: Text(widget.classic ? 'Bluetooth printer (classic)' : 'Bluetooth printer'),
+      title: Text(widget.classic ? context.t.meterBtPrinterClassic : context.t.meterBtPrinter),
       content: SingleChildScrollView(
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(widget.deviceId, style: Theme.of(context).textTheme.bodySmall),
           TextField(
             controller: _name,
             textInputAction: TextInputAction.done,
-            decoration: const InputDecoration(labelText: 'Name'),
+            decoration: InputDecoration(labelText: context.t.meterName),
           ),
           const SizedBox(height: 16),
-          const Text('Paper width'),
+          Text(context.t.meterPaperWidth),
           const SizedBox(height: 8),
           SegmentedButton<PaperWidth>(
             segments: [for (final w in PaperWidth.values) ButtonSegment(value: w, label: Text(w.label))],
@@ -436,8 +431,8 @@ class _BluetoothPrinterDialogState extends State<_BluetoothPrinterDialog> {
         ]),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
-        FilledButton(onPressed: _save, child: const Text('Save')),
+        TextButton(onPressed: () => Navigator.pop(context), child: Text(context.t.meterCancel)),
+        FilledButton(onPressed: _save, child: Text(context.t.meterSave)),
       ],
     );
   }

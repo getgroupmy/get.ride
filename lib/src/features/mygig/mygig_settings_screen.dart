@@ -11,6 +11,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../l10n/l10n.dart';
 import '../../core/mygig.dart';
 import '../../core/mygig_hire.dart';
 import '../../data/mygig_repository.dart';
@@ -41,8 +42,8 @@ class _MygigSettingsScreenState extends ConsumerState<MygigSettingsScreen> {
         id: 'notice.mygig',
         context: context,
         kind: NoticeKind.success,
-        title: 'Settings saved',
-        message: 'Your myGiG settings are saved and used from your next myGiG ride.',
+        title: context.t.gigSetSavedTitle,
+        message: context.t.gigSetSavedBody,
       ));
     } catch (e) {
       if (mounted) showError(context, e);
@@ -62,7 +63,7 @@ class _MygigSettingsScreenState extends ConsumerState<MygigSettingsScreen> {
   Widget build(BuildContext context) {
     final async = ref.watch(mygigConfigProvider(mygigAt(null, null)));
     return Scaffold(
-      appBar: AppBar(title: const Text('myGiG settings')),
+      appBar: AppBar(title: Text(context.t.gigSetTitle)),
       body: AsyncView(
         value: async,
         onRetry: () => ref.invalidate(mygigConfigProvider),
@@ -79,7 +80,7 @@ class _MygigSettingsScreenState extends ConsumerState<MygigSettingsScreen> {
             key: const ValueKey('mygig-settings-save'),
             icon: const Icon(Icons.check),
             onPressed: _prefs == null ? null : _save,
-            child: const Text('Save'),
+            child: Text(context.t.gigSetSave),
           ),
         ),
       ),
@@ -98,18 +99,17 @@ class _MygigSettingsScreenState extends ConsumerState<MygigSettingsScreen> {
         key: const ValueKey('mygig-settings'),
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         children: [
-          Text('Your own prices and display for myGiG rides. They apply to every myGiG ride you take, and passengers '
-              'see them before they accept.', style: small),
+          Text(context.t.gigSetIntro, style: small),
           const SizedBox(height: 8),
           Card(
             child: ListTile(
               key: const ValueKey('mygig-plan'),
               leading: const Icon(Icons.verified_user_outlined),
-              title: Text('Your myGiG plan: ${c.fee.text}'),
-              subtitle: Text('${c.fee.own ? 'A rate get.ride set for you. ' : ''}${mygigPlanLine(c.fee, c.pass)}'),
+              title: Text(context.t.gigSetPlan(c.fee.text)),
+              subtitle: Text('${c.fee.own ? context.t.gigSetPlanOwnRate : ''}${mygigPlanLine(c.fee, c.pass)}'),
             ),
           ),
-          _section(t, Icons.payments_outlined, 'Fare'),
+          _section(t, Icons.payments_outlined, context.t.gigSetFare),
           if (s.allowOwnFare) ...[
             RadioGroup<bool>(
               groupValue: p.ownFare,
@@ -118,89 +118,95 @@ class _MygigSettingsScreenState extends ConsumerState<MygigSettingsScreen> {
                 RadioListTile<bool>(
                   key: const ValueKey('mygig-fare-getride'),
                   value: false,
-                  title: const Text('get.ride myGiG fare'),
+                  title: Text(context.t.gigSetFareGetride),
                   subtitle: Text(s.fare.text),
                 ),
-                const RadioListTile<bool>(
-                  key: ValueKey('mygig-fare-own'),
+                RadioListTile<bool>(
+                  key: const ValueKey('mygig-fare-own'),
                   value: true,
-                  title: Text('My own fare'),
-                  subtitle: Text('Set your own prices below'),
+                  title: Text(context.t.gigSetFareOwn),
+                  subtitle: Text(context.t.gigSetFareOwnSub),
                 ),
               ]),
             ),
             if (p.ownFare) ...[
               _grid([
-                _num('Base fare (RM)', p.fare.base, (v) => _set('fare', p.fare.copyWith(base: v).toJson()), key: 'fare-base'),
-                _num('Per km (RM)', p.fare.perKm, (v) => _set('fare', p.fare.copyWith(perKm: v).toJson()), key: 'fare-km'),
-                _num('Per minute (RM)', p.fare.perMin, (v) => _set('fare', p.fare.copyWith(perMin: v).toJson()), key: 'fare-min'),
-                _num('Minimum fare (RM)', p.fare.min, (v) => _set('fare', p.fare.copyWith(min: v).toJson()), key: 'fare-least'),
+                _num(context.t.gigSetBaseFare, p.fare.base, (v) => _set('fare', p.fare.copyWith(base: v).toJson()), key: 'fare-base'),
+                _num(context.t.gigSetPerKmRm, p.fare.perKm, (v) => _set('fare', p.fare.copyWith(perKm: v).toJson()), key: 'fare-km'),
+                _num(context.t.gigSetPerMinRm, p.fare.perMin, (v) => _set('fare', p.fare.copyWith(perMin: v).toJson()), key: 'fare-min'),
+                _num(context.t.gigSetMinFare, p.fare.min, (v) => _set('fare', p.fare.copyWith(min: v).toJson()), key: 'fare-least'),
               ]),
-              Text('Allowed by get.ride: base up to ${mygigMoney(_d(lim['baseMax'], 10))}, per km '
-                  '${mygigMoney(_d(lim['perKmMin'], 0.5))} to ${mygigMoney(_d(lim['perKmMax'], 2.5))}, per minute up to '
-                  '${mygigMoney(_d(lim['perMinMax'], 1))}, minimum up to ${mygigMoney(_d(lim['minMax'], 20))}.', style: small),
+              Text(
+                  context.t.gigSetFareLimits(
+                    mygigMoney(_d(lim['baseMax'], 10)),
+                    mygigMoney(_d(lim['perKmMin'], 0.5)),
+                    mygigMoney(_d(lim['perKmMax'], 2.5)),
+                    mygigMoney(_d(lim['perMinMax'], 1)),
+                    mygigMoney(_d(lim['minMax'], 20)),
+                  ),
+                  style: small),
             ],
           ] else
             ListTile(
               leading: const Icon(Icons.lock_outline),
-              title: const Text('get.ride myGiG fare'),
-              subtitle: Text('Your partner type uses the fare set by get.ride: ${s.fare.text}.'),
+              title: Text(context.t.gigSetFareGetride),
+              subtitle: Text(context.t.gigSetFareFixed(s.fare.text)),
             ),
-          _section(t, Icons.luggage_outlined, 'Luggage charges'),
+          _section(t, Icons.luggage_outlined, context.t.gigSetLuggage),
           _grid([
-            _num('Small, each (RM)', p.lug('small'), (v) => _set('lug.small', v), key: 'lug-small'),
-            _num('Medium, each (RM)', p.lug('medium'), (v) => _set('lug.medium', v), key: 'lug-medium'),
-            _num('Large, each (RM)', p.lug('large'), (v) => _set('lug.large', v), key: 'lug-large'),
-            _num('Free bags', p.freeBags.toDouble(), (v) => _set('freeBags', v.round()), whole: true, key: 'lug-free'),
+            _num(context.t.gigSetLugSmall, p.lug('small'), (v) => _set('lug.small', v), key: 'lug-small'),
+            _num(context.t.gigSetLugMedium, p.lug('medium'), (v) => _set('lug.medium', v), key: 'lug-medium'),
+            _num(context.t.gigSetLugLarge, p.lug('large'), (v) => _set('lug.large', v), key: 'lug-large'),
+            _num(context.t.gigSetFreeBags, p.freeBags.toDouble(), (v) => _set('freeBags', v.round()), whole: true, key: 'lug-free'),
           ]),
-          Text('Set a size to 0 to carry it free. Free bags are taken off the cheapest sizes first. At most '
-              '${mygigMoney(s.maxPerBag)} a bag (set by get.ride).', style: small),
-          _section(t, Icons.near_me_outlined, 'Coming to the pickup'),
+          Text(context.t.gigSetLugNote(mygigMoney(s.maxPerBag)), style: small),
+          _section(t, Icons.near_me_outlined, context.t.gigSetApproach),
           if (!s.approachAllowed)
-            Text('get.ride doesn’t allow a charge for coming to the pickup here.', style: small)
+            Text(context.t.gigSetApproachOff, style: small)
           else ...[
-            Text('When the pickup isn’t where you are, you can charge for driving there.', style: small),
+            Text(context.t.gigSetApproachIntro, style: small),
             RadioGroup<String>(
               groupValue: p.approachMode,
               onChanged: (v) => _set('approach.mode', v ?? 'off'),
-              child: const Column(children: [
-                RadioListTile<String>(key: ValueKey('mygig-approach-off'), value: 'off', title: Text('No charge'),
-                    subtitle: Text('Drive to the pickup for free')),
-                RadioListTile<String>(key: ValueKey('mygig-approach-perkm'), value: 'perkm', title: Text('Per km'),
-                    subtitle: Text('A price for each km you drive to the pickup')),
-                RadioListTile<String>(key: ValueKey('mygig-approach-fixed'), value: 'fixed', title: Text('Fixed amount'),
-                    subtitle: Text('One amount, whatever the distance')),
+              child: Column(children: [
+                RadioListTile<String>(key: const ValueKey('mygig-approach-off'), value: 'off', title: Text(context.t.gigSetApproachNone),
+                    subtitle: Text(context.t.gigSetApproachNoneSub)),
+                RadioListTile<String>(key: const ValueKey('mygig-approach-perkm'), value: 'perkm', title: Text(context.t.gigSetApproachPerKm),
+                    subtitle: Text(context.t.gigSetApproachPerKmSub)),
+                RadioListTile<String>(key: const ValueKey('mygig-approach-fixed'), value: 'fixed', title: Text(context.t.gigSetApproachFixed),
+                    subtitle: Text(context.t.gigSetApproachFixedSub)),
               ]),
             ),
             if (p.approachMode != 'off') ...[
               _grid([
                 if (p.approachMode == 'perkm')
-                  _num('Per km (RM)', p.approachPerKm, (v) => _set('approach.perKm', v), key: 'approach-km')
+                  _num(context.t.gigSetPerKmRm, p.approachPerKm, (v) => _set('approach.perKm', v), key: 'approach-km')
                 else
-                  _num('Amount (RM)', p.approachFixed, (v) => _set('approach.fixed', v), key: 'approach-fixed'),
-                _num('Free for the first (km)', p.approachFreeKm, (v) => _set('approach.freeKm', v), key: 'approach-free'),
+                  _num(context.t.gigSetAmountRm, p.approachFixed, (v) => _set('approach.fixed', v), key: 'approach-fixed'),
+                _num(context.t.gigSetApproachFreeKm, p.approachFreeKm, (v) => _set('approach.freeKm', v), key: 'approach-free'),
               ]),
-              Text('Up to ${mygigMoney(s.approachMaxPerRide)} per ride (set by get.ride). You can switch it off for any ride '
-                  'before you send it.', style: small),
+              Text(context.t.gigSetApproachMax(mygigMoney(s.approachMaxPerRide)), style: small),
             ],
           ],
-          _switchSection(t, Icons.schedule, 'Busy times', p.busyOn && s.busyAllowed,
+          _switchSection(t, Icons.schedule, context.t.gigSetBusy, p.busyOn && s.busyAllowed,
               s.busyAllowed ? (v) => _set('busy.on', v) : null, key: 'busy'),
           if (!s.busyAllowed)
-            Text('get.ride has busy-time extras switched off here.', style: small)
+            Text(context.t.gigSetBusyOff, style: small)
           else if (p.busyOn) ...[
             _grid([
-              _num('Night (%)', p.busyNight, (v) => _set('busy.night', v), key: 'busy-night'),
-              _num('Peak (RM)', p.busyPeak, (v) => _set('busy.peak', v), key: 'busy-peak'),
-              _num('Weekend (%)', p.busyWeekend, (v) => _set('busy.weekend', v), key: 'busy-weekend'),
+              _num(context.t.gigSetBusyNight, p.busyNight, (v) => _set('busy.night', v), key: 'busy-night'),
+              _num(context.t.gigSetBusyPeak, p.busyPeak, (v) => _set('busy.peak', v), key: 'busy-peak'),
+              _num(context.t.gigSetBusyWeekend, p.busyWeekend, (v) => _set('busy.weekend', v), key: 'busy-weekend'),
             ]),
-            Text('Night ${s.nightFrom} to ${s.nightTo}, peak ${s.peakFrom} to ${s.peakTo} (set by get.ride). Up to '
-                '${_trim(s.busyMaxPct)}% or ${mygigMoney(s.busyMaxPeak)}.', style: small),
+            Text(
+                context.t.gigSetBusyNote(s.nightFrom, s.nightTo, s.peakFrom, s.peakTo, _trim(s.busyMaxPct),
+                    mygigMoney(s.busyMaxPeak)),
+                style: small),
           ] else
-            Text('Off: the same price all day.', style: small),
-          _switchSection(t, Icons.hourglass_top, 'Waiting', p.waitOn, (v) => _set('wait.on', v), key: 'wait'),
+            Text(context.t.gigSetBusyOffNote, style: small),
+          _switchSection(t, Icons.hourglass_top, context.t.gigSetWaiting, p.waitOn, (v) => _set('wait.on', v), key: 'wait'),
           if (!p.waitOn)
-            Text('Off: waiting is free.', style: small)
+            Text(context.t.gigSetWaitOffNote, style: small)
           else if (s.waitAllowOwn) ...[
             RadioGroup<bool>(
               groupValue: p.waitOwn,
@@ -209,82 +215,79 @@ class _MygigSettingsScreenState extends ConsumerState<MygigSettingsScreen> {
                 RadioListTile<bool>(
                   key: const ValueKey('mygig-wait-getride'),
                   value: false,
-                  title: const Text('get.ride waiting charge'),
-                  subtitle: Text('${s.waitFreeMin} min free, then ${mygigMoney(s.waitPerMin)} a minute'),
+                  title: Text(context.t.gigSetWaitGetride),
+                  subtitle: Text(context.t.gigSetWaitRate('${s.waitFreeMin}', mygigMoney(s.waitPerMin))),
                 ),
-                const RadioListTile<bool>(
-                  key: ValueKey('mygig-wait-own'),
+                RadioListTile<bool>(
+                  key: const ValueKey('mygig-wait-own'),
                   value: true,
-                  title: Text('My own waiting charge'),
-                  subtitle: Text('Set your own below'),
+                  title: Text(context.t.gigSetWaitOwn),
+                  subtitle: Text(context.t.gigSetWaitOwnSub),
                 ),
               ]),
             ),
             if (p.waitOwn) ...[
               _grid([
-                _num('Free at the pickup (min)', p.waitFree.toDouble(), (v) => _set('wait.free', v.round()), whole: true,
+                _num(context.t.gigSetWaitFree, p.waitFree.toDouble(), (v) => _set('wait.free', v.round()), whole: true,
                     key: 'wait-free'),
-                _num('Then per minute (RM)', p.waitPerMin, (v) => _set('wait.perMin', v), key: 'wait-rate'),
+                _num(context.t.gigSetWaitPerMin, p.waitPerMin, (v) => _set('wait.perMin', v), key: 'wait-rate'),
               ]),
-              Text('Allowed by get.ride: up to ${mygigMoney(s.waitMaxPerMin)} a minute.', style: small),
+              Text(context.t.gigSetWaitLimit(mygigMoney(s.waitMaxPerMin)), style: small),
             ],
-            Text('Every minute waited at a stop is charged too. Cash and link passengers pay it at the end with the fare.',
+            Text(context.t.gigSetWaitStops,
                 style: small),
           ] else
             ListTile(
               leading: const Icon(Icons.lock_outline),
-              title: const Text('get.ride waiting charge'),
-              subtitle: Text('${s.waitFreeMin} min free, then ${mygigMoney(s.waitPerMin)} a minute.'),
+              title: Text(context.t.gigSetWaitGetride),
+              subtitle: Text(context.t.gigSetWaitRateFull('${s.waitFreeMin}', mygigMoney(s.waitPerMin))),
             ),
-          _switchSection(t, Icons.person_off_outlined, 'No-show fee', p.noShowOn && s.noShowOn,
+          _switchSection(t, Icons.person_off_outlined, context.t.gigSetNoShow, p.noShowOn && s.noShowOn,
               s.noShowOn ? (v) => _set('noShow.on', v) : null, key: 'noshow'),
           if (p.noShowOn && s.noShowOn) ...[
-            _grid([_num('Fee (RM)', p.noShowAmount, (v) => _set('noShow.amount', v), key: 'noshow-fee')]),
-            Text('Up to ${mygigMoney(s.noShowMax)} (set by get.ride).', style: small),
+            _grid([_num(context.t.gigSetFeeRm, p.noShowAmount, (v) => _set('noShow.amount', v), key: 'noshow-fee')]),
+            Text(context.t.gigSetNoShowMax(mygigMoney(s.noShowMax)), style: small),
           ],
-          _switchSection(t, Icons.event_busy_outlined, 'Cancellation fee', p.cancelOn && s.cancelOn,
+          _switchSection(t, Icons.event_busy_outlined, context.t.gigSetCancel, p.cancelOn && s.cancelOn,
               s.cancelOn ? (v) => _set('cancel.on', v) : null, key: 'cancel'),
           if (!s.cancelOn)
-            Text('get.ride has cancellation fees switched off for myGiG.', style: small)
+            Text(context.t.gigSetCancelOff, style: small)
           else if (p.cancelOn) ...[
-            _grid([_num('Fee (RM)', p.cancelAmount, (v) => _set('cancel.amount', v), key: 'cancel-fee')]),
-            Text('When the passenger cancels more than ${s.cancelFreeMin} min after accepting. Up to '
-                '${mygigMoney(s.cancelMax)} (set by get.ride).', style: small),
+            _grid([_num(context.t.gigSetFeeRm, p.cancelAmount, (v) => _set('cancel.amount', v), key: 'cancel-fee')]),
+            Text(context.t.gigSetCancelNote('${s.cancelFreeMin}', mygigMoney(s.cancelMax)), style: small),
           ],
           Card(
             child: ListTile(
               leading: const Icon(Icons.info_outline),
-              title: const Text('Who can be charged these fees'),
-              subtitle: const Text('Only registered passengers paying in the app (GET.wallet, Family or business). '
-                  'Passengers without the app, or paying cash or by link, can’t be charged after the fact, so they never '
-                  'get a cancellation or no-show fee.'),
+              title: Text(context.t.gigSetFeesWho),
+              subtitle: Text(context.t.gigSetFeesWhoBody),
             ),
           ),
           ..._hire(t, c, p),
-          _section(t, Icons.block, 'Blocked numbers'),
+          _section(t, Icons.block, context.t.gigSetBlocked),
           if (_blocked!.isEmpty)
-            Text('No blocked numbers.', style: small)
+            Text(context.t.gigSetBlockedNone, style: small)
           else
             for (final b in _blocked!)
               ListTile(
                 key: ValueKey('mygig-blocked-$b'),
                 title: Text(mygigPhoneText(b)),
-                subtitle: const Text('No myGiG rides from this number'),
-                trailing: BusyButton.text(onPressed: () => _unblock(b), child: const Text('Unblock')),
+                subtitle: Text(context.t.gigSetBlockedSub),
+                trailing: BusyButton.text(onPressed: () => _unblock(b), child: Text(context.t.gigSetUnblock)),
               ),
-          _section(t, Icons.receipt_outlined, 'How the price shows'),
+          _section(t, Icons.receipt_outlined, context.t.gigSetPriceShows),
           SwitchListTile(
             key: const ValueKey('mygig-show-tax'),
             value: p.showTax,
-            title: const Text('Show service tax as its own line'),
-            subtitle: const Text('Off: one price that includes the tax. The tax is still charged and recorded.'),
+            title: Text(context.t.gigSetShowTax),
+            subtitle: Text(context.t.gigSetShowTaxSub),
             onChanged: (v) => _set('showTax', v),
           ),
           SwitchListTile(
             key: const ValueKey('mygig-round-up'),
             value: p.roundUp,
-            title: const Text('Round up to whole ringgit'),
-            subtitle: Text(p.roundUp ? 'RM16.37 shows as RM17' : 'Off: RM16.37 shows as RM16.37'),
+            title: Text(context.t.gigSetRoundUp),
+            subtitle: Text(p.roundUp ? context.t.gigSetRoundUpOn : context.t.gigSetRoundUpOff),
             onChanged: (v) => _set('roundUp', v),
           ),
           Card(
@@ -292,13 +295,13 @@ class _MygigSettingsScreenState extends ConsumerState<MygigSettingsScreen> {
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                Text('Example: a 6.6 km trip, about 16 min', style: small),
-                _row('Fare', ex.fare),
-                if (p.showTax && ex.tax > 0) _row(c.taxName ?? 'Service tax', ex.tax),
-                if (ex.rounded > 0) _row('Rounded up', ex.rounded),
-                if (!p.showTax && ex.tax > 0) Text('Price includes service tax', style: small),
+                Text(context.t.gigSetExample, style: small),
+                _row(context.t.gigSetFare, ex.fare),
+                if (p.showTax && ex.tax > 0) _row(c.taxName ?? context.t.gigSetServiceTax, ex.tax),
+                if (ex.rounded > 0) _row(context.t.gigSetRoundedUp, ex.rounded),
+                if (!p.showTax && ex.tax > 0) Text(context.t.gigSetIncludesTax, style: small),
                 const Divider(),
-                _row('Passenger pays', ex.total, bold: true),
+                _row(context.t.gigSetPassengerPays, ex.total, bold: true),
               ]),
             ),
           ),
@@ -327,12 +330,12 @@ class _MygigSettingsScreenState extends ConsumerState<MygigSettingsScreen> {
     }
     String range(String k) {
       final lo = lim['${k}Min'], hi = lim['${k}Max'];
-      return [if (lo is num && lo > 0) 'from ${mygigMoney(lo.toDouble())}', if (hi is num) 'up to ${mygigMoney(hi.toDouble())}']
+      return [if (lo is num && lo > 0) context.t.gigSetFrom(mygigMoney(lo.toDouble())), if (hi is num) context.t.gigSetUpTo(mygigMoney(hi.toDouble()))]
           .join(' ');
     }
     return [
-      _section(t, Icons.schedule, 'Hire by time'),
-      Text('What you offer, and your rates. Passengers hire you by the hour, day, week or month.', style: small),
+      _section(t, Icons.schedule, context.t.gigSetHire),
+      Text(context.t.gigSetHireIntro, style: small),
       const SizedBox(height: 6),
       Wrap(spacing: 8, runSpacing: 8, children: [
         for (final k in MygigKind.values.where((k) => k.hire && hs.packageOn(k)))
@@ -351,30 +354,29 @@ class _MygigSettingsScreenState extends ConsumerState<MygigSettingsScreen> {
             RadioListTile<bool>(
               key: const ValueKey('mygig-hire-getride'),
               value: false,
-              title: const Text('get.ride hire rates'),
+              title: Text(context.t.gigSetHireGetride),
               subtitle: Text(hs.rates.text),
             ),
             RadioListTile<bool>(
               key: const ValueKey('mygig-hire-own'),
               value: true,
-              title: const Text('My own hire rates'),
-              subtitle: const Text('Set them below'),
+              title: Text(context.t.gigSetHireOwn),
+              subtitle: Text(context.t.gigSetHireOwnSub),
             ),
           ]),
         ),
         if (hp.own) ...[
           _grid([
-            _num('Per hour (RM)', r.hour, (v) => setHire('rates', v, 'hour'), key: 'hire-hour'),
-            _num('Per day, 10 h (RM)', r.day, (v) => setHire('rates', v, 'day'), key: 'hire-day'),
-            _num('Per week, 5 days (RM)', r.week, (v) => setHire('rates', v, 'week'), key: 'hire-week'),
-            _num('Per month (RM)', r.month, (v) => setHire('rates', v, 'month'), key: 'hire-month'),
-            _num('Overtime per hour (RM)', r.overtime, (v) => setHire('rates', v, 'overtime'), key: 'hire-overtime'),
-            _num('Overnight allowance (RM)', r.overnight, (v) => setHire('rates', v, 'overnight'), key: 'hire-overnight'),
+            _num(context.t.gigSetHireHour, r.hour, (v) => setHire('rates', v, 'hour'), key: 'hire-hour'),
+            _num(context.t.gigSetHireDay, r.day, (v) => setHire('rates', v, 'day'), key: 'hire-day'),
+            _num(context.t.gigSetHireWeek, r.week, (v) => setHire('rates', v, 'week'), key: 'hire-week'),
+            _num(context.t.gigSetHireMonth, r.month, (v) => setHire('rates', v, 'month'), key: 'hire-month'),
+            _num(context.t.gigSetHireOvertime, r.overtime, (v) => setHire('rates', v, 'overtime'), key: 'hire-overtime'),
+            _num(context.t.gigSetHireOvernight, r.overnight, (v) => setHire('rates', v, 'overnight'), key: 'hire-overnight'),
           ]),
           const SizedBox(height: 6),
           Text(
-            'Allowed by get.ride: an hour ${range('hour')}, a day ${range('day')}, a week ${range('week')}, '
-            'a month ${range('month')}. km included, the extra km price and the limits are set by get.ride.',
+            context.t.gigSetHireLimits(range('hour'), range('day'), range('week'), range('month')),
             key: const ValueKey('mygig-hire-limits'),
             style: small,
           ),
@@ -383,7 +385,7 @@ class _MygigSettingsScreenState extends ConsumerState<MygigSettingsScreen> {
         Card(
           child: ListTile(
             leading: const Icon(Icons.lock_outline),
-            title: const Text('get.ride hire rates'),
+            title: Text(context.t.gigSetHireGetride),
             subtitle: Text(hs.rates.text),
           ),
         ),

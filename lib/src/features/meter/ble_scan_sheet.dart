@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/ble.dart';
+import '../../l10n/l10n.dart';
 import '../../widgets/search_select.dart';
 
 /// Scans for Bluetooth LE devices and returns the one the driver taps (the
@@ -100,13 +101,13 @@ class _BleScanSheetState extends ConsumerState<BleScanSheet> {
               child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
           ListTile(
             title: Text(widget.title),
-            subtitle: Text(_scanning ? 'Scanning…' : 'Scan finished'),
+            subtitle: Text(_scanning ? context.t.meterScanning : context.t.meterScanFinished),
             trailing: _scanning
                 ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
-                : TextButton(onPressed: _scan, child: const Text('Scan again')),
+                : TextButton(onPressed: _scan, child: Text(context.t.meterScanAgain)),
           ),
           SwitchListTile(
-            title: const Text('Show all Bluetooth devices'),
+            title: Text(context.t.meterShowAllBluetooth),
             subtitle: Text(widget.showAllHint),
             value: _showAll,
             onChanged: (v) => setState(() => _showAll = v),
@@ -131,12 +132,12 @@ class _BleScanSheetState extends ConsumerState<BleScanSheet> {
                     ),
                   ))
                 : ListView(children: [
-                    ListSearchFilter(count: readers.length, hint: 'Search by name', builder: (context, q) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+                    ListSearchFilter(count: readers.length, hint: context.t.meterSearchByName, builder: (context, q) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
   for (final d in readers)
     if (q.isEmpty || searchSelectMatches('${d.name ?? ''} ${d.deviceId}', q) || false)
       ListTile(
                         leading: const Icon(Icons.bluetooth),
-                        title: Text((d.name ?? '').isEmpty ? 'Unnamed device' : d.name!),
+                        title: Text((d.name ?? '').isEmpty ? context.t.meterUnnamedDevice : d.name!),
                         subtitle: Text(d.deviceId),
                         trailing: d.rssi == null ? null : Text('${d.rssi} dBm'),
                         onTap: () => Navigator.pop(context, d),

@@ -23,6 +23,7 @@ import '../my_ride/my_ride_parts.dart' show myRideWait;
 import '../my_ride/my_ride_screen.dart' show MyRideScanScreen;
 import 'qr_result_sheet.dart';
 import '../../widgets/page_style_host.dart';
+import '../../l10n/l10n.dart';
 
 /// The clock the page reads codes against; overridden in tests.
 final myQrClockProvider = Provider<DateTime Function()>((_) => DateTime.now);
@@ -35,12 +36,26 @@ const myQrUnavailableMessage = "My QR isn't available yet. Please check back lat
 
 /// What a refusal tells the owner, with the wait when the server gave one.
 String myQrRefusedMessage(MyQrError e, {Duration? retryAfter}) => e == MyQrError.rateLimited && retryAfter != null
-    ? 'Too many changes. Try again in ${myRideWait(retryAfter)}.'
+    ? appText.myQrTooManyChanges(myRideWait(retryAfter))
     : e.message;
 
 /// "12 Oct 2026".
 String myQrDate(DateTime d) {
-  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  final t = appText;
+  final months = [
+    t.myQrMonthJan,
+    t.myQrMonthFeb,
+    t.myQrMonthMar,
+    t.myQrMonthApr,
+    t.myQrMonthMay,
+    t.myQrMonthJun,
+    t.myQrMonthJul,
+    t.myQrMonthAug,
+    t.myQrMonthSep,
+    t.myQrMonthOct,
+    t.myQrMonthNov,
+    t.myQrMonthDec,
+  ];
   final l = d.toLocal();
   return '${l.day} ${months[l.month - 1]} ${l.year}';
 }
@@ -50,8 +65,8 @@ String myQrHistoryDates(PersonalQr qr) {
   final made = qr.createdAt;
   final ended = qr.status == QrStatus.revoked ? qr.revokedAt ?? qr.expiresAt : qr.expiresAt ?? qr.revokedAt;
   return [
-    if (made != null) 'Made ${myQrDate(made)}',
-    if (ended != null) '${qr.status == QrStatus.revoked ? 'Turned off' : 'Expired'} ${myQrDate(ended)}',
+    if (made != null) appText.myQrMade(myQrDate(made)),
+    if (ended != null) qr.status == QrStatus.revoked ? appText.myQrTurnedOff(myQrDate(ended)) : appText.myQrExpiredOn(myQrDate(ended)),
   ].join(' · ');
 }
 
@@ -118,7 +133,7 @@ class _MyQrScreenState extends ConsumerState<MyQrScreen> {
           showInfo(context, myQrRefusedMessage(error, retryAfter: retryAfter));
         case MyQrNotAvailable():
           ref.invalidate(myQrCodesProvider);
-          showInfo(context, myQrUnavailableMessage);
+          showInfo(context, context.t.myQrUnavailable);
       }
     } catch (e) {
       if (mounted) showError(context, e);
@@ -130,49 +145,49 @@ class _MyQrScreenState extends ConsumerState<MyQrScreen> {
   Future<void> _generate(QrKind kind, {required bool replaces}) async {
     final ttl = await showQrLifetimeDialog(
       context,
-      title: replaces ? 'Generate a new ${kind.label} code?' : 'Generate a ${kind.label} code',
-      message: replaces ? 'Your current ${kind.label} code will stop working.' : null,
-      confirmLabel: replaces ? 'Generate new' : 'Generate',
+      title: replaces ? context.t.myQrGenerateNewQ(kind.label) : context.t.myQrGenerateA(kind.label),
+      message: replaces ? context.t.myQrCurrentStops(kind.label) : null,
+      confirmLabel: replaces ? context.t.myQrGenerateNew : context.t.myQrGenerate,
     );
     if (ttl == null || !mounted) return;
-    await _run((r) => r.generate(kind, ttl: ttl), 'Your new ${kind.label} code is ready.');
+    await _run((r) => r.generate(kind, ttl: ttl), context.t.myQrNewReady(kind.label));
   }
 
   Future<void> _expire(PersonalQr qr) async {
     final ok = await showAppDialog<bool>(id: 'my-qr.expire',
       context: context,
       builder: (c) => AlertDialog(
-        title: Text('Expire your ${qr.kind.label} code?'),
-        content: const Text(
-          'It stops working now. You can generate a new one, or reuse this one later from Earlier codes.',
+        title: Text(context.t.myQrExpireQ(qr.kind.label)),
+        content: Text(
+          context.t.myQrExpireHelp,
         ),
         actions: [
           TextButton(
             key: const ValueKey('my-qr-expire-cancel'),
             onPressed: () => Navigator.pop(c, false),
-            child: const Text('Cancel'),
+            child: Text(context.t.myQrCancel),
           ),
           TextButton(
             key: const ValueKey('my-qr-expire-confirm'),
             onPressed: () => Navigator.pop(c, true),
-            child: const Text('Expire now'),
+            child: Text(context.t.myQrExpireNow),
           ),
         ],
       ),
     );
     if (ok != true || !mounted) return;
-    await _run((r) => r.expire(qr.id), 'Your ${qr.kind.label} code has expired.');
+    await _run((r) => r.expire(qr.id), context.t.myQrHasExpired(qr.kind.label));
   }
 
   Future<void> _reuse(PersonalQr qr, {required bool replaces}) async {
     final ttl = await showQrLifetimeDialog(
       context,
-      title: 'Reuse this ${qr.kind.label} code?',
-      message: replaces ? 'This will expire your current ${qr.kind.label} code.' : null,
-      confirmLabel: 'Reuse',
+      title: context.t.myQrReuseQ(qr.kind.label),
+      message: replaces ? context.t.myQrWillExpireCurrent(qr.kind.label) : null,
+      confirmLabel: context.t.myQrReuse,
     );
     if (ttl == null || !mounted) return;
-    await _run((r) => r.reactivate(qr.id, ttl: ttl), 'Your earlier ${qr.kind.label} code works again.');
+    await _run((r) => r.reactivate(qr.id, ttl: ttl), context.t.myQrWorksAgain(qr.kind.label));
   }
 
   @override
@@ -211,11 +226,11 @@ class _MyQrScreenState extends ConsumerState<MyQrScreen> {
     );
     final appBar = AppBar(
       leading: context.canPop() ? null : sideMenuLeading(context),
-      title: const Text('My QR'),
+      title: Text(context.t.myQrTitle),
       actions: [
         IconButton(
           key: const ValueKey('my-qr-scan'),
-          tooltip: 'Scan a code',
+          tooltip: context.t.myQrScanCode,
           icon: const Icon(Icons.qr_code_scanner),
           onPressed: _scan,
         ),
@@ -238,11 +253,11 @@ class _MyQrScreenState extends ConsumerState<MyQrScreen> {
     if (codes.hasValue && codes.value == null) {
       return Scaffold(
         appBar: appBar,
-        body: const EmptyState(
+        body: EmptyState(
           key: ValueKey('my-qr-unavailable'),
           icon: Icons.qr_code_2,
-          title: "My QR isn't available yet",
-          message: 'Personal QR codes are coming soon. Please check back later.',
+          title: context.t.myQrNotAvailableTitle,
+          message: context.t.myQrComingSoon,
         ),
       );
     }
@@ -351,10 +366,10 @@ class _KindPanel extends StatelessWidget {
                   _NoCode(kind: kind, busy: busy, onGenerate: () => onGenerate(false)),
                 if (history.isNotEmpty) ...[
                   const SizedBox(height: 24),
-                  Text('Earlier codes', style: t.textTheme.titleMedium),
+                  Text(context.t.myQrEarlierCodes, style: t.textTheme.titleMedium),
                   const SizedBox(height: 4),
                   Text(
-                    'Your last 10 codes can be reused: the same QR works again.',
+                    context.t.myQrLast10,
                     style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
                   ),
                   const SizedBox(height: 8),
@@ -406,6 +421,7 @@ class _ActiveCode extends ConsumerWidget {
     final color = myQrColor(kind);
     final name = ref.watch(profileProvider).value?.name?.trim();
     final caption = [kind.label, if (name != null && name.isNotEmpty) name].join(' · ');
+    final shareSubject = context.t.myQrShareSubject(kind.label);
     return Card(
       key: ValueKey('my-qr-active-${kind.wire}'),
       margin: EdgeInsets.zero,
@@ -453,7 +469,7 @@ class _ActiveCode extends ConsumerWidget {
             ),
             if (qr.lastActivatedAt ?? qr.createdAt case final since?)
               Text(
-                'Since ${myQrDate(since)}',
+                context.t.myQrSince(myQrDate(since)),
                 textAlign: TextAlign.center,
                 style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
               ),
@@ -464,7 +480,7 @@ class _ActiveCode extends ConsumerWidget {
                 png: await ref.read(qrPngRendererProvider)(qr.payload, color: color, caption: caption),
                 fileName: 'getride-${kind.pathSegment}-qr.png',
                 text: '${kind.description}\n${qr.payload}',
-                subject: 'My ${kind.label} code',
+                subject: shareSubject,
                 origin: origin,
               ),
             ),
@@ -473,14 +489,14 @@ class _ActiveCode extends ConsumerWidget {
               key: ValueKey('my-qr-regenerate-${kind.wire}'),
               onPressed: busy ? null : onRegenerate,
               icon: const Icon(Icons.autorenew),
-              label: const Text('Generate new'),
+              label: Text(context.t.myQrGenerateNew),
             ),
             const SizedBox(height: 8),
             OutlinedButton.icon(
               key: ValueKey('my-qr-expire-${kind.wire}'),
               onPressed: busy ? null : onExpire,
               icon: const Icon(Icons.timer_off_outlined),
-              label: const Text('Expire now'),
+              label: Text(context.t.myQrExpireNow),
               style: OutlinedButton.styleFrom(foregroundColor: t.colorScheme.error),
             ),
           ],
@@ -522,11 +538,11 @@ class _CodeRow extends StatelessWidget {
           ),
           IconButton(
             key: ValueKey('my-qr-copy-$keyName'),
-            tooltip: 'Copy',
+            tooltip: context.t.myQrCopy,
             icon: const Icon(Icons.copy),
             onPressed: () async {
               await Clipboard.setData(ClipboardData(text: value.replaceAll(' ', '')));
-              if (context.mounted) showInfo(context, '$label copied');
+              if (context.mounted) showInfo(context, context.t.myQrCopied(label));
             },
           ),
         ],
@@ -573,7 +589,7 @@ class _InviteCode extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 12),
-            Text('Your invite code', textAlign: TextAlign.center, style: t.textTheme.titleMedium),
+            Text(context.t.myQrYourInviteCode, textAlign: TextAlign.center, style: t.textTheme.titleMedium),
             SelectableText(
               code,
               key: const ValueKey('my-qr-invite-code'),
@@ -585,7 +601,7 @@ class _InviteCode extends StatelessWidget {
               key: ValueKey('my-qr-generate-${QrKind.referral.wire}'),
               onPressed: busy ? null : onGenerate,
               icon: const Icon(Icons.timer_outlined),
-              label: const Text('Make a code that expires'),
+              label: Text(context.t.myQrMakeExpiring),
             ),
           ],
         ),
@@ -614,10 +630,10 @@ class _NoCode extends StatelessWidget {
           children: [
             Icon(Icons.qr_code_2, size: 56, color: t.colorScheme.outline),
             const SizedBox(height: 8),
-            Text('No active ${kind.label} code', textAlign: TextAlign.center, style: t.textTheme.titleMedium),
+            Text(context.t.myQrNoActive(kind.label), textAlign: TextAlign.center, style: t.textTheme.titleMedium),
             const SizedBox(height: 4),
             Text(
-              'Generate one to share. You choose when it expires, and you can expire it any time.',
+              context.t.myQrGenerateHelp,
               textAlign: TextAlign.center,
               style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
             ),
@@ -626,7 +642,7 @@ class _NoCode extends StatelessWidget {
               key: ValueKey('my-qr-generate-${kind.wire}'),
               onPressed: busy ? null : onGenerate,
               icon: const Icon(Icons.add),
-              label: const Text('Generate'),
+              label: Text(context.t.myQrGenerate),
             ),
           ],
         ),
@@ -650,14 +666,14 @@ class _HistoryRow extends StatelessWidget {
     return ListTile(
       key: ValueKey('my-qr-history-${qr.id}'),
       leading: Icon(Icons.qr_code_2, color: t.colorScheme.outline),
-      title: Text('Code …$tail', style: const TextStyle(fontFeatures: [FontFeature.tabularFigures()])),
+      title: Text(context.t.myQrCodeTail(tail), style: const TextStyle(fontFeatures: [FontFeature.tabularFigures()])),
       subtitle: Text([qr.status.label, if (dates.isNotEmpty) dates].join(' · ')),
       trailing: onReuse == null
           ? null
           : TextButton(
               key: ValueKey('my-qr-reuse-${qr.id}'),
               onPressed: busy ? null : onReuse,
-              child: const Text('Reuse'),
+              child: Text(context.t.myQrReuse),
             ),
     );
   }
@@ -711,7 +727,7 @@ class _LifetimeDialogState extends State<_LifetimeDialog> {
               ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Text('Expires automatically after', style: t.textTheme.labelLarge),
+              child: Text(context.t.myQrExpiresAfter, style: t.textTheme.labelLarge),
             ),
             RadioGroup<QrTtl>(
               groupValue: _ttl,
@@ -725,7 +741,7 @@ class _LifetimeDialogState extends State<_LifetimeDialog> {
                       key: ValueKey('my-qr-ttl-${ttl.name}'),
                       value: ttl,
                       dense: true,
-                      title: Text(ttl == QrTtl.never ? 'Never (until you expire it)' : ttl.label),
+                      title: Text(ttl == QrTtl.never ? context.t.myQrNever : ttl.label),
                     ),
                 ],
               ),
@@ -737,7 +753,7 @@ class _LifetimeDialogState extends State<_LifetimeDialog> {
         TextButton(
           key: const ValueKey('my-qr-lifetime-cancel'),
           onPressed: () => Navigator.pop(context),
-          child: const Text('Cancel'),
+          child: Text(context.t.myQrCancel),
         ),
         TextButton(
           key: const ValueKey('my-qr-lifetime-confirm'),

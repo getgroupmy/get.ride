@@ -5,6 +5,7 @@
 // it is paid. The booking's terms as the passenger sees them.
 import 'package:material_ui/material_ui.dart';
 
+import '../../l10n/l10n.dart';
 import '../../core/mygig.dart' show mygigMoney;
 import '../../core/mygig_hire.dart';
 import '../../widgets/date_boxes.dart';
@@ -49,13 +50,13 @@ class MygigHireOptions extends StatelessWidget {
     return Row(key: ValueKey(key), children: [
       Expanded(child: Text(label)),
       IconButton(
-        tooltip: 'Fewer',
+        tooltip: context.t.gigSetFewer,
         icon: const Icon(Icons.remove_circle_outline),
         onPressed: value - step >= min - 1e-9 ? () => set(value - step) : null,
       ),
       Text(text, style: t.textTheme.titleMedium),
       IconButton(
-        tooltip: 'More',
+        tooltip: context.t.gigSetMore,
         icon: const Icon(Icons.add_circle_outline),
         onPressed: value + step <= max + 1e-9 ? () => set(value + step) : null,
       ),
@@ -68,20 +69,20 @@ class MygigHireOptions extends StatelessWidget {
     final c = choice;
     final s = settings;
     Widget hpd() => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text('Hours a day', style: t.textTheme.bodySmall),
+      Text(context.t.gigSetHoursADay, style: t.textTheme.bodySmall),
       const SizedBox(height: 4),
       Wrap(spacing: 8, runSpacing: 8, children: [
         for (final h in s.dayHourChoices)
           ChoiceChip(
             key: ValueKey('mygig-hpd-${h.round()}'),
-            label: Text('${h == h.roundToDouble() ? h.toStringAsFixed(0) : h} hours'),
+            label: Text(context.t.gigSetHoursN('${h == h.roundToDouble() ? h.toStringAsFixed(0) : h}')),
             selected: c.hoursPerDay == h,
             onSelected: (_) => onChanged(c.copyWith(hoursPerDay: h)),
           ),
       ]),
     ]);
     Widget weekdays() => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text('Working days', style: t.textTheme.bodySmall),
+      Text(context.t.gigSetWorkingDays, style: t.textTheme.bodySmall),
       const SizedBox(height: 4),
       Wrap(spacing: 6, runSpacing: 6, children: [
         for (var d = 1; d <= 7; d++)
@@ -104,28 +105,28 @@ class MygigHireOptions extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(16, 8, 8, 12),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           if (c.kind == MygigKind.hourly)
-            _step(context, 'mygig-hours', 'Hours', c.hours, s.minHours, s.maxHours, 1,
+            _step(context, 'mygig-hours', context.t.gigSetHoursLabel, c.hours, s.minHours, s.maxHours, 1,
                 (v) => onChanged(c.copyWith(hours: v.toDouble()))),
           if (c.kind == MygigKind.daily) ...[
-            _step(context, 'mygig-days', 'Days in a row', c.days, 1, s.maxDays, 1, (v) => onChanged(c.copyWith(days: v.toInt()))),
+            _step(context, 'mygig-days', context.t.gigSetDaysInRow, c.days, 1, s.maxDays, 1, (v) => onChanged(c.copyWith(days: v.toInt()))),
             hpd(),
             SwitchListTile(
               key: const ValueKey('mygig-overnight'),
               contentPadding: EdgeInsets.zero,
               value: c.overnight,
-              title: const Text('Overnight trip'),
-              subtitle: Text('${mygigMoney(rates.overnight)} a night for your stay away from home'),
+              title: Text(context.t.gigSetOvernight),
+              subtitle: Text(context.t.gigSetOvernightSub(mygigMoney(rates.overnight))),
               onChanged: (v) => onChanged(c.copyWith(overnight: v)),
             ),
           ],
           if (c.kind == MygigKind.weekly) ...[
-            _step(context, 'mygig-weeks', 'Weeks', c.periods, 1, s.maxWeeks, 1, (v) => onChanged(c.copyWith(periods: v.toInt()))),
+            _step(context, 'mygig-weeks', context.t.gigSetWeeks, c.periods, 1, s.maxWeeks, 1, (v) => onChanged(c.copyWith(periods: v.toInt()))),
             weekdays(),
             const SizedBox(height: 8),
             hpd(),
           ],
           if (c.kind == MygigKind.monthly) ...[
-            _step(context, 'mygig-months', 'Months', c.periods, 1, s.maxMonths, 1,
+            _step(context, 'mygig-months', context.t.gigSetMonths, c.periods, 1, s.maxMonths, 1,
                 (v) => onChanged(c.copyWith(periods: v.toInt()))),
             weekdays(),
             const SizedBox(height: 8),
@@ -133,13 +134,14 @@ class MygigHireOptions extends StatelessWidget {
             if (s.holidaysSkipped)
               Padding(
                 padding: const EdgeInsets.only(top: 6),
-                child: Text('Public holidays in the period are skipped (set by get.ride).', style: t.textTheme.bodySmall),
+                child: Text(context.t.gigSetHolidays, style: t.textTheme.bodySmall),
               ),
           ],
           const SizedBox(height: 6),
           Text(
-            '${km == null ? '' : 'Includes ${km.round()} km and fuel. '}After that: overtime ${mygigMoney(rates.overtime)} an hour, '
-            'extra km ${mygigMoney(rates.extraKm)}.${c.kind.multiDay ? ' You drive every day of the booking.' : ''}',
+            '${km == null ? '' : context.t.gigSetIncludesKmFuel('${km.round()}')}'
+            '${context.t.gigSetAfterThat(mygigMoney(rates.overtime), mygigMoney(rates.extraKm))}'
+            '${c.kind.multiDay ? context.t.gigSetEveryDay : ''}',
             key: const ValueKey('mygig-hire-includes'),
             style: t.textTheme.bodySmall,
           ),
@@ -222,8 +224,8 @@ class _MygigWhenPickerState extends State<MygigWhenPicker> {
       SegmentedButton<bool>(
         key: const ValueKey('mygig-when-seg'),
         segments: [
-          ButtonSegment(value: false, label: const Text('Now'), enabled: canNow),
-          ButtonSegment(value: true, label: Text(canNow ? 'Later' : 'Starts on')),
+          ButtonSegment(value: false, label: Text(context.t.gigSetNow), enabled: canNow),
+          ButtonSegment(value: true, label: Text(canNow ? context.t.gigSetLater : context.t.gigSetStartsOn)),
         ],
         selected: {later},
         onSelectionChanged: (v) => _emit(later: v.first),
@@ -243,7 +245,7 @@ class _MygigWhenPickerState extends State<MygigWhenPicker> {
             ),
           ChoiceChip(
             key: const ValueKey('mygig-day-other'),
-            label: const Text('Other date'),
+            label: Text(context.t.gigSetOtherDate),
             selected: _dayChip == -1,
             onSelected: (_) {
               setState(() => _dayChip = -1);
@@ -255,12 +257,12 @@ class _MygigWhenPickerState extends State<MygigWhenPicker> {
           const SizedBox(height: 8),
           DateBoxesField(
             key: const ValueKey('mygig-date'),
-            label: 'Start date',
+            label: context.t.gigSetStartDate,
             initialValue: _other,
             firstDate: _today,
             lastDate: _today.add(Duration(days: s.aheadDays)),
-            beforeFirstText: 'That day has passed. Choose a later date.',
-            afterLastText: 'Bookings go up to ${s.aheadDays} days ahead.',
+            beforeFirstText: context.t.gigSetDayPassed,
+            afterLastText: context.t.gigSetAheadDays('${s.aheadDays}'),
             onChanged: (d) {
               setState(() => _other = d);
               _emit();
@@ -272,7 +274,7 @@ class _MygigWhenPickerState extends State<MygigWhenPicker> {
           key: ValueKey('mygig-time-$_minute'),
           initialValue: _minute,
           isExpanded: true,
-          decoration: const InputDecoration(labelText: 'Start time', prefixIcon: Icon(Icons.schedule)),
+          decoration: InputDecoration(labelText: context.t.gigSetStartTime, prefixIcon: const Icon(Icons.schedule)),
           items: [for (final m in mygigTimeChoices) DropdownMenuItem(value: m, child: Text(mygigClock(m)))],
           onChanged: (m) {
             if (m == null) return;
@@ -345,18 +347,19 @@ class MygigBookingTerms extends StatelessWidget {
     final lines = <String>[
       [
         kind.label,
-        if (later && at != null) 'from ${mygigWhenText(at, now)}',
+        if (later && at != null) context.t.gigSetTermsFrom(mygigWhenText(at, now)),
       ].join(' · '),
-      if (kmIncluded != null && kind.hire) 'Includes ${kmIncluded!.round()} km. Overtime and extra km are added each day.',
+      if (kmIncluded != null && kind.hire) context.t.gigSetTermsIncludes('${kmIncluded!.round()}'),
       switch (plan) {
-        'deposit' => 'Deposit ${mygigMoney(payNow)} now${byLink ? ' by link' : ''}; the balance ${mygigMoney(balance)} before day 1.',
-        'full' => '${mygigMoney(payNow)} in full now${byLink ? ' by link' : ''}.',
-        'link_first' => '${mygigMoney(payNow)} by link now: the booking is confirmed once it is paid.',
-        'start' => '${mygigMoney(total)} is charged when your driver starts.',
-        'business' => 'On your business account’s monthly invoice.',
-        _ => 'Paid as a myGiG ride.',
+        'deposit' => context.t.gigSetTermsDeposit(
+            mygigMoney(payNow), byLink ? context.t.gigSetTermsByLink : '', mygigMoney(balance)),
+        'full' => context.t.gigSetTermsFull(mygigMoney(payNow), byLink ? context.t.gigSetTermsByLink : ''),
+        'link_first' => context.t.gigSetTermsLinkFirst(mygigMoney(payNow)),
+        'start' => context.t.gigSetTermsStart(mygigMoney(total)),
+        'business' => context.t.gigSetTermsBusiness,
+        _ => context.t.gigSetTermsMygig,
       },
-      if (later && until != null) 'Free to cancel until ${mygigWhenText(until, now)}; after that what you paid now is kept.',
+      if (later && until != null) context.t.gigSetTermsFreeCancel(mygigWhenText(until, now)),
     ];
     return Card(
       key: const ValueKey('mygig-booking-terms'),

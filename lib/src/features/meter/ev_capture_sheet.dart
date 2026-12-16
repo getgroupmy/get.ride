@@ -7,6 +7,7 @@ import '../../core/ev_profile.dart';
 import '../../core/installed_app.dart';
 import '../../data/ev_profile_repository.dart';
 import '../../data/obd/obd_session.dart';
+import '../../l10n/l10n.dart';
 import '../../widgets/page_style_host.dart';
 
 /// Hands a job the reader to itself (the shared session's [ObdSession.exclusive]).
@@ -66,18 +67,18 @@ class _EvCaptureSheetState extends ConsumerState<EvCaptureSheet> {
     final h = normalizeHex(_scanHeader.text), f = normalizeHex(_scanFrom.text), t = normalizeHex(_scanTo.text);
     if (h.isEmpty && f.isEmpty && t.isEmpty) return (null, null);
     final from = int.tryParse(f, radix: 16), to = int.tryParse(t, radix: 16);
-    if (from == null || to == null) return (null, 'Enter the first and last identifier in hex, e.g. 0100 and 01FF.');
+    if (from == null || to == null) return (null, context.t.meterEvEnterHexRange);
     final scan = EvRangeScan(header: h, from: from, to: to);
     return (scan, scan.problem);
   }
 
   Future<void> _start() async {
     final vehicle = _vehicle.text.trim();
-    if (vehicle.isEmpty) return setState(() => _error = 'Enter the make, model and year.');
+    if (vehicle.isEmpty) return setState(() => _error = context.t.meterEvEnterVehicle);
     final battery = _battery.text.trim();
     if (battery.isNotEmpty) {
       final n = num.tryParse(battery.replaceAll('%', '').trim());
-      if (n == null || n < 0 || n > 100) return setState(() => _error = 'Enter the battery as a number from 0 to 100.');
+      if (n == null || n < 0 || n > 100) return setState(() => _error = context.t.meterEvEnterBattery);
     }
     final (range, rangeProblem) = _range();
     if (rangeProblem != null) return setState(() => _error = rangeProblem);
@@ -149,7 +150,7 @@ class _EvCaptureSheetState extends ConsumerState<EvCaptureSheet> {
           );
       if (mounted) setState(() => _stage = _Stage.sent);
     } catch (_) {
-      if (mounted) setState(() => _error = 'Could not send it. Check the phone is online and try again.');
+      if (mounted) setState(() => _error = context.t.meterEvSendFailed);
     } finally {
       if (mounted) setState(() => _sending = false);
     }
@@ -168,7 +169,7 @@ class _EvCaptureSheetState extends ConsumerState<EvCaptureSheet> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text('Record for support', style: t.textTheme.titleLarge),
+              Text(context.t.meterEvRecordForSupport, style: t.textTheme.titleLarge),
               const SizedBox(height: 8),
               ...switch (_stage) {
                 _Stage.form => _form(t, linked),
@@ -192,10 +193,7 @@ class _EvCaptureSheetState extends ConsumerState<EvCaptureSheet> {
   }
 
   List<Widget> _form(ThemeData t, bool linked) => [
-    const Text(
-      "If your electric car doesn't show its battery here, record what it answers and send it to support. "
-      'Support uses it to add your car.',
-    ),
+    Text(context.t.meterEvIntro),
     const SizedBox(height: 8),
     Card(
       margin: EdgeInsets.zero,
@@ -209,8 +207,7 @@ class _EvCaptureSheetState extends ConsumerState<EvCaptureSheet> {
             const SizedBox(width: 12),
             Expanded(
               child: Text(
-                'Switch the car on (Ready, as for driving) and keep it parked. It takes about a minute. '
-                'The app only asks questions: nothing in the car is changed.',
+                context.t.meterEvSwitchCarOn,
                 style: TextStyle(color: t.colorScheme.onSecondaryContainer),
               ),
             ),
@@ -223,27 +220,27 @@ class _EvCaptureSheetState extends ConsumerState<EvCaptureSheet> {
       key: const ValueKey('ev-capture-vehicle'),
       controller: _vehicle,
       textCapitalization: TextCapitalization.words,
-      decoration: const InputDecoration(labelText: 'Make, model and year'),
+      decoration: InputDecoration(labelText: context.t.meterEvMakeModelYear),
     ),
     TextField(
       key: const ValueKey('ev-capture-battery'),
       controller: _battery,
       keyboardType: const TextInputType.numberWithOptions(decimal: true),
-      decoration: const InputDecoration(
-        labelText: 'Battery now, % (optional)',
-        helperText: 'As the dashboard shows it: it helps support find the battery in the answers.',
+      decoration: InputDecoration(
+        labelText: context.t.meterEvBatteryNow,
+        helperText: context.t.meterEvBatteryNowHelp,
       ),
     ),
     ExpansionTile(
       key: const ValueKey('ev-capture-advanced'),
       tilePadding: EdgeInsets.zero,
-      title: const Text('Advanced: also scan a range'),
-      subtitle: const Text('Only when support asks for it'),
+      title: Text(context.t.meterEvAdvancedScan),
+      subtitle: Text(context.t.meterEvOnlyWhenAsked),
       children: [
         TextField(
           controller: _scanHeader,
           textCapitalization: TextCapitalization.characters,
-          decoration: const InputDecoration(labelText: 'ECU header', hintText: 'e.g. 7E4'),
+          decoration: InputDecoration(labelText: context.t.meterEvEcuHeader, hintText: context.t.meterEvEcuHeaderHint),
         ),
         Row(
           children: [
@@ -251,7 +248,7 @@ class _EvCaptureSheetState extends ConsumerState<EvCaptureSheet> {
               child: TextField(
                 controller: _scanFrom,
                 textCapitalization: TextCapitalization.characters,
-                decoration: const InputDecoration(labelText: 'First identifier (hex)'),
+                decoration: InputDecoration(labelText: context.t.meterEvFirstId),
               ),
             ),
             const SizedBox(width: 12),
@@ -259,7 +256,7 @@ class _EvCaptureSheetState extends ConsumerState<EvCaptureSheet> {
               child: TextField(
                 controller: _scanTo,
                 textCapitalization: TextCapitalization.characters,
-                decoration: const InputDecoration(labelText: 'Last identifier (hex)'),
+                decoration: InputDecoration(labelText: context.t.meterEvLastId),
               ),
             ),
           ],
@@ -270,7 +267,7 @@ class _EvCaptureSheetState extends ConsumerState<EvCaptureSheet> {
     const SizedBox(height: 12),
     if (!linked)
       Text(
-        'Connect the OBD-II reader first.',
+        context.t.meterEvConnectReaderFirst,
         key: const ValueKey('ev-capture-offline'),
         style: TextStyle(color: t.colorScheme.error),
       ),
@@ -278,24 +275,24 @@ class _EvCaptureSheetState extends ConsumerState<EvCaptureSheet> {
       key: const ValueKey('ev-capture-start'),
       onPressed: linked ? _start : null,
       icon: const Icon(Icons.fiber_manual_record),
-      label: const Text('Start recording'),
+      label: Text(context.t.meterEvStartRecording),
     ),
   ];
 
   List<Widget> _running(ThemeData t) => [
-    const Text('Recording… Keep the car on and the phone near the reader.'),
+    Text(context.t.meterEvRecording),
     const SizedBox(height: 12),
     LinearProgressIndicator(
       key: const ValueKey('ev-capture-progress'),
       value: _total <= 0 ? null : (_done / _total).clamp(0.0, 1.0),
     ),
     const SizedBox(height: 4),
-    Text(_asking.isEmpty ? '$_done of $_total' : '$_done of $_total · asking $_asking', style: t.textTheme.bodySmall),
+    Text(_asking.isEmpty ? context.t.meterEvProgress('$_done', '$_total') : context.t.meterEvProgressAsking('$_done', '$_total', _asking), style: t.textTheme.bodySmall),
     const SizedBox(height: 12),
     OutlinedButton(
       key: const ValueKey('ev-capture-cancel'),
       onPressed: _cancelled ? null : () => setState(() => _cancelled = true),
-      child: Text(_cancelled ? 'Stopping…' : 'Cancel'),
+      child: Text(_cancelled ? context.t.meterEvStopping : context.t.meterCancel),
     ),
   ];
 
@@ -307,20 +304,17 @@ class _EvCaptureSheetState extends ConsumerState<EvCaptureSheet> {
     ];
     return [
       Text(
-        _cancelled ? 'Stopped. ${_entries.length} of $_total questions were asked.' : 'Done.',
+        _cancelled ? context.t.meterEvStopped('${_entries.length}', '$_total') : context.t.meterEvDone,
         style: t.textTheme.titleMedium,
       ),
       const SizedBox(height: 4),
       Text(
-        '${s.answered} answered, ${s.refused} refused by the car, ${s.silent} with no answer.',
+        context.t.meterEvSummary('${s.answered}', '${s.refused}', '${s.silent}'),
         key: const ValueKey('ev-capture-summary'),
       ),
       if (s.answered == 0) ...[
         const SizedBox(height: 4),
-        const Text(
-          'Nothing answered. Check the car is on (Ready) — support can still use this to see what your '
-          'reader can reach.',
-        ),
+        Text(context.t.meterEvNothingAnswered),
       ],
       if (answered.isNotEmpty) ...[
         const SizedBox(height: 8),
@@ -332,15 +326,15 @@ class _EvCaptureSheetState extends ConsumerState<EvCaptureSheet> {
             style: t.textTheme.bodySmall,
           ),
       ],
-      if (_reader != null) ...[const SizedBox(height: 4), Text('Reader: $_reader', style: t.textTheme.bodySmall)],
+      if (_reader != null) ...[const SizedBox(height: 4), Text(context.t.meterEvReader(_reader!), style: t.textTheme.bodySmall)],
       const SizedBox(height: 12),
       FilledButton.icon(
         key: const ValueKey('ev-capture-send'),
         onPressed: _sending || _entries.isEmpty ? null : _send,
         icon: const Icon(Icons.send_outlined),
-        label: Text(_sending ? 'Sending…' : 'Send to support'),
+        label: Text(_sending ? context.t.meterEvSending : context.t.meterEvSendToSupport),
       ),
-      TextButton(onPressed: () => Navigator.pop(context), child: const Text('Discard')),
+      TextButton(onPressed: () => Navigator.pop(context), child: Text(context.t.meterEvDiscard)),
     ];
   }
 
@@ -349,17 +343,16 @@ class _EvCaptureSheetState extends ConsumerState<EvCaptureSheet> {
       children: [
         Icon(Icons.check_circle_outline, color: t.colorScheme.primary),
         const SizedBox(width: 8),
-        const Expanded(
+        Expanded(
           child: Text(
-            'Sent. Thank you — support will use it to add your car. Once it is added, the battery shows here '
-            'by itself.',
-            key: ValueKey('ev-capture-sent'),
+            context.t.meterEvSent,
+            key: const ValueKey('ev-capture-sent'),
           ),
         ),
       ],
     ),
     const SizedBox(height: 12),
-    FilledButton(onPressed: () => Navigator.pop(context), child: const Text('Close')),
+    FilledButton(onPressed: () => Navigator.pop(context), child: Text(context.t.meterClose)),
   ];
 }
 

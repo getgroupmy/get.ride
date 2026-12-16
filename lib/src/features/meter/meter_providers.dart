@@ -10,6 +10,7 @@ import '../../core/vehicle_assignment.dart';
 import '../../data/active_location.dart';
 import '../../data/shared_location.dart';
 import '../../data/vehicle_assignment_repository.dart';
+import '../../l10n/l10n.dart';
 import '../partner/driver_permit_screen.dart' show driverPermitProvider;
 import '../../admin/screens/meterapp/meter_logic.dart';
 import '../../admin/screens/meterapp/meter_store.dart';
@@ -47,15 +48,15 @@ class GeolocatorMeterLocation implements MeterLocation {
   @override
   Future<String?> prepare() async {
     try {
-      if (!await Geolocator.isLocationServiceEnabled()) return 'Location is turned off on this device.';
+      if (!await Geolocator.isLocationServiceEnabled()) return appText.meterLocationOff;
       var perm = await Geolocator.checkPermission();
       if (perm == LocationPermission.denied) perm = await Geolocator.requestPermission();
       if (perm == LocationPermission.denied || perm == LocationPermission.deniedForever) {
-        return 'Location permission is needed to meter on GPS.';
+        return appText.meterLocationPermission;
       }
       return null;
     } catch (e) {
-      return 'Location is not available here ($e).';
+      return appText.meterLocationUnavailable('$e');
     }
   }
 

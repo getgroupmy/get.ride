@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/my_ride.dart' show FavouriteDriver;
+import '../../l10n/l10n.dart';
 
 /// A booking to make directly with the driver whose GET.now code was
 /// scanned: the scanned token goes to `createRequest(directQrToken:)`.
@@ -19,7 +20,7 @@ class DirectBooking {
   /// server sent no card.
   final FavouriteDriver? driver;
 
-  String get driverName => driver?.name.trim().isNotEmpty == true ? driver!.name.trim() : 'this driver';
+  String get driverName => driver?.name.trim().isNotEmpty == true ? driver!.name.trim() : appText.myQrThisDriver;
 }
 
 class DirectBookingNotifier extends Notifier<DirectBooking?> {
@@ -73,13 +74,13 @@ class DirectBookingConfirmRow extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Booking ${booking.driverName} directly',
+                context.t.myQrBookingDirectly(booking.driverName),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: t.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
               ),
               Text(
-                'Only this driver gets your request',
+                context.t.myQrOnlyThisDriver,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: t.textTheme.bodySmall,
@@ -89,7 +90,7 @@ class DirectBookingConfirmRow extends StatelessWidget {
         ),
         IconButton(
           key: const ValueKey('direct-booking-cancel'),
-          tooltip: 'Book any driver instead',
+          tooltip: context.t.myQrBookAnyDriver,
           icon: const Icon(Icons.close),
           onPressed: onCancel,
         ),

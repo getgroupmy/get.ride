@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/ev_profile.dart';
 import '../../data/obd/obd_session.dart';
+import '../../l10n/l10n.dart';
 import '../../widgets/busy.dart';
 
 /// An electric car read through its EV profile (Admin → EV profiles): the
@@ -23,9 +24,9 @@ class EvStatusPanel extends ConsumerWidget {
         key: const ValueKey('ev-choose'),
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Which car is this?', style: t.textTheme.titleSmall),
+          Text(context.t.meterEvWhichCar, style: t.textTheme.titleSmall),
           const SizedBox(height: 4),
-          const Text('This car answers more than one EV profile. Choose yours: the app remembers it for this reader.'),
+          Text(context.t.meterEvSeveralProfiles),
           const SizedBox(height: 8),
           Wrap(
             spacing: 8,
@@ -43,12 +44,12 @@ class EvStatusPanel extends ConsumerWidget {
       );
     }
     if (obd.evSearching) {
-      return const Row(
-        key: ValueKey('ev-searching'),
+      return Row(
+        key: const ValueKey('ev-searching'),
         children: [
-          SizedBox.square(dimension: 14, child: CircularProgressIndicator(strokeWidth: 2)),
-          SizedBox(width: 8),
-          Expanded(child: Text('Checking whether an EV profile fits this car…')),
+          const SizedBox.square(dimension: 14, child: CircularProgressIndicator(strokeWidth: 2)),
+          const SizedBox(width: 8),
+          Expanded(child: Text(context.t.meterEvChecking)),
         ],
       );
     }
@@ -77,13 +78,13 @@ class EvStatusPanel extends ConsumerWidget {
         ),
         Text(
           profile.verified
-              ? 'Read through its EV profile.'
-              : 'Read through its EV profile, which is still being checked: treat the values as a guide.',
+              ? context.t.meterEvReadVerified
+              : context.t.meterEvReadUnverified,
           style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
         ),
         const SizedBox(height: 8),
         if (values.isEmpty)
-          const Text('Reading the car…')
+          Text(context.t.meterEvReadingCar)
         else
           Wrap(
             spacing: 24,

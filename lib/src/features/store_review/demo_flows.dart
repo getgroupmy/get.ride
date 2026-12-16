@@ -25,6 +25,7 @@ import '../ride/demo_ride.dart' show DemoChip, demoRidesProvider;
 import '../ride/freight_screen.dart' show openFreightPage;
 import 'demo_contact.dart';
 import 'demo_wallet.dart' show demoWalletProvider;
+import '../../l10n/l10n.dart';
 
 /// Opens the search of [booked] when it is a demo request (the store
 /// review account's): true when it did.
@@ -110,17 +111,16 @@ Future<void> showDemoQrPay(BuildContext context, WidgetRef ref) async {
     context: context,
     builder: (c) => AlertDialog(
       key: const ValueKey('demo-qr-pay'),
-      title: const Row(children: [Expanded(child: Text('Pay by QR')), DemoChip()]),
+      title: Row(children: [Expanded(child: Text(context.t.reviewPayByQr)), const DemoChip()]),
       content: Text(
-        'Scanned: Kedai Demo (a demo shop).\nAmount: ${formatMoney(amount, AppConfig.currency)}\n\n'
-        'Paid from your demo GET.wallet. No real money moves.',
+        context.t.reviewQrScanned(formatMoney(amount, AppConfig.currency)),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
+        TextButton(onPressed: () => Navigator.pop(c, false), child: Text(context.t.reviewCancel)),
         FilledButton(
           key: const ValueKey('demo-qr-pay-confirm'),
           onPressed: () => Navigator.pop(c, true),
-          child: const Text('Pay'),
+          child: Text(context.t.reviewPay),
         ),
       ],
     ),
@@ -132,16 +132,18 @@ Future<void> showDemoQrPay(BuildContext context, WidgetRef ref) async {
     await showAppNotice(
       id: 'notice.review-demo-qr',
       context: context,
-      title: 'Paid (demo)',
-      message: 'You paid ${formatMoney(amount, AppConfig.currency)} to Kedai Demo. New demo GET.wallet balance: '
-          '${formatMoney(ref.read(demoWalletProvider).wallet, AppConfig.currency)}.',
+      title: context.t.reviewPaidDemo,
+      message: context.t.reviewYouPaid(
+        formatMoney(amount, AppConfig.currency),
+        formatMoney(ref.read(demoWalletProvider).wallet, AppConfig.currency),
+      ),
     );
   } catch (_) {
     if (!context.mounted) return;
     await showAppNotice(
       id: 'notice.review-demo-qr',
       context: context,
-      message: 'Not enough in the demo GET.wallet. Top it up in Wallet first.',
+      message: context.t.reviewNotEnough,
       kind: NoticeKind.error,
     );
   }
@@ -198,18 +200,18 @@ class DemoFeaturesScreen extends ConsumerWidget {
               TextButton(
                 key: ValueKey('demo-quick-${f.key}'),
                 onPressed: () => playQuickDemo(context, ref, f.key),
-                child: const Text('Quick demo trip'),
+                child: Text(context.t.reviewQuickTrip),
               ),
             if (f.key == 'wallet')
               TextButton(
                 key: const ValueKey('demo-qr-pay-open'),
                 onPressed: () => showDemoQrPay(context, ref),
-                child: const Text('Pay by QR'),
+                child: Text(context.t.reviewPayByQr),
               ),
             TextButton(
               key: ValueKey('demo-open-${f.key}'),
               onPressed: () => _open(context, ref, f),
-              child: const Text('Open'),
+              child: Text(context.t.reviewOpen),
             ),
           ]),
         ]),
@@ -217,8 +219,8 @@ class DemoFeaturesScreen extends ConsumerWidget {
     );
     return Scaffold(
       appBar: AppBar(
-        title: const Row(mainAxisSize: MainAxisSize.min, children: [
-          Flexible(child: Text('Try every feature', overflow: TextOverflow.ellipsis)),
+        title: Row(mainAxisSize: MainAxisSize.min, children: [
+          Flexible(child: Text(context.t.reviewTryEvery, overflow: TextOverflow.ellipsis)),
           SizedBox(width: 8),
           DemoChip(),
         ]),
@@ -227,10 +229,10 @@ class DemoFeaturesScreen extends ConsumerWidget {
         const DemoBanner(),
         Expanded(
           child: ListView(padding: const EdgeInsets.all(12), children: [
-            Text('As a passenger', style: t.textTheme.titleSmall),
+            Text(context.t.reviewAsPassenger, style: t.textTheme.titleSmall),
             for (final f in demoFeaturesFor(DemoSide.passenger)) card(f),
             const SizedBox(height: 12),
-            Text('As a driver', style: t.textTheme.titleSmall),
+            Text(context.t.reviewAsDriver, style: t.textTheme.titleSmall),
             for (final f in demoFeaturesFor(DemoSide.driver)) card(f),
           ]),
         ),

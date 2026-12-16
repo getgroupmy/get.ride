@@ -12,6 +12,7 @@ import '../../core/payment_types.dart';
 import '../../data/business_repository.dart';
 import '../../widgets/common.dart';
 import '../../widgets/page_style_host.dart';
+import '../../l10n/l10n.dart';
 
 /// The admin's payment methods, then the member's business accounts that
 /// may book [kind].
@@ -35,9 +36,9 @@ Future<String?> askBusinessNote(BuildContext context, {required String company})
     id: 'business.trip-note',
     context: context,
     builder: (c) => AlertDialog(
-      title: const Text('Trip note'),
+      title: Text(context.t.bizTripNote),
       content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text('$company asks for the project or the reason for each trip.'),
+        Text(context.t.bizAsksForNote(company)),
         const SizedBox(height: 12),
         TextField(
           key: const ValueKey('business-note-field'),
@@ -45,15 +46,15 @@ Future<String?> askBusinessNote(BuildContext context, {required String company})
           autofocus: true,
           maxLength: 200,
           textCapitalization: TextCapitalization.sentences,
-          decoration: const InputDecoration(labelText: 'Project or reason', border: OutlineInputBorder()),
+          decoration: InputDecoration(labelText: context.t.bizProjectOrReason, border: OutlineInputBorder()),
         ),
       ]),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(c), child: const Text('Cancel')),
+        TextButton(onPressed: () => Navigator.pop(c), child: Text(context.t.bizCancel)),
         FilledButton(
           key: const ValueKey('business-note-ok'),
           onPressed: () => text.text.trim().isEmpty ? null : Navigator.pop(c, text.text.trim()),
-          child: const Text('Continue'),
+          child: Text(context.t.bizContinue),
         ),
       ],
     ),
@@ -68,14 +69,14 @@ Future<bool> askBusinessApproval(BuildContext context, {required String message,
       id: 'business.ask-approval',
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Approval needed'),
-        content: Text('$message Ask your company\'s Admins to approve this $fare trip? You\'ll be told when they answer.'),
+        title: Text(context.t.bizApprovalNeeded),
+        content: Text(context.t.bizAskApproval(message, fare)),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Not now')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(context.t.bizNotNow)),
           FilledButton(
             key: const ValueKey('business-ask-approval'),
             onPressed: () => Navigator.pop(c, true),
-            child: const Text('Ask for approval'),
+            child: Text(context.t.bizAskForApproval),
           ),
         ],
       ),
@@ -124,7 +125,7 @@ Future<({String? note})?> prepareBusinessBooking(
     }
     if (c.needsApproval) {
       if (c.approvalPending) {
-        showInfo(context, 'Your approval request is waiting for an Admin of $company. Book again once it is approved.');
+        showInfo(context, context.t.bizApprovalWaiting(company));
         return null;
       }
       final ask = await askBusinessApproval(context, message: c.message ?? '', fare: businessMoney(fare));
@@ -139,14 +140,14 @@ Future<({String? note})?> prepareBusinessBooking(
           note: note,
         );
         if (context.mounted) {
-          showInfo(context, "Sent to $company's Admins. You'll be told when they answer; then book again.");
+          showInfo(context, context.t.bizSentToAdmins(company));
         }
       } catch (e) {
         if (context.mounted) showError(context, e);
       }
       return null;
     }
-    showInfo(context, c.message ?? "This trip can't be booked on $company's account.");
+    showInfo(context, c.message ?? context.t.bizCantBook(company));
     return null;
   }
   return null;

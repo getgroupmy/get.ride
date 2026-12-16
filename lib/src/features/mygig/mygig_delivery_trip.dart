@@ -18,6 +18,7 @@ import '../../data/freight_repository.dart' show freightCargoPhotoUploadProvider
 import '../../data/models.dart';
 import '../../data/mygig_repository.dart';
 import '../../data/photo_picker.dart';
+import '../../l10n/l10n.dart';
 import '../../widgets/app_notice.dart';
 import '../../widgets/busy.dart';
 import '../../widgets/common.dart';
@@ -104,7 +105,7 @@ class _MygigDeliveryTripPanelState extends ConsumerState<MygigDeliveryTripPanel>
     final d = async.value;
     if (d == null) {
       return async.hasError
-          ? MygigNote(icon: Icons.error_outline, title: 'Couldn’t load the delivery', body: '${async.error}', bad: true)
+          ? MygigNote(icon: Icons.error_outline, title: context.t.gigDelCouldntLoad, body: '${async.error}', bad: true)
           : const Padding(padding: EdgeInsets.all(16), child: Center(child: CircularProgressIndicator()));
     }
     return MygigDeliveryDriverView(
@@ -122,6 +123,7 @@ class _MygigDeliveryTripPanelState extends ConsumerState<MygigDeliveryTripPanel>
 
   Future<void> _act(MygigDelivery d, String a, {MygigDeliveryDrop? drop, MygigDeliveryReturn? ret}) async {
     final ride = d.rideId;
+    final tr = context.t;
     switch (a) {
       case 'arrivedPickup':
         await _run(() => _repo.deliveryArrivedPickup(ride));
@@ -144,23 +146,22 @@ class _MygigDeliveryTripPanelState extends ConsumerState<MygigDeliveryTripPanel>
           id: 'mygig.delivery-refuse',
           context: context,
           builder: (c) => AlertDialog(
-            title: const Text('Refuse this item?'),
-            content: const Text('Nothing is charged and nothing is saved. Anything the sender paid by link is refunded '
-                '(but the small guarantee fee). Give back any cash they handed you.'),
+            title: Text(tr.gigDelRefuseTitle),
+            content: Text(tr.gigDelRefuseBody),
             actions: [
-              TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Keep it')),
+              TextButton(onPressed: () => Navigator.pop(c, false), child: Text(tr.gigDelKeepIt)),
               FilledButton(key: const ValueKey('mygig-delivery-refuse-yes'), onPressed: () => Navigator.pop(c, true),
-                  child: const Text('Refuse')),
+                  child: Text(tr.gigDelRefuse)),
             ],
           ),
         );
         if (ok == true) {
-          await _run(() => _repo.deliveryRefuse(ride), done: 'Item refused. Nothing was charged. You’re online for the next request.');
+          await _run(() => _repo.deliveryRefuse(ride), done: tr.gigDelRefusedDone);
           widget.onEnded?.call();
         }
       case 'start':
         await _run(() => _repo.deliveryStart(ride),
-            done: 'Each recipient got the tracking link and their delivery code (in the app, or by SMS).');
+            done: tr.gigDelStartedDone);
       case 'arrived':
         _code.clear();
         _otherName.clear();
@@ -194,9 +195,10 @@ class _MygigDeliveryTripPanelState extends ConsumerState<MygigDeliveryTripPanel>
               photo: _handPhoto));
         });
         if (res['finished'] == true && mounted) {
-          await showAppNotice(id: 'notice.mygig', context: context, kind: NoticeKind.success, title: 'Delivery done',
-              message: '${d.drops.length} drop-off${d.drops.length > 1 ? 's' : ''} done. Proof sent to ${d.senderName}. '
-                  'You’re online for the next request.');
+          await showAppNotice(id: 'notice.mygig', context: context, kind: NoticeKind.success, title: tr.gigDelDeliveryDone,
+              message: d.drops.length > 1
+                  ? tr.gigDelDoneDrops('${d.drops.length}', d.senderName)
+                  : tr.gigDelDoneOneDrop('${d.drops.length}', d.senderName));
           widget.onEnded?.call();
         }
       case 'notHere':
@@ -204,15 +206,13 @@ class _MygigDeliveryTripPanelState extends ConsumerState<MygigDeliveryTripPanel>
           id: 'mygig.delivery-not-here',
           context: context,
           builder: (c) => AlertDialog(
-            title: const Text('Nobody here, or refused?'),
-            content: Text('Waiting counts after ${d.quote.waitFree.round()} min. If you can’t deliver, start a return to '
-                '${d.senderName}. The return fee is ${mygigMoney(drop!.failFee)}: '
-                '${d.inApp ? 'charged to ${mygigPayName(d.pay)} when it’s back' : 'paid from the sender’s return deposit'}. '
-                '${d.senderName} must acknowledge before you go.'),
+            title: Text(tr.gigDelNotHereTitle),
+            content: Text(tr.gigDelNotHereBody('${d.quote.waitFree.round()}', d.senderName, mygigMoney(drop!.failFee),
+                d.inApp ? tr.gigDelChargedWhenBack(mygigPayName(d.pay)) : tr.gigDelFromReturnDeposit)),
             actions: [
-              TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Keep waiting')),
+              TextButton(onPressed: () => Navigator.pop(c, false), child: Text(tr.gigDelKeepWaiting)),
               FilledButton(key: const ValueKey('mygig-delivery-start-failed'), onPressed: () => Navigator.pop(c, true),
-                  child: const Text('Start a return')),
+                  child: Text(tr.gigDelStartReturn)),
             ],
           ),
         );
@@ -240,9 +240,8 @@ class _MygigDeliveryTripPanelState extends ConsumerState<MygigDeliveryTripPanel>
         await _run(() async => res.addAll(await _repo.deliveryReturnDone(ride, ret!.id, _returnCode.text.trim())));
         _returnCode.clear();
         if (res['finished'] == true && mounted) {
-          await showAppNotice(id: 'notice.mygig', context: context, kind: NoticeKind.success, title: 'Back with the sender',
-              message: '${d.senderName} gave the return code and has the parcel back. The return is in the delivery’s '
-                  'history with both acknowledgements.');
+          await showAppNotice(id: 'notice.mygig', context: context, kind: NoticeKind.success, title: tr.gigDelBackWithSender,
+              message: tr.gigDelReturnDoneBody(d.senderName));
           widget.onEnded?.call();
         }
     }
@@ -278,6 +277,7 @@ class MygigDeliveryDriverView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context);
+    final tr = context.t;
     final d = delivery;
     final open = d.returns.where((r) => !r.done).toList();
     return Column(
@@ -287,21 +287,21 @@ class MygigDeliveryDriverView extends StatelessWidget {
         Card(
           child: ListTile(
             leading: const CircleAvatar(child: Icon(Icons.inventory_2_outlined)),
-            title: Text('${d.type} · ${mygigDeliverySizeName(d.size).toLowerCase()} · ${d.kg.toStringAsFixed(d.kg == d.kg.roundToDouble() ? 0 : 1)} kg'
-                '${d.fragile ? ' · fragile' : ''}'),
-            subtitle: Text('From ${d.senderName} · seal code ${d.sealCode}'),
+            title: Text((d.fragile ? tr.gigDelParcelLineFragile : tr.gigDelParcelLine)(d.type,
+                mygigDeliverySizeName(d.size).toLowerCase(), d.kg.toStringAsFixed(d.kg == d.kg.roundToDouble() ? 0 : 1))),
+            subtitle: Text(tr.gigDelFromSeal(d.senderName, d.sealCode)),
           ),
         ),
-        if (d.atPickup) ..._pickup(t, d),
+        if (d.atPickup) ..._pickup(t, tr, d),
         if (d.delivering) ...[
-          for (final r in open) _return(t, d, r),
-          ..._drops(t, d),
+          for (final r in open) _return(t, tr, d, r),
+          ..._drops(t, tr, d),
         ],
         if (d.done)
           MygigNote(
             icon: Icons.task_alt,
-            title: 'Delivery done',
-            body: 'Proof sent to ${d.senderName}. Earned ${mygigMoney((d.money['earned'] as num?)?.toDouble() ?? d.total)}.',
+            title: tr.gigDelDeliveryDone,
+            body: tr.gigDelDoneBody(d.senderName, mygigMoney((d.money['earned'] as num?)?.toDouble() ?? d.total)),
             ok: true,
           ),
       ],
@@ -317,67 +317,67 @@ class MygigDeliveryDriverView extends StatelessWidget {
     onChanged: (_) => tap(),
   );
 
-  List<Widget> _pickup(ThemeData t, MygigDelivery d) {
+  List<Widget> _pickup(ThemeData t, AppLocalizations tr, MygigDelivery d) {
     final part = d.acceptPart;
     final why = d.startProblem;
     return [
-      Text('Pick up the parcel', style: t.textTheme.titleMedium),
+      Text(tr.gigDelPickUpParcel, style: t.textTheme.titleMedium),
       if (!arrivedAtPickup)
-        BusyButton.tonal(onPressed: () async => onAction('arrivedPickup'), child: const Text('I’ve arrived at the pickup')),
+        BusyButton.tonal(onPressed: () async => onAction('arrivedPickup'), child: Text(tr.gigDelArrivedPickup)),
       Row(children: [
-        Expanded(child: Text('Photos at pickup · ${d.pickupPhotos} of ${d.needPhotos}', style: t.textTheme.bodyMedium)),
+        Expanded(child: Text(tr.gigDelPickupPhotos('${d.pickupPhotos}', '${d.needPhotos}'), style: t.textTheme.bodyMedium)),
         OutlinedButton.icon(
           key: const ValueKey('mygig-delivery-pickup-photo'),
           onPressed: () => onAction('pickupPhoto'),
           icon: const Icon(Icons.add_a_photo_outlined),
-          label: const Text('Take a photo'),
+          label: Text(tr.gigDelTakePhoto),
         ),
       ]),
-      _check('mygig-delivery-matches', d.itemMatches, 'The item matches the description',
-          'Size, weight, nothing that looks prohibited', () => onAction('matches')),
-      _check('mygig-delivery-sealed', d.sealed, 'Seal code written on the parcel: ${d.sealCode}',
-          'The recipient can check it at the door', () => onAction('sealed')),
+      _check('mygig-delivery-matches', d.itemMatches, tr.gigDelMatches,
+          tr.gigDelMatchesSub, () => onAction('matches')),
+      _check('mygig-delivery-sealed', d.sealed, tr.gigDelSealWritten(d.sealCode),
+          tr.gigDelSealSub, () => onAction('sealed')),
       if (d.senderCashDue)
         BusyButton.filled(
           key: const ValueKey('mygig-delivery-sender-cash'),
           icon: const Icon(Icons.payments_outlined),
           onPressed: () async => onAction('senderCash'),
-          child: Text('Confirm cash ${mygigMoney(d.total)} received'),
+          child: Text(tr.gigDelConfirmCash(mygigMoney(d.total))),
         )
       else if (part != null)
         MygigNote(
           key: const ValueKey('mygig-delivery-sender-link'),
           icon: Icons.link,
-          title: 'Waiting for ${d.senderName} to pay ${mygigMoney((part['amount'] as num).toDouble())} by link',
+          title: tr.gigDelWaitingLinkPay(d.senderName, mygigMoney((part['amount'] as num).toDouble())),
           body: (part['split'] is Map && ((part['split'] as Map)['fare'] as num? ?? 0) > 0)
-              ? 'The delivery and the refundable deposit, before you pick up.'
-              : 'The refundable deposit, before you pick up.',
+              ? tr.gigDelLinkFareDeposit
+              : tr.gigDelLinkDeposit,
           warn: true,
         )
       else
         MygigNote(
           icon: Icons.check_circle_outline,
           title: d.recipientPays
-              ? 'Recipient pays on delivery'
+              ? tr.gigDelRecipientPaysOnDel
               : switch (d.pay) {
-                  MygigPay.link => 'Paid by link',
-                  MygigPay.business => 'Charged to the business account',
-                  MygigPay.family => 'Paid by Family',
-                  MygigPay.wallet => 'Paid with GET.wallet',
-                  MygigPay.cash => 'Cash received',
+                  MygigPay.link => tr.gigDelPaidByLink,
+                  MygigPay.business => tr.gigDelChargedBusiness,
+                  MygigPay.family => tr.gigDelPaidByFamily,
+                  MygigPay.wallet => tr.gigDelPaidWallet,
+                  MygigPay.cash => tr.gigDelCashReceived,
                 },
-          body: d.depositPaid > 0 ? 'The sender’s deposit is paid.' : 'Nothing more to collect here.',
+          body: d.depositPaid > 0 ? tr.gigDelDepositPaid : tr.gigDelNothingMore,
           ok: true,
         ),
       if (part != null)
         TextButton.icon(
           onPressed: () => onAction('senderPay'),
           icon: const Icon(Icons.open_in_new),
-          label: const Text('Pay on this phone'),
+          label: Text(tr.gigDelPayOnPhone),
         ),
       if (d.pickupWaitOver > 0)
-        Text('Waiting ${d.pickupWaitOver} min over the free time: ${mygigMoney(d.pickupWaitCharge)}, '
-            '${d.inApp ? 'charged to ${mygigPayName(d.pay)}' : 'from the sender’s deposit'}.', style: t.textTheme.bodySmall),
+        Text(tr.gigDelPickupWaitOver('${d.pickupWaitOver}', mygigMoney(d.pickupWaitCharge),
+            d.inApp ? tr.gigDelChargedTo(mygigPayName(d.pay)) : tr.gigDelFromSenderDeposit), style: t.textTheme.bodySmall),
       Align(
         alignment: Alignment.centerLeft,
         child: TextButton.icon(
@@ -385,7 +385,7 @@ class MygigDeliveryDriverView extends StatelessWidget {
           style: TextButton.styleFrom(foregroundColor: t.colorScheme.error),
           onPressed: () => onAction('refuse'),
           icon: const Icon(Icons.do_not_disturb_on_outlined),
-          label: const Text('Refuse this item'),
+          label: Text(tr.gigDelRefuseItem),
         ),
       ),
       if (why != null) Text(why, key: const ValueKey('mygig-delivery-start-why'), textAlign: TextAlign.center, style: t.textTheme.bodySmall),
@@ -393,12 +393,12 @@ class MygigDeliveryDriverView extends StatelessWidget {
         key: const ValueKey('mygig-delivery-start'),
         icon: const Icon(Icons.local_shipping_outlined),
         onPressed: why == null ? () async => onAction('start') : null,
-        child: const Text('Start delivery'),
+        child: Text(tr.gigDelStartDelivery),
       ),
     ];
   }
 
-  List<Widget> _drops(ThemeData t, MygigDelivery d) {
+  List<Widget> _drops(ThemeData t, AppLocalizations tr, MygigDelivery d) {
     final next = d.nextDrop;
     return [
       Card(
@@ -412,45 +412,51 @@ class MygigDeliveryDriverView extends StatelessWidget {
                   ? const Icon(Icons.keyboard_return)
                   : CircleAvatar(radius: 12, child: Text('${x.n}', style: const TextStyle(fontSize: 12))),
               title: Text(x.placeName),
-              subtitle: Text('${x.name}${x.delivered ? ' · delivered' : x.status == 'returning' ? ' · coming back' : x.status == 'returned' ? ' · back with the sender' : ''}'),
+              subtitle: Text(x.delivered
+                  ? tr.gigDelDropDelivered(x.name)
+                  : x.status == 'returning'
+                  ? tr.gigDelDropComingBack(x.name)
+                  : x.status == 'returned'
+                  ? tr.gigDelDropBack(x.name)
+                  : x.name),
             ),
         ]),
       ),
-      Text('The sender and every recipient follow it live. Seal code ${d.sealCode}.', style: t.textTheme.bodySmall),
+      Text(tr.gigDelFollowLive(d.sealCode), style: t.textTheme.bodySmall),
       if (next != null && next.status == 'waiting')
         BusyButton.filled(
           key: const ValueKey('mygig-delivery-arrived'),
           icon: const Icon(Icons.where_to_vote_outlined),
           onPressed: () async => onAction('arrived', drop: next),
-          child: Text('I’ve arrived · ${next.name}'),
+          child: Text(tr.gigDelArrivedAt(next.name)),
         ),
-      if (next != null && next.status == 'arrived') ..._door(t, d, next),
+      if (next != null && next.status == 'arrived') ..._door(t, tr, d, next),
     ];
   }
 
-  List<Widget> _door(ThemeData t, MygigDelivery d, MygigDeliveryDrop x) {
+  List<Widget> _door(ThemeData t, AppLocalizations tr, MygigDelivery d, MygigDeliveryDrop x) {
     final rule = d.proofRule;
     final proofOk = mygigProofOk(rule: rule, code: code.text, handOther: handOther, name: otherName.text, photo: handPhoto);
     final why = mygigHandoverProblem(d: x, rule: rule, proofOk: proofOk);
     return [
-      Text('At the drop-off${d.drops.length > 1 ? ' ${x.n}' : ''} · ${x.name}', style: t.textTheme.titleMedium),
+      Text(d.drops.length > 1 ? tr.gigDelAtDropN('${x.n}', x.name) : tr.gigDelAtDrop(x.name), style: t.textTheme.titleMedium),
       if (x.due > 0)
         Card(
           key: const ValueKey('mygig-delivery-due'),
           child: Padding(
             padding: const EdgeInsets.all(12),
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              if (x.dueFare > 0) _row(t, 'Delivery fare', x.dueFare),
-              if (x.dueWait > 0) _row(t, 'Waiting', x.dueWait),
-              if (x.dueCod > 0) _row(t, 'Cash on delivery for ${d.senderName}', x.dueCod),
-              _row(t, 'Collect from ${x.name}', x.due, bold: true),
+              if (x.dueFare > 0) _row(t, tr.gigDelFare, x.dueFare),
+              if (x.dueWait > 0) _row(t, tr.gigDelWaiting, x.dueWait),
+              if (x.dueCod > 0) _row(t, tr.gigDelCodFor(d.senderName), x.dueCod),
+              _row(t, tr.gigDelCollectFrom(x.name), x.due, bold: true),
               const SizedBox(height: 8),
               Row(children: [
                 Expanded(
                   child: BusyButton.filled(
                     key: const ValueKey('mygig-delivery-door-cash'),
                     onPressed: () async => onAction('doorCash', drop: x),
-                    child: const Text('Cash received'),
+                    child: Text(tr.gigDelCashReceived),
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -458,25 +464,25 @@ class MygigDeliveryDriverView extends StatelessWidget {
                   child: BusyButton.tonal(
                     key: const ValueKey('mygig-delivery-door-link'),
                     onPressed: () async => onAction('doorLink', drop: x),
-                    child: const Text('Pay by link'),
+                    child: Text(tr.gigDelPayByLink),
                   ),
                 ),
               ]),
               if (x.dueCod > 0)
                 Padding(
                   padding: const EdgeInsets.only(top: 6),
-                  child: Text('Cash COD comes off your GET.credit at once. If it can’t cover it, the recipient pays by link.',
+                  child: Text(tr.gigDelCodCredit,
                       style: t.textTheme.bodySmall),
                 ),
             ]),
           ),
         ),
       Text(d.waitLine(x, d.quote.waitFree), key: const ValueKey('mygig-delivery-wait-line'), style: t.textTheme.bodySmall),
-      if (x.waitOver > 0) Text('Waiting ${x.waitOver} min over the free time: ${mygigMoney(x.waitCharge)}.', style: t.textTheme.bodySmall),
+      if (x.waitOver > 0) Text(tr.gigDelWaitOver('${x.waitOver}', mygigMoney(x.waitCharge)), style: t.textTheme.bodySmall),
       if (d.waitUsedUp)
-        const MygigNote(icon: Icons.hourglass_bottom, title: 'The deposit’s waiting allowance is used up',
-            body: 'Start a return now: you’re never left waiting unpaid.', warn: true),
-      Text('Proof of delivery', style: t.textTheme.titleSmall),
+        MygigNote(icon: Icons.hourglass_bottom, title: tr.gigDelAllowanceUsed,
+            body: tr.gigDelAllowanceUsedBody, warn: true),
+      Text(tr.gigDelProof, style: t.textTheme.titleSmall),
       if (rule != 'photo')
         TextField(
           key: const ValueKey('mygig-delivery-code'),
@@ -484,15 +490,15 @@ class MygigDeliveryDriverView extends StatelessWidget {
           keyboardType: TextInputType.number,
           maxLength: 4,
           inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-          decoration: InputDecoration(labelText: 'Delivery code from ${x.name}', hintText: '4 digits', counterText: ''),
+          decoration: InputDecoration(labelText: tr.gigDelCodeFrom(x.name), hintText: tr.gigDel4Digits, counterText: ''),
         ),
       if (rule == 'codeOrPhoto')
         CheckboxListTile(
           key: const ValueKey('mygig-delivery-hand-other'),
           contentPadding: EdgeInsets.zero,
           value: handOther,
-          title: const Text('Recipient not here: hand it to someone else'),
-          subtitle: const Text('A guard, a neighbour, reception. Their name and a photo'),
+          title: Text(tr.gigDelHandOther),
+          subtitle: Text(tr.gigDelHandOtherSub),
           onChanged: (v) => onHandOther(v ?? false),
         ),
       if (rule == 'codeOrPhoto' && handOther)
@@ -500,14 +506,14 @@ class MygigDeliveryDriverView extends StatelessWidget {
           key: const ValueKey('mygig-delivery-other-name'),
           controller: otherName,
           textCapitalization: TextCapitalization.words,
-          decoration: const InputDecoration(labelText: 'Handed to (name)'),
+          decoration: InputDecoration(labelText: tr.gigDelHandedTo),
         ),
       if (rule == 'photo' || handOther)
         OutlinedButton.icon(
           key: const ValueKey('mygig-delivery-hand-photo'),
           onPressed: () => onAction('handPhoto', drop: x),
           icon: Icon(handPhoto ? Icons.check : Icons.add_a_photo_outlined),
-          label: Text(handPhoto ? 'Photo taken' : rule == 'photo' ? 'Photo of the hand-over' : 'Take a photo'),
+          label: Text(handPhoto ? tr.gigDelPhotoTaken : rule == 'photo' ? tr.gigDelHandPhoto : tr.gigDelTakePhoto),
         ),
       Align(
         alignment: Alignment.centerLeft,
@@ -516,7 +522,7 @@ class MygigDeliveryDriverView extends StatelessWidget {
           style: TextButton.styleFrom(foregroundColor: t.colorScheme.error),
           onPressed: () => onAction('notHere', drop: x),
           icon: const Icon(Icons.person_off_outlined),
-          label: const Text('Nobody here / refused'),
+          label: Text(tr.gigDelNobodyRefused),
         ),
       ),
       Align(
@@ -525,7 +531,7 @@ class MygigDeliveryDriverView extends StatelessWidget {
           key: const ValueKey('mygig-delivery-asked'),
           onPressed: () => onAction('asked', drop: x),
           icon: const Icon(Icons.keyboard_return),
-          label: Text('${x.name} wants to send it back'),
+          label: Text(tr.gigDelWantsBack(x.name)),
         ),
       ),
       if (why != null) Text(why, textAlign: TextAlign.center, style: t.textTheme.bodySmall),
@@ -533,7 +539,7 @@ class MygigDeliveryDriverView extends StatelessWidget {
         key: const ValueKey('mygig-delivery-delivered'),
         icon: const Icon(Icons.task_alt),
         onPressed: why == null ? () async => onAction('delivered', drop: x) : null,
-        child: Text(d.drops.where((y) => !y.ended).length <= 1 ? 'Delivered · finish' : 'Delivered · next drop-off'),
+        child: Text(d.drops.where((y) => !y.ended).length <= 1 ? tr.gigDelDeliveredFinish : tr.gigDelDeliveredNext),
       ),
     ];
   }
@@ -543,9 +549,9 @@ class MygigDeliveryDriverView extends StatelessWidget {
     return Row(children: [Expanded(child: Text(label, style: style)), Text(mygigMoney(v), style: style)]);
   }
 
-  Widget _return(ThemeData t, MygigDelivery d, MygigDeliveryReturn r) {
+  Widget _return(ThemeData t, AppLocalizations tr, MygigDelivery d, MygigDeliveryReturn r) {
     final x = d.drops.where((y) => y.n == r.n).firstOrNull;
-    final rec = x?.name ?? 'The recipient';
+    final rec = x?.name ?? tr.gigDelTheRecipientCap;
     final lines = mygigReturnLines(r, sender: d.senderName, recipient: rec, payName: mygigPayName(d.pay), senderInApp: d.inApp);
     return Card(
       key: ValueKey('mygig-delivery-return-${r.n}'),
@@ -554,28 +560,28 @@ class MygigDeliveryDriverView extends StatelessWidget {
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           MygigNote(
             icon: Icons.keyboard_return,
-            title: r.failed ? 'Couldn’t deliver to $rec' : '$rec is sending it back',
-            body: '${r.reason}. It goes back to ${d.senderName} at ${d.pickupName}.',
+            title: r.failed ? tr.gigDelCouldntDeliverToTitle(rec) : tr.gigDelIsSendingBack(rec),
+            body: tr.gigDelGoesBackBody(r.reason, d.senderName, d.pickupName),
             warn: r.failed,
           ),
           if (r.started) ...[
-            Text('Taking it back to ${d.senderName}', style: t.textTheme.titleSmall),
+            Text(tr.gigDelTakingBack(d.senderName), style: t.textTheme.titleSmall),
             TextField(
               key: ValueKey('mygig-delivery-return-code-${r.n}'),
               controller: returnCode,
               keyboardType: TextInputType.number,
               maxLength: 4,
               inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-              decoration: InputDecoration(labelText: 'Return code from ${d.senderName}', hintText: '4 digits', counterText: ''),
+              decoration: InputDecoration(labelText: tr.gigDelReturnCodeFrom(d.senderName), hintText: tr.gigDel4Digits, counterText: ''),
             ),
             BusyButton.filled(
               key: ValueKey('mygig-delivery-return-done-${r.n}'),
               icon: const Icon(Icons.task_alt),
               onPressed: () async => onAction('retDone', ret: r),
-              child: const Text('Back with the sender'),
+              child: Text(tr.gigDelBackWithSenderBtn),
             ),
           ] else ...[
-            Text('Every line must be done before you start. Nothing is charged later to anyone without the app.',
+            Text(tr.gigDelEveryLine,
                 style: t.textTheme.bodySmall),
             for (final (i, l) in lines.indexed)
               ListTile(
@@ -585,23 +591,22 @@ class MygigDeliveryDriverView extends StatelessWidget {
                 title: Text(l.title),
                 subtitle: Text(l.sub),
                 trailing: i == 0 && r.method == 'cash' && !r.driverCash
-                    ? TextButton(onPressed: () => onAction('retCash', ret: r), child: const Text('Cash received'))
+                    ? TextButton(onPressed: () => onAction('retCash', ret: r), child: Text(tr.gigDelCashReceived))
                     : i == 1 && !l.ok
-                    ? IconButton(tooltip: 'Take a photo', icon: const Icon(Icons.add_a_photo_outlined),
+                    ? IconButton(tooltip: tr.gigDelTakePhoto, icon: const Icon(Icons.add_a_photo_outlined),
                         onPressed: () => onAction('retPhoto', ret: r))
                     : null,
               ),
             if (r.support)
-              const MygigNote(icon: Icons.support_agent, title: 'get.ride support is deciding',
-                  body: 'The sender didn’t answer in time. Support calls you; don’t keep the parcel.', warn: true)
+              MygigNote(icon: Icons.support_agent, title: tr.gigDelSupportDeciding,
+                  body: tr.gigDelSupportDecidingBody, warn: true)
             else
-              Text('No answer from ${d.senderName} in ${d.ackMin.round()} min: get.ride support is told and decides. '
-                  'You don’t keep the parcel.', style: t.textTheme.bodySmall),
+              Text(tr.gigDelNoAnswer(d.senderName, '${d.ackMin.round()}'), style: t.textTheme.bodySmall),
             BusyButton.filled(
               key: ValueKey('mygig-delivery-return-start-${r.n}'),
               icon: const Icon(Icons.keyboard_return),
               onPressed: r.checks.all && !r.support ? () async => onAction('retStart', ret: r) : null,
-              child: const Text('Start the return'),
+              child: Text(tr.gigDelStartTheReturn),
             ),
           ],
         ]),
@@ -630,49 +635,58 @@ class _MygigSendBackScreenState extends State<MygigSendBackScreen> {
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context);
+    final tr = context.t;
     final d = widget.delivery;
     final recPays = d.retPayer == 'recipient';
+    // The reason is kept in English (the server's value); only its label is translated.
+    final reasons = {
+      'Wrong item': tr.gigDelReasonWrong,
+      'Damaged': tr.gigDelReasonDamaged,
+      'Don’t want it': tr.gigDelReasonDontWant,
+      'Other': tr.gigDelReasonOther,
+    };
     final amount = widget.drop.returnFare;
     return Scaffold(
-      appBar: AppBar(title: Text('Send it back to ${d.senderName}')),
+      appBar: AppBar(title: Text(tr.gigDelSendBackTo(d.senderName))),
       body: ListView(
         key: const ValueKey('mygig-send-back'),
         padding: const EdgeInsets.all(16),
         children: [
-          Text('Why?', style: t.textTheme.titleSmall),
+          Text(tr.gigDelWhy, style: t.textTheme.titleSmall),
           Wrap(spacing: 8, runSpacing: 8, children: [
-            for (final r in const ['Wrong item', 'Damaged', 'Don’t want it', 'Other'])
-              ChoiceChip(label: Text(r), selected: _reason == r, onSelected: (_) => setState(() => _reason = r)),
+            for (final MapEntry(key: r, value: label) in reasons.entries)
+              ChoiceChip(label: Text(label), selected: _reason == r, onSelected: (_) => setState(() => _reason = r)),
           ]),
           MygigNote(
             icon: Icons.payments_outlined,
-            title: recPays ? 'You pay the return: ${mygigMoney(amount)}' : '${d.senderName} pays the return: ${mygigMoney(amount)}',
+            title: recPays ? tr.gigDelYouPayReturn(mygigMoney(amount)) : tr.gigDelSenderPaysReturn(d.senderName, mygigMoney(amount)),
             body: recPays
-                ? 'As agreed when the parcel was sent. Paid before it leaves.'
-                : 'As agreed when the parcel was sent. ${d.senderName} confirms and pays before it leaves.',
+                ? tr.gigDelAsAgreedPaid
+                : tr.gigDelAsAgreedSender(d.senderName),
             warn: recPays,
           ),
           if (recPays) ...[
-            Text('How you pay', style: t.textTheme.titleSmall),
+            Text(tr.gigDelHowYouPay, style: t.textTheme.titleSmall),
             Wrap(spacing: 8, children: [
-              ChoiceChip(label: const Text('Pay now by link'), selected: _method == 'link', onSelected: (_) => setState(() => _method = 'link')),
+              ChoiceChip(label: Text(tr.gigDelPayNowLink), selected: _method == 'link', onSelected: (_) => setState(() => _method = 'link')),
               ChoiceChip(
                 key: const ValueKey('mygig-send-back-cash'),
-                label: const Text('Cash to the driver'),
+                label: Text(tr.gigDelCashToDriver),
                 selected: _method == 'cash',
                 onSelected: (_) => setState(() => _method = 'cash'),
               ),
             ]),
             if (_method == 'cash')
-              Text('Hand the cash to the driver. The driver confirms it in the app and you confirm it on your link, '
-                  'so there’s a record on both sides.', style: t.textTheme.bodySmall),
+              Text(tr.gigDelCashNote, style: t.textTheme.bodySmall),
           ],
           CheckboxListTile(
             key: const ValueKey('mygig-send-back-ack'),
             contentPadding: EdgeInsets.zero,
             value: _ack,
-            title: Text('I’m sending it back to ${d.senderName}'),
-            subtitle: Text('To ${d.pickupName}, in the same condition I received it${recPays ? '. I pay ${mygigMoney(amount)} before it leaves' : ''}.'),
+            title: Text(tr.gigDelImSendingBack(d.senderName)),
+            subtitle: Text(recPays
+                ? tr.gigDelSendBackSubPay(d.pickupName, mygigMoney(amount))
+                : tr.gigDelSendBackSub(d.pickupName)),
             onChanged: (v) => setState(() => _ack = v ?? false),
           ),
           const SizedBox(height: 12),
@@ -688,7 +702,7 @@ class _MygigSendBackScreenState extends State<MygigSendBackScreen> {
                     }
                   }
                 : null,
-            child: Text(recPays && _method == 'link' ? 'Send it back and pay ${mygigMoney(amount)}' : 'Send it back'),
+            child: Text(recPays && _method == 'link' ? tr.gigDelSendBackPay(mygigMoney(amount)) : tr.gigDelSendBack),
           ),
         ],
       ),

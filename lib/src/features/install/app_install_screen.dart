@@ -8,6 +8,7 @@ import 'package:qr_flutter/qr_flutter.dart';
 
 import '../../core/app_builds.dart';
 import '../../widgets/app_build_widgets.dart';
+import '../../l10n/l10n.dart';
 
 class AppInstallScreen extends ConsumerWidget {
   const AppInstallScreen({super.key, required this.platform});
@@ -23,14 +24,14 @@ class AppInstallScreen extends ConsumerWidget {
 
     if (!appBuildPlatforms.contains(platform)) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Install GET.ride')),
-        body: const Center(child: Text('There is no build for that platform.')),
+        appBar: AppBar(title: Text(context.t.installTitle)),
+        body: Center(child: Text(context.t.installNoBuild)),
       );
     }
 
     final build = ref.watch(appBuildProvider(platform));
     return Scaffold(
-      appBar: AppBar(title: Text('GET.ride for ${ios ? 'iPhone' : 'Android'}')),
+      appBar: AppBar(title: Text(context.t.installFor(ios ? 'iPhone' : 'Android'))),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
@@ -46,14 +47,14 @@ class AppInstallScreen extends ConsumerWidget {
                   error: (e, _) => Column(
                     children: [
                       Text(
-                        "Couldn't load the latest build.",
+                        context.t.installCouldNotLoad,
                         textAlign: TextAlign.center,
                         style: theme.textTheme.bodyLarge,
                       ),
                       const SizedBox(height: 8),
                       TextButton(
                         onPressed: () => ref.invalidate(appBuildProvider(platform)),
-                        child: const Text('Try again'),
+                        child: Text(context.t.installTryAgain),
                       ),
                     ],
                   ),
@@ -106,7 +107,7 @@ class AppInstallScreen extends ConsumerWidget {
                         ),
                         const SizedBox(height: 8),
                         Text(
-                          'On a computer? Scan this with the ${ios ? 'iPhone' : 'Android phone'}.',
+                          ios ? context.t.installScanIphone : context.t.installScanAndroid,
                           textAlign: TextAlign.center,
                           style: theme.textTheme.bodySmall,
                         ),
@@ -118,7 +119,7 @@ class AppInstallScreen extends ConsumerWidget {
                 const SizedBox(height: 24),
                 TextButton(
                   onPressed: () => context.go('/install/$other'),
-                  child: Text('Looking for ${other == 'ios' ? 'iPhone' : 'Android'}?'),
+                  child: Text(context.t.installLookingFor(other == 'ios' ? 'iPhone' : 'Android')),
                 ),
               ],
             ),

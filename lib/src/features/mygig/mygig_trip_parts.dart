@@ -17,6 +17,7 @@ import '../../data/geo_service.dart';
 import '../../data/models.dart';
 import '../../data/mygig_repository.dart';
 import '../../providers.dart';
+import '../../l10n/l10n.dart';
 import '../../widgets/app_notice.dart';
 import '../../widgets/busy.dart';
 import '../../widgets/common.dart';
@@ -73,13 +74,15 @@ class _MygigTripCardState extends ConsumerState<MygigTripCard> {
       id: 'mygig.no-show',
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Passenger didn’t come?'),
-        content: Text('You waited $waited min. ${fee > 0
-            ? 'The no-show fee of ${mygigMoney(fee)} is charged to ${mygigPayName(g.pay)}.'
-            : 'The ride ends with no fee: ${g.registered ? 'they pay by ${g.pay == MygigPay.cash ? 'cash' : 'link'}' : 'they aren’t registered'}, so nothing can be charged after the fact.'}'),
+        title: Text(context.t.gigTripNoShowQ),
+        content: Text('${context.t.gigTripYouWaited('$waited')} ${fee > 0
+            ? context.t.gigTripNoShowFeeCharged(mygigMoney(fee), mygigPayName(g.pay))
+            : context.t.gigTripEndsNoFee(g.registered
+                ? (g.pay == MygigPay.cash ? context.t.gigTripTheyPayCash : context.t.gigTripTheyPayLink)
+                : context.t.gigTripTheyArentRegistered)}'),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Keep waiting')),
-          FilledButton(key: const ValueKey('mygig-no-show-ok'), onPressed: () => Navigator.pop(c, true), child: const Text('End ride')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(context.t.gigTripKeepWaiting)),
+          FilledButton(key: const ValueKey('mygig-no-show-ok'), onPressed: () => Navigator.pop(c, true), child: Text(context.t.gigTripEndRide)),
         ],
       ),
     );
@@ -90,9 +93,9 @@ class _MygigTripCardState extends ConsumerState<MygigTripCard> {
       await showAppNotice(
         id: 'notice.mygig',
         context: context,
-        title: 'Ride ended: no-show',
-        message: charged > 0 ? '${mygigMoney(charged)} no-show fee charged. It goes to your GET.wallet.'
-            : 'Nothing was charged. You’re online for the next request.',
+        title: context.t.gigTripRideEndedNoShow,
+        message: charged > 0 ? context.t.gigTripNoShowCharged(mygigMoney(charged))
+            : context.t.gigTripNothingCharged,
       );
       widget.onEnded?.call();
     } catch (e) {
@@ -112,7 +115,7 @@ class _MygigTripCardState extends ConsumerState<MygigTripCard> {
   /// again by the server and sent to the passenger the same way.
   Future<void> _change({required bool addStop}) async {
     final r = widget.ride;
-    final pick = await showPlaceSearch(context, title: addStop ? 'Add a stop' : 'Change destination',
+    final pick = await showPlaceSearch(context, title: addStop ? context.t.gigTripAddAStop : context.t.gigTripChangeDestination,
         near: r.dropLat == null ? null : LatLng(r.dropLat!, r.dropLng!));
     final p = pick?.place;
     if (p == null || !mounted) return;
@@ -177,7 +180,7 @@ class _MygigTripCardState extends ConsumerState<MygigTripCard> {
           // No losses (owner's rule): paid before the trip, or collected.
           if (r.status != RideStatus.completed) MygigPayFirst(ride: r),
           if (r.status == RideStatus.arrived && !g.waitOn)
-            Text('Waiting is free on this ride.', style: t.textTheme.bodySmall),
+            Text(context.t.gigTripWaitingFree, style: t.textTheme.bodySmall),
           // 0331: reassign before pickup, hand over during the trip (as the admin allows).
           if (r.status.isOngoing) MygigReassignButton(ride: r),
           if (r.status == RideStatus.arrived && mygigNoShowReady(r, g, _now))
@@ -187,26 +190,27 @@ class _MygigTripCardState extends ConsumerState<MygigTripCard> {
                 key: const ValueKey('mygig-no-show'),
                 style: TextButton.styleFrom(foregroundColor: t.colorScheme.error),
                 icon: const Icon(Icons.person_off_outlined),
-                label: Text('Passenger didn’t come${g.canCharge && g.noShowFee > 0 ? ' · charge ${mygigMoney(g.noShowFee)}' : ' · no fee'}'),
+                label: Text('${context.t.gigTripNoShowButton} · '
+                    '${g.canCharge && g.noShowFee > 0 ? context.t.gigTripChargeAmount(mygigMoney(g.noShowFee)) : context.t.gigTripNoFee}'),
                 onPressed: () => _noShow(g),
               ),
             ),
           if (r.status == RideStatus.onTrip) ...[
             if (waitSoFar > 0)
-              Text('Waiting so far: ${mygigMoney(waitSoFar)} (the passenger sees it)',
+              Text(context.t.gigTripWaitSoFar(mygigMoney(waitSoFar)),
                   key: const ValueKey('mygig-wait-so-far'), style: t.textTheme.bodySmall),
             Wrap(spacing: 4, children: [
               TextButton.icon(
                 key: const ValueKey('mygig-change-dest'),
                 icon: const Icon(Icons.edit_location_alt_outlined),
-                label: const Text('Change destination'),
+                label: Text(context.t.gigTripChangeDestination),
                 onPressed: () => _change(addStop: false),
               ),
               if (r.stops.length < mygigMaxStops)
                 TextButton.icon(
                   key: const ValueKey('mygig-add-stop'),
                   icon: const Icon(Icons.add_location_alt_outlined),
-                  label: const Text('Add stop'),
+                  label: Text(context.t.gigTripAddStop),
                   onPressed: () => _change(addStop: true),
                 ),
               if (g.waitOn)
@@ -214,7 +218,9 @@ class _MygigTripCardState extends ConsumerState<MygigTripCard> {
                   key: const ValueKey('mygig-stop-wait'),
                   icon: Icon(waitingAtStop ? Icons.play_arrow : Icons.more_time),
                   onPressed: () => _stopWait(!waitingAtStop),
-                  child: Text(waitingAtStop ? 'Carry on (waiting ${mygigMinutesSince(g.stopWaitSince, _now)} min)' : 'Waiting at a stop'),
+                  child: Text(waitingAtStop
+                      ? context.t.gigTripCarryOn('${mygigMinutesSince(g.stopWaitSince, _now)}')
+                      : context.t.gigTripWaitingAtStop),
                 ),
             ]),
           ],
@@ -234,12 +240,11 @@ class MygigCollectCard extends ConsumerWidget {
       id: 'mygig.block',
       context: context,
       builder: (c) => AlertDialog(
-        title: Text('Block ${g.phone ?? 'this number'}?'),
-        content: const Text('You won’t be able to send a myGiG to this number. get.ride is told, and you can unblock it '
-            'in myGiG settings.'),
+        title: Text(context.t.gigTripBlockQ(g.phone ?? context.t.gigTripThisNumber)),
+        content: Text(context.t.gigTripBlockBody),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
-          FilledButton(key: const ValueKey('mygig-block-ok'), onPressed: () => Navigator.pop(c, true), child: const Text('Block')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(context.t.gigTripCancel)),
+          FilledButton(key: const ValueKey('mygig-block-ok'), onPressed: () => Navigator.pop(c, true), child: Text(context.t.gigTripBlock)),
         ],
       ),
     );
@@ -250,8 +255,8 @@ class MygigCollectCard extends ConsumerWidget {
       await showAppNotice(
         id: 'notice.mygig',
         context: context,
-        title: 'Number blocked',
-        message: 'No more myGiG rides from this number. Unblock it any time in myGiG settings.',
+        title: context.t.gigTripNumberBlocked,
+        message: context.t.gigTripNumberBlockedBody,
       );
     } catch (e) {
       if (context.mounted) showError(context, e);
@@ -271,36 +276,36 @@ class MygigCollectCard extends ConsumerWidget {
           ListTile(
             key: const ValueKey('mygig-trip-fee'),
             dense: true,
-            title: Text('Your myGiG fee (${g.tripFee.text}), from GET.credit'),
+            title: Text(context.t.gigTripYourFee(g.tripFee.text)),
             trailing: Text('−${mygigMoney(g.tripFeeAmount)}'),
           ),
         if (g.cashPaid > 0 || g.linkPaid > 0)
           ListTile(
             key: const ValueKey('mygig-paid-before'),
             dense: true,
-            title: Text(g.linkPaid > 0 ? 'Paid by link before the end' : 'Paid in cash before the end'),
+            title: Text(g.linkPaid > 0 ? context.t.gigTripPaidLinkBefore : context.t.gigTripPaidCashBefore),
             trailing: Text(mygigMoney(g.linkPaid + g.cashPaid)),
           ),
         if (g.pay == MygigPay.family)
           ListTile(
             leading: const Icon(Icons.family_restroom),
-            title: Text(paid ? 'Paid by the Family host’s GET.wallet' : 'Family pays this trip'),
-            subtitle: Text(paid ? 'Family · nothing to collect' : 'If Family can’t cover it, the passenger pays in their app.'),
+            title: Text(paid ? context.t.gigTripPaidByFamilyWallet : context.t.gigTripFamilyPays),
+            subtitle: Text(paid ? context.t.gigTripFamilyNothing : context.t.gigTripFamilyCantCover),
           ),
         if (g.pay == MygigPay.business)
-          const ListTile(
-            leading: Icon(Icons.business_center_outlined),
-            title: Text('Charged to the business account'),
-            subtitle: Text('Business account · nothing to collect'),
+          ListTile(
+            leading: const Icon(Icons.business_center_outlined),
+            title: Text(context.t.gigTripChargedBusiness),
+            subtitle: Text(context.t.gigTripBusinessNothing),
           ),
         if (g.pay == MygigPay.link && !paid) ...[
           ListTile(
             key: const ValueKey('mygig-link-waiting'),
             leading: const Icon(Icons.hourglass_top),
-            title: const Text('Waiting for the passenger to pay'),
+            title: Text(context.t.gigTripWaitingForPay),
             subtitle: Text(g.payUrl == null
-                ? 'Send the payment link: card, FPX or DuitNow.'
-                : 'Payment link sent to ${g.phone ?? 'the passenger'}: card, FPX or DuitNow.'),
+                ? context.t.gigTripSendPaymentLinkHint
+                : context.t.gigTripPaymentLinkSentTo(g.phone ?? context.t.gigTripThePassenger)),
           ),
           Wrap(alignment: WrapAlignment.center, spacing: 4, children: [
             BusyButton.text(
@@ -313,7 +318,7 @@ class MygigCollectCard extends ConsumerWidget {
                   if (context.mounted) showError(context, e);
                 }
               },
-              child: Text(g.payUrl == null ? 'Send payment link' : 'Send it again'),
+              child: Text(g.payUrl == null ? context.t.gigTripSendPaymentLink : context.t.gigTripSendItAgain),
             ),
             BusyButton.text(
               key: const ValueKey('mygig-take-cash'),
@@ -325,14 +330,14 @@ class MygigCollectCard extends ConsumerWidget {
                   if (context.mounted) showError(context, e);
                 }
               },
-              child: const Text('Didn’t pay? Take cash'),
+              child: Text(context.t.gigTripTakeCash),
             ),
           ]),
         ],
         if (g.phone != null)
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
-            child: Text(g.way == MygigWay.app ? 'Receipt sent to their app' : 'The receipt is on their trip link',
+            child: Text(g.way == MygigWay.app ? context.t.gigTripReceiptApp : context.t.gigTripReceiptLink,
                 textAlign: TextAlign.center, style: t.textTheme.bodySmall),
           ),
         if (g.phone != null)
@@ -340,7 +345,7 @@ class MygigCollectCard extends ConsumerWidget {
             key: const ValueKey('mygig-block'),
             style: TextButton.styleFrom(foregroundColor: t.colorScheme.error),
             icon: const Icon(Icons.block),
-            label: const Text('Block this number'),
+            label: Text(context.t.gigTripBlockNumber),
             onPressed: () => _block(context, ref, g),
           ),
       ]),
@@ -381,18 +386,18 @@ class MygigPayFirst extends ConsumerWidget {
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Text(
             atEnd
-                ? 'Collect ${mygigMoney(g.owed)} more before you complete (tolls, parking, waiting or a changed route)'
-                : 'The passenger pays ${mygigMoney(g.owed)} by link before the trip starts',
+                ? context.t.gigTripCollectMore(mygigMoney(g.owed))
+                : context.t.gigTripPaxPaysBefore(mygigMoney(g.owed)),
             style: t.textTheme.titleSmall?.copyWith(color: t.colorScheme.onTertiaryContainer),
           ),
-          Text(g.payUrl == null ? 'Send the payment link: card, FPX or DuitNow.' : 'Payment link sent. It updates here once paid.',
+          Text(g.payUrl == null ? context.t.gigTripSendPaymentLinkHint : context.t.gigTripPaymentLinkSent,
               style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onTertiaryContainer)),
           Wrap(spacing: 4, children: [
             BusyButton.text(
               key: const ValueKey('mygig-pay-link'),
               icon: const Icon(Icons.link),
               onPressed: () => _run(context, () => repo.sendPayLink(ride.id)),
-              child: Text(g.payUrl == null ? 'Send payment link' : 'Send it again'),
+              child: Text(g.payUrl == null ? context.t.gigTripSendPaymentLink : context.t.gigTripSendItAgain),
             ),
             BusyButton.text(
               key: const ValueKey('mygig-pay-cash'),
@@ -401,7 +406,7 @@ class MygigPayFirst extends ConsumerWidget {
                 await repo.takeCash(ride.id);
                 if (atEnd) await repo.complete(ride.id);
               }),
-              child: Text('Received ${mygigMoney(g.owed)} in cash'),
+              child: Text(context.t.gigTripReceivedCash(mygigMoney(g.owed))),
             ),
           ]),
         ]),
@@ -414,7 +419,7 @@ class MygigPayFirst extends ConsumerWidget {
           key: const ValueKey('mygig-approach-cash'),
           icon: const Icon(Icons.payments_outlined),
           onPressed: () => _run(context, () => repo.approachCash(ride.id)),
-          child: Text('Received ${mygigMoney(g.approachCashDue)} for coming to the pickup'),
+          child: Text(context.t.gigTripReceivedApproach(mygigMoney(g.approachCashDue))),
         ),
       );
     }

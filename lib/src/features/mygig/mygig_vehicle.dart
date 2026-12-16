@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../l10n/l10n.dart';
 import '../../admin/screens/meterapp/display_logic.dart'
     show mygigHotspotsMenuItemId, mygigMenuItemId, mygigScheduledMenuItemId;
 import '../../core/vehicle_assignment.dart';
@@ -46,44 +47,43 @@ Future<bool> ensureMygigOnline(BuildContext context, WidgetRef ref) async {
   await showAppNotice(
     id: 'notice.mygig',
     context: context,
-    title: 'Go online for myGiG',
-    message: 'myGiG needs you online with your active vehicle. Turn on Online on the home screen, '
-        'then tap myGiG again.',
+    title: context.t.gigSetGoOnline,
+    message: context.t.gigSetGoOnlineBody,
   );
   return false;
 }
 
 /// The modal's words for [gate]: title, message and button.
 ({String title, String message, String button}) mygigVehicleAsk(VehicleGate gate, List<AssignableVehicle> vehicles) {
-  const title = 'myGiG needs an active vehicle';
-  const lead = 'myGiG is for the vehicle you are driving, so it needs a vehicle that is active for you.';
+  final title = appText.gigSetVehicleTitle;
+  final lead = appText.gigSetVehicleLead;
   switch (gate.kind) {
     case VehicleGateKind.takeOnly:
       final v = gate.vehicle!;
       final name = v.plate.isEmpty ? v.title : v.plate;
-      return (title: title, message: '$lead Drive $name now?', button: 'Use $name');
+      return (title: title, message: '$lead ${appText.gigSetVehicleTakeQ(name)}', button: appText.gigSetVehicleUse(name));
     case VehicleGateKind.choose:
-      return (title: title, message: '$lead Pick the one you are driving.', button: 'Choose vehicle');
+      return (title: title, message: '$lead ${appText.gigSetVehiclePick}', button: appText.gigSetVehicleChoose);
     case VehicleGateKind.finish:
       final v = gate.vehicle!;
-      final name = v.plate.isEmpty ? 'Your vehicle' : v.plate;
+      final name = v.plate.isEmpty ? appText.gigSetYourVehicle : v.plate;
       return (
         title: title,
-        message: "$lead $name isn't set up yet: ${firstVehicleStep(v.vehicle).label} is still missing.",
-        button: 'Finish vehicle',
+        message: '$lead ${appText.gigSetVehicleUnfinished(name, firstVehicleStep(v.vehicle).label)}',
+        button: appText.gigSetVehicleFinish,
       );
     case VehicleGateKind.waiting:
       return (
         title: title,
-        message: '$lead None of yours can be driven yet.\n\n${vehicleGateWaitingLines(vehicles)}',
-        button: 'My vehicles',
+        message: '$lead ${appText.gigSetVehicleNone}\n\n${vehicleGateWaitingLines(vehicles)}',
+        button: appText.gigSetMyVehicles,
       );
     case VehicleGateKind.add:
     case VehicleGateKind.ready:
       return (
         title: title,
-        message: '$lead Add the vehicle you drive, or ask your fleet to assign you one.',
-        button: 'Add a vehicle',
+        message: '$lead ${appText.gigSetVehicleAddMsg}',
+        button: appText.gigSetVehicleAdd,
       );
   }
 }
@@ -116,7 +116,7 @@ Future<bool> ensureMygigVehicle(BuildContext context, WidgetRef ref, {VoidCallba
       title: Text(ask.title),
       content: Text(ask.message),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Not now')),
+        TextButton(onPressed: () => Navigator.pop(c, false), child: Text(c.t.gigSetNotNow)),
         FilledButton(
           key: const ValueKey('mygig-vehicle-needed-go'),
           style: FilledButton.styleFrom(minimumSize: const Size(0, 44)),

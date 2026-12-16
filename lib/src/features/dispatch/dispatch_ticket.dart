@@ -10,27 +10,29 @@ import '../../core/dispatch.dart';
 import '../../core/ride_share.dart';
 import '../../widgets/app_notice.dart';
 import '../../widgets/page_style_host.dart';
+import '../../l10n/l10n.dart';
 
 /// The ticket as plain text (copied, or read out to the customer).
 String dispatchTicketText(DispatchOrder o) {
+  final l = appText;
   final total = o.customerTotal;
   return [
     'GET.ride · ${o.standName}',
-    'Ticket ${o.ticketNo}: ${o.routeLine}',
-    if (o.pickupAt != null) 'Pickup: ${formatPickupAt(o.pickupAt!)}',
+    l.dispTicketLine(o.ticketNo, o.routeLine),
+    if (o.pickupAt != null) l.dispPickupAt(formatPickupAt(o.pickupAt!)),
     [?o.service, o.fareText, o.payment.label].join(' · '),
     if (total != null && (o.feeAmount ?? 0) > 0 && o.feePayer == FeePayer.customer)
-      'To pay: RM ${total.toStringAsFixed(2)} (fare and stand fee)',
+      l.dispToPay(total.toStringAsFixed(2)),
     if (o.paidByLink)
-      'Paid by card / e-wallet'
+      l.dispPaidByCard
     else if (o.payLink && o.payUrl != null && !o.cancelled)
-      'Pay by card / e-wallet: ${o.payUrl}',
-    if (o.tripCode != null) 'Trip code: ${o.tripCode} (give it to the driver)',
+      l.dispPayByCardAt(o.payUrl!),
+    if (o.tripCode != null) l.dispTripCodeLine(o.tripCode!),
     if (o.hasDriver || o.status == 'completed')
       ...o.driverLines
     else if (!o.cancelled)
-      'Finding your driver… Please wait at the stand.',
-    if (o.shareToken != null) 'Track: ${rideShareUrl(o.shareToken!)}',
+      l.dispFindingDriver,
+    if (o.shareToken != null) l.dispTrack(rideShareUrl(o.shareToken!)),
   ].join('\n');
 }
 
@@ -51,7 +53,7 @@ class DispatchTicketDialog extends StatelessWidget {
     final muted = t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant);
     final total = o.customerTotal;
     return AlertDialog(
-      title: const Text("Customer's ticket"),
+      title: Text(context.t.dispCustomersTicket),
       content: SizedBox(
         width: 360,
         child: SingleChildScrollView(
@@ -75,26 +77,26 @@ class DispatchTicketDialog extends StatelessWidget {
                       key: const ValueKey('ticket-no'),
                       style: t.textTheme.headlineSmall?.copyWith(fontFamily: 'monospace', fontWeight: FontWeight.w700),
                     ),
-                    Text(o.bookedVia != null ? o.routeLine : 'to ${o.dropName}'),
+                    Text(o.bookedVia != null ? o.routeLine : context.t.dispTo(o.dropName)),
                     if (o.pickupAt != null)
                       Text(
-                        'Pickup: ${formatPickupAt(o.pickupAt!)}',
+                        context.t.dispPickupAt(formatPickupAt(o.pickupAt!)),
                         key: const ValueKey('ticket-pickup-at'),
                         style: t.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w700),
                       ),
                     Text([?o.service, o.fareText, o.payment.label].join(' · '), style: muted),
                     if (total != null && (o.feeAmount ?? 0) > 0 && o.feePayer == FeePayer.customer)
-                      Text('To pay: RM ${total.toStringAsFixed(2)} (fare and stand fee)'),
+                      Text(context.t.dispToPay(total.toStringAsFixed(2))),
                     if (o.paidByLink)
-                      Text('Paid by card / e-wallet', key: const ValueKey('ticket-paid'))
+                      Text(context.t.dispPaidByCard, key: const ValueKey('ticket-paid'))
                     else if (o.payLink && o.payUrl != null && !o.cancelled) ...[
                       const SizedBox(height: 6),
-                      Text('Pay by card / e-wallet', style: muted),
+                      Text(context.t.dispPayByCard, style: muted),
                       SelectableText(o.payUrl!, key: const ValueKey('ticket-pay-url')),
                     ],
                     if (o.tripCode != null) ...[
                       const SizedBox(height: 6),
-                      Text('Trip code', style: muted),
+                      Text(context.t.dispTripCode, style: muted),
                       Text(o.tripCode!, style: t.textTheme.titleLarge?.copyWith(letterSpacing: 4)),
                     ],
                     const SizedBox(height: 6),
@@ -106,14 +108,14 @@ class DispatchTicketDialog extends StatelessWidget {
                           style: i == 0 ? t.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w700) : null,
                         )
                     else if (!o.cancelled)
-                      Text('Finding your driver… Please wait at the stand.', style: muted),
-                    if (o.shareToken != null) Text('Track: ${rideShareUrl(o.shareToken!)}', style: muted),
+                      Text(context.t.dispFindingDriver, style: muted),
+                    if (o.shareToken != null) Text(context.t.dispTrack(rideShareUrl(o.shareToken!)), style: muted),
                   ],
                 ),
               ),
               if (o.events.isNotEmpty) ...[
                 const SizedBox(height: 12),
-                Text('Action log', style: t.textTheme.titleSmall),
+                Text(context.t.dispActionLog, style: t.textTheme.titleSmall),
                 for (final e in o.events)
                   Padding(
                     padding: const EdgeInsets.only(top: 2),
@@ -134,13 +136,13 @@ class DispatchTicketDialog extends StatelessWidget {
             unawaited(showAppNotice(
               id: 'notice.dispatch-ticket',
               context: context,
-              message: 'Ticket copied',
+              message: context.t.dispTicketCopied,
               kind: NoticeKind.success,
             ));
           },
-          child: const Text('Copy'),
+          child: Text(context.t.dispCopy),
         ),
-        FilledButton(onPressed: () => Navigator.pop(context), child: const Text('Done')),
+        FilledButton(onPressed: () => Navigator.pop(context), child: Text(context.t.dispDone)),
       ],
     );
   }

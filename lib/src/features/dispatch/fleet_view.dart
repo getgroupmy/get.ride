@@ -13,6 +13,7 @@ import '../../widgets/page_style_host.dart';
 import '../../widgets/search_select.dart';
 import '../partner/vehicle_screens.dart' show VehicleOnboardingScreen;
 import 'dispatch_console.dart' show dispatchErrorText;
+import '../../l10n/l10n.dart';
 
 final fleetProvider = FutureProvider.autoDispose.family<Map<String, dynamic>, String>(
   (ref, id) => ref.watch(dispatchRepositoryProvider).fleet(id),
@@ -28,6 +29,14 @@ String vehicleApprovalLabel(Map<String, dynamic> v) {
   if (s == 'rejected' || s == 'blocked') return 'Rejected';
   return v['documents_ok'] == true ? 'Pending review' : 'Documents to add';
 }
+
+/// The approval word on screen, in the user's language.
+String _approvalText(BuildContext context, String label) => switch (label) {
+  'Approved' => context.t.dispApproved,
+  'Rejected' => context.t.dispRejected,
+  'Pending review' => context.t.dispPendingReview,
+  _ => context.t.dispDocumentsToAdd,
+};
 
 /// An assignment's approval.
 String assignmentLabel(Object? approval) => switch (approval) {
@@ -118,14 +127,14 @@ class _FleetViewState extends ConsumerState<FleetView> {
       ),
     );
 
-    final driversCard = card('${widget.fleets.firstWhere((f) => f.id == _id).name} · drivers', [
+    final driversCard = card(context.t.dispFleetDrivers(widget.fleets.firstWhere((f) => f.id == _id).name), [
       if (fleet.isLoading && fleet.value == null) const LinearProgressIndicator(),
       if (fleet.hasError && fleet.value == null)
         Text(dispatchErrorText(fleet.error!), style: TextStyle(color: t.colorScheme.error)),
-      if (fleet.hasValue && members.isEmpty) Text('No drivers yet.', style: muted),
+      if (fleet.hasValue && members.isEmpty) Text(context.t.dispNoDriversYet, style: muted),
       ListSearchFilter(
         count: members.length,
-        hint: 'Search drivers',
+        hint: context.t.dispSearchDrivers,
         fieldKey: const ValueKey('fleet-driver-search'),
         builder: (_, q) => Column(
           mainAxisSize: MainAxisSize.min,
@@ -138,8 +147,8 @@ class _FleetViewState extends ConsumerState<FleetView> {
                   title: Text([d['name'], d['plate']].whereType<String>().join(' · ')),
                   subtitle: Text([d['service'], DriverState.parse(d['state']).label].whereType<String>().join(' · ')),
                   trailing: TextButton(
-                    onPressed: () => _run(() => repo.removeMember(_id, '${d['driver_id']}'), 'Removed'),
-                    child: const Text('Remove'),
+                    onPressed: () => _run(() => repo.removeMember(_id, '${d['driver_id']}'), context.t.dispRemoved),
+                    child: Text(context.t.dispRemove),
                   ),
                 ),
           ],
@@ -152,9 +161,9 @@ class _FleetViewState extends ConsumerState<FleetView> {
             child: TextField(
               key: const ValueKey('fleet-add'),
               controller: _add,
-              decoration: const InputDecoration(
-                labelText: 'Add a driver by phone or plate',
-                hintText: 'e.g. WRR 1180',
+              decoration: InputDecoration(
+                labelText: context.t.dispAddDriverByPhonePlate,
+                hintText: context.t.dispPlateExample,
                 border: OutlineInputBorder(),
                 isDense: true,
               ),
@@ -170,18 +179,18 @@ class _FleetViewState extends ConsumerState<FleetView> {
               _run(() async {
                 await repo.fleetAdd(_id, q);
                 _add.clear();
-              }, 'Driver added');
+              }, context.t.dispDriverAdded);
             },
-            child: const Text('Add'),
+            child: Text(context.t.dispAdd),
           ),
         ],
       ),
     ]);
 
     final vehicleRows = vehicles.value ?? const <Map<String, dynamic>>[];
-    final vehiclesCard = card('Vehicles', [
+    final vehiclesCard = card(context.t.dispVehicles, [
       if (vehicles.isLoading && vehicles.value == null) const LinearProgressIndicator(),
-      if (vehicles.hasValue && vehicleRows.isEmpty) Text('No vehicles yet.', style: muted),
+      if (vehicles.hasValue && vehicleRows.isEmpty) Text(context.t.dispNoVehiclesYet, style: muted),
       for (final v in vehicleRows)
         _VehicleRow(
           vehicle: v,
@@ -197,26 +206,24 @@ class _FleetViewState extends ConsumerState<FleetView> {
         key: const ValueKey('fleet-add-vehicle'),
         onPressed: _addVehicle,
         icon: const Icon(Icons.add),
-        label: const Text('Add vehicle'),
+        label: Text(context.t.dispAddVehicle),
       ),
       const SizedBox(height: 6),
       Text(
-        "Add the plate, make and model, then upload the vehicle's documents — the same steps as a driver adding a "
-        "vehicle. New vehicles and every driver–vehicle assignment go to the admin's usual approval. Until approved, "
-        "the vehicle can't be driven.",
+        context.t.dispFleetVehicleHelp,
         style: muted,
       ),
     ]);
 
-    final askingCard = card('Asking to join', [
-      if (asking.isEmpty) Text('Nobody waiting.', style: muted),
+    final askingCard = card(context.t.dispAskingToJoin, [
+      if (asking.isEmpty) Text(context.t.dispNobodyWaiting, style: muted),
       for (final d in asking)
         ListTile(
           key: ValueKey('fleet-ask-${d['driver_id']}'),
           contentPadding: EdgeInsets.zero,
-          title: Text('${d['name'] ?? 'Driver'}'),
+          title: Text('${d['name'] ?? context.t.dispDriver}'),
           subtitle: Text(
-            [?dispatchCarLine(d['vehicle'] as String?, d['plate'] as String?), 'Asked from the driver app'].join('\n'),
+            [?dispatchCarLine(d['vehicle'] as String?, d['plate'] as String?), context.t.dispAskedFromDriverApp].join('\n'),
           ),
           trailing: Wrap(
             spacing: 4,
@@ -224,12 +231,12 @@ class _FleetViewState extends ConsumerState<FleetView> {
               FilledButton(
                 key: ValueKey('fleet-approve-${d['driver_id']}'),
                 style: FilledButton.styleFrom(minimumSize: const Size(0, 40)),
-                onPressed: () => _run(() => repo.decide(_id, '${d['driver_id']}', 'approved'), 'Approved'),
-                child: const Text('Approve'),
+                onPressed: () => _run(() => repo.decide(_id, '${d['driver_id']}', 'approved'), context.t.dispApproved),
+                child: Text(context.t.dispApprove),
               ),
               OutlinedButton(
-                onPressed: () => _run(() => repo.decide(_id, '${d['driver_id']}', 'rejected'), 'Rejected'),
-                child: const Text('Reject'),
+                onPressed: () => _run(() => repo.decide(_id, '${d['driver_id']}', 'rejected'), context.t.dispRejected),
+                child: Text(context.t.dispReject),
               ),
             ],
           ),
@@ -238,8 +245,12 @@ class _FleetViewState extends ConsumerState<FleetView> {
         Padding(
           padding: const EdgeInsets.only(top: 8),
           child: Text(
-            'Fleet stand orders today: ${today['orders']} · done ${today['done']} · cancelled ${today['cancelled']} · '
-            'fares RM ${((today['fares'] as num?) ?? 0).toStringAsFixed(2)}',
+            context.t.dispFleetToday(
+              '${today['orders']}',
+              '${today['done']}',
+              '${today['cancelled']}',
+              ((today['fares'] as num?) ?? 0).toStringAsFixed(2),
+            ),
             key: const ValueKey('fleet-today'),
             style: muted,
           ),
@@ -256,7 +267,7 @@ class _FleetViewState extends ConsumerState<FleetView> {
               SearchableDropdownFormField<String>(
                 initialValue: _id,
                 isExpanded: true,
-                decoration: const InputDecoration(labelText: 'Fleet', border: OutlineInputBorder(), isDense: true),
+                decoration: InputDecoration(labelText: context.t.dispFleet, border: OutlineInputBorder(), isDense: true),
                 items: [for (final f in widget.fleets) DropdownMenuItem(value: f.id, child: Text(f.name))],
                 onChanged: (v) => setState(() => _id = v ?? _id),
               ),
@@ -332,7 +343,7 @@ class _VehicleRow extends StatelessWidget {
                 ),
               ),
               Text(
-                status,
+                _approvalText(context, status),
                 style: t.textTheme.labelMedium?.copyWith(
                   color: ink(ok ? Colors.green.shade700 : (bad ? t.colorScheme.error : t.colorScheme.tertiary)),
                 ),
@@ -348,18 +359,18 @@ class _VehicleRow extends StatelessWidget {
                   key: ValueKey('fleet-vehicle-driver-${vehicle['id']}'),
                   initialValue: current?['driver_id'] as String?,
                   isExpanded: true,
-                  decoration: const InputDecoration(labelText: 'Driver', border: OutlineInputBorder(), isDense: true),
+                  decoration: InputDecoration(labelText: context.t.dispDriver, border: OutlineInputBorder(), isDense: true),
                   items: [
-                    const DropdownMenuItem<String>(value: '', child: Text('None')),
+                    DropdownMenuItem<String>(value: '', child: Text(context.t.dispNone)),
                     for (final m in members)
-                      DropdownMenuItem(value: '${m['driver_id']}', child: Text('${m['name'] ?? 'Driver'}')),
+                      DropdownMenuItem(value: '${m['driver_id']}', child: Text('${m['name'] ?? context.t.dispDriver}')),
                   ],
                   onChanged: (v) => onDriver(v == null || v.isEmpty ? null : v),
                 ),
               ),
               if (current != null) ...[
                 const SizedBox(width: 8),
-                Text(assignmentLabel(current['approval']), style: muted),
+                Text(_approvalText(context, assignmentLabel(current['approval'])), style: muted),
               ],
             ],
           ),

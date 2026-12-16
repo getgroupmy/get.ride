@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../l10n/l10n.dart';
 import '../../core/mygig.dart';
 import '../../core/mygig_delivery.dart';
 import '../../data/mygig_repository.dart';
@@ -48,8 +49,8 @@ Future<void> openMygig(BuildContext context, WidgetRef ref, {double? lat, double
     await showAppNotice(
       id: 'notice.mygig',
       context: context,
-      title: 'myGiG isn’t offered here',
-      message: c.message ?? 'myGiG isn’t offered for your Partner Service type here.',
+      title: context.t.gigSetNotOfferedTitle,
+      message: c.message ?? context.t.gigSetNotOfferedBody,
     );
     return;
   }
@@ -84,9 +85,9 @@ Future<void> showMygigSheet(BuildContext context, MygigConfig c, {MygigDeliveryC
             padding: const EdgeInsets.fromLTRB(24, 0, 24, 4),
             child: Text('myGiG', style: Theme.of(sheet).textTheme.titleLarge),
           ),
-          const Padding(
-            padding: EdgeInsets.fromLTRB(24, 0, 24, 4),
-            child: Text('A passenger stopped you. Do they have the get.ride app with them?'),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(24, 0, 24, 4),
+            child: Text(sheet.t.gigSetSheetIntro),
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
@@ -100,8 +101,8 @@ Future<void> showMygigSheet(BuildContext context, MygigConfig c, {MygigDeliveryC
             ListTile(
               key: const ValueKey('mygig-sheet-qr'),
               leading: const Icon(Icons.qr_code_2),
-              title: const Text('Yes, show my booking QR'),
-              subtitle: const Text('They scan it and book you in their app'),
+              title: Text(sheet.t.gigSetSheetQr),
+              subtitle: Text(sheet.t.gigSetSheetQrSub),
               trailing: const Icon(Icons.chevron_right),
               onTap: () {
                 final router = GoRouter.of(sheet);
@@ -112,8 +113,8 @@ Future<void> showMygigSheet(BuildContext context, MygigConfig c, {MygigDeliveryC
           ListTile(
             key: const ValueKey('mygig-sheet-enter'),
             leading: const Icon(Icons.edit_location_alt_outlined),
-            title: const Text('No, I\'ll enter the trip'),
-            subtitle: const Text('Set the trip and send them the fare'),
+            title: Text(sheet.t.gigSetSheetEnter),
+            subtitle: Text(sheet.t.gigSetSheetEnterSub),
             trailing: const Icon(Icons.chevron_right),
             onTap: () {
               final router = GoRouter.of(sheet);
@@ -126,8 +127,8 @@ Future<void> showMygigSheet(BuildContext context, MygigConfig c, {MygigDeliveryC
             ListTile(
               key: const ValueKey('mygig-sheet-delivery'),
               leading: const Icon(Icons.local_shipping_outlined),
-              title: const Text('A delivery'),
-              subtitle: const Text('Take a parcel to one or more people'),
+              title: Text(sheet.t.gigSetSheetDelivery),
+              subtitle: Text(sheet.t.gigSetSheetDeliverySub),
               trailing: const Icon(Icons.chevron_right),
               onTap: () {
                 final router = GoRouter.of(sheet);
@@ -138,8 +139,8 @@ Future<void> showMygigSheet(BuildContext context, MygigConfig c, {MygigDeliveryC
             ListTile(
               key: const ValueKey('mygig-sheet-delivery-settings'),
               leading: const Icon(Icons.tune),
-              title: const Text('Delivery settings'),
-              subtitle: const Text('Your rates, what you carry, waiting, returns'),
+              title: Text(sheet.t.gigSetSheetDeliverySettings),
+              subtitle: Text(sheet.t.gigSetSheetDeliverySettingsSub),
               trailing: const Icon(Icons.chevron_right),
               onTap: () {
                 final router = GoRouter.of(sheet);
@@ -151,8 +152,8 @@ Future<void> showMygigSheet(BuildContext context, MygigConfig c, {MygigDeliveryC
           ListTile(
             key: const ValueKey('mygig-sheet-settings'),
             leading: const Icon(Icons.tune),
-            title: const Text('myGiG settings'),
-            subtitle: const Text('Fare, luggage, busy times, waiting, no-show'),
+            title: Text(sheet.t.gigSetTitle),
+            subtitle: Text(sheet.t.gigSetSheetSettingsSub),
             trailing: const Icon(Icons.chevron_right),
             onTap: () {
               final router = GoRouter.of(sheet);
@@ -177,9 +178,11 @@ class MygigTodayLine extends ConsumerWidget {
     if (c == null || !c.offered) return const SizedBox.shrink();
     final t = Theme.of(context);
     final extra = c.offForDriver
-        ? ' · Off for you'
+        ? context.t.gigSetTodayOff
         : c.fee.isPeriod
-            ? (c.pass != null ? ' · Pass until ${formatDayDate(c.pass!.endsAt).replaceAll(RegExp(r' \d{4}$'), '')}' : ' · No pass')
+            ? (c.pass != null
+                ? context.t.gigSetTodayPass(formatDayDate(c.pass!.endsAt).replaceAll(RegExp(r' \d{4}$'), ''))
+                : context.t.gigSetTodayNoPass)
             : '';
     final bad = c.atLimit || c.offForDriver;
     return ListTile(
@@ -218,10 +221,12 @@ class _MygigPassScreenState extends ConsumerState<MygigPassScreen> {
         id: 'notice.mygig',
         context: context,
         kind: NoticeKind.success,
-        title: 'myGiG pass ready',
-        message: '${mygigMoney(c.fee.amount)} paid. Take myGiG rides until '
-            '${pass == null ? 'the end of the period' : formatDayDate(pass.endsAt)}'
-            '${c.fee.mode == MygigFeeMode.day ? ', 11:59 pm' : ''}.',
+        title: context.t.gigSetPassReady,
+        message: context.t.gigSetPassPaid(
+          mygigMoney(c.fee.amount),
+          pass == null ? context.t.gigSetPassPeriodEnd : formatDayDate(pass.endsAt),
+          c.fee.mode == MygigFeeMode.day ? context.t.gigSetPassMidnight : '',
+        ),
       );
       if (!mounted) return;
       final fresh = await ref.read(mygigRepositoryProvider).config();
@@ -238,7 +243,7 @@ class _MygigPassScreenState extends ConsumerState<MygigPassScreen> {
     final async = ref.watch(mygigConfigProvider(mygigAt(null, null)));
     final t = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('myGiG pass')),
+      appBar: AppBar(title: Text(context.t.gigSetPassTitle)),
       body: AsyncView(
         value: async,
         onRetry: () => ref.invalidate(mygigConfigProvider),
@@ -247,15 +252,14 @@ class _MygigPassScreenState extends ConsumerState<MygigPassScreen> {
           children: [
             Icon(Icons.verified_user_outlined, size: 56, color: t.colorScheme.primary),
             const SizedBox(height: 12),
-            Text('To take myGiG rides you need a pass.', textAlign: TextAlign.center, style: t.textTheme.bodyLarge),
+            Text(context.t.gigSetPassNeed, textAlign: TextAlign.center, style: t.textTheme.bodyLarge),
             const SizedBox(height: 12),
             Text(mygigMoney(c.fee.amount), key: const ValueKey('mygig-pass-amount'),
                 textAlign: TextAlign.center, style: t.textTheme.displaySmall),
-            Text('for ${mygigPassLength(c.fee.mode)}', textAlign: TextAlign.center, style: t.textTheme.titleMedium),
+            Text(context.t.gigSetPassFor(mygigPassLength(c.fee.mode)), textAlign: TextAlign.center, style: t.textTheme.titleMedium),
             const SizedBox(height: 8),
             Text(
-              'As many myGiG rides as you like until it ends. Daily limit and other rules still apply.'
-              '${c.fee.own ? ' This is a rate get.ride set for you.' : ''}',
+              '${context.t.gigSetPassBody}${c.fee.own ? context.t.gigSetPassOwnRate : ''}',
               textAlign: TextAlign.center,
               style: t.textTheme.bodySmall,
             ),
@@ -273,7 +277,7 @@ class _MygigPassScreenState extends ConsumerState<MygigPassScreen> {
               key: const ValueKey('mygig-pass-buy'),
               icon: const Icon(Icons.check),
               onPressed: c.fee.isPeriod ? () => _buy(c) : null,
-              child: Text('Get pass · ${mygigMoney(c.fee.amount)}'),
+              child: Text(context.t.gigSetPassGet(mygigMoney(c.fee.amount))),
             ),
           ],
         ),

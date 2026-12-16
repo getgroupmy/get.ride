@@ -13,6 +13,7 @@ import '../../core/document_ai.dart';
 import '../../core/secure_screen.dart';
 import '../../data/approver_inbox_repository.dart';
 import '../../data/document_ai_repository.dart';
+import '../../l10n/l10n.dart';
 import '../../widgets/app_notice.dart';
 import '../../widgets/common.dart';
 import '../../widgets/date_boxes.dart';
@@ -43,18 +44,18 @@ class ApproverInboxScreen extends ConsumerWidget {
         _ => Icons.description_outlined,
       };
 
-  static String sourceLabel(String source) => switch (source) {
-        'partner' => 'Partner registration',
-        'vehicle' => 'Vehicle document',
-        'identity' => 'User ID',
-        _ => 'Document',
+  static String sourceLabel(BuildContext context, String source) => switch (source) {
+        'partner' => context.t.apprSourcePartner,
+        'vehicle' => context.t.apprSourceVehicle,
+        'identity' => context.t.apprSourceIdentity,
+        _ => context.t.apprSourceDocument,
       };
 
   /// "Owner · Vehicle document · ABC 1234" — the plate is added for vehicle
   /// documents so the approver can see which car the document belongs to.
-  static String ownerLine(ApproverDoc d) => [
+  static String ownerLine(BuildContext context, ApproverDoc d) => [
         d.ownerName,
-        sourceLabel(d.source),
+        sourceLabel(context, d.source),
         if (d.source == 'vehicle' && d.plate != null) d.plate!,
       ].join(' · ');
 
@@ -69,23 +70,23 @@ class ApproverInboxScreen extends ConsumerWidget {
         initialIndex: initialTab == 'permits' ? 3 : 0,
         child: Scaffold(
           appBar: AppBar(
-            title: const Text('Approvals'),
+            title: Text(context.t.apprApprovalsTitle),
             actions: [
               // Flagged as possibly edited (0486): the evidence, for the people covered.
               IconButton(
                 key: const ValueKey('approvals-authenticity'),
-                tooltip: 'Document authenticity',
+                tooltip: context.t.apprDocAuthenticity,
                 icon: const Icon(Icons.gpp_maybe_outlined),
                 onPressed: () => context.push('/approvals/authenticity'),
               ),
             ],
-            bottom: const TabBar(
+            bottom: TabBar(
               isScrollable: true,
               tabs: [
-                Tab(key: ValueKey('approvals-tab-review'), text: 'To review'),
-                Tab(key: ValueKey('approvals-tab-liveness'), text: 'Liveness'),
-                Tab(key: ValueKey('approvals-tab-pending'), text: 'Pending Upload'),
-                Tab(key: ValueKey('approvals-tab-permits'), text: 'Permits'),
+                Tab(key: const ValueKey('approvals-tab-review'), text: context.t.apprTabToReview),
+                Tab(key: const ValueKey('approvals-tab-liveness'), text: context.t.apprTabLiveness),
+                Tab(key: const ValueKey('approvals-tab-pending'), text: context.t.apprTabPendingUpload),
+                Tab(key: const ValueKey('approvals-tab-permits'), text: context.t.apprTabPermits),
               ],
             ),
           ),
@@ -166,13 +167,13 @@ class _ReviewTabState extends ConsumerState<_ReviewTab> {
             child: EmptyState(
               icon: liveness ? Icons.face_retouching_natural_outlined : Icons.fact_check_outlined,
               title: liveness
-                  ? 'No live selfies to verify'
+                  ? context.t.apprNoLiveSelfies
                   : _kind == null
-                      ? 'Nothing to review'
-                      : 'No ${_kindLabel(_kind!).toLowerCase()} documents to review',
+                      ? context.t.apprNothingToReview
+                      : context.t.apprNoKindDocsToReview(_kindLabel(_kind!).toLowerCase()),
               message: liveness
-                  ? 'Live selfies people have submitted for verification appear here, within the scope your admin set.'
-                  : 'Documents waiting for your review appear here, within the scope your admin set.',
+                  ? context.t.apprNoLiveSelfiesBody
+                  : context.t.apprNothingToReviewBody,
             ),
           );
         } else {
@@ -190,7 +191,9 @@ class _ReviewTabState extends ConsumerState<_ReviewTab> {
                     ),
                     title: Text(d.docLabel, maxLines: 2, overflow: TextOverflow.ellipsis),
                     subtitle: Text(
-                      mine ? '${ApproverInboxScreen.ownerLine(d)} · Your own' : ApproverInboxScreen.ownerLine(d),
+                      mine
+                          ? context.t.apprOwnerLineYourOwn(ApproverInboxScreen.ownerLine(context, d))
+                          : ApproverInboxScreen.ownerLine(context, d),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -208,7 +211,7 @@ class _ReviewTabState extends ConsumerState<_ReviewTab> {
                   key: const ValueKey('approver-own-header'),
                   padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
                   child: Text(
-                    'Your own · another approver reviews these',
+                    context.t.apprOwnHeader,
                     style: Theme.of(context).textTheme.labelLarge?.copyWith(color: cs.onSurfaceVariant),
                   ),
                 ),
@@ -241,15 +244,14 @@ class _ReviewTabState extends ConsumerState<_ReviewTab> {
   static Future<void> _explainOwn(BuildContext context) => showAppNotice(
         id: 'notice.approver-own',
         context: context,
-        title: 'Your own document',
-        message: 'You can\u2019t review your own documents. Another approver or an admin reviews this one, '
-            'and you\u2019ll be told when it is approved or rejected.',
+        title: context.t.apprOwnDocTitle,
+        message: context.t.apprOwnDocBody,
       );
 
-  static String _kindLabel(String kind) => switch (kind) {
-        'user' => 'User',
-        'partner' => 'Partner',
-        _ => 'Vehicle',
+  String _kindLabel(String kind) => switch (kind) {
+        'user' => context.t.apprKindUser,
+        'partner' => context.t.apprKindPartner,
+        _ => context.t.apprKindVehicle,
       };
 
   Widget _chips(int all, int users, int partners, int vehicles) {
@@ -257,7 +259,7 @@ class _ReviewTabState extends ConsumerState<_ReviewTab> {
           padding: const EdgeInsets.only(right: 8),
           child: ChoiceChip(
             key: ValueKey('review-kind-${kind ?? 'all'}'),
-            label: Text('$label · $n'),
+            label: Text(context.t.apprChipCount(label, '$n')),
             selected: _kind == kind,
             onSelected: (_) => setState(() => _kind = kind),
           ),
@@ -269,10 +271,10 @@ class _ReviewTabState extends ConsumerState<_ReviewTab> {
         child: SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: Row(children: [
-            chip(null, 'All', all),
-            chip('user', 'User', users),
-            chip('partner', 'Partner', partners),
-            chip('vehicle', 'Vehicle', vehicles),
+            chip(null, context.t.apprKindAll, all),
+            chip('user', context.t.apprKindUser, users),
+            chip('partner', context.t.apprKindPartner, partners),
+            chip('vehicle', context.t.apprKindVehicle, vehicles),
           ]),
         ),
       ),
@@ -326,11 +328,10 @@ class _PendingUploadTabState extends ConsumerState<_PendingUploadTab> {
         if (items.isEmpty) {
           return refreshableEmpty(
             onRefresh: () async => ref.invalidate(approverPendingUploadsProvider),
-            child: const EmptyState(
+            child: EmptyState(
               icon: Icons.cloud_upload_outlined,
-              title: 'Nothing pending upload',
-              message: 'Required documents your people still need to upload appear here, within '
-                  'the scope your admin set. You can nudge each one from this list.',
+              title: context.t.apprNothingPendingUpload,
+              message: context.t.apprNothingPendingUploadBody,
             ),
           );
         }
@@ -368,9 +369,9 @@ class _PendingUploadTabState extends ConsumerState<_PendingUploadTab> {
         child: SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: Row(children: [
-            chip('pending-kind-all', 'Everyone', _kind == null, null),
-            chip('pending-kind-partner', 'Partners', _kind == 'partner', 'partner'),
-            chip('pending-kind-user', 'Users', _kind == 'user', 'user'),
+            chip('pending-kind-all', context.t.apprEveryone, _kind == null, null),
+            chip('pending-kind-partner', context.t.apprPartners, _kind == 'partner', 'partner'),
+            chip('pending-kind-user', context.t.apprUsers, _kind == 'user', 'user'),
           ]),
         ),
       ),
@@ -405,8 +406,8 @@ class _PendingUploadTabState extends ConsumerState<_PendingUploadTab> {
             padding: const EdgeInsets.fromLTRB(16, 40, 16, 16),
             child: Text(
               _kind == 'user'
-                  ? 'No users have a document pending upload.'
-                  : 'No partners have a document pending upload.',
+                  ? context.t.apprNoUsersPendingUpload
+                  : context.t.apprNoPartnersPendingUpload,
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                   color: Theme.of(context).colorScheme.onSurfaceVariant),
@@ -455,7 +456,7 @@ class _PendingSectionHeader extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 6),
       child: Row(
         children: [
-          Text(label.toUpperCase(),
+          Text((label == _kPuUsersHeader ? context.t.apprPuUsersHeader : context.t.apprPuPartnersHeader).toUpperCase(),
               style: t.textTheme.labelMedium?.copyWith(
                   color: cs.onSurfaceVariant, fontWeight: FontWeight.w700, letterSpacing: 0.4)),
           const SizedBox(width: 8),
@@ -506,9 +507,8 @@ class _PendingUploadRowState extends ConsumerState<_PendingUploadRow> {
       unawaited(showAppNotice(
         id: 'notice.approver-doc-request', context: context,
         message: stat.reachable
-            ? 'Upload reminder sent to ${item.memberName}.'
-            : "${item.memberName} has no device to notify yet — they haven't installed the app "
-                'or turned on notifications. The request is logged.',
+            ? context.t.apprUploadReminderSent(item.memberName)
+            : context.t.apprNoDeviceToNotifyYet(item.memberName),
         kind: stat.reachable ? NoticeKind.success : NoticeKind.info));
     } catch (e) {
       if (!mounted) return;
@@ -516,8 +516,8 @@ class _PendingUploadRowState extends ConsumerState<_PendingUploadRow> {
       unawaited(showAppNotice(
         id: 'notice.approver-doc-request', context: context,
         message: m.contains('not_allowed') || m.contains('not_authorized')
-            ? "You can't request uploads for this member."
-            : (m.contains('out_of_scope') ? "This member isn't in your scope." : "Couldn't send the request. Try again."),
+            ? context.t.apprCantRequestUploads
+            : (m.contains('out_of_scope') ? context.t.apprMemberNotInScope : context.t.apprCouldNotSendRequest),
         kind: NoticeKind.error));
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -587,7 +587,7 @@ class _PendingUploadRowState extends ConsumerState<_PendingUploadRow> {
                       child: Row(mainAxisSize: MainAxisSize.min, children: [
                         Icon(Icons.notifications_off_outlined, size: 13, color: cs.onSurfaceVariant),
                         const SizedBox(width: 4),
-                        Text('No device to notify',
+                        Text(context.t.apprNoDeviceToNotify,
                             style: text.labelSmall?.copyWith(color: cs.onSurfaceVariant)),
                       ]),
                     ),
@@ -596,7 +596,9 @@ class _PendingUploadRowState extends ConsumerState<_PendingUploadRow> {
                   Padding(
                     padding: const EdgeInsets.only(top: 3),
                     child: Text(
-                      'Requested $_count×${_lastSentAt != null ? ' · last ${_fmtDateTime(_lastSentAt!)}' : ''}',
+                      _lastSentAt != null
+                          ? context.t.apprRequestedCountLast('$_count', _fmtDateTime(_lastSentAt!))
+                          : context.t.apprRequestedCount('$_count'),
                       key: ValueKey('pending-upload-count-$_rowId'),
                       style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant),
                     ),
@@ -612,7 +614,7 @@ class _PendingUploadRowState extends ConsumerState<_PendingUploadRow> {
             icon: _busy
                 ? const SizedBox(width: 15, height: 15, child: CircularProgressIndicator(strokeWidth: 2))
                 : const Icon(Icons.notifications_active_outlined, size: 16),
-            label: Text(_count > 0 ? 'Notify again' : 'Notify'),
+            label: Text(_count > 0 ? context.t.apprNotifyAgain : context.t.apprNotify),
           ),
         ],
       ),
@@ -687,9 +689,8 @@ class _DocumentViewerState extends ConsumerState<ApproverDocumentViewer> {
         id: 'notice.approver',
         context: context,
         message: decided
-            ? 'This document was already decided, approved automatically or by another approver. '
-                'Its status is shown here and the list is refreshed.'
-            : "Couldn't save. Try again.",
+            ? context.t.apprAlreadyDecided
+            : context.t.apprCouldNotSave,
         kind: decided ? NoticeKind.info : NoticeKind.error,
       ));
     }
@@ -705,12 +706,12 @@ class _DocumentViewerState extends ConsumerState<ApproverDocumentViewer> {
 
   Future<void> _review(String action, {String? note}) => _run(
         () => ref.read(approverInboxRepositoryProvider).review(widget.doc, action, note: note),
-        action == 'approve' ? 'Approved.' : 'Rejected.',
+        action == 'approve' ? context.t.apprApprovedDone : context.t.apprRejectedDone,
       );
 
   Future<void> _delete(bool hard, {String? note}) => _run(
         () => ref.read(approverInboxRepositoryProvider).remove(widget.doc, note: note),
-        hard ? 'Deleted.' : 'Sent back for re-upload.',
+        hard ? context.t.apprDeletedDone : context.t.apprSentBackDone,
       );
 
   Future<void> _saveFields() async {
@@ -722,7 +723,7 @@ class _DocumentViewerState extends ConsumerState<ApproverDocumentViewer> {
             startDate: doc.requiresStart ? _start.text.trim() : null,
             expiryDate: doc.requiresExpiry ? _expiry.text.trim() : null,
           ),
-      'Details saved.',
+      context.t.apprDetailsSaved,
     );
   }
 
@@ -768,7 +769,7 @@ class _DocumentViewerState extends ConsumerState<ApproverDocumentViewer> {
       setState(() => _busy = false);
       unawaited(showAppNotice(
         id: 'notice.approver', context: context,
-        message: 'Updated ${r.field} to what the document reads.', kind: NoticeKind.success));
+        message: context.t.apprUpdatedFieldToRead(r.field), kind: NoticeKind.success));
     } catch (e) {
       if (!mounted) return;
       setState(() => _busy = false);
@@ -776,8 +777,8 @@ class _DocumentViewerState extends ConsumerState<ApproverDocumentViewer> {
       unawaited(showAppNotice(
         id: 'notice.approver', context: context,
         message: m.contains('APPROVER_EXPIRED')
-            ? "The document reads an expiry in the past — it can't be applied."
-            : "Couldn't apply that. Try again.",
+            ? context.t.apprExpiryInPast
+            : context.t.apprCouldNotApply,
         kind: NoticeKind.error));
     }
   }
@@ -841,8 +842,8 @@ class _DocumentViewerState extends ConsumerState<ApproverDocumentViewer> {
         id: 'notice.approver',
         context: context,
         message: fill.filled.isEmpty
-            ? "The document was read but nothing matched. Check the fields and type them if needed."
-            : 'Read from the document. Check the fields before saving.',
+            ? context.t.apprReadNothingMatched
+            : context.t.apprReadFromDocument,
         kind: fill.filled.isEmpty ? NoticeKind.info : NoticeKind.success,
       ));
     } catch (_) {
@@ -851,7 +852,7 @@ class _DocumentViewerState extends ConsumerState<ApproverDocumentViewer> {
       unawaited(showAppNotice(
         id: 'notice.approver',
         context: context,
-        message: "Couldn't read the document. Type the details instead.",
+        message: context.t.apprCouldNotReadDocument,
         kind: NoticeKind.error,
       ));
     }
@@ -884,17 +885,19 @@ class _DocumentViewerState extends ConsumerState<ApproverDocumentViewer> {
       setState(() => _busy = false);
       final captured = fresh == null ? null : capturedDoc(fresh, today: DateTime.now());
       final read = fresh == null
-          ? 'Sent to be read again. It can take a minute: open Captured details to see the new reading.'
+          ? context.t.apprSentToBeReadAgainOpen
           : captured == null
-              ? 'Read again.'
-              : 'Read again by ${captured.engine ?? 'the server'}: ${captured.summary}.';
+              ? context.t.apprReadAgainShort
+              : captured.engine == null
+                  ? context.t.apprReadAgainByServer(captured.summary)
+                  : context.t.apprReadAgainBy(captured.engine!, captured.summary);
       unawaited(showAppNotice(
         id: 'notice.approver',
         context: context,
         message: nowStatus == 'Approved'
-            ? '$read It matches, so it was approved automatically.'
+            ? context.t.apprReadApprovedAuto(read)
             : nowStatus != null && nowStatus != 'Pending Review'
-                ? '$read It is now $nowStatus.'
+                ? context.t.apprReadNowStatus(read, nowStatus)
                 : read,
         kind: fresh == null ? NoticeKind.info : NoticeKind.success,
       ));
@@ -905,7 +908,7 @@ class _DocumentViewerState extends ConsumerState<ApproverDocumentViewer> {
       unawaited(showAppNotice(
         id: 'notice.approver',
         context: context,
-        message: hint != null && hint.isNotEmpty ? hint : "Couldn't ask for it to be read again. Try again.",
+        message: hint != null && hint.isNotEmpty ? hint : context.t.apprCouldNotAskReread,
         kind: NoticeKind.error,
       ));
     }
@@ -939,7 +942,7 @@ class _DocumentViewerState extends ConsumerState<ApproverDocumentViewer> {
       unawaited(showAppNotice(
         id: 'notice.approver',
         context: context,
-        message: hint != null && hint.isNotEmpty ? hint : "Couldn't ask for it to be read again. Try again.",
+        message: hint != null && hint.isNotEmpty ? hint : context.t.apprCouldNotAskReread,
         kind: NoticeKind.error,
       ));
     }
@@ -954,7 +957,7 @@ class _DocumentViewerState extends ConsumerState<ApproverDocumentViewer> {
             bytes: picked.bytes,
             contentType: picked.contentType,
           ),
-      'Image replaced.',
+      context.t.apprImageReplaced,
     );
   }
 
@@ -990,7 +993,7 @@ class _DocumentViewerState extends ConsumerState<ApproverDocumentViewer> {
                       children: [
                         Text(doc.docLabel, style: Theme.of(context).textTheme.titleMedium),
                         const SizedBox(height: 2),
-                        Text(ApproverInboxScreen.ownerLine(doc),
+                        Text(ApproverInboxScreen.ownerLine(context, doc),
                             style: Theme.of(context).textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
                       ],
                     ),
@@ -1011,7 +1014,7 @@ class _DocumentViewerState extends ConsumerState<ApproverDocumentViewer> {
                   if (urls.isEmpty)
                     Padding(
                       padding: const EdgeInsets.all(28),
-                      child: Text('No image was uploaded for this document.',
+                      child: Text(context.t.apprNoImageUploaded,
                           textAlign: TextAlign.center, style: TextStyle(color: cs.onSurfaceVariant)),
                     ),
                   for (final url in urls)
@@ -1037,7 +1040,7 @@ class _DocumentViewerState extends ConsumerState<ApproverDocumentViewer> {
                               });
                               return Padding(
                                 padding: const EdgeInsets.all(32),
-                                child: Text("Couldn't load this image.",
+                                child: Text(context.t.apprCouldNotLoadImage,
                                     textAlign: TextAlign.center, style: TextStyle(color: cs.onSurfaceVariant)),
                               );
                             },
@@ -1117,7 +1120,7 @@ class _DocumentViewerState extends ConsumerState<ApproverDocumentViewer> {
     // Read-from-document vs stored. A differing row that maps to an editable
     // captured field gets a "Fix" button that writes the read value into it.
     if (detail.read.isNotEmpty) {
-      sections.add(header('READ FROM DOCUMENT VS STORED'));
+      sections.add(header(context.t.apprHeaderReadVsStored));
       for (final r in detail.read) {
         final canFix = !r.match && !r.notOnDocument && r.read != null && (_editableFor(r)?.required ?? false);
         sections.add(Padding(
@@ -1133,7 +1136,7 @@ class _DocumentViewerState extends ConsumerState<ApproverDocumentViewer> {
                     Text(r.read ?? '—', style: text.bodyMedium),
                     // The stored value only matters when it differs from the read.
                     if (!r.match && !r.notOnDocument)
-                      Text('stored: ${r.stored ?? '—'}',
+                      Text(context.t.apprStoredValue(r.stored ?? '—'),
                           style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
                   ],
                 ),
@@ -1143,10 +1146,10 @@ class _DocumentViewerState extends ConsumerState<ApproverDocumentViewer> {
                 Row(mainAxisSize: MainAxisSize.min, children: [
                   Icon(Icons.check, size: 15, color: Colors.green.shade700),
                   const SizedBox(width: 2),
-                  Text('match', style: text.labelMedium?.copyWith(color: Colors.green.shade800, fontWeight: FontWeight.w600)),
+                  Text(context.t.apprMatch, style: text.labelMedium?.copyWith(color: Colors.green.shade800, fontWeight: FontWeight.w600)),
                 ])
               else if (r.notOnDocument)
-                Text('not on this document',
+                Text(context.t.apprNotOnThisDocumentLower,
                     key: const ValueKey('doc-read-not-on-document'),
                     style: text.labelMedium?.copyWith(color: cs.onSurfaceVariant))
               else if (canFix)
@@ -1158,10 +1161,10 @@ class _DocumentViewerState extends ConsumerState<ApproverDocumentViewer> {
                     minimumSize: const Size(0, 32),
                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   ),
-                  child: const Text('Fix'),
+                  child: Text(context.t.apprFix),
                 )
               else
-                Text('differs', style: text.labelMedium?.copyWith(color: cs.error, fontWeight: FontWeight.w600)),
+                Text(context.t.apprDiffers, style: text.labelMedium?.copyWith(color: cs.error, fontWeight: FontWeight.w600)),
             ],
           ),
         ));
@@ -1171,13 +1174,14 @@ class _DocumentViewerState extends ConsumerState<ApproverDocumentViewer> {
     // AI verification.
     final ai = detail.ai;
     if (ai != null) {
-      sections.add(header('AI VERIFICATION'));
+      sections.add(header(context.t.apprHeaderAiVerification));
       final chips = <Widget>[
-        if (ai.genuine != null) chip(ai.genuine! ? 'Genuine' : 'Not genuine', good: ai.genuine!),
+        if (ai.genuine != null) chip(ai.genuine! ? context.t.apprGenuine : context.t.apprNotGenuine, good: ai.genuine!),
         if (ai.matches != null && (ai.detectedTitle ?? '').isNotEmpty)
-          chip('${ai.matches! ? 'Matches' : 'Does not match'} "${ai.detectedTitle}"', good: ai.matches!),
-        if ((ai.confidence ?? '').isNotEmpty) chip('Confidence ${ai.confidence}', neutral: true),
-        if ((ai.country ?? '').isNotEmpty) chip('Country ${ai.country}', neutral: true),
+          chip(ai.matches! ? context.t.apprMatchesTitle('${ai.detectedTitle}') : context.t.apprDoesNotMatchTitle('${ai.detectedTitle}'),
+              good: ai.matches!),
+        if ((ai.confidence ?? '').isNotEmpty) chip(context.t.apprConfidence('${ai.confidence}'), neutral: true),
+        if ((ai.country ?? '').isNotEmpty) chip(context.t.apprCountry('${ai.country}'), neutral: true),
       ];
       if (chips.isNotEmpty) sections.add(Wrap(spacing: 8, runSpacing: 8, children: chips));
     }
@@ -1185,12 +1189,13 @@ class _DocumentViewerState extends ConsumerState<ApproverDocumentViewer> {
     // Face check.
     final face = detail.face;
     if (face != null) {
-      sections.add(header('FACE CHECK'));
+      sections.add(header(context.t.apprHeaderFaceCheck));
       final scoreTxt = face.score == null ? '' : ' · ${face.score!.toStringAsFixed(2)}';
       sections.add(Align(
         alignment: Alignment.centerLeft,
         child: chip(
-          (face.ok == true ? 'Portrait matches selfie' : (face.reason ?? face.label ?? 'Face check')) + scoreTxt,
+          (face.ok == true ? context.t.apprPortraitMatchesSelfie : (face.reason ?? face.label ?? context.t.apprFaceCheck)) +
+              scoreTxt,
           good: face.ok == true,
           neutral: face.ok != true,
         ),
@@ -1220,13 +1225,13 @@ class _DocumentViewerState extends ConsumerState<ApproverDocumentViewer> {
       'Rejected' => cs.error,
       _ => null,
     };
-    hrow('Status', detail.status, valueColor: statusColor);
-    hrow('Reviewer notes', detail.reviewerNotes);
-    hrow('Changed by', detail.changedBy);
-    hrow('Uploaded', _fmtDay(detail.uploadedAt));
-    hrow('Reviewed', _fmtDay(detail.reviewedAt));
+    hrow(context.t.apprStatus, detail.status, valueColor: statusColor);
+    hrow(context.t.apprReviewerNotes, detail.reviewerNotes);
+    hrow(context.t.apprChangedBy, detail.changedBy);
+    hrow(context.t.apprUploaded, _fmtDay(detail.uploadedAt));
+    hrow(context.t.apprReviewed, _fmtDay(detail.reviewedAt));
     if (rows.isNotEmpty) {
-      sections.add(header('STATUS & HISTORY'));
+      sections.add(header(context.t.apprHeaderStatusHistory));
       sections.addAll(rows);
     }
 
@@ -1261,7 +1266,7 @@ class _DocumentViewerState extends ConsumerState<ApproverDocumentViewer> {
             ),
             Expanded(
               child: Text(
-                shown.isEmpty ? 'Not provided' : shown,
+                shown.isEmpty ? context.t.apprNotProvided : shown,
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       color: shown.isEmpty ? cs.error : null,
                       fontStyle: shown.isEmpty ? FontStyle.italic : null,
@@ -1278,15 +1283,15 @@ class _DocumentViewerState extends ConsumerState<ApproverDocumentViewer> {
       ));
     }
 
-    if (doc.requiresNumber) row('Document number', doc.documentNumber);
+    if (doc.requiresNumber) row(context.t.apprDocumentNumber, doc.documentNumber);
     if (doc.requiresStart) {
       row(doc.startDateLabel, doc.startDate == null ? null : formatStoredDateForUser(doc.startDate));
     }
     if (doc.requiresExpiry) {
       final d = DateTime.tryParse(doc.expiryDate ?? '');
       final past = d != null && d.isBefore(DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day));
-      row('Expiry date', doc.expiryDate == null ? null : formatStoredDateForUser(doc.expiryDate),
-          warn: past ? 'Expired' : null);
+      row(context.t.apprExpiryDate, doc.expiryDate == null ? null : formatStoredDateForUser(doc.expiryDate),
+          warn: past ? context.t.apprExpired : null);
     }
 
     return Container(
@@ -1306,7 +1311,7 @@ class _DocumentViewerState extends ConsumerState<ApproverDocumentViewer> {
     if (!canApprove && !canDelete && !canUpload) {
       return Padding(
         padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
-        child: Text('You can view these documents; your admin has not granted a review action.',
+        child: Text(context.t.apprViewOnly,
             style: Theme.of(context).textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
       );
     }
@@ -1325,9 +1330,9 @@ class _DocumentViewerState extends ConsumerState<ApproverDocumentViewer> {
               minLines: 2,
               maxLines: 4,
               textInputAction: TextInputAction.newline,
-              decoration: const InputDecoration(
-                labelText: 'Reason',
-                hintText: 'Tell the owner why, so they can fix it',
+              decoration: InputDecoration(
+                labelText: context.t.apprReason,
+                hintText: context.t.apprRejectReasonHint,
                 border: OutlineInputBorder(),
               ),
               onChanged: (_) => setState(() {}),
@@ -1338,12 +1343,12 @@ class _DocumentViewerState extends ConsumerState<ApproverDocumentViewer> {
               spacing: 12,
               overflowSpacing: 8,
               children: [
-                TextButton(onPressed: _busy ? null : () => setState(() => _mode = _ViewerMode.none), child: const Text('Back')),
+                TextButton(onPressed: _busy ? null : () => setState(() => _mode = _ViewerMode.none), child: Text(context.t.apprBack)),
                 FilledButton(
                   key: const ValueKey('approver-reject-confirm'),
                   style: FilledButton.styleFrom(backgroundColor: cs.error, foregroundColor: cs.onError),
                   onPressed: (_busy || reason.isEmpty) ? null : () => _review('reject', note: reason),
-                  child: _spinnerOr('Reject'),
+                  child: _spinnerOr(context.t.apprReject),
                 ),
               ],
             ),
@@ -1361,8 +1366,8 @@ class _DocumentViewerState extends ConsumerState<ApproverDocumentViewer> {
           children: [
             Text(
               deleteHard
-                  ? 'Permanently delete this document? This cannot be undone.'
-                  : 'Remove this upload and ask the owner to send a new one?',
+                  ? context.t.apprDeleteConfirm
+                  : context.t.apprSendBackConfirm,
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             const SizedBox(height: 10),
@@ -1373,7 +1378,7 @@ class _DocumentViewerState extends ConsumerState<ApproverDocumentViewer> {
               minLines: 1,
               maxLines: 3,
               decoration: InputDecoration(
-                labelText: deleteHard ? 'Note (optional)' : 'Reason for the owner (optional)',
+                labelText: deleteHard ? context.t.apprNoteOptional : context.t.apprReasonForOwnerOptional,
                 border: const OutlineInputBorder(),
               ),
             ),
@@ -1383,12 +1388,12 @@ class _DocumentViewerState extends ConsumerState<ApproverDocumentViewer> {
               spacing: 12,
               overflowSpacing: 8,
               children: [
-                TextButton(onPressed: _busy ? null : () => setState(() => _mode = _ViewerMode.none), child: const Text('Back')),
+                TextButton(onPressed: _busy ? null : () => setState(() => _mode = _ViewerMode.none), child: Text(context.t.apprBack)),
                 FilledButton(
                   key: const ValueKey('approver-delete-confirm'),
                   style: FilledButton.styleFrom(backgroundColor: cs.error, foregroundColor: cs.onError),
                   onPressed: _busy ? null : () => _delete(deleteHard, note: note.isEmpty ? null : note),
-                  child: _spinnerOr(deleteHard ? 'Delete' : 'Send back'),
+                  child: _spinnerOr(deleteHard ? context.t.apprDelete : context.t.apprSendBack),
                 ),
               ],
             ),
@@ -1408,7 +1413,7 @@ class _DocumentViewerState extends ConsumerState<ApproverDocumentViewer> {
               key: const ValueKey('approver-edit-rescan'),
               onPressed: _busy ? null : _rescan,
               icon: const Icon(Icons.document_scanner_outlined, size: 18),
-              label: const Text('Rescan to capture'),
+              label: Text(context.t.apprRescanToCapture),
             ),
             const SizedBox(height: 12),
             if (doc.requiresNumber) ...[
@@ -1417,7 +1422,7 @@ class _DocumentViewerState extends ConsumerState<ApproverDocumentViewer> {
                 controller: _number,
                 enabled: !_busy,
                 textCapitalization: TextCapitalization.characters,
-                decoration: const InputDecoration(labelText: 'Document number', border: OutlineInputBorder()),
+                decoration: InputDecoration(labelText: context.t.apprDocumentNumber, border: const OutlineInputBorder()),
               ),
               const SizedBox(height: 10),
             ],
@@ -1434,13 +1439,13 @@ class _DocumentViewerState extends ConsumerState<ApproverDocumentViewer> {
             if (doc.requiresExpiry) ...[
               DateBoxesField(
                 key: const ValueKey('approver-edit-expiry'),
-                label: 'Expiry date',
+                label: context.t.apprExpiryDate,
                 controller: _expiry,
                 isRequired: true,
                 enabled: !_busy,
                 // An expired document can't be accepted — the server refuses it too.
                 firstDate: DateTime.now(),
-                beforeFirstText: 'That date is in the past. Use the renewed document.',
+                beforeFirstText: context.t.apprDateInPast,
               ),
               const SizedBox(height: 10),
             ],
@@ -1449,11 +1454,11 @@ class _DocumentViewerState extends ConsumerState<ApproverDocumentViewer> {
               spacing: 12,
               overflowSpacing: 8,
               children: [
-                TextButton(onPressed: _busy ? null : () => setState(() => _mode = _ViewerMode.none), child: const Text('Back')),
+                TextButton(onPressed: _busy ? null : () => setState(() => _mode = _ViewerMode.none), child: Text(context.t.apprBack)),
                 FilledButton(
                   key: const ValueKey('approver-edit-save'),
                   onPressed: _busy ? null : _saveFields,
-                  child: _spinnerOr('Save'),
+                  child: _spinnerOr(context.t.apprSave),
                 ),
               ],
             ),
@@ -1484,11 +1489,11 @@ class _DocumentViewerState extends ConsumerState<ApproverDocumentViewer> {
               // Can't verify what can't be seen: a document whose image failed
               // to load can't be approved — only rejected, sent back or replaced.
               onPressed: (_busy || imageUnviewable) ? null : () => _review('approve'),
-              child: _spinnerOr('Approve'),
+              child: _spinnerOr(context.t.apprApprove),
             ),
           if (canApprove && pending && imageUnviewable) ...[
             const SizedBox(height: 6),
-            Text("The image didn't load, so this can't be approved. Send it back or replace it.",
+            Text(context.t.apprImageDidNotLoad,
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
           ],
@@ -1503,7 +1508,7 @@ class _DocumentViewerState extends ConsumerState<ApproverDocumentViewer> {
                   key: const ValueKey('approver-reject'),
                   style: OutlinedButton.styleFrom(foregroundColor: cs.error, side: BorderSide(color: cs.error)),
                   onPressed: _busy ? null : () => setState(() => _mode = _ViewerMode.reject),
-                  child: const Text('Reject'),
+                  child: Text(context.t.apprReject),
                 ),
               if (widget.doc.source == 'partner' || widget.doc.source == 'vehicle')
                 OutlinedButton.icon(
@@ -1512,7 +1517,7 @@ class _DocumentViewerState extends ConsumerState<ApproverDocumentViewer> {
                       ? null
                       : () => openApproverDocumentReading(context, widget.doc, onChanged: widget.onChanged),
                   icon: const Icon(Icons.fact_check_outlined, size: 18),
-                  label: const Text('Captured details'),
+                  label: Text(context.t.apprCapturedDetails),
                 ),
               if ((canApprove || canUpload) &&
                   (widget.doc.source == 'partner' || widget.doc.source == 'vehicle') &&
@@ -1521,7 +1526,7 @@ class _DocumentViewerState extends ConsumerState<ApproverDocumentViewer> {
                   key: const ValueKey('approver-reread'),
                   onPressed: _busy ? null : _reread,
                   icon: const Icon(Icons.refresh, size: 18),
-                  label: const Text('Re-read'),
+                  label: Text(context.t.apprReread),
                 ),
               if ((canApprove || canUpload) &&
                   widget.doc.source == 'identity' &&
@@ -1532,21 +1537,21 @@ class _DocumentViewerState extends ConsumerState<ApproverDocumentViewer> {
                   key: const ValueKey('approver-id-reread'),
                   onPressed: _busy ? null : _rereadId,
                   icon: const Icon(Icons.refresh, size: 18),
-                  label: const Text('Re-read'),
+                  label: Text(context.t.apprReread),
                 ),
               if (canUpload && widget.doc.hasCapturedFields && pending)
                 OutlinedButton.icon(
                   key: const ValueKey('approver-edit-fields'),
                   onPressed: _busy ? null : () => setState(() => _mode = _ViewerMode.edit),
                   icon: const Icon(Icons.edit_outlined, size: 18),
-                  label: const Text('Edit details'),
+                  label: Text(context.t.apprEditDetails),
                 ),
               if (canUpload)
                 OutlinedButton.icon(
                   key: const ValueKey('approver-replace'),
                   onPressed: _busy ? null : _replace,
                   icon: const Icon(Icons.upload_outlined, size: 18),
-                  label: const Text('Replace image'),
+                  label: Text(context.t.apprReplaceImage),
                 ),
               if (canDelete)
                 OutlinedButton.icon(
@@ -1554,7 +1559,7 @@ class _DocumentViewerState extends ConsumerState<ApproverDocumentViewer> {
                   style: OutlinedButton.styleFrom(foregroundColor: cs.error, side: BorderSide(color: cs.error)),
                   onPressed: _busy ? null : () => setState(() => _mode = _ViewerMode.delete),
                   icon: const Icon(Icons.delete_outline, size: 18),
-                  label: Text(deleteHard ? 'Delete' : 'Send back'),
+                  label: Text(deleteHard ? context.t.apprDelete : context.t.apprSendBack),
                 ),
             ],
           ),

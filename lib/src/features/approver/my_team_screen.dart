@@ -19,6 +19,7 @@ import '../../core/permits.dart' show PermitItem, PermitStatus;
 import '../../widgets/date_boxes.dart' show DateBoxesField;
 import '../../core/secure_screen.dart';
 import '../../data/approver_inbox_repository.dart';
+import '../../l10n/l10n.dart';
 import '../../data/permits_repository.dart' show PermitBoardItem;
 import '../../data/document_ai_repository.dart' show documentAiRepositoryProvider;
 import '../../data/partner_doc_check.dart' show partnerTypeEntriesProvider;
@@ -36,16 +37,16 @@ import 'approver_inbox_screen.dart' show ApproverInboxScreen, openApproverDocume
 
 /// Maps an approver_add_credit error to a message for the approver; null when
 /// not recognised (a generic message is shown).
-String? _creditErrorText(Object e) {
+String? _creditErrorText(BuildContext context, Object e) {
   final m = e is PostgrestException ? e.message : e.toString();
   bool has(String c) => m.contains(c);
-  if (has('wrong_pin')) return 'That PIN is not right. Try again.';
-  if (has('insufficient_balance')) return "Your GET.wallet doesn't have enough for that.";
-  if (has('invalid_amount')) return 'Enter an amount between RM1 and RM10,000.';
-  if (has('not_allowed')) return "You're not allowed to add credit.";
-  if (has('out_of_scope') || has('invalid_member')) return "This member isn't in your scope.";
-  if (has('PIN_LOCKED')) return 'Too many wrong PINs. Try again later.';
-  if (has('RATE_LIMITED')) return 'Too many attempts. Try again in a moment.';
+  if (has('wrong_pin')) return context.t.apprCreditWrongPin;
+  if (has('insufficient_balance')) return context.t.apprCreditInsufficient;
+  if (has('invalid_amount')) return context.t.apprCreditInvalidAmount;
+  if (has('not_allowed')) return context.t.apprCreditNotAllowed;
+  if (has('out_of_scope') || has('invalid_member')) return context.t.apprMemberNotInScope;
+  if (has('PIN_LOCKED')) return context.t.apprCreditPinLocked;
+  if (has('RATE_LIMITED')) return context.t.apprCreditRateLimited;
   return null;
 }
 
@@ -243,7 +244,7 @@ class _MyTeamScreenState extends ConsumerState<MyTeamScreen> {
     // screenshots and recordings, like the inbox.
     return SecureScreen(
       child: Scaffold(
-        appBar: AppBar(title: const Text('My Team')),
+        appBar: AppBar(title: Text(context.t.apprMyTeamTitle)),
         body: OfflineStrip.over(Column(
           children: [
             Padding(
@@ -256,7 +257,7 @@ class _MyTeamScreenState extends ConsumerState<MyTeamScreen> {
                   onChanged: _onSearchChanged,
                   textInputAction: TextInputAction.search,
                   decoration: InputDecoration(
-                    hintText: _isVehicles ? 'Search plate, make, model or owner' : 'Search name, phone, plate or ID',
+                    hintText: _isVehicles ? context.t.apprSearchVehiclesHint : context.t.apprSearchPeopleHint,
                     prefixIcon: const Icon(Icons.search),
                     suffixIcon: _searchCtrl.text.isEmpty
                         ? null
@@ -303,9 +304,9 @@ class _MyTeamScreenState extends ConsumerState<MyTeamScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             chips([
-              _chip('team-mode-partners', 'All Partners', _mode == _TeamMode.partners,
+              _chip('team-mode-partners', context.t.apprAllPartners, _mode == _TeamMode.partners,
                   () => _setFilters(mode: _TeamMode.partners)),
-              _chip('team-mode-vehicles', 'All Vehicles', _mode == _TeamMode.vehicles,
+              _chip('team-mode-vehicles', context.t.apprAllVehicles, _mode == _TeamMode.vehicles,
                   () => _setFilters(mode: _TeamMode.vehicles)),
             ]),
             const SizedBox(height: 6),
@@ -313,33 +314,33 @@ class _MyTeamScreenState extends ConsumerState<MyTeamScreen> {
             // partners/drivers, or just plain users who never applied.
             if (!_isVehicles) ...[
               chips([
-                _chip('team-kind-all', 'Everyone', _kind == null, () => _setFilters(kind: null)),
-                _chip('team-kind-partner', 'Partners', _kind == 'partner', () => _setFilters(kind: 'partner')),
-                _chip('team-kind-user', 'Users', _kind == 'user', () => _setFilters(kind: 'user')),
+                _chip('team-kind-all', context.t.apprEveryone, _kind == null, () => _setFilters(kind: null)),
+                _chip('team-kind-partner', context.t.apprPartners, _kind == 'partner', () => _setFilters(kind: 'partner')),
+                _chip('team-kind-user', context.t.apprUsers, _kind == 'user', () => _setFilters(kind: 'user')),
               ]),
               const SizedBox(height: 6),
             ],
             chips([
-              _chip('team-status-all', 'All', _status == null, () => _setFilters(status: null)),
-              _chip('team-status-approved', 'Approved', _status == 'approved', () => _setFilters(status: 'approved')),
-              _chip('team-status-unapproved', 'Unapproved', _status == 'unapproved',
+              _chip('team-status-all', context.t.apprKindAll, _status == null, () => _setFilters(status: null)),
+              _chip('team-status-approved', context.t.apprStatusApproved, _status == 'approved', () => _setFilters(status: 'approved')),
+              _chip('team-status-unapproved', context.t.apprStatusUnapproved, _status == 'unapproved',
                   () => _setFilters(status: 'unapproved')),
             ]),
             const SizedBox(height: 6),
             if (_isVehicles)
               chips([
-                _chip('team-usage-all', 'Any usage', _usage == null, () => _setFilters(usage: null)),
-                _chip('team-usage-unassigned', 'Un-assigned', _usage == 'unassigned',
+                _chip('team-usage-all', context.t.apprAnyUsage, _usage == null, () => _setFilters(usage: null)),
+                _chip('team-usage-unassigned', context.t.apprUnassigned, _usage == 'unassigned',
                     () => _setFilters(usage: 'unassigned')),
-                _chip('team-usage-online', 'In use · online', _usage == 'online', () => _setFilters(usage: 'online')),
-                _chip('team-usage-offline', 'In use · offline', _usage == 'offline',
+                _chip('team-usage-online', context.t.apprInUseOnline, _usage == 'online', () => _setFilters(usage: 'online')),
+                _chip('team-usage-offline', context.t.apprInUseOffline, _usage == 'offline',
                     () => _setFilters(usage: 'offline')),
               ])
             else
               chips([
-                _chip('team-presence-all', 'Any presence', _presence == null, () => _setFilters(presence: null)),
-                _chip('team-presence-online', 'Online', _presence == 'online', () => _setFilters(presence: 'online')),
-                _chip('team-presence-offline', 'Offline', _presence == 'offline',
+                _chip('team-presence-all', context.t.apprAnyPresence, _presence == null, () => _setFilters(presence: null)),
+                _chip('team-presence-online', context.t.apprOnline, _presence == 'online', () => _setFilters(presence: 'online')),
+                _chip('team-presence-offline', context.t.apprOffline, _presence == 'offline',
                     () => _setFilters(presence: 'offline')),
               ]),
           ],
@@ -359,10 +360,10 @@ class _MyTeamScreenState extends ConsumerState<MyTeamScreen> {
     if (_error != null && _count == 0) {
       return EmptyState(
         icon: Icons.cloud_off,
-        title: 'Something went wrong',
+        title: context.t.apprSomethingWentWrong,
         message: errorText(_error!),
         details: errorDetails(_error!),
-        action: TextButton(onPressed: _reload, child: const Text('Retry')),
+        action: TextButton(onPressed: _reload, child: Text(context.t.apprRetry)),
       );
     }
     if (!_firstLoadDone && _count == 0) {
@@ -372,12 +373,14 @@ class _MyTeamScreenState extends ConsumerState<MyTeamScreen> {
       final filtered = _query.isNotEmpty || _status != null || _presence != null || _usage != null;
       return EmptyState(
         icon: _isVehicles ? Icons.directions_car_outlined : Icons.groups_outlined,
-        title: filtered ? 'No matches' : (_isVehicles ? 'No vehicles yet' : 'No one in your team yet'),
+        title: filtered
+            ? context.t.apprNoMatches
+            : (_isVehicles ? context.t.apprNoVehiclesYet : context.t.apprNoOneInTeamYet),
         message: filtered
-            ? 'No ${_isVehicles ? 'vehicles' : 'one'} in your scope matches these filters.'
+            ? (_isVehicles ? context.t.apprNoVehiclesMatchFilters : context.t.apprNoOneMatchesFilters)
             : (_isVehicles
-                ? "Vehicles owned by people in your scope appear here."
-                : 'People within the scope your admin set appear here.'),
+                ? context.t.apprNoVehiclesYetBody
+                : context.t.apprNoOneInTeamYetBody),
       );
     }
     if (_isVehicles) {
@@ -471,9 +474,7 @@ class _MyTeamScreenState extends ConsumerState<MyTeamScreen> {
     final t = Theme.of(context);
     final cs = t.colorScheme;
     final scope = ref.watch(approverSelfProvider).value?.scope;
-    final scopeText = (scope == null || scope.isEmpty || scope == 'all')
-        ? 'everyone your approver access covers'
-        : 'scope — $scope';
+    final allScope = scope == null || scope.isEmpty || scope == 'all';
     return Container(
       margin: const EdgeInsets.fromLTRB(8, 6, 8, 2),
       padding: const EdgeInsets.all(12),
@@ -488,7 +489,7 @@ class _MyTeamScreenState extends ConsumerState<MyTeamScreen> {
           const SizedBox(width: 10),
           Expanded(
             child: Text(
-              'Showing $scopeText. Your own and your referrals’ records are hidden.',
+              allScope ? context.t.apprScopeBannerAll : context.t.apprScopeBanner(scope),
               style: t.textTheme.bodySmall?.copyWith(color: cs.onSurface),
             ),
           ),
@@ -508,7 +509,7 @@ class _MyTeamScreenState extends ConsumerState<MyTeamScreen> {
       return Padding(
         padding: const EdgeInsets.all(18),
         child: Center(
-          child: Text("That's everyone in your scope.",
+          child: Text(context.t.apprThatsEveryone,
               style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant)),
         ),
       );
@@ -607,12 +608,12 @@ class _TeamCard extends StatelessWidget {
                     [member.vehicleLabel, member.plate].where((e) => e != null).join(' · ')),
               const SizedBox(height: 10),
               _InfoGrid(rows: [
-                ('ID NO.', member.nationality != null && member.ic != null
+                (context.t.apprGridIdNo, member.nationality != null && member.ic != null
                     ? '${member.ic} · ${member.nationality}'
                     : (member.ic ?? '—')),
-                ('SERVICE CITY', member.serviceCity ?? '—'),
-                ('REGISTERED', member.registeredAt != null ? _shortDate(member.registeredAt!) : '—'),
-                ('LAST UPDATED', member.updatedAt != null ? _shortDate(member.updatedAt!) : '—'),
+                (context.t.apprGridServiceCity, member.serviceCity ?? '—'),
+                (context.t.apprGridRegistered, member.registeredAt != null ? _shortDate(member.registeredAt!) : '—'),
+                (context.t.apprGridLastUpdated, member.updatedAt != null ? _shortDate(member.updatedAt!) : '—'),
               ]),
               const SizedBox(height: 10),
               Row(
@@ -624,18 +625,18 @@ class _TeamCard extends StatelessWidget {
                         color: cs.secondaryContainer,
                         borderRadius: BorderRadius.circular(20),
                       ),
-                      child: Text('${member.pendingDocs} to review',
+                      child: Text(context.t.apprNToReview('${member.pendingDocs}'),
                           style: text.labelMedium?.copyWith(color: cs.onSecondaryContainer)),
                     )
                   else
-                    Text('No documents waiting',
+                    Text(context.t.apprNoDocumentsWaiting,
                         style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
                   if (member.docsExpiring > 0) ...[
                     const SizedBox(width: 8),
                     _ExpiringChip(count: member.docsExpiring),
                   ],
                   const Spacer(),
-                  Text('Open', style: text.labelLarge?.copyWith(color: cs.primary)),
+                  Text(context.t.apprOpen, style: text.labelLarge?.copyWith(color: cs.primary)),
                   Icon(Icons.chevron_right, color: cs.primary),
                 ],
               ),
@@ -648,7 +649,9 @@ class _TeamCard extends StatelessWidget {
                       key: ValueKey('my-team-docs-${member.id}'),
                       onPressed: onDocs,
                       icon: const Icon(Icons.description_outlined, size: 18),
-                      label: Text(member.pendingDocs > 0 ? 'Documents (${member.pendingDocs})' : 'Documents'),
+                      label: Text(member.pendingDocs > 0
+                          ? context.t.apprDocumentsCount('${member.pendingDocs}')
+                          : context.t.apprDocuments),
                     ),
                   ),
                   const SizedBox(width: 8),
@@ -657,7 +660,7 @@ class _TeamCard extends StatelessWidget {
                       key: ValueKey('my-team-stats-${member.id}'),
                       onPressed: onStats,
                       icon: const Icon(Icons.bar_chart_outlined, size: 18),
-                      label: const Text('Statistics'),
+                      label: Text(context.t.apprStatistics),
                     ),
                   ),
                 ],
@@ -707,7 +710,7 @@ class _PresenceChip extends StatelessWidget {
         children: [
           Container(width: 7, height: 7, decoration: BoxDecoration(color: dot, shape: BoxShape.circle)),
           const SizedBox(width: 5),
-          Text(online ? 'Online' : 'Offline',
+          Text(online ? context.t.apprOnline : context.t.apprOffline,
               style: text.labelSmall?.copyWith(color: dot, fontWeight: FontWeight.w600)),
         ],
       ),
@@ -734,7 +737,7 @@ class _ExpiringChip extends StatelessWidget {
         children: [
           const Icon(Icons.schedule_outlined, size: 14, color: amber),
           const SizedBox(width: 5),
-          Text('$count expiring',
+          Text(context.t.apprNExpiring('$count'),
               style: text.labelSmall?.copyWith(color: amber, fontWeight: FontWeight.w600)),
         ],
       ),
@@ -839,7 +842,7 @@ class _SectionHeader extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(12, 14, 12, 4),
       child: Row(
         children: [
-          Text(label.toUpperCase(),
+          Text((label == _kUsersHeader ? context.t.apprPuUsersHeader : context.t.apprPuPartnersHeader).toUpperCase(),
               style: t.textTheme.labelMedium?.copyWith(
                   color: cs.onSurfaceVariant, fontWeight: FontWeight.w700, letterSpacing: 0.4)),
           const SizedBox(width: 8),
@@ -892,9 +895,9 @@ class _UsageChip extends StatelessWidget {
     const green = Color(0xFF1B8A4B);
     const amber = Color(0xFFB26A00);
     final (dot, label, dim) = switch (usage) {
-      'online' => (green, 'In use · online', false),
-      'offline' => (amber, 'In use · offline', false),
-      _ => (cs.onSurfaceVariant, 'Un-assigned', true),
+      'online' => (green, context.t.apprInUseOnline, false),
+      'offline' => (amber, context.t.apprInUseOffline, false),
+      _ => (cs.onSurfaceVariant, context.t.apprUnassigned, true),
     };
     final bg = dim ? cs.surfaceContainerHighest : dot.withValues(alpha: 0.14);
     return Container(
@@ -969,7 +972,7 @@ class _VehicleListCard extends StatelessWidget {
                 children: [
                   _UsageChip(usage: v.usage ?? 'unassigned'),
                   const Spacer(),
-                  Text('Open', style: text.labelLarge?.copyWith(color: cs.primary)),
+                  Text(context.t.apprOpen, style: text.labelLarge?.copyWith(color: cs.primary)),
                   Icon(Icons.chevron_right, color: cs.primary),
                 ],
               ),
@@ -1058,8 +1061,10 @@ class _MyTeamMemberScreenState extends ConsumerState<MyTeamMemberScreen> {
       unawaited(showAppNotice(
         id: 'notice.approver-status', context: context,
         message: r == null
-            ? "Couldn't check the documents. Try again."
-            : '${r.notApproved} required vehicle document${r.notApproved == 1 ? '' : 's'} still need approval. Opening the vehicle…',
+            ? context.t.apprCouldNotCheckDocs
+            : r.notApproved == 1
+                ? context.t.apprVehicleDocsNeedApprovalOne('${r.notApproved}')
+                : context.t.apprVehicleDocsNeedApprovalMany('${r.notApproved}'),
         kind: NoticeKind.info));
       await _openVehicleDetail(v);
       return;
@@ -1069,16 +1074,16 @@ class _MyTeamMemberScreenState extends ConsumerState<MyTeamMemberScreen> {
     final ok = await showAppDialog<bool>(
       id: 'dialog.approver-approve-vehicle', context: context,
       builder: (c) => AlertDialog(
-        title: Text(toApproved ? 'Approve ${v.plate}?' : 'Set ${v.plate} to Unapproved?'),
+        title: Text(toApproved ? context.t.apprApprovePlateQ(v.plate) : context.t.apprSetPlateUnapprovedQ(v.plate)),
         content: Text(toApproved
-            ? 'All required vehicle documents are approved. Mark this vehicle Approved?'
-            : 'This vehicle will be marked Unapproved.'),
+            ? context.t.apprApproveVehicleBody
+            : context.t.apprUnapproveVehicleBody),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(context.t.apprCancel)),
           FilledButton(
             key: const ValueKey('vehicle-status-confirm'),
             onPressed: () => Navigator.pop(c, true),
-            child: Text(toApproved ? 'Approve' : 'Unapprove')),
+            child: Text(toApproved ? context.t.apprApprove : context.t.apprUnapprove)),
         ],
       ),
     );
@@ -1091,14 +1096,14 @@ class _MyTeamMemberScreenState extends ConsumerState<MyTeamMemberScreen> {
       if (!mounted) return;
       unawaited(showAppNotice(
         id: 'notice.approver-status', context: context,
-        message: toApproved ? '${v.plate} approved.' : '${v.plate} set to Unapproved.',
+        message: toApproved ? context.t.apprPlateApproved(v.plate) : context.t.apprPlateSetUnapproved(v.plate),
         kind: NoticeKind.success));
     } catch (e) {
       if (!mounted) return;
       final m = e is PostgrestException ? e.message : e.toString();
       unawaited(showAppNotice(
         id: 'notice.approver-status', context: context,
-        message: m.contains('not_allowed') ? "You can't change this vehicle's status." : "Couldn't update status. Try again.",
+        message: m.contains('not_allowed') ? context.t.apprCantChangeVehicleStatus : context.t.apprCouldNotUpdateStatus,
         kind: NoticeKind.error));
     } finally {
       if (mounted) setState(() => _busyVehicleStatus = null);
@@ -1122,8 +1127,10 @@ class _MyTeamMemberScreenState extends ConsumerState<MyTeamMemberScreen> {
       unawaited(showAppNotice(
         id: 'notice.approver-status', context: context,
         message: r == null
-            ? "Couldn't check the documents. Try again."
-            : '${r.notApproved} required document${r.notApproved == 1 ? '' : 's'} still need approval before ${member.name.split(' ').first} can be approved.',
+            ? context.t.apprCouldNotCheckDocs
+            : r.notApproved == 1
+                ? context.t.apprMemberDocsNeedApprovalOne('${r.notApproved}', member.name.split(' ').first)
+                : context.t.apprMemberDocsNeedApprovalMany('${r.notApproved}', member.name.split(' ').first),
         kind: NoticeKind.info));
       return;
     }
@@ -1136,21 +1143,21 @@ class _MyTeamMemberScreenState extends ConsumerState<MyTeamMemberScreen> {
       id: 'dialog.approver-approve-member', context: context,
       builder: (c) => AlertDialog(
         title: Text(toApproved
-            ? 'Approve ${member.name}${isPartner ? ' as a partner' : ''}?'
-            : 'Set to Unapproved?'),
+            ? (isPartner ? context.t.apprApproveNameAsPartnerQ(member.name) : context.t.apprApproveNameQ(member.name))
+            : context.t.apprSetToUnapprovedQ),
         content: Text(toApproved
             ? (isPartner
-                ? 'All required documents are approved. Approve this partner? Their user account is approved too.'
-                : 'All required documents are approved. Mark this member Approved?')
+                ? context.t.apprApprovePartnerBody
+                : context.t.apprApproveMemberBody)
             : (isPartner
-                ? "This partner will be marked Unapproved. Their user account stays as it is."
-                : 'This member will be marked Unapproved.')),
+                ? context.t.apprUnapprovePartnerBody
+                : context.t.apprUnapproveMemberBody)),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(context.t.apprCancel)),
           FilledButton(
             key: const ValueKey('member-status-confirm'),
             onPressed: () => Navigator.pop(c, true),
-            child: Text(toApproved ? 'Approve' : 'Unapprove')),
+            child: Text(toApproved ? context.t.apprApprove : context.t.apprUnapprove)),
         ],
       ),
     );
@@ -1162,14 +1169,14 @@ class _MyTeamMemberScreenState extends ConsumerState<MyTeamMemberScreen> {
       if (!mounted) return;
       unawaited(showAppNotice(
         id: 'notice.approver-status', context: context,
-        message: toApproved ? '${member.name} approved.' : '${member.name} set to Unapproved.',
+        message: toApproved ? context.t.apprPlateApproved(member.name) : context.t.apprPlateSetUnapproved(member.name),
         kind: NoticeKind.success));
     } catch (e) {
       if (!mounted) return;
       final m = e is PostgrestException ? e.message : e.toString();
       unawaited(showAppNotice(
         id: 'notice.approver-status', context: context,
-        message: m.contains('not_allowed') ? "You can't change this member's status." : "Couldn't update status. Try again.",
+        message: m.contains('not_allowed') ? context.t.apprCantChangeMemberStatus : context.t.apprCouldNotUpdateStatus,
         kind: NoticeKind.error));
     } finally {
       if (mounted) setState(() => _busyStatus = false);
@@ -1186,16 +1193,16 @@ class _MyTeamMemberScreenState extends ConsumerState<MyTeamMemberScreen> {
     final ok = await showAppDialog<bool>(
       id: 'dialog.approver-presence', context: context,
       builder: (c) => AlertDialog(
-        title: Text(toOnline ? 'Set $first online?' : 'Set $first offline?'),
+        title: Text(toOnline ? context.t.apprSetNameOnlineQ(first) : context.t.apprSetNameOfflineQ(first)),
         content: Text(toOnline
-            ? "This marks $first available for dispatch and re-activates their live session if their device has one open. It can't start a session their device never opened."
-            : "This ends $first's live session and takes them off dispatch. They stay offline until they go back online."),
+            ? context.t.apprSetOnlineBody(first)
+            : context.t.apprSetOfflineBody(first)),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(context.t.apprCancel)),
           FilledButton(
             key: const ValueKey('member-presence-confirm'),
             onPressed: () => Navigator.pop(c, true),
-            child: Text(toOnline ? 'Set online' : 'Set offline')),
+            child: Text(toOnline ? context.t.apprSetOnline : context.t.apprSetOffline)),
         ],
       ),
     );
@@ -1207,7 +1214,7 @@ class _MyTeamMemberScreenState extends ConsumerState<MyTeamMemberScreen> {
       setState(() => _presenceOverride = applied);
       unawaited(showAppNotice(
         id: 'notice.approver-status', context: context,
-        message: applied ? '$first set online.' : '$first set offline.',
+        message: applied ? context.t.apprNameSetOnline(first) : context.t.apprNameSetOffline(first),
         kind: NoticeKind.success));
     } catch (e) {
       if (!mounted) return;
@@ -1215,8 +1222,8 @@ class _MyTeamMemberScreenState extends ConsumerState<MyTeamMemberScreen> {
       unawaited(showAppNotice(
         id: 'notice.approver-status', context: context,
         message: m.contains('not_allowed')
-            ? "You can't change this member's availability."
-            : (m.contains('out_of_scope') ? "This member isn't in your scope." : "Couldn't update availability. Try again."),
+            ? context.t.apprCantChangeAvailability
+            : (m.contains('out_of_scope') ? context.t.apprMemberNotInScope : context.t.apprCouldNotUpdateAvailability),
         kind: NoticeKind.error));
     } finally {
       if (mounted) setState(() => _busyPresence = false);
@@ -1236,15 +1243,15 @@ class _MyTeamMemberScreenState extends ConsumerState<MyTeamMemberScreen> {
       if (!mounted) return;
       unawaited(showAppNotice(
         id: 'notice.approver-status', context: context,
-        message: enable ? 'Courier enabled.' : 'Courier removed.', kind: NoticeKind.success));
+        message: enable ? context.t.apprCourierEnabled : context.t.apprCourierRemoved, kind: NoticeKind.success));
     } catch (e) {
       if (!mounted) return;
       final m = e is PostgrestException ? e.message : e.toString();
       unawaited(showAppNotice(
         id: 'notice.approver-status', context: context,
         message: m.contains('not_allowed')
-            ? "You can't change this member's services."
-            : (m.contains('PARTNER_TYPES_LOCKED') ? _servicesAdminOnlyText : "Couldn't update. Try again."),
+            ? context.t.apprCantChangeServices
+            : (m.contains('PARTNER_TYPES_LOCKED') ? context.t.apprServicesAdminOnly : context.t.apprCouldNotUpdate),
         kind: NoticeKind.error));
     } finally {
       if (mounted) setState(() => _busyCourier = false);
@@ -1261,18 +1268,22 @@ class _MyTeamMemberScreenState extends ConsumerState<MyTeamMemberScreen> {
       await ref.read(approverInboxRepositoryProvider).setVehicleAccess(id, action);
       ref.invalidate(approverMemberVehiclesProvider(member.id));
       if (!mounted) return;
-      const labels = {'approve': 'Access approved.', 'decline': 'Request declined.', 'revoke': 'Access revoked.'};
+      final labels = {
+        'approve': context.t.apprAccessApproved,
+        'decline': context.t.apprRequestDeclined,
+        'revoke': context.t.apprAccessRevoked,
+      };
       unawaited(showAppNotice(
         id: 'notice.approver-vehicle', context: context,
-        message: labels[action] ?? 'Done.', kind: NoticeKind.success));
+        message: labels[action] ?? context.t.apprDone, kind: NoticeKind.success));
     } catch (e) {
       if (!mounted) return;
       final m = e is PostgrestException ? e.message : e.toString();
       unawaited(showAppNotice(
         id: 'notice.approver-vehicle', context: context,
         message: m.contains('not_allowed')
-            ? "You can't manage this vehicle."
-            : (m.contains('out_of_scope') ? "This vehicle isn't in your scope." : "Couldn't update access. Try again."),
+            ? context.t.apprCantManageVehicle
+            : (m.contains('out_of_scope') ? context.t.apprVehicleNotInScope : context.t.apprCouldNotUpdateAccess),
         kind: NoticeKind.error));
     } finally {
       if (mounted) setState(() => _busyVehicleAccess = null);
@@ -1301,12 +1312,12 @@ class _MyTeamMemberScreenState extends ConsumerState<MyTeamMemberScreen> {
     return SecureScreen(
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('Member'),
+          title: Text(context.t.apprMemberTitle),
           actions: [
             if (canEditProfile)
               IconButton(
                 key: const ValueKey('my-team-edit-profile'),
-                tooltip: 'Edit profile',
+                tooltip: context.t.apprEditProfile,
                 icon: const Icon(Icons.edit_outlined),
                 onPressed: _openEditProfile,
               ),
@@ -1439,10 +1450,10 @@ class _MyTeamMemberScreenState extends ConsumerState<MyTeamMemberScreen> {
       scrollDirection: Axis.horizontal,
       padding: const EdgeInsets.symmetric(horizontal: 8),
       child: Row(children: [
-        pill(_MemberTab.profile, 'Profile'),
-        pill(_MemberTab.statistics, 'Statistics'),
-        pill(_MemberTab.vehicle, 'Vehicle'),
-        pill(_MemberTab.documents, 'Documents'),
+        pill(_MemberTab.profile, context.t.apprTabProfile),
+        pill(_MemberTab.statistics, context.t.apprStatistics),
+        pill(_MemberTab.vehicle, context.t.apprKindVehicle),
+        pill(_MemberTab.documents, context.t.apprDocuments),
       ]),
     );
   }
@@ -1494,9 +1505,9 @@ class _MyTeamMemberScreenState extends ConsumerState<MyTeamMemberScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            tile('Name', txt(member.name), onEdit: _openEditProfile, editKey: 'profile-edit-name'),
+            tile(context.t.apprName, txt(member.name), onEdit: _openEditProfile, editKey: 'profile-edit-name'),
             if (isPartner)
-              tile('Services',
+              tile(context.t.apprServices,
                   services.isEmpty
                       ? txt(null)
                       : Wrap(spacing: 6, runSpacing: 4, children: [
@@ -1512,7 +1523,7 @@ class _MyTeamMemberScreenState extends ConsumerState<MyTeamMemberScreen> {
               Padding(
                 padding: const EdgeInsets.only(left: 96, bottom: 2),
                 child: Text(
-                  _servicesAdminOnlyText,
+                  context.t.apprServicesAdminOnly,
                   key: const ValueKey('services-admin-only'),
                   style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant),
                 ),
@@ -1539,13 +1550,13 @@ class _MyTeamMemberScreenState extends ConsumerState<MyTeamMemberScreen> {
                             style: TextButton.styleFrom(foregroundColor: cs.error),
                             onPressed: () => _toggleCourier(services, false),
                             icon: const Icon(Icons.check_circle, size: 16),
-                            label: const Text('Courier enabled · remove'),
+                            label: Text(context.t.apprCourierEnabledRemove),
                           )
                         : FilledButton.tonalIcon(
                             key: const ValueKey('courier-enable'),
                             onPressed: () => _toggleCourier(services, true),
                             icon: const Icon(Icons.local_shipping_outlined, size: 18),
-                            label: const Text('Enable Courier'),
+                            label: Text(context.t.apprEnableCourier),
                           ),
                   );
                 }),
@@ -1554,11 +1565,11 @@ class _MyTeamMemberScreenState extends ConsumerState<MyTeamMemberScreen> {
             if (wallet != null)
               tile('GET.wallet', Text('RM ${wallet.toStringAsFixed(2)}',
                   style: text.titleMedium?.copyWith(fontWeight: FontWeight.w700))),
-            if (member.displayId != null) tile('Driver no.', txt('#${member.displayId}')),
-            tile('Mobile', txt(member.phone), onEdit: _openChangePhone, editKey: 'profile-edit-mobile'),
-            tile('Email', txt(email), onEdit: _openEditProfile, editKey: 'profile-edit-email'),
+            if (member.displayId != null) tile(context.t.apprDriverNo, txt('#${member.displayId}')),
+            tile(context.t.apprMobile, txt(member.phone), onEdit: _openChangePhone, editKey: 'profile-edit-mobile'),
+            tile(context.t.apprEmail, txt(email), onEdit: _openEditProfile, editKey: 'profile-edit-email'),
             tile(
-              'ID no.',
+              context.t.apprIdNo,
               Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Flexible(child: txt(member.ic)),
                 const SizedBox(width: 8),
@@ -1572,22 +1583,22 @@ class _MyTeamMemberScreenState extends ConsumerState<MyTeamMemberScreen> {
                 key: const ValueKey('profile-view-id'),
                 onPressed: _openIdDetail,
                 icon: const Icon(Icons.badge_outlined, size: 18),
-                label: const Text('View / edit ID details'),
+                label: Text(context.t.apprViewEditIdDetails),
               ),
             ),
-            tile('Address', txt(address), onEdit: _openEditProfile, editKey: 'profile-edit-address'),
-            tile('Payout', const Text('Bank / e-wallet'), onEdit: _openPayout, editKey: 'profile-edit-payout'),
-            if (member.nationality != null) tile('Nationality', txt(member.nationality)),
+            tile(context.t.apprAddress, txt(address), onEdit: _openEditProfile, editKey: 'profile-edit-address'),
+            tile(context.t.apprPayout, Text(context.t.apprBankEwallet), onEdit: _openPayout, editKey: 'profile-edit-payout'),
+            if (member.nationality != null) tile(context.t.apprNationality, txt(member.nationality)),
             const Divider(height: 18),
-            tile('Registered', txt(fmt(member.registeredAt))),
-            tile('Last updated', txt(fmt(member.updatedAt))),
-            if (member.serviceCity != null) tile('Service city', txt(member.serviceCity)),
+            tile(context.t.apprRegistered, txt(fmt(member.registeredAt))),
+            tile(context.t.apprLastUpdated, txt(fmt(member.updatedAt))),
+            if (member.serviceCity != null) tile(context.t.apprServiceCity, txt(member.serviceCity)),
             tile(
-              'Current status',
+              context.t.apprCurrentStatus,
               Row(children: [
                 Icon(Icons.circle, size: 10, color: _memberOnline ? Colors.green : cs.onSurfaceVariant),
                 const SizedBox(width: 6),
-                Text(_memberOnline ? 'Online' : 'Offline',
+                Text(_memberOnline ? context.t.apprOnline : context.t.apprOffline,
                     style: text.bodyMedium?.copyWith(
                         color: _memberOnline ? Colors.green.shade800 : cs.onSurfaceVariant,
                         fontWeight: FontWeight.w600)),
@@ -1599,7 +1610,7 @@ class _MyTeamMemberScreenState extends ConsumerState<MyTeamMemberScreen> {
                 key: const ValueKey('my-team-add-credit'),
                 onPressed: _openAddCredit,
                 icon: const Icon(Icons.add_card_outlined, size: 18),
-                label: const Text('Add credit'),
+                label: Text(context.t.apprAddCredit),
               ),
             ],
             if (canEditProfile) ...[
@@ -1608,7 +1619,7 @@ class _MyTeamMemberScreenState extends ConsumerState<MyTeamMemberScreen> {
                 key: const ValueKey('my-team-request-liveness'),
                 onPressed: _busyStatus ? null : _requestLiveness,
                 icon: const Icon(Icons.face_retouching_natural_outlined, size: 18),
-                label: const Text('Request live selfie'),
+                label: Text(context.t.apprRequestLiveSelfie),
               ),
               const SizedBox(height: 10),
               OutlinedButton.icon(
@@ -1616,7 +1627,7 @@ class _MyTeamMemberScreenState extends ConsumerState<MyTeamMemberScreen> {
                 onPressed: _busyStatus ? null : _resetPin,
                 style: OutlinedButton.styleFrom(foregroundColor: cs.error),
                 icon: const Icon(Icons.lock_reset_outlined, size: 18),
-                label: const Text('Reset PIN'),
+                label: Text(context.t.apprResetPin),
               ),
             ],
           ],
@@ -1632,16 +1643,14 @@ class _MyTeamMemberScreenState extends ConsumerState<MyTeamMemberScreen> {
     final ok = await showAppDialog<bool>(
       id: 'dialog.approver-request-liveness', context: context,
       builder: (c) => AlertDialog(
-        title: Text('Request a new live selfie from ${member.name.split(' ').first}?'),
-        content: const Text(
-            'Their current profile photo is removed and they must take a new live '
-            'selfie. Until they do and it is verified, they cannot book or transact.'),
+        title: Text(context.t.apprRequestSelfieFromQ(member.name.split(' ').first)),
+        content: Text(context.t.apprRequestSelfieBody),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(context.t.apprCancel)),
           FilledButton(
             key: const ValueKey('request-liveness-confirm'),
             onPressed: () => Navigator.pop(c, true),
-            child: const Text('Request')),
+            child: Text(context.t.apprRequest)),
         ],
       ),
     );
@@ -1653,14 +1662,14 @@ class _MyTeamMemberScreenState extends ConsumerState<MyTeamMemberScreen> {
       if (!mounted) return;
       unawaited(showAppNotice(
         id: 'notice.approver-status', context: context,
-        message: '${member.name} must take a new live selfie before their next transaction.',
+        message: context.t.apprMustTakeNewSelfie(member.name),
         kind: NoticeKind.success));
     } catch (e) {
       if (!mounted) return;
       final m = e is PostgrestException ? e.message : e.toString();
       unawaited(showAppNotice(
         id: 'notice.approver-status', context: context,
-        message: m.contains('not_allowed') ? "You can't request a selfie from this member." : "Couldn't request a selfie. Try again.",
+        message: m.contains('not_allowed') ? context.t.apprCantRequestSelfie : context.t.apprCouldNotRequestSelfie,
         kind: NoticeKind.error));
     } finally {
       if (mounted) setState(() => _busyStatus = false);
@@ -1673,17 +1682,15 @@ class _MyTeamMemberScreenState extends ConsumerState<MyTeamMemberScreen> {
     final ok = await showAppDialog<bool>(
       id: 'dialog.approver-reset-pin', context: context,
       builder: (c) => AlertDialog(
-        title: Text('Reset ${member.name}’s PIN?'),
-        content: const Text(
-            'Their sign-in PIN becomes 123456. They will be required to set a new '
-            'PIN the next time they sign in.'),
+        title: Text(context.t.apprResetPinQ(member.name)),
+        content: Text(context.t.apprResetPinBody),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(context.t.apprCancel)),
           FilledButton(
             key: const ValueKey('reset-pin-confirm'),
             style: FilledButton.styleFrom(backgroundColor: Theme.of(c).colorScheme.error),
             onPressed: () => Navigator.pop(c, true),
-            child: const Text('Reset PIN')),
+            child: Text(context.t.apprResetPin)),
         ],
       ),
     );
@@ -1694,14 +1701,14 @@ class _MyTeamMemberScreenState extends ConsumerState<MyTeamMemberScreen> {
       if (!mounted) return;
       unawaited(showAppNotice(
         id: 'notice.approver-status', context: context,
-        message: '${member.name}’s PIN was reset to 123456. They must set a new one at next sign-in.',
+        message: context.t.apprPinWasReset(member.name),
         kind: NoticeKind.success));
     } catch (e) {
       if (!mounted) return;
       final m = e is PostgrestException ? e.message : e.toString();
       unawaited(showAppNotice(
         id: 'notice.approver-status', context: context,
-        message: m.contains('not_allowed') ? "You can't reset this member's PIN." : "Couldn't reset the PIN. Try again.",
+        message: m.contains('not_allowed') ? context.t.apprCantResetPin : context.t.apprCouldNotResetPin,
         kind: NoticeKind.error));
     } finally {
       if (mounted) setState(() => _busyStatus = false);
@@ -1714,7 +1721,7 @@ class _MyTeamMemberScreenState extends ConsumerState<MyTeamMemberScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
       decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(20)),
-      child: Text(verified ? 'Verified' : 'Not verified',
+      child: Text(verified ? context.t.apprVerified : context.t.apprNotVerified,
           style: text.labelSmall?.copyWith(color: color, fontWeight: FontWeight.w700)),
     );
   }
@@ -1726,7 +1733,11 @@ class _MyTeamMemberScreenState extends ConsumerState<MyTeamMemberScreen> {
     const tile = Color(0xFF1C1C1F);
     const muted = Color(0xFF9A9AA0);
     final stats = ref.watch(approverMemberStatsProvider((member: member.id, period: _statsPeriod)));
-    const periodLabels = {'month': 'This month', 'last_month': 'Last month', 'all': 'All time'};
+    final periodLabels = {
+      'month': context.t.apprThisMonth,
+      'last_month': context.t.apprLastMonth,
+      'all': context.t.apprAllTime,
+    };
 
     Widget kpiTile(String label, String value) => Container(
           padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
@@ -1760,9 +1771,9 @@ class _MyTeamMemberScreenState extends ConsumerState<MyTeamMemberScreen> {
         children: [
           Row(
             children: [
-              const Expanded(
-                child: Text('Driver statistics',
-                    style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w700)),
+              Expanded(
+                child: Text(context.t.apprDriverStatistics,
+                    style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w700)),
               ),
               PopupMenuButton<String>(
                 key: const ValueKey('stats-period'),
@@ -1779,7 +1790,7 @@ class _MyTeamMemberScreenState extends ConsumerState<MyTeamMemberScreen> {
                   child: Row(mainAxisSize: MainAxisSize.min, children: [
                     const Icon(Icons.expand_more, color: Colors.white, size: 18),
                     const SizedBox(width: 6),
-                    Text(periodLabels[_statsPeriod] ?? 'This month',
+                    Text(periodLabels[_statsPeriod] ?? context.t.apprThisMonth,
                         style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600)),
                   ]),
                 ),
@@ -1793,24 +1804,24 @@ class _MyTeamMemberScreenState extends ConsumerState<MyTeamMemberScreen> {
                 child: Center(child: CircularProgressIndicator(color: Colors.white))),
             error: (e, _) => Padding(
               padding: const EdgeInsets.all(16),
-              child: Text("Couldn't load statistics.\n${errorText(e)}", style: const TextStyle(color: muted)),
+              child: Text(context.t.apprCouldNotLoadStats(errorText(e)), style: const TextStyle(color: muted)),
             ),
             data: (s) {
               if (s == null) {
-                return const Padding(
-                    padding: EdgeInsets.all(16),
-                    child: Text('This member is no longer in your scope.', style: TextStyle(color: muted)));
+                return Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Text(context.t.apprNoLongerInScope, style: const TextStyle(color: muted)));
               }
               return grid([
-                ('Total in-app jobs', _grp(s.inAppJobs)),
-                ('Total myGiG jobs', _grp(s.mygigJobs)),
-                ('My earning', 'RM ${_money(s.earning)}'),
-                ('Avg. earning / KM', s.avgPerKm == null ? '—' : 'RM ${_money(s.avgPerKm!)}'),
-                ('Total minutes online', _grp(s.minutesOnline)),
-                ('Online KM travelled', _grp(s.onlineKm)),
-                ('Total KM job done', _grp(s.totalKm)),
-                ('Cancelled by driver', _grp(s.cancelledByDriver)),
-                ('Cancelled by user', _grp(s.cancelledByUser)),
+                (context.t.apprStatInAppJobs, _grp(s.inAppJobs)),
+                (context.t.apprStatMygigJobs, _grp(s.mygigJobs)),
+                (context.t.apprStatMyEarning, 'RM ${_money(s.earning)}'),
+                (context.t.apprStatAvgPerKm, s.avgPerKm == null ? '—' : 'RM ${_money(s.avgPerKm!)}'),
+                (context.t.apprStatMinutesOnline, _grp(s.minutesOnline)),
+                (context.t.apprStatOnlineKm, _grp(s.onlineKm)),
+                (context.t.apprStatTotalKm, _grp(s.totalKm)),
+                (context.t.apprStatCancelledByDriver, _grp(s.cancelledByDriver)),
+                (context.t.apprStatCancelledByUser, _grp(s.cancelledByUser)),
               ]);
             },
           ),
@@ -1847,25 +1858,25 @@ class _MyTeamMemberScreenState extends ConsumerState<MyTeamMemberScreen> {
         padding: const EdgeInsets.all(20),
         child: EmptyState(
           icon: Icons.cloud_off,
-          title: "Couldn't load vehicles",
+          title: context.t.apprCouldNotLoadVehicles,
           message: errorText(e),
           action: TextButton(
             onPressed: () => ref.invalidate(approverMemberVehiclesProvider(member.id)),
-            child: const Text('Retry'),
+            child: Text(context.t.apprRetry),
           ),
         ),
       ),
       data: (v) {
         if (v == null) {
-          return const Padding(padding: EdgeInsets.all(20), child: Text('This member is no longer in your scope.'));
+          return Padding(padding: const EdgeInsets.all(20), child: Text(context.t.apprNoLongerInScope));
         }
         if (v.registered.isEmpty && v.allowed.isEmpty) {
-          return const Padding(
-            padding: EdgeInsets.all(24),
+          return Padding(
+            padding: const EdgeInsets.all(24),
             child: EmptyState(
               icon: Icons.directions_car_outlined,
-              title: 'No vehicles',
-              message: 'This member has no vehicle registered or shared to them.',
+              title: context.t.apprNoVehicles,
+              message: context.t.apprNoVehiclesBody,
             ),
           );
         }
@@ -1873,13 +1884,13 @@ class _MyTeamMemberScreenState extends ConsumerState<MyTeamMemberScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             if (v.registered.isNotEmpty) ...[
-              _vehicleSectionHeader(cs, 'REGISTERED UNDER THIS ID', v.registered.length,
-                  sub: member.ic == null ? null : 'National ID · ${member.ic}'),
+              _vehicleSectionHeader(cs, context.t.apprRegisteredUnderThisId, v.registered.length,
+                  sub: member.ic == null ? null : context.t.apprNationalIdValue(member.ic!)),
               for (final x in v.registered) _vehicleCard(cs, x),
             ],
             if (v.allowed.isNotEmpty) ...[
               const SizedBox(height: 6),
-              _vehicleSectionHeader(cs, 'ALLOWED TO USE', v.allowed.length),
+              _vehicleSectionHeader(cs, context.t.apprAllowedToUse, v.allowed.length),
               for (final x in v.allowed) _vehicleCard(cs, x),
             ],
             if (ref.watch(approverSelfProvider).value?.canManageVehicle ?? false) ...[
@@ -1890,7 +1901,7 @@ class _MyTeamMemberScreenState extends ConsumerState<MyTeamMemberScreen> {
                   key: const ValueKey('vehicle-assign-another'),
                   onPressed: _openAssignVehicle,
                   icon: const Icon(Icons.add),
-                  label: const Text('Assign / approve another vehicle'),
+                  label: Text(context.t.apprAssignAnotherVehicle),
                   style: OutlinedButton.styleFrom(
                     minimumSize: const Size.fromHeight(48),
                     side: BorderSide(color: cs.primary.withValues(alpha: 0.5)),
@@ -1938,8 +1949,12 @@ class _MyTeamMemberScreenState extends ConsumerState<MyTeamMemberScreen> {
   Widget _vehicleCard(ColorScheme cs, MemberVehicle v) {
     final text = Theme.of(context).textTheme;
     final ownerLine = v.ownerSelf
-        ? 'Owner: Self${v.registeredAt == null ? '' : ' · Registered ${_fmtDate(v.registeredAt!)}'}'
-        : 'Owner: ${v.ownerName ?? '—'}${v.ownerIc == null ? '' : ' · National ID ${v.ownerIc}'}';
+        ? (v.registeredAt == null
+            ? context.t.apprOwnerSelf
+            : context.t.apprOwnerSelfRegistered(_fmtDate(v.registeredAt!)))
+        : (v.ownerIc == null
+            ? context.t.apprOwnerName(v.ownerName ?? '—')
+            : context.t.apprOwnerNameIc(v.ownerName ?? '—', '${v.ownerIc}'));
     return Card(
       margin: const EdgeInsets.fromLTRB(8, 6, 8, 2),
       child: Padding(
@@ -1999,7 +2014,7 @@ class _MyTeamMemberScreenState extends ConsumerState<MyTeamMemberScreen> {
         OutlinedButton(
           key: ValueKey('vehicle-view-${v.id}'),
           onPressed: () => _openVehicleDetail(v),
-          child: const Text('View'),
+          child: Text(context.t.apprView),
         ),
         if (showAccess && v.accessPending) ...[
           FilledButton(
@@ -2007,12 +2022,12 @@ class _MyTeamMemberScreenState extends ConsumerState<MyTeamMemberScreen> {
             onPressed: busy ? null : () => _setMemberVehicleAccess(v, 'approve'),
             child: busy
                 ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
-                : const Text('Approve access'),
+                : Text(context.t.apprApproveAccess),
           ),
           OutlinedButton(
             key: ValueKey('vehicle-decline-${v.assignmentId}'),
             onPressed: busy ? null : () => _setMemberVehicleAccess(v, 'decline'),
-            child: const Text('Decline'),
+            child: Text(context.t.apprDecline),
           ),
         ] else if (showAccess && v.accessActive != false) ...[
           OutlinedButton(
@@ -2021,7 +2036,7 @@ class _MyTeamMemberScreenState extends ConsumerState<MyTeamMemberScreen> {
             onPressed: busy ? null : () => _setMemberVehicleAccess(v, 'revoke'),
             child: busy
                 ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
-                : const Text('Revoke access'),
+                : Text(context.t.apprRevokeAccess),
           ),
         ],
       ],
@@ -2047,11 +2062,11 @@ class _MyTeamMemberScreenState extends ConsumerState<MyTeamMemberScreen> {
         padding: const EdgeInsets.all(20),
         child: EmptyState(
           icon: Icons.cloud_off,
-          title: "Couldn't load documents",
+          title: context.t.apprCouldNotLoadDocuments,
           message: errorText(e),
           action: TextButton(
             onPressed: () => ref.invalidate(approverOwnerDocumentsProvider(member.id)),
-            child: const Text('Retry'),
+            child: Text(context.t.apprRetry),
           ),
         ),
       ),
@@ -2065,12 +2080,12 @@ class _MyTeamMemberScreenState extends ConsumerState<MyTeamMemberScreen> {
         // required — otherwise show the missing required docs so the approver
         // can upload on behalf or send an upload request.
         if (list.isEmpty && addable.isEmpty) {
-          return const Padding(
-            padding: EdgeInsets.all(24),
+          return Padding(
+            padding: const EdgeInsets.all(24),
             child: EmptyState(
               icon: Icons.description_outlined,
-              title: 'No documents',
-              message: 'This person has no documents on file in your scope.',
+              title: context.t.apprNoDocuments,
+              message: context.t.apprNoDocumentsBody,
             ),
           );
         }
@@ -2085,7 +2100,7 @@ class _MyTeamMemberScreenState extends ConsumerState<MyTeamMemberScreen> {
             if (driver.isNotEmpty || addable.isNotEmpty) ...[
               Padding(
                 padding: const EdgeInsets.fromLTRB(8, 6, 8, 2),
-                child: Text('DRIVER DOCUMENTS',
+                child: Text(context.t.apprDriverDocumentsHeader,
                     style: Theme.of(context).textTheme.labelMedium?.copyWith(
                         color: cs.onSurfaceVariant, letterSpacing: 0.6, fontWeight: FontWeight.w700)),
               ),
@@ -2098,7 +2113,7 @@ class _MyTeamMemberScreenState extends ConsumerState<MyTeamMemberScreen> {
             if (vehicle.isNotEmpty) ...[
               Padding(
                 padding: const EdgeInsets.fromLTRB(8, 14, 8, 2),
-                child: Text('VEHICLE DOCUMENTS',
+                child: Text(context.t.apprVehicleDocumentsHeader,
                     style: Theme.of(context).textTheme.labelMedium?.copyWith(
                         color: cs.onSurfaceVariant, letterSpacing: 0.6, fontWeight: FontWeight.w700)),
               ),
@@ -2107,11 +2122,7 @@ class _MyTeamMemberScreenState extends ConsumerState<MyTeamMemberScreen> {
             Padding(
               padding: const EdgeInsets.fromLTRB(10, 14, 10, 4),
               child: Text(
-                'Approve / Reject review the document; Rescan reads the stored image again and '
-                'shows what it read, without changing the document; Upload adds a new image '
-                'on the driver’s behalf as a pending replacement, and the previous approved '
-                'image stays live until it is approved. Every action re-checks your grant’s '
-                'scope and permission on the server before any change.',
+                context.t.apprDocsTabFootnote,
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant),
               ),
             ),
@@ -2134,12 +2145,12 @@ class _MyTeamMemberScreenState extends ConsumerState<MyTeamMemberScreen> {
       unawaited(showAppNotice(
         id: 'notice.approver-doc', context: context,
         message: m.contains('not_allowed') || m.contains('not_authorized')
-            ? "You can't add documents for this member."
+            ? context.t.apprCantAddDocs
             : (m.contains('no_partner')
-                ? "This member has no partner record to attach the document to."
+                ? context.t.apprNoPartnerRecord
                 : (m.contains('already_exists')
-                    ? 'That document already exists.'
-                    : "Couldn't add the document. Try again.")),
+                    ? context.t.apprDocAlreadyExists
+                    : context.t.apprCouldNotAddDoc)),
         kind: NoticeKind.error));
       return;
     }
@@ -2157,7 +2168,7 @@ class _MyTeamMemberScreenState extends ConsumerState<MyTeamMemberScreen> {
     if (mounted) {
       unawaited(showAppNotice(
         id: 'notice.approver-doc', context: context,
-        message: 'Document added — open it to upload the image.', kind: NoticeKind.success));
+        message: context.t.apprDocAddedOpenIt, kind: NoticeKind.success));
     }
   }
 
@@ -2224,13 +2235,13 @@ class _VehicleStatusChip extends StatelessWidget {
       return Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
         decoration: BoxDecoration(color: Colors.amber.withValues(alpha: 0.2), borderRadius: BorderRadius.circular(20)),
-        child: Text('Pending approval',
+        child: Text(context.t.apprPendingApproval,
             style: Theme.of(context).textTheme.labelMedium?.copyWith(color: Colors.amber.shade900, fontWeight: FontWeight.w600)),
       );
     }
     final label = ownerSelf
-        ? ((status ?? '').trim().isEmpty ? 'Registered' : _titleCase(status!))
-        : (accessActive == false ? 'Access ended' : 'Access active');
+        ? ((status ?? '').trim().isEmpty ? context.t.apprRegistered : _titleCase(status!))
+        : (accessActive == false ? context.t.apprAccessEnded : context.t.apprAccessActive);
     final ok = ownerSelf ? (status == null || status == 'active' || status == 'approved') : (accessActive != false);
     final bg = ok ? Colors.green.withValues(alpha: 0.15) : cs.surfaceContainerHighest;
     final fg = ok ? Colors.green.shade800 : cs.onSurfaceVariant;
@@ -2312,7 +2323,7 @@ class _AddCreditSheetState extends ConsumerState<_AddCreditSheet> {
       unawaited(showAppNotice(
         id: 'notice.approver-credit',
         context: context,
-        message: 'RM${amount.toStringAsFixed(2)} added. ${widget.member.name} has been notified.',
+        message: context.t.apprCreditAdded(amount.toStringAsFixed(2), widget.member.name),
         kind: NoticeKind.success,
       ));
     } catch (e) {
@@ -2321,7 +2332,7 @@ class _AddCreditSheetState extends ConsumerState<_AddCreditSheet> {
       unawaited(showAppNotice(
         id: 'notice.approver-credit',
         context: context,
-        message: _creditErrorText(e) ?? "Couldn't add credit. Try again.",
+        message: _creditErrorText(context, e) ?? context.t.apprCouldNotAddCredit,
         kind: NoticeKind.error,
       ));
     }
@@ -2342,10 +2353,10 @@ class _AddCreditSheetState extends ConsumerState<_AddCreditSheet> {
   }
 
   List<Widget> _amountStepChildren(ThemeData t, double? wallet) => [
-        Text('Add credit', style: t.textTheme.titleLarge),
+        Text(context.t.apprAddCredit, style: t.textTheme.titleLarge),
         const SizedBox(height: 4),
         Text(
-          'Top up ${widget.member.name}’s GET.wallet from your own GET.wallet.',
+          context.t.apprTopUpBody(widget.member.name),
           style: t.textTheme.bodyMedium?.copyWith(color: t.colorScheme.onSurfaceVariant),
         ),
         const SizedBox(height: 16),
@@ -2356,11 +2367,11 @@ class _AddCreditSheetState extends ConsumerState<_AddCreditSheet> {
           autofocus: true,
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
           inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.]'))],
-          decoration: const InputDecoration(
-            labelText: 'Amount',
+          decoration: InputDecoration(
+            labelText: context.t.apprAmount,
             prefixText: 'RM ',
             hintText: '0.00',
-            border: OutlineInputBorder(),
+            border: const OutlineInputBorder(),
           ),
           onChanged: (_) => setState(() {}),
         ),
@@ -2378,14 +2389,14 @@ class _AddCreditSheetState extends ConsumerState<_AddCreditSheet> {
         ),
         if (wallet != null) ...[
           const SizedBox(height: 10),
-          Text('To ${widget.member.name}’s wallet · from your GET.wallet (RM ${wallet.toStringAsFixed(2)})',
+          Text(context.t.apprToWalletFrom(widget.member.name, wallet.toStringAsFixed(2)),
               style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant)),
         ],
         const SizedBox(height: 14),
         FilledButton(
           key: const ValueKey('add-credit-continue'),
           onPressed: _amountValid && !_busy ? () => setState(() => _onPinStep = true) : null,
-          child: const Text('Continue'),
+          child: Text(context.t.apprContinue),
         ),
       ];
 
@@ -2393,9 +2404,9 @@ class _AddCreditSheetState extends ConsumerState<_AddCreditSheet> {
     final cs = t.colorScheme;
     final amount = _parsedAmount ?? 0;
     return [
-      Text('Confirm with PIN', style: t.textTheme.titleLarge),
+      Text(context.t.apprConfirmWithPin, style: t.textTheme.titleLarge),
       const SizedBox(height: 4),
-      Text('Sending RM ${amount.toStringAsFixed(2)} to ${widget.member.name} from your GET.wallet.',
+      Text(context.t.apprSendingAmount(amount.toStringAsFixed(2), widget.member.name),
           style: t.textTheme.bodyMedium?.copyWith(color: cs.onSurfaceVariant)),
       const SizedBox(height: 18),
       // Six dots filled as the PIN is typed on the keypad below.
@@ -2446,7 +2457,7 @@ class _AddCreditSheetState extends ConsumerState<_AddCreditSheet> {
           Expanded(
             child: OutlinedButton(
               onPressed: _busy ? null : () => setState(() => _onPinStep = false),
-              child: const Text('Back'),
+              child: Text(context.t.apprBack),
             ),
           ),
           const SizedBox(width: 12),
@@ -2456,7 +2467,7 @@ class _AddCreditSheetState extends ConsumerState<_AddCreditSheet> {
               onPressed: _canSubmit ? _submit : null,
               child: _busy
                   ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
-                  : const Text('Confirm'),
+                  : Text(context.t.apprConfirm),
             ),
           ),
         ],
@@ -2503,7 +2514,7 @@ class _DocCardState extends ConsumerState<_DocCard> {
       if (!mounted) return;
       unawaited(showAppNotice(
         id: 'notice.approver-doc', context: context,
-        message: action == 'approve' ? 'Document approved.' : 'Document rejected.',
+        message: action == 'approve' ? context.t.apprDocApproved : context.t.apprDocRejected,
         kind: NoticeKind.success));
     } catch (e) {
       if (!mounted) return;
@@ -2511,8 +2522,8 @@ class _DocCardState extends ConsumerState<_DocCard> {
       unawaited(showAppNotice(
         id: 'notice.approver-doc', context: context,
         message: m.contains('not_allowed') || m.contains('not_authorized')
-            ? "You can't review this document."
-            : "Couldn't update the document. Try again.",
+            ? context.t.apprCantReviewDoc
+            : context.t.apprCouldNotUpdateDoc,
         kind: NoticeKind.error));
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -2529,7 +2540,7 @@ class _DocCardState extends ConsumerState<_DocCard> {
     if (d.fileUrl == null || d.fileUrl!.isEmpty) {
       unawaited(showAppNotice(
         id: 'notice.approver-doc', context: context,
-        message: 'There is no uploaded image to re-scan yet.', kind: NoticeKind.info));
+        message: context.t.apprNoImageToRescan, kind: NoticeKind.info));
       return;
     }
     await openApproverDocumentReading(context, d, onChanged: widget.onChanged, reread: true);
@@ -2591,8 +2602,7 @@ class _DocCardState extends ConsumerState<_DocCard> {
                     const SizedBox(width: 7),
                     Expanded(
                       child: Text(
-                        'New image uploaded on behalf — awaiting approval. The approved image stays '
-                        'live until this is approved; Reject keeps it and discards the new one.',
+                        context.t.apprReplacementBanner,
                         style: t.textTheme.bodySmall?.copyWith(
                             color: Colors.orange.shade900, fontWeight: FontWeight.w600, height: 1.3),
                       ),
@@ -2606,9 +2616,9 @@ class _DocCardState extends ConsumerState<_DocCard> {
                 if (isReplacement)
                   Column(
                     children: [
-                      _thumb(cs, pendingUrl, label: 'New', accent: true),
+                      _thumb(cs, pendingUrl, label: context.t.apprThumbNew, accent: true),
                       const SizedBox(height: 6),
-                      _thumb(cs, doc.fileUrl, label: 'Live'),
+                      _thumb(cs, doc.fileUrl, label: context.t.apprThumbLive),
                     ],
                   )
                 else
@@ -2621,30 +2631,30 @@ class _DocCardState extends ConsumerState<_DocCard> {
                       Text(doc.docLabel, style: t.textTheme.titleSmall, maxLines: 2, overflow: TextOverflow.ellipsis),
                       const SizedBox(height: 3),
                       Row(children: [
-                        Text('Status: ', style: t.textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
+                        Text(context.t.apprStatusPrefix, style: t.textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
                         Text(isReplacement
-                                ? 'New image · pending review'
-                                : (status == 'Pending Review' ? 'Pending review' : status),
+                                ? context.t.apprNewImagePendingReview
+                                : (status == 'Pending Review' ? context.t.apprPendingReview : status),
                             style: t.textTheme.bodySmall?.copyWith(color: statusColor, fontWeight: FontWeight.w700)),
                       ]),
                       if (isReplacement)
-                        Text('Live image: Approved',
+                        Text(context.t.apprLiveImageApproved,
                             style: t.textTheme.bodySmall?.copyWith(color: Colors.green.shade700, fontWeight: FontWeight.w600)),
                       if (doc.expiryDate != null)
-                        Text('Expiry: ${doc.expiryDate}',
+                        Text(context.t.apprExpiryValue('${doc.expiryDate}'),
                             style: t.textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
                       if (doc.documentNumber != null)
-                        Text('No. ${doc.documentNumber}',
+                        Text(context.t.apprNumberValue('${doc.documentNumber}'),
                             style: t.textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
                       if (doc.plate != null)
-                        Text('Plate ${doc.plate}',
+                        Text(context.t.apprPlateValue('${doc.plate}'),
                             style: t.textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
                       if (_metaStr('provider') != null)
-                        Text('Insurance: ${_metaStr('provider')}',
+                        Text(context.t.apprInsuranceValue('${_metaStr('provider')}'),
                             style: t.textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant),
                             maxLines: 1, overflow: TextOverflow.ellipsis),
                       if (_metaStr('changed_by') != null)
-                        Text('Changed by: ${_metaStr('changed_by')}',
+                        Text(context.t.apprChangedByValue('${_metaStr('changed_by')}'),
                             style: t.textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant),
                             maxLines: 1, overflow: TextOverflow.ellipsis),
                     ],
@@ -2656,17 +2666,17 @@ class _DocCardState extends ConsumerState<_DocCard> {
             Wrap(
               spacing: 8, runSpacing: 8,
               children: [
-                btn('Details', _busy ? null : _openViewer, key: ValueKey('doc-details-${doc.id}')),
+                btn(context.t.apprDetails, _busy ? null : _openViewer, key: ValueKey('doc-details-${doc.id}')),
                 if (canUpload && editable) ...[
-                  btn('Rescan', _busy ? null : _rescanInPlace, key: ValueKey('doc-rescan-${doc.id}')),
-                  btn('Upload', _busy ? null : _openViewer, icon: Icons.upload_outlined),
+                  btn(context.t.apprRescan, _busy ? null : _rescanInPlace, key: ValueKey('doc-rescan-${doc.id}')),
+                  btn(context.t.apprUpload, _busy ? null : _openViewer, icon: Icons.upload_outlined),
                 ],
                 if (doc.source == 'vehicle' && canDelete)
-                  btn('Remove', _busy ? null : _openViewer, fg: cs.error),
+                  btn(context.t.apprRemove, _busy ? null : _openViewer, fg: cs.error),
                 if (doc.isPending && canApprove) ...[
-                  btn('Approve', _busy ? null : () => _review('approve'),
+                  btn(context.t.apprApprove, _busy ? null : () => _review('approve'),
                       filled: true, fg: const Color(0xFF1F2B48), key: ValueKey('doc-approve-${doc.id}')),
-                  btn('Reject', _busy ? null : () => _review('reject'),
+                  btn(context.t.apprReject, _busy ? null : () => _review('reject'),
                       filled: true, fg: cs.error, key: ValueKey('doc-reject-${doc.id}')),
                 ],
               ],
@@ -2783,9 +2793,9 @@ class _MissingDocCard extends StatelessWidget {
                         if (doc.required) Text(' *', style: TextStyle(color: cs.error, fontWeight: FontWeight.w700)),
                       ]),
                       const SizedBox(height: 3),
-                      Text('Status: No Document',
+                      Text(context.t.apprStatusNoDocument,
                           style: t.textTheme.bodySmall?.copyWith(color: cs.error, fontWeight: FontWeight.w700)),
-                      Text(doc.required ? 'Required — nothing uploaded.' : 'Optional — nothing uploaded.',
+                      Text(doc.required ? context.t.apprRequiredNothingUploaded : context.t.apprOptionalNothingUploaded,
                           style: t.textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
                     ],
                   ),
@@ -2800,7 +2810,7 @@ class _MissingDocCard extends StatelessWidget {
                   key: ValueKey('doc-upload-onbehalf-${doc.docId}'),
                   onPressed: onUpload,
                   icon: const Icon(Icons.upload_outlined, size: 18),
-                  label: const Text('Upload on behalf'),
+                  label: Text(context.t.apprUploadOnBehalf),
                 ),
               ),
               const SizedBox(height: 8),
@@ -2878,15 +2888,15 @@ class _RequestUploadButtonState extends ConsumerState<_RequestUploadButton> {
       ref.invalidate(approverDocumentRequestStatsProvider(widget.memberId));
       unawaited(showAppNotice(
         id: 'notice.approver-doc-request', context: context,
-        message: 'Upload request sent to ${widget.label}.', kind: NoticeKind.success));
+        message: context.t.apprUploadRequestSent(widget.label), kind: NoticeKind.success));
     } catch (e) {
       if (!mounted) return;
       final m = e is PostgrestException ? e.message : e.toString();
       unawaited(showAppNotice(
         id: 'notice.approver-doc-request', context: context,
         message: m.contains('not_allowed') || m.contains('not_authorized')
-            ? "You can't request uploads for this member."
-            : (m.contains('out_of_scope') ? "This member isn't in your scope." : "Couldn't send the request. Try again."),
+            ? context.t.apprCantRequestUploads
+            : (m.contains('out_of_scope') ? context.t.apprMemberNotInScope : context.t.apprCouldNotSendRequest),
         kind: NoticeKind.error));
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -2911,14 +2921,15 @@ class _RequestUploadButtonState extends ConsumerState<_RequestUploadButton> {
           icon: _busy
               ? const SizedBox(width: 15, height: 15, child: CircularProgressIndicator(strokeWidth: 2))
               : const Icon(Icons.notifications_active_outlined, size: 16),
-          label: Text(count > 0 ? 'Request again' : 'Request upload'),
+          label: Text(count > 0 ? context.t.apprRequestAgain : context.t.apprRequestUpload),
         ),
         if (count > 0)
           Padding(
             padding: const EdgeInsets.only(top: 3, left: 2),
             child: Text(
-              'Requested $count×'
-              '${stat?.lastSentAt != null ? ' · last ${approverRelativeTime(stat!.lastSentAt!)}' : ''}',
+              stat?.lastSentAt != null
+                  ? context.t.apprRequestedCountLast('$count', approverRelativeTime(stat!.lastSentAt!))
+                  : context.t.apprRequestedCount('$count'),
               key: ValueKey('doc-request-count-${widget.source}-${widget.docKey}'),
               style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant),
             ),
@@ -2988,15 +2999,15 @@ class _IdDetailSheetState extends ConsumerState<_IdDetailSheet> {
       if (!mounted) return;
       unawaited(showAppNotice(
         id: 'notice.approver-id', context: context,
-        message: '${row.field} updated to the value read from the document.', kind: NoticeKind.success));
+        message: context.t.apprFieldUpdatedToRead(row.field), kind: NoticeKind.success));
     } catch (e) {
       if (!mounted) return;
       final m = e is PostgrestException ? e.message : e.toString();
       unawaited(showAppNotice(
         id: 'notice.approver-id', context: context,
         message: m.contains('not_allowed') || m.contains('not_authorized')
-            ? "You can't edit this member's ID."
-            : (m.contains('out_of_scope') ? "This member isn't in your scope." : "Couldn't update. Try again."),
+            ? context.t.apprCantEditId
+            : (m.contains('out_of_scope') ? context.t.apprMemberNotInScope : context.t.apprCouldNotUpdate),
         kind: NoticeKind.error));
     } finally {
       if (mounted) setState(() => _fixing = null);
@@ -3010,21 +3021,21 @@ class _IdDetailSheetState extends ConsumerState<_IdDetailSheet> {
       note = await showAppDialog<String>(
         id: 'dialog.approver-id-reject', context: context,
         builder: (ctx) => AlertDialog(
-          title: const Text('Reject ID?'),
+          title: Text(context.t.apprRejectIdQ),
           content: TextField(
             key: const ValueKey('id-reject-note'),
             controller: c,
             autofocus: true,
             minLines: 1, maxLines: 3,
-            decoration: const InputDecoration(
-              labelText: 'Reason (shown to the member)', hintText: 'e.g. Blurry photo, expired'),
+            decoration: InputDecoration(
+              labelText: context.t.apprReasonShownToMember, hintText: context.t.apprRejectIdHint),
           ),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+            TextButton(onPressed: () => Navigator.pop(ctx), child: Text(context.t.apprCancel)),
             FilledButton(
               key: const ValueKey('id-reject-confirm'),
               onPressed: () => Navigator.pop(ctx, c.text.trim()),
-              child: const Text('Reject')),
+              child: Text(context.t.apprReject)),
           ],
         ),
       );
@@ -3037,17 +3048,17 @@ class _IdDetailSheetState extends ConsumerState<_IdDetailSheet> {
       if (!mounted) return;
       unawaited(showAppNotice(
         id: 'notice.approver-id', context: context,
-        message: action == 'approve' ? 'ID verified.' : 'ID rejected.', kind: NoticeKind.success));
+        message: action == 'approve' ? context.t.apprIdVerified : context.t.apprIdRejected, kind: NoticeKind.success));
     } catch (e) {
       if (!mounted) return;
       final m = e is PostgrestException ? e.message : e.toString();
       unawaited(showAppNotice(
         id: 'notice.approver-id', context: context,
         message: m.contains('APPROVER_REASON')
-            ? 'Add a reason when rejecting.'
+            ? context.t.apprAddReasonWhenRejecting
             : (m.contains('not_authorized') || m.contains('not_allowed')
-                ? "You can't review this ID."
-                : (m.contains('APPROVER_NOT_FOUND') ? 'This ID is no longer pending.' : "Couldn't update. Try again.")),
+                ? context.t.apprCantReviewId
+                : (m.contains('APPROVER_NOT_FOUND') ? context.t.apprIdNoLongerPending : context.t.apprCouldNotUpdate)),
         kind: NoticeKind.error));
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -3071,19 +3082,19 @@ class _IdDetailSheetState extends ConsumerState<_IdDetailSheet> {
           loading: () => const Padding(padding: EdgeInsets.all(40), child: Center(child: CircularProgressIndicator())),
           error: (e, _) => Padding(
             padding: const EdgeInsets.all(24),
-            child: EmptyState(icon: Icons.cloud_off, title: "Couldn't load the ID", message: errorText(e)),
+            child: EmptyState(icon: Icons.cloud_off, title: context.t.apprCouldNotLoadId, message: errorText(e)),
           ),
           data: (docs) {
             final doc = _idDoc(docs);
             if (doc == null) {
               final signup = ref.watch(approverMemberIdPhotoProvider(member.id)).value;
               if (signup != null) return _signupIdView(text, cs, signup);
-              return const Padding(
-                padding: EdgeInsets.all(28),
+              return Padding(
+                padding: const EdgeInsets.all(28),
                 child: EmptyState(
                   icon: Icons.badge_outlined,
-                  title: 'No ID on file',
-                  message: 'This member has not uploaded an ID document in your scope.'),
+                  title: context.t.apprNoIdOnFile,
+                  message: context.t.apprNoIdOnFileBody),
               );
             }
             final detail = ref.watch(approverDocumentDetailProvider((source: 'identity', id: doc.id))).value;
@@ -3098,7 +3109,7 @@ class _IdDetailSheetState extends ConsumerState<_IdDetailSheet> {
               children: [
                 Row(
                   children: [
-                    Expanded(child: Text('Identity document', style: text.titleLarge)),
+                    Expanded(child: Text(context.t.apprIdentityDocument, style: text.titleLarge)),
                     _IdStatusChip(status: status),
                   ],
                 ),
@@ -3107,29 +3118,29 @@ class _IdDetailSheetState extends ConsumerState<_IdDetailSheet> {
                 const SizedBox(height: 14),
                 Row(
                   children: [
-                    _idImage(cs, doc.fileUrl, 'Front'),
-                    if (doc.fileUrlBack != null) ...[const SizedBox(width: 10), _idImage(cs, doc.fileUrlBack, 'Back')],
+                    _idImage(cs, doc.fileUrl, context.t.apprFront),
+                    if (doc.fileUrlBack != null) ...[const SizedBox(width: 10), _idImage(cs, doc.fileUrlBack, context.t.apprBackSide)],
                   ],
                 ),
                 const SizedBox(height: 16),
-                _infoRow(text, cs, 'Date of birth', _fmtDob(ic.dob)),
-                _infoRow(text, cs, 'Gender', ic.gender ?? '—'),
-                _infoRow(text, cs, 'Expiry', _fmtStored(expiry)),
+                _infoRow(text, cs, context.t.apprDateOfBirth, _fmtDob(ic.dob)),
+                _infoRow(text, cs, context.t.apprGender, ic.gender ?? '—'),
+                _infoRow(text, cs, context.t.apprExpiry, _fmtStored(expiry)),
                 const Divider(height: 26),
-                Text('READ FROM DOCUMENT vs STORED',
+                Text(context.t.apprHeaderReadVsStoredId,
                     style: text.labelMedium?.copyWith(
                         color: cs.onSurfaceVariant, letterSpacing: 0.6, fontWeight: FontWeight.w700)),
                 const SizedBox(height: 6),
                 if (detail == null)
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 8),
-                    child: Text('No read-back on file for this document.',
+                    child: Text(context.t.apprNoReadBack,
                         style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
                   )
                 else if (detail.read.isEmpty)
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 8),
-                    child: Text('Nothing was read off this document.',
+                    child: Text(context.t.apprNothingReadOffDoc,
                         style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
                   )
                 else
@@ -3143,7 +3154,7 @@ class _IdDetailSheetState extends ConsumerState<_IdDetailSheet> {
                           key: const ValueKey('id-verify'),
                           onPressed: _busy ? null : () => _review(doc, 'approve'),
                           icon: const Icon(Icons.verified_outlined, size: 18),
-                          label: const Text('Verify'),
+                          label: Text(context.t.apprVerify),
                         ),
                       ),
                       const SizedBox(width: 10),
@@ -3153,7 +3164,7 @@ class _IdDetailSheetState extends ConsumerState<_IdDetailSheet> {
                           style: OutlinedButton.styleFrom(foregroundColor: cs.error),
                           onPressed: _busy ? null : () => _review(doc, 'reject'),
                           icon: const Icon(Icons.close, size: 18),
-                          label: const Text('Reject'),
+                          label: Text(context.t.apprReject),
                         ),
                       ),
                     ],
@@ -3176,26 +3187,25 @@ class _IdDetailSheetState extends ConsumerState<_IdDetailSheet> {
       shrinkWrap: true,
       padding: const EdgeInsets.fromLTRB(18, 12, 18, 20),
       children: [
-        Text('Identity document', style: text.titleLarge),
+        Text(context.t.apprIdentityDocument, style: text.titleLarge),
         const SizedBox(height: 2),
-        Text('Uploaded at sign-up, before ID checks',
+        Text(context.t.apprUploadedAtSignup,
             style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant)),
         const SizedBox(height: 14),
         Row(
           children: [
-            if (p.front != null) _idImage(cs, p.front, 'Front'),
+            if (p.front != null) _idImage(cs, p.front, context.t.apprFront),
             if (p.front != null && p.back != null) const SizedBox(width: 10),
-            if (p.back != null) _idImage(cs, p.back, 'Back'),
+            if (p.back != null) _idImage(cs, p.back, context.t.apprBackSide),
           ],
         ),
         const SizedBox(height: 16),
-        _infoRow(text, cs, 'Date of birth', _fmtDob(ic.dob)),
-        _infoRow(text, cs, 'Gender', ic.gender ?? '—'),
-        _infoRow(text, cs, 'Expiry', _fmtStored(p.expiry)),
+        _infoRow(text, cs, context.t.apprDateOfBirth, _fmtDob(ic.dob)),
+        _infoRow(text, cs, context.t.apprGender, ic.gender ?? '—'),
+        _infoRow(text, cs, context.t.apprExpiry, _fmtStored(p.expiry)),
         const SizedBox(height: 10),
         Text(
-          'This photo was not read or checked. There is nothing to approve or reject here; '
-          'ask for a new ID through eKYC to have it checked.',
+          context.t.apprSignupIdNotChecked,
           style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant),
         ),
       ],
@@ -3252,7 +3262,7 @@ class _IdDetailSheetState extends ConsumerState<_IdDetailSheet> {
           if (differs)
             Padding(
               padding: const EdgeInsets.only(left: 90, top: 1),
-              child: Text('stored: ${row.stored ?? '—'}',
+              child: Text(context.t.apprStoredValue(row.stored ?? '—'),
                   style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
             ),
           if (canFix)
@@ -3265,7 +3275,7 @@ class _IdDetailSheetState extends ConsumerState<_IdDetailSheet> {
                   onPressed: _fixing != null ? null : () => _fix(doc, row),
                   child: _fixing == row.field
                       ? const SizedBox(width: 15, height: 15, child: CircularProgressIndicator(strokeWidth: 2))
-                      : const Text('Fix'),
+                      : Text(context.t.apprFix),
                 ),
               ),
             ),
@@ -3299,9 +3309,9 @@ class _IdStatusChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     final (label, bg, fg) = switch (status) {
-      'Approved' => ('Verified', Colors.green.withValues(alpha: 0.15), Colors.green.shade800),
-      'Rejected' => ('Rejected', cs.errorContainer, cs.onErrorContainer),
-      _ => ('Pending review', Colors.orange.withValues(alpha: 0.15), Colors.orange.shade900),
+      'Approved' => (context.t.apprVerified, Colors.green.withValues(alpha: 0.15), Colors.green.shade800),
+      'Rejected' => (context.t.apprStatusRejected, cs.errorContainer, cs.onErrorContainer),
+      _ => (context.t.apprPendingReview, Colors.orange.withValues(alpha: 0.15), Colors.orange.shade900),
     };
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
@@ -3329,6 +3339,14 @@ const _statusOptions = <(String, String)>[
   ('unapproved', 'Unapproved'),
   ('rejected', 'Rejected'),
 ];
+
+/// The user-facing label of a [_statusOptions] value, in the app's language.
+String _statusOptionLabel(BuildContext context, String value) => switch (value) {
+      'approved' => context.t.apprStatusActive,
+      'blocked' => context.t.apprStatusBlocked,
+      'unapproved' => context.t.apprStatusUnapproved,
+      _ => context.t.apprStatusRejected,
+    };
 
 class _EditProfileSheetState extends ConsumerState<_EditProfileSheet> {
   final _name = TextEditingController();
@@ -3391,10 +3409,10 @@ class _EditProfileSheetState extends ConsumerState<_EditProfileSheet> {
       Navigator.pop(context);
       return;
     }
-    await _run(changes, 'Profile updated.');
+    await _run(changes, context.t.apprProfileUpdated);
   }
 
-  Future<void> _verifyId() => _run({'id_verified': 'Verified'}, 'ID marked verified.');
+  Future<void> _verifyId() => _run({'id_verified': 'Verified'}, context.t.apprIdMarkedVerified);
 
   Future<void> _run(Map<String, dynamic> fields, String ok) async {
     setState(() => _busy = true);
@@ -3410,7 +3428,7 @@ class _EditProfileSheetState extends ConsumerState<_EditProfileSheet> {
       unawaited(showAppNotice(
         id: 'notice.approver-edit',
         context: context,
-        message: _editErrorText(e) ?? "Couldn't save. Try again.",
+        message: _editErrorText(context, e) ?? context.t.apprCouldNotSave,
         kind: NoticeKind.error,
       ));
     }
@@ -3430,11 +3448,11 @@ class _EditProfileSheetState extends ConsumerState<_EditProfileSheet> {
         ),
         error: (_, _) => Padding(
           padding: const EdgeInsets.all(20),
-          child: Text("Couldn't load this member.", style: TextStyle(color: t.colorScheme.error)),
+          child: Text(context.t.apprCouldNotLoadMember, style: TextStyle(color: t.colorScheme.error)),
         ),
         data: (d) {
           if (d == null) {
-            return const Padding(padding: EdgeInsets.all(20), child: Text('This member is no longer in your scope.'));
+            return Padding(padding: const EdgeInsets.all(20), child: Text(context.t.apprNoLongerInScope));
           }
           if (!_loaded) _fill(d);
           final verified = (d['id_verified'] as String?) == 'Verified';
@@ -3445,23 +3463,23 @@ class _EditProfileSheetState extends ConsumerState<_EditProfileSheet> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text('Edit profile', style: t.textTheme.titleLarge),
+                Text(context.t.apprEditProfile, style: t.textTheme.titleLarge),
                 const SizedBox(height: 12),
-                _field(_name, 'Name', key: 'edit-name'),
-                _field(_email, 'Email', key: 'edit-email', keyboard: TextInputType.emailAddress),
-                _field(_ic, 'ID / passport no.', key: 'edit-ic', caps: true),
-                _field(_nationality, 'Nationality', key: 'edit-nationality'),
-                _field(_address, 'Address', key: 'edit-address', lines: 2),
+                _field(_name, context.t.apprName, key: 'edit-name'),
+                _field(_email, context.t.apprEmail, key: 'edit-email', keyboard: TextInputType.emailAddress),
+                _field(_ic, context.t.apprIdPassportNo, key: 'edit-ic', caps: true),
+                _field(_nationality, context.t.apprNationality, key: 'edit-nationality'),
+                _field(_address, context.t.apprAddress, key: 'edit-address', lines: 2),
                 const SizedBox(height: 4),
-                Text('Account status', style: t.textTheme.labelLarge),
+                Text(context.t.apprAccountStatus, style: t.textTheme.labelLarge),
                 const SizedBox(height: 6),
                 Wrap(
                   spacing: 8,
                   children: [
-                    for (final (value, label) in _statusOptions)
+                    for (final (value, _) in _statusOptions)
                       ChoiceChip(
                         key: ValueKey('edit-status-$value'),
-                        label: Text(label),
+                        label: Text(_statusOptionLabel(context, value)),
                         selected: _status == value,
                         onSelected: _busy ? null : (_) => setState(() => _status = value),
                       ),
@@ -3469,10 +3487,10 @@ class _EditProfileSheetState extends ConsumerState<_EditProfileSheet> {
                 ),
                 if (isPartner) ...[
                   const SizedBox(height: 14),
-                  Text('Services', style: t.textTheme.labelLarge),
+                  Text(context.t.apprServices, style: t.textTheme.labelLarge),
                   const SizedBox(height: 2),
                   Text(
-                    servicesAdminOnly ? _servicesAdminOnlyText : 'The partner service types this member drives for.',
+                    servicesAdminOnly ? context.t.apprServicesAdminOnly : context.t.apprServicesHelp,
                     style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
                   ),
                   const SizedBox(height: 6),
@@ -3500,7 +3518,7 @@ class _EditProfileSheetState extends ConsumerState<_EditProfileSheet> {
                   onPressed: _busy ? null : _save,
                   child: _busy
                       ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
-                      : const Text('Save'),
+                      : Text(context.t.apprSave),
                 ),
                 if (canVerify) ...[
                   const SizedBox(height: 8),
@@ -3508,7 +3526,7 @@ class _EditProfileSheetState extends ConsumerState<_EditProfileSheet> {
                     key: const ValueKey('edit-verify-id'),
                     onPressed: (_busy || verified) ? null : _verifyId,
                     icon: Icon(verified ? Icons.verified : Icons.verified_outlined, size: 18),
-                    label: Text(verified ? 'ID already verified' : 'Mark ID verified'),
+                    label: Text(verified ? context.t.apprIdAlreadyVerified : context.t.apprMarkIdVerified),
                   ),
                 ],
               ],
@@ -3538,17 +3556,15 @@ class _EditProfileSheetState extends ConsumerState<_EditProfileSheet> {
 }
 
 /// Maps an approver_edit_profile error to a message for the approver.
-String? _editErrorText(Object e) {
+String? _editErrorText(BuildContext context, Object e) {
   final m = e is PostgrestException ? e.message : e.toString();
-  if (m.contains('not_allowed')) return "You're not allowed to make that change.";
-  if (m.contains('out_of_scope')) return "This member isn't in your scope.";
-  if (m.contains('invalid_status')) return 'Pick a valid status.';
-  if (m.contains('invalid_id_verified')) return 'Invalid ID verification value.';
-  if (m.contains('PARTNER_TYPES_LOCKED')) return _servicesAdminOnlyText;
+  if (m.contains('not_allowed')) return context.t.apprNotAllowedChange;
+  if (m.contains('out_of_scope')) return context.t.apprMemberNotInScope;
+  if (m.contains('invalid_status')) return context.t.apprPickValidStatus;
+  if (m.contains('invalid_id_verified')) return context.t.apprInvalidIdVerification;
+  if (m.contains('PARTNER_TYPES_LOCKED')) return context.t.apprServicesAdminOnly;
   return null;
 }
-
-const _servicesAdminOnlyText = 'This member is approved, so an admin changes their services.';
 
 /// Whether an approved member's services are an admin's to change here
 /// (0432): the server takes an approved partner's Partner Service types from
@@ -3617,7 +3633,7 @@ class _PayoutSheetState extends ConsumerState<_PayoutSheet> {
       if (!mounted) return;
       Navigator.pop(context);
       unawaited(showAppNotice(
-        id: 'notice.approver-payout', context: context, message: 'Payout account saved.', kind: NoticeKind.success));
+        id: 'notice.approver-payout', context: context, message: context.t.apprPayoutSaved, kind: NoticeKind.success));
     } catch (e) {
       if (!mounted) return;
       setState(() => _busy = false);
@@ -3626,10 +3642,10 @@ class _PayoutSheetState extends ConsumerState<_PayoutSheet> {
         id: 'notice.approver-payout',
         context: context,
         message: m.contains('invalid_payout')
-            ? 'Enter the provider, holder and a 6–20 digit account number.'
+            ? context.t.apprInvalidPayout
             : (m.contains('not_allowed') || m.contains('out_of_scope')
-                ? "You can't set this member's payout."
-                : "Couldn't save. Try again."),
+                ? context.t.apprCantSetPayout
+                : context.t.apprCouldNotSave),
         kind: NoticeKind.error,
       ));
     }
@@ -3653,9 +3669,9 @@ class _PayoutSheetState extends ConsumerState<_PayoutSheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text('Payout account', style: t.textTheme.titleLarge),
+            Text(context.t.apprPayoutAccount, style: t.textTheme.titleLarge),
             const SizedBox(height: 4),
-            Text('Where ${widget.member.name} is paid out.',
+            Text(context.t.apprWherePaidOut(widget.member.name),
                 style: t.textTheme.bodyMedium?.copyWith(color: t.colorScheme.onSurfaceVariant)),
             const SizedBox(height: 14),
             Wrap(
@@ -3663,13 +3679,13 @@ class _PayoutSheetState extends ConsumerState<_PayoutSheet> {
               children: [
                 ChoiceChip(
                   key: const ValueKey('payout-type-bank'),
-                  label: const Text('Bank'),
+                  label: Text(context.t.apprBank),
                   selected: _type == 'bank',
                   onSelected: _busy ? null : (_) => setState(() { _type = 'bank'; _provider = null; }),
                 ),
                 ChoiceChip(
                   key: const ValueKey('payout-type-ewallet'),
-                  label: const Text('e-Wallet'),
+                  label: Text(context.t.apprEwallet),
                   selected: _type == 'ewallet',
                   onSelected: _busy ? null : (_) => setState(() { _type = 'ewallet'; _provider = null; }),
                 ),
@@ -3681,7 +3697,7 @@ class _PayoutSheetState extends ConsumerState<_PayoutSheet> {
               initialValue: names.contains(_provider) ? _provider : null,
               isExpanded: true,
               decoration: InputDecoration(
-                labelText: _type == 'ewallet' ? 'e-Wallet' : 'Bank',
+                labelText: _type == 'ewallet' ? context.t.apprEwallet : context.t.apprBank,
                 border: const OutlineInputBorder(),
               ),
               items: [for (final n in names) DropdownMenuItem(value: n, child: Text(n))],
@@ -3694,7 +3710,7 @@ class _PayoutSheetState extends ConsumerState<_PayoutSheet> {
               enabled: !_busy,
               keyboardType: TextInputType.number,
               inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-              decoration: const InputDecoration(labelText: 'Account number', border: OutlineInputBorder()),
+              decoration: InputDecoration(labelText: context.t.apprAccountNumber, border: const OutlineInputBorder()),
               onChanged: (_) => setState(() {}),
             ),
             const SizedBox(height: 12),
@@ -3703,7 +3719,7 @@ class _PayoutSheetState extends ConsumerState<_PayoutSheet> {
               controller: _holder,
               enabled: !_busy,
               textCapitalization: TextCapitalization.words,
-              decoration: const InputDecoration(labelText: 'Account holder name', border: OutlineInputBorder()),
+              decoration: InputDecoration(labelText: context.t.apprAccountHolderName, border: const OutlineInputBorder()),
               onChanged: (_) => setState(() {}),
             ),
             const SizedBox(height: 14),
@@ -3712,7 +3728,7 @@ class _PayoutSheetState extends ConsumerState<_PayoutSheet> {
               onPressed: _canSave ? _save : null,
               child: _busy
                   ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
-                  : const Text('Save payout'),
+                  : Text(context.t.apprSavePayout),
             ),
           ],
         ),
@@ -3756,7 +3772,7 @@ class _ProposePhoneSheetState extends ConsumerState<_ProposePhoneSheet> {
       unawaited(showAppNotice(
         id: 'notice.approver-phone',
         context: context,
-        message: 'Proposed. ${widget.member.name} will get a notification to confirm the new number themselves.',
+        message: context.t.apprPhoneProposed(widget.member.name),
         kind: NoticeKind.success,
       ));
     } catch (e) {
@@ -3765,7 +3781,7 @@ class _ProposePhoneSheetState extends ConsumerState<_ProposePhoneSheet> {
       unawaited(showAppNotice(
         id: 'notice.approver-phone',
         context: context,
-        message: _proposePhoneErrorText(e) ?? "Couldn't propose that number. Try again.",
+        message: _proposePhoneErrorText(context, e) ?? context.t.apprCouldNotProposePhone,
         kind: NoticeKind.error,
       ));
     }
@@ -3781,17 +3797,15 @@ class _ProposePhoneSheetState extends ConsumerState<_ProposePhoneSheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text('Change mobile number', style: t.textTheme.titleLarge),
+            Text(context.t.apprChangeMobileNumber, style: t.textTheme.titleLarge),
             const SizedBox(height: 8),
             Text(
-              "You can't change a member's sign-in number directly — it protects their account. "
-              'Enter the new number and ${widget.member.name} will be asked to confirm it themselves '
-              'with a code texted to the new number. Their current number keeps working until they do.',
+              context.t.apprChangeMobileBody(widget.member.name),
               style: t.textTheme.bodyMedium?.copyWith(color: t.colorScheme.onSurfaceVariant),
             ),
             if (widget.member.phone != null) ...[
               const SizedBox(height: 12),
-              Text('Current: ${widget.member.phone}', style: t.textTheme.bodySmall),
+              Text(context.t.apprCurrentPhone('${widget.member.phone}'), style: t.textTheme.bodySmall),
             ],
             const SizedBox(height: 14),
             TextField(
@@ -3800,12 +3814,12 @@ class _ProposePhoneSheetState extends ConsumerState<_ProposePhoneSheet> {
               enabled: !_busy,
               keyboardType: TextInputType.phone,
               inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9+ \-]'))],
-              decoration: const InputDecoration(
-                labelText: 'New mobile number',
+              decoration: InputDecoration(
+                labelText: context.t.apprNewMobileNumber,
                 hintText: '+60 12-345 6789',
-                helperText: 'Full international format, starting with the country code (+60…).',
+                helperText: context.t.apprNewMobileHelper,
                 helperMaxLines: 2,
-                border: OutlineInputBorder(),
+                border: const OutlineInputBorder(),
               ),
               onChanged: (_) => setState(() {}),
             ),
@@ -3815,7 +3829,7 @@ class _ProposePhoneSheetState extends ConsumerState<_ProposePhoneSheet> {
               onPressed: _canSend ? _send : null,
               child: _busy
                   ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
-                  : const Text('Send for confirmation'),
+                  : Text(context.t.apprSendForConfirmation),
             ),
           ],
         ),
@@ -3825,13 +3839,13 @@ class _ProposePhoneSheetState extends ConsumerState<_ProposePhoneSheet> {
 }
 
 /// Maps an approver_propose_member_phone error to a message for the approver.
-String? _proposePhoneErrorText(Object e) {
+String? _proposePhoneErrorText(BuildContext context, Object e) {
   final m = e is PostgrestException ? e.message : e.toString();
-  if (m.contains('invalid_phone')) return 'Enter a full international number, e.g. +60 12-345 6789.';
-  if (m.contains('same_phone')) return "That's already this member's number.";
-  if (m.contains('phone_in_use')) return 'Another account already uses that number.';
-  if (m.contains('not_allowed')) return "You're not allowed to make that change.";
-  if (m.contains('out_of_scope')) return "This member isn't in your scope.";
+  if (m.contains('invalid_phone')) return context.t.apprInvalidPhone;
+  if (m.contains('same_phone')) return context.t.apprSamePhone;
+  if (m.contains('phone_in_use')) return context.t.apprPhoneInUse;
+  if (m.contains('not_allowed')) return context.t.apprNotAllowedChange;
+  if (m.contains('out_of_scope')) return context.t.apprMemberNotInScope;
   return null;
 }
 
@@ -3876,7 +3890,7 @@ class _VehicleDetailSheetState extends ConsumerState<_VehicleDetailSheet> {
       unawaited(showAppNotice(
         id: 'notice.approver-vehicle',
         context: context,
-        message: action == 'approve' ? 'Access approved.' : 'Access revoked.',
+        message: action == 'approve' ? context.t.apprAccessApproved : context.t.apprAccessRevoked,
         kind: NoticeKind.success,
       ));
     } catch (e) {
@@ -3886,8 +3900,8 @@ class _VehicleDetailSheetState extends ConsumerState<_VehicleDetailSheet> {
         id: 'notice.approver-vehicle',
         context: context,
         message: m.contains('not_allowed')
-            ? "You can't change vehicle access."
-            : (m.contains('out_of_scope') ? "This vehicle isn't in your scope." : "Couldn't update access. Try again."),
+            ? context.t.apprCantChangeVehicleAccess
+            : (m.contains('out_of_scope') ? context.t.apprVehicleNotInScope : context.t.apprCouldNotUpdateAccess),
         kind: NoticeKind.error,
       ));
     } finally {
@@ -3905,10 +3919,10 @@ class _VehicleDetailSheetState extends ConsumerState<_VehicleDetailSheet> {
       child: detail.when(
         loading: () => const Padding(padding: EdgeInsets.all(28), child: Center(child: CircularProgressIndicator())),
         error: (e, _) => Padding(padding: const EdgeInsets.all(20),
-            child: Text("Couldn't load this vehicle.", style: TextStyle(color: cs.error))),
+            child: Text(context.t.apprCouldNotLoadVehicle, style: TextStyle(color: cs.error))),
         data: (v) {
           if (v == null) {
-            return const Padding(padding: EdgeInsets.all(20), child: Text('This vehicle is no longer in your scope.'));
+            return Padding(padding: const EdgeInsets.all(20), child: Text(context.t.apprVehicleNoLongerInScope));
           }
           return SingleChildScrollView(
             child: Column(
@@ -3938,7 +3952,7 @@ class _VehicleDetailSheetState extends ConsumerState<_VehicleDetailSheet> {
                     IconButton(
                       key: const ValueKey('vehicle-detail-close'),
                       icon: const Icon(Icons.close),
-                      tooltip: 'Close',
+                      tooltip: context.t.apprClose,
                       onPressed: () => Navigator.of(context).pop(),
                     ),
                   ],
@@ -3961,7 +3975,7 @@ class _VehicleDetailSheetState extends ConsumerState<_VehicleDetailSheet> {
                         const SizedBox(width: 10),
                         Expanded(
                           child: Text(
-                            'Approved · ownership certificate not verified',
+                            context.t.apprVocNotVerified,
                             style: t.textTheme.bodySmall?.copyWith(
                                 color: cs.onErrorContainer, fontWeight: FontWeight.w600),
                           ),
@@ -3971,37 +3985,38 @@ class _VehicleDetailSheetState extends ConsumerState<_VehicleDetailSheet> {
                   ),
                 if (v.photos.isNotEmpty) ...[
                   const SizedBox(height: 16),
-                  _sectionLabel(t, cs, 'VEHICLE PHOTOS · ${v.photos.length} ANGLES'),
+                  _sectionLabel(t, cs, context.t.apprVehiclePhotosAngles('${v.photos.length}')),
                   const SizedBox(height: 8),
                   _photosGrid(v),
                 ],
                 const SizedBox(height: 16),
-                _sectionLabel(t, cs, 'VEHICLE'),
+                _sectionLabel(t, cs, context.t.apprSectionVehicle),
                 const SizedBox(height: 8),
                 _specGrid(t, cs, v),
                 if (v.ownerName != null || v.ownerIc != null || v.ownerPhone != null) ...[
                   const SizedBox(height: 16),
-                  _sectionLabel(t, cs, 'OWNER'),
+                  _sectionLabel(t, cs, context.t.apprSectionOwner),
                   const SizedBox(height: 8),
-                  if (v.ownerName != null) _ownerRow(t, cs, 'Owner name', v.ownerName!),
-                  if (v.ownerIc != null) _ownerRow(t, cs, 'Owner ID', '${v.ownerIc!} · ${v.ownerIdType ?? 'National ID'}'),
-                  if (v.ownerPhone != null) _ownerRow(t, cs, 'Owner phone', v.ownerPhone!),
+                  if (v.ownerName != null) _ownerRow(t, cs, context.t.apprOwnerNameLabel, v.ownerName!),
+                  if (v.ownerIc != null)
+                    _ownerRow(t, cs, context.t.apprOwnerId, '${v.ownerIc!} · ${v.ownerIdType ?? context.t.apprNationalId}'),
+                  if (v.ownerPhone != null) _ownerRow(t, cs, context.t.apprOwnerPhone, v.ownerPhone!),
                 ],
                 const SizedBox(height: 16),
-                _sectionLabel(t, cs, 'SERVICES & PERMITS'),
+                _sectionLabel(t, cs, context.t.apprSectionServicesPermits),
                 const SizedBox(height: 8),
                 _PermitsSection(vehicleId: widget.vehicleId, plate: v.plate, regYear: v.year, canManage: v.canManage),
                 const SizedBox(height: 16),
-                _sectionLabel(t, cs, 'WHO CAN DRIVE THIS · ${v.drivers.length}'),
+                _sectionLabel(t, cs, context.t.apprWhoCanDrive('${v.drivers.length}')),
                 const SizedBox(height: 6),
                 if (v.drivers.isEmpty)
-                  Text('No drivers assigned.', style: t.textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
+                  Text(context.t.apprNoDriversAssigned, style: t.textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
                 for (final dr in v.drivers) _driverRow(t, cs, v.canManage, dr),
                 const SizedBox(height: 16),
-                _sectionLabel(t, cs, 'VEHICLE DOCUMENTS'),
+                _sectionLabel(t, cs, context.t.apprVehicleDocumentsHeader),
                 const SizedBox(height: 6),
                 if (v.documents.isEmpty && !v.canManage)
-                  Text('No documents on file.', style: t.textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
+                  Text(context.t.apprNoDocumentsOnFile, style: t.textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
                 for (final d in v.documents) _docRow(t, cs, d, canManage: v.canManage),
                 if (v.canManage)
                   for (final ad in (ref.watch(approverAddableVehicleDocsProvider(widget.vehicleId)).asData?.value
@@ -4026,7 +4041,7 @@ class _VehicleDetailSheetState extends ConsumerState<_VehicleDetailSheet> {
                           key: const ValueKey('vehicle-edit'),
                           onPressed: _busyAction ? null : () => _editVehicle(v),
                           icon: const Icon(Icons.edit_outlined, size: 18),
-                          label: const Text('Edit vehicle'),
+                          label: Text(context.t.apprEditVehicle),
                         ),
                       ),
                       const SizedBox(width: 10),
@@ -4035,7 +4050,7 @@ class _VehicleDetailSheetState extends ConsumerState<_VehicleDetailSheet> {
                           key: const ValueKey('vehicle-assign-driver'),
                           onPressed: _busyAction ? null : () => _assignDriver(v),
                           icon: const Icon(Icons.person_add_alt_1_outlined, size: 18),
-                          label: const Text('Assign driver'),
+                          label: Text(context.t.apprAssignDriver),
                         ),
                       ),
                     ],
@@ -4052,7 +4067,7 @@ class _VehicleDetailSheetState extends ConsumerState<_VehicleDetailSheet> {
                       ),
                       onPressed: _busyAction ? null : _revokeMemberAccess,
                       icon: const Icon(Icons.block_outlined, size: 18),
-                      label: Text('Revoke ${widget.memberName.split(' ').first}’s access'),
+                      label: Text(context.t.apprRevokeNameAccess(widget.memberName.split(' ').first)),
                     ),
                   ],
                 ],
@@ -4070,15 +4085,17 @@ class _VehicleDetailSheetState extends ConsumerState<_VehicleDetailSheet> {
     final ready = r != null && r.allApproved;
     final String note;
     if (readiness.isLoading) {
-      note = 'Checking the documents…';
+      note = context.t.apprCheckingDocs;
     } else if (r == null) {
-      note = "Couldn't check the documents. Close and open the vehicle again.";
+      note = context.t.apprCouldNotCheckDocsReopen;
     } else if (ready) {
-      note = 'All required vehicle documents are approved.';
+      note = context.t.apprAllVehicleDocsApproved;
     } else if (r.waiting.isNotEmpty) {
-      note = 'Waiting for: ${r.waiting.join(', ')}';
+      note = context.t.apprWaitingFor(r.waiting.join(', '));
     } else {
-      note = '${r.notApproved} required vehicle document${r.notApproved == 1 ? '' : 's'} still need approval.';
+      note = r.notApproved == 1
+          ? context.t.apprVehicleDocsStillNeedOne('${r.notApproved}')
+          : context.t.apprVehicleDocsStillNeedMany('${r.notApproved}');
     }
     return Container(
       key: const ValueKey('vehicle-approve-card'),
@@ -4096,7 +4113,7 @@ class _VehicleDetailSheetState extends ConsumerState<_VehicleDetailSheet> {
             style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48)),
             onPressed: ready && !_busyAction ? () => _approveVehicle(v) : null,
             icon: const Icon(Icons.verified_outlined, size: 20),
-            label: const Text('Approve vehicle'),
+            label: Text(context.t.apprApproveVehicle),
           ),
           const SizedBox(height: 8),
           Text(note,
@@ -4112,14 +4129,14 @@ class _VehicleDetailSheetState extends ConsumerState<_VehicleDetailSheet> {
     final ok = await showAppDialog<bool>(
       id: 'dialog.approver-approve-vehicle-sheet', context: context,
       builder: (c) => AlertDialog(
-        title: Text('Approve ${v.plate}?'),
-        content: const Text('All required vehicle documents are approved. Mark this vehicle Approved?'),
+        title: Text(context.t.apprApprovePlateQ(v.plate)),
+        content: Text(context.t.apprApproveVehicleBody),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(context.t.apprCancel)),
           FilledButton(
             key: const ValueKey('vehicle-approve-confirm'),
             onPressed: () => Navigator.pop(c, true),
-            child: const Text('Approve')),
+            child: Text(context.t.apprApprove)),
         ],
       ),
     );
@@ -4132,13 +4149,13 @@ class _VehicleDetailSheetState extends ConsumerState<_VehicleDetailSheet> {
       if (!mounted) return;
       unawaited(showAppNotice(
         id: 'notice.approver-vehicle', context: context,
-        message: '${v.plate} approved.', kind: NoticeKind.success));
+        message: context.t.apprPlateApproved(v.plate), kind: NoticeKind.success));
     } catch (e) {
       if (!mounted) return;
       final m = e is PostgrestException ? e.message : e.toString();
       unawaited(showAppNotice(
         id: 'notice.approver-vehicle', context: context,
-        message: m.contains('not_allowed') ? "You can't change this vehicle's status." : "Couldn't approve the vehicle. Try again.",
+        message: m.contains('not_allowed') ? context.t.apprCantChangeVehicleStatus : context.t.apprCouldNotApproveVehicle,
         kind: NoticeKind.error));
     } finally {
       if (mounted) setState(() => _busyAction = false);
@@ -4157,15 +4174,15 @@ class _VehicleDetailSheetState extends ConsumerState<_VehicleDetailSheet> {
       Navigator.of(context).pop();
       unawaited(showAppNotice(
         id: 'notice.approver-vehicle', context: context,
-        message: 'Access revoked.', kind: NoticeKind.success));
+        message: context.t.apprAccessRevoked, kind: NoticeKind.success));
     } catch (e) {
       if (!mounted) return;
       final m = e is PostgrestException ? e.message : e.toString();
       unawaited(showAppNotice(
         id: 'notice.approver-vehicle', context: context,
         message: m.contains('not_allowed')
-            ? "You can't manage this vehicle."
-            : (m.contains('out_of_scope') ? "This vehicle isn't in your scope." : "Couldn't revoke access. Try again."),
+            ? context.t.apprCantManageVehicle
+            : (m.contains('out_of_scope') ? context.t.apprVehicleNotInScope : context.t.apprCouldNotRevokeAccess),
         kind: NoticeKind.error));
       if (mounted) setState(() => _busyAction = false);
     }
@@ -4181,14 +4198,14 @@ class _VehicleDetailSheetState extends ConsumerState<_VehicleDetailSheet> {
       if (!mounted) return;
       unawaited(showAppNotice(
         id: 'notice.approver-vehicle', context: context,
-        message: "Couldn't load your team. Try again.", kind: NoticeKind.error));
+        message: context.t.apprCouldNotLoadTeam, kind: NoticeKind.error));
       return;
     }
     if (!mounted) return;
     if (members.isEmpty) {
       unawaited(showAppNotice(
         id: 'notice.approver-vehicle', context: context,
-        message: 'No one in your team to assign yet.', kind: NoticeKind.info));
+        message: context.t.apprNoOneToAssign, kind: NoticeKind.info));
       return;
     }
     final choices = <SearchChoice<String>>[
@@ -4204,7 +4221,7 @@ class _VehicleDetailSheetState extends ConsumerState<_VehicleDetailSheet> {
         ),
     ];
     final memberId = await showSearchPicker<String>(
-      context, title: 'Assign a driver', choices: choices);
+      context, title: context.t.apprAssignADriver, choices: choices);
     if (memberId == null || !mounted) return;
 
     setState(() => _busyAction = true);
@@ -4216,8 +4233,8 @@ class _VehicleDetailSheetState extends ConsumerState<_VehicleDetailSheet> {
       unawaited(showAppNotice(
         id: 'notice.approver-vehicle', context: context,
         message: pending
-            ? "Request sent — the vehicle owner was notified and must approve it."
-            : 'Driver assigned.',
+            ? context.t.apprDriverRequestSent
+            : context.t.apprDriverAssigned,
         kind: NoticeKind.success));
     } catch (e) {
       if (!mounted) return;
@@ -4225,12 +4242,12 @@ class _VehicleDetailSheetState extends ConsumerState<_VehicleDetailSheet> {
       unawaited(showAppNotice(
         id: 'notice.approver-vehicle', context: context,
         message: m.contains('not_allowed')
-            ? "You can't manage this vehicle's drivers."
+            ? context.t.apprCantManageDrivers
             : (m.contains('member_out_of_scope')
-                ? "That person isn't in your team."
+                ? context.t.apprPersonNotInTeam
                 : (m.contains('out_of_scope')
-                    ? "This vehicle isn't in your scope."
-                    : "Couldn't assign the driver. Try again.")),
+                    ? context.t.apprVehicleNotInScope
+                    : context.t.apprCouldNotAssignDriver)),
         kind: NoticeKind.error));
     } finally {
       if (mounted) setState(() => _busyAction = false);
@@ -4255,17 +4272,17 @@ class _VehicleDetailSheetState extends ConsumerState<_VehicleDetailSheet> {
       if (!mounted) return;
       unawaited(showAppNotice(
         id: 'notice.approver-vehicle', context: context,
-        message: 'Vehicle updated.', kind: NoticeKind.success));
+        message: context.t.apprVehicleUpdated, kind: NoticeKind.success));
     } catch (e) {
       if (!mounted) return;
       final m = e is PostgrestException ? e.message : e.toString();
       unawaited(showAppNotice(
         id: 'notice.approver-vehicle', context: context,
         message: m.contains('not_allowed')
-            ? "You can't edit this vehicle."
+            ? context.t.apprCantEditVehicle
             : (m.contains('out_of_scope')
-                ? "This vehicle isn't in your scope."
-                : "Couldn't update the vehicle. Try again."),
+                ? context.t.apprVehicleNotInScope
+                : context.t.apprCouldNotUpdateVehicle),
         kind: NoticeKind.error));
     } finally {
       if (mounted) setState(() => _busyAction = false);
@@ -4285,10 +4302,10 @@ class _VehicleDetailSheetState extends ConsumerState<_VehicleDetailSheet> {
       unawaited(showAppNotice(
         id: 'notice.approver-vehicle', context: context,
         message: m.contains('not_allowed') || m.contains('not_authorized')
-            ? "You can't add documents for this vehicle."
+            ? context.t.apprCantAddVehicleDocs
             : (m.contains('already_exists')
-                ? 'That document already exists on this vehicle.'
-                : "Couldn't add the document. Try again."),
+                ? context.t.apprDocExistsOnVehicle
+                : context.t.apprCouldNotAddDoc),
         kind: NoticeKind.error));
       return;
     }
@@ -4309,7 +4326,7 @@ class _VehicleDetailSheetState extends ConsumerState<_VehicleDetailSheet> {
     if (mounted) {
       unawaited(showAppNotice(
         id: 'notice.approver-vehicle', context: context,
-        message: 'Document added — open it to upload the image.', kind: NoticeKind.success));
+        message: context.t.apprDocAddedOpenIt, kind: NoticeKind.success));
     }
   }
 
@@ -4320,20 +4337,20 @@ class _VehicleDetailSheetState extends ConsumerState<_VehicleDetailSheet> {
       trailing = FilledButton(
         key: ValueKey('vehicle-approve-${dr.assignmentId}'),
         onPressed: busy ? null : () => _setAccess(dr.assignmentId, 'approve'),
-        child: busy ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)) : const Text('Approve'),
+        child: busy ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)) : Text(context.t.apprApprove),
       );
     } else if (dr.state == 'active' && canManage) {
       trailing = OutlinedButton(
         key: ValueKey('vehicle-revoke-${dr.assignmentId}'),
         style: OutlinedButton.styleFrom(foregroundColor: cs.error),
         onPressed: busy ? null : () => _setAccess(dr.assignmentId, 'revoke'),
-        child: busy ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)) : const Text('Revoke'),
+        child: busy ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)) : Text(context.t.apprRevoke),
       );
     } else {
       final (label, good) = switch (dr.state) {
-        'active' => ('Active', true),
-        'pending' => ('Pending', false),
-        _ => ('Access ended', false),
+        'active' => (context.t.apprStatusActive, true),
+        'pending' => (context.t.apprPending, false),
+        _ => (context.t.apprAccessEnded, false),
       };
       trailing = Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
@@ -4347,7 +4364,7 @@ class _VehicleDetailSheetState extends ConsumerState<_VehicleDetailSheet> {
     final isMember = dr.driverId == widget.memberId;
     final sub = [
       if (dr.driverNo != null) '#${dr.driverNo}',
-      if (isMember) 'this member',
+      if (isMember) context.t.apprThisMember,
     ].join(' · ');
     return Card(
       margin: const EdgeInsets.symmetric(vertical: 4),
@@ -4390,7 +4407,11 @@ class _VehicleDetailSheetState extends ConsumerState<_VehicleDetailSheet> {
           Icon(ok ? Icons.check_circle_outline : Icons.cancel_outlined, size: 13, color: color),
           const SizedBox(width: 5),
           Text(
-            ok ? 'Plate match' : 'Plate mismatch${dr.permitPlate != null ? ' · ${dr.permitPlate}' : ''}',
+            ok
+                ? context.t.apprPlateMatch
+                : (dr.permitPlate != null
+                    ? context.t.apprPlateMismatchValue(dr.permitPlate!)
+                    : context.t.apprPlateMismatch),
             style: t.textTheme.labelSmall?.copyWith(color: color, fontWeight: FontWeight.w700),
           ),
         ],
@@ -4474,14 +4495,14 @@ class _VehicleDetailSheetState extends ConsumerState<_VehicleDetailSheet> {
 
   Widget _specGrid(ThemeData t, ColorScheme cs, VehicleDetail v) {
     final rows = <(String, String)>[
-      ('MAKE / MODEL', [v.make, v.model].whereType<String>().join(' ').trim().isEmpty ? '—' : [v.make, v.model].whereType<String>().join(' ')),
-      ('YEAR', v.year ?? '—'),
-      ('COLOUR', v.color ?? '—'),
-      ('TYPE', v.vehicleType ?? '—'),
-      ('ENERGY', v.energy ?? '—'),
-      ('STATUS', v.status == null ? '—' : v.status![0].toUpperCase() + v.status!.substring(1)),
-      if (v.vin != null) ('VIN', v.vin!),
-      if (v.engineNumber != null) ('ENGINE NO.', v.engineNumber!),
+      (context.t.apprSpecMakeModel, [v.make, v.model].whereType<String>().join(' ').trim().isEmpty ? '—' : [v.make, v.model].whereType<String>().join(' ')),
+      (context.t.apprSpecYear, v.year ?? '—'),
+      (context.t.apprSpecColour, v.color ?? '—'),
+      (context.t.apprSpecType, v.vehicleType ?? '—'),
+      (context.t.apprSpecEnergy, v.energy ?? '—'),
+      (context.t.apprSpecStatus, v.status == null ? '—' : v.status![0].toUpperCase() + v.status!.substring(1)),
+      if (v.vin != null) (context.t.apprSpecVin, v.vin!),
+      if (v.engineNumber != null) (context.t.apprSpecEngineNo, v.engineNumber!),
     ];
     Widget cell((String, String) r) => Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
@@ -4512,7 +4533,7 @@ class _VehicleDetailSheetState extends ConsumerState<_VehicleDetailSheet> {
 
   Widget _docRow(ThemeData t, ColorScheme cs, VehicleDoc d, {required bool canManage}) {
     final sub = [
-      if (d.expiry != null) 'Exp ${d.expiry}',
+      if (d.expiry != null) context.t.apprExpShort('${d.expiry}'),
       if (d.provider != null) d.provider,
     ].join(' · ');
     final opening = _openingDoc == d.id;
@@ -4587,7 +4608,7 @@ class _VehicleDetailSheetState extends ConsumerState<_VehicleDetailSheet> {
     if (doc == null) {
       unawaited(showAppNotice(
         id: 'notice.approver-vehicle', context: context,
-        message: "Couldn't open this document. Open it from the owner's Documents tab.",
+        message: context.t.apprCouldNotOpenDoc,
         kind: NoticeKind.error));
       return;
     }
@@ -4626,7 +4647,7 @@ class _PermitsSectionState extends ConsumerState<_PermitsSection> {
       if (!mounted) return;
       unawaited(showAppNotice(
         id: 'notice.approver-vehicle', context: context,
-        message: on ? 'E-hailing bypass turned on.' : 'E-hailing bypass turned off.',
+        message: on ? context.t.apprBypassOn : context.t.apprBypassOff,
         kind: NoticeKind.success));
     } catch (e) {
       if (!mounted) return;
@@ -4646,7 +4667,7 @@ class _PermitsSectionState extends ConsumerState<_PermitsSection> {
       if (!mounted) return;
       unawaited(showAppNotice(
         id: 'notice.approver-vehicle', context: context,
-        message: 'Permit revoked.', kind: NoticeKind.success));
+        message: context.t.apprPermitRevoked, kind: NoticeKind.success));
     } catch (e) {
       if (!mounted) return;
       unawaited(showAppNotice(
@@ -4669,10 +4690,10 @@ class _PermitsSectionState extends ConsumerState<_PermitsSection> {
 
   String _permitError(Object e) {
     final m = e is PostgrestException ? e.message : e.toString();
-    if (m.contains('not_allowed')) return "You can't manage this vehicle's permits.";
-    if (m.contains('out_of_scope')) return "This vehicle isn't in your scope.";
-    if (m.contains('permit_not_found')) return 'That permit is no longer on file.';
-    return "Couldn't update the permit. Try again.";
+    if (m.contains('not_allowed')) return context.t.apprCantManagePermits;
+    if (m.contains('out_of_scope')) return context.t.apprVehicleNotInScope;
+    if (m.contains('permit_not_found')) return context.t.apprPermitNotOnFile;
+    return context.t.apprCouldNotUpdatePermit;
   }
 
   @override
@@ -4688,7 +4709,7 @@ class _PermitsSectionState extends ConsumerState<_PermitsSection> {
       error: (_, _) => const SizedBox.shrink(),
       data: (vp) {
         if (vp == null) {
-          return Text('Permit details are unavailable here.',
+          return Text(context.t.apprPermitDetailsUnavailable,
               style: t.textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant));
         }
         final year = int.tryParse(widget.regYear ?? '');
@@ -4699,7 +4720,7 @@ class _PermitsSectionState extends ConsumerState<_PermitsSection> {
           children: [
             if (age != null) _ageCard(t, cs, age, year!),
             if (vp.permits.isEmpty)
-              Text('No permits configured for this vehicle.',
+              Text(context.t.apprNoPermitsConfigured,
                   style: t.textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant))
             else
               for (final p in vp.permits) _permitRow(t, cs, p),
@@ -4730,9 +4751,9 @@ class _PermitsSectionState extends ConsumerState<_PermitsSection> {
         children: [
           Row(
             children: [
-              Text('Vehicle age', style: t.textTheme.titleSmall),
+              Text(context.t.apprVehicleAge, style: t.textTheme.titleSmall),
               const Spacer(),
-              Text('$age yr${age == 1 ? '' : 's'} · reg. $year',
+              Text(age == 1 ? context.t.apprAgeYrReg('$age', '$year') : context.t.apprAgeYrsReg('$age', '$year'),
                   style: t.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w700)),
             ],
           ),
@@ -4749,8 +4770,12 @@ class _PermitsSectionState extends ConsumerState<_PermitsSection> {
           const SizedBox(height: 6),
           Text(
             over
-                ? 'Over the e-hailing $limit-year limit by ${-left} yr${left == -1 ? '' : 's'}. TEKSI (taxi): no limit.'
-                : 'e-Hailing limit $limit years · $left year${left == 1 ? '' : 's'} left (until ${year + limit}). TEKSI (taxi): no limit.',
+                ? (left == -1
+                    ? context.t.apprAgeOverLimitOne('$limit', '${-left}')
+                    : context.t.apprAgeOverLimitMany('$limit', '${-left}'))
+                : (left == 1
+                    ? context.t.apprAgeLeftOne('$limit', '$left', '${year + limit}')
+                    : context.t.apprAgeLeftMany('$limit', '$left', '${year + limit}')),
             style: t.textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant),
           ),
         ],
@@ -4760,8 +4785,8 @@ class _PermitsSectionState extends ConsumerState<_PermitsSection> {
 
   Widget _bypassRow(ThemeData t, ColorScheme cs, bool on, DateTime? until) {
     final sub = on && until != null
-        ? 'Bypassed until ${until.toIso8601String().split('T').first}'
-        : 'Let this vehicle take e-hailing jobs without a valid permit.';
+        ? context.t.apprBypassedUntil(until.toIso8601String().split('T').first)
+        : context.t.apprBypassHelp;
     return Card(
       margin: const EdgeInsets.only(top: 10),
       color: cs.tertiaryContainer.withValues(alpha: 0.4),
@@ -4773,7 +4798,7 @@ class _PermitsSectionState extends ConsumerState<_PermitsSection> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('E-hailing permit bypass', style: t.textTheme.titleSmall),
+                  Text(context.t.apprBypassTitle, style: t.textTheme.titleSmall),
                   Text(sub, style: t.textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
                 ],
               ),
@@ -4795,14 +4820,14 @@ class _PermitsSectionState extends ConsumerState<_PermitsSection> {
   Widget _permitRow(ThemeData t, ColorScheme cs, PermitItem p) {
     final state = p.status ?? p.state;
     final (label, color) = switch (state) {
-      'with' || 'withPermit' => ('On file', Colors.green.shade800),
-      'bypass' => ('Bypass', cs.tertiary),
-      'expired' => ('Expired', cs.error),
-      'without' => ('Missing', cs.error),
+      'with' || 'withPermit' => (context.t.apprPermitOnFile, Colors.green.shade800),
+      'bypass' => (context.t.apprPermitBypass, cs.tertiary),
+      'expired' => (context.t.apprExpired, cs.error),
+      'without' => (context.t.apprPermitMissing, cs.error),
       _ => (PermitStatus.parse(state).label, cs.onSurfaceVariant),
     };
     final sub = [
-      if (p.validUntil != null) 'Valid to ${p.validUntil!.toIso8601String().split('T').first}',
+      if (p.validUntil != null) context.t.apprValidTo(p.validUntil!.toIso8601String().split('T').first),
       if (p.issuer.isNotEmpty) p.issuer,
     ].join(' · ');
     // A permit can be revoked when it is actually on file (has a file/number).
@@ -4822,7 +4847,7 @@ class _PermitsSectionState extends ConsumerState<_PermitsSection> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(p.name.isEmpty ? (p.shortName.isEmpty ? 'Permit' : p.shortName) : p.name,
+                      Text(p.name.isEmpty ? (p.shortName.isEmpty ? context.t.apprPermit : p.shortName) : p.name,
                           style: t.textTheme.titleSmall),
                       if (sub.isNotEmpty)
                         Text(sub, style: t.textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
@@ -4848,7 +4873,7 @@ class _PermitsSectionState extends ConsumerState<_PermitsSection> {
                         key: ValueKey('permit-upload-${p.typeId}'),
                         onPressed: busy ? null : () => _openPermitSheet(p),
                         icon: const Icon(Icons.upload_outlined, size: 16),
-                        label: Text(onFile ? 'Replace' : 'Upload'),
+                        label: Text(onFile ? context.t.apprReplace : context.t.apprUpload),
                       ),
                       if (onFile)
                         TextButton(
@@ -4857,7 +4882,7 @@ class _PermitsSectionState extends ConsumerState<_PermitsSection> {
                           onPressed: busy ? null : () => _revoke(p),
                           child: busy
                               ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
-                              : const Text('Revoke'),
+                              : Text(context.t.apprRevoke),
                         ),
                     ],
                   ),
@@ -4883,7 +4908,7 @@ Future<bool?> openApproverPermitUpload(BuildContext context, WidgetRef ref, Perm
   if (permit == null) {
     unawaited(showAppNotice(
       id: 'notice.approver-permit', context: context,
-      message: "This vehicle isn't in your scope, or no permit applies to it.", kind: NoticeKind.error));
+      message: context.t.apprNoPermitApplies, kind: NoticeKind.error));
     return null;
   }
   final saved = await showAppSheet<bool>(
@@ -4933,7 +4958,9 @@ class VehiclePermitSheetState extends ConsumerState<VehiclePermitSheet> {
   }
 
   String get _permitName =>
-      widget.permit.name.isEmpty ? (widget.permit.shortName.isEmpty ? 'Permit' : widget.permit.shortName) : widget.permit.name;
+      widget.permit.name.isEmpty
+          ? (widget.permit.shortName.isEmpty ? context.t.apprPermit : widget.permit.shortName)
+          : widget.permit.name;
 
   /// Scan the operating / e-hailing permit (Malaysia: the APAD / EVP permit;
   /// named differently per country) and autofill the number and expiry with what
@@ -4958,7 +4985,7 @@ class VehiclePermitSheetState extends ConsumerState<VehiclePermitSheet> {
     if (png == null) {
       unawaited(showAppNotice(
         id: 'notice.approver-permit', context: context,
-        message: problem ?? "That PDF couldn't be read. Try a photo instead.", kind: NoticeKind.error));
+        message: problem ?? context.t.apprPdfUnreadable, kind: NoticeKind.error));
       return;
     }
     await _read((bytes: png, name: pdfPreviewName(f.name), ext: 'png', contentType: 'image/png'));
@@ -4975,7 +5002,7 @@ class VehiclePermitSheetState extends ConsumerState<VehiclePermitSheet> {
         if (!mounted) return;
         unawaited(showAppNotice(
           id: 'notice.approver-permit', context: context,
-          message: 'That image is too large. Try a smaller photo.', kind: NoticeKind.error));
+          message: context.t.apprImageTooLarge, kind: NoticeKind.error));
         return;
       }
       final permit = await ref.read(approverInboxRepositoryProvider).readVehiclePermit(dataUrl: url);
@@ -4990,10 +5017,10 @@ class VehiclePermitSheetState extends ConsumerState<VehiclePermitSheet> {
       unawaited(showAppNotice(
         id: 'notice.approver-permit', context: context,
         message: permit.isEmpty
-            ? 'Scanned, but nothing matched — type the details.'
+            ? context.t.apprScannedNothingMatched
             : (mismatch
-                ? "This permit reads for ${permit.plate} — not ${widget.plate}. Check it's the right permit."
-                : 'Read from the permit. Check the details before saving.'),
+                ? context.t.apprPermitPlateMismatch('${permit.plate}', '${widget.plate}')
+                : context.t.apprReadFromPermit),
         kind: permit.isEmpty
             ? NoticeKind.info
             : (mismatch ? NoticeKind.error : NoticeKind.success)));
@@ -5003,8 +5030,8 @@ class VehiclePermitSheetState extends ConsumerState<VehiclePermitSheet> {
       unawaited(showAppNotice(
         id: 'notice.approver-permit', context: context,
         message: m.contains('not_allowed')
-            ? "You can't scan permits."
-            : "Couldn't read the permit. Type the details instead.",
+            ? context.t.apprCantScanPermits
+            : context.t.apprCouldNotReadPermit,
         kind: NoticeKind.error));
     } finally {
       if (mounted) setState(() => _scanning = false);
@@ -5026,15 +5053,15 @@ class VehiclePermitSheetState extends ConsumerState<VehiclePermitSheet> {
       Navigator.of(context).pop(true);
       unawaited(showAppNotice(
         id: 'notice.approver-permit', context: context,
-        message: '$_permitName saved.', kind: NoticeKind.success));
+        message: context.t.apprNameSaved(_permitName), kind: NoticeKind.success));
     } catch (e) {
       if (!mounted) return;
       final m = e is PostgrestException ? e.message : e.toString();
       unawaited(showAppNotice(
         id: 'notice.approver-permit', context: context,
         message: m.contains('not_allowed')
-            ? "You can't manage this vehicle's permits."
-            : (m.contains('out_of_scope') ? "This vehicle isn't in your scope." : "Couldn't save the permit. Try again."),
+            ? context.t.apprCantManagePermits
+            : (m.contains('out_of_scope') ? context.t.apprVehicleNotInScope : context.t.apprCouldNotSavePermit),
         kind: NoticeKind.error));
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -5057,7 +5084,7 @@ class VehiclePermitSheetState extends ConsumerState<VehiclePermitSheet> {
           children: [
             Text(_permitName, style: text.titleLarge),
             const SizedBox(height: 2),
-            Text('Put the permit on file for this vehicle.',
+            Text(context.t.apprPutPermitOnFile,
                 style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant)),
             const SizedBox(height: 16),
             OutlinedButton.icon(
@@ -5066,14 +5093,14 @@ class VehiclePermitSheetState extends ConsumerState<VehiclePermitSheet> {
               icon: _scanning
                   ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
                   : const Icon(Icons.document_scanner_outlined, size: 18),
-              label: Text(_image == null ? 'Scan a photo' : 'Photo selected · scan again'),
+              label: Text(_image == null ? context.t.apprScanAPhoto : context.t.apprPhotoSelectedScanAgain),
             ),
             const SizedBox(height: 8),
             OutlinedButton.icon(
               key: const ValueKey('permit-pdf'),
               onPressed: (_busy || _scanning) ? null : _pdf,
               icon: const Icon(Icons.picture_as_pdf_outlined, size: 18),
-              label: const Text('Choose a PDF'),
+              label: Text(context.t.apprChooseAPdf),
             ),
             if (_readPlate != null) ...[
               const SizedBox(height: 12),
@@ -5089,12 +5116,12 @@ class VehiclePermitSheetState extends ConsumerState<VehiclePermitSheet> {
               controller: _number,
               enabled: !_busy,
               textCapitalization: TextCapitalization.characters,
-              decoration: const InputDecoration(labelText: 'Permit number', border: OutlineInputBorder()),
+              decoration: InputDecoration(labelText: context.t.apprPermitNumber, border: const OutlineInputBorder()),
             ),
             const SizedBox(height: 14),
             DateBoxesField(
               key: const ValueKey('permit-expiry'),
-              label: 'Expiry date',
+              label: context.t.apprExpiryDate,
               controller: _expiry,
               firstDate: DateTime(today.year - 1),
               lastDate: DateTime(today.year + 30),
@@ -5105,7 +5132,7 @@ class VehiclePermitSheetState extends ConsumerState<VehiclePermitSheet> {
               onPressed: _busy ? null : _save,
               child: _busy
                   ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
-                  : Text(widget.permit.fileUrl != null ? 'Save permit' : 'Put on file'),
+                  : Text(widget.permit.fileUrl != null ? context.t.apprSavePermit : context.t.apprPutOnFile),
             ),
           ],
         ),
@@ -5131,12 +5158,12 @@ class _PermitPlateChip extends StatelessWidget {
     final known = vehiclePlate != null;
     final (Color bg, Color fg, IconData icon, String msg) = !known
         ? (cs.surfaceContainerHighest, cs.onSurfaceVariant, Icons.info_outline,
-            'Permit reads for $readPlate.')
+            context.t.apprPermitReadsFor(readPlate))
         : matches
             ? (cs.primaryContainer, cs.onPrimaryContainer, Icons.check_circle_outline,
-                'Permit matches $readPlate.')
+                context.t.apprPermitMatches(readPlate))
             : (cs.errorContainer, cs.onErrorContainer, Icons.warning_amber_rounded,
-                'Permit reads for $readPlate — not $vehiclePlate.');
+                context.t.apprPermitReadsForNot(readPlate, '$vehiclePlate'));
     return Container(
       key: const ValueKey('permit-plate-chip'),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
@@ -5178,6 +5205,29 @@ class _VehicleEditSheet extends ConsumerStatefulWidget {
   static const List<String> ownerIdTypeOptions = [
     'National ID', 'Passport', 'Business Registration', 'Other',
   ];
+
+  /// The label of an [ownerIdTypeOptions] value (the stored value stays English).
+  static String _ownerIdTypeLabel(BuildContext context, String value) => switch (value) {
+        'National ID' => context.t.apprNationalId,
+        'Passport' => context.t.apprPassport,
+        'Business Registration' => context.t.apprBusinessRegistration,
+        'Other' => context.t.apprOther,
+        _ => value,
+      };
+
+  /// The caption of a [statusOptions] value, in the app's language.
+  static String _vehicleStatusLabel(BuildContext context, String value, String fallback) => switch (value) {
+        'approved' => context.t.apprStatusApproved,
+        'unapproved' => context.t.apprStatusUnapproved,
+        'unapproved-docs' => context.t.apprStatusUnapprovedDocs,
+        'permit-pending' => context.t.apprStatusPermitPending,
+        'permit-non-verified' => context.t.apprStatusPermitNotVerified,
+        'permit-verified' => context.t.apprStatusPermitVerified,
+        'changes-needed' => context.t.apprStatusChangesNeeded,
+        'blocked' => context.t.apprStatusBlocked,
+        'rejected' => context.t.apprStatusRejected,
+        _ => fallback,
+      };
 
   @override
   ConsumerState<_VehicleEditSheet> createState() => _VehicleEditSheetState();
@@ -5301,7 +5351,7 @@ class _VehicleEditSheetState extends ConsumerState<_VehicleEditSheet> {
         if (!mounted) return;
         unawaited(showAppNotice(
           id: 'notice.approver-vehicle', context: context,
-          message: 'That image is too large. Try a smaller photo.', kind: NoticeKind.error));
+          message: context.t.apprImageTooLarge, kind: NoticeKind.error));
         return;
       }
       final reg = await ref.read(approverInboxRepositoryProvider).readVehicleRegistration(dataUrl: url);
@@ -5309,21 +5359,21 @@ class _VehicleEditSheetState extends ConsumerState<_VehicleEditSheet> {
       if (reg.isEmpty) {
         unawaited(showAppNotice(
           id: 'notice.approver-vehicle', context: context,
-          message: 'Scanned, but nothing matched — type the details.', kind: NoticeKind.info));
+          message: context.t.apprScannedNothingMatched, kind: NoticeKind.info));
         return;
       }
       setState(() => _applyRegistration(reg));
       unawaited(showAppNotice(
         id: 'notice.approver-vehicle', context: context,
-        message: 'Read from the certificate. Check the details before saving.', kind: NoticeKind.success));
+        message: context.t.apprReadFromCertificate, kind: NoticeKind.success));
     } catch (e) {
       if (!mounted) return;
       final m = e.toString();
       unawaited(showAppNotice(
         id: 'notice.approver-vehicle', context: context,
         message: m.contains('not_allowed')
-            ? "You can't scan certificates."
-            : "Couldn't read the certificate. Type the details instead.",
+            ? context.t.apprCantScanCertificates
+            : context.t.apprCouldNotReadCertificate,
         kind: NoticeKind.error));
     } finally {
       if (mounted) setState(() => _scanning = false);
@@ -5363,26 +5413,26 @@ class _VehicleEditSheetState extends ConsumerState<_VehicleEditSheet> {
     final go = await showAppDialog<bool>(
       id: 'dialog.vehicle-catalog-ai', context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Find a make / model'),
+        title: Text(context.t.apprFindMakeModel),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             TextField(
               key: const ValueKey('ai-make'), controller: makeCtrl, autofocus: true,
               textCapitalization: TextCapitalization.words,
-              decoration: const InputDecoration(labelText: 'Make', border: OutlineInputBorder())),
+              decoration: InputDecoration(labelText: context.t.apprMake, border: const OutlineInputBorder())),
             const SizedBox(height: 10),
             TextField(
               key: const ValueKey('ai-model'), controller: modelCtrl,
               textCapitalization: TextCapitalization.words,
-              decoration: const InputDecoration(labelText: 'Model (optional)', border: OutlineInputBorder())),
+              decoration: InputDecoration(labelText: context.t.apprModelOptional, border: const OutlineInputBorder())),
           ],
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(context.t.apprCancel)),
           FilledButton(
             key: const ValueKey('ai-search'),
-            onPressed: () => Navigator.pop(ctx, true), child: const Text('Search')),
+            onPressed: () => Navigator.pop(ctx, true), child: Text(context.t.apprSearch)),
         ],
       ),
     );
@@ -5400,7 +5450,7 @@ class _VehicleEditSheetState extends ConsumerState<_VehicleEditSheet> {
       if (found.isEmpty) {
         unawaited(showAppNotice(
           id: 'notice.approver-vehicle', context: context,
-          message: "Couldn't find that make/model. Check the spelling.", kind: NoticeKind.info));
+          message: context.t.apprMakeModelNotFound, kind: NoticeKind.info));
         return;
       }
       final pick = found.firstWhere((e) => model.isEmpty || e.model.toLowerCase() == model.toLowerCase(),
@@ -5413,13 +5463,13 @@ class _VehicleEditSheetState extends ConsumerState<_VehicleEditSheet> {
       });
       unawaited(showAppNotice(
         id: 'notice.approver-vehicle', context: context,
-        message: 'Added ${pick.make} ${pick.model} to the catalogue.', kind: NoticeKind.success));
+        message: context.t.apprAddedToCatalogue('${pick.make} ${pick.model}'), kind: NoticeKind.success));
     } catch (e) {
       if (!mounted) return;
       final m = e is PostgrestException ? e.message : e.toString();
       unawaited(showAppNotice(
         id: 'notice.approver-vehicle', context: context,
-        message: m.contains('not_allowed') ? "You can't add to the catalogue." : "Couldn't search. Try again.",
+        message: m.contains('not_allowed') ? context.t.apprCantAddToCatalogue : context.t.apprCouldNotSearch,
         kind: NoticeKind.error));
     } finally {
       if (mounted) setState(() => _busyAi = false);
@@ -5431,7 +5481,7 @@ class _VehicleEditSheetState extends ConsumerState<_VehicleEditSheet> {
     if (_make == null || _model == null) {
       unawaited(showAppNotice(
         id: 'notice.approver-vehicle', context: context,
-        message: 'Pick a make and model from the list.', kind: NoticeKind.info));
+        message: context.t.apprPickMakeModel, kind: NoticeKind.info));
       return;
     }
     // Every key present is applied server-side; a present-but-empty value clears
@@ -5456,7 +5506,7 @@ class _VehicleEditSheetState extends ConsumerState<_VehicleEditSheet> {
     Navigator.of(context).pop(patch);
   }
 
-  String? _required(String? v) => (v == null || v.trim().isEmpty) ? 'Required' : null;
+  String? _required(String? v) => (v == null || v.trim().isEmpty) ? context.t.apprRequired : null;
 
   @override
   Widget build(BuildContext context) {
@@ -5474,9 +5524,9 @@ class _VehicleEditSheetState extends ConsumerState<_VehicleEditSheet> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text('Edit vehicle', style: t.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
+              Text(context.t.apprEditVehicle, style: t.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
               const SizedBox(height: 4),
-              Text('Vehicle', style: t.textTheme.labelMedium?.copyWith(
+              Text(context.t.apprKindVehicle, style: t.textTheme.labelMedium?.copyWith(
                   color: t.colorScheme.onSurfaceVariant, fontWeight: FontWeight.w700)),
               const SizedBox(height: 10),
               OutlinedButton.icon(
@@ -5485,14 +5535,14 @@ class _VehicleEditSheetState extends ConsumerState<_VehicleEditSheet> {
                 icon: _scanning
                     ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
                     : const Icon(Icons.document_scanner_outlined, size: 18),
-                label: Text(_scanning ? 'Reading…' : 'Scan ownership certificate'),
+                label: Text(_scanning ? context.t.apprReading : context.t.apprScanOwnershipCert),
               ),
               const SizedBox(height: 12),
               TextFormField(
                 key: const ValueKey('vehicle-edit-plate'),
                 controller: _plate,
                 textCapitalization: TextCapitalization.characters,
-                decoration: const InputDecoration(labelText: 'Plate', border: OutlineInputBorder()),
+                decoration: InputDecoration(labelText: context.t.apprPlate, border: const OutlineInputBorder()),
                 validator: _required,
               ),
               const SizedBox(height: 12),
@@ -5500,20 +5550,20 @@ class _VehicleEditSheetState extends ConsumerState<_VehicleEditSheet> {
                 key: const ValueKey('vehicle-edit-make'),
                 initialValue: _make,
                 isExpanded: true,
-                decoration: const InputDecoration(labelText: 'Make', border: OutlineInputBorder()),
+                decoration: InputDecoration(labelText: context.t.apprMake, border: const OutlineInputBorder()),
                 items: [for (final m in _makes) DropdownMenuItem(value: m, child: Text(m))],
                 onChanged: _onMakeChanged,
-                validator: (v) => (v == null || v.isEmpty) ? 'Required' : null,
+                validator: (v) => (v == null || v.isEmpty) ? context.t.apprRequired : null,
               ),
               const SizedBox(height: 12),
               SearchableDropdownFormField<String>(
                 key: ValueKey('vehicle-edit-model-${_make ?? ''}'),
                 initialValue: _model,
                 isExpanded: true,
-                decoration: const InputDecoration(labelText: 'Model', border: OutlineInputBorder()),
+                decoration: InputDecoration(labelText: context.t.apprModel, border: const OutlineInputBorder()),
                 items: [for (final m in _modelsFor(_make)) DropdownMenuItem(value: m, child: Text(m))],
                 onChanged: _make == null ? null : _onModelChanged,
-                validator: (v) => (v == null || v.isEmpty) ? 'Required' : null,
+                validator: (v) => (v == null || v.isEmpty) ? context.t.apprRequired : null,
               ),
               Align(
                 alignment: Alignment.centerLeft,
@@ -5525,7 +5575,7 @@ class _VehicleEditSheetState extends ConsumerState<_VehicleEditSheet> {
                         key: const ValueKey('vehicle-edit-ai'),
                         onPressed: _aiLookup,
                         icon: const Icon(Icons.auto_awesome, size: 16),
-                        label: const Text("Can't find it? Search with AI")),
+                        label: Text(context.t.apprSearchWithAi)),
               ),
               const SizedBox(height: 4),
               Row(
@@ -5539,7 +5589,7 @@ class _VehicleEditSheetState extends ConsumerState<_VehicleEditSheet> {
                       key: const ValueKey('vehicle-edit-year'),
                       controller: _year,
                       keyboardType: TextInputType.number,
-                      decoration: const InputDecoration(labelText: 'Year', border: OutlineInputBorder()),
+                      decoration: InputDecoration(labelText: context.t.apprYear, border: const OutlineInputBorder()),
                     ),
                   ),
                 ],
@@ -5552,7 +5602,7 @@ class _VehicleEditSheetState extends ConsumerState<_VehicleEditSheet> {
                       key: const ValueKey('vehicle-edit-type'),
                       controller: _type,
                       textCapitalization: TextCapitalization.words,
-                      decoration: const InputDecoration(labelText: 'Type', border: OutlineInputBorder()),
+                      decoration: InputDecoration(labelText: context.t.apprType, border: const OutlineInputBorder()),
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -5561,7 +5611,7 @@ class _VehicleEditSheetState extends ConsumerState<_VehicleEditSheet> {
                       key: ValueKey('vehicle-edit-energy-${_make ?? ''}-${_model ?? ''}'),
                       initialValue: _energy,
                       isExpanded: true,
-                      decoration: const InputDecoration(labelText: 'Energy', border: OutlineInputBorder()),
+                      decoration: InputDecoration(labelText: context.t.apprEnergy, border: const OutlineInputBorder()),
                       items: [for (final e in _energiesFor(_make, _model)) DropdownMenuItem(value: e, child: Text(e))],
                       onChanged: (v) => setState(() => _energy = v),
                     ),
@@ -5573,19 +5623,19 @@ class _VehicleEditSheetState extends ConsumerState<_VehicleEditSheet> {
                 key: const ValueKey('vehicle-edit-seats'),
                 controller: _seats,
                 keyboardType: TextInputType.number,
-                decoration: const InputDecoration(
-                  labelText: 'Seats', border: OutlineInputBorder(),
-                  helperText: 'From the vehicle ownership certificate'),
+                decoration: InputDecoration(
+                  labelText: context.t.apprSeats, border: const OutlineInputBorder(),
+                  helperText: context.t.apprSeatsHelper),
               ),
               const SizedBox(height: 12),
               SearchableDropdownFormField<String>(
                 key: const ValueKey('vehicle-edit-status'),
                 initialValue: _status,
                 isExpanded: true,
-                decoration: const InputDecoration(labelText: 'Status', border: OutlineInputBorder()),
+                decoration: InputDecoration(labelText: context.t.apprStatus, border: const OutlineInputBorder()),
                 items: [
                   for (final o in _VehicleEditSheet.statusOptions)
-                    DropdownMenuItem(value: o.$1, child: Text(o.$2)),
+                    DropdownMenuItem(value: o.$1, child: Text(_VehicleEditSheet._vehicleStatusLabel(context, o.$1, o.$2))),
                 ],
                 onChanged: (v) => setState(() => _status = v),
               ),
@@ -5594,45 +5644,45 @@ class _VehicleEditSheetState extends ConsumerState<_VehicleEditSheet> {
                 key: const ValueKey('vehicle-edit-vin'),
                 controller: _vin,
                 textCapitalization: TextCapitalization.characters,
-                decoration: const InputDecoration(labelText: 'VIN', border: OutlineInputBorder()),
+                decoration: InputDecoration(labelText: context.t.apprVin, border: const OutlineInputBorder()),
               ),
               const SizedBox(height: 12),
               TextFormField(
                 key: const ValueKey('vehicle-edit-engine'),
                 controller: _engine,
                 textCapitalization: TextCapitalization.characters,
-                decoration: const InputDecoration(labelText: 'Engine no.', border: OutlineInputBorder()),
+                decoration: InputDecoration(labelText: context.t.apprEngineNo, border: const OutlineInputBorder()),
               ),
               const SizedBox(height: 18),
-              Text('Owner', style: t.textTheme.labelMedium?.copyWith(
+              Text(context.t.apprOwner, style: t.textTheme.labelMedium?.copyWith(
                   color: t.colorScheme.onSurfaceVariant, fontWeight: FontWeight.w700)),
               const SizedBox(height: 10),
               TextFormField(
                 key: const ValueKey('vehicle-edit-owner-name'),
                 controller: _ownerName,
                 textCapitalization: TextCapitalization.words,
-                decoration: const InputDecoration(labelText: 'Owner name', border: OutlineInputBorder()),
+                decoration: InputDecoration(labelText: context.t.apprOwnerNameLabel, border: const OutlineInputBorder()),
               ),
               const SizedBox(height: 12),
               SearchableDropdownFormField<String>(
                 key: const ValueKey('vehicle-edit-owner-id-type'),
                 initialValue: ownerIdTypes.contains(_ownerIdType) ? _ownerIdType : null,
                 isExpanded: true,
-                decoration: const InputDecoration(labelText: 'Owner ID type', border: OutlineInputBorder()),
-                items: [for (final o in ownerIdTypes) DropdownMenuItem(value: o, child: Text(o))],
+                decoration: InputDecoration(labelText: context.t.apprOwnerIdType, border: const OutlineInputBorder()),
+                items: [for (final o in ownerIdTypes) DropdownMenuItem(value: o, child: Text(_VehicleEditSheet._ownerIdTypeLabel(context, o)))],
                 onChanged: (v) => setState(() => _ownerIdType = v),
               ),
               const SizedBox(height: 12),
               TextFormField(
                 key: const ValueKey('vehicle-edit-owner-ic'),
                 controller: _ownerIc,
-                decoration: const InputDecoration(labelText: 'Owner ID', border: OutlineInputBorder()),
+                decoration: InputDecoration(labelText: context.t.apprOwnerId, border: const OutlineInputBorder()),
               ),
               const SizedBox(height: 12),
               PhoneNumberField(
                 key: const ValueKey('vehicle-edit-owner-phone'),
                 keyPrefix: 'vehicle-edit-owner-phone',
-                label: 'Owner phone',
+                label: context.t.apprOwnerPhone,
                 initialPhone: widget.vehicle.ownerPhone,
                 onChanged: (v) => _ownerPhone = v,
               ),
@@ -5642,7 +5692,7 @@ class _VehicleEditSheetState extends ConsumerState<_VehicleEditSheet> {
                   Expanded(
                     child: OutlinedButton(
                       onPressed: () => Navigator.of(context).pop(),
-                      child: const Text('Cancel'),
+                      child: Text(context.t.apprCancel),
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -5650,7 +5700,7 @@ class _VehicleEditSheetState extends ConsumerState<_VehicleEditSheet> {
                     child: FilledButton(
                       key: const ValueKey('vehicle-edit-save'),
                       onPressed: _save,
-                      child: const Text('Save'),
+                      child: Text(context.t.apprSave),
                     ),
                   ),
                 ],
@@ -5702,7 +5752,7 @@ class _AssignVehicleSheetState extends ConsumerState<_AssignVehicleSheet> {
       final m = e is PostgrestException ? e.message : e.toString();
       unawaited(showAppNotice(
         id: 'notice.approver-vehicle', context: context,
-        message: m.contains('not_allowed') ? "You can't assign vehicles." : "Couldn't search. Try again.",
+        message: m.contains('not_allowed') ? context.t.apprCantAssignVehicles : context.t.apprCouldNotSearch,
         kind: NoticeKind.error));
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -5720,8 +5770,8 @@ class _AssignVehicleSheetState extends ConsumerState<_AssignVehicleSheet> {
       unawaited(showAppNotice(
         id: 'notice.approver-vehicle', context: context,
         message: pending
-            ? "Request sent — the vehicle owner was notified and must approve it."
-            : 'Access granted to ${widget.memberName}.',
+            ? context.t.apprDriverRequestSent
+            : context.t.apprAccessGrantedTo(widget.memberName),
         kind: NoticeKind.success));
     } catch (e) {
       if (!mounted) return;
@@ -5729,8 +5779,8 @@ class _AssignVehicleSheetState extends ConsumerState<_AssignVehicleSheet> {
       unawaited(showAppNotice(
         id: 'notice.approver-vehicle', context: context,
         message: m.contains('not_allowed')
-            ? "You can't assign vehicles."
-            : (m.contains('out_of_scope') ? "This vehicle isn't in your scope." : "Couldn't grant access. Try again."),
+            ? context.t.apprCantAssignVehicles
+            : (m.contains('out_of_scope') ? context.t.apprVehicleNotInScope : context.t.apprCouldNotGrantAccess),
         kind: NoticeKind.error));
       if (mounted) setState(() => _busy = false);
     }
@@ -5748,9 +5798,9 @@ class _AssignVehicleSheetState extends ConsumerState<_AssignVehicleSheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('Assign a vehicle', style: t.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
+          Text(context.t.apprAssignAVehicle, style: t.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
           const SizedBox(height: 4),
-          Text('Find a registered vehicle by plate, then grant ${widget.memberName} access to drive it.',
+          Text(context.t.apprAssignVehicleBody(widget.memberName),
               style: t.textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
           const SizedBox(height: 14),
           TextField(
@@ -5758,7 +5808,7 @@ class _AssignVehicleSheetState extends ConsumerState<_AssignVehicleSheet> {
             controller: _plate,
             enabled: !_busy,
             textCapitalization: TextCapitalization.characters,
-            decoration: const InputDecoration(labelText: 'Plate number', border: OutlineInputBorder()),
+            decoration: InputDecoration(labelText: context.t.apprPlateNumber, border: const OutlineInputBorder()),
             onSubmitted: (_) => _find(),
           ),
           const SizedBox(height: 10),
@@ -5767,7 +5817,7 @@ class _AssignVehicleSheetState extends ConsumerState<_AssignVehicleSheet> {
             onPressed: _busy ? null : _find,
             child: _busy
                 ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
-                : const Text('Find vehicle'),
+                : Text(context.t.apprFindVehicle),
           ),
           const SizedBox(height: 14),
           if (_searched && hit != null) ...[
@@ -5785,14 +5835,17 @@ class _AssignVehicleSheetState extends ConsumerState<_AssignVehicleSheet> {
                       if (hit.ownerName != null)
                         Padding(
                           padding: const EdgeInsets.only(top: 4),
-                          child: Text('Owner: ${hit.ownerName}${hit.ownerIc == null ? '' : ' · ${hit.ownerIc}'}',
+                          child: Text(
+                              hit.ownerIc == null
+                                  ? context.t.apprOwnerName('${hit.ownerName}')
+                                  : context.t.apprOwnerNameIcShort('${hit.ownerName}', '${hit.ownerIc}'),
                               style: t.textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
                         ),
                       const SizedBox(height: 10),
                       FilledButton(
                         key: const ValueKey('assign-vehicle-grant'),
                         onPressed: _busy ? null : _grant,
-                        child: const Text('Grant access'),
+                        child: Text(context.t.apprGrantAccess),
                       ),
                     ],
                   ),
@@ -5807,8 +5860,8 @@ class _AssignVehicleSheetState extends ConsumerState<_AssignVehicleSheet> {
                 ),
                 child: Text(
                   hit.found
-                      ? "A vehicle with that plate exists, but it isn't in your scope to assign."
-                      : "No vehicle found with that plate.",
+                      ? context.t.apprPlateOutOfScope
+                      : context.t.apprNoVehicleWithPlate,
                   style: t.textTheme.bodyMedium,
                 ),
               ),
@@ -5818,7 +5871,7 @@ class _AssignVehicleSheetState extends ConsumerState<_AssignVehicleSheet> {
             alignment: Alignment.centerRight,
             child: OutlinedButton(
               onPressed: _busy ? null : () => Navigator.of(context).pop(false),
-              child: const Text('Done'),
+              child: Text(context.t.apprDoneButton),
             ),
           ),
         ],

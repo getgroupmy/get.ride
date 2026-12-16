@@ -15,6 +15,7 @@ import '../../core/mygig.dart' show MygigConfig, mygigMoney;
 import '../../core/mygig_extras.dart' show MygigReassignRule;
 import '../../core/mygig_hire.dart';
 import '../../data/mygig_repository.dart';
+import '../../l10n/l10n.dart';
 import '../../widgets/app_notice.dart';
 import '../../widgets/busy.dart';
 import '../../widgets/common.dart';
@@ -31,18 +32,18 @@ class MygigScheduledScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final async = ref.watch(mygigScheduledProvider);
     return Scaffold(
-      appBar: AppBar(title: const Text('Scheduled myGiG')),
+      appBar: AppBar(title: Text(context.t.gigTripScheduledMygig)),
       body: AsyncView(
         value: async,
         onRetry: () => ref.invalidate(mygigScheduledProvider),
         data: (list) => list.isEmpty
-            ? ListView(children: const [
-                MygigReassignInbox(),
+            ? ListView(children: [
+                const MygigReassignInbox(),
                 EmptyState(
-                  key: ValueKey('mygig-scheduled-empty'),
+                  key: const ValueKey('mygig-scheduled-empty'),
                   icon: Icons.event_outlined,
-                  title: 'No myGiG bookings yet',
-                  message: 'On the trip details, choose Later, or hire by time, to book a passenger ahead.',
+                  title: context.t.gigTripNoBookings,
+                  message: context.t.gigTripNoBookingsHint,
                 ),
               ])
             : RefreshIndicator(
@@ -58,8 +59,7 @@ class MygigScheduledScreen extends ConsumerWidget {
                       for (final b in list) MygigScheduledCard(booking: b, now: DateTime.now()),
                       const SizedBox(height: 4),
                       Text(
-                        'Later rides and hire by time you booked with myGiG. Each day of a daily, weekly or monthly hire '
-                        'starts here.',
+                        context.t.gigTripScheduledNote,
                         style: Theme.of(context).textTheme.bodySmall,
                       ),
                     ],
@@ -98,11 +98,11 @@ class MygigScheduledCard extends ConsumerWidget {
       id: 'mygig.booking-cash',
       context: context,
       builder: (c) => AlertDialog(
-        title: Text('Received ${mygigMoney(booking.due)} in cash?'),
-        content: const Text('Confirm only once the passenger has paid you. It is recorded on the booking.'),
+        title: Text(context.t.gigTripReceivedCashQ(mygigMoney(booking.due))),
+        content: Text(context.t.gigTripConfirmOncePaid),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Not yet')),
-          FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Received')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(context.t.gigTripNotYet)),
+          FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(context.t.gigTripReceived)),
         ],
       ),
     );
@@ -115,11 +115,11 @@ class MygigScheduledCard extends ConsumerWidget {
       id: 'mygig.booking-cancel',
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Cancel this booking?'),
-        content: const Text('The passenger is told, and everything they paid is refunded.'),
+        title: Text(context.t.gigTripCancelBookingQ),
+        content: Text(context.t.gigTripPaxToldRefund),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Keep booking')),
-          FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Cancel booking')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(context.t.gigTripKeepBooking)),
+          FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(context.t.gigTripCancelBooking)),
         ],
       ),
     );
@@ -130,8 +130,8 @@ class MygigScheduledCard extends ConsumerWidget {
         await showAppNotice(
           id: 'notice.mygig',
           context: context,
-          title: 'Booking cancelled',
-          message: 'The passenger was told. What they paid is refunded.',
+          title: context.t.gigTripBookingCancelled,
+          message: context.t.gigTripPaxWasToldRefund,
         );
       }
     });
@@ -141,13 +141,15 @@ class MygigScheduledCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final t = Theme.of(context);
     final b = booking;
-    final tag = b.kind == MygigKind.trip ? 'Ride' : b.dayText ?? (b.kind == MygigKind.hourly ? 'Hourly' : b.title);
+    final tag = b.kind == MygigKind.trip
+        ? context.t.gigTripTagRide
+        : b.dayText ?? (b.kind == MygigKind.hourly ? context.t.gigTripTagHourly : b.title);
     final next = b.nextAt;
     final startLabel = b.rideId != null
-        ? 'Open today’s trip'
+        ? context.t.gigTripOpenTodaysTrip
         : b.days > 1 && b.nextDay['day'] != null
-        ? 'Start day ${b.nextDay['day']}'
-        : 'Start';
+        ? context.t.gigTripStartDay('${b.nextDay['day']}')
+        : context.t.gigTripStart;
     return Card(
       key: ValueKey('mygig-booking-${b.id}'),
       margin: const EdgeInsets.only(bottom: 10),
@@ -162,7 +164,7 @@ class MygigScheduledCard extends ConsumerWidget {
             Chip(label: Text(tag), visualDensity: VisualDensity.compact),
           ]),
           Text(b.whatText),
-          Text('${b.name} · from ${b.pickupName} · ${mygigMoney(b.price)}', style: t.textTheme.bodySmall),
+          Text(context.t.gigTripBookingLine(b.name, b.pickupName, mygigMoney(b.price)), style: t.textTheme.bodySmall),
           const SizedBox(height: 4),
           Row(children: [
             Icon(Icons.payments_outlined, size: 16, color: t.colorScheme.onSurfaceVariant),
@@ -173,7 +175,7 @@ class MygigScheduledCard extends ConsumerWidget {
           if (b.awaitingPayment)
             Padding(
               padding: const EdgeInsets.only(top: 6),
-              child: Text('Not confirmed until the passenger pays. It ends if they don’t pay in time.',
+              child: Text(context.t.gigTripNotConfirmedUntilPaid,
                   style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.error)),
             ),
           const SizedBox(height: 4),
@@ -189,14 +191,14 @@ class MygigScheduledCard extends ConsumerWidget {
                 key: const ValueKey('mygig-booking-link'),
                 icon: const Icon(Icons.link),
                 onPressed: () => _run(context, ref, () => ref.read(mygigRepositoryProvider).sendPayLink(b.id)),
-                child: Text(b.payUrl == null ? 'Send pay link' : 'Send it again'),
+                child: Text(b.payUrl == null ? context.t.gigTripSendPayLink : context.t.gigTripSendItAgain),
               ),
             if (!b.awaitingPayment && b.due > 0 && b.plan != 'business')
               BusyButton.text(
                 key: const ValueKey('mygig-booking-cash'),
                 icon: const Icon(Icons.payments_outlined),
                 onPressed: () => _cash(context, ref),
-                child: Text('Received ${mygigMoney(b.due)} in cash'),
+                child: Text(context.t.gigTripReceivedCash(mygigMoney(b.due))),
               ),
             // 0331: hand the booking (with the days left) to another driver.
             if (b.rideId == null && !b.awaitingPayment &&
@@ -206,18 +208,18 @@ class MygigScheduledCard extends ConsumerWidget {
                 key: const ValueKey('mygig-booking-reassign'),
                 icon: const Icon(Icons.swap_horiz),
                 onPressed: () => context.push('$mygigReassignPath?booking=${Uri.encodeComponent(b.id)}'),
-                label: const Text('Reassign'),
+                label: Text(context.t.gigTripReassign),
               ),
             if (b.canCancel)
               BusyButton.text(
                 key: const ValueKey('mygig-booking-cancel'),
                 icon: const Icon(Icons.close),
                 onPressed: () => _cancel(context, ref),
-                child: const Text('Cancel'),
+                child: Text(context.t.gigTripCancel),
               ),
           ]),
           if (!b.canStart && b.rideId == null && b.startFrom != null && !b.awaitingPayment)
-            Text('Start from ${mygigWhenText(b.startFrom!, now)}', style: t.textTheme.bodySmall),
+            Text(context.t.gigTripStartFrom(mygigWhenText(b.startFrom!, now)), style: t.textTheme.bodySmall),
         ]),
       ),
     );
@@ -235,7 +237,7 @@ class MygigScheduledButton extends StatelessWidget {
     final n = config?.scheduledCount ?? 0;
     return IconButton.filledTonal(
       key: const ValueKey('partner-mygig-scheduled'),
-      tooltip: n == 0 ? 'Scheduled myGiG' : 'Scheduled myGiG: $n',
+      tooltip: n == 0 ? context.t.gigTripScheduledMygig : context.t.gigTripScheduledMygigCount('$n'),
       onPressed: () => context.push(mygigScheduledPath),
       icon: Badge(isLabelVisible: n > 0, label: Text('$n'), child: const Icon(Icons.event)),
     );
@@ -254,16 +256,15 @@ class MygigPassengerBookingCard extends ConsumerWidget {
       id: 'mygig.my-booking-cancel',
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Cancel this booking?'),
+        title: Text(context.t.gigTripCancelBookingQ),
         content: Text(keep > 0
-            ? '${mygigMoney(keep)} you paid is kept for the driver; the rest is refunded.'
+            ? context.t.gigTripKeptForDriver(mygigMoney(keep))
             : !b.cancelFree && b.lateFee > 0
-                ? 'It is past the free-cancel time, so a ${mygigMoney(b.lateFee)} cancellation fee is charged to your '
-                    'GET.wallet for the driver.'
-                : 'It is free to cancel now. What you paid is refunded.'),
+                ? context.t.gigTripPastFreeCancel(mygigMoney(b.lateFee))
+                : context.t.gigTripFreeToCancel),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Keep booking')),
-          FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Cancel booking')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(context.t.gigTripKeepBooking)),
+          FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(context.t.gigTripCancelBooking)),
         ],
       ),
     );
@@ -295,7 +296,7 @@ class MygigPassengerBookingCard extends ConsumerWidget {
           Text(b.whatText),
           Text(
             [
-              '${d['name'] ?? 'Your driver'}',
+              '${d['name'] ?? context.t.gigTripYourDriver}',
               if (d['vehicle'] != null) '${d['vehicle']}',
               if (d['plate'] != null) '${d['plate']}',
               mygigMoney(b.price),
@@ -312,14 +313,14 @@ class MygigPassengerBookingCard extends ConsumerWidget {
                 key: const ValueKey('mygig-my-booking-follow'),
                 icon: const Icon(Icons.map_outlined),
                 onPressed: () => context.go('/ride/${b.rideId}'),
-                label: const Text('Follow the ride'),
+                label: Text(context.t.gigTripFollowRide),
               ),
             if (b.linkOwed > 0 && b.payUrl != null)
               TextButton.icon(
                 key: const ValueKey('mygig-my-booking-pay'),
                 icon: const Icon(Icons.payments_outlined),
                 onPressed: () => launchUrl(Uri.parse(b.payUrl!), mode: LaunchMode.externalApplication),
-                label: Text('Pay ${mygigMoney(b.linkOwed)}'),
+                label: Text(context.t.gigTripPayAmount(mygigMoney(b.linkOwed))),
               ),
             if (b.canCancel)
               TextButton.icon(
@@ -327,7 +328,7 @@ class MygigPassengerBookingCard extends ConsumerWidget {
                 style: TextButton.styleFrom(foregroundColor: t.colorScheme.error),
                 icon: const Icon(Icons.cancel_outlined),
                 onPressed: () => _cancel(context, ref),
-                label: const Text('Cancel booking'),
+                label: Text(context.t.gigTripCancelBooking),
               ),
           ]),
         ]),
@@ -383,7 +384,7 @@ class _MygigHireCardState extends State<MygigHireCard> {
       now: now,
     );
     final days = (g['days'] as num?)?.toInt() ?? 1;
-    final title = '${mygigKindFrom(r['hire_package']).label}${days > 1 ? ' · day ${g['dayNo']} of $days' : ''}';
+    final title = '${mygigKindFrom(r['hire_package']).label}${days > 1 ? ' · ${context.t.gigTripDayOf('${g['dayNo']}', '$days')}' : ''}';
     final over = h.overtimeMin > 0;
     return Card(
       key: const ValueKey('mygig-hire-card'),
@@ -393,16 +394,16 @@ class _MygigHireCardState extends State<MygigHireCard> {
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Text(title, style: t.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
           if (started == null)
-            const Text('The clock starts when you start the trip.')
+            Text(context.t.gigTripClockStarts)
           else ...[
-            Text('Time used today: ${h.used} of ${hours.toStringAsFixed(hours == hours.roundToDouble() ? 0 : 1)} h',
+            Text(context.t.gigTripTimeUsed(h.used, hours.toStringAsFixed(hours == hours.roundToDouble() ? 0 : 1)),
                 key: const ValueKey('mygig-hire-used')),
             if (over)
-              Text('Overtime ${h.overtimeMin} min · ${mygigMoney(h.overtime)} so far, paid before the day ends',
+              Text(context.t.gigTripOvertimeSoFar('${h.overtimeMin}', mygigMoney(h.overtime)),
                   key: const ValueKey('mygig-hire-overtime'), style: t.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
           ],
-          Text('${n(r['hire_km_included']).round()} km included today, then ${mygigMoney(n(r['hire_extra_km_rate']))} a km'),
-          Text('Overtime ${mygigMoney(n(r['hire_overtime_rate']))} an hour', style: t.textTheme.bodySmall),
+          Text(context.t.gigTripKmIncluded('${n(r['hire_km_included']).round()}', mygigMoney(n(r['hire_extra_km_rate'])))),
+          Text(context.t.gigTripOvertimeRate(mygigMoney(n(r['hire_overtime_rate']))), style: t.textTheme.bodySmall),
         ]),
       ),
     );
@@ -414,7 +415,7 @@ class _MygigHireCardState extends State<MygigHireCard> {
 String mygigEndHireLabel(Map<String, dynamic> row) {
   final g = row['mygig'];
   if (g is Map && g['days'] is num && (g['days'] as num) > 1 && (g['dayNo'] as num? ?? 0) < (g['days'] as num)) {
-    return 'End day ${g['dayNo']} of ${g['days']}';
+    return appText.gigTripEndDayOf('${g['dayNo']}', '${g['days']}');
   }
-  return 'End hire';
+  return appText.gigTripEndHire;
 }

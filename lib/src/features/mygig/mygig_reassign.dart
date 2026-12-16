@@ -13,6 +13,7 @@ import '../../core/mygig.dart' show MygigWay, mygigMoney;
 import '../../core/mygig_extras.dart';
 import '../../data/models.dart' show RideRequest, RideStatus;
 import '../../data/mygig_repository.dart';
+import '../../l10n/l10n.dart';
 import '../../widgets/app_notice.dart';
 import '../../widgets/busy.dart';
 import '../../widgets/common.dart';
@@ -119,7 +120,7 @@ class _MygigReassignScreenState extends ConsumerState<MygigReassignScreen> {
     if (id != null) return MygigReassignFollow(id: id);
     final async = ref.watch(mygigReassignOptionsProvider(_key));
     return Scaffold(
-      appBar: AppBar(title: Text(async.value?.during == true ? 'Hand over the ride' : 'Reassign the ride')),
+      appBar: AppBar(title: Text(async.value?.during == true ? context.t.gigTripHandOverRide : context.t.gigTripReassignRide)),
       body: AsyncView(
         value: async,
         onRetry: () => ref.invalidate(mygigReassignOptionsProvider(_key)),
@@ -139,12 +140,11 @@ class _MygigReassignScreenState extends ConsumerState<MygigReassignScreen> {
         padding: const EdgeInsets.all(16),
         children: [
           Text(
-            'The price, the trip and the payment stay the same. The new driver accepts first, then the passenger must '
-            'confirm the new driver before anything changes.',
+            context.t.gigTripReassignIntro,
             style: t.textTheme.bodyMedium,
           ),
           const SizedBox(height: 12),
-          Text('Why', style: t.textTheme.titleSmall),
+          Text(context.t.gigTripWhy, style: t.textTheme.titleSmall),
           const SizedBox(height: 6),
           Wrap(spacing: 8, runSpacing: 8, children: [
             for (final r in o.reasons)
@@ -156,10 +156,10 @@ class _MygigReassignScreenState extends ConsumerState<MygigReassignScreen> {
               ),
           ]),
           const SizedBox(height: 16),
-          Text('Nearby drivers with myGiG', style: t.textTheme.titleSmall),
+          Text(context.t.gigTripNearbyDrivers, style: t.textTheme.titleSmall),
           const SizedBox(height: 6),
           if (o.drivers.isEmpty)
-            Text('No myGiG drivers within ${o.nearKm.toStringAsFixed(0)} km right now. Enter a driver’s code below.',
+            Text(context.t.gigTripNoDriversNear(o.nearKm.toStringAsFixed(0)),
                 style: t.textTheme.bodySmall)
           else
             Card(
@@ -177,7 +177,7 @@ class _MygigReassignScreenState extends ConsumerState<MygigReassignScreen> {
                       enabled: d.eligible,
                       title: Text('${d.name} · ${d.ratingText}'),
                       subtitle: Text.rich(TextSpan(children: [
-                        TextSpan(text: [d.carText, '${d.km.toStringAsFixed(1)} km away'].where((s) => s.isNotEmpty).join(' · ')),
+                        TextSpan(text: [d.carText, context.t.gigTripKmAway(d.km.toStringAsFixed(1))].where((s) => s.isNotEmpty).join(' · ')),
                         if (!d.eligible)
                           TextSpan(text: ' · ${d.why}', style: TextStyle(color: t.colorScheme.error)),
                       ])),
@@ -190,18 +190,17 @@ class _MygigReassignScreenState extends ConsumerState<MygigReassignScreen> {
             key: const ValueKey('mygig-reassign-code'),
             controller: _code,
             textCapitalization: TextCapitalization.characters,
-            decoration: const InputDecoration(labelText: 'Or enter a driver’s code', hintText: 'My Ride code or GET.me QR'),
+            decoration: InputDecoration(labelText: context.t.gigTripEnterDriverCode, hintText: context.t.gigTripCodeHint),
             onChanged: (_) => setState(() {
               if (_code.text.trim().isNotEmpty) _to = null;
             }),
           ),
           const SizedBox(height: 8),
           if (o.way == 'here')
-            Text('This passenger gave no phone, so they confirm the new driver on your phone.', style: t.textTheme.bodySmall),
+            Text(context.t.gigTripNoPhoneConfirmHere, style: t.textTheme.bodySmall),
           Text(
-            'They have ${o.answerMin} min to answer. With no answer, '
-            '${mygigNoAnswerText(keep: o.keepOnNoAnswer, kept: 'you keep the ride')}.'
-            '${o.sameOrBigger ? ' Only a vehicle as big as yours or bigger can be chosen.' : ''}',
+            '${context.t.gigTripAnswerWithin('${o.answerMin}', mygigNoAnswerText(keep: o.keepOnNoAnswer, kept: context.t.gigTripYouKeepRide))}'
+            '${o.sameOrBigger ? ' ${context.t.gigTripSameOrBigger}' : ''}',
             style: t.textTheme.bodySmall,
           ),
         ],
@@ -219,7 +218,7 @@ class _MygigReassignScreenState extends ConsumerState<MygigReassignScreen> {
           key: const ValueKey('mygig-reassign-send'),
           icon: const Icon(Icons.send),
           onPressed: ready ? _send : null,
-          child: Text(chosen != null ? 'Send to ${chosen.name}' : 'Send to the new driver'),
+          child: Text(chosen != null ? context.t.gigTripSendTo(chosen.name) : context.t.gigTripSendToNewDriver),
         ),
       ),
     );
@@ -239,7 +238,8 @@ class MygigReassignFollow extends ConsumerWidget {
         await openMygigWhatsApp(MygigSent(offerId: r.id, way: MygigWay.whatsapp, link: v['link'] as String?,
             message: v['message'] as String?, phone: v['phone'] as String?));
       } else if (context.mounted) {
-        await showAppNotice(id: 'notice.mygig', context: context, title: 'Sent again', message: 'The passenger was texted a new link.');
+        await showAppNotice(id: 'notice.mygig', context: context, title: context.t.gigTripSentAgain,
+            message: context.t.gigTripPassengerTextedLink);
       }
     } catch (e) {
       if (context.mounted) showError(context, e);
@@ -266,7 +266,7 @@ class MygigReassignFollow extends ConsumerWidget {
     final async = ref.watch(mygigReassignProvider(id));
     final t = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(async.value?.during == true ? 'Hand over the ride' : 'Reassign the ride')),
+      appBar: AppBar(title: Text(async.value?.during == true ? context.t.gigTripHandOverRide : context.t.gigTripReassignRide)),
       body: AsyncView(
         value: async,
         onRetry: () => ref.invalidate(mygigReassignProvider(id)),
@@ -289,10 +289,10 @@ class MygigReassignFollow extends ConsumerWidget {
               const SizedBox(height: 12),
               Text(
                 switch (r.stage) {
-                  MygigReassignStage.driver => 'Sent to ${r.to.name}',
-                  MygigReassignStage.passenger => '${r.to.name} accepted. Waiting for the passenger',
-                  MygigReassignStage.done => 'Handed over',
-                  _ => 'The ride is still yours',
+                  MygigReassignStage.driver => context.t.gigTripSentTo(r.to.name),
+                  MygigReassignStage.passenger => context.t.gigTripAcceptedWaitingPax(r.to.name),
+                  MygigReassignStage.done => context.t.gigTripHandedOver,
+                  _ => context.t.gigTripRideStillYours,
                 },
                 textAlign: TextAlign.center,
                 style: t.textTheme.titleLarge,
@@ -306,10 +306,9 @@ class MygigReassignFollow extends ConsumerWidget {
                   padding: const EdgeInsets.only(top: 8),
                   child: Text(
                     r.stage == MygigReassignStage.passenger
-                        ? 'No answer by ${TimeOfDay.fromDateTime(r.answerBy!).format(context)}: '
-                            '${mygigNoAnswerText(keep: r.keepOnNoAnswer, kept: 'the ride stays with you')}. '
-                            'Until then the ride is still yours.'
-                        : '${r.to.name} has until ${TimeOfDay.fromDateTime(r.answerBy!).format(context)} to answer.',
+                        ? context.t.gigTripNoAnswerBy(TimeOfDay.fromDateTime(r.answerBy!).format(context),
+                            mygigNoAnswerText(keep: r.keepOnNoAnswer, kept: context.t.gigTripRideStaysWithYou))
+                        : context.t.gigTripHasUntil(r.to.name, TimeOfDay.fromDateTime(r.answerBy!).format(context)),
                     style: t.textTheme.bodySmall,
                   ),
                 ),
@@ -319,21 +318,21 @@ class MygigReassignFollow extends ConsumerWidget {
                   key: const ValueKey('mygig-reassign-show'),
                   icon: const Icon(Icons.screen_rotation),
                   onPressed: () => _showPassenger(context, r),
-                  label: const Text('Show the passenger'),
+                  label: Text(context.t.gigTripShowPassenger),
                 ),
               if (r.stage == MygigReassignStage.passenger && (r.way == 'whatsapp' || r.way == 'sms'))
                 BusyButton.tonal(
                   key: const ValueKey('mygig-reassign-resend'),
                   icon: Icon(r.way == 'whatsapp' ? Icons.chat_outlined : Icons.sms_outlined),
                   onPressed: () => _resend(context, ref, r),
-                  child: Text(r.way == 'whatsapp' ? 'Send the link on WhatsApp' : 'Text the link again'),
+                  child: Text(r.way == 'whatsapp' ? context.t.gigTripSendLinkWhatsApp : context.t.gigTripTextLinkAgain),
                 ),
               const SizedBox(height: 8),
               if (r.open)
                 BusyButton.outlined(
                   key: const ValueKey('mygig-reassign-stop'),
                   onPressed: () => _stop(context, ref, r),
-                  child: const Text('Stop reassigning'),
+                  child: Text(context.t.gigTripStopReassigning),
                 )
               else
                 FilledButton(
@@ -341,7 +340,7 @@ class MygigReassignFollow extends ConsumerWidget {
                   onPressed: () => context.go(r.stage == MygigReassignStage.done || r.rideId == null
                       ? (r.bookingId != null ? '/drive/mygig/scheduled' : '/drive')
                       : '/drive/trip/${r.rideId}'),
-                  child: const Text('OK'),
+                  child: Text(context.t.gigTripOk),
                 ),
             ],
           ),
@@ -364,14 +363,15 @@ class MygigReassignSummary extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.all(12),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('From ${r.pickupName}'),
-          for (final s in r.stopNames) Text('Stop: $s'),
-          Text('To ${r.dropName}'),
+          Text(context.t.gigTripFrom(r.pickupName)),
+          for (final s in r.stopNames) Text(context.t.gigTripStop(s)),
+          Text(context.t.gigTripTo(r.dropName)),
           const SizedBox(height: 6),
-          Text([r.kindName, r.whenText, if (r.daysLeft != null && (r.days ?? 1) > 1) '${r.daysLeft} of ${r.days} days left']
+          Text([r.kindName, r.whenText, if (r.daysLeft != null && (r.days ?? 1) > 1) context.t.gigTripDaysLeft('${r.daysLeft}', '${r.days}')]
               .join(' · '), style: t.textTheme.bodySmall),
           if (r.passenger != null || r.me != 'passenger')
-            Text('${r.passenger ?? 'Passenger'} · ${r.registered ? 'registered' : 'not registered (trip link)'} · ${r.whoText}',
+            Text('${r.passenger ?? context.t.gigTripPassenger} · '
+                '${r.registered ? context.t.gigTripRegistered : context.t.gigTripNotRegistered} · ${r.whoText}',
                 style: t.textTheme.bodySmall),
           const SizedBox(height: 6),
           Row(children: [
@@ -411,7 +411,7 @@ class _MygigReassignOfferScreenState extends ConsumerState<MygigReassignOfferScr
   Widget build(BuildContext context) {
     final async = ref.watch(mygigReassignProvider(widget.id));
     return Scaffold(
-      appBar: AppBar(title: const Text('Take over this ride?')),
+      appBar: AppBar(title: Text(context.t.gigTripTakeOverQ)),
       body: AsyncView(
         value: async,
         onRetry: () => ref.invalidate(mygigReassignProvider(widget.id)),
@@ -429,22 +429,22 @@ class _MygigReassignOfferScreenState extends ConsumerState<MygigReassignOfferScr
         key: const ValueKey('mygig-reassign-offer'),
         padding: const EdgeInsets.all(16),
         children: [
-          Text('From ${r.from.name}: ${r.reason.toLowerCase()}.', style: t.textTheme.bodyLarge),
+          Text(context.t.gigTripFromReason(r.from.name, r.reason.toLowerCase()), style: t.textTheme.bodyLarge),
           const SizedBox(height: 8),
           MygigReassignSummary(reassign: r),
           Card(
             child: ListTile(
               leading: const Icon(Icons.payments_outlined),
-              title: Text('Agreed price ${mygigMoney(r.total)}${r.kind == 'trip' ? '' : ' · ${r.kindName}'}'),
-              subtitle: Text('The passenger already agreed this price, so your own myGiG prices don’t apply. ${r.moneyLine}'),
+              title: Text('${context.t.gigTripAgreedPrice(mygigMoney(r.total))}${r.kind == 'trip' ? '' : ' · ${r.kindName}'}'),
+              subtitle: Text('${context.t.gigTripAlreadyAgreed} ${r.moneyLine}'),
             ),
           ),
           if (r.plan != null)
             Card(
               child: ListTile(
                 leading: const Icon(Icons.verified_user_outlined),
-                title: Text('Your myGiG plan: ${r.plan!.text}'),
-                subtitle: const Text('It applies to this ride like any of yours.'),
+                title: Text(context.t.gigTripYourPlan(r.plan!.text)),
+                subtitle: Text(context.t.gigTripPlanApplies),
               ),
             ),
           if (r.stage == MygigReassignStage.driver)
@@ -453,20 +453,23 @@ class _MygigReassignOfferScreenState extends ConsumerState<MygigReassignOfferScr
               value: _ack,
               onChanged: (v) => setState(() => _ack = v ?? false),
               controlAffinity: ListTileControlAffinity.leading,
-              title: const Text('I accept this ride at the agreed price'),
-              subtitle: Text('I’ll pick up ${r.passenger ?? 'the passenger'} at ${r.pickupName}'
-                  '${r.when == 'now' || r.when == 'during' ? '' : ', ${r.when}'} in my ${[r.to.vehicle, r.to.plate].whereType<String>().join(', ')}. '
-                  'The passenger confirms me before the ride is mine.'),
+              title: Text(context.t.gigTripIAcceptAgreed),
+              subtitle: Text(context.t.gigTripIllPickUp(
+                r.passenger ?? context.t.gigTripThePassenger,
+                r.pickupName,
+                r.when == 'now' || r.when == 'during' ? '' : ', ${r.when}',
+                [r.to.vehicle, r.to.plate].whereType<String>().join(', '),
+              )),
             )
           else
             Padding(
               padding: const EdgeInsets.only(top: 8),
               child: Text(
                 switch (r.stage) {
-                  MygigReassignStage.passenger => 'You accepted. Waiting for the passenger to confirm you.',
-                  MygigReassignStage.done => 'The passenger confirmed you. The ride is yours.',
-                  MygigReassignStage.declined => 'You declined.',
-                  _ => 'This request has ended.',
+                  MygigReassignStage.passenger => context.t.gigTripYouAcceptedWaiting,
+                  MygigReassignStage.done => context.t.gigTripPaxConfirmedYou,
+                  MygigReassignStage.declined => context.t.gigTripYouDeclined,
+                  _ => context.t.gigTripRequestEnded,
                 },
                 key: const ValueKey('mygig-reassign-offer-state'),
                 style: t.textTheme.titleMedium,
@@ -485,7 +488,7 @@ class _MygigReassignOfferScreenState extends ConsumerState<MygigReassignOfferScr
           child: FilledButton(
             key: const ValueKey('mygig-reassign-open'),
             onPressed: () => context.go(r.rideId != null ? '/drive/trip/${r.rideId}' : '/drive/mygig/scheduled'),
-            child: Text(r.rideId != null ? 'Open the ride' : 'Open Scheduled myGiG'),
+            child: Text(r.rideId != null ? context.t.gigTripOpenRide : context.t.gigTripOpenScheduled),
           ),
         ),
       );
@@ -499,13 +502,13 @@ class _MygigReassignOfferScreenState extends ConsumerState<MygigReassignOfferScr
             key: const ValueKey('mygig-reassign-accept'),
             icon: const Icon(Icons.check),
             onPressed: _ack ? () => _answer(true) : null,
-            child: const Text('Accept the ride'),
+            child: Text(context.t.gigTripAcceptRide),
           ),
           const SizedBox(height: 8),
           BusyButton.tonal(
             key: const ValueKey('mygig-reassign-decline'),
             onPressed: () => _answer(false),
-            child: const Text('Decline'),
+            child: Text(context.t.gigTripDecline),
           ),
         ]),
       ),
@@ -536,9 +539,9 @@ class _MygigReassignConfirmState extends State<MygigReassignConfirm> {
       key: const ValueKey('mygig-reassign-confirm'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text('Your driver is changing', style: t.textTheme.headlineSmall),
+        Text(context.t.gigTripDriverChanging, style: t.textTheme.headlineSmall),
         const SizedBox(height: 6),
-        Text('${r.from.name} can’t take your ride: ${r.reason.toLowerCase()}. ${to.name} has accepted it at the same price.'),
+        Text(context.t.gigTripCantTake(r.from.name, r.reason.toLowerCase(), to.name)),
         const SizedBox(height: 8),
         Card(
           child: ListTile(
@@ -550,7 +553,7 @@ class _MygigReassignConfirmState extends State<MygigReassignConfirm> {
                 const TextSpan(text: ' · '),
                 TextSpan(text: to.plate, style: const TextStyle(fontWeight: FontWeight.w700)),
               ],
-              TextSpan(text: '\n${r.when == 'during' ? 'Meets you on the way to swap cars' : r.when == 'now' ? 'Coming to your pickup' : 'Picks you up ${r.when}'}'),
+              TextSpan(text: '\n${r.when == 'during' ? context.t.gigTripMeetsToSwap : r.when == 'now' ? context.t.gigTripComingToPickup : context.t.gigTripPicksYouUp(r.when)}'),
             ])),
             isThreeLine: true,
           ),
@@ -560,7 +563,7 @@ class _MygigReassignConfirmState extends State<MygigReassignConfirm> {
           color: t.colorScheme.secondaryContainer,
           child: ListTile(
             leading: Icon(Icons.verified_outlined, color: t.colorScheme.onSecondaryContainer),
-            title: Text('Same price ${mygigMoney(r.total)}, same payment',
+            title: Text(context.t.gigTripSamePrice(mygigMoney(r.total)),
                 style: TextStyle(color: t.colorScheme.onSecondaryContainer)),
             subtitle: Text(r.passengerMoneyLine(), style: TextStyle(color: t.colorScheme.onSecondaryContainer)),
           ),
@@ -570,32 +573,32 @@ class _MygigReassignConfirmState extends State<MygigReassignConfirm> {
           value: _ack,
           onChanged: (v) => setState(() => _ack = v ?? false),
           controlAffinity: ListTileControlAffinity.leading,
-          title: Text('I understand my driver is now ${to.name}'),
-          subtitle: Text('${[to.vehicle, if (to.plate != null) 'plate ${to.plate}'].whereType<String>().join(', ')}. '
-              'I’ll check the plate before I get in.'),
+          title: Text(context.t.gigTripUnderstandDriver(to.name)),
+          subtitle: Text('${[to.vehicle, if (to.plate != null) context.t.gigTripPlate(to.plate!)].whereType<String>().join(', ')}. '
+              '${context.t.gigTripCheckPlate}'),
         ),
         if (r.answerBy != null)
           Text(
-            'Please answer by ${TimeOfDay.fromDateTime(r.answerBy!).format(context)}. With no answer, '
-            '${mygigNoAnswerText(keep: r.keepOnNoAnswer, kept: '${r.from.name} keeps your ride')}.',
+            context.t.gigTripPleaseAnswerBy(TimeOfDay.fromDateTime(r.answerBy!).format(context),
+                mygigNoAnswerText(keep: r.keepOnNoAnswer, kept: context.t.gigTripKeepsYourRide(r.from.name))),
             style: t.textTheme.bodySmall,
           ),
         const SizedBox(height: 12),
         BusyButton.filled(
           key: const ValueKey('mygig-reassign-pax-confirm'),
           onPressed: _ack ? () => widget.onAnswer('confirm', true) : null,
-          child: Text('Confirm ${to.name} as my driver'),
+          child: Text(context.t.gigTripConfirmAsDriver(to.name)),
         ),
         const SizedBox(height: 8),
         BusyButton.tonal(
           key: const ValueKey('mygig-reassign-pax-keep'),
           onPressed: () => widget.onAnswer('keep', false),
-          child: Text('Keep ${r.from.name}'),
+          child: Text(context.t.gigTripKeepDriver(r.from.name)),
         ),
         BusyButton.text(
           key: const ValueKey('mygig-reassign-pax-cancel'),
           onPressed: () => widget.onAnswer('cancel', false),
-          child: const Text('Cancel my ride (no charge)'),
+          child: Text(context.t.gigTripCancelMyRideFree),
         ),
       ],
     );
@@ -617,11 +620,15 @@ class MygigReassignPassengerScreen extends ConsumerWidget {
       await showAppNotice(
         id: 'notice.mygig',
         context: context,
-        title: switch (answer) { 'confirm' => 'Driver changed', 'keep' => 'Driver kept', _ => 'Ride cancelled' },
+        title: switch (answer) {
+          'confirm' => context.t.gigTripDriverChanged,
+          'keep' => context.t.gigTripDriverKept,
+          _ => context.t.gigTripRideCancelled,
+        },
         message: switch (answer) {
-          'confirm' => 'Your new driver is on the way. Check the plate before you get in.',
-          'keep' => 'Your first driver keeps your ride. Nothing has changed.',
-          _ => 'Your ride is cancelled with no charge. Anything you paid is refunded.',
+          'confirm' => context.t.gigTripNewDriverOnWay,
+          'keep' => context.t.gigTripFirstDriverKeeps,
+          _ => context.t.gigTripCancelledNoCharge,
         },
       );
       if (context.mounted) Navigator.of(context).maybePop();
@@ -634,7 +641,7 @@ class MygigReassignPassengerScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final async = ref.watch(mygigReassignProvider(id));
     return Scaffold(
-      appBar: AppBar(title: Text(here ? 'For the passenger' : 'Your driver is changing')),
+      appBar: AppBar(title: Text(here ? context.t.gigTripForPassenger : context.t.gigTripDriverChanging)),
       body: AsyncView(
         value: async,
         onRetry: () => ref.invalidate(mygigReassignProvider(id)),
@@ -648,9 +655,9 @@ class MygigReassignPassengerScreen extends ConsumerWidget {
               else
                 Text(
                   switch (r.stage) {
-                    MygigReassignStage.done => 'Your driver is now ${r.to.name}.',
-                    MygigReassignStage.cancelled => 'Your ride was cancelled with no charge.',
-                    _ => 'Your driver keeps your ride. Nothing has changed.',
+                    MygigReassignStage.done => context.t.gigTripDriverIsNow(r.to.name),
+                    MygigReassignStage.cancelled => context.t.gigTripRideCancelledNoCharge,
+                    _ => context.t.gigTripDriverKeepsRide,
                   },
                   key: const ValueKey('mygig-reassign-pax-ended'),
                   style: Theme.of(context).textTheme.titleMedium,
@@ -683,8 +690,8 @@ class MygigReassignPrompt extends ConsumerWidget {
       color: t.colorScheme.tertiaryContainer,
       child: ListTile(
         leading: Icon(Icons.swap_horiz, color: t.colorScheme.onTertiaryContainer),
-        title: Text('Your driver is changing to ${r.to.name}', style: TextStyle(color: t.colorScheme.onTertiaryContainer)),
-        subtitle: Text('Confirm the new driver, keep ${r.from.name}, or cancel free.',
+        title: Text(context.t.gigTripDriverChangingTo(r.to.name), style: TextStyle(color: t.colorScheme.onTertiaryContainer)),
+        subtitle: Text(context.t.gigTripConfirmKeepOrCancel(r.from.name),
             style: TextStyle(color: t.colorScheme.onTertiaryContainer)),
         trailing: const Icon(Icons.chevron_right),
         onTap: () => context.push(mygigReassignPassengerPath(r.id)),
@@ -711,9 +718,9 @@ class MygigReassignInbox extends ConsumerWidget {
           color: t.colorScheme.primaryContainer,
           child: ListTile(
             leading: Icon(Icons.swap_horiz, color: t.colorScheme.onPrimaryContainer),
-            title: Text('${r.from.name} asks you to take over a ${r.kindName.toLowerCase()}',
+            title: Text(context.t.gigTripAsksTakeOver(r.from.name, r.kindName.toLowerCase()),
                 style: TextStyle(color: t.colorScheme.onPrimaryContainer)),
-            subtitle: Text('${r.pickupName} to ${r.dropName} · ${mygigMoney(r.total)}',
+            subtitle: Text('${context.t.gigTripPlaceToPlace(r.pickupName, r.dropName)} · ${mygigMoney(r.total)}',
                 style: TextStyle(color: t.colorScheme.onPrimaryContainer)),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => context.push(mygigReassignOfferPath(r.id)),

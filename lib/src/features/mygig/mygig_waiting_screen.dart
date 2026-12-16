@@ -11,6 +11,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/mygig.dart';
 import '../../core/mygig_hire.dart';
 import '../../data/mygig_repository.dart';
+import '../../l10n/l10n.dart';
 import '../../widgets/app_notice.dart';
 import '../../widgets/busy.dart';
 import '../../widgets/common.dart';
@@ -90,10 +91,10 @@ class _MygigWaitingScreenState extends ConsumerState<MygigWaitingScreen> {
         await showAppNotice(
           id: 'notice.mygig',
           context: context,
-          title: widget.change ? 'Route not changed' : 'Trip not started',
+          title: widget.change ? context.t.gigTripRouteNotChanged : context.t.gigTripTripNotStarted,
           message: widget.change
-              ? 'The passenger didn’t accept the new price. Carry on with the route they accepted.'
-              : 'The passenger didn’t accept the fare. Nothing was saved or charged.',
+              ? context.t.gigTripPaxDidntAcceptNew
+              : context.t.gigTripPaxDidntAcceptFare,
         );
         if (mounted) Navigator.of(context).pop();
       default:
@@ -126,8 +127,8 @@ class _MygigWaitingScreenState extends ConsumerState<MygigWaitingScreen> {
       id: 'notice.mygig',
       context: context,
       kind: NoticeKind.success,
-      title: 'myGiG booked',
-      message: mygigBookedText(name: o.name ?? 'The passenger', booking: booking, total: o.total, now: DateTime.now(),
+      title: context.t.gigTripMygigBooked,
+      message: mygigBookedText(name: o.name ?? context.t.gigTripThePassengerCap, booking: booking, total: o.total, now: DateTime.now(),
           status: o.raw['bookingStatus'] as String?),
     );
     if (mounted) context.go(mygigScheduledPath);
@@ -144,8 +145,8 @@ class _MygigWaitingScreenState extends ConsumerState<MygigWaitingScreen> {
       id: 'notice.mygig',
       context: context,
       kind: NoticeKind.success,
-      title: 'Sent again',
-      message: 'The ${s.way == MygigWay.app ? 'notification' : 'link'} was sent again.',
+      title: context.t.gigTripSentAgain,
+      message: s.way == MygigWay.app ? context.t.gigTripNotificationSentAgain : context.t.gigTripLinkSentAgain,
     ));
   }
 
@@ -158,7 +159,7 @@ class _MygigWaitingScreenState extends ConsumerState<MygigWaitingScreen> {
       showDragHandle: true,
       builder: (c) => SafeArea(
         child: Column(mainAxisSize: MainAxisSize.min, children: [
-          const ListTile(title: Text('Use another way')),
+          ListTile(title: Text(context.t.gigTripUseAnotherWay)),
           for (final w in ways)
             ListTile(
               key: ValueKey('mygig-other-${w.name}'),
@@ -235,13 +236,13 @@ class _MygigWaitingScreenState extends ConsumerState<MygigWaitingScreen> {
     final left = expires == null ? Duration.zero : expires.difference(_now);
     final expired = o?.status == 'expired' || (expires != null && left.isNegative);
     final via = switch (_sent.way) {
-      MygigWay.app => '${o?.name ?? 'the passenger'}’s get.ride app',
+      MygigWay.app => context.t.gigTripViaApp(o?.name ?? context.t.gigTripThePassenger),
       MygigWay.whatsapp => 'WhatsApp ${o?.phone ?? ''}'.trim(),
       MygigWay.sms => 'SMS ${o?.phone ?? ''}'.trim(),
-      MygigWay.here => 'this phone',
+      MygigWay.here => context.t.gigTripThisPhone,
     };
     return Scaffold(
-      appBar: AppBar(title: const Text('Waiting for the passenger')),
+      appBar: AppBar(title: Text(context.t.gigTripWaitingForPassenger)),
       body: ResponsiveCenter(
         maxWidth: 640,
         child: ListView(
@@ -259,12 +260,12 @@ class _MygigWaitingScreenState extends ConsumerState<MygigWaitingScreen> {
               color: t.colorScheme.primary,
             ),
             const SizedBox(height: 12),
-            Text('Sent to $via', textAlign: TextAlign.center, style: t.textTheme.titleMedium),
+            Text(context.t.gigTripSentTo(via), textAlign: TextAlign.center, style: t.textTheme.titleMedium),
             const SizedBox(height: 4),
             Text(
               _sent.way == MygigWay.app
-                  ? 'They get a notification and accept the fare in the app.'
-                  : 'They open the link, see the trip and accept the fare.',
+                  ? context.t.gigTripTheyGetNotification
+                  : context.t.gigTripTheyOpenLink,
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 16),
@@ -273,12 +274,13 @@ class _MygigWaitingScreenState extends ConsumerState<MygigWaitingScreen> {
                 child: Padding(
                   padding: const EdgeInsets.all(12),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                    Text('${o.trip['pickup']?['name'] ?? 'Pickup'}  ·  ${o.trip['drop']?['name'] ?? 'Drop-off'}'),
+                    Text('${o.trip['pickup']?['name'] ?? context.t.gigTripPickup}  ·  ${o.trip['drop']?['name'] ?? context.t.gigTripDropOff}'),
                     const Divider(),
                     Row(children: [
                       Expanded(
-                        child: Text('Fixed price\n${mygigBagsText(o.bags)} · ${o.trip['pax'] ?? 1} passenger'
-                            '${(o.trip['pax'] ?? 1) == 1 ? '' : 's'} · ${mygigPayName(o.pay)}'),
+                        child: Text('${context.t.gigTripFixedPrice}\n${mygigBagsText(o.bags)} · '
+                            '${(o.trip['pax'] ?? 1) == 1 ? context.t.gigTripPassengerOne('${o.trip['pax'] ?? 1}') : context.t.gigTripPassengerMany('${o.trip['pax'] ?? 1}')}'
+                            ' · ${mygigPayName(o.pay)}'),
                       ),
                       Text(mygigMoney(o.total), style: t.textTheme.titleLarge),
                     ]),
@@ -287,7 +289,7 @@ class _MygigWaitingScreenState extends ConsumerState<MygigWaitingScreen> {
               ),
             const SizedBox(height: 8),
             Text(
-              expired ? 'Not accepted in time: it ended, nothing was saved. Send it again or cancel.' : 'Ends in ${mygigCountdown(left)} if not accepted',
+              expired ? context.t.gigTripNotAcceptedInTime : context.t.gigTripEndsIn(mygigCountdown(left)),
               key: const ValueKey('mygig-countdown'),
               textAlign: TextAlign.center,
               style: t.textTheme.bodySmall,
@@ -304,20 +306,20 @@ class _MygigWaitingScreenState extends ConsumerState<MygigWaitingScreen> {
                     if (context.mounted) showError(context, e);
                   }
                 },
-                child: const Text('Resend'),
+                child: Text(context.t.gigTripResend),
               ),
               TextButton.icon(
                 key: const ValueKey('mygig-other-way'),
                 onPressed: _otherWay,
                 icon: const Icon(Icons.swap_horiz),
-                label: const Text('Use another way'),
+                label: Text(context.t.gigTripUseAnotherWay),
               ),
               if (_wayFits(MygigWay.here, o))
                 TextButton.icon(
                   key: const ValueKey('mygig-show-here'),
                   onPressed: _showHere,
                   icon: const Icon(Icons.screen_rotation),
-                  label: const Text('Show on this phone'),
+                  label: Text(context.t.gigTripShowOnPhone),
                 ),
             ]),
           ],
@@ -329,7 +331,7 @@ class _MygigWaitingScreenState extends ConsumerState<MygigWaitingScreen> {
           child: BusyButton.tonal(
             key: const ValueKey('mygig-cancel'),
             onPressed: _cancel,
-            child: Text(widget.change ? 'Keep the accepted route' : 'Cancel myGiG'),
+            child: Text(widget.change ? context.t.gigTripKeepRoute : context.t.gigTripCancelMygig),
           ),
         ),
       ),
@@ -350,7 +352,7 @@ class MygigAgreeScreen extends ConsumerWidget {
     final d = offer.driver;
     final change = offer.kind == 'change';
     return Scaffold(
-      appBar: AppBar(title: Text(change ? 'New price' : 'Your trip')),
+      appBar: AppBar(title: Text(change ? context.t.gigTripNewPrice : context.t.gigTripYourTrip)),
       body: ResponsiveCenter(
         maxWidth: 640,
         child: ListView(
@@ -360,7 +362,7 @@ class MygigAgreeScreen extends ConsumerWidget {
             Card(
               child: ListTile(
                 leading: const CircleAvatar(child: Icon(Icons.person)),
-                title: Text('${d['name'] ?? 'Your driver'} · ★ ${d['rating'] ?? '5'}'),
+                title: Text('${d['name'] ?? context.t.gigTripYourDriver} · ★ ${d['rating'] ?? '5'}'),
                 subtitle: Text([d['vehicle'], d['plate']].whereType<String>().join(' · ')),
               ),
             ),
@@ -368,12 +370,12 @@ class MygigAgreeScreen extends ConsumerWidget {
               child: Padding(
                 padding: const EdgeInsets.all(12),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text('From ${offer.trip['pickup']?['name'] ?? 'the pickup'}'),
+                  Text(context.t.gigTripFrom('${offer.trip['pickup']?['name'] ?? context.t.gigTripThePickup}')),
                   for (final s in (offer.trip['stops'] is List ? offer.trip['stops'] as List : const []))
-                    Text('Stop: ${s is Map ? s['name'] : ''}'),
-                  Text('To ${offer.trip['drop']?['name'] ?? 'the drop-off'}'),
+                    Text(context.t.gigTripStop('${s is Map ? s['name'] : ''}')),
+                  Text(context.t.gigTripTo('${offer.trip['drop']?['name'] ?? context.t.gigTripTheDropOff}')),
                   const SizedBox(height: 4),
-                  Text('${q.km.toStringAsFixed(1)} km · about ${q.minutes} min · ${mygigBagsText(offer.bags)}',
+                  Text(context.t.gigTripKmAbout(q.km.toStringAsFixed(1), '${q.minutes}', mygigBagsText(offer.bags)),
                       style: t.textTheme.bodySmall),
                 ]),
               ),
@@ -388,19 +390,17 @@ class MygigAgreeScreen extends ConsumerWidget {
                 kmIncluded: (q.raw['kmIncluded'] as num?)?.toDouble(),
               ),
             const SizedBox(height: 8),
-            Text('Fixed price', textAlign: TextAlign.center, style: t.textTheme.bodyMedium),
+            Text(context.t.gigTripFixedPrice, textAlign: TextAlign.center, style: t.textTheme.bodyMedium),
             Text(mygigMoney(q.total), key: const ValueKey('mygig-agree-total'), textAlign: TextAlign.center,
                 style: t.textTheme.displaySmall),
             if (q.guard)
               Padding(
                 padding: const EdgeInsets.only(top: 8),
-                child: Text('Usual app price about ${mygigMoney(q.appPrice)}. This driver’s price is higher. '
-                    'You can decline and book in the app.', textAlign: TextAlign.center),
+                child: Text(context.t.gigTripUsualPriceHere(mygigMoney(q.appPrice)), textAlign: TextAlign.center),
               ),
             const SizedBox(height: 8),
             Text(
-              'This price stays the same unless you change where you’re going or the stops. Tolls and parking on the way '
-              'are added. You pay by ${mygigPayName(offer.pay)}.',
+              context.t.gigTripAgreeTerms(mygigPayName(offer.pay)),
               textAlign: TextAlign.center,
               style: t.textTheme.bodySmall,
             ),
@@ -424,10 +424,10 @@ class MygigAgreeScreen extends ConsumerWidget {
                   }
                 },
                 child: Text(change
-                    ? 'I agree to the new price'
+                    ? context.t.gigTripAgreeNewPrice
                     : offer.raw['booking'] is Map && (offer.raw['booking'] as Map)['when'] == 'later'
-                    ? 'I agree, book it'
-                    : 'I agree, start the trip'),
+                    ? context.t.gigTripAgreeBook
+                    : context.t.gigTripAgreeStart),
               ),
             ),
             const SizedBox(height: 8),
@@ -441,7 +441,7 @@ class MygigAgreeScreen extends ConsumerWidget {
                   } catch (_) {}
                   if (context.mounted) Navigator.of(context).pop();
                 },
-                child: const Text('Not now'),
+                child: Text(context.t.gigTripNotNow),
               ),
             ),
           ]),

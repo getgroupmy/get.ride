@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/obd_adapters.dart';
 import '../../core/printers.dart';
 import '../../data/printer/classic_bluetooth.dart';
+import '../../l10n/l10n.dart';
 import '../../widgets/app_notice.dart';
 
 /// Lists the devices paired with this phone and returns the one the driver
@@ -25,14 +26,14 @@ class ClassicPairedSheet extends ConsumerStatefulWidget {
 
 /// What a failed listing tells the driver.
 String describePairedListError(Object e) {
-  if (e is UnsupportedError) return e.message ?? 'Classic Bluetooth printers are not supported here.';
+  if (e is UnsupportedError) return e.message ?? appText.meterClassicNotSupported;
   if (e is ClassicBluetoothException) {
     return switch (e.code) {
       'bluetooth_off' || 'permission' || 'no_bluetooth' => describeClassicPrinterError(e.code, 'the printer'),
-      _ => 'Could not read the paired devices${e.message == null ? '' : ': ${e.message}'}.',
+      _ => e.message == null ? appText.meterPairedReadFailed : appText.meterPairedReadFailedWhy(e.message!),
     };
   }
-  return 'Could not read the paired devices.';
+  return appText.meterPairedReadFailed;
 }
 
 class _ClassicPairedSheetState extends ConsumerState<ClassicPairedSheet> {
@@ -79,7 +80,7 @@ class _ClassicPairedSheetState extends ConsumerState<ClassicPairedSheet> {
     unawaited(showAppNotice(
       id: 'notice.printer',
       context: context,
-      message: 'Open Settings > Bluetooth on this phone to pair the printer.',
+      message: context.t.meterOpenBtSettingsToPair,
     ));
   }
 
@@ -94,11 +95,11 @@ class _ClassicPairedSheetState extends ConsumerState<ClassicPairedSheet> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             ListTile(
-              title: const Text('Paired Bluetooth printers'),
-              subtitle: Text(_loading ? 'Reading paired devices…' : 'Devices paired with this phone'),
+              title: Text(context.t.meterPairedPrinters),
+              subtitle: Text(_loading ? context.t.meterReadingPaired : context.t.meterDevicesPairedWithPhone),
               trailing: _loading
                   ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
-                  : TextButton(onPressed: _load, child: const Text('Refresh')),
+                  : TextButton(onPressed: _load, child: Text(context.t.meterRefresh)),
             ),
             Flexible(child: SingleChildScrollView(child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -111,15 +112,14 @@ class _ClassicPairedSheetState extends ConsumerState<ClassicPairedSheet> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Pair the printer in Android Bluetooth settings first (its PIN is usually 0000 or 1234), '
-                        'then come back and pick it here.',
+                        context.t.meterPairPrinterFirst,
                         style: TextStyle(color: scheme.onSurfaceVariant),
                       ),
                       const SizedBox(height: 8),
                       OutlinedButton.icon(
                         onPressed: _openSettings,
                         icon: const Icon(Icons.settings_bluetooth),
-                        label: const Text('Open Bluetooth settings'),
+                        label: Text(context.t.meterOpenBtSettings),
                       ),
                     ],
                   ),
@@ -139,8 +139,7 @@ class _ClassicPairedSheetState extends ConsumerState<ClassicPairedSheet> {
                         child: Text(
                           _devices == null
                               ? ''
-                              : 'No paired devices. Switch the printer on and pair it in Android Bluetooth '
-                                    'settings.',
+                              : context.t.meterNoPairedDevices,
                           textAlign: TextAlign.center,
                         ),
                       ),
@@ -152,7 +151,7 @@ class _ClassicPairedSheetState extends ConsumerState<ClassicPairedSheet> {
                             leading: Icon(
                               d.majorClass == bluetoothMajorImaging ? Icons.print_outlined : Icons.bluetooth,
                             ),
-                            title: Text((d.name ?? '').trim().isEmpty ? 'Unnamed device' : d.name!),
+                            title: Text((d.name ?? '').trim().isEmpty ? context.t.meterUnnamedDevice : d.name!),
                             subtitle: Text(d.address),
                             onTap: () => Navigator.pop(context, d),
                           ),
