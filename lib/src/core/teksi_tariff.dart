@@ -4,6 +4,7 @@
 // over the driver's pick, as it does on the meter: the keys only choose
 // between the built-in tariffs where nothing is configured. Pure.
 import '../admin/screens/meterapp/meter_logic.dart';
+import '../l10n/l10n.dart' show appText;
 
 enum TeksiTariff {
   newTariff('new', 'NEW', 'New Tariff'),
@@ -21,27 +22,30 @@ enum TeksiTariff {
 
   /// The fare structure, as the sheet and the trip summary print it.
   List<String> get lines => switch (this) {
-    TeksiTariff.newTariff => const ['RM4 + RM1 / KM + RM0.30 / minute'],
-    TeksiTariff.oldTariff => const [
-      'a) RM4.00 per KM or part',
-      'b) RM0.35 per 200 meters or',
-      'c) RM0.35 per 36 seconds',
+    TeksiTariff.newTariff => [appText.kTeksiTariffNewLine],
+    TeksiTariff.oldTariff => [
+      appText.kTeksiTariffOldLineA,
+      appText.kTeksiTariffOldLineB,
+      appText.kTeksiTariffOldLineC,
     ],
   };
 
   /// The fare structure under the estimate (Expo's trip summary and confirm).
   List<String> get summaryLines => switch (this) {
-    TeksiTariff.newTariff => const ['RM4.00 base fare', '+ RM1.00 per KM', '+ RM0.30 per minute'],
+    TeksiTariff.newTariff => [appText.kTeksiTariffBaseFare, appText.kTeksiTariffPerKm, appText.kTeksiTariffPerMinute],
     TeksiTariff.oldTariff => lines,
   };
 
   String get blurb => switch (this) {
-    TeksiTariff.newTariff => 'Flat per-km and per-minute pricing. Simpler and predictable.',
-    TeksiTariff.oldTariff => 'Standard regulated meter — increments by distance or time.',
+    TeksiTariff.newTariff => appText.kTeksiTariffNewBlurb,
+    TeksiTariff.oldTariff => appText.kTeksiTariffOldBlurb,
   };
 
   /// The meter key's label (Expo `meter-digital`: OLD RATES / NEW RATES).
-  String get keyLabel => '$badge RATES';
+  String get keyLabel => switch (this) {
+    TeksiTariff.newTariff => appText.kTeksiTariffNewRates,
+    TeksiTariff.oldTariff => appText.kTeksiTariffOldRates,
+  };
 
   /// `new` / `old` back to a tariff; anything else is none.
   static TeksiTariff? fromId(Object? id) => switch (id) {
@@ -75,4 +79,4 @@ String tariffRateLabel(ResolvedMeterProfile card, TeksiTariff? tariff) {
 /// else the operator card that will bill it.
 List<String> tariffSummaryLines(ResolvedMeterProfile card, TeksiTariff? tariff) => tariffKeysApply(card)
     ? (tariff ?? defaultTeksiTariff).summaryLines
-    : ['Rate card: ${tariffRateLabel(card, tariff)}'];
+    : [appText.kTeksiTariffRateCard(tariffRateLabel(card, tariff))];

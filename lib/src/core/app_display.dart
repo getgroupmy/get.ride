@@ -4,6 +4,8 @@
 /// layout belong to its own screens and have no meaning here.
 library;
 
+import '../l10n/l10n.dart' show appText;
+
 class AppDisplay {
   const AppDisplay({
     this.serviceEnabled = true,
@@ -146,18 +148,16 @@ const popupAutoCloseMaxSeconds = 60;
 
 /// Shown instead of a booking while the service switch is off (Expo's
 /// "Coming Soon" popup).
-const serviceComingSoonMessage = "This service isn't available yet. Please check back later.";
+String get serviceComingSoonMessage => appText.kAppDisplayServiceComingSoon;
 
 /// Shown to a number with no account while registration is closed (Expo's
 /// "contact Administrator" popup), on a page of its own.
-const registrationClosedTitle = 'New registrations are closed';
-const registrationClosedMessage = 'This number has no account. For new registration please contact Administrator.';
+String get registrationClosedTitle => appText.kAppDisplayRegistrationClosedTitle;
+String get registrationClosedMessage => appText.kAppDisplayRegistrationClosedMessage;
 
 /// The same page opened again with no number to name (a reload, a bare
 /// link): what closed means, without "this number".
-const registrationClosedNoNumberMessage =
-    "New accounts can't be made right now. If you already have an account, "
-    'sign in with its number. For a new account, please contact Administrator.';
+String get registrationClosedNoNumberMessage => appText.kAppDisplayRegistrationClosedNoNumber;
 
 /// Whether [hasAccount] may continue to sign in or sign up.
 bool mayContinueSignIn({required bool hasAccount, required AppDisplay display}) =>
@@ -165,18 +165,17 @@ bool mayContinueSignIn({required bool hasAccount, required AppDisplay display}) 
 
 /// The phone screen's modal for a number with no account while both
 /// passenger and driver sign-up are closed (no SMS code is sent).
-const noAccountTitle = 'No account found';
-const noAccountMessage = 'There is no account for this number, and new sign-ups are closed right now.';
+String get noAccountTitle => appText.kAppDisplayNoAccountTitle;
+String get noAccountMessage => appText.kAppDisplayNoAccountMessage;
 
 /// Under the Passenger / Driver choice when one of them is closed.
-const passengerSignUpPausedNote = 'New passenger accounts are paused. You can sign up as a driver.';
-const driverSignUpPausedNote = 'New driver accounts are paused. You can sign up as a passenger.';
+String get passengerSignUpPausedNote => appText.kAppDisplayPassengerSignUpPaused;
+String get driverSignUpPausedNote => appText.kAppDisplayDriverSignUpPaused;
 
 /// A passenger opening partner registration while driver sign-up is
 /// closed (applications already started may still be finished).
-const partnerRegistrationPausedTitle = 'New partner registration is paused';
-const partnerRegistrationPausedMessage =
-    "We aren't taking new partner applications right now. Please check back later.";
+String get partnerRegistrationPausedTitle => appText.kAppDisplayPartnerRegistrationPausedTitle;
+String get partnerRegistrationPausedMessage => appText.kAppDisplayPartnerRegistrationPausedMessage;
 
 /// The server's refusal (`REGISTRATION_CLOSED`, migration 0287), from the
 /// SMS code, the PIN or the partner row: whether [message] is one.
@@ -184,7 +183,7 @@ bool isRegistrationClosed(String? message) => (message ?? '').contains('REGISTRA
 
 /// What Set PIN says when the server refused the new account's [role].
 String registrationClosedPinMessage(String? role) => switch (role) {
-      'driver' => 'New driver accounts are paused right now. Please try again later.',
-      'passenger' => 'New passenger accounts are paused right now. Please try again later.',
-      _ => 'New accounts are paused right now. Please try again later.',
+      'driver' => appText.kAppDisplayPinDriverPaused,
+      'passenger' => appText.kAppDisplayPinPassengerPaused,
+      _ => appText.kAppDisplayPinPaused,
     };

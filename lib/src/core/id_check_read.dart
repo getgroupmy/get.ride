@@ -1,6 +1,8 @@
 // What an ID check read off the card (identity_checks.read_*), shown to the
 // person to confirm before it goes to their profile (migration 0472).
 
+import '../l10n/l10n.dart' show appText;
+
 /// The read_* columns of one ID check, as the person sees them.
 class IdCheckRead {
   const IdCheckRead({
@@ -109,9 +111,9 @@ class IdCheckRead {
 
   /// The ID number's label for this document.
   String get idNumberLabel => switch (docType) {
-    'passport' || 'ikad' => 'Passport number',
-    'mykad' => 'IC number',
-    _ => 'ID number',
+    'passport' || 'ikad' => appText.kIdCheckReadPassportNumber,
+    'mykad' => appText.kIdCheckReadIcNumber,
+    _ => appText.kIdCheckReadIdNumber,
   };
 }
 
@@ -180,63 +182,62 @@ class IdReread {
 String? idRereadMessage(IdReread r) {
   final tries = r.left == null || r.left! <= 0
       ? ''
-      : ' You can try ${r.left == 1 ? 'once more' : '${r.left} more times'}.';
+      : ' ${r.left == 1 ? appText.kIdCheckReadTryOnceMore : appText.kIdCheckReadTryMoreTimes('${r.left}')}';
   switch (r.error) {
     case null:
       break;
     case 'limit':
-      return "You've tried 3 times. Our team will check your ID and add your name and address.";
+      return appText.kIdCheckReadLimit;
     case 'closed':
-      return 'This ID check is no longer waiting, so there is nothing to read again.';
+      return appText.kIdCheckReadClosed;
     case 'unavailable':
-      return 'Our card reader is busy. Please try again in a minute.';
+      return appText.kIdCheckReadBusy;
     case 'bad_photo':
-      return "We couldn't use that photo. Please take it again.";
+      return appText.kIdCheckReadBadPhoto;
     default:
-      return "We couldn't read your card just now. Please try again.";
+      return appText.kIdCheckReadFailed;
   }
   if (r.verified) return null;
   if (r.otherCard) {
-    return 'That is a different card. Please use the same MyKad you used for the check.$tries';
+    return '${appText.kIdCheckReadOtherCard}$tries';
   }
   if (r.read && r.name && r.address) {
-    return "Thanks, we read your name and address. Our team checks your ID and we'll let you know.";
+    return appText.kIdCheckReadThanks;
   }
-  final missing = r.read && r.name
-      ? 'your address'
+  final still = r.read && r.name
+      ? appText.kIdCheckReadStillAddress
       : r.read && r.address
-      ? 'your name'
-      : 'your name and address';
-  return "We still couldn't read $missing. Take a new photo of the front of your MyKad: flat on a table, in good "
-      'light, without glare.$tries';
+      ? appText.kIdCheckReadStillName
+      : appText.kIdCheckReadStillBoth;
+  return '$still$tries';
 }
 
 /// The person's word for a gender read off an ID.
 String? genderLabel(String? gender) => switch (gender) {
-  'male' => 'Male',
-  'female' => 'Female',
-  'other' => 'Other',
+  'male' => appText.kIdCheckReadMale,
+  'female' => appText.kIdCheckReadFemale,
+  'other' => appText.kIdCheckReadOther,
   _ => null,
 };
 
 /// The person's word for a nationality code read off an ID.
 String? nationalityLabel(String? code) => switch (code) {
   null => null,
-  'MYS' => 'Malaysian',
-  'SGP' => 'Singaporean',
-  'IDN' => 'Indonesian',
-  'THA' => 'Thai',
-  'PHL' => 'Filipino',
-  'BRN' => 'Bruneian',
-  'IND' => 'Indian',
-  'CHN' => 'Chinese',
-  'BGD' => 'Bangladeshi',
-  'NPL' => 'Nepali',
-  'PAK' => 'Pakistani',
-  'MMR' => 'Myanmar',
-  'VNM' => 'Vietnamese',
-  'GBR' => 'British',
-  'USA' => 'American',
+  'MYS' => appText.kIdCheckReadMalaysian,
+  'SGP' => appText.kIdCheckReadSingaporean,
+  'IDN' => appText.kIdCheckReadIndonesian,
+  'THA' => appText.kIdCheckReadThai,
+  'PHL' => appText.kIdCheckReadFilipino,
+  'BRN' => appText.kIdCheckReadBruneian,
+  'IND' => appText.kIdCheckReadIndian,
+  'CHN' => appText.kIdCheckReadChinese,
+  'BGD' => appText.kIdCheckReadBangladeshi,
+  'NPL' => appText.kIdCheckReadNepali,
+  'PAK' => appText.kIdCheckReadPakistani,
+  'MMR' => appText.kIdCheckReadMyanmar,
+  'VNM' => appText.kIdCheckReadVietnamese,
+  'GBR' => appText.kIdCheckReadBritish,
+  'USA' => appText.kIdCheckReadAmerican,
   _ => code,
 };
 

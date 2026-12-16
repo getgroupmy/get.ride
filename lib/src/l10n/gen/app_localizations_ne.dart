@@ -21360,4 +21360,832 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get familyCheckCode => 'कोड जाँच्नुहोस्';
+
+  @override
+  String get kAccountDeletionBookingOne =>
+      'Your upcoming scheduled ride is cancelled, with no fee.';
+
+  @override
+  String kAccountDeletionBookingMany(String count) {
+    return 'Your $count upcoming scheduled rides are cancelled, with no fee.';
+  }
+
+  @override
+  String get kAccountDeletionSignedOut =>
+      'You are signed out on every device and can\'t sign in to this account again.';
+
+  @override
+  String get kAccountDeletionBalancesFrozen =>
+      'Your GET.wallet, GET.credit and GET.coin balances are frozen. Use or settle them first.';
+
+  @override
+  String get kAccountDeletionRecordsKept =>
+      'Your rides and receipts are kept on record, as the law requires.';
+
+  @override
+  String get kAccountDeletionPhoneFree =>
+      'Your phone number is free: signing up with it again makes a new account. Support can move your old history to it if you ask.';
+
+  @override
+  String kAccountDeletionWiped(String days) {
+    return 'After $days days your personal details are wiped from your account. Copies in support records and backups are kept securely and are not used for anything else.';
+  }
+
+  @override
+  String get kAccountDeletionWrongPin => 'Incorrect PIN. Please try again.';
+
+  @override
+  String get kAccountDeletionConfirmNeeded =>
+      'Confirm it\'s you with your PIN or an SMS code first.';
+
+  @override
+  String get kAccountDeletionActiveRide =>
+      'Finish your ride first. You can delete your account once it ends.';
+
+  @override
+  String get kAccountDeletionAlreadyDeleted =>
+      'This account has already been deleted.';
+
+  @override
+  String get kAccountDeletionFailed =>
+      'Couldn\'t delete your account. Please try again.';
+
+  @override
+  String get kAppDisplayServiceComingSoon =>
+      'This service isn\'t available yet. Please check back later.';
+
+  @override
+  String get kAppDisplayRegistrationClosedTitle =>
+      'New registrations are closed';
+
+  @override
+  String get kAppDisplayRegistrationClosedMessage =>
+      'This number has no account. For new registration please contact Administrator.';
+
+  @override
+  String get kAppDisplayRegistrationClosedNoNumber =>
+      'New accounts can\'t be made right now. If you already have an account, sign in with its number. For a new account, please contact Administrator.';
+
+  @override
+  String get kAppDisplayNoAccountTitle => 'No account found';
+
+  @override
+  String get kAppDisplayNoAccountMessage =>
+      'There is no account for this number, and new sign-ups are closed right now.';
+
+  @override
+  String get kAppDisplayPassengerSignUpPaused =>
+      'New passenger accounts are paused. You can sign up as a driver.';
+
+  @override
+  String get kAppDisplayDriverSignUpPaused =>
+      'New driver accounts are paused. You can sign up as a passenger.';
+
+  @override
+  String get kAppDisplayPartnerRegistrationPausedTitle =>
+      'New partner registration is paused';
+
+  @override
+  String get kAppDisplayPartnerRegistrationPausedMessage =>
+      'We aren\'t taking new partner applications right now. Please check back later.';
+
+  @override
+  String get kAppDisplayPinDriverPaused =>
+      'New driver accounts are paused right now. Please try again later.';
+
+  @override
+  String get kAppDisplayPinPassengerPaused =>
+      'New passenger accounts are paused right now. Please try again later.';
+
+  @override
+  String get kAppDisplayPinPaused =>
+      'New accounts are paused right now. Please try again later.';
+
+  @override
+  String get kBleHandshakeBluetoothOff =>
+      'Bluetooth is off — use the trip code';
+
+  @override
+  String get kBleHandshakeSearchingDriver =>
+      'Looking for the passenger\'s phone…';
+
+  @override
+  String get kBleHandshakeSearchingRider => 'Looking for your driver\'s phone…';
+
+  @override
+  String get kBleHandshakeNearbyDriver => 'Passenger\'s phone nearby…';
+
+  @override
+  String get kBleHandshakeNearbyRider => 'Your driver\'s phone is nearby…';
+
+  @override
+  String get kBleHandshakeDetectedDriver =>
+      'The passenger is detected around you';
+
+  @override
+  String get kBleHandshakeDetectedRider =>
+      'The provider is detected around you';
+
+  @override
+  String get kBleHandshakeCountdown => 'Passenger found — starting the trip';
+
+  @override
+  String get kBleHandshakeMatchedDriver => '✓ Right passenger';
+
+  @override
+  String get kBleHandshakeMatchedRider => '✓ Correct car';
+
+  @override
+  String get kBleHandshakeStarted => 'Trip started by Bluetooth';
+
+  @override
+  String get kBleHandshakeUseCode => 'Use the trip code';
+
+  @override
+  String get kBleHandshakeNextToYou => 'right next to you';
+
+  @override
+  String kBleHandshakeAboutMetres(String metres) {
+    return '~$metres m';
+  }
+
+  @override
+  String get kBleHandshakeOver30m => '30+ m away';
+
+  @override
+  String get kBookingChipsNow => 'Now';
+
+  @override
+  String get kBookingChipsLater => 'Later';
+
+  @override
+  String kCityCancelFreeFor(String time) {
+    return 'Free to cancel for $time';
+  }
+
+  @override
+  String get kCityCancelFree => 'Free to cancel';
+
+  @override
+  String kCityCancelDriverHereCosts(String amount) {
+    return 'Your driver is here: cancelling now costs $amount';
+  }
+
+  @override
+  String kCityCancelCourierHereCosts(String amount) {
+    return 'Your courier is here: cancelling now costs $amount';
+  }
+
+  @override
+  String kCityCancelCostsNow(String amount) {
+    return 'Cancelling now costs $amount. Safety reasons are always free.';
+  }
+
+  @override
+  String kCityCancelOwed(String amount) {
+    return '+ $amount owed from an earlier ride';
+  }
+
+  @override
+  String get kCityCancelButton => 'Cancel ride';
+
+  @override
+  String kCityCancelButtonFee(String amount) {
+    return 'Cancel ride ($amount)';
+  }
+
+  @override
+  String kCityCancelRateThisWeek(
+    String percent,
+    String cancels,
+    String rides,
+    String limit,
+    String minutes,
+  ) {
+    return 'Your cancel rate this week: $percent% ($cancels of $rides). Above $limit% you can\'t send offers for $minutes min.';
+  }
+
+  @override
+  String kCityCancelRateDays(
+    String days,
+    String percent,
+    String cancels,
+    String rides,
+    String limit,
+    String minutes,
+  ) {
+    return 'Your cancel rate in the last $days days: $percent% ($cancels of $rides). Above $limit% you can\'t send offers for $minutes min.';
+  }
+
+  @override
+  String get kCourierPayerMe => 'Me';
+
+  @override
+  String get kCourierPayerRecipient => 'Recipient';
+
+  @override
+  String kCourierParcelSizeUpTo(String size, String kg) {
+    return '$size · up to $kg kg';
+  }
+
+  @override
+  String get kCourierAddPickup => 'Add where to pick up.';
+
+  @override
+  String get kCourierAddDrop => 'Add where to deliver.';
+
+  @override
+  String get kCourierAddRecipientPhone => 'Add the recipient\'s phone number.';
+
+  @override
+  String get kCourierPhoneExample =>
+      'Enter a phone number, such as +60 12 345 6789.';
+
+  @override
+  String get kCourierChooseSize => 'Choose the parcel size.';
+
+  @override
+  String get kCourierChooseVehicle => 'Choose a vehicle.';
+
+  @override
+  String kCourierTooHeavy(String vehicle) {
+    return 'This parcel is too heavy for a $vehicle.';
+  }
+
+  @override
+  String get kCourierEnterValue => 'Enter the value of your items.';
+
+  @override
+  String get kCourierValueOverLimit =>
+      'The value of your items is over the limit here.';
+
+  @override
+  String get kCourierConfirmProhibited =>
+      'Confirm that your parcel has none of the prohibited items.';
+
+  @override
+  String get kCourierOfferPrice => 'Offer your price.';
+
+  @override
+  String get kCourierStatusOpen => 'Looking for couriers';
+
+  @override
+  String get kCourierStatusAccepted => 'Courier on the way';
+
+  @override
+  String get kCourierStatusArrived => 'Courier at the pickup';
+
+  @override
+  String get kCourierStatusOnTrip => 'On the way to the recipient';
+
+  @override
+  String get kCourierStatusCompleted => 'Delivered';
+
+  @override
+  String get kCourierStatusCancelled => 'Cancelled';
+
+  @override
+  String get kCourierStatusExpired => 'No courier found';
+
+  @override
+  String get kCourierCodeWrong =>
+      'That code isn\'t right. Ask the recipient again.';
+
+  @override
+  String kCourierCodeTooManyTries(String minutes) {
+    return 'Too many tries. Try again in $minutes min.';
+  }
+
+  @override
+  String get kCourierCodeCheckFailed => 'Couldn\'t check the code. Try again.';
+
+  @override
+  String get kCourierCodeGive =>
+      'Give this code to the recipient. The courier enters it to finish the delivery.';
+
+  @override
+  String kCourierCodeAlsoSent(String channels) {
+    return 'We also send it to the recipient by $channels. The courier enters it to finish the delivery.';
+  }
+
+  @override
+  String kCourierCodeSent(String channels) {
+    return 'We send it to the recipient by $channels. The courier enters it to finish the delivery.';
+  }
+
+  @override
+  String get kCourierSmsAndWhatsApp => 'SMS and WhatsApp';
+
+  @override
+  String kCourierRecipientPays(String amount) {
+    return 'Recipient pays $amount in cash on delivery.';
+  }
+
+  @override
+  String kCourierCollectFromRecipient(String amount) {
+    return 'Collect $amount in cash from the recipient.';
+  }
+
+  @override
+  String get kDocKindsColourDiffers =>
+      'Not the colour keyed in (the grant prints it in Malay).';
+
+  @override
+  String get kDocKindsOwnerNotOnFile =>
+      'Not the person on file: an owner authorisation letter is needed.';
+
+  @override
+  String get kDocKindsExpired => 'Expired.';
+
+  @override
+  String kDocKindsEndsInDays(String days) {
+    return 'Ends in $days days.';
+  }
+
+  @override
+  String get kDocKindsWithinYear => 'Must be within the last 12 months.';
+
+  @override
+  String get kDocKindsOverAge => 'Over 15 years old: past the e-hailing limit.';
+
+  @override
+  String get kDocKindsYearNotOnFile => 'Not the year on file.';
+
+  @override
+  String get kIdCheckReadPassportNumber => 'Passport number';
+
+  @override
+  String get kIdCheckReadIcNumber => 'IC number';
+
+  @override
+  String get kIdCheckReadIdNumber => 'ID number';
+
+  @override
+  String get kIdCheckReadTryOnceMore => 'You can try once more.';
+
+  @override
+  String kIdCheckReadTryMoreTimes(String count) {
+    return 'You can try $count more times.';
+  }
+
+  @override
+  String get kIdCheckReadLimit =>
+      'You\'ve tried 3 times. Our team will check your ID and add your name and address.';
+
+  @override
+  String get kIdCheckReadClosed =>
+      'This ID check is no longer waiting, so there is nothing to read again.';
+
+  @override
+  String get kIdCheckReadBusy =>
+      'Our card reader is busy. Please try again in a minute.';
+
+  @override
+  String get kIdCheckReadBadPhoto =>
+      'We couldn\'t use that photo. Please take it again.';
+
+  @override
+  String get kIdCheckReadFailed =>
+      'We couldn\'t read your card just now. Please try again.';
+
+  @override
+  String get kIdCheckReadOtherCard =>
+      'That is a different card. Please use the same MyKad you used for the check.';
+
+  @override
+  String get kIdCheckReadThanks =>
+      'Thanks, we read your name and address. Our team checks your ID and we\'ll let you know.';
+
+  @override
+  String get kIdCheckReadStillAddress =>
+      'We still couldn\'t read your address. Take a new photo of the front of your MyKad: flat on a table, in good light, without glare.';
+
+  @override
+  String get kIdCheckReadStillName =>
+      'We still couldn\'t read your name. Take a new photo of the front of your MyKad: flat on a table, in good light, without glare.';
+
+  @override
+  String get kIdCheckReadStillBoth =>
+      'We still couldn\'t read your name and address. Take a new photo of the front of your MyKad: flat on a table, in good light, without glare.';
+
+  @override
+  String get kIdCheckReadMale => 'Male';
+
+  @override
+  String get kIdCheckReadFemale => 'Female';
+
+  @override
+  String get kIdCheckReadOther => 'Other';
+
+  @override
+  String get kIdCheckReadMalaysian => 'Malaysian';
+
+  @override
+  String get kIdCheckReadSingaporean => 'Singaporean';
+
+  @override
+  String get kIdCheckReadIndonesian => 'Indonesian';
+
+  @override
+  String get kIdCheckReadThai => 'Thai';
+
+  @override
+  String get kIdCheckReadFilipino => 'Filipino';
+
+  @override
+  String get kIdCheckReadBruneian => 'Bruneian';
+
+  @override
+  String get kIdCheckReadIndian => 'Indian';
+
+  @override
+  String get kIdCheckReadChinese => 'Chinese';
+
+  @override
+  String get kIdCheckReadBangladeshi => 'Bangladeshi';
+
+  @override
+  String get kIdCheckReadNepali => 'Nepali';
+
+  @override
+  String get kIdCheckReadPakistani => 'Pakistani';
+
+  @override
+  String get kIdCheckReadMyanmar => 'Myanmar';
+
+  @override
+  String get kIdCheckReadVietnamese => 'Vietnamese';
+
+  @override
+  String get kIdCheckReadBritish => 'British';
+
+  @override
+  String get kIdCheckReadAmerican => 'American';
+
+  @override
+  String get kInboxJustNow => 'Just now';
+
+  @override
+  String kInboxMinutesAgo(String minutes) {
+    return '$minutes min ago';
+  }
+
+  @override
+  String kInboxHoursAgo(String hours) {
+    return '$hours h ago';
+  }
+
+  @override
+  String get kInboxYesterday => 'Yesterday';
+
+  @override
+  String kInboxDaysAgo(String days) {
+    return '$days days ago';
+  }
+
+  @override
+  String get kInboxMonthJan => 'Jan';
+
+  @override
+  String get kInboxMonthFeb => 'Feb';
+
+  @override
+  String get kInboxMonthMar => 'Mar';
+
+  @override
+  String get kInboxMonthApr => 'Apr';
+
+  @override
+  String get kInboxMonthMay => 'May';
+
+  @override
+  String get kInboxMonthJun => 'Jun';
+
+  @override
+  String get kInboxMonthJul => 'Jul';
+
+  @override
+  String get kInboxMonthAug => 'Aug';
+
+  @override
+  String get kInboxMonthSep => 'Sep';
+
+  @override
+  String get kInboxMonthOct => 'Oct';
+
+  @override
+  String get kInboxMonthNov => 'Nov';
+
+  @override
+  String get kInboxMonthDec => 'Dec';
+
+  @override
+  String get kObdAdaptersRetryBluetooth =>
+      'Retrying every few seconds. Check the ignition is on, the reader is plugged in and close by, and no other app or phone is connected to it.';
+
+  @override
+  String get kObdAdaptersRetryMfi =>
+      'Retrying every few seconds. Check the ignition is on and the reader is paired in Settings > Bluetooth and not in use by another app.';
+
+  @override
+  String get kObdAdaptersRetryUsb =>
+      'Retrying every few seconds. Check the ignition is on and the cable is plugged in.';
+
+  @override
+  String get kObdAdaptersRetryWifi =>
+      'Retrying every few seconds. Check the ignition is on and the phone is on the reader\'s Wi-Fi.';
+
+  @override
+  String get kObdAdaptersNameTooLong => 'Name must be 60 characters or fewer.';
+
+  @override
+  String get kObdAdaptersInvalidHost => 'Enter a valid IP address or hostname.';
+
+  @override
+  String get kObdAdaptersInvalidPort =>
+      'Port must be a whole number between 1 and 65535.';
+
+  @override
+  String get kObdAdaptersPickFromScan => 'Pick the reader from the scan.';
+
+  @override
+  String get kObdAdaptersPickFromPaired =>
+      'Pick the reader from the paired accessories.';
+
+  @override
+  String kPremiumPlusCarsYearOne(String years) {
+    return 'Cars $years year or newer';
+  }
+
+  @override
+  String kPremiumPlusCarsYearsMany(String years) {
+    return 'Cars $years years or newer';
+  }
+
+  @override
+  String get kPremiumPlusListedModels => 'listed models';
+
+  @override
+  String get kPremiumPlusListedCarModels => 'Listed car models';
+
+  @override
+  String kPremiumPlusRatedAtLeast(String rating) {
+    return 'rated $rating+';
+  }
+
+  @override
+  String kPremiumPlusWithTrips(String trips) {
+    return 'with $trips+ trips';
+  }
+
+  @override
+  String kPremiumPlusDriversFirst(String rule) {
+    return 'Drivers $rule';
+  }
+
+  @override
+  String kPremiumPlusDriversAfter(String rule) {
+    return 'drivers $rule';
+  }
+
+  @override
+  String kPremiumPlusOff(String percent) {
+    return '$percent% off';
+  }
+
+  @override
+  String kPremiumPlusOffUpTo(String percent, String amount) {
+    return '$percent% off (up to $amount)';
+  }
+
+  @override
+  String get kPremiumPlusPriorityMatching => 'priority matching';
+
+  @override
+  String get kPremiumPlusNoFreeCancelsLeft => 'no free cancels left this month';
+
+  @override
+  String kPremiumPlusFreeCancelLeftOne(String count) {
+    return '$count free cancel left this month';
+  }
+
+  @override
+  String kPremiumPlusFreeCancelsLeftMany(String count) {
+    return '$count free cancels left this month';
+  }
+
+  @override
+  String get kPremiumPlusMember => 'GET.Plus member';
+
+  @override
+  String get kPremiumPlusCoveredByYourFamily => 'Covered by your family plan';
+
+  @override
+  String kPremiumPlusCoveredByHost(String hostPossessive) {
+    return 'Covered by $hostPossessive family plan';
+  }
+
+  @override
+  String get kPremiumPlusStatusActive => 'Active';
+
+  @override
+  String get kPremiumPlusStatusPaymentDue => 'Payment due';
+
+  @override
+  String get kPremiumPlusStatusEnded => 'Ended';
+
+  @override
+  String get kPremiumPlusStatusExpired => 'Expired';
+
+  @override
+  String get kPremiumPlusCantTakePremium =>
+      'You can\'t take Premium requests yet. See Services for what Premium needs.';
+
+  @override
+  String get kPremiumPlusTopUpToJoin => 'Top up GET.wallet to join GET.Plus.';
+
+  @override
+  String kPremiumPlusTopUpPrice(String price) {
+    return 'Top up GET.wallet: GET.Plus is $price a month.';
+  }
+
+  @override
+  String get kPremiumPlusPriceChanged =>
+      'The price of GET.Plus just changed. Check it and try again.';
+
+  @override
+  String get kPremiumPlusNotOffered => 'GET.Plus isn\'t offered here yet.';
+
+  @override
+  String get kPremiumPlusNotMember => 'You aren\'t a GET.Plus member.';
+
+  @override
+  String get kPremiumPlusFailed =>
+      'Couldn\'t do that. Check your connection and try again.';
+
+  @override
+  String kRideExtrasHiddenOne(String count) {
+    return '$count request not shown: it includes an extra you turned off.';
+  }
+
+  @override
+  String kRideExtrasHiddenMany(String count) {
+    return '$count requests not shown: they include an extra you turned off.';
+  }
+
+  @override
+  String get kTeksiTariffNewLine => 'RM4 + RM1 / KM + RM0.30 / minute';
+
+  @override
+  String get kTeksiTariffOldLineA => 'a) RM4.00 per KM or part';
+
+  @override
+  String get kTeksiTariffOldLineB => 'b) RM0.35 per 200 meters or';
+
+  @override
+  String get kTeksiTariffOldLineC => 'c) RM0.35 per 36 seconds';
+
+  @override
+  String get kTeksiTariffBaseFare => 'RM4.00 base fare';
+
+  @override
+  String get kTeksiTariffPerKm => '+ RM1.00 per KM';
+
+  @override
+  String get kTeksiTariffPerMinute => '+ RM0.30 per minute';
+
+  @override
+  String get kTeksiTariffNewBlurb =>
+      'Flat per-km and per-minute pricing. Simpler and predictable.';
+
+  @override
+  String get kTeksiTariffOldBlurb =>
+      'Standard regulated meter — increments by distance or time.';
+
+  @override
+  String get kTeksiTariffNewRates => 'NEW RATES';
+
+  @override
+  String get kTeksiTariffOldRates => 'OLD RATES';
+
+  @override
+  String kTeksiTariffRateCard(String name) {
+    return 'Rate card: $name';
+  }
+
+  @override
+  String get kWalletQrDamaged =>
+      'This GET code can\'t be read. Ask for a new one.';
+
+  @override
+  String get kWalletQrNotGetCode =>
+      'This isn\'t a GET payment code. Scan a GET.wallet QR to pay.';
+
+  @override
+  String get kWalletQrAmountOverZero => 'Enter an amount greater than 0.';
+
+  @override
+  String get kWalletQrMaxPayment =>
+      'The most a single payment can be is RM100,000.';
+
+  @override
+  String get kWalletQrNotEnoughBalance => 'Not enough balance in GET.wallet.';
+
+  @override
+  String get kWalletQrAmountRange =>
+      'Enter an amount between RM0.01 and RM100,000.';
+
+  @override
+  String get kWalletQrSessionNoAccess =>
+      'Your session can\'t access the shared wallet. Please sign in again.';
+
+  @override
+  String get kWalletQrPaymentFailed => 'Payment failed. Please try again.';
+
+  @override
+  String kWalletQrAccountNo(String number) {
+    return 'Account no. $number';
+  }
+
+  @override
+  String get kWalletQrShareCoin =>
+      'Scan this code in GET.ride to send GET.coin.';
+
+  @override
+  String kWalletQrShareCoinTo(String name) {
+    return 'Scan this code in GET.ride to send GET.coin to $name.';
+  }
+
+  @override
+  String get kWalletQrSharePayMe => 'Scan this code in GET.ride to pay me.';
+
+  @override
+  String kWalletQrSharePayTo(String name) {
+    return 'Scan this code in GET.ride to pay $name.';
+  }
+
+  @override
+  String kWalletQrShareAmount(String amount, String seconds) {
+    return 'Amount: $amount (the code expires after $seconds seconds).';
+  }
+
+  @override
+  String get kWalletQrHowToPoint =>
+      'Point the camera at the other person\'s GET.ride QR code, with the whole code inside the frame.';
+
+  @override
+  String get kWalletQrHowToDark =>
+      'Too dark to read? Turn on the flashlight with the torch button.';
+
+  @override
+  String get kWalletQrHowToPaste =>
+      'No camera, or the code won\'t read? Paste the code\'s text into the box under the camera.';
+
+  @override
+  String get kWalletQrHowToOpens =>
+      'Their code opens Send GET.coin to that person. Codes from outside GET.ride are not paid.';
+
+  @override
+  String get kWalletQrHowToConfirm =>
+      'Enter the amount and check the confirmation before you send.';
+
+  @override
+  String get kTeamRepositoryNewTeam => 'the new team';
+
+  @override
+  String get kTeamRepositoryUser => 'User';
+
+  @override
+  String get kTeamRepositoryCodeTooShort =>
+      'That referral code looks too short. Check it and try again.';
+
+  @override
+  String get kTeamRepositoryCodeNotFound =>
+      'We couldn\'t find anyone with that referral code.';
+
+  @override
+  String get kTeamRepositoryOwnCode =>
+      'That\'s your own code — enter a team-mate\'s code.';
+
+  @override
+  String get kTeamRepositoryAlreadyOnTeam =>
+      'You\'re already on a team. Use \"Change team\" to move.';
+
+  @override
+  String get kTeamRepositoryJoinFirst =>
+      'Join a team first before asking to change.';
+
+  @override
+  String get kTeamRepositorySameTeam => 'You\'re already on that team.';
+
+  @override
+  String get kTeamRepositoryRequestPending =>
+      'You already have a change request waiting for review.';
+
+  @override
+  String get kTeamRepositoryReasonRequired =>
+      'Please give a reason for the change.';
+
+  @override
+  String get kTeamRepositorySignIn => 'Please sign in to manage your team.';
 }

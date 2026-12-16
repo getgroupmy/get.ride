@@ -35805,6 +35805,1339 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Check code'**
   String get familyCheckCode;
+
+  /// No description provided for @kAccountDeletionBookingOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Your upcoming scheduled ride is cancelled, with no fee.'**
+  String get kAccountDeletionBookingOne;
+
+  /// Delete account: what happens. {count} is the number of upcoming scheduled rides (2 or more).
+  ///
+  /// In en, this message translates to:
+  /// **'Your {count} upcoming scheduled rides are cancelled, with no fee.'**
+  String kAccountDeletionBookingMany(String count);
+
+  /// No description provided for @kAccountDeletionSignedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'You are signed out on every device and can\'t sign in to this account again.'**
+  String get kAccountDeletionSignedOut;
+
+  /// No description provided for @kAccountDeletionBalancesFrozen.
+  ///
+  /// In en, this message translates to:
+  /// **'Your GET.wallet, GET.credit and GET.coin balances are frozen. Use or settle them first.'**
+  String get kAccountDeletionBalancesFrozen;
+
+  /// No description provided for @kAccountDeletionRecordsKept.
+  ///
+  /// In en, this message translates to:
+  /// **'Your rides and receipts are kept on record, as the law requires.'**
+  String get kAccountDeletionRecordsKept;
+
+  /// No description provided for @kAccountDeletionPhoneFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone number is free: signing up with it again makes a new account. Support can move your old history to it if you ask.'**
+  String get kAccountDeletionPhoneFree;
+
+  /// Delete account: what happens. {days} is the number of days the account is kept.
+  ///
+  /// In en, this message translates to:
+  /// **'After {days} days your personal details are wiped from your account. Copies in support records and backups are kept securely and are not used for anything else.'**
+  String kAccountDeletionWiped(String days);
+
+  /// No description provided for @kAccountDeletionWrongPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect PIN. Please try again.'**
+  String get kAccountDeletionWrongPin;
+
+  /// No description provided for @kAccountDeletionConfirmNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm it\'s you with your PIN or an SMS code first.'**
+  String get kAccountDeletionConfirmNeeded;
+
+  /// No description provided for @kAccountDeletionActiveRide.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish your ride first. You can delete your account once it ends.'**
+  String get kAccountDeletionActiveRide;
+
+  /// No description provided for @kAccountDeletionAlreadyDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'This account has already been deleted.'**
+  String get kAccountDeletionAlreadyDeleted;
+
+  /// No description provided for @kAccountDeletionFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t delete your account. Please try again.'**
+  String get kAccountDeletionFailed;
+
+  /// No description provided for @kAppDisplayServiceComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'This service isn\'t available yet. Please check back later.'**
+  String get kAppDisplayServiceComingSoon;
+
+  /// No description provided for @kAppDisplayRegistrationClosedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New registrations are closed'**
+  String get kAppDisplayRegistrationClosedTitle;
+
+  /// No description provided for @kAppDisplayRegistrationClosedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This number has no account. For new registration please contact Administrator.'**
+  String get kAppDisplayRegistrationClosedMessage;
+
+  /// No description provided for @kAppDisplayRegistrationClosedNoNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'New accounts can\'t be made right now. If you already have an account, sign in with its number. For a new account, please contact Administrator.'**
+  String get kAppDisplayRegistrationClosedNoNumber;
+
+  /// No description provided for @kAppDisplayNoAccountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No account found'**
+  String get kAppDisplayNoAccountTitle;
+
+  /// No description provided for @kAppDisplayNoAccountMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no account for this number, and new sign-ups are closed right now.'**
+  String get kAppDisplayNoAccountMessage;
+
+  /// No description provided for @kAppDisplayPassengerSignUpPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'New passenger accounts are paused. You can sign up as a driver.'**
+  String get kAppDisplayPassengerSignUpPaused;
+
+  /// No description provided for @kAppDisplayDriverSignUpPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'New driver accounts are paused. You can sign up as a passenger.'**
+  String get kAppDisplayDriverSignUpPaused;
+
+  /// No description provided for @kAppDisplayPartnerRegistrationPausedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New partner registration is paused'**
+  String get kAppDisplayPartnerRegistrationPausedTitle;
+
+  /// No description provided for @kAppDisplayPartnerRegistrationPausedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'We aren\'t taking new partner applications right now. Please check back later.'**
+  String get kAppDisplayPartnerRegistrationPausedMessage;
+
+  /// No description provided for @kAppDisplayPinDriverPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'New driver accounts are paused right now. Please try again later.'**
+  String get kAppDisplayPinDriverPaused;
+
+  /// No description provided for @kAppDisplayPinPassengerPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'New passenger accounts are paused right now. Please try again later.'**
+  String get kAppDisplayPinPassengerPaused;
+
+  /// No description provided for @kAppDisplayPinPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'New accounts are paused right now. Please try again later.'**
+  String get kAppDisplayPinPaused;
+
+  /// No description provided for @kBleHandshakeBluetoothOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Bluetooth is off — use the trip code'**
+  String get kBleHandshakeBluetoothOff;
+
+  /// No description provided for @kBleHandshakeSearchingDriver.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for the passenger\'s phone…'**
+  String get kBleHandshakeSearchingDriver;
+
+  /// No description provided for @kBleHandshakeSearchingRider.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for your driver\'s phone…'**
+  String get kBleHandshakeSearchingRider;
+
+  /// No description provided for @kBleHandshakeNearbyDriver.
+  ///
+  /// In en, this message translates to:
+  /// **'Passenger\'s phone nearby…'**
+  String get kBleHandshakeNearbyDriver;
+
+  /// No description provided for @kBleHandshakeNearbyRider.
+  ///
+  /// In en, this message translates to:
+  /// **'Your driver\'s phone is nearby…'**
+  String get kBleHandshakeNearbyRider;
+
+  /// No description provided for @kBleHandshakeDetectedDriver.
+  ///
+  /// In en, this message translates to:
+  /// **'The passenger is detected around you'**
+  String get kBleHandshakeDetectedDriver;
+
+  /// No description provided for @kBleHandshakeDetectedRider.
+  ///
+  /// In en, this message translates to:
+  /// **'The provider is detected around you'**
+  String get kBleHandshakeDetectedRider;
+
+  /// No description provided for @kBleHandshakeCountdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Passenger found — starting the trip'**
+  String get kBleHandshakeCountdown;
+
+  /// Bluetooth badge on the driver's trip screen: the phone found is the right passenger's.
+  ///
+  /// In en, this message translates to:
+  /// **'✓ Right passenger'**
+  String get kBleHandshakeMatchedDriver;
+
+  /// Bluetooth badge on the rider's trip screen: the phone found is the right car's.
+  ///
+  /// In en, this message translates to:
+  /// **'✓ Correct car'**
+  String get kBleHandshakeMatchedRider;
+
+  /// No description provided for @kBleHandshakeStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip started by Bluetooth'**
+  String get kBleHandshakeStarted;
+
+  /// No description provided for @kBleHandshakeUseCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the trip code'**
+  String get kBleHandshakeUseCode;
+
+  /// Bluetooth badge: how far the other phone is, shown after "·" (lower case).
+  ///
+  /// In en, this message translates to:
+  /// **'right next to you'**
+  String get kBleHandshakeNextToYou;
+
+  /// Bluetooth badge: roughly how far the other phone is. {metres} is a whole number of metres.
+  ///
+  /// In en, this message translates to:
+  /// **'~{metres} m'**
+  String kBleHandshakeAboutMetres(String metres);
+
+  /// Bluetooth badge: the other phone is more than 30 metres away.
+  ///
+  /// In en, this message translates to:
+  /// **'30+ m away'**
+  String get kBleHandshakeOver30m;
+
+  /// Ride sheet booking row: the chip to book a ride now.
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get kBookingChipsNow;
+
+  /// Ride sheet booking row: the chip to schedule a ride for later.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get kBookingChipsLater;
+
+  /// Line over the rider's Cancel button. {time} is a countdown such as 1:42 (minutes:seconds).
+  ///
+  /// In en, this message translates to:
+  /// **'Free to cancel for {time}'**
+  String kCityCancelFreeFor(String time);
+
+  /// No description provided for @kCityCancelFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free to cancel'**
+  String get kCityCancelFree;
+
+  /// {amount} is the cancel fee with its currency, e.g. RM3.00.
+  ///
+  /// In en, this message translates to:
+  /// **'Your driver is here: cancelling now costs {amount}'**
+  String kCityCancelDriverHereCosts(String amount);
+
+  /// {amount} is the cancel fee with its currency, e.g. RM3.00.
+  ///
+  /// In en, this message translates to:
+  /// **'Your courier is here: cancelling now costs {amount}'**
+  String kCityCancelCourierHereCosts(String amount);
+
+  /// {amount} is the cancel fee with its currency, e.g. RM3.00.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelling now costs {amount}. Safety reasons are always free.'**
+  String kCityCancelCostsNow(String amount);
+
+  /// Cancel confirm sheet. {amount} is the fee still owed, with its currency.
+  ///
+  /// In en, this message translates to:
+  /// **'+ {amount} owed from an earlier ride'**
+  String kCityCancelOwed(String amount);
+
+  /// No description provided for @kCityCancelButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel ride'**
+  String get kCityCancelButton;
+
+  /// The Cancel button with its fee. {amount} is the fee with its currency, e.g. RM3.00.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel ride ({amount})'**
+  String kCityCancelButtonFee(String amount);
+
+  /// Driver's cancel rate. {percent} is the rate, {cancels} and {rides} counts, {limit} the limit percent, {minutes} the pause in minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Your cancel rate this week: {percent}% ({cancels} of {rides}). Above {limit}% you can\'t send offers for {minutes} min.'**
+  String kCityCancelRateThisWeek(
+    String percent,
+    String cancels,
+    String rides,
+    String limit,
+    String minutes,
+  );
+
+  /// Driver's cancel rate over {days} days. {percent} is the rate, {cancels} and {rides} counts, {limit} the limit percent, {minutes} the pause in minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Your cancel rate in the last {days} days: {percent}% ({cancels} of {rides}). Above {limit}% you can\'t send offers for {minutes} min.'**
+  String kCityCancelRateDays(
+    String days,
+    String percent,
+    String cancels,
+    String rides,
+    String limit,
+    String minutes,
+  );
+
+  /// Courier page, "Who pays": the sender pays.
+  ///
+  /// In en, this message translates to:
+  /// **'Me'**
+  String get kCourierPayerMe;
+
+  /// Courier page, "Who pays": the recipient pays.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipient'**
+  String get kCourierPayerRecipient;
+
+  /// Courier parcel size. {size} is the size letter (S, M, L, XL), {kg} the most kilos.
+  ///
+  /// In en, this message translates to:
+  /// **'{size} · up to {kg} kg'**
+  String kCourierParcelSizeUpTo(String size, String kg);
+
+  /// No description provided for @kCourierAddPickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Add where to pick up.'**
+  String get kCourierAddPickup;
+
+  /// No description provided for @kCourierAddDrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Add where to deliver.'**
+  String get kCourierAddDrop;
+
+  /// No description provided for @kCourierAddRecipientPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the recipient\'s phone number.'**
+  String get kCourierAddRecipientPhone;
+
+  /// No description provided for @kCourierPhoneExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a phone number, such as +60 12 345 6789.'**
+  String get kCourierPhoneExample;
+
+  /// No description provided for @kCourierChooseSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the parcel size.'**
+  String get kCourierChooseSize;
+
+  /// No description provided for @kCourierChooseVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a vehicle.'**
+  String get kCourierChooseVehicle;
+
+  /// {vehicle} is the vehicle type's short name, e.g. Motorcycle.
+  ///
+  /// In en, this message translates to:
+  /// **'This parcel is too heavy for a {vehicle}.'**
+  String kCourierTooHeavy(String vehicle);
+
+  /// No description provided for @kCourierEnterValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the value of your items.'**
+  String get kCourierEnterValue;
+
+  /// No description provided for @kCourierValueOverLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'The value of your items is over the limit here.'**
+  String get kCourierValueOverLimit;
+
+  /// No description provided for @kCourierConfirmProhibited.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm that your parcel has none of the prohibited items.'**
+  String get kCourierConfirmProhibited;
+
+  /// No description provided for @kCourierOfferPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer your price.'**
+  String get kCourierOfferPrice;
+
+  /// No description provided for @kCourierStatusOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for couriers'**
+  String get kCourierStatusOpen;
+
+  /// No description provided for @kCourierStatusAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Courier on the way'**
+  String get kCourierStatusAccepted;
+
+  /// No description provided for @kCourierStatusArrived.
+  ///
+  /// In en, this message translates to:
+  /// **'Courier at the pickup'**
+  String get kCourierStatusArrived;
+
+  /// No description provided for @kCourierStatusOnTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'On the way to the recipient'**
+  String get kCourierStatusOnTrip;
+
+  /// No description provided for @kCourierStatusCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered'**
+  String get kCourierStatusCompleted;
+
+  /// A delivery's status on My deliveries.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get kCourierStatusCancelled;
+
+  /// No description provided for @kCourierStatusExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'No courier found'**
+  String get kCourierStatusExpired;
+
+  /// No description provided for @kCourierCodeWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'That code isn\'t right. Ask the recipient again.'**
+  String get kCourierCodeWrong;
+
+  /// {minutes} is a whole number of minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many tries. Try again in {minutes} min.'**
+  String kCourierCodeTooManyTries(String minutes);
+
+  /// No description provided for @kCourierCodeCheckFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t check the code. Try again.'**
+  String get kCourierCodeCheckFailed;
+
+  /// No description provided for @kCourierCodeGive.
+  ///
+  /// In en, this message translates to:
+  /// **'Give this code to the recipient. The courier enters it to finish the delivery.'**
+  String get kCourierCodeGive;
+
+  /// {channels} is SMS, WhatsApp, or the text of kCourierSmsAndWhatsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'We also send it to the recipient by {channels}. The courier enters it to finish the delivery.'**
+  String kCourierCodeAlsoSent(String channels);
+
+  /// {channels} is SMS, WhatsApp, or the text of kCourierSmsAndWhatsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'We send it to the recipient by {channels}. The courier enters it to finish the delivery.'**
+  String kCourierCodeSent(String channels);
+
+  /// How the delivery code is sent, inside kCourierCodeSent / kCourierCodeAlsoSent.
+  ///
+  /// In en, this message translates to:
+  /// **'SMS and WhatsApp'**
+  String get kCourierSmsAndWhatsApp;
+
+  /// {amount} is the fare with its currency, e.g. RM 10.00.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipient pays {amount} in cash on delivery.'**
+  String kCourierRecipientPays(String amount);
+
+  /// {amount} is the fare with its currency, e.g. RM 10.00.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect {amount} in cash from the recipient.'**
+  String kCourierCollectFromRecipient(String amount);
+
+  /// No description provided for @kDocKindsColourDiffers.
+  ///
+  /// In en, this message translates to:
+  /// **'Not the colour keyed in (the grant prints it in Malay).'**
+  String get kDocKindsColourDiffers;
+
+  /// No description provided for @kDocKindsOwnerNotOnFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Not the person on file: an owner authorisation letter is needed.'**
+  String get kDocKindsOwnerNotOnFile;
+
+  /// Note beside a date read off a document: it has passed.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired.'**
+  String get kDocKindsExpired;
+
+  /// Note beside a date read off a document. {days} is a number of days (0 to 30).
+  ///
+  /// In en, this message translates to:
+  /// **'Ends in {days} days.'**
+  String kDocKindsEndsInDays(String days);
+
+  /// No description provided for @kDocKindsWithinYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Must be within the last 12 months.'**
+  String get kDocKindsWithinYear;
+
+  /// No description provided for @kDocKindsOverAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Over 15 years old: past the e-hailing limit.'**
+  String get kDocKindsOverAge;
+
+  /// No description provided for @kDocKindsYearNotOnFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Not the year on file.'**
+  String get kDocKindsYearNotOnFile;
+
+  /// No description provided for @kIdCheckReadPassportNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Passport number'**
+  String get kIdCheckReadPassportNumber;
+
+  /// The MyKad's identity card number, as a field label.
+  ///
+  /// In en, this message translates to:
+  /// **'IC number'**
+  String get kIdCheckReadIcNumber;
+
+  /// No description provided for @kIdCheckReadIdNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'ID number'**
+  String get kIdCheckReadIdNumber;
+
+  /// No description provided for @kIdCheckReadTryOnceMore.
+  ///
+  /// In en, this message translates to:
+  /// **'You can try once more.'**
+  String get kIdCheckReadTryOnceMore;
+
+  /// {count} is the number of tries left (2 or more).
+  ///
+  /// In en, this message translates to:
+  /// **'You can try {count} more times.'**
+  String kIdCheckReadTryMoreTimes(String count);
+
+  /// No description provided for @kIdCheckReadLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve tried 3 times. Our team will check your ID and add your name and address.'**
+  String get kIdCheckReadLimit;
+
+  /// No description provided for @kIdCheckReadClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'This ID check is no longer waiting, so there is nothing to read again.'**
+  String get kIdCheckReadClosed;
+
+  /// No description provided for @kIdCheckReadBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Our card reader is busy. Please try again in a minute.'**
+  String get kIdCheckReadBusy;
+
+  /// No description provided for @kIdCheckReadBadPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t use that photo. Please take it again.'**
+  String get kIdCheckReadBadPhoto;
+
+  /// No description provided for @kIdCheckReadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t read your card just now. Please try again.'**
+  String get kIdCheckReadFailed;
+
+  /// No description provided for @kIdCheckReadOtherCard.
+  ///
+  /// In en, this message translates to:
+  /// **'That is a different card. Please use the same MyKad you used for the check.'**
+  String get kIdCheckReadOtherCard;
+
+  /// No description provided for @kIdCheckReadThanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks, we read your name and address. Our team checks your ID and we\'ll let you know.'**
+  String get kIdCheckReadThanks;
+
+  /// No description provided for @kIdCheckReadStillAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'We still couldn\'t read your address. Take a new photo of the front of your MyKad: flat on a table, in good light, without glare.'**
+  String get kIdCheckReadStillAddress;
+
+  /// No description provided for @kIdCheckReadStillName.
+  ///
+  /// In en, this message translates to:
+  /// **'We still couldn\'t read your name. Take a new photo of the front of your MyKad: flat on a table, in good light, without glare.'**
+  String get kIdCheckReadStillName;
+
+  /// No description provided for @kIdCheckReadStillBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'We still couldn\'t read your name and address. Take a new photo of the front of your MyKad: flat on a table, in good light, without glare.'**
+  String get kIdCheckReadStillBoth;
+
+  /// No description provided for @kIdCheckReadMale.
+  ///
+  /// In en, this message translates to:
+  /// **'Male'**
+  String get kIdCheckReadMale;
+
+  /// No description provided for @kIdCheckReadFemale.
+  ///
+  /// In en, this message translates to:
+  /// **'Female'**
+  String get kIdCheckReadFemale;
+
+  /// A gender read off an ID card.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get kIdCheckReadOther;
+
+  /// A nationality read off an ID card (MYS), shown as the person's nationality.
+  ///
+  /// In en, this message translates to:
+  /// **'Malaysian'**
+  String get kIdCheckReadMalaysian;
+
+  /// A nationality read off an ID card (SGP), shown as the person's nationality.
+  ///
+  /// In en, this message translates to:
+  /// **'Singaporean'**
+  String get kIdCheckReadSingaporean;
+
+  /// A nationality read off an ID card (IDN), shown as the person's nationality.
+  ///
+  /// In en, this message translates to:
+  /// **'Indonesian'**
+  String get kIdCheckReadIndonesian;
+
+  /// A nationality read off an ID card (THA), shown as the person's nationality.
+  ///
+  /// In en, this message translates to:
+  /// **'Thai'**
+  String get kIdCheckReadThai;
+
+  /// A nationality read off an ID card (PHL), shown as the person's nationality.
+  ///
+  /// In en, this message translates to:
+  /// **'Filipino'**
+  String get kIdCheckReadFilipino;
+
+  /// A nationality read off an ID card (BRN), shown as the person's nationality.
+  ///
+  /// In en, this message translates to:
+  /// **'Bruneian'**
+  String get kIdCheckReadBruneian;
+
+  /// A nationality read off an ID card (IND), shown as the person's nationality.
+  ///
+  /// In en, this message translates to:
+  /// **'Indian'**
+  String get kIdCheckReadIndian;
+
+  /// A nationality read off an ID card (CHN), shown as the person's nationality.
+  ///
+  /// In en, this message translates to:
+  /// **'Chinese'**
+  String get kIdCheckReadChinese;
+
+  /// A nationality read off an ID card (BGD), shown as the person's nationality.
+  ///
+  /// In en, this message translates to:
+  /// **'Bangladeshi'**
+  String get kIdCheckReadBangladeshi;
+
+  /// A nationality read off an ID card (NPL), shown as the person's nationality.
+  ///
+  /// In en, this message translates to:
+  /// **'Nepali'**
+  String get kIdCheckReadNepali;
+
+  /// A nationality read off an ID card (PAK), shown as the person's nationality.
+  ///
+  /// In en, this message translates to:
+  /// **'Pakistani'**
+  String get kIdCheckReadPakistani;
+
+  /// A nationality read off an ID card (MMR), shown as the person's nationality.
+  ///
+  /// In en, this message translates to:
+  /// **'Myanmar'**
+  String get kIdCheckReadMyanmar;
+
+  /// A nationality read off an ID card (VNM), shown as the person's nationality.
+  ///
+  /// In en, this message translates to:
+  /// **'Vietnamese'**
+  String get kIdCheckReadVietnamese;
+
+  /// A nationality read off an ID card (GBR), shown as the person's nationality.
+  ///
+  /// In en, this message translates to:
+  /// **'British'**
+  String get kIdCheckReadBritish;
+
+  /// A nationality read off an ID card (USA), shown as the person's nationality.
+  ///
+  /// In en, this message translates to:
+  /// **'American'**
+  String get kIdCheckReadAmerican;
+
+  /// No description provided for @kInboxJustNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Just now'**
+  String get kInboxJustNow;
+
+  /// When a notification came. {minutes} is 1 to 59.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min ago'**
+  String kInboxMinutesAgo(String minutes);
+
+  /// When a notification came. {hours} is 1 to 23.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h ago'**
+  String kInboxHoursAgo(String hours);
+
+  /// No description provided for @kInboxYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get kInboxYesterday;
+
+  /// When a notification came. {days} is 2 to 6.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days ago'**
+  String kInboxDaysAgo(String days);
+
+  /// Short month name in a notification's date, after the day: "5 Jan".
+  ///
+  /// In en, this message translates to:
+  /// **'Jan'**
+  String get kInboxMonthJan;
+
+  /// Short month name in a notification's date, after the day: "5 Feb".
+  ///
+  /// In en, this message translates to:
+  /// **'Feb'**
+  String get kInboxMonthFeb;
+
+  /// Short month name in a notification's date, after the day: "5 Mar".
+  ///
+  /// In en, this message translates to:
+  /// **'Mar'**
+  String get kInboxMonthMar;
+
+  /// Short month name in a notification's date, after the day: "5 Apr".
+  ///
+  /// In en, this message translates to:
+  /// **'Apr'**
+  String get kInboxMonthApr;
+
+  /// Short month name in a notification's date, after the day: "5 May".
+  ///
+  /// In en, this message translates to:
+  /// **'May'**
+  String get kInboxMonthMay;
+
+  /// Short month name in a notification's date, after the day: "5 Jun".
+  ///
+  /// In en, this message translates to:
+  /// **'Jun'**
+  String get kInboxMonthJun;
+
+  /// Short month name in a notification's date, after the day: "5 Jul".
+  ///
+  /// In en, this message translates to:
+  /// **'Jul'**
+  String get kInboxMonthJul;
+
+  /// Short month name in a notification's date, after the day: "5 Aug".
+  ///
+  /// In en, this message translates to:
+  /// **'Aug'**
+  String get kInboxMonthAug;
+
+  /// Short month name in a notification's date, after the day: "5 Sep".
+  ///
+  /// In en, this message translates to:
+  /// **'Sep'**
+  String get kInboxMonthSep;
+
+  /// Short month name in a notification's date, after the day: "5 Oct".
+  ///
+  /// In en, this message translates to:
+  /// **'Oct'**
+  String get kInboxMonthOct;
+
+  /// Short month name in a notification's date, after the day: "5 Nov".
+  ///
+  /// In en, this message translates to:
+  /// **'Nov'**
+  String get kInboxMonthNov;
+
+  /// Short month name in a notification's date, after the day: "5 Dec".
+  ///
+  /// In en, this message translates to:
+  /// **'Dec'**
+  String get kInboxMonthDec;
+
+  /// No description provided for @kObdAdaptersRetryBluetooth.
+  ///
+  /// In en, this message translates to:
+  /// **'Retrying every few seconds. Check the ignition is on, the reader is plugged in and close by, and no other app or phone is connected to it.'**
+  String get kObdAdaptersRetryBluetooth;
+
+  /// "Settings > Bluetooth" is the iPhone's own settings path.
+  ///
+  /// In en, this message translates to:
+  /// **'Retrying every few seconds. Check the ignition is on and the reader is paired in Settings > Bluetooth and not in use by another app.'**
+  String get kObdAdaptersRetryMfi;
+
+  /// No description provided for @kObdAdaptersRetryUsb.
+  ///
+  /// In en, this message translates to:
+  /// **'Retrying every few seconds. Check the ignition is on and the cable is plugged in.'**
+  String get kObdAdaptersRetryUsb;
+
+  /// No description provided for @kObdAdaptersRetryWifi.
+  ///
+  /// In en, this message translates to:
+  /// **'Retrying every few seconds. Check the ignition is on and the phone is on the reader\'s Wi-Fi.'**
+  String get kObdAdaptersRetryWifi;
+
+  /// No description provided for @kObdAdaptersNameTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Name must be 60 characters or fewer.'**
+  String get kObdAdaptersNameTooLong;
+
+  /// No description provided for @kObdAdaptersInvalidHost.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid IP address or hostname.'**
+  String get kObdAdaptersInvalidHost;
+
+  /// No description provided for @kObdAdaptersInvalidPort.
+  ///
+  /// In en, this message translates to:
+  /// **'Port must be a whole number between 1 and 65535.'**
+  String get kObdAdaptersInvalidPort;
+
+  /// No description provided for @kObdAdaptersPickFromScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the reader from the scan.'**
+  String get kObdAdaptersPickFromScan;
+
+  /// No description provided for @kObdAdaptersPickFromPaired.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the reader from the paired accessories.'**
+  String get kObdAdaptersPickFromPaired;
+
+  /// Premium rules on the booking card. {years} is 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Cars {years} year or newer'**
+  String kPremiumPlusCarsYearOne(String years);
+
+  /// Premium rules on the booking card. {years} is 2 or more.
+  ///
+  /// In en, this message translates to:
+  /// **'Cars {years} years or newer'**
+  String kPremiumPlusCarsYearsMany(String years);
+
+  /// Premium rules on the booking card, after "Cars 5 years or newer, " (lower case).
+  ///
+  /// In en, this message translates to:
+  /// **'listed models'**
+  String get kPremiumPlusListedModels;
+
+  /// Premium rules on the booking card, first in the line.
+  ///
+  /// In en, this message translates to:
+  /// **'Listed car models'**
+  String get kPremiumPlusListedCarModels;
+
+  /// Premium rules: part of the drivers' rule ("drivers rated 4.8+ with 200+ trips"). {rating} is e.g. 4.8.
+  ///
+  /// In en, this message translates to:
+  /// **'rated {rating}+'**
+  String kPremiumPlusRatedAtLeast(String rating);
+
+  /// Premium rules: part of the drivers' rule ("drivers rated 4.8+ with 200+ trips"). {trips} is a number.
+  ///
+  /// In en, this message translates to:
+  /// **'with {trips}+ trips'**
+  String kPremiumPlusWithTrips(String trips);
+
+  /// Premium rules, first in the line. {rule} is "rated 4.8+", "with 200+ trips" or both, joined by a space.
+  ///
+  /// In en, this message translates to:
+  /// **'Drivers {rule}'**
+  String kPremiumPlusDriversFirst(String rule);
+
+  /// Premium rules, after the car rules and a comma (lower case). {rule} is "rated 4.8+", "with 200+ trips" or both.
+  ///
+  /// In en, this message translates to:
+  /// **'drivers {rule}'**
+  String kPremiumPlusDriversAfter(String rule);
+
+  /// GET.Plus member banner. {percent} is the discount, e.g. 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% off'**
+  String kPremiumPlusOff(String percent);
+
+  /// GET.Plus member banner. {percent} is the discount, {amount} the most off one ride with its currency.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% off (up to {amount})'**
+  String kPremiumPlusOffUpTo(String percent, String amount);
+
+  /// GET.Plus member banner, after a comma (lower case).
+  ///
+  /// In en, this message translates to:
+  /// **'priority matching'**
+  String get kPremiumPlusPriorityMatching;
+
+  /// GET.Plus member banner, after a comma (lower case).
+  ///
+  /// In en, this message translates to:
+  /// **'no free cancels left this month'**
+  String get kPremiumPlusNoFreeCancelsLeft;
+
+  /// GET.Plus member banner, after a comma (lower case). {count} is 1.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} free cancel left this month'**
+  String kPremiumPlusFreeCancelLeftOne(String count);
+
+  /// GET.Plus member banner, after a comma (lower case). {count} is 2 or more.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} free cancels left this month'**
+  String kPremiumPlusFreeCancelsLeftMany(String count);
+
+  /// Start of the GET.Plus member banner, before ": 10% off, …".
+  ///
+  /// In en, this message translates to:
+  /// **'GET.Plus member'**
+  String get kPremiumPlusMember;
+
+  /// No description provided for @kPremiumPlusCoveredByYourFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Covered by your family plan'**
+  String get kPremiumPlusCoveredByYourFamily;
+
+  /// GET.Plus from a family host. {hostPossessive} is the host's name with an English possessive, e.g. "Karpal's".
+  ///
+  /// In en, this message translates to:
+  /// **'Covered by {hostPossessive} family plan'**
+  String kPremiumPlusCoveredByHost(String hostPossessive);
+
+  /// A GET.Plus membership's status.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get kPremiumPlusStatusActive;
+
+  /// A GET.Plus membership's status.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment due'**
+  String get kPremiumPlusStatusPaymentDue;
+
+  /// A GET.Plus membership's status.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended'**
+  String get kPremiumPlusStatusEnded;
+
+  /// A GET.Plus membership's status.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get kPremiumPlusStatusExpired;
+
+  /// No description provided for @kPremiumPlusCantTakePremium.
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t take Premium requests yet. See Services for what Premium needs.'**
+  String get kPremiumPlusCantTakePremium;
+
+  /// No description provided for @kPremiumPlusTopUpToJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Top up GET.wallet to join GET.Plus.'**
+  String get kPremiumPlusTopUpToJoin;
+
+  /// {price} is the monthly price with its currency, e.g. RM19.90.
+  ///
+  /// In en, this message translates to:
+  /// **'Top up GET.wallet: GET.Plus is {price} a month.'**
+  String kPremiumPlusTopUpPrice(String price);
+
+  /// No description provided for @kPremiumPlusPriceChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'The price of GET.Plus just changed. Check it and try again.'**
+  String get kPremiumPlusPriceChanged;
+
+  /// No description provided for @kPremiumPlusNotOffered.
+  ///
+  /// In en, this message translates to:
+  /// **'GET.Plus isn\'t offered here yet.'**
+  String get kPremiumPlusNotOffered;
+
+  /// No description provided for @kPremiumPlusNotMember.
+  ///
+  /// In en, this message translates to:
+  /// **'You aren\'t a GET.Plus member.'**
+  String get kPremiumPlusNotMember;
+
+  /// No description provided for @kPremiumPlusFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t do that. Check your connection and try again.'**
+  String get kPremiumPlusFailed;
+
+  /// Driver's request feed. {count} is 1.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} request not shown: it includes an extra you turned off.'**
+  String kRideExtrasHiddenOne(String count);
+
+  /// Driver's request feed. {count} is 2 or more.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} requests not shown: they include an extra you turned off.'**
+  String kRideExtrasHiddenMany(String count);
+
+  /// The New TEKSI tariff's fare structure.
+  ///
+  /// In en, this message translates to:
+  /// **'RM4 + RM1 / KM + RM0.30 / minute'**
+  String get kTeksiTariffNewLine;
+
+  /// The Old TEKSI tariff's fare structure, line a.
+  ///
+  /// In en, this message translates to:
+  /// **'a) RM4.00 per KM or part'**
+  String get kTeksiTariffOldLineA;
+
+  /// The Old TEKSI tariff's fare structure, line b (ends in "or", line c follows).
+  ///
+  /// In en, this message translates to:
+  /// **'b) RM0.35 per 200 meters or'**
+  String get kTeksiTariffOldLineB;
+
+  /// The Old TEKSI tariff's fare structure, line c.
+  ///
+  /// In en, this message translates to:
+  /// **'c) RM0.35 per 36 seconds'**
+  String get kTeksiTariffOldLineC;
+
+  /// The New TEKSI tariff under an estimate, line 1.
+  ///
+  /// In en, this message translates to:
+  /// **'RM4.00 base fare'**
+  String get kTeksiTariffBaseFare;
+
+  /// The New TEKSI tariff under an estimate, line 2.
+  ///
+  /// In en, this message translates to:
+  /// **'+ RM1.00 per KM'**
+  String get kTeksiTariffPerKm;
+
+  /// The New TEKSI tariff under an estimate, line 3.
+  ///
+  /// In en, this message translates to:
+  /// **'+ RM0.30 per minute'**
+  String get kTeksiTariffPerMinute;
+
+  /// No description provided for @kTeksiTariffNewBlurb.
+  ///
+  /// In en, this message translates to:
+  /// **'Flat per-km and per-minute pricing. Simpler and predictable.'**
+  String get kTeksiTariffNewBlurb;
+
+  /// No description provided for @kTeksiTariffOldBlurb.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard regulated meter — increments by distance or time.'**
+  String get kTeksiTariffOldBlurb;
+
+  /// The meter key for the New TEKSI tariff (capitals, as on the meter).
+  ///
+  /// In en, this message translates to:
+  /// **'NEW RATES'**
+  String get kTeksiTariffNewRates;
+
+  /// The meter key for the Old TEKSI tariff (capitals, as on the meter).
+  ///
+  /// In en, this message translates to:
+  /// **'OLD RATES'**
+  String get kTeksiTariffOldRates;
+
+  /// Under an estimate. {name} is the operator's rate card name.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate card: {name}'**
+  String kTeksiTariffRateCard(String name);
+
+  /// No description provided for @kWalletQrDamaged.
+  ///
+  /// In en, this message translates to:
+  /// **'This GET code can\'t be read. Ask for a new one.'**
+  String get kWalletQrDamaged;
+
+  /// No description provided for @kWalletQrNotGetCode.
+  ///
+  /// In en, this message translates to:
+  /// **'This isn\'t a GET payment code. Scan a GET.wallet QR to pay.'**
+  String get kWalletQrNotGetCode;
+
+  /// No description provided for @kWalletQrAmountOverZero.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount greater than 0.'**
+  String get kWalletQrAmountOverZero;
+
+  /// No description provided for @kWalletQrMaxPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'The most a single payment can be is RM100,000.'**
+  String get kWalletQrMaxPayment;
+
+  /// No description provided for @kWalletQrNotEnoughBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough balance in GET.wallet.'**
+  String get kWalletQrNotEnoughBalance;
+
+  /// No description provided for @kWalletQrAmountRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount between RM0.01 and RM100,000.'**
+  String get kWalletQrAmountRange;
+
+  /// No description provided for @kWalletQrSessionNoAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session can\'t access the shared wallet. Please sign in again.'**
+  String get kWalletQrSessionNoAccess;
+
+  /// No description provided for @kWalletQrPaymentFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment failed. Please try again.'**
+  String get kWalletQrPaymentFailed;
+
+  /// Under a shared wallet QR code and in its share text. {number} is the GET.wallet account number.
+  ///
+  /// In en, this message translates to:
+  /// **'Account no. {number}'**
+  String kWalletQrAccountNo(String number);
+
+  /// No description provided for @kWalletQrShareCoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan this code in GET.ride to send GET.coin.'**
+  String get kWalletQrShareCoin;
+
+  /// Share text beside a GET.coin QR. {name} is the owner's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan this code in GET.ride to send GET.coin to {name}.'**
+  String kWalletQrShareCoinTo(String name);
+
+  /// No description provided for @kWalletQrSharePayMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan this code in GET.ride to pay me.'**
+  String get kWalletQrSharePayMe;
+
+  /// Share text beside a GET.wallet QR. {name} is the owner's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan this code in GET.ride to pay {name}.'**
+  String kWalletQrSharePayTo(String name);
+
+  /// Share text beside a QR with a fixed amount. {amount} is the amount with its currency, {seconds} a number of seconds.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount: {amount} (the code expires after {seconds} seconds).'**
+  String kWalletQrShareAmount(String amount, String seconds);
+
+  /// No description provided for @kWalletQrHowToPoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Point the camera at the other person\'s GET.ride QR code, with the whole code inside the frame.'**
+  String get kWalletQrHowToPoint;
+
+  /// No description provided for @kWalletQrHowToDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Too dark to read? Turn on the flashlight with the torch button.'**
+  String get kWalletQrHowToDark;
+
+  /// No description provided for @kWalletQrHowToPaste.
+  ///
+  /// In en, this message translates to:
+  /// **'No camera, or the code won\'t read? Paste the code\'s text into the box under the camera.'**
+  String get kWalletQrHowToPaste;
+
+  /// No description provided for @kWalletQrHowToOpens.
+  ///
+  /// In en, this message translates to:
+  /// **'Their code opens Send GET.coin to that person. Codes from outside GET.ride are not paid.'**
+  String get kWalletQrHowToOpens;
+
+  /// No description provided for @kWalletQrHowToConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the amount and check the confirmation before you send.'**
+  String get kWalletQrHowToConfirm;
+
+  /// Fills "Change to {name}" when the new team has no name (lower case).
+  ///
+  /// In en, this message translates to:
+  /// **'the new team'**
+  String get kTeamRepositoryNewTeam;
+
+  /// A team-mate's name when they have none.
+  ///
+  /// In en, this message translates to:
+  /// **'User'**
+  String get kTeamRepositoryUser;
+
+  /// No description provided for @kTeamRepositoryCodeTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'That referral code looks too short. Check it and try again.'**
+  String get kTeamRepositoryCodeTooShort;
+
+  /// No description provided for @kTeamRepositoryCodeNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t find anyone with that referral code.'**
+  String get kTeamRepositoryCodeNotFound;
+
+  /// No description provided for @kTeamRepositoryOwnCode.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s your own code — enter a team-mate\'s code.'**
+  String get kTeamRepositoryOwnCode;
+
+  /// No description provided for @kTeamRepositoryAlreadyOnTeam.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re already on a team. Use \"Change team\" to move.'**
+  String get kTeamRepositoryAlreadyOnTeam;
+
+  /// No description provided for @kTeamRepositoryJoinFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Join a team first before asking to change.'**
+  String get kTeamRepositoryJoinFirst;
+
+  /// No description provided for @kTeamRepositorySameTeam.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re already on that team.'**
+  String get kTeamRepositorySameTeam;
+
+  /// No description provided for @kTeamRepositoryRequestPending.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have a change request waiting for review.'**
+  String get kTeamRepositoryRequestPending;
+
+  /// No description provided for @kTeamRepositoryReasonRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please give a reason for the change.'**
+  String get kTeamRepositoryReasonRequired;
+
+  /// No description provided for @kTeamRepositorySignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Please sign in to manage your team.'**
+  String get kTeamRepositorySignIn;
 }
 
 class _AppLocalizationsDelegate

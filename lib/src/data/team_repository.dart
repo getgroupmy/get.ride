@@ -6,6 +6,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../l10n/l10n.dart' show appText;
 import '../providers.dart';
 
 /// A pending "change team" request the member is waiting on.
@@ -18,7 +19,7 @@ class TeamPendingChange {
     if (j is! Map) return null;
     return TeamPendingChange(
       id: j['id'] as String,
-      toName: (j['to_name'] as String?)?.trim().isNotEmpty == true ? (j['to_name'] as String).trim() : 'the new team',
+      toName: (j['to_name'] as String?)?.trim().isNotEmpty == true ? (j['to_name'] as String).trim() : appText.kTeamRepositoryNewTeam,
     );
   }
 }
@@ -65,7 +66,7 @@ class TeamMemberRow {
 
   static TeamMemberRow fromJson(Map<String, dynamic> j) => TeamMemberRow(
         id: j['member_id'] as String,
-        name: (j['name'] as String?)?.trim().isNotEmpty == true ? (j['name'] as String).trim() : 'User',
+        name: (j['name'] as String?)?.trim().isNotEmpty == true ? (j['name'] as String).trim() : appText.kTeamRepositoryUser,
         avatarUrl: _s(j['avatar_url']),
         plate: _s(j['plate']),
         isLead: j['is_lead'] == true,
@@ -78,15 +79,15 @@ class TeamMemberRow {
 String? teamErrorText(Object e) {
   final m = e is PostgrestException ? e.message : e.toString();
   bool has(String code) => m.contains(code);
-  if (has('invalid_code')) return 'That referral code looks too short. Check it and try again.';
-  if (has('code_not_found')) return "We couldn't find anyone with that referral code.";
-  if (has('self_team')) return "That's your own code — enter a team-mate's code.";
-  if (has('already_on_team')) return "You're already on a team. Use \"Change team\" to move.";
-  if (has('not_on_team')) return 'Join a team first before asking to change.';
-  if (has('same_team')) return "You're already on that team.";
-  if (has('request_pending')) return 'You already have a change request waiting for review.';
-  if (has('reason_required')) return 'Please give a reason for the change.';
-  if (has('not_authorized')) return 'Please sign in to manage your team.';
+  if (has('invalid_code')) return appText.kTeamRepositoryCodeTooShort;
+  if (has('code_not_found')) return appText.kTeamRepositoryCodeNotFound;
+  if (has('self_team')) return appText.kTeamRepositoryOwnCode;
+  if (has('already_on_team')) return appText.kTeamRepositoryAlreadyOnTeam;
+  if (has('not_on_team')) return appText.kTeamRepositoryJoinFirst;
+  if (has('same_team')) return appText.kTeamRepositorySameTeam;
+  if (has('request_pending')) return appText.kTeamRepositoryRequestPending;
+  if (has('reason_required')) return appText.kTeamRepositoryReasonRequired;
+  if (has('not_authorized')) return appText.kTeamRepositorySignIn;
   return null;
 }
 
