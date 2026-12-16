@@ -21682,5 +21682,1377 @@
   },
   "familyChildPassenger": "Child passenger",
   "familyWrongCodeLockedWait": "Wrong code too many times: the parent gets a call and the ride waits for a new code.",
-  "familyCheckCode": "Check code"
+  "familyCheckCode": "Check code",
+  "kCreditRechargeEnterAmount": "Enter an amount greater than 0.",
+  "kCreditRechargeNotEnough": "Not enough balance in GET.wallet.",
+  "kCreditRechargeNoAccess": "Your session can't access the shared wallet. Please sign in again.",
+  "kCreditRechargeFailed": "Recharge failed. Please try again.",
+  "kIcInfoMale": "Male",
+  "@kIcInfoMale": {
+    "description": "Gender read from a MyKad number, shown on the team lead's member card."
+  },
+  "kIcInfoFemale": "Female",
+  "@kIcInfoFemale": {
+    "description": "Gender read from a MyKad number, shown on the team lead's member card."
+  },
+  "kVehicleExpiryDocument": "Document",
+  "@kVehicleExpiryDocument": {
+    "description": "A vehicle document with no name, in the expired-documents list."
+  },
+  "kVehicleExpiryVehicle": "Vehicle",
+  "@kVehicleExpiryVehicle": {
+    "description": "A vehicle with no plate, in the expired-documents list."
+  },
+  "kVehicleExpiryLine": "{vehicle}: {document}",
+  "@kVehicleExpiryLine": {
+    "description": "One line of the expired vehicle documents popup. vehicle: the plate (or \"Vehicle\"); document: the document name, e.g. Road Tax.",
+    "placeholders": {
+      "vehicle": {
+        "type": "String"
+      },
+      "document": {
+        "type": "String"
+      }
+    }
+  },
+  "kVehicleExpiryLineExpired": "{vehicle}: {document} (expired {date})",
+  "@kVehicleExpiryLineExpired": {
+    "description": "One line of the expired vehicle documents popup. vehicle: the plate (or \"Vehicle\"); document: the document name, e.g. Road Tax; date: the expiry date, e.g. 01/12/2026.",
+    "placeholders": {
+      "vehicle": {
+        "type": "String"
+      },
+      "document": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "kSavedPlacesChooseAddress": "Choose the address first",
+  "kSavedPlacesGiveName": "Give the place a name",
+  "kSavedPlacesNameTooLong": "The name is too long",
+  "kSavedDraftsJustNow": "just now",
+  "@kSavedDraftsJustNow": {
+    "description": "When a draft was saved; ends \"You were booking a Freight move just now.\""
+  },
+  "kSavedDraftsMinAgo": "{mins} min ago",
+  "@kSavedDraftsMinAgo": {
+    "description": "When a draft was saved, e.g. \"6 min ago\". mins: minutes.",
+    "placeholders": {
+      "mins": {
+        "type": "String"
+      }
+    }
+  },
+  "kSavedDraftsFreightLine": "You were booking a Freight move {ago}.",
+  "@kSavedDraftsFreightLine": {
+    "description": "Welcome back sheet. ago: \"just now\" or \"6 min ago\".",
+    "placeholders": {
+      "ago": {
+        "type": "String"
+      }
+    }
+  },
+  "kSavedDraftsFromTo": "{pickup} to {drop}",
+  "@kSavedDraftsFromTo": {
+    "description": "Welcome back sheet: the draft's route. pickup: pickup place name; drop: drop-off place name.",
+    "placeholders": {
+      "pickup": {
+        "type": "String"
+      },
+      "drop": {
+        "type": "String"
+      }
+    }
+  },
+  "kSavedDraftsContinueBooking": "Continue booking",
+  "@kSavedDraftsContinueBooking": {
+    "description": "Button on the Welcome back sheet."
+  },
+  "kSavedDraftsStartOver": "Start over",
+  "@kSavedDraftsStartOver": {
+    "description": "Button on the Welcome back sheet."
+  },
+  "kSavedDraftsSize": "Size {size}",
+  "@kSavedDraftsSize": {
+    "description": "Welcome back sheet: the parcel size. size: parcel size letter, e.g. M.",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "kSavedDraftsTo": "to {place}",
+  "@kSavedDraftsTo": {
+    "description": "Welcome back sheet: where the parcel goes (a fragment). place: drop-off place name.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "kSavedDraftsCourierLine": "You were sending a parcel {ago}.",
+  "@kSavedDraftsCourierLine": {
+    "description": "Welcome back sheet. ago: \"just now\" or \"6 min ago\".",
+    "placeholders": {
+      "ago": {
+        "type": "String"
+      }
+    }
+  },
+  "kSavedDraftsContinueSending": "Continue sending",
+  "@kSavedDraftsContinueSending": {
+    "description": "Button on the Welcome back sheet."
+  },
+  "kSavedDraftsNext": "{step} next",
+  "@kSavedDraftsNext": {
+    "description": "Welcome back sheet: the next step of adding a vehicle. step: the step's name.",
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "kSavedDraftsVehicleLine": "You were adding a vehicle {ago}.",
+  "@kSavedDraftsVehicleLine": {
+    "description": "Welcome back sheet. ago: \"just now\" or \"6 min ago\".",
+    "placeholders": {
+      "ago": {
+        "type": "String"
+      }
+    }
+  },
+  "kSavedDraftsContinueAdding": "Continue adding",
+  "@kSavedDraftsContinueAdding": {
+    "description": "Button on the Welcome back sheet."
+  },
+  "kSavedDraftsNotNow": "Not now",
+  "@kSavedDraftsNotNow": {
+    "description": "Button on the Welcome back sheet."
+  },
+  "kRideDraftJustNow": "just now",
+  "@kRideDraftJustNow": {
+    "description": "When a ride draft was saved; ends \"You were booking a ride just now.\""
+  },
+  "kRideDraftMinAgo": "{mins} min ago",
+  "@kRideDraftMinAgo": {
+    "description": "When a ride draft was saved. mins: minutes.",
+    "placeholders": {
+      "mins": {
+        "type": "String"
+      }
+    }
+  },
+  "kRideDraftLine": "You were booking a ride {when}.",
+  "@kRideDraftLine": {
+    "description": "Welcome back sheet. when: \"just now\" or \"6 min ago\".",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "kRideDraftLineFor": "You were booking a ride for {name} {when}.",
+  "@kRideDraftLineFor": {
+    "description": "Welcome back sheet. name: who the ride is for; when: \"just now\" or \"6 min ago\".",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "kRoadInfoMotorway": "Motorway",
+  "@kRoadInfoMotorway": {
+    "description": "Road class on the map."
+  },
+  "kRoadInfoTrunk": "Trunk road",
+  "@kRoadInfoTrunk": {
+    "description": "Road class on the map."
+  },
+  "kRoadInfoPrimary": "Primary road",
+  "@kRoadInfoPrimary": {
+    "description": "Road class on the map."
+  },
+  "kRoadInfoSecondary": "Secondary road",
+  "@kRoadInfoSecondary": {
+    "description": "Road class on the map."
+  },
+  "kRoadInfoTertiary": "Tertiary road",
+  "@kRoadInfoTertiary": {
+    "description": "Road class on the map."
+  },
+  "kRoadInfoMinor": "Minor road",
+  "@kRoadInfoMinor": {
+    "description": "Road class on the map."
+  },
+  "kRoadInfoResidential": "Residential road",
+  "@kRoadInfoResidential": {
+    "description": "Road class on the map."
+  },
+  "kRoadInfoService": "Service road",
+  "@kRoadInfoService": {
+    "description": "Road class on the map."
+  },
+  "kRoadInfoLivingStreet": "Living street",
+  "@kRoadInfoLivingStreet": {
+    "description": "Road class on the map."
+  },
+  "kCoinTransferEnterRecipient": "Enter a phone number or wallet ID.",
+  "kCoinTransferNotSelf": "You can't send coins to yourself.",
+  "kCoinTransferEnterAmount": "Enter an amount greater than 0.",
+  "kCoinTransferNotEnough": "Not enough GET.coin to send.",
+  "kCoinTransferRecipientNotFound": "Recipient not found. Check the number and try again.",
+  "kCoinTransferSignInToSend": "Sign in again to send GET.coin.",
+  "kCoinTransferNotSetUp": "Sending GET.coin is not set up on this server yet.",
+  "kCoinTransferRequestFailed": "Transfer request failed. Please try again.",
+  "kCoinTransferAlreadyHandled": "This transfer request was already handled.",
+  "kCoinTransferNotFound": "Transfer request not found.",
+  "kCoinTransferNotYours": "This transfer request isn't addressed to you.",
+  "kCoinTransferSignInToRespond": "Sign in again to respond.",
+  "kCoinTransferSomethingWrong": "Something went wrong. Please try again.",
+  "kCoinTransferTheRecipient": "The recipient",
+  "@kCoinTransferTheRecipient": {
+    "description": "Fills {who} in the sender's transfer result when the name is unknown."
+  },
+  "kCoinTransferAccepted": "{who} accepted. {coins} sent.",
+  "@kCoinTransferAccepted": {
+    "description": "Sender's transfer result. who: recipient's name; coins: coins sent, e.g. 50 GET.coin.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      },
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "kCoinTransferDeclined": "{who} declined. No coins were sent.",
+  "@kCoinTransferDeclined": {
+    "description": "Sender's transfer result. who: recipient's name.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "kCoinTransferCancelled": "Request cancelled. No coins were sent.",
+  "kCoinTransferNoAnswer": "{who} did not answer in time. No coins were sent.",
+  "@kCoinTransferNoAnswer": {
+    "description": "Sender's transfer result. who: recipient's name.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "kCoinTransferFailedLow": "The transfer failed: not enough GET.coin when it was accepted.",
+  "kCoinTransferTheSender": "the sender",
+  "@kCoinTransferTheSender": {
+    "description": "Fills {name} in \"You received 50 GET.coin from {name}.\" when the name is unknown."
+  },
+  "kCoinTransferReceived": "You received {coins} from {name}.",
+  "@kCoinTransferReceived": {
+    "description": "Recipient's result after accepting. coins: coins, e.g. 50 GET.coin; name: sender's name.",
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "kCoinTransferExpired": "This transfer request has expired.",
+  "kCoinTransferSenderShort": "The sender no longer has enough GET.coin for this transfer.",
+  "kRideBiddingUnavailableHere": "GET.ride is currently unavailable here.",
+  "kRideBiddingOfferMore": "Offer more than the rider's {fare}.",
+  "@kRideBiddingOfferMore": {
+    "description": "Driver's counter-offer check. fare: rider's fare, e.g. 12.00.",
+    "placeholders": {
+      "fare": {
+        "type": "String"
+      }
+    }
+  },
+  "kRideBiddingTooHigh": "That is more than {times}× the fare.",
+  "@kRideBiddingTooHigh": {
+    "description": "Driver's counter-offer check. times: the most times the fare, e.g. 4.",
+    "placeholders": {
+      "times": {
+        "type": "String"
+      }
+    }
+  },
+  "kRideBiddingNewDriver": "New driver",
+  "@kRideBiddingNewDriver": {
+    "description": "Next to the rating on a driver card when the driver has no trips (keep the no-break space)."
+  },
+  "kRideBiddingTrip": "{count} trip",
+  "@kRideBiddingTrip": {
+    "description": "Next to the rating on a driver card: one trip (keep the no-break space). count: the number, 1.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "kRideBiddingTrips": "{count} trips",
+  "@kRideBiddingTrips": {
+    "description": "Next to the rating on a driver card (keep the no-break space). count: the number, e.g. 1,312.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "kRideOffersCheapest": "Cheapest",
+  "@kRideOffersCheapest": {
+    "description": "Chip: sort the drivers' offers."
+  },
+  "kRideOffersNearest": "Nearest",
+  "@kRideOffersNearest": {
+    "description": "Chip: sort the drivers' offers."
+  },
+  "kRideOffersTopRated": "Top rated",
+  "@kRideOffersTopRated": {
+    "description": "Chip: sort the drivers' offers."
+  },
+  "kRideOffersMoreWaiting": "+{count} more waiting",
+  "@kRideOffersMoreWaiting": {
+    "description": "Under the offer cards. count: number of offers not shown.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "kRideOffersNeedVehicle": "This job needs a vehicle. Pick the vehicle you're driving in Partner, then you can offer on it.",
+  "kRideOffersPaused": "You cancelled too many rides this week, so offers are paused for a while.",
+  "kRideOffersPausedUntil": "You cancelled too many rides this week. You can send offers again at {time}.",
+  "@kRideOffersPausedUntil": {
+    "description": "time: a time, e.g. 14:30.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "kRideOffersDeclined": "The rider declined your offer.",
+  "kRideOffersAmount": "Offer the rider's fare or more, up to 4 times it.",
+  "kRideOffersClosed": "This request is no longer open.",
+  "kRideOffersGone": "That offer is no longer available.",
+  "kRideOffersTooMany": "Too many offers on this request.",
+  "kRideOffersCouldNotSend": "Couldn't send that. Check your connection and try again.",
+  "kRideChatSent": "Sent",
+  "@kRideChatSent": {
+    "description": "Chat message status (screen reader)."
+  },
+  "kRideChatDelivered": "Delivered",
+  "@kRideChatDelivered": {
+    "description": "Chat message status (screen reader)."
+  },
+  "kRideChatRead": "Read",
+  "@kRideChatRead": {
+    "description": "Chat message status (screen reader): the other side has read it."
+  },
+  "kRideChatSharedLocation": "Shared a location",
+  "@kRideChatSharedLocation": {
+    "description": "Chat preview of a location message."
+  },
+  "kRideChatSentVoiceNote": "Sent a voice note",
+  "@kRideChatSentVoiceNote": {
+    "description": "Chat preview of a voice note."
+  },
+  "kRideChatSentPhoto": "Sent a photo",
+  "@kRideChatSentPhoto": {
+    "description": "Chat preview of a photo."
+  },
+  "kRideChatPhotoCaption": "Photo: {caption}",
+  "@kRideChatPhotoCaption": {
+    "description": "Chat preview of a photo with a caption. caption: the photo's caption.",
+    "placeholders": {
+      "caption": {
+        "type": "String"
+      }
+    }
+  },
+  "kRideChatPhotoUnreadable": "That photo couldn't be read.",
+  "kRideChatPhotoTooBig": "Choose a photo under 15 MB.",
+  "kRideChatRiderAtPickup": "I'm at the pickup point",
+  "@kRideChatRiderAtPickup": {
+    "description": "Quick reply the rider sends to the driver in the ride chat."
+  },
+  "kRideChatRiderLate": "Running 2 minutes late",
+  "@kRideChatRiderLate": {
+    "description": "Quick reply the rider sends to the driver in the ride chat."
+  },
+  "kRideChatRiderCallMe": "Please call me",
+  "@kRideChatRiderCallMe": {
+    "description": "Quick reply the rider sends to the driver in the ride chat."
+  },
+  "kRideChatOk": "OK",
+  "@kRideChatOk": {
+    "description": "Quick reply in the ride chat."
+  },
+  "kRideChatDriverArrived": "I've arrived",
+  "@kRideChatDriverArrived": {
+    "description": "Quick reply the driver sends to the rider in the ride chat."
+  },
+  "kRideChatDriverOnWay": "I'm on my way",
+  "@kRideChatDriverOnWay": {
+    "description": "Quick reply the driver sends to the rider in the ride chat."
+  },
+  "kRideChatDriverTraffic": "Stuck in traffic, 5 minutes",
+  "@kRideChatDriverTraffic": {
+    "description": "Quick reply the driver sends to the rider in the ride chat."
+  },
+  "kRideChatToday": "Today",
+  "@kRideChatToday": {
+    "description": "Heading over today's chat messages."
+  },
+  "kRideChatYesterday": "Yesterday",
+  "@kRideChatYesterday": {
+    "description": "Heading over yesterday's chat messages."
+  },
+  "kScheduledRidesDay": "{count} day",
+  "@kScheduledRidesDay": {
+    "description": "How far ahead a ride must be booked (one day). count: 1.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "kScheduledRidesDays": "{count} days",
+  "@kScheduledRidesDays": {
+    "description": "How far ahead a ride must be booked. count: number of days.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "kScheduledRidesHours": "{count} hours",
+  "@kScheduledRidesHours": {
+    "description": "How far ahead a ride must be booked. count: number of hours.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "kScheduledRidesMinutes": "{count} minutes",
+  "@kScheduledRidesMinutes": {
+    "description": "How far ahead a ride must be booked. count: number of minutes.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "kScheduledRidesTooSoon": "Pick a time at least {lead} from now.",
+  "@kScheduledRidesTooSoon": {
+    "description": "lead: e.g. \"30 minutes\" or \"2 hours\".",
+    "placeholders": {
+      "lead": {
+        "type": "String"
+      }
+    }
+  },
+  "kScheduledRidesTooFarDay": "Rides can be booked up to {count} day ahead.",
+  "@kScheduledRidesTooFarDay": {
+    "description": "count: 1.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "kScheduledRidesTooFarDays": "Rides can be booked up to {count} days ahead.",
+  "@kScheduledRidesTooFarDays": {
+    "description": "count: number of days.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "kScheduledRidesHire": "Hire",
+  "@kScheduledRidesHire": {
+    "description": "A hire booking with no package name."
+  },
+  "kScheduledRidesHireDay": "{title} · day {day}",
+  "@kScheduledRidesHireDay": {
+    "description": "A day of a hire booking. title: e.g. Daily hire; day: day number.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "kScheduledRidesHireDayOf": "{title} · day {day} of {days}",
+  "@kScheduledRidesHireDayOf": {
+    "description": "A day of a hire booking, e.g. \"Daily hire · day 2 of 3\". title: e.g. Daily hire; day: day number; days: number of days.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "kScheduledRidesStatusScheduled": "Booked · finding a driver nearer the time",
+  "kScheduledRidesStatusAssigned": "Driver confirmed",
+  "kScheduledRidesStatusDriverComing": "Your driver is on the way",
+  "kScheduledRidesStatusFinding": "Finding your driver now",
+  "kScheduledRidesStatusCompleted": "Completed",
+  "@kScheduledRidesStatusCompleted": {
+    "description": "A scheduled ride's status."
+  },
+  "kScheduledRidesStatusLateCharged": "Cancelled · late fee charged",
+  "kScheduledRidesStatusLateDue": "Cancelled · late fee added to your next ride",
+  "kScheduledRidesStatusLatePaid": "Cancelled · late fee paid",
+  "kScheduledRidesStatusCancelled": "Cancelled",
+  "@kScheduledRidesStatusCancelled": {
+    "description": "A scheduled ride's status."
+  },
+  "kScheduledRidesStatusExpired": "No driver was found · not charged",
+  "kScheduledRidesErrOff": "Scheduled rides are not available.",
+  "kScheduledRidesErrTime": "Pick another pickup time.",
+  "kScheduledRidesErrLimit": "You already have 5 upcoming rides.",
+  "kScheduledRidesErrTaken": "Another driver has taken this ride.",
+  "kScheduledRidesErrClash": "You already have a ride within an hour of this one.",
+  "kScheduledRidesErrOnTrip": "The trip has already started.",
+  "kScheduledRidesErrClosed": "This booking can no longer be cancelled.",
+  "kScheduledRidesErrNotAdvance": "Mark it as interested: you'll be told when you can accept it.",
+  "kScheduledRidesErrTooLate": "It is too close to pickup for that.",
+  "kScheduledRidesErrOfferGone": "This request is no longer open.",
+  "kScheduledRidesErrCodeSelf": "That is your own code.",
+  "kScheduledRidesErrCodeWait": "Too many codes that didn't match. Try again later.",
+  "kScheduledRidesErrCode": "Check the driver's My Ride code, or scan their GET.me QR.",
+  "kScheduledRidesErrFare": "The fare could not be worked out. Please try again.",
+  "kScheduledRidesHandTo": "{name} wants to hand this ride to you",
+  "@kScheduledRidesHandTo": {
+    "description": "A driver asks another to take a scheduled ride. name: the driver's name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "kScheduledRidesHandToSomeone": "A driver wants to hand this ride to you",
+  "kScheduledRidesChosen": "A passenger chose you for this ride",
+  "kScheduledRidesWaitingFor": "Waiting for {name} to accept",
+  "@kScheduledRidesWaitingFor": {
+    "description": "name: the other driver's name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "kScheduledRidesWaitingForDriver": "Waiting for the driver to accept",
+  "kScheduledRidesToday": "Today",
+  "@kScheduledRidesToday": {
+    "description": "Day heading on Upcoming."
+  },
+  "kScheduledRidesTomorrow": "Tomorrow",
+  "@kScheduledRidesTomorrow": {
+    "description": "Day heading on Upcoming."
+  },
+  "kVehicleAssignmentOwner": "Owner",
+  "@kVehicleAssignmentOwner": {
+    "description": "Someone's role on a vehicle."
+  },
+  "kVehicleAssignmentDriver": "Driver",
+  "@kVehicleAssignmentDriver": {
+    "description": "Someone's role on a vehicle."
+  },
+  "kVehicleAssignmentCoDriver": "Co-driver",
+  "@kVehicleAssignmentCoDriver": {
+    "description": "Someone's role on a vehicle."
+  },
+  "kVehicleAssignmentDrivingNow": "Driving now",
+  "@kVehicleAssignmentDrivingNow": {
+    "description": "A vehicle's state in the vehicle picker."
+  },
+  "kVehicleAssignmentAvailable": "Available",
+  "@kVehicleAssignmentAvailable": {
+    "description": "A vehicle's state in the vehicle picker."
+  },
+  "kVehicleAssignmentPendingReview": "Pending review",
+  "@kVehicleAssignmentPendingReview": {
+    "description": "A vehicle's state in the vehicle picker."
+  },
+  "kVehicleAssignmentSetupNotFinished": "Setup not finished",
+  "@kVehicleAssignmentSetupNotFinished": {
+    "description": "A vehicle's state in the vehicle picker."
+  },
+  "kVehicleAssignmentContactAdmin": "Contact admin",
+  "@kVehicleAssignmentContactAdmin": {
+    "description": "A vehicle's state in the vehicle picker."
+  },
+  "kVehicleAssignmentVehicle": "Vehicle",
+  "@kVehicleAssignmentVehicle": {
+    "description": "A vehicle with no make or model."
+  },
+  "kVehicleAssignmentLocked": "This vehicle is locked. Contact an admin.",
+  "kVehicleAssignmentReviewing": "An admin is still reviewing this vehicle.",
+  "kVehicleAssignmentFinishSetup": "Finish setting it up first.",
+  "kVehicleAssignmentOwnerUnfinished": "The owner hasn't finished setting it up.",
+  "kVehicleAssignmentSignInToUse": "Sign in again to use a vehicle.",
+  "kVehicleAssignmentInUse": "Another driver is using this vehicle. Ask them to hand it back first.",
+  "kVehicleAssignmentBusy": "You're already driving another vehicle. Hand that one back first.",
+  "kVehicleAssignmentNotAssigned": "You're not assigned to this vehicle any more.",
+  "kVehicleAssignmentNotApproved": "This vehicle isn't approved to drive yet.",
+  "kVehicleAssignmentTooOld": "This vehicle is too old for your Partner Service type here.",
+  "kVehicleAssignmentCouldNotSelect": "Couldn't select this vehicle. Please try again.",
+  "kVehicleAssignmentSignInToRelease": "Sign in again to hand the vehicle back.",
+  "kVehicleAssignmentCouldNotRelease": "Couldn't hand the vehicle back. Try again.",
+  "kAirportQueueGuideStep": "How to get there · {count} step ›",
+  "@kAirportQueueGuideStep": {
+    "description": "Link under a pickup door with its guide (one step). count: 1.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "kAirportQueueGuideSteps": "How to get there · {count} steps ›",
+  "@kAirportQueueGuideSteps": {
+    "description": "Link under a pickup door with its guide. count: number of steps.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "kAirportQueueNoDriver": "No airport driver is free right now. Please try again in a few minutes.",
+  "kAirportQueueTheAirport": "the airport",
+  "@kAirportQueueTheAirport": {
+    "description": "Fills {where} on the driver's airport card when the airport has no name."
+  },
+  "kAirportQueueThePlace": "the place",
+  "@kAirportQueueThePlace": {
+    "description": "Fills {where} on the driver's queue card when the place has no name."
+  },
+  "kAirportQueueAirportQueue": "airport queue",
+  "@kAirportQueueAirportQueue": {
+    "description": "Fills {queue} on the driver's airport card."
+  },
+  "kAirportQueuePlaceQueue": "place queue",
+  "@kAirportQueuePlaceQueue": {
+    "description": "Fills {queue} on the driver's queue card (a place, not an airport)."
+  },
+  "kAirportQueueServiceQueue": "{service} queue",
+  "@kAirportQueueServiceQueue": {
+    "description": "Fills {queue} on the driver's airport card. service: a service type, e.g. Economy.",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "kAirportQueueOutsideAirport": "Outside the airport",
+  "@kAirportQueueOutsideAirport": {
+    "description": "Pill on the driver's airport card."
+  },
+  "kAirportQueueOutsidePlace": "Outside the place",
+  "@kAirportQueueOutsidePlace": {
+    "description": "Pill on the driver's queue card."
+  },
+  "kAirportQueueAt": "At {where}",
+  "@kAirportQueueAt": {
+    "description": "Pill on the driver's airport card. where: airport code or name, e.g. KLIA.",
+    "placeholders": {
+      "where": {
+        "type": "String"
+      }
+    }
+  },
+  "kAirportQueueDroppedAt": "Dropped off at {where}",
+  "@kAirportQueueDroppedAt": {
+    "description": "Pill on the driver's airport card. where: airport code or name, e.g. KLIA.",
+    "placeholders": {
+      "where": {
+        "type": "String"
+      }
+    }
+  },
+  "kAirportQueueInQueue": "In the {queue}",
+  "@kAirportQueueInQueue": {
+    "description": "Pill on the driver's airport card. queue: e.g. \"airport queue\" or \"Economy queue\".",
+    "placeholders": {
+      "queue": {
+        "type": "String"
+      }
+    }
+  },
+  "kAirportQueueQueueOrder": "Queue order",
+  "@kAirportQueueQueueOrder": {
+    "description": "Pill on the driver's queue card: an order from the queue."
+  },
+  "kAirportQueueAirportOrder": "Airport order",
+  "@kAirportQueueAirportOrder": {
+    "description": "Pill on the driver's airport card: an order from the queue."
+  },
+  "kAirportQueueCantJoin": "Can't join the queue",
+  "@kAirportQueueCantJoin": {
+    "description": "Pill on the driver's airport card."
+  },
+  "kAirportQueueNormalOrders": "Normal orders.",
+  "@kAirportQueueNormalOrders": {
+    "description": "Driver's airport card outside the airport."
+  },
+  "kAirportQueueGoToZoneAirport": "Go to the waiting zone to receive airport orders.",
+  "kAirportQueueGoToZonePlace": "Go to the waiting zone to receive place orders.",
+  "kAirportQueueGoWithin": "Go to the waiting zone within {min} min to join the {queue}.",
+  "@kAirportQueueGoWithin": {
+    "description": "min: minutes left; queue: e.g. \"airport queue\" or \"Economy queue\".",
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "queue": {
+        "type": "String"
+      }
+    }
+  },
+  "kAirportQueueLeftZone": "You left the waiting zone. Go back within {min} min to keep your place.",
+  "@kAirportQueueLeftZone": {
+    "description": "min: minutes left.",
+    "placeholders": {
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "kAirportQueueOfWaiting": "of {total} waiting · stay in the zone to keep your place",
+  "@kAirportQueueOfWaiting": {
+    "description": "Under the driver's place in the queue, e.g. \"3\" then this. total: number of drivers in the queue.",
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "kAirportQueuePickupAtAirport": "Pickup at the airport",
+  "kAirportQueuePickupAtPlace": "Pickup at the place",
+  "kAirportQueueNoServiceAirport": "Your vehicle has no approved service type yet, so it can't join an airport queue. Choose one on your vehicle, or ask support to approve it.",
+  "kAirportQueueNoServicePlace": "Your vehicle has no approved service type yet, so it can't join a place queue. Choose one on your vehicle, or ask support to approve it.",
+  "kAirportQueueDropFirstAirport": "Only drivers who dropped off at {where} can wait for airport orders.",
+  "@kAirportQueueDropFirstAirport": {
+    "description": "where: airport code or name, e.g. KLIA.",
+    "placeholders": {
+      "where": {
+        "type": "String"
+      }
+    }
+  },
+  "kAirportQueueDropFirstPlace": "Only drivers who dropped off at {where} can wait for place orders.",
+  "@kAirportQueueDropFirstPlace": {
+    "description": "where: the place's code or name.",
+    "placeholders": {
+      "where": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigNoCharge": "No charge",
+  "@kMygigNoCharge": {
+    "description": "What get.ride charges a driver for myGiG."
+  },
+  "kMygigPctOfFare": "{pct}% of each fare",
+  "@kMygigPctOfFare": {
+    "description": "myGiG fee per trip. pct: percentage, e.g. 5.",
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigPerTrip": "{amount} a trip",
+  "@kMygigPerTrip": {
+    "description": "myGiG fee per trip. amount: money, e.g. RM1.00.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigPerDay": "{amount} a day",
+  "@kMygigPerDay": {
+    "description": "myGiG pass price. amount: money, e.g. RM5.00.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigPerWeek": "{amount} a week",
+  "@kMygigPerWeek": {
+    "description": "myGiG pass price. amount: money.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigPerMonth": "{amount} a month",
+  "@kMygigPerMonth": {
+    "description": "myGiG pass price. amount: money.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigPerHalf": "{amount} every 6 months",
+  "@kMygigPerHalf": {
+    "description": "myGiG pass price. amount: money.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigPerYear": "{amount} a year",
+  "@kMygigPerYear": {
+    "description": "myGiG pass price. amount: money.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigADay": "a day",
+  "@kMygigADay": {
+    "description": "How often a myGiG pass is paid (fragment)."
+  },
+  "kMygigAWeek": "a week",
+  "@kMygigAWeek": {
+    "description": "How often a myGiG pass is paid (fragment)."
+  },
+  "kMygigAMonth": "a month",
+  "@kMygigAMonth": {
+    "description": "How often a myGiG pass is paid (fragment)."
+  },
+  "kMygigEveryHalf": "every 6 months",
+  "@kMygigEveryHalf": {
+    "description": "How often a myGiG pass is paid (fragment)."
+  },
+  "kMygigAYear": "a year",
+  "@kMygigAYear": {
+    "description": "How often a myGiG pass is paid (fragment)."
+  },
+  "kMygigLenToday": "today",
+  "@kMygigLenToday": {
+    "description": "How long a myGiG pass lasts; fills \"myGiG pass for {…}\"."
+  },
+  "kMygigLenWeek": "1 week",
+  "@kMygigLenWeek": {
+    "description": "How long a myGiG pass lasts."
+  },
+  "kMygigLenMonth": "1 month",
+  "@kMygigLenMonth": {
+    "description": "How long a myGiG pass lasts."
+  },
+  "kMygigLenHalf": "6 months",
+  "@kMygigLenHalf": {
+    "description": "How long a myGiG pass lasts."
+  },
+  "kMygigLenYear": "1 year",
+  "@kMygigLenYear": {
+    "description": "How long a myGiG pass lasts."
+  },
+  "kMygigPlanNone": "No myGiG charge for you.",
+  "kMygigPlanTrip": "myGiG fee: {fee}, from your GET.credit when each ride ends.",
+  "@kMygigPlanTrip": {
+    "description": "fee: e.g. \"RM1.00 a trip\".",
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigPlanPassUntil": "myGiG pass active until {date}.",
+  "@kMygigPlanPassUntil": {
+    "description": "date: e.g. Thu 30 Oct 2026.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigPlanPassNeeded": "myGiG pass needed: {fee}.",
+  "@kMygigPlanPassNeeded": {
+    "description": "fee: e.g. \"RM30.00 a month\".",
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigToday": "myGiG today: {today}",
+  "@kMygigToday": {
+    "description": "Driver's myGiG rides today, no limit. today: rides today.",
+    "placeholders": {
+      "today": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigTodayOf": "myGiG today: {today} of {limit}",
+  "@kMygigTodayOf": {
+    "description": "Driver's myGiG rides today and the daily limit. today: rides today; limit: daily limit.",
+    "placeholders": {
+      "today": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigNoteLatest": "Registered · get.ride {version} (latest). No name needed. You can send the fare to their app.",
+  "@kMygigNoteLatest": {
+    "description": "Under the phone box for a passenger on the latest app. version: app version, e.g. 3.2.0 (may be empty).",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigNoteOld": "Registered · get.ride {version}, not the latest. No name needed. Send the trip link by WhatsApp or SMS.",
+  "@kMygigNoteOld": {
+    "description": "Under the phone box for a passenger on an older app. version: their app version, or \"an older version\".",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigNoteOldLatest": "Registered · get.ride {version}, not the latest ({latest}). No name needed. Send the trip link by WhatsApp or SMS.",
+  "@kMygigNoteOldLatest": {
+    "description": "Under the phone box for a passenger on an older app. version: their app version, or \"an older version\"; latest: latest version, e.g. 3.2.0.",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "latest": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigOlderVersion": "an older version",
+  "@kMygigOlderVersion": {
+    "description": "Fills {version} when the passenger's app version is unknown."
+  },
+  "kMygigNoteNone": "Enter their name. Send the trip link by WhatsApp or SMS.",
+  "kMygigNoteBlocked": "Unblock it in myGiG settings to take rides from it again.",
+  "kMygigNoteShort": "Checking when the number is complete…",
+  "kMygigWayApp": "Send to their app",
+  "kMygigWayWhatsapp": "Send a WhatsApp link",
+  "kMygigWaySms": "Send an SMS link",
+  "kMygigWayHere": "Show on this phone",
+  "kMygigWayAppSub": "They accept in get.ride and follow the ride there",
+  "kMygigWayLinkSub": "Trip link to accept the fare and follow the ride",
+  "kMygigWayHereSub": "Turn your phone to the passenger",
+  "kMygigPayCash": "Cash",
+  "@kMygigPayCash": {
+    "description": "How the myGiG passenger pays."
+  },
+  "kMygigPayLink": "Pay by link",
+  "@kMygigPayLink": {
+    "description": "How the myGiG passenger pays."
+  },
+  "kMygigHost": "host",
+  "@kMygigHost": {
+    "description": "Fills {host} in \"Family · {host}’s GET.wallet\" when the name is unknown."
+  },
+  "kMygigPayFamily": "Family · {host}’s GET.wallet",
+  "@kMygigPayFamily": {
+    "description": "How the myGiG passenger pays. host: the Family host's name.",
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigAccount": "account",
+  "@kMygigAccount": {
+    "description": "Fills {name} in \"Business · {name}\" when the name is unknown."
+  },
+  "kMygigPayBusiness": "Business · {name}",
+  "@kMygigPayBusiness": {
+    "description": "How the myGiG passenger pays. name: business account name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigFeeNoteNotRegistered": "Not registered: cash or pay by link. No cancellation or no-show fee for this ride: there is no account to charge after the fact.",
+  "kMygigFeeNoteCash": "Paying by cash: no cancellation or no-show fee. Choose GET.wallet{more} to cover them.",
+  "@kMygigFeeNoteCash": {
+    "description": "more: \"\", \", Family\", \", business\" or both (see the next keys).",
+    "placeholders": {
+      "more": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigFeeNoteLink": "Paying by link: no cancellation or no-show fee. Choose GET.wallet{more} to cover them.",
+  "@kMygigFeeNoteLink": {
+    "description": "more: \"\", \", Family\", \", business\" or both (see the next keys).",
+    "placeholders": {
+      "more": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigFeeNoteFamily": ", Family",
+  "@kMygigFeeNoteFamily": {
+    "description": "Added after \"Choose GET.wallet\" (keep the leading comma)."
+  },
+  "kMygigFeeNoteBusiness": ", business",
+  "@kMygigFeeNoteBusiness": {
+    "description": "Added after \"Choose GET.wallet\" (keep the leading comma)."
+  },
+  "kMygigCancelFee": "{amount} cancellation fee",
+  "@kMygigCancelFee": {
+    "description": "Fills {cancel} in the fee note. amount: money, e.g. RM5.00.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigNoCancelFee": "no cancellation fee",
+  "@kMygigNoCancelFee": {
+    "description": "Fills {cancel} in the fee note."
+  },
+  "kMygigNoShowFee": "{amount} no-show fee",
+  "@kMygigNoShowFee": {
+    "description": "Fills {noShow} in the fee note. amount: money, e.g. RM5.00.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigNoNoShowFee": "no no-show fee",
+  "@kMygigNoNoShowFee": {
+    "description": "Fills {noShow} in the fee note."
+  },
+  "kMygigFeeNoteTerms": "If they cancel after accepting (after {min} min) or don’t come: {cancel}, {noShow}.",
+  "@kMygigFeeNoteTerms": {
+    "description": "min: free minutes; cancel: e.g. \"RM5.00 cancellation fee\"; noShow: e.g. \"no no-show fee\".",
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "cancel": {
+        "type": "String"
+      },
+      "noShow": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigLineFare": "Fare · {what} · {km} km",
+  "@kMygigLineFare": {
+    "description": "A line of the myGiG price. what: vehicle or service, e.g. Car; km: distance, e.g. 12.4.",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigLineBusy": "Busy time · {label}",
+  "@kMygigLineBusy": {
+    "description": "A line of the myGiG price. label: e.g. Night (may be empty).",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigLineLuggage": "Luggage · {bags}",
+  "@kMygigLineLuggage": {
+    "description": "A line of the myGiG price. bags: e.g. \"1 small, 2 medium bags\".",
+    "placeholders": {
+      "bags": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigLineApproach": "Coming to the pickup · {km} km",
+  "@kMygigLineApproach": {
+    "description": "A line of the myGiG price. km: distance, e.g. 3.2.",
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigLineApproachWaived": "Coming to the pickup · {km} km (waived)",
+  "@kMygigLineApproachWaived": {
+    "description": "A line of the myGiG price. km: distance, e.g. 3.2.",
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigPlaceFee": "Place fee",
+  "@kMygigPlaceFee": {
+    "description": "A place's fee with no name, in the myGiG price."
+  },
+  "kMygigLinePickupFee": "{name} · pickup",
+  "@kMygigLinePickupFee": {
+    "description": "A line of the myGiG price. name: fee name, e.g. Airport fee.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigLineDropFee": "{name} · drop-off",
+  "@kMygigLineDropFee": {
+    "description": "A line of the myGiG price. name: fee name, e.g. Airport fee.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigServiceTax": "Service tax",
+  "@kMygigServiceTax": {
+    "description": "A line of the myGiG price."
+  },
+  "kMygigRoundedUp": "Rounded up",
+  "@kMygigRoundedUp": {
+    "description": "A line of the myGiG price."
+  },
+  "kMygigTaxIncluded": "Price includes service tax",
+  "kMygigBagsSmall": "{count} small",
+  "@kMygigBagsSmall": {
+    "description": "Part of \"1 small, 2 medium bags\". count: number of bags.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigBagsMedium": "{count} medium",
+  "@kMygigBagsMedium": {
+    "description": "Part of \"1 small, 2 medium bags\". count: number of bags.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigBagsLarge": "{count} large",
+  "@kMygigBagsLarge": {
+    "description": "Part of \"1 small, 2 medium bags\". count: number of bags.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigBagsOne": "{list} bag",
+  "@kMygigBagsOne": {
+    "description": "The luggage, one bag: \"1 small bag\". list: e.g. \"1 small\".",
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigBagsMany": "{list} bags",
+  "@kMygigBagsMany": {
+    "description": "The luggage: \"1 small, 2 medium bags\". list: e.g. \"1 small, 2 medium\".",
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigNoLuggage": "No luggage",
+  "kMygigSizeSmall": "Small",
+  "@kMygigSizeSmall": {
+    "description": "Luggage size."
+  },
+  "kMygigSizeSmallHint": "Backpack, handbag",
+  "@kMygigSizeSmallHint": {
+    "description": "What a small bag is."
+  },
+  "kMygigSizeMedium": "Medium",
+  "@kMygigSizeMedium": {
+    "description": "Luggage size."
+  },
+  "kMygigSizeMediumHint": "Cabin bag up to 56 cm",
+  "@kMygigSizeMediumHint": {
+    "description": "What a medium bag is."
+  },
+  "kMygigSizeLarge": "Large",
+  "@kMygigSizeLarge": {
+    "description": "Luggage size."
+  },
+  "kMygigSizeLargeHint": "Check-in suitcase, box",
+  "@kMygigSizeLargeHint": {
+    "description": "What a large bag is."
+  },
+  "kMygigFollowingApp": "Following in their app",
+  "@kMygigFollowingApp": {
+    "description": "Driver's trip screen: how the passenger follows the ride."
+  },
+  "kMygigNotShared": "Not shared",
+  "@kMygigNotShared": {
+    "description": "Driver's trip screen: the trip link was not shared."
+  },
+  "kMygigTripLinkSent": "Trip link sent",
+  "@kMygigTripLinkSent": {
+    "description": "Driver's trip screen."
+  },
+  "kMygigFollowingLink": "Following on the trip link",
+  "@kMygigFollowingLink": {
+    "description": "Driver's trip screen."
+  },
+  "kMygigRefNobody": "get.ride has switched myGiG off for now. You can still take ride requests as usual.",
+  "kMygigRefNotSelected": "myGiG is open to selected drivers only. Contact get.ride support to ask for it.",
+  "kMygigRefBlocked": "get.ride has turned off myGiG for your account. Contact support to find out why.",
+  "kMygigRefLimit": "You reached today’s myGiG limit.",
+  "kMygigRefPassNeeded": "Get a myGiG pass to take myGiG rides.",
+  "kMygigRefOffline": "Go online to take a myGiG ride.",
+  "kMygigRefNoVehicle": "myGiG needs an active vehicle. Choose the vehicle you are driving first.",
+  "kMygigRefEnded": "This request has ended. Send it again.",
+  "kMygigRefUnavailable": "myGiG isn’t available right now.",
+  "kMygigOffForYou": "myGiG is off for you",
+  "@kMygigOffForYou": {
+    "description": "Popup title."
+  },
+  "kMygigLimitReached": "Daily myGiG limit reached",
+  "@kMygigLimitReached": {
+    "description": "Popup title."
+  },
+  "kMygigOnARide": "You are on a ride",
+  "@kMygigOnARide": {
+    "description": "Popup title."
+  },
+  "kMygigFinishRideFirst": "Finish the ride you are on first.",
+  "kAppIconsStandard": "Standard",
+  "@kAppIconsStandard": {
+    "description": "App icon name in Settings › App icon."
+  },
+  "kAppIconsChineseNewYear": "Chinese New Year",
+  "@kAppIconsChineseNewYear": {
+    "description": "App icon name (festival)."
+  },
+  "kAppIconsThaipusam": "Thaipusam",
+  "@kAppIconsThaipusam": {
+    "description": "App icon name (festival)."
+  },
+  "kAppIconsRamadan": "Ramadan",
+  "@kAppIconsRamadan": {
+    "description": "App icon name (festival)."
+  },
+  "kAppIconsHariRaya": "Hari Raya Aidilfitri",
+  "@kAppIconsHariRaya": {
+    "description": "App icon name (festival)."
+  },
+  "kAppIconsHarvest": "Gawai & Kaamatan",
+  "@kAppIconsHarvest": {
+    "description": "App icon name (Sarawak and Sabah harvest festivals)."
+  },
+  "kAppIconsMerdeka": "Merdeka & Malaysia Day",
+  "@kAppIconsMerdeka": {
+    "description": "App icon name (national days)."
+  },
+  "kAppIconsMidAutumn": "Mid-Autumn",
+  "@kAppIconsMidAutumn": {
+    "description": "App icon name (festival)."
+  },
+  "kAppIconsDeepavali": "Deepavali",
+  "@kAppIconsDeepavali": {
+    "description": "App icon name (festival)."
+  },
+  "kAppIconsChristmas": "Christmas",
+  "@kAppIconsChristmas": {
+    "description": "App icon name (festival)."
+  },
+  "kAppIconsNewYear": "New Year",
+  "@kAppIconsNewYear": {
+    "description": "App icon name."
+  },
+  "kAppIconsMonsoon": "Monsoon",
+  "@kAppIconsMonsoon": {
+    "description": "App icon name (season)."
+  },
+  "kAppIconsPayday": "Payday",
+  "@kAppIconsPayday": {
+    "description": "App icon name (sale)."
+  },
+  "kActiveLocationOnline": "You are online",
+  "@kActiveLocationOnline": {
+    "description": "Android notification title while a driver is online."
+  },
+  "kActiveLocationOnlineText": "Sharing your location so riders nearby can find you.",
+  "@kActiveLocationOnlineText": {
+    "description": "Android notification text."
+  },
+  "kActiveLocationTrip": "Trip in progress",
+  "@kActiveLocationTrip": {
+    "description": "Android notification title during a driver's trip."
+  },
+  "kActiveLocationTripText": "Sharing your location with your passenger.",
+  "@kActiveLocationTripText": {
+    "description": "Android notification text."
+  },
+  "kActiveLocationRider": "Your driver is on the way",
+  "@kActiveLocationRider": {
+    "description": "Android notification title on the rider's phone."
+  },
+  "kActiveLocationRiderText": "Sharing your location with your driver.",
+  "@kActiveLocationRiderText": {
+    "description": "Android notification text."
+  },
+  "kActiveLocationMeter": "Meter Digital is running",
+  "@kActiveLocationMeter": {
+    "description": "Android notification title while the meter runs (Meter Digital is a feature name)."
+  },
+  "kActiveLocationMeterText": "Measuring the trip for the fare.",
+  "@kActiveLocationMeterText": {
+    "description": "Android notification text."
+  },
+  "kActiveLocationChannel": "Live location",
+  "@kActiveLocationChannel": {
+    "description": "Android notification channel name (phone settings)."
+  },
+  "kAuthRepositoryLookupFailed": "Could not verify number. Please try again.",
+  "kAuthRepositoryNoSession": "Verification failed — no session returned.",
+  "kAuthRepositoryPinUnavailable": "Couldn't reach sign-in. Check your connection, or sign in with an SMS code.",
+  "kAuthRepositorySignInToChangePin": "Sign in again to change your PIN.",
+  "kAuthRepositoryIncorrectPin": "Incorrect PIN. Please try again.",
+  "kAuthRepositoryCouldNotCheckPin": "Couldn't check your PIN. Please try again.",
+  "kAuthRepositoryProofRequired": "Confirm it's you first: enter your current PIN, or use \"Forgot PIN?\".",
+  "kAuthRepositoryIncorrectCurrentPin": "Incorrect current PIN. Please try again."
 }

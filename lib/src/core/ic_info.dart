@@ -6,6 +6,8 @@
 /// yields nulls, so the ID sheet shows "—" rather than a guess.
 library;
 
+import '../l10n/l10n.dart' show appText;
+
 class IcInfo {
   const IcInfo({this.dob, this.gender});
 
@@ -40,4 +42,4 @@ IcInfo malaysianIcInfo(String? ic, {DateTime? now}) {
 }
 
 String _gender(String digits) =>
-    int.parse(digits.substring(11)).isOdd ? 'Male' : 'Female';
+    int.parse(digits.substring(11)).isOdd ? appText.kIcInfoMale : appText.kIcInfoFemale;

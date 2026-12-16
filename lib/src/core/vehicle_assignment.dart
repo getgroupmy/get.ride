@@ -9,6 +9,7 @@
 library;
 
 import 'vehicle_onboarding.dart';
+import '../l10n/l10n.dart' show appText;
 
 enum VehicleRole { owner, driver, coDriver }
 
@@ -26,19 +27,19 @@ String vehicleRoleValue(VehicleRole r) => switch (r) {
 };
 
 String vehicleRoleLabel(VehicleRole r) => switch (r) {
-  VehicleRole.owner => 'Owner',
-  VehicleRole.driver => 'Driver',
-  VehicleRole.coDriver => 'Co-driver',
+  VehicleRole.owner => appText.kVehicleAssignmentOwner,
+  VehicleRole.driver => appText.kVehicleAssignmentDriver,
+  VehicleRole.coDriver => appText.kVehicleAssignmentCoDriver,
 };
 
 enum AssignableStatus { inUseByYou, available, pendingReview, incomplete, contactAdmin }
 
 String assignableStatusLabel(AssignableStatus s) => switch (s) {
-  AssignableStatus.inUseByYou => 'Driving now',
-  AssignableStatus.available => 'Available',
-  AssignableStatus.pendingReview => 'Pending review',
-  AssignableStatus.incomplete => 'Setup not finished',
-  AssignableStatus.contactAdmin => 'Contact admin',
+  AssignableStatus.inUseByYou => appText.kVehicleAssignmentDrivingNow,
+  AssignableStatus.available => appText.kVehicleAssignmentAvailable,
+  AssignableStatus.pendingReview => appText.kVehicleAssignmentPendingReview,
+  AssignableStatus.incomplete => appText.kVehicleAssignmentSetupNotFinished,
+  AssignableStatus.contactAdmin => appText.kVehicleAssignmentContactAdmin,
 };
 
 String _t(Object? v) => '${v ?? ''}'.trim().toLowerCase();
@@ -61,7 +62,7 @@ class AssignableVehicle {
   String get plate => '${vehicle['plate'] ?? ''}'.trim();
   String get title {
     final name = '${vehicle['make'] ?? ''} ${vehicle['model'] ?? ''}'.trim();
-    return name.isEmpty ? 'Vehicle' : name;
+    return name.isEmpty ? appText.kVehicleAssignmentVehicle : name;
   }
 
   bool get inUseByMe => status == AssignableStatus.inUseByYou;
@@ -71,10 +72,10 @@ class AssignableVehicle {
 
   /// Why it can't be picked, when it can't.
   String? get blockedReason => switch (status) {
-    AssignableStatus.contactAdmin => 'This vehicle is locked. Contact an admin.',
-    AssignableStatus.pendingReview => 'An admin is still reviewing this vehicle.',
+    AssignableStatus.contactAdmin => appText.kVehicleAssignmentLocked,
+    AssignableStatus.pendingReview => appText.kVehicleAssignmentReviewing,
     AssignableStatus.incomplete =>
-      role == VehicleRole.owner ? 'Finish setting it up first.' : "The owner hasn't finished setting it up.",
+      role == VehicleRole.owner ? appText.kVehicleAssignmentFinishSetup : appText.kVehicleAssignmentOwnerUnfinished,
     _ => null,
   };
 }
@@ -129,26 +130,26 @@ bool _vehicleSessionRefusedCaller(String msg) =>
 /// The words for a `claim_vehicle` refusal.
 String claimVehicleErrorMessage(Object error) {
   final msg = '$error';
-  if (_vehicleSessionRefusedCaller(msg)) return 'Sign in again to use a vehicle.';
-  if (msg.contains('vehicle_in_use')) return 'Another driver is using this vehicle. Ask them to hand it back first.';
-  if (msg.contains('user_busy')) return "You're already driving another vehicle. Hand that one back first.";
-  if (msg.contains('not_assigned')) return "You're not assigned to this vehicle any more.";
-  if (msg.contains('vehicle_not_approved')) return "This vehicle isn't approved to drive yet.";
+  if (_vehicleSessionRefusedCaller(msg)) return appText.kVehicleAssignmentSignInToUse;
+  if (msg.contains('vehicle_in_use')) return appText.kVehicleAssignmentInUse;
+  if (msg.contains('user_busy')) return appText.kVehicleAssignmentBusy;
+  if (msg.contains('not_assigned')) return appText.kVehicleAssignmentNotAssigned;
+  if (msg.contains('vehicle_not_approved')) return appText.kVehicleAssignmentNotApproved;
   // Admin → Partner Type → Max vehicle age (0245): the server says why.
   if (msg.contains('vehicle_too_old')) {
     String? hint;
     try {
       hint = (error as dynamic).hint as String?;
     } catch (_) {}
-    return (hint ?? '').trim().isNotEmpty ? hint!.trim() : 'This vehicle is too old for your Partner Service type here.';
+    return (hint ?? '').trim().isNotEmpty ? hint!.trim() : appText.kVehicleAssignmentTooOld;
   }
-  return "Couldn't select this vehicle. Please try again.";
+  return appText.kVehicleAssignmentCouldNotSelect;
 }
 
 /// The words for a `release_vehicle` failure.
 String releaseVehicleErrorMessage(Object error) {
-  if (_vehicleSessionRefusedCaller('$error')) return 'Sign in again to hand the vehicle back.';
-  return "Couldn't hand the vehicle back. Try again.";
+  if (_vehicleSessionRefusedCaller('$error')) return appText.kVehicleAssignmentSignInToRelease;
+  return appText.kVehicleAssignmentCouldNotRelease;
 }
 
 // ---- Admin -------------------------------------------------------------------

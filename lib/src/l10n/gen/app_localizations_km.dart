@@ -21358,4 +21358,1174 @@ class AppLocalizationsKm extends AppLocalizations {
 
   @override
   String get familyCheckCode => 'ពិនិត្យលេខកូដ';
+
+  @override
+  String get kCreditRechargeEnterAmount => 'Enter an amount greater than 0.';
+
+  @override
+  String get kCreditRechargeNotEnough => 'Not enough balance in GET.wallet.';
+
+  @override
+  String get kCreditRechargeNoAccess =>
+      'Your session can\'t access the shared wallet. Please sign in again.';
+
+  @override
+  String get kCreditRechargeFailed => 'Recharge failed. Please try again.';
+
+  @override
+  String get kIcInfoMale => 'Male';
+
+  @override
+  String get kIcInfoFemale => 'Female';
+
+  @override
+  String get kVehicleExpiryDocument => 'Document';
+
+  @override
+  String get kVehicleExpiryVehicle => 'Vehicle';
+
+  @override
+  String kVehicleExpiryLine(String vehicle, String document) {
+    return '$vehicle: $document';
+  }
+
+  @override
+  String kVehicleExpiryLineExpired(
+    String vehicle,
+    String document,
+    String date,
+  ) {
+    return '$vehicle: $document (expired $date)';
+  }
+
+  @override
+  String get kSavedPlacesChooseAddress => 'Choose the address first';
+
+  @override
+  String get kSavedPlacesGiveName => 'Give the place a name';
+
+  @override
+  String get kSavedPlacesNameTooLong => 'The name is too long';
+
+  @override
+  String get kSavedDraftsJustNow => 'just now';
+
+  @override
+  String kSavedDraftsMinAgo(String mins) {
+    return '$mins min ago';
+  }
+
+  @override
+  String kSavedDraftsFreightLine(String ago) {
+    return 'You were booking a Freight move $ago.';
+  }
+
+  @override
+  String kSavedDraftsFromTo(String pickup, String drop) {
+    return '$pickup to $drop';
+  }
+
+  @override
+  String get kSavedDraftsContinueBooking => 'Continue booking';
+
+  @override
+  String get kSavedDraftsStartOver => 'Start over';
+
+  @override
+  String kSavedDraftsSize(String size) {
+    return 'Size $size';
+  }
+
+  @override
+  String kSavedDraftsTo(String place) {
+    return 'to $place';
+  }
+
+  @override
+  String kSavedDraftsCourierLine(String ago) {
+    return 'You were sending a parcel $ago.';
+  }
+
+  @override
+  String get kSavedDraftsContinueSending => 'Continue sending';
+
+  @override
+  String kSavedDraftsNext(String step) {
+    return '$step next';
+  }
+
+  @override
+  String kSavedDraftsVehicleLine(String ago) {
+    return 'You were adding a vehicle $ago.';
+  }
+
+  @override
+  String get kSavedDraftsContinueAdding => 'Continue adding';
+
+  @override
+  String get kSavedDraftsNotNow => 'Not now';
+
+  @override
+  String get kRideDraftJustNow => 'just now';
+
+  @override
+  String kRideDraftMinAgo(String mins) {
+    return '$mins min ago';
+  }
+
+  @override
+  String kRideDraftLine(String when) {
+    return 'You were booking a ride $when.';
+  }
+
+  @override
+  String kRideDraftLineFor(String name, String when) {
+    return 'You were booking a ride for $name $when.';
+  }
+
+  @override
+  String get kRoadInfoMotorway => 'Motorway';
+
+  @override
+  String get kRoadInfoTrunk => 'Trunk road';
+
+  @override
+  String get kRoadInfoPrimary => 'Primary road';
+
+  @override
+  String get kRoadInfoSecondary => 'Secondary road';
+
+  @override
+  String get kRoadInfoTertiary => 'Tertiary road';
+
+  @override
+  String get kRoadInfoMinor => 'Minor road';
+
+  @override
+  String get kRoadInfoResidential => 'Residential road';
+
+  @override
+  String get kRoadInfoService => 'Service road';
+
+  @override
+  String get kRoadInfoLivingStreet => 'Living street';
+
+  @override
+  String get kCoinTransferEnterRecipient =>
+      'Enter a phone number or wallet ID.';
+
+  @override
+  String get kCoinTransferNotSelf => 'You can\'t send coins to yourself.';
+
+  @override
+  String get kCoinTransferEnterAmount => 'Enter an amount greater than 0.';
+
+  @override
+  String get kCoinTransferNotEnough => 'Not enough GET.coin to send.';
+
+  @override
+  String get kCoinTransferRecipientNotFound =>
+      'Recipient not found. Check the number and try again.';
+
+  @override
+  String get kCoinTransferSignInToSend => 'Sign in again to send GET.coin.';
+
+  @override
+  String get kCoinTransferNotSetUp =>
+      'Sending GET.coin is not set up on this server yet.';
+
+  @override
+  String get kCoinTransferRequestFailed =>
+      'Transfer request failed. Please try again.';
+
+  @override
+  String get kCoinTransferAlreadyHandled =>
+      'This transfer request was already handled.';
+
+  @override
+  String get kCoinTransferNotFound => 'Transfer request not found.';
+
+  @override
+  String get kCoinTransferNotYours =>
+      'This transfer request isn\'t addressed to you.';
+
+  @override
+  String get kCoinTransferSignInToRespond => 'Sign in again to respond.';
+
+  @override
+  String get kCoinTransferSomethingWrong =>
+      'Something went wrong. Please try again.';
+
+  @override
+  String get kCoinTransferTheRecipient => 'The recipient';
+
+  @override
+  String kCoinTransferAccepted(String who, String coins) {
+    return '$who accepted. $coins sent.';
+  }
+
+  @override
+  String kCoinTransferDeclined(String who) {
+    return '$who declined. No coins were sent.';
+  }
+
+  @override
+  String get kCoinTransferCancelled => 'Request cancelled. No coins were sent.';
+
+  @override
+  String kCoinTransferNoAnswer(String who) {
+    return '$who did not answer in time. No coins were sent.';
+  }
+
+  @override
+  String get kCoinTransferFailedLow =>
+      'The transfer failed: not enough GET.coin when it was accepted.';
+
+  @override
+  String get kCoinTransferTheSender => 'the sender';
+
+  @override
+  String kCoinTransferReceived(String coins, String name) {
+    return 'You received $coins from $name.';
+  }
+
+  @override
+  String get kCoinTransferExpired => 'This transfer request has expired.';
+
+  @override
+  String get kCoinTransferSenderShort =>
+      'The sender no longer has enough GET.coin for this transfer.';
+
+  @override
+  String get kRideBiddingUnavailableHere =>
+      'GET.ride is currently unavailable here.';
+
+  @override
+  String kRideBiddingOfferMore(String fare) {
+    return 'Offer more than the rider\'s $fare.';
+  }
+
+  @override
+  String kRideBiddingTooHigh(String times) {
+    return 'That is more than $times× the fare.';
+  }
+
+  @override
+  String get kRideBiddingNewDriver => 'New driver';
+
+  @override
+  String kRideBiddingTrip(String count) {
+    return '$count trip';
+  }
+
+  @override
+  String kRideBiddingTrips(String count) {
+    return '$count trips';
+  }
+
+  @override
+  String get kRideOffersCheapest => 'Cheapest';
+
+  @override
+  String get kRideOffersNearest => 'Nearest';
+
+  @override
+  String get kRideOffersTopRated => 'Top rated';
+
+  @override
+  String kRideOffersMoreWaiting(String count) {
+    return '+$count more waiting';
+  }
+
+  @override
+  String get kRideOffersNeedVehicle =>
+      'This job needs a vehicle. Pick the vehicle you\'re driving in Partner, then you can offer on it.';
+
+  @override
+  String get kRideOffersPaused =>
+      'You cancelled too many rides this week, so offers are paused for a while.';
+
+  @override
+  String kRideOffersPausedUntil(String time) {
+    return 'You cancelled too many rides this week. You can send offers again at $time.';
+  }
+
+  @override
+  String get kRideOffersDeclined => 'The rider declined your offer.';
+
+  @override
+  String get kRideOffersAmount =>
+      'Offer the rider\'s fare or more, up to 4 times it.';
+
+  @override
+  String get kRideOffersClosed => 'This request is no longer open.';
+
+  @override
+  String get kRideOffersGone => 'That offer is no longer available.';
+
+  @override
+  String get kRideOffersTooMany => 'Too many offers on this request.';
+
+  @override
+  String get kRideOffersCouldNotSend =>
+      'Couldn\'t send that. Check your connection and try again.';
+
+  @override
+  String get kRideChatSent => 'Sent';
+
+  @override
+  String get kRideChatDelivered => 'Delivered';
+
+  @override
+  String get kRideChatRead => 'Read';
+
+  @override
+  String get kRideChatSharedLocation => 'Shared a location';
+
+  @override
+  String get kRideChatSentVoiceNote => 'Sent a voice note';
+
+  @override
+  String get kRideChatSentPhoto => 'Sent a photo';
+
+  @override
+  String kRideChatPhotoCaption(String caption) {
+    return 'Photo: $caption';
+  }
+
+  @override
+  String get kRideChatPhotoUnreadable => 'That photo couldn\'t be read.';
+
+  @override
+  String get kRideChatPhotoTooBig => 'Choose a photo under 15 MB.';
+
+  @override
+  String get kRideChatRiderAtPickup => 'I\'m at the pickup point';
+
+  @override
+  String get kRideChatRiderLate => 'Running 2 minutes late';
+
+  @override
+  String get kRideChatRiderCallMe => 'Please call me';
+
+  @override
+  String get kRideChatOk => 'OK';
+
+  @override
+  String get kRideChatDriverArrived => 'I\'ve arrived';
+
+  @override
+  String get kRideChatDriverOnWay => 'I\'m on my way';
+
+  @override
+  String get kRideChatDriverTraffic => 'Stuck in traffic, 5 minutes';
+
+  @override
+  String get kRideChatToday => 'Today';
+
+  @override
+  String get kRideChatYesterday => 'Yesterday';
+
+  @override
+  String kScheduledRidesDay(String count) {
+    return '$count day';
+  }
+
+  @override
+  String kScheduledRidesDays(String count) {
+    return '$count days';
+  }
+
+  @override
+  String kScheduledRidesHours(String count) {
+    return '$count hours';
+  }
+
+  @override
+  String kScheduledRidesMinutes(String count) {
+    return '$count minutes';
+  }
+
+  @override
+  String kScheduledRidesTooSoon(String lead) {
+    return 'Pick a time at least $lead from now.';
+  }
+
+  @override
+  String kScheduledRidesTooFarDay(String count) {
+    return 'Rides can be booked up to $count day ahead.';
+  }
+
+  @override
+  String kScheduledRidesTooFarDays(String count) {
+    return 'Rides can be booked up to $count days ahead.';
+  }
+
+  @override
+  String get kScheduledRidesHire => 'Hire';
+
+  @override
+  String kScheduledRidesHireDay(String title, String day) {
+    return '$title · day $day';
+  }
+
+  @override
+  String kScheduledRidesHireDayOf(String title, String day, String days) {
+    return '$title · day $day of $days';
+  }
+
+  @override
+  String get kScheduledRidesStatusScheduled =>
+      'Booked · finding a driver nearer the time';
+
+  @override
+  String get kScheduledRidesStatusAssigned => 'Driver confirmed';
+
+  @override
+  String get kScheduledRidesStatusDriverComing => 'Your driver is on the way';
+
+  @override
+  String get kScheduledRidesStatusFinding => 'Finding your driver now';
+
+  @override
+  String get kScheduledRidesStatusCompleted => 'Completed';
+
+  @override
+  String get kScheduledRidesStatusLateCharged => 'Cancelled · late fee charged';
+
+  @override
+  String get kScheduledRidesStatusLateDue =>
+      'Cancelled · late fee added to your next ride';
+
+  @override
+  String get kScheduledRidesStatusLatePaid => 'Cancelled · late fee paid';
+
+  @override
+  String get kScheduledRidesStatusCancelled => 'Cancelled';
+
+  @override
+  String get kScheduledRidesStatusExpired =>
+      'No driver was found · not charged';
+
+  @override
+  String get kScheduledRidesErrOff => 'Scheduled rides are not available.';
+
+  @override
+  String get kScheduledRidesErrTime => 'Pick another pickup time.';
+
+  @override
+  String get kScheduledRidesErrLimit => 'You already have 5 upcoming rides.';
+
+  @override
+  String get kScheduledRidesErrTaken => 'Another driver has taken this ride.';
+
+  @override
+  String get kScheduledRidesErrClash =>
+      'You already have a ride within an hour of this one.';
+
+  @override
+  String get kScheduledRidesErrOnTrip => 'The trip has already started.';
+
+  @override
+  String get kScheduledRidesErrClosed =>
+      'This booking can no longer be cancelled.';
+
+  @override
+  String get kScheduledRidesErrNotAdvance =>
+      'Mark it as interested: you\'ll be told when you can accept it.';
+
+  @override
+  String get kScheduledRidesErrTooLate => 'It is too close to pickup for that.';
+
+  @override
+  String get kScheduledRidesErrOfferGone => 'This request is no longer open.';
+
+  @override
+  String get kScheduledRidesErrCodeSelf => 'That is your own code.';
+
+  @override
+  String get kScheduledRidesErrCodeWait =>
+      'Too many codes that didn\'t match. Try again later.';
+
+  @override
+  String get kScheduledRidesErrCode =>
+      'Check the driver\'s My Ride code, or scan their GET.me QR.';
+
+  @override
+  String get kScheduledRidesErrFare =>
+      'The fare could not be worked out. Please try again.';
+
+  @override
+  String kScheduledRidesHandTo(String name) {
+    return '$name wants to hand this ride to you';
+  }
+
+  @override
+  String get kScheduledRidesHandToSomeone =>
+      'A driver wants to hand this ride to you';
+
+  @override
+  String get kScheduledRidesChosen => 'A passenger chose you for this ride';
+
+  @override
+  String kScheduledRidesWaitingFor(String name) {
+    return 'Waiting for $name to accept';
+  }
+
+  @override
+  String get kScheduledRidesWaitingForDriver =>
+      'Waiting for the driver to accept';
+
+  @override
+  String get kScheduledRidesToday => 'Today';
+
+  @override
+  String get kScheduledRidesTomorrow => 'Tomorrow';
+
+  @override
+  String get kVehicleAssignmentOwner => 'Owner';
+
+  @override
+  String get kVehicleAssignmentDriver => 'Driver';
+
+  @override
+  String get kVehicleAssignmentCoDriver => 'Co-driver';
+
+  @override
+  String get kVehicleAssignmentDrivingNow => 'Driving now';
+
+  @override
+  String get kVehicleAssignmentAvailable => 'Available';
+
+  @override
+  String get kVehicleAssignmentPendingReview => 'Pending review';
+
+  @override
+  String get kVehicleAssignmentSetupNotFinished => 'Setup not finished';
+
+  @override
+  String get kVehicleAssignmentContactAdmin => 'Contact admin';
+
+  @override
+  String get kVehicleAssignmentVehicle => 'Vehicle';
+
+  @override
+  String get kVehicleAssignmentLocked =>
+      'This vehicle is locked. Contact an admin.';
+
+  @override
+  String get kVehicleAssignmentReviewing =>
+      'An admin is still reviewing this vehicle.';
+
+  @override
+  String get kVehicleAssignmentFinishSetup => 'Finish setting it up first.';
+
+  @override
+  String get kVehicleAssignmentOwnerUnfinished =>
+      'The owner hasn\'t finished setting it up.';
+
+  @override
+  String get kVehicleAssignmentSignInToUse => 'Sign in again to use a vehicle.';
+
+  @override
+  String get kVehicleAssignmentInUse =>
+      'Another driver is using this vehicle. Ask them to hand it back first.';
+
+  @override
+  String get kVehicleAssignmentBusy =>
+      'You\'re already driving another vehicle. Hand that one back first.';
+
+  @override
+  String get kVehicleAssignmentNotAssigned =>
+      'You\'re not assigned to this vehicle any more.';
+
+  @override
+  String get kVehicleAssignmentNotApproved =>
+      'This vehicle isn\'t approved to drive yet.';
+
+  @override
+  String get kVehicleAssignmentTooOld =>
+      'This vehicle is too old for your Partner Service type here.';
+
+  @override
+  String get kVehicleAssignmentCouldNotSelect =>
+      'Couldn\'t select this vehicle. Please try again.';
+
+  @override
+  String get kVehicleAssignmentSignInToRelease =>
+      'Sign in again to hand the vehicle back.';
+
+  @override
+  String get kVehicleAssignmentCouldNotRelease =>
+      'Couldn\'t hand the vehicle back. Try again.';
+
+  @override
+  String kAirportQueueGuideStep(String count) {
+    return 'How to get there · $count step ›';
+  }
+
+  @override
+  String kAirportQueueGuideSteps(String count) {
+    return 'How to get there · $count steps ›';
+  }
+
+  @override
+  String get kAirportQueueNoDriver =>
+      'No airport driver is free right now. Please try again in a few minutes.';
+
+  @override
+  String get kAirportQueueTheAirport => 'the airport';
+
+  @override
+  String get kAirportQueueThePlace => 'the place';
+
+  @override
+  String get kAirportQueueAirportQueue => 'airport queue';
+
+  @override
+  String get kAirportQueuePlaceQueue => 'place queue';
+
+  @override
+  String kAirportQueueServiceQueue(String service) {
+    return '$service queue';
+  }
+
+  @override
+  String get kAirportQueueOutsideAirport => 'Outside the airport';
+
+  @override
+  String get kAirportQueueOutsidePlace => 'Outside the place';
+
+  @override
+  String kAirportQueueAt(String where) {
+    return 'At $where';
+  }
+
+  @override
+  String kAirportQueueDroppedAt(String where) {
+    return 'Dropped off at $where';
+  }
+
+  @override
+  String kAirportQueueInQueue(String queue) {
+    return 'In the $queue';
+  }
+
+  @override
+  String get kAirportQueueQueueOrder => 'Queue order';
+
+  @override
+  String get kAirportQueueAirportOrder => 'Airport order';
+
+  @override
+  String get kAirportQueueCantJoin => 'Can\'t join the queue';
+
+  @override
+  String get kAirportQueueNormalOrders => 'Normal orders.';
+
+  @override
+  String get kAirportQueueGoToZoneAirport =>
+      'Go to the waiting zone to receive airport orders.';
+
+  @override
+  String get kAirportQueueGoToZonePlace =>
+      'Go to the waiting zone to receive place orders.';
+
+  @override
+  String kAirportQueueGoWithin(String min, String queue) {
+    return 'Go to the waiting zone within $min min to join the $queue.';
+  }
+
+  @override
+  String kAirportQueueLeftZone(String min) {
+    return 'You left the waiting zone. Go back within $min min to keep your place.';
+  }
+
+  @override
+  String kAirportQueueOfWaiting(String total) {
+    return 'of $total waiting · stay in the zone to keep your place';
+  }
+
+  @override
+  String get kAirportQueuePickupAtAirport => 'Pickup at the airport';
+
+  @override
+  String get kAirportQueuePickupAtPlace => 'Pickup at the place';
+
+  @override
+  String get kAirportQueueNoServiceAirport =>
+      'Your vehicle has no approved service type yet, so it can\'t join an airport queue. Choose one on your vehicle, or ask support to approve it.';
+
+  @override
+  String get kAirportQueueNoServicePlace =>
+      'Your vehicle has no approved service type yet, so it can\'t join a place queue. Choose one on your vehicle, or ask support to approve it.';
+
+  @override
+  String kAirportQueueDropFirstAirport(String where) {
+    return 'Only drivers who dropped off at $where can wait for airport orders.';
+  }
+
+  @override
+  String kAirportQueueDropFirstPlace(String where) {
+    return 'Only drivers who dropped off at $where can wait for place orders.';
+  }
+
+  @override
+  String get kMygigNoCharge => 'No charge';
+
+  @override
+  String kMygigPctOfFare(String pct) {
+    return '$pct% of each fare';
+  }
+
+  @override
+  String kMygigPerTrip(String amount) {
+    return '$amount a trip';
+  }
+
+  @override
+  String kMygigPerDay(String amount) {
+    return '$amount a day';
+  }
+
+  @override
+  String kMygigPerWeek(String amount) {
+    return '$amount a week';
+  }
+
+  @override
+  String kMygigPerMonth(String amount) {
+    return '$amount a month';
+  }
+
+  @override
+  String kMygigPerHalf(String amount) {
+    return '$amount every 6 months';
+  }
+
+  @override
+  String kMygigPerYear(String amount) {
+    return '$amount a year';
+  }
+
+  @override
+  String get kMygigADay => 'a day';
+
+  @override
+  String get kMygigAWeek => 'a week';
+
+  @override
+  String get kMygigAMonth => 'a month';
+
+  @override
+  String get kMygigEveryHalf => 'every 6 months';
+
+  @override
+  String get kMygigAYear => 'a year';
+
+  @override
+  String get kMygigLenToday => 'today';
+
+  @override
+  String get kMygigLenWeek => '1 week';
+
+  @override
+  String get kMygigLenMonth => '1 month';
+
+  @override
+  String get kMygigLenHalf => '6 months';
+
+  @override
+  String get kMygigLenYear => '1 year';
+
+  @override
+  String get kMygigPlanNone => 'No myGiG charge for you.';
+
+  @override
+  String kMygigPlanTrip(String fee) {
+    return 'myGiG fee: $fee, from your GET.credit when each ride ends.';
+  }
+
+  @override
+  String kMygigPlanPassUntil(String date) {
+    return 'myGiG pass active until $date.';
+  }
+
+  @override
+  String kMygigPlanPassNeeded(String fee) {
+    return 'myGiG pass needed: $fee.';
+  }
+
+  @override
+  String kMygigToday(String today) {
+    return 'myGiG today: $today';
+  }
+
+  @override
+  String kMygigTodayOf(String today, String limit) {
+    return 'myGiG today: $today of $limit';
+  }
+
+  @override
+  String kMygigNoteLatest(String version) {
+    return 'Registered · get.ride $version (latest). No name needed. You can send the fare to their app.';
+  }
+
+  @override
+  String kMygigNoteOld(String version) {
+    return 'Registered · get.ride $version, not the latest. No name needed. Send the trip link by WhatsApp or SMS.';
+  }
+
+  @override
+  String kMygigNoteOldLatest(String version, String latest) {
+    return 'Registered · get.ride $version, not the latest ($latest). No name needed. Send the trip link by WhatsApp or SMS.';
+  }
+
+  @override
+  String get kMygigOlderVersion => 'an older version';
+
+  @override
+  String get kMygigNoteNone =>
+      'Enter their name. Send the trip link by WhatsApp or SMS.';
+
+  @override
+  String get kMygigNoteBlocked =>
+      'Unblock it in myGiG settings to take rides from it again.';
+
+  @override
+  String get kMygigNoteShort => 'Checking when the number is complete…';
+
+  @override
+  String get kMygigWayApp => 'Send to their app';
+
+  @override
+  String get kMygigWayWhatsapp => 'Send a WhatsApp link';
+
+  @override
+  String get kMygigWaySms => 'Send an SMS link';
+
+  @override
+  String get kMygigWayHere => 'Show on this phone';
+
+  @override
+  String get kMygigWayAppSub =>
+      'They accept in get.ride and follow the ride there';
+
+  @override
+  String get kMygigWayLinkSub =>
+      'Trip link to accept the fare and follow the ride';
+
+  @override
+  String get kMygigWayHereSub => 'Turn your phone to the passenger';
+
+  @override
+  String get kMygigPayCash => 'Cash';
+
+  @override
+  String get kMygigPayLink => 'Pay by link';
+
+  @override
+  String get kMygigHost => 'host';
+
+  @override
+  String kMygigPayFamily(String host) {
+    return 'Family · $host’s GET.wallet';
+  }
+
+  @override
+  String get kMygigAccount => 'account';
+
+  @override
+  String kMygigPayBusiness(String name) {
+    return 'Business · $name';
+  }
+
+  @override
+  String get kMygigFeeNoteNotRegistered =>
+      'Not registered: cash or pay by link. No cancellation or no-show fee for this ride: there is no account to charge after the fact.';
+
+  @override
+  String kMygigFeeNoteCash(String more) {
+    return 'Paying by cash: no cancellation or no-show fee. Choose GET.wallet$more to cover them.';
+  }
+
+  @override
+  String kMygigFeeNoteLink(String more) {
+    return 'Paying by link: no cancellation or no-show fee. Choose GET.wallet$more to cover them.';
+  }
+
+  @override
+  String get kMygigFeeNoteFamily => ', Family';
+
+  @override
+  String get kMygigFeeNoteBusiness => ', business';
+
+  @override
+  String kMygigCancelFee(String amount) {
+    return '$amount cancellation fee';
+  }
+
+  @override
+  String get kMygigNoCancelFee => 'no cancellation fee';
+
+  @override
+  String kMygigNoShowFee(String amount) {
+    return '$amount no-show fee';
+  }
+
+  @override
+  String get kMygigNoNoShowFee => 'no no-show fee';
+
+  @override
+  String kMygigFeeNoteTerms(String min, String cancel, String noShow) {
+    return 'If they cancel after accepting (after $min min) or don’t come: $cancel, $noShow.';
+  }
+
+  @override
+  String kMygigLineFare(String what, String km) {
+    return 'Fare · $what · $km km';
+  }
+
+  @override
+  String kMygigLineBusy(String label) {
+    return 'Busy time · $label';
+  }
+
+  @override
+  String kMygigLineLuggage(String bags) {
+    return 'Luggage · $bags';
+  }
+
+  @override
+  String kMygigLineApproach(String km) {
+    return 'Coming to the pickup · $km km';
+  }
+
+  @override
+  String kMygigLineApproachWaived(String km) {
+    return 'Coming to the pickup · $km km (waived)';
+  }
+
+  @override
+  String get kMygigPlaceFee => 'Place fee';
+
+  @override
+  String kMygigLinePickupFee(String name) {
+    return '$name · pickup';
+  }
+
+  @override
+  String kMygigLineDropFee(String name) {
+    return '$name · drop-off';
+  }
+
+  @override
+  String get kMygigServiceTax => 'Service tax';
+
+  @override
+  String get kMygigRoundedUp => 'Rounded up';
+
+  @override
+  String get kMygigTaxIncluded => 'Price includes service tax';
+
+  @override
+  String kMygigBagsSmall(String count) {
+    return '$count small';
+  }
+
+  @override
+  String kMygigBagsMedium(String count) {
+    return '$count medium';
+  }
+
+  @override
+  String kMygigBagsLarge(String count) {
+    return '$count large';
+  }
+
+  @override
+  String kMygigBagsOne(String list) {
+    return '$list bag';
+  }
+
+  @override
+  String kMygigBagsMany(String list) {
+    return '$list bags';
+  }
+
+  @override
+  String get kMygigNoLuggage => 'No luggage';
+
+  @override
+  String get kMygigSizeSmall => 'Small';
+
+  @override
+  String get kMygigSizeSmallHint => 'Backpack, handbag';
+
+  @override
+  String get kMygigSizeMedium => 'Medium';
+
+  @override
+  String get kMygigSizeMediumHint => 'Cabin bag up to 56 cm';
+
+  @override
+  String get kMygigSizeLarge => 'Large';
+
+  @override
+  String get kMygigSizeLargeHint => 'Check-in suitcase, box';
+
+  @override
+  String get kMygigFollowingApp => 'Following in their app';
+
+  @override
+  String get kMygigNotShared => 'Not shared';
+
+  @override
+  String get kMygigTripLinkSent => 'Trip link sent';
+
+  @override
+  String get kMygigFollowingLink => 'Following on the trip link';
+
+  @override
+  String get kMygigRefNobody =>
+      'get.ride has switched myGiG off for now. You can still take ride requests as usual.';
+
+  @override
+  String get kMygigRefNotSelected =>
+      'myGiG is open to selected drivers only. Contact get.ride support to ask for it.';
+
+  @override
+  String get kMygigRefBlocked =>
+      'get.ride has turned off myGiG for your account. Contact support to find out why.';
+
+  @override
+  String get kMygigRefLimit => 'You reached today’s myGiG limit.';
+
+  @override
+  String get kMygigRefPassNeeded => 'Get a myGiG pass to take myGiG rides.';
+
+  @override
+  String get kMygigRefOffline => 'Go online to take a myGiG ride.';
+
+  @override
+  String get kMygigRefNoVehicle =>
+      'myGiG needs an active vehicle. Choose the vehicle you are driving first.';
+
+  @override
+  String get kMygigRefEnded => 'This request has ended. Send it again.';
+
+  @override
+  String get kMygigRefUnavailable => 'myGiG isn’t available right now.';
+
+  @override
+  String get kMygigOffForYou => 'myGiG is off for you';
+
+  @override
+  String get kMygigLimitReached => 'Daily myGiG limit reached';
+
+  @override
+  String get kMygigOnARide => 'You are on a ride';
+
+  @override
+  String get kMygigFinishRideFirst => 'Finish the ride you are on first.';
+
+  @override
+  String get kAppIconsStandard => 'Standard';
+
+  @override
+  String get kAppIconsChineseNewYear => 'Chinese New Year';
+
+  @override
+  String get kAppIconsThaipusam => 'Thaipusam';
+
+  @override
+  String get kAppIconsRamadan => 'Ramadan';
+
+  @override
+  String get kAppIconsHariRaya => 'Hari Raya Aidilfitri';
+
+  @override
+  String get kAppIconsHarvest => 'Gawai & Kaamatan';
+
+  @override
+  String get kAppIconsMerdeka => 'Merdeka & Malaysia Day';
+
+  @override
+  String get kAppIconsMidAutumn => 'Mid-Autumn';
+
+  @override
+  String get kAppIconsDeepavali => 'Deepavali';
+
+  @override
+  String get kAppIconsChristmas => 'Christmas';
+
+  @override
+  String get kAppIconsNewYear => 'New Year';
+
+  @override
+  String get kAppIconsMonsoon => 'Monsoon';
+
+  @override
+  String get kAppIconsPayday => 'Payday';
+
+  @override
+  String get kActiveLocationOnline => 'You are online';
+
+  @override
+  String get kActiveLocationOnlineText =>
+      'Sharing your location so riders nearby can find you.';
+
+  @override
+  String get kActiveLocationTrip => 'Trip in progress';
+
+  @override
+  String get kActiveLocationTripText =>
+      'Sharing your location with your passenger.';
+
+  @override
+  String get kActiveLocationRider => 'Your driver is on the way';
+
+  @override
+  String get kActiveLocationRiderText =>
+      'Sharing your location with your driver.';
+
+  @override
+  String get kActiveLocationMeter => 'Meter Digital is running';
+
+  @override
+  String get kActiveLocationMeterText => 'Measuring the trip for the fare.';
+
+  @override
+  String get kActiveLocationChannel => 'Live location';
+
+  @override
+  String get kAuthRepositoryLookupFailed =>
+      'Could not verify number. Please try again.';
+
+  @override
+  String get kAuthRepositoryNoSession =>
+      'Verification failed — no session returned.';
+
+  @override
+  String get kAuthRepositoryPinUnavailable =>
+      'Couldn\'t reach sign-in. Check your connection, or sign in with an SMS code.';
+
+  @override
+  String get kAuthRepositorySignInToChangePin =>
+      'Sign in again to change your PIN.';
+
+  @override
+  String get kAuthRepositoryIncorrectPin => 'Incorrect PIN. Please try again.';
+
+  @override
+  String get kAuthRepositoryCouldNotCheckPin =>
+      'Couldn\'t check your PIN. Please try again.';
+
+  @override
+  String get kAuthRepositoryProofRequired =>
+      'Confirm it\'s you first: enter your current PIN, or use \"Forgot PIN?\".';
+
+  @override
+  String get kAuthRepositoryIncorrectCurrentPin =>
+      'Incorrect current PIN. Please try again.';
 }

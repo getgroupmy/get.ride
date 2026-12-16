@@ -26,6 +26,7 @@ import 'region_rules.dart';
 import 'region_time.dart';
 import 'region_service_switches.dart';
 import 'service_tree.dart';
+import '../l10n/l10n.dart' show appText;
 
 // ---- Region switch (Expo utils/regionBidding.ts) --------------------------
 
@@ -570,7 +571,7 @@ class ServiceUnavailableError implements Exception {
   }
 
   @override
-  String toString() => 'GET.ride is currently unavailable here.';
+  String toString() => appText.kRideBiddingUnavailableHere;
 }
 
 /// Whether GET.ride serves [point]: null when it does, else why not and the
@@ -753,8 +754,8 @@ List<double> counterOfferPresets(double fare) => [
 
 /// Why [offer] cannot be sent against a request priced at [fare].
 String? counterOfferProblem(double offer, double fare) {
-  if (!(offer > fare)) return 'Offer more than the rider\'s ${fare.toStringAsFixed(2)}.';
-  if (offer > fare * maxFareMultiple) return 'That is more than ${maxFareMultiple.toStringAsFixed(0)}× the fare.';
+  if (!(offer > fare)) return appText.kRideBiddingOfferMore(fare.toStringAsFixed(2));
+  if (offer > fare * maxFareMultiple) return appText.kRideBiddingTooHigh(maxFareMultiple.toStringAsFixed(0));
   return null;
 }
 
@@ -829,7 +830,7 @@ RideOffer? standingOffer(RideRequest r) {
 /// word never part across a line.
 String? driverTripsLabel(int? trips, {String? locale}) {
   if (trips == null) return null;
-  if (trips <= 0) return 'New\u00A0driver';
+  if (trips <= 0) return appText.kRideBiddingNewDriver;
   String n;
   try {
     final l = locale != null && NumberFormat.localeExists(locale) ? locale : null;
@@ -837,7 +838,7 @@ String? driverTripsLabel(int? trips, {String? locale}) {
   } catch (_) {
     n = NumberFormat.decimalPattern('en').format(trips);
   }
-  return '$n\u00A0${trips == 1 ? 'trip' : 'trips'}';
+  return trips == 1 ? appText.kRideBiddingTrip(n) : appText.kRideBiddingTrips(n);
 }
 
 /// The minutes an offer card shows for a drive of [routeMinutes] to the

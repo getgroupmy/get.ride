@@ -5,15 +5,20 @@
 // The single bid on the request row (core/ride_bidding.dart) is still filled
 // by the server with the latest open offer, for older apps.
 import 'ride_bidding.dart' show OfferOutcome;
+import '../l10n/l10n.dart' show appText;
 
 /// How the rider orders the offers (the chips: Cheapest, Nearest, Top rated).
 enum OfferSort {
-  cheapest('Cheapest'),
-  nearest('Nearest'),
-  rating('Top rated');
+  cheapest,
+  nearest,
+  rating;
 
-  const OfferSort(this.label);
-  final String label;
+  /// The chip's words, in the app's language.
+  String get label => switch (this) {
+    cheapest => appText.kRideOffersCheapest,
+    nearest => appText.kRideOffersNearest,
+    rating => appText.kRideOffersTopRated,
+  };
 
   static OfferSort parse(Object? v) => switch (v) {
     'nearest' => OfferSort.nearest,
@@ -250,7 +255,7 @@ String? lowestOfferKey<T>(List<T> offers, {required double? Function(T) amount, 
 }
 
 /// "+3 more waiting" under the cards; null with none.
-String? offersWaitingLabel(int waiting) => waiting <= 0 ? null : '+$waiting more waiting';
+String? offersWaitingLabel(int waiting) => waiting <= 0 ? null : appText.kRideOffersMoreWaiting('$waiting');
 
 /// The server's reason when an offer or a take on a job that needs a
 /// vehicle was refused for want of one (VEHICLE_REQUIRED, 0300), else null.
@@ -261,7 +266,7 @@ String? vehicleRequiredReason(Object e) {
   final hint = RegExp(r'hint: (.+?)\)?$').firstMatch(s)?.group(1)?.trim();
   return hint != null && hint.contains('need a vehicle')
       ? hint
-      : 'This job needs a vehicle. Pick the vehicle you\'re driving in Partner, then you can offer on it.';
+      : appText.kRideOffersNeedVehicle;
 }
 
 /// The server's refusal of an offer or an accept, in words.
@@ -270,15 +275,15 @@ String rideOfferError(Object e) {
   if (s.contains('OFFERS_PAUSED')) {
     final at = RegExp(r'again at (\d{1,2}:\d{2})').firstMatch(s)?.group(1);
     return at == null
-        ? 'You cancelled too many rides this week, so offers are paused for a while.'
-        : 'You cancelled too many rides this week. You can send offers again at $at.';
+        ? appText.kRideOffersPaused
+        : appText.kRideOffersPausedUntil(at);
   }
-  if (s.contains('OFFER_DECLINED')) return 'The rider declined your offer.';
-  if (s.contains('OFFER_AMOUNT')) return 'Offer the rider\'s fare or more, up to 4 times it.';
-  if (s.contains('OFFER_REQUEST_CLOSED')) return 'This request is no longer open.';
-  if (s.contains('OFFER_GONE')) return 'That offer is no longer available.';
-  if (s.contains('too_many')) return 'Too many offers on this request.';
-  return 'Couldn\'t send that. Check your connection and try again.';
+  if (s.contains('OFFER_DECLINED')) return appText.kRideOffersDeclined;
+  if (s.contains('OFFER_AMOUNT')) return appText.kRideOffersAmount;
+  if (s.contains('OFFER_REQUEST_CLOSED')) return appText.kRideOffersClosed;
+  if (s.contains('OFFER_GONE')) return appText.kRideOffersGone;
+  if (s.contains('too_many')) return appText.kRideOffersTooMany;
+  return appText.kRideOffersCouldNotSend;
 }
 
 /// What the driver's own offer row says of it (0269), the way [offerOutcome]
