@@ -5,6 +5,8 @@
 // Readers connect over Wi-Fi or Bluetooth LE; the transport field keeps the
 // list open for the MFi and USB readers of later slices.
 
+import '../l10n/l10n.dart' show appText;
+
 const wifiAdapterHost = '192.168.0.10';
 const wifiAdapterPort = 35000;
 
@@ -12,12 +14,10 @@ const obdTransportLabels = {'wifi': 'Wi-Fi', 'bluetooth': 'Bluetooth LE', 'mfi':
 
 /// What to check while a reader keeps not answering, for how it is linked.
 String obdRetryHint(String? transport) => switch (transport) {
-      'bluetooth' => 'Retrying every few seconds. Check the ignition is on, the reader is plugged in and close by, '
-          'and no other app or phone is connected to it.',
-      'mfi' => 'Retrying every few seconds. Check the ignition is on and the reader is paired in '
-          'Settings > Bluetooth and not in use by another app.',
-      'usb' => 'Retrying every few seconds. Check the ignition is on and the cable is plugged in.',
-      _ => "Retrying every few seconds. Check the ignition is on and the phone is on the reader's Wi-Fi.",
+      'bluetooth' => appText.kObdAdaptersRetryBluetooth,
+      'mfi' => appText.kObdAdaptersRetryMfi,
+      'usb' => appText.kObdAdaptersRetryUsb,
+      _ => appText.kObdAdaptersRetryWifi,
     };
 
 class SavedObdAdapter {
@@ -95,12 +95,12 @@ final _hostname = RegExp(r'^[A-Za-z0-9._-]+$');
   String port = '',
 }) {
   final n = name.trim();
-  if (n.length > 60) return (error: 'Name must be 60 characters or fewer.', value: null);
+  if (n.length > 60) return (error: appText.kObdAdaptersNameTooLong, value: null);
   final h = host.trim().isEmpty ? wifiAdapterHost : host.trim();
-  if (!_hostname.hasMatch(h)) return (error: 'Enter a valid IP address or hostname.', value: null);
+  if (!_hostname.hasMatch(h)) return (error: appText.kObdAdaptersInvalidHost, value: null);
   final p = port.trim().isEmpty ? wifiAdapterPort : int.tryParse(port.trim());
   if (p == null || p < 1 || p > 65535) {
-    return (error: 'Port must be a whole number between 1 and 65535.', value: null);
+    return (error: appText.kObdAdaptersInvalidPort, value: null);
   }
   return (
     error: null,
@@ -125,9 +125,9 @@ final _hostname = RegExp(r'^[A-Za-z0-9._-]+$');
   String name = '',
 }) {
   final n = name.trim();
-  if (n.length > 60) return (error: 'Name must be 60 characters or fewer.', value: null);
+  if (n.length > 60) return (error: appText.kObdAdaptersNameTooLong, value: null);
   final device = deviceId.trim();
-  if (device.isEmpty) return (error: 'Pick the reader from the scan.', value: null);
+  if (device.isEmpty) return (error: appText.kObdAdaptersPickFromScan, value: null);
   final advertised = (advertisedName ?? '').trim();
   return (
     error: null,
@@ -151,7 +151,7 @@ final _hostname = RegExp(r'^[A-Za-z0-9._-]+$');
   String? accessoryName,
 }) {
   final k = key.trim();
-  if (k.isEmpty) return (error: 'Pick the reader from the paired accessories.', value: null);
+  if (k.isEmpty) return (error: appText.kObdAdaptersPickFromPaired, value: null);
   final name = (accessoryName ?? '').trim();
   return (
     error: null,

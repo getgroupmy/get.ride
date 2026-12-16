@@ -3,6 +3,7 @@
 /// the screen only draws the result.
 library;
 
+import '../l10n/l10n.dart' show appText;
 import 'push_logic.dart';
 
 /// One kept notification.
@@ -135,15 +136,19 @@ InboxIcon inboxIconFor(String? kind) => switch (kind) {
 /// "Just now", "5 min ago", "3 h ago", "Yesterday", or the date. Pure.
 String inboxWhen(DateTime at, DateTime now) {
   final d = now.difference(at);
-  if (d.inMinutes < 1) return 'Just now';
-  if (d.inMinutes < 60) return '${d.inMinutes} min ago';
-  if (d.inHours < 24 && now.day == at.day) return '${d.inHours} h ago';
+  if (d.inMinutes < 1) return appText.kInboxJustNow;
+  if (d.inMinutes < 60) return appText.kInboxMinutesAgo('${d.inMinutes}');
+  if (d.inHours < 24 && now.day == at.day) return appText.kInboxHoursAgo('${d.inHours}');
   final today = DateTime(now.year, now.month, now.day);
   final day = DateTime(at.year, at.month, at.day);
   final days = today.difference(day).inDays;
-  if (days == 1) return 'Yesterday';
-  if (days < 7) return '$days days ago';
-  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  if (days == 1) return appText.kInboxYesterday;
+  if (days < 7) return appText.kInboxDaysAgo('$days');
+  final months = [
+    appText.kInboxMonthJan, appText.kInboxMonthFeb, appText.kInboxMonthMar, appText.kInboxMonthApr,
+    appText.kInboxMonthMay, appText.kInboxMonthJun, appText.kInboxMonthJul, appText.kInboxMonthAug,
+    appText.kInboxMonthSep, appText.kInboxMonthOct, appText.kInboxMonthNov, appText.kInboxMonthDec,
+  ];
   return '${at.day} ${months[at.month - 1]}${at.year == now.year ? '' : ' ${at.year}'}';
 }
 

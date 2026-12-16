@@ -535,8 +535,8 @@ class _PartnerOnboardingScreenState extends ConsumerState<PartnerOnboardingScree
     Widget body;
     if (_loadError is PartnerRegistrationPaused) {
       // Driver sign-up closed and no application started: no wizard.
-      body = const EmptyState(
-        key: ValueKey('partner-registration-paused'),
+      body = EmptyState(
+        key: const ValueKey('partner-registration-paused'),
         icon: Icons.pause_circle_outline,
         title: partnerRegistrationPausedTitle,
         message: partnerRegistrationPausedMessage,

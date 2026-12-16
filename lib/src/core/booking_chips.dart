@@ -6,6 +6,8 @@
 // test/booking_chips_test.dart.
 library;
 
+import '../l10n/l10n.dart' show appText;
+
 /// The built-in booking-row chips. Their ids double as their [ResolvedChip.kind]
 /// so the row widget knows which behaviour each one drives; a custom chip's
 /// kind is [customBookingChipKind].
@@ -169,7 +171,7 @@ List<ResolvedChip> resolveBookingChips(Map<String, dynamic> settings) {
       out.add(ResolvedChip(
         id: o.id,
         kind: o.id,
-        label: renames[o.id]?.trim().isNotEmpty == true ? renames[o.id]! : d.label,
+        label: renames[o.id]?.trim().isNotEmpty == true ? renames[o.id]! : _shownDefaultLabel(d.id, d.label),
         custom: false,
         iconName: icons[o.id]?.trim().isNotEmpty == true ? icons[o.id] : d.icon,
         fg: fg[o.id],
@@ -179,6 +181,14 @@ List<ResolvedChip> resolveBookingChips(Map<String, dynamic> settings) {
   }
   return out;
 }
+
+/// A built-in chip's default label in the app's language (the admin's
+/// editor keeps the English one in [defaultBookingChips]).
+String _shownDefaultLabel(String id, String label) => switch (id) {
+  bookingChipNowId => appText.kBookingChipsNow,
+  bookingChipLaterId => appText.kBookingChipsLater,
+  _ => label,
+};
 
 /// Whether a built-in chip (by id) is shown on the ride sheet right now: the
 /// master switch is on AND the chip is not hidden. Used to hide the older

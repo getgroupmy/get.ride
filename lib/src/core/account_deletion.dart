@@ -2,6 +2,8 @@
 // history to the new one (migration 0194). Pure.
 import 'package:flutter/foundation.dart';
 
+import '../l10n/l10n.dart' show appText;
+
 /// What the app checks before asking to delete.
 @immutable
 class AccountDeletionCheck {
@@ -30,15 +32,13 @@ class AccountDeletionCheck {
 List<String> accountDeletionEffects(AccountDeletionCheck c) => [
   if (c.bookings > 0)
     c.bookings == 1
-        ? 'Your upcoming scheduled ride is cancelled, with no fee.'
-        : 'Your ${c.bookings} upcoming scheduled rides are cancelled, with no fee.',
-  'You are signed out on every device and can\'t sign in to this account again.',
-  'Your GET.wallet, GET.credit and GET.coin balances are frozen. Use or settle them first.',
-  'Your rides and receipts are kept on record, as the law requires.',
-  'Your phone number is free: signing up with it again makes a new account. '
-      'Support can move your old history to it if you ask.',
-  'After ${c.retentionDays} days your personal details are wiped from your account. Copies in support '
-      'records and backups are kept securely and are not used for anything else.',
+        ? appText.kAccountDeletionBookingOne
+        : appText.kAccountDeletionBookingMany('${c.bookings}'),
+  appText.kAccountDeletionSignedOut,
+  appText.kAccountDeletionBalancesFrozen,
+  appText.kAccountDeletionRecordsKept,
+  appText.kAccountDeletionPhoneFree,
+  appText.kAccountDeletionWiped('${c.retentionDays}'),
 ];
 
 /// The server's answer, as a sentence; null when it was deleted.
@@ -46,11 +46,11 @@ String? deleteAccountProblem(Object? result) {
   final error = result is Map ? result['error'] : 'unknown';
   if (result is Map && result['ok'] == true) return null;
   return switch (error) {
-    'wrong_pin' => 'Incorrect PIN. Please try again.',
-    'confirm_needed' => 'Confirm it\'s you with your PIN or an SMS code first.',
-    'active_ride' => 'Finish your ride first. You can delete your account once it ends.',
-    'already_deleted' => 'This account has already been deleted.',
-    _ => 'Couldn\'t delete your account. Please try again.',
+    'wrong_pin' => appText.kAccountDeletionWrongPin,
+    'confirm_needed' => appText.kAccountDeletionConfirmNeeded,
+    'active_ride' => appText.kAccountDeletionActiveRide,
+    'already_deleted' => appText.kAccountDeletionAlreadyDeleted,
+    _ => appText.kAccountDeletionFailed,
   };
 }
 

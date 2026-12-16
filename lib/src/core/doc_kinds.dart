@@ -10,6 +10,7 @@
 /// Pure: see test/doc_kinds_test.dart.
 library;
 
+import '../l10n/l10n.dart' show appText;
 import 'document_text.dart' show namesMatch, plateKey, sameIdNumber;
 
 /// What a field is compared with.
@@ -430,25 +431,25 @@ List<DocFieldRow> checkDocFields(DocKind kind, Map<String, dynamic> read, DocOnF
             final same = a.contains(b) || b.contains(a);
             // An older grant prints it in Malay (PUTIH), the partner may type
             // White: a difference is for the approver to look at, not a mismatch.
-            return row(c, same, same ? null : 'Not the colour keyed in (the grant prints it in Malay).', !same);
+            return row(c, same, same ? null : appText.kDocKindsColourDiffers, !same);
           case DocCheck.year:
             return row(onFile.year, onFile.year == null ? null : _norm(value ?? '') == _norm(onFile.year!));
           case DocCheck.owner:
             final owner = onFile.ownerName ?? onFile.name;
             if (owner == null || value == null) return row(owner, null);
             final ok = namesMatch(value, owner);
-            return row(owner, ok, ok ? null : "Not the person on file: an owner authorisation letter is needed.", !ok);
+            return row(owner, ok, ok ? null : appText.kDocKindsOwnerNotOnFile, !ok);
           case DocCheck.validUntil:
             final d = _readDate(value);
             if (d == null) return row(null, null);
-            if (d.isBefore(day)) return row(null, false, 'Expired.');
+            if (d.isBefore(day)) return row(null, false, appText.kDocKindsExpired);
             final left = d.difference(day).inDays;
-            return left <= 30 ? row(null, true, 'Ends in $left days.', true) : row(null, true);
+            return left <= 30 ? row(null, true, appText.kDocKindsEndsInDays('$left'), true) : row(null, true);
           case DocCheck.withinYear:
             final d = _readDate(value);
             if (d == null) return row(null, null);
             return row(null, !d.isBefore(DateTime(day.year - 1, day.month, day.day)) && !d.isAfter(day),
-                'Must be within the last 12 months.');
+                appText.kDocKindsWithinYear);
           case DocCheck.vehicleAge:
             final y = int.tryParse(RegExp(r'\d{4}').firstMatch(value ?? '')?.group(0) ?? '');
             final file = onFile.year;
@@ -456,7 +457,7 @@ List<DocFieldRow> checkDocFields(DocKind kind, Map<String, dynamic> read, DocOnF
             final sameYear = file == null || _norm(file) == '$y';
             final young = day.year - y <= 15;
             return row(file, sameYear && young,
-                !young ? 'Over 15 years old: past the e-hailing limit.' : (sameYear ? null : 'Not the year on file.'));
+                !young ? appText.kDocKindsOverAge : (sameYear ? null : appText.kDocKindsYearNotOnFile));
           case DocCheck.expected:
             return row(null, value == null ? null : f.expect!.hasMatch(value), null);
         }
