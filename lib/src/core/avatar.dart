@@ -4,6 +4,7 @@
 /// `profiles.avatar_url`.
 library;
 
+import '../l10n/l10n.dart' show appText;
 /// Largest photo accepted, in bytes.
 const avatarMaxBytes = 5 * 1024 * 1024;
 
@@ -14,7 +15,7 @@ String avatarStoragePath(String userId, String ext, DateTime now) =>
 
 /// Why a picked photo can't be used, or null.
 String? avatarProblem(int bytes) {
-  if (bytes <= 0) return "That photo couldn't be read.";
-  if (bytes > avatarMaxBytes) return 'Choose a photo under 5 MB.';
+  if (bytes <= 0) return appText.kAvatarUnreadable;
+  if (bytes > avatarMaxBytes) return appText.kAvatarTooBig;
   return null;
 }

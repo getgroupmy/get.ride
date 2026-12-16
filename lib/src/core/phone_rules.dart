@@ -4,6 +4,7 @@
 /// what the person reads.
 library;
 
+import '../l10n/l10n.dart' show appText;
 /// A number from a Blocked country, or on a country's blocked numbers.
 const phoneBlocked = 'PHONE_BLOCKED';
 
@@ -30,10 +31,10 @@ class PhoneRuleRefusal implements Exception {
 
   /// The popup's title.
   String get title => switch (code) {
-        phoneBlocked => 'Not available',
-        phoneRegistrationClosed => 'New accounts closed',
-        phoneDailyLimit => 'Too many sign-ups right now',
-        _ => 'Check your number',
+        phoneBlocked => appText.kPhoneRulesNotAvailable,
+        phoneRegistrationClosed => appText.kPhoneRulesNewAccountsClosed,
+        phoneDailyLimit => appText.kPhoneRulesTooManySignUps,
+        _ => appText.kPhoneRulesCheckNumber,
       };
 
   @override
@@ -48,5 +49,5 @@ PhoneRuleRefusal? parsePhoneRuleRefusal(Object? text) {
   if (m == null) return null;
   // An error's toString() goes on after the words (", statusCode: 403)").
   final words = m.group(2)!.split(RegExp(r',\s*(?:statusCode|code|details|hint):')).first.trim();
-  return PhoneRuleRefusal(m.group(1)!, words.isEmpty ? "This number can't be used to sign in." : words);
+  return PhoneRuleRefusal(m.group(1)!, words.isEmpty ? appText.kPhoneRulesCantSignIn : words);
 }

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/pin_change.dart';
+import '../../l10n/l10n.dart' show appText;
 import '../../providers.dart';
 import '../../widgets/common.dart';
 import '../../widgets/page_style_host.dart';
@@ -137,7 +138,7 @@ class _ChangePinFlowState extends ConsumerState<_ChangePinFlow> {
         final problem = newPinProblem(_new ?? '', code, current: _current);
         if (problem != null) {
           // Expo: a mismatch is typed again; a PIN that isn't new is chosen again.
-          _go(problem.startsWith('PINs do not match') ? PinChangeStep.confirm : PinChangeStep.create, error: problem);
+          _go(problem == appText.kPinChangeMismatch ? PinChangeStep.confirm : PinChangeStep.create, error: problem);
           return;
         }
         // The current PIN proves it's them; after "Forgot PIN?" the SMS

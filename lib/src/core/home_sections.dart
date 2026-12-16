@@ -12,6 +12,7 @@ import 'service_boxes.dart';
 import 'city_to_city.dart' show c2cPageRoute, c2cServiceName;
 import 'courier.dart' show courierPageRoute;
 import 'freight.dart' show DeliveryKind, freightPageRoute;
+import '../l10n/l10n.dart' show appText;
 
 /// Which home parts show, read with Expo's defaults (the service boxes and
 /// the on-map cars start off).
@@ -309,7 +310,7 @@ List<ServiceBoxView> serviceBoxViews(
 
 /// "<title> isn't available yet. Please check back later."
 String serviceBoxComingSoon(String title) =>
-    "${title.replaceAll('\n', ' ')} isn't available yet. Please check back later.";
+    appText.kHomeSectionsComingSoon(title.replaceAll('\n', ' '));
 
 /// A simulated nearby car (Expo's `showVehicleMarkers`: generated around the
 /// pin, not real drivers).

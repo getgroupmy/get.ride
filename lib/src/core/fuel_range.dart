@@ -23,6 +23,7 @@ import 'dart:math' as math;
 import 'package:flutter/painting.dart' show Color;
 
 import 'vehicle_scan.dart';
+import '../l10n/l10n.dart' show appText;
 
 /* ------------------------------------------------------------------ *
  * PIDs this module reads
@@ -315,16 +316,14 @@ ProfileEditResult validateFuelProfileInput(Object tankCapacity, Object consumpti
   if (!capacity.isFinite || capacity < minTankCapacityL || capacity > maxTankCapacityL) {
     return ProfileEditResult(
       ok: false,
-      error: 'Tank capacity must be between ${_jsNum(minTankCapacityL)} and ${_jsNum(maxTankCapacityL)} litres.',
+      error: appText.kFuelRangeTankCapacity(_jsNum(minTankCapacityL), _jsNum(maxTankCapacityL)),
     );
   }
   final l100 = consumption is num ? consumption.toDouble() : _jsNumber(consumption.toString().trim());
   if (!l100.isFinite || l100 < minConsumptionLPer100Km || l100 > maxConsumptionLPer100Km) {
     return ProfileEditResult(
       ok: false,
-      error:
-          'Average consumption must be between ${_jsNum(minConsumptionLPer100Km)} and '
-          '${_jsNum(maxConsumptionLPer100Km)} L/100 km.',
+      error: appText.kFuelRangeConsumption(_jsNum(minConsumptionLPer100Km), _jsNum(maxConsumptionLPer100Km)),
     );
   }
   return ProfileEditResult(
@@ -568,18 +567,23 @@ bool shouldReadOdometer(OdometerPollInput input) {
  * ------------------------------------------------------------------ */
 
 enum ConsumptionSource {
-  measured('measured', "measured from this vehicle's own fuel use"),
-  fuelRate('fuel-rate', "from the engine's live fuel rate"),
-  maf('maf', 'estimated from live air flow'),
-  configured('configured', 'your entered average — no live measurement yet');
+  measured('measured'),
+  fuelRate('fuel-rate'),
+  maf('maf'),
+  configured('configured');
 
-  const ConsumptionSource(this.key, this.label);
+  const ConsumptionSource(this.key);
 
   /// The TS string literal, e.g. "fuel-rate".
   final String key;
 
   /// `CONSUMPTION_SOURCE_LABEL[source]`.
-  final String label;
+  String get label => switch (this) {
+        ConsumptionSource.measured => appText.kFuelRangeSourceMeasured,
+        ConsumptionSource.fuelRate => appText.kFuelRangeSourceFuelRate,
+        ConsumptionSource.maf => appText.kFuelRangeSourceMaf,
+        ConsumptionSource.configured => appText.kFuelRangeSourceConfigured,
+      };
 }
 
 class ConsumptionEstimate {

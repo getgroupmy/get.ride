@@ -6,6 +6,8 @@ library;
 
 import 'dart:math' as math;
 
+
+import '../l10n/l10n.dart' show appText;
 /// The shape of one row of boxes: its places, left to right, and whether
 /// each is tall (two short rows high).
 enum BoxRowKind {
@@ -134,10 +136,10 @@ const badgeFills = [
 const badgeInks = [0xFFFFFFFF, 0xFF1B1D22, 0xFFC6F135, badgeRed];
 
 /// The badge a box shows while it isn't open: SOON in grey.
-const soonBadge = [BadgeWord('SOON', fill: badgeGrey)];
+List<BadgeWord> get soonBadge => [BadgeWord(appText.kServiceBoxesSoon, fill: badgeGrey)];
 
 /// The NEW badge the old switch put on the first box.
-const newBadgeWords = [BadgeWord('NEW')];
+List<BadgeWord> get newBadgeWords => [BadgeWord(appText.kServiceBoxesNew)];
 
 int? parseArgb(Object? raw) {
   if (raw is int) return raw;

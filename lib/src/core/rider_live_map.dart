@@ -12,20 +12,32 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 import 'package:latlong2/latlong.dart';
 
+import '../l10n/l10n.dart' show appText;
+
 /// Admin › Settings › Rider live map; grantable to sub-admins.
 const riderLiveMapPage = 'admin-settings-rider-live-map';
 
 /// The overlays a rider turns on from the overlays button (Cars near me is
 /// a setting, not an overlay).
 enum LiveOverlay {
-  busy('busy', 'Busy areas', 'Where bookings are high now'),
-  people('people', 'My people', 'Family members on a trip'),
-  team('team', 'Team', 'Staff on company trips');
+  busy('busy'),
+  people('people'),
+  team('team');
 
-  const LiveOverlay(this.key, this.title, this.hint);
+  const LiveOverlay(this.key);
   final String key;
-  final String title;
-  final String hint;
+
+  String get title => switch (this) {
+        LiveOverlay.busy => appText.kRiderLiveMapBusyTitle,
+        LiveOverlay.people => appText.kRiderLiveMapPeopleTitle,
+        LiveOverlay.team => appText.kRiderLiveMapTeamTitle,
+      };
+
+  String get hint => switch (this) {
+        LiveOverlay.busy => appText.kRiderLiveMapBusyHint,
+        LiveOverlay.people => appText.kRiderLiveMapPeopleHint,
+        LiveOverlay.team => appText.kRiderLiveMapTeamHint,
+      };
 
   static LiveOverlay? of(String? key) => values.where((o) => o.key == key).firstOrNull;
 }
@@ -238,11 +250,11 @@ int? busyLevel(int count, int minimum) {
 
 /// The words for a level.
 String busyLabel(int level) => switch (level) {
-  <= 0 => 'A little busy',
-  1 => 'Busy',
-  2 => 'Quite busy',
-  3 => 'Very busy',
-  _ => 'Extremely busy',
+  <= 0 => appText.kRiderLiveMapLevelALittle,
+  1 => appText.kRiderLiveMapLevelBusy,
+  2 => appText.kRiderLiveMapLevelQuite,
+  3 => appText.kRiderLiveMapLevelVery,
+  _ => appText.kRiderLiveMapLevelExtremely,
 };
 
 /// The approved scale: pale yellow, orange, red, deep red.
@@ -278,7 +290,9 @@ class BusyTip {
 
   /// "Quieter 600 m north: about 1.1x".
   String get line =>
-      'Quieter ${distanceWords(metres)} $direction${fare == null ? '' : ': about ${fareFactor(fare!)}'}';
+      fare == null
+          ? appText.kRiderLiveMapQuieter(distanceWords(metres), direction)
+          : appText.kRiderLiveMapQuieterFare(distanceWords(metres), direction, fareFactor(fare!));
 }
 
 String distanceWords(int metres) =>
@@ -328,17 +342,18 @@ class BusyCell {
   final BusyTip? tip;
 
   /// The sheet's title: "Mid Valley area", else "This area".
-  String get title => area == null ? 'This area' : '$area area';
+  String get title => area == null ? appText.kRiderLiveMapThisArea : appText.kRiderLiveMapAreaName(area!);
 
   /// "about 1.4x usual", "usual fares".
-  String? get fareLine => fare == null ? null : (fare! <= 1.05 ? 'Usual fares' : 'about ${fareFactor(fare!)} usual');
+  String? get fareLine =>
+      fare == null ? null : (fare! <= 1.05 ? appText.kRiderLiveMapUsualFares : appText.kRiderLiveMapFareTimes(fareFactor(fare!)));
 
-  String? get waitLine => wait == null ? null : 'about $wait min';
+  String? get waitLine => wait == null ? null : appText.kRiderLiveMapAboutMin('$wait');
 
   String? get nextLine => switch (next) {
-    'up' => 'Getting busier',
-    'down' => 'Getting quieter',
-    'flat' => 'About the same',
+    'up' => appText.kRiderLiveMapGettingBusier,
+    'down' => appText.kRiderLiveMapGettingQuieter,
+    'flat' => appText.kRiderLiveMapAboutSame,
     _ => null,
   };
 }
@@ -391,12 +406,12 @@ class BusyAreas {
 
 /// "updated 1 min ago", "updated just now".
 String updatedAgo(DateTime? at, DateTime now) {
-  if (at == null) return 'updated just now';
+  if (at == null) return appText.kRiderLiveMapUpdatedNow;
   final s = now.difference(at).inSeconds;
-  if (s < 15) return 'updated just now';
-  if (s < 60) return 'updated $s s ago';
+  if (s < 15) return appText.kRiderLiveMapUpdatedNow;
+  if (s < 60) return appText.kRiderLiveMapUpdatedSeconds('$s');
   final m = s ~/ 60;
-  return 'updated $m min ago';
+  return appText.kRiderLiveMapUpdatedMinutes('$m');
 }
 
 // ---- My people and Team --------------------------------------------------------------------------
@@ -476,25 +491,28 @@ class LivePerson {
 
   /// The label over the dot: "Aisha · on a ride".
   String get mapLabel => switch (status) {
-    'on_trip' => '$name · ${company == null ? 'on a ride' : (to == null ? 'on a trip' : 'to $to')}',
-    'pickup' => '$name · driver coming',
-    'waiting' => '$name · waiting',
-    'dropped' => '$name · arrived',
+    'on_trip' => company == null
+        ? appText.kRiderLiveMapOnARide(name)
+        : (to == null ? appText.kRiderLiveMapOnATrip(name) : appText.kRiderLiveMapToPlace(name, to!)),
+    'pickup' => appText.kRiderLiveMapDriverComing(name),
+    'waiting' => appText.kRiderLiveMapWaiting(name),
+    'dropped' => appText.kRiderLiveMapArrived(name),
     'here' => area == null ? name : '$name · $area',
     _ => name,
   };
 
   /// "Ride to KLCC", "Driver on the way", "Arrived at KLCC".
   String get tripLine => switch (status) {
-    'on_trip' => to == null ? 'On a ride' : 'Ride to $to',
-    'pickup' => 'Driver on the way',
-    'waiting' => 'Looking for a driver',
-    'dropped' => to == null ? 'Arrived' : 'Arrived at $to',
-    'here' => 'Last seen here',
-    _ => 'On the map',
+    'on_trip' => to == null ? appText.kRiderLiveMapTripOnARide : appText.kRiderLiveMapTripRideTo(to!),
+    'pickup' => appText.kRiderLiveMapTripDriverOnWay,
+    'waiting' => appText.kRiderLiveMapTripLooking,
+    'dropped' => to == null ? appText.kRiderLiveMapTripArrived : appText.kRiderLiveMapTripArrivedAt(to!),
+    'here' => appText.kRiderLiveMapTripLastSeen,
+    _ => appText.kRiderLiveMapTripOnMap,
   };
 
-  String? get etaLine => eta == null ? null : (etaToPickup ? 'Pickup in $eta min' : 'ETA $eta min');
+  String? get etaLine =>
+      eta == null ? null : (etaToPickup ? appText.kRiderLiveMapPickupIn('$eta') : appText.kRiderLiveMapEta('$eta'));
 }
 
 class LivePeople {
@@ -543,10 +561,9 @@ class CompanyTripNote {
 
   /// "Travel admins at Acme can see this trip on their map until drop-off."
   String get whoLine {
-    final at = name ?? 'your company';
-    if (!shown) return 'Paid by $at. Nobody at $at sees it on a map.';
-    final whom = who == 'staff' ? 'Everyone at $at' : 'Travel admins at $at';
-    return '$whom can see this trip on their map until drop-off.';
+    final at = name ?? appText.kRiderLiveMapYourCompany;
+    if (!shown) return appText.kRiderLiveMapPaidByHidden(at);
+    return who == 'staff' ? appText.kRiderLiveMapEveryoneSees(at) : appText.kRiderLiveMapAdminsSee(at);
   }
 }
 

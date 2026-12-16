@@ -24771,5 +24771,2371 @@
   "kAuthRepositoryIncorrectPin": "Incorrect PIN. Please try again.",
   "kAuthRepositoryCouldNotCheckPin": "Couldn't check your PIN. Please try again.",
   "kAuthRepositoryProofRequired": "Confirm it's you first: enter your current PIN, or use \"Forgot PIN?\".",
-  "kAuthRepositoryIncorrectCurrentPin": "Incorrect current PIN. Please try again."
+  "kAuthRepositoryIncorrectCurrentPin": "Incorrect current PIN. Please try again.",
+  "kAvatarUnreadable": "That photo couldn't be read.",
+  "kAvatarTooBig": "Choose a photo under 5 MB.",
+  "kPhoneRulesNotAvailable": "Not available",
+  "@kPhoneRulesNotAvailable": {
+    "description": "Popup title when sign-in refuses a number from a blocked country."
+  },
+  "kPhoneRulesNewAccountsClosed": "New accounts closed",
+  "@kPhoneRulesNewAccountsClosed": {
+    "description": "Popup title: no new accounts with this country's numbers."
+  },
+  "kPhoneRulesTooManySignUps": "Too many sign-ups right now",
+  "@kPhoneRulesTooManySignUps": {
+    "description": "Popup title: the country's sign-up codes for today are used up."
+  },
+  "kPhoneRulesCheckNumber": "Check your number",
+  "@kPhoneRulesCheckNumber": {
+    "description": "Popup title when the phone number is refused by the country rules."
+  },
+  "kPhoneRulesCantSignIn": "This number can't be used to sign in.",
+  "kPinChangeVerifyTitle": "Enter your current PIN",
+  "kPinChangeVerifySubtitle": "Verify your identity to change your PIN",
+  "kPinChangeCodeTitle": "Enter the code",
+  "kPinChangeCodeSubtitle": "We sent a 6-digit code to {phone}",
+  "@kPinChangeCodeSubtitle": {
+    "description": "Under the title of the SMS code step of changing the PIN.",
+    "placeholders": {
+      "phone": {
+        "type": "String",
+        "description": "The account's phone number, or the words \"your phone\"."
+      }
+    }
+  },
+  "kPinChangeYourPhone": "your phone",
+  "@kPinChangeYourPhone": {
+    "description": "Fills {phone} in \"We sent a 6-digit code to {phone}\" when the number is unknown."
+  },
+  "kPinChangeCreateNewTitle": "Create your new PIN",
+  "kPinChangeCreateTitle": "Create your PIN",
+  "kPinChangeCreateSubtitle": "Choose a 6-digit PIN to sign in with",
+  "kPinChangeConfirmTitle": "Confirm your new PIN",
+  "kPinChangeConfirmSubtitle": "Almost done! Enter it once more",
+  "kPinChangeMustBe6": "PIN must be 6 digits.",
+  "kPinChangeMismatch": "PINs do not match. Please try again.",
+  "kPinChangeSameAsCurrent": "New PIN must be different from current PIN.",
+  "kAuthUtilsEnterName": "Please enter your name.",
+  "kAuthUtilsNameTooLong": "Your name can be at most {max} characters.",
+  "@kAuthUtilsNameTooLong": {
+    "description": "Sign-up name check.",
+    "placeholders": {
+      "max": {
+        "type": "String",
+        "description": "The longest name allowed, a number (50)."
+      }
+    }
+  },
+  "kAuthUtilsStoreReviewOff": "The store review sign-in is switched off. Sign in with your own number.",
+  "kAuthUtilsCantReachSignIn": "Couldn't reach sign-in. Check your connection and try again.",
+  "kAuthUtilsIncorrectPin": "Incorrect PIN. Please try again.",
+  "kAuthUtilsPinLockedUseSms": "Too many wrong PINs. Your PIN is locked for now, so sign in with an SMS code.",
+  "kAuthUtilsWrongPinTriesOne": "Wrong PIN. {count} try left.",
+  "@kAuthUtilsWrongPinTriesOne": {
+    "description": "Sign-in with one try left.",
+    "placeholders": {
+      "count": {
+        "type": "String",
+        "description": "The number of tries left (1)."
+      }
+    }
+  },
+  "kAuthUtilsWrongPinTriesMany": "Wrong PIN. {count} tries left.",
+  "@kAuthUtilsWrongPinTriesMany": {
+    "description": "Sign-in with several tries left.",
+    "placeholders": {
+      "count": {
+        "type": "String",
+        "description": "The number of tries left."
+      }
+    }
+  },
+  "kAuthUtilsSignInLockOne": "PIN locked for {minutes} minute, or sign in with an SMS code.",
+  "@kAuthUtilsSignInLockOne": {
+    "description": "Sign-in: the PIN is locked for 1 minute.",
+    "placeholders": {
+      "minutes": {
+        "type": "String",
+        "description": "The number of minutes (1)."
+      }
+    }
+  },
+  "kAuthUtilsSignInLockMany": "PIN locked for {minutes} minutes, or sign in with an SMS code.",
+  "@kAuthUtilsSignInLockMany": {
+    "description": "Sign-in: the PIN is locked for several minutes.",
+    "placeholders": {
+      "minutes": {
+        "type": "String",
+        "description": "The number of minutes."
+      }
+    }
+  },
+  "kAuthUtilsPinLockOne": "Too many incorrect attempts. Try again in {minutes} minute.",
+  "@kAuthUtilsPinLockOne": {
+    "description": "PIN locked for 1 minute.",
+    "placeholders": {
+      "minutes": {
+        "type": "String",
+        "description": "The number of minutes (1)."
+      }
+    }
+  },
+  "kAuthUtilsPinLockMany": "Too many incorrect attempts. Try again in {minutes} minutes.",
+  "@kAuthUtilsPinLockMany": {
+    "description": "PIN locked for several minutes.",
+    "placeholders": {
+      "minutes": {
+        "type": "String",
+        "description": "The number of minutes."
+      }
+    }
+  },
+  "kAuthUtilsRateLimitOne": "Too many tries from this network. Try again in {minutes} minute.",
+  "@kAuthUtilsRateLimitOne": {
+    "description": "Sign-in asked too often from one network; wait 1 minute.",
+    "placeholders": {
+      "minutes": {
+        "type": "String",
+        "description": "The number of minutes (1)."
+      }
+    }
+  },
+  "kAuthUtilsRateLimitMany": "Too many tries from this network. Try again in {minutes} minutes.",
+  "@kAuthUtilsRateLimitMany": {
+    "description": "Sign-in asked too often from one network; wait several minutes.",
+    "placeholders": {
+      "minutes": {
+        "type": "String",
+        "description": "The number of minutes."
+      }
+    }
+  },
+  "kAuthUtilsDeviceEmulator": "This device isn't supported for creating an account. Please sign up on a physical phone, or contact support if you think this is a mistake.",
+  "kAuthUtilsDeviceLimit": "This device is already linked to several accounts, so a new account can't be created here. Please sign in to your existing account, or contact support if you think this is a mistake.",
+  "kAuthUtilsInvalidPhone": "Enter a valid phone number.",
+  "kAuthUtilsSameNumber": "That is already your number.",
+  "kAuthUtilsNumberTaken": "This number is already linked to another account.",
+  "kDocAutoCheckNotRead": "We couldn't read it. Take a sharp photo in good light, with all four corners in view.",
+  "kDocAutoCheckNotAPhoto": "We couldn't read this file. Upload a photo of the document.",
+  "kDocAutoCheckTooBig": "The file is too large. Upload a smaller photo.",
+  "kDocAutoCheckNoFile": "We couldn't open the file. Upload it again.",
+  "kDocAutoCheckNotADocument": "This doesn't look like a document.",
+  "kDocAutoCheckWrongDocument": "This looks like a different document, not the one asked for.",
+  "kDocAutoCheckExpired": "This document has expired. Upload the renewed one.",
+  "kDocAutoCheckNoExpiryRead": "We couldn't read the expiry date.",
+  "kDocAutoCheckExpiryDiffers": "We couldn't read the expiry date clearly.",
+  "kDocAutoCheckNoPlateRead": "We couldn't read the plate number.",
+  "kDocAutoCheckPlateDiffers": "The plate number on it isn't this vehicle's.",
+  "kDocAutoCheckNoOwnerRead": "We couldn't read the owner's name or ID number.",
+  "kDocAutoCheckIdDiffers": "The ID number on it isn't yours.",
+  "kDocAutoCheckNoIdRead": "We couldn't read the ID number on it.",
+  "kDocAutoCheckNameDiffers": "The name on it isn't yours.",
+  "kDocAutoCheckNoNameRead": "We couldn't read the name on it.",
+  "kDocAutoCheckFaceSelfie": "The photo on it doesn't match your selfie.",
+  "kDocAutoCheckFaceId": "The photo on it doesn't match your ID photo.",
+  "kDocAutoCheckNoPlatePhoto": "None of your vehicle photos shows the plate clearly.",
+  "kDocAutoCheckPlateNotYours": "The vehicle number on it isn't one of your vehicles. Add the taxi first, or ask its owner to give you access.",
+  "kDocAutoCheckOwnerDiffers": "The owner on it doesn't match the vehicle's grant.",
+  "kDocAutoCheckFieldDocumentNumber": "Document number",
+  "@kDocAutoCheckFieldDocumentNumber": {
+    "description": "A detail read off a driver's document, shown as a label next to its value."
+  },
+  "kDocAutoCheckFieldStartDate": "Start date",
+  "@kDocAutoCheckFieldStartDate": {
+    "description": "A detail read off a driver's document, shown as a label next to its value."
+  },
+  "kDocAutoCheckFieldExpiryDate": "Expiry date",
+  "@kDocAutoCheckFieldExpiryDate": {
+    "description": "A detail read off a driver's document, shown as a label next to its value."
+  },
+  "kDocAutoCheckFieldInsurer": "Insurer",
+  "@kDocAutoCheckFieldInsurer": {
+    "description": "A detail read off a driver's document, shown as a label next to its value."
+  },
+  "kDocAutoCheckFieldVehiclePlate": "Vehicle plate",
+  "@kDocAutoCheckFieldVehiclePlate": {
+    "description": "A detail read off a driver's document, shown as a label next to its value."
+  },
+  "kDocAutoCheckFieldName": "Name",
+  "@kDocAutoCheckFieldName": {
+    "description": "A detail read off a driver's document, shown as a label next to its value."
+  },
+  "kDocAutoCheckFieldIdNumber": "ID number",
+  "@kDocAutoCheckFieldIdNumber": {
+    "description": "A detail read off a driver's document, shown as a label next to its value."
+  },
+  "kDriverServicesCar": "Car",
+  "@kDriverServicesCar": {
+    "description": "Shown for the driver's car when its make and model are unknown."
+  },
+  "kDriverServicesPausedAge": "{service} paused: vehicle over the {years}-year limit",
+  "@kDriverServicesPausedAge": {
+    "description": "Why a vehicle service is greyed out on the driver's Services page.",
+    "placeholders": {
+      "service": {
+        "type": "String",
+        "description": "The Partner Service type, e.g. eHailing."
+      },
+      "years": {
+        "type": "String",
+        "description": "The age limit in years, or \"?\"."
+      }
+    }
+  },
+  "kDriverServicesWaitingFor": "{service} waiting for {document}",
+  "@kDriverServicesWaitingFor": {
+    "description": "Why a vehicle service is greyed out: it waits for a document.",
+    "placeholders": {
+      "service": {
+        "type": "String",
+        "description": "The Partner Service type, e.g. Teksi."
+      },
+      "document": {
+        "type": "String",
+        "description": "The document's name, or the words \"a document\"."
+      }
+    }
+  },
+  "kDriverServicesADocument": "a document",
+  "@kDriverServicesADocument": {
+    "description": "Fills {document} when the document has no name."
+  },
+  "kDriverServicesWaitingPermit": "{service} waiting for the vehicle permit",
+  "@kDriverServicesWaitingPermit": {
+    "description": "Why a vehicle service is greyed out: it waits for the permit.",
+    "placeholders": {
+      "service": {
+        "type": "String",
+        "description": "The Partner Service type, e.g. eHailing."
+      }
+    }
+  },
+  "kDriverServicesTabTransport": "Transport",
+  "@kDriverServicesTabTransport": {
+    "description": "Tab on the driver's Services page."
+  },
+  "kDriverServicesTabDeliveries": "Deliveries",
+  "@kDriverServicesTabDeliveries": {
+    "description": "Tab on the driver's Services page."
+  },
+  "kDriverServicesNotInType": "Not in your Partner Service type",
+  "kDriverServicesCarNotApproved": "Your car's service isn't approved yet",
+  "kDriverServicesCarSeats": "This car has {seats} seats",
+  "@kDriverServicesCarSeats": {
+    "description": "Why a bigger service is greyed out.",
+    "placeholders": {
+      "seats": {
+        "type": "String",
+        "description": "The car's number of seats."
+      }
+    }
+  },
+  "kDriverServicesNeedsCar": "Needs a {service} car",
+  "@kDriverServicesNeedsCar": {
+    "description": "Why a service is greyed out.",
+    "placeholders": {
+      "service": {
+        "type": "String",
+        "description": "The service's name in lower case, e.g. \"premium\"."
+      }
+    }
+  },
+  "kDriverServicesPermitMissing": "Permit missing",
+  "kDriverServicesNotInArea": "Not offered in your area",
+  "kDriverServicesMainServices": "Main services",
+  "@kDriverServicesMainServices": {
+    "description": "Section title on the driver's Services page."
+  },
+  "kDriverServicesStreetHail": "Street hail",
+  "@kDriverServicesStreetHail": {
+    "description": "Section title on the driver's Services page."
+  },
+  "kDriverServicesStreetHailHint": "Passengers who stop you on the road",
+  "kDriverServicesMeterHail": "Meter (street hail)",
+  "@kDriverServicesMeterHail": {
+    "description": "A switch on the driver's Services page."
+  },
+  "kDriverServicesMeterHailHint": "Start the meter for a walk-up passenger",
+  "kDriverServicesHailDestination": "Street hail with destination",
+  "@kDriverServicesHailDestination": {
+    "description": "A switch on the driver's Services page."
+  },
+  "kDriverServicesHailDestinationHint": "Set where they are going and quote the fare first",
+  "kDriverServicesAddOns": "Add-ons",
+  "@kDriverServicesAddOns": {
+    "description": "Section title on the driver's Services page."
+  },
+  "kDriverServicesAddOnsHint": "Requests that ask for these",
+  "kDriverServicesToggleOn": "{service} on. You'll get these requests.",
+  "@kDriverServicesToggleOn": {
+    "description": "After a switch on the Services page is turned on.",
+    "placeholders": {
+      "service": {
+        "type": "String",
+        "description": "The service's name, e.g. Ride."
+      }
+    }
+  },
+  "kDriverServicesToggleOff": "{service} off. You won't get these requests.",
+  "@kDriverServicesToggleOff": {
+    "description": "After a switch on the Services page is turned off.",
+    "placeholders": {
+      "service": {
+        "type": "String",
+        "description": "The service's name, e.g. Ride."
+      }
+    }
+  },
+  "kDriverServicesKeptOn": "Kept on by get.ride",
+  "@kDriverServicesKeptOn": {
+    "description": "Padlock row: the company keeps this service on."
+  },
+  "kDriverServicesKeptOff": "Kept off by get.ride",
+  "@kDriverServicesKeptOff": {
+    "description": "Padlock row: the company keeps this service off."
+  },
+  "kDriverServicesLocked": "Set by get.ride. Contact support to change it.",
+  "kDriverServicesFooter": "You only get requests for services that are on. Services greyed out don't fit this car, your Partner Service type or your permits. Changes apply straight away.",
+  "kDriverServicesWhatStartMeter": "start the meter for a walk-up passenger",
+  "@kDriverServicesWhatStartMeter": {
+    "description": "Fills {action} in \"…so you can't {action}\"."
+  },
+  "kDriverServicesWhatSetDestination": "set a destination for a street hail",
+  "@kDriverServicesWhatSetDestination": {
+    "description": "Fills {action} in \"…so you can't {action}\"."
+  },
+  "kDriverServicesIsOff": "{service} is off",
+  "@kDriverServicesIsOff": {
+    "description": "Popup title when street hail is switched off.",
+    "placeholders": {
+      "service": {
+        "type": "String",
+        "description": "\"Meter (street hail)\" or \"Street hail with destination\"."
+      }
+    }
+  },
+  "kDriverServicesKeptOffBody": "get.ride keeps {service} off for you, so you can't {action}. Contact support to change it.",
+  "@kDriverServicesKeptOffBody": {
+    "description": "Popup when the company keeps street hail off.",
+    "placeholders": {
+      "service": {
+        "type": "String",
+        "description": "\"Meter (street hail)\" or \"Street hail with destination\"."
+      },
+      "action": {
+        "type": "String",
+        "description": "What can't be done, e.g. \"start the meter for a walk-up passenger\"."
+      }
+    }
+  },
+  "kDriverServicesTurnedOffBody": "You turned {service} off in Services, so you can't {action}. Turn it on in Services first.",
+  "@kDriverServicesTurnedOffBody": {
+    "description": "Popup when the driver turned street hail off.",
+    "placeholders": {
+      "service": {
+        "type": "String",
+        "description": "\"Meter (street hail)\" or \"Street hail with destination\"."
+      },
+      "action": {
+        "type": "String",
+        "description": "What can't be done, e.g. \"start the meter for a walk-up passenger\"."
+      }
+    }
+  },
+  "kFuelRangeTankCapacity": "Tank capacity must be between {min} and {max} litres.",
+  "@kFuelRangeTankCapacity": {
+    "description": "Fuel settings check.",
+    "placeholders": {
+      "min": {
+        "type": "String",
+        "description": "Smallest tank, in litres."
+      },
+      "max": {
+        "type": "String",
+        "description": "Largest tank, in litres."
+      }
+    }
+  },
+  "kFuelRangeConsumption": "Average consumption must be between {min} and {max} L/100 km.",
+  "@kFuelRangeConsumption": {
+    "description": "Fuel settings check.",
+    "placeholders": {
+      "min": {
+        "type": "String",
+        "description": "Lowest litres per 100 km."
+      },
+      "max": {
+        "type": "String",
+        "description": "Highest litres per 100 km."
+      }
+    }
+  },
+  "kFuelRangeSourceMeasured": "measured from this vehicle's own fuel use",
+  "@kFuelRangeSourceMeasured": {
+    "description": "How the fuel consumption shown was found."
+  },
+  "kFuelRangeSourceFuelRate": "from the engine's live fuel rate",
+  "@kFuelRangeSourceFuelRate": {
+    "description": "How the fuel consumption shown was found."
+  },
+  "kFuelRangeSourceMaf": "estimated from live air flow",
+  "@kFuelRangeSourceMaf": {
+    "description": "How the fuel consumption shown was found."
+  },
+  "kFuelRangeSourceConfigured": "your entered average — no live measurement yet",
+  "@kFuelRangeSourceConfigured": {
+    "description": "How the fuel consumption shown was found."
+  },
+  "kGodViewLiveSharedWithSupport": "Shared live with support · {left} left",
+  "@kGodViewLiveSharedWithSupport": {
+    "description": "The person's own notice while their live location is shared with support.",
+    "placeholders": {
+      "left": {
+        "type": "String",
+        "description": "Time left, as minutes:seconds (14:55)."
+      }
+    }
+  },
+  "kHomeSectionsComingSoon": "{service} isn't available yet. Please check back later.",
+  "@kHomeSectionsComingSoon": {
+    "description": "Popup when a home box's service is not open yet.",
+    "placeholders": {
+      "service": {
+        "type": "String",
+        "description": "The home box's title, e.g. \"Groceries in 30 min\"."
+      }
+    }
+  },
+  "kServiceBoxesSoon": "SOON",
+  "@kServiceBoxesSoon": {
+    "description": "Badge on a home box whose service is not open yet. Short, upper case."
+  },
+  "kServiceBoxesNew": "NEW",
+  "@kServiceBoxesNew": {
+    "description": "Badge on a new home box. Short, upper case."
+  },
+  "kMygigHireKindTrip": "myGiG ride",
+  "@kMygigHireKindTrip": {
+    "description": "A myGiG package's name (myGiG is a product name)."
+  },
+  "kMygigHireKindHourly": "Hourly hire",
+  "@kMygigHireKindHourly": {
+    "description": "A myGiG package's name (myGiG is a product name)."
+  },
+  "kMygigHireKindDaily": "Daily hire",
+  "@kMygigHireKindDaily": {
+    "description": "A myGiG package's name (myGiG is a product name)."
+  },
+  "kMygigHireKindWeekly": "Weekly hire",
+  "@kMygigHireKindWeekly": {
+    "description": "A myGiG package's name (myGiG is a product name)."
+  },
+  "kMygigHireKindMonthly": "Monthly hire",
+  "@kMygigHireKindMonthly": {
+    "description": "A myGiG package's name (myGiG is a product name)."
+  },
+  "kMygigHireChipTrip": "Trip",
+  "@kMygigHireChipTrip": {
+    "description": "A chip to pick the myGiG package. Short."
+  },
+  "kMygigHireChipHourly": "Hourly",
+  "@kMygigHireChipHourly": {
+    "description": "A chip to pick the myGiG package. Short."
+  },
+  "kMygigHireChipDaily": "Daily",
+  "@kMygigHireChipDaily": {
+    "description": "A chip to pick the myGiG package. Short."
+  },
+  "kMygigHireChipWeekly": "Weekly",
+  "@kMygigHireChipWeekly": {
+    "description": "A chip to pick the myGiG package. Short."
+  },
+  "kMygigHireChipMonthly": "Monthly",
+  "@kMygigHireChipMonthly": {
+    "description": "A chip to pick the myGiG package. Short."
+  },
+  "kMygigHireRatesText": "{hour} an hour, {day} a day, {week} a week, {month} a month",
+  "@kMygigHireRatesText": {
+    "description": "A driver's hire rates.",
+    "placeholders": {
+      "hour": {
+        "type": "String",
+        "description": "Money per hour, e.g. RM40.00."
+      },
+      "day": {
+        "type": "String",
+        "description": "Money per day."
+      },
+      "week": {
+        "type": "String",
+        "description": "Money per week."
+      },
+      "month": {
+        "type": "String",
+        "description": "Money per month."
+      }
+    }
+  },
+  "kMygigHireLeadMin": "{minutes} min",
+  "@kMygigHireLeadMin": {
+    "description": "A lead time in minutes.",
+    "placeholders": {
+      "minutes": {
+        "type": "String",
+        "description": "A number of minutes."
+      }
+    }
+  },
+  "kMygigHireLeadOneHour": "1 hour",
+  "kMygigHireLeadHours": "{hours} hours",
+  "@kMygigHireLeadHours": {
+    "description": "A lead time in hours.",
+    "placeholders": {
+      "hours": {
+        "type": "String",
+        "description": "A number of hours, e.g. 12 or 1.5."
+      }
+    }
+  },
+  "kMygigHireLeadOneDay": "1 day",
+  "kMygigHireLeadDays": "{days} days",
+  "@kMygigHireLeadDays": {
+    "description": "A lead time in days.",
+    "placeholders": {
+      "days": {
+        "type": "String",
+        "description": "A number of days."
+      }
+    }
+  },
+  "kMygigHireDayMon": "Mon",
+  "@kMygigHireDayMon": {
+    "description": "Short weekday name."
+  },
+  "kMygigHireDayTue": "Tue",
+  "@kMygigHireDayTue": {
+    "description": "Short weekday name."
+  },
+  "kMygigHireDayWed": "Wed",
+  "@kMygigHireDayWed": {
+    "description": "Short weekday name."
+  },
+  "kMygigHireDayThu": "Thu",
+  "@kMygigHireDayThu": {
+    "description": "Short weekday name."
+  },
+  "kMygigHireDayFri": "Fri",
+  "@kMygigHireDayFri": {
+    "description": "Short weekday name."
+  },
+  "kMygigHireDaySat": "Sat",
+  "@kMygigHireDaySat": {
+    "description": "Short weekday name."
+  },
+  "kMygigHireDaySun": "Sun",
+  "@kMygigHireDaySun": {
+    "description": "Short weekday name."
+  },
+  "kMygigHireMonthJan": "Jan",
+  "@kMygigHireMonthJan": {
+    "description": "Short month name."
+  },
+  "kMygigHireMonthFeb": "Feb",
+  "@kMygigHireMonthFeb": {
+    "description": "Short month name."
+  },
+  "kMygigHireMonthMar": "Mar",
+  "@kMygigHireMonthMar": {
+    "description": "Short month name."
+  },
+  "kMygigHireMonthApr": "Apr",
+  "@kMygigHireMonthApr": {
+    "description": "Short month name."
+  },
+  "kMygigHireMonthMay": "May",
+  "@kMygigHireMonthMay": {
+    "description": "Short month name."
+  },
+  "kMygigHireMonthJun": "Jun",
+  "@kMygigHireMonthJun": {
+    "description": "Short month name."
+  },
+  "kMygigHireMonthJul": "Jul",
+  "@kMygigHireMonthJul": {
+    "description": "Short month name."
+  },
+  "kMygigHireMonthAug": "Aug",
+  "@kMygigHireMonthAug": {
+    "description": "Short month name."
+  },
+  "kMygigHireMonthSep": "Sep",
+  "@kMygigHireMonthSep": {
+    "description": "Short month name."
+  },
+  "kMygigHireMonthOct": "Oct",
+  "@kMygigHireMonthOct": {
+    "description": "Short month name."
+  },
+  "kMygigHireMonthNov": "Nov",
+  "@kMygigHireMonthNov": {
+    "description": "Short month name."
+  },
+  "kMygigHireMonthDec": "Dec",
+  "@kMygigHireMonthDec": {
+    "description": "Short month name."
+  },
+  "kMygigHireDayRange": "{from} to {to}",
+  "@kMygigHireDayRange": {
+    "description": "A run of weekdays, e.g. \"Mon to Fri\".",
+    "placeholders": {
+      "from": {
+        "type": "String",
+        "description": "The first weekday, short."
+      },
+      "to": {
+        "type": "String",
+        "description": "The last weekday, short."
+      }
+    }
+  },
+  "kMygigHireClockAm": "{time} am",
+  "@kMygigHireClockAm": {
+    "description": "A clock time in the morning, e.g. \"6:30 am\".",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "description": "Hour and minutes, e.g. 6:30."
+      }
+    }
+  },
+  "kMygigHireClockPm": "{time} pm",
+  "@kMygigHireClockPm": {
+    "description": "A clock time in the afternoon or evening, e.g. \"6:30 pm\".",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "description": "Hour and minutes, e.g. 6:30."
+      }
+    }
+  },
+  "kMygigHireToday": "Today",
+  "kMygigHireTomorrow": "Tomorrow",
+  "kMygigHireDayDate": "{weekday} {day} {month}",
+  "@kMygigHireDayDate": {
+    "description": "A date, e.g. \"Mon 2 Nov\".",
+    "placeholders": {
+      "weekday": {
+        "type": "String",
+        "description": "Short weekday name."
+      },
+      "day": {
+        "type": "String",
+        "description": "Day of the month."
+      },
+      "month": {
+        "type": "String",
+        "description": "Short month name."
+      }
+    }
+  },
+  "kMygigHireWhen": "{day}, {time}",
+  "@kMygigHireWhen": {
+    "description": "A day and time, e.g. \"Today, 6:30 pm\".",
+    "placeholders": {
+      "day": {
+        "type": "String",
+        "description": "\"Today\", \"Tomorrow\" or a date like \"Mon 2 Nov\"."
+      },
+      "time": {
+        "type": "String",
+        "description": "A clock time, e.g. 6:30 pm."
+      }
+    }
+  },
+  "kMygigHireWhatHourly": "Hourly hire · {hours} hours",
+  "@kMygigHireWhatHourly": {
+    "description": "What a myGiG hire is.",
+    "placeholders": {
+      "hours": {
+        "type": "String",
+        "description": "The number of hours."
+      }
+    }
+  },
+  "kMygigHireWhatHourlyDirected": "Hourly hire · {hours} hours, as directed",
+  "@kMygigHireWhatHourlyDirected": {
+    "description": "What a myGiG hire is: driving where the passenger says.",
+    "placeholders": {
+      "hours": {
+        "type": "String",
+        "description": "The number of hours."
+      }
+    }
+  },
+  "kMygigHireWhatDailyOne": "Daily hire · {days} day, {hours} h a day",
+  "@kMygigHireWhatDailyOne": {
+    "description": "What a one-day myGiG hire is.",
+    "placeholders": {
+      "days": {
+        "type": "String",
+        "description": "The number of days (1)."
+      },
+      "hours": {
+        "type": "String",
+        "description": "Hours a day."
+      }
+    }
+  },
+  "kMygigHireWhatDailyMany": "Daily hire · {days} days, {hours} h a day",
+  "@kMygigHireWhatDailyMany": {
+    "description": "What a several-day myGiG hire is.",
+    "placeholders": {
+      "days": {
+        "type": "String",
+        "description": "The number of days."
+      },
+      "hours": {
+        "type": "String",
+        "description": "Hours a day."
+      }
+    }
+  },
+  "kMygigHireWhatWeeklyOne": "Weekly hire · {weeks} week, {weekdays}, {hours} h a day",
+  "@kMygigHireWhatWeeklyOne": {
+    "description": "What a one-week myGiG hire is.",
+    "placeholders": {
+      "weeks": {
+        "type": "String",
+        "description": "The number of weeks (1)."
+      },
+      "weekdays": {
+        "type": "String",
+        "description": "The weekdays, e.g. \"Mon to Fri\"."
+      },
+      "hours": {
+        "type": "String",
+        "description": "Hours a day."
+      }
+    }
+  },
+  "kMygigHireWhatWeeklyMany": "Weekly hire · {weeks} weeks, {weekdays}, {hours} h a day",
+  "@kMygigHireWhatWeeklyMany": {
+    "description": "What a several-week myGiG hire is.",
+    "placeholders": {
+      "weeks": {
+        "type": "String",
+        "description": "The number of weeks."
+      },
+      "weekdays": {
+        "type": "String",
+        "description": "The weekdays, e.g. \"Mon to Fri\"."
+      },
+      "hours": {
+        "type": "String",
+        "description": "Hours a day."
+      }
+    }
+  },
+  "kMygigHireWhatMonthlyOne": "Monthly hire · {months} month, {weekdays}, {hours} h a day",
+  "@kMygigHireWhatMonthlyOne": {
+    "description": "What a one-month myGiG hire is.",
+    "placeholders": {
+      "months": {
+        "type": "String",
+        "description": "The number of months (1)."
+      },
+      "weekdays": {
+        "type": "String",
+        "description": "The weekdays, e.g. \"Mon to Fri\"."
+      },
+      "hours": {
+        "type": "String",
+        "description": "Hours a day."
+      }
+    }
+  },
+  "kMygigHireWhatMonthlyMany": "Monthly hire · {months} months, {weekdays}, {hours} h a day",
+  "@kMygigHireWhatMonthlyMany": {
+    "description": "What a several-month myGiG hire is.",
+    "placeholders": {
+      "months": {
+        "type": "String",
+        "description": "The number of months."
+      },
+      "weekdays": {
+        "type": "String",
+        "description": "The weekdays, e.g. \"Mon to Fri\"."
+      },
+      "hours": {
+        "type": "String",
+        "description": "Hours a day."
+      }
+    }
+  },
+  "kMygigHireLaterOff": "Bookings for later aren’t offered here.",
+  "kMygigHireChooseStart": "Choose the start date and time.",
+  "kMygigHireTimePassed": "That time has passed. Choose a later time.",
+  "kMygigHireALaterRide": "A later ride",
+  "@kMygigHireALaterRide": {
+    "description": "Fills {booking} in \"{booking} must start at least {lead} from now.\""
+  },
+  "kMygigHireMustStartLead": "{booking} must start at least {lead} from now.",
+  "@kMygigHireMustStartLead": {
+    "description": "Booking time check.",
+    "placeholders": {
+      "booking": {
+        "type": "String",
+        "description": "\"A later ride\" or a hire's name, e.g. \"Daily hire\"."
+      },
+      "lead": {
+        "type": "String",
+        "description": "A lead time, e.g. \"30 min\" or \"2 days\"."
+      }
+    }
+  },
+  "kMygigHireAheadDays": "Bookings go up to {days} days ahead.",
+  "@kMygigHireAheadDays": {
+    "description": "Booking time check.",
+    "placeholders": {
+      "days": {
+        "type": "String",
+        "description": "The number of days."
+      }
+    }
+  },
+  "kMygigHireLaterRides": "Later rides",
+  "@kMygigHireLaterRides": {
+    "description": "Fills {booking} in \"{booking} must be booked at least {lead} ahead…\"."
+  },
+  "kMygigHireLeadNote": "{booking} must be booked at least {lead} ahead (set by get.ride). Saved in your Scheduled myGiG. You both get a reminder before.",
+  "@kMygigHireLeadNote": {
+    "description": "Note under the booking time.",
+    "placeholders": {
+      "booking": {
+        "type": "String",
+        "description": "\"Later rides\" or a hire's name, e.g. \"Daily hire\"."
+      },
+      "lead": {
+        "type": "String",
+        "description": "A lead time, e.g. \"30 min\"."
+      }
+    }
+  },
+  "kMygigHireNeedsRegistered": "{hire} needs a registered passenger paying in the app (set by get.ride).",
+  "@kMygigHireNeedsRegistered": {
+    "description": "Why a hire can't be booked.",
+    "placeholders": {
+      "hire": {
+        "type": "String",
+        "description": "A hire's name, e.g. \"Weekly hire\"."
+      }
+    }
+  },
+  "kMygigHireCashOrLink": "cash or by link",
+  "@kMygigHireCashOrLink": {
+    "description": "Fills {how} in \"…is paid before day 1 starts, {how}.\""
+  },
+  "kMygigHireCancelDeposit": "Free to cancel until {hours} h before the start; after that the deposit is kept.",
+  "@kMygigHireCancelDeposit": {
+    "description": "Cancel terms of a daily hire.",
+    "placeholders": {
+      "hours": {
+        "type": "String",
+        "description": "A number of hours."
+      }
+    }
+  },
+  "kMygigHireCancelPayment": "Free to cancel until {hours} h before the start; after that the payment is kept.",
+  "@kMygigHireCancelPayment": {
+    "description": "Cancel terms of a booking.",
+    "placeholders": {
+      "hours": {
+        "type": "String",
+        "description": "A number of hours."
+      }
+    }
+  },
+  "kMygigHirePaidAsRideTitle": "Paid as a myGiG ride",
+  "kMygigHirePlanNowBody": "Overtime and extra km are added at the end, with tolls and parking. Nothing can be charged after the fact to a passenger without in-app payment, so they pay before the trip ends.",
+  "kMygigHirePlanBusinessTitle": "On {business}’s monthly invoice",
+  "@kMygigHirePlanBusinessTitle": {
+    "description": "How a booking is paid.",
+    "placeholders": {
+      "business": {
+        "type": "String",
+        "description": "The business account's name, or \"the business account\"."
+      }
+    }
+  },
+  "kMygigHireTheBusinessAccount": "the business account",
+  "@kMygigHireTheBusinessAccount": {
+    "description": "Fills {business} when the business has no name."
+  },
+  "kMygigHirePlanBusinessBody": "Nothing to pay now. {cancel}",
+  "@kMygigHirePlanBusinessBody": {
+    "description": "How a booking is paid.",
+    "placeholders": {
+      "cancel": {
+        "type": "String",
+        "description": "The cancel terms, a whole sentence (\"Free to cancel until …\")."
+      }
+    }
+  },
+  "kMygigHirePlanStartTitle": "Charged when you start",
+  "kMygigHirePlanStartBodyRide": "From {payment}, when you start the ride. {cancel}",
+  "@kMygigHirePlanStartBodyRide": {
+    "description": "How a booking is paid.",
+    "placeholders": {
+      "payment": {
+        "type": "String",
+        "description": "How the passenger pays, e.g. GET.wallet."
+      },
+      "cancel": {
+        "type": "String",
+        "description": "The cancel terms, a whole sentence (\"Free to cancel until …\")."
+      }
+    }
+  },
+  "kMygigHirePlanStartBodyHire": "From {payment}, when you start the hire. {cancel}",
+  "@kMygigHirePlanStartBodyHire": {
+    "description": "How a booking is paid.",
+    "placeholders": {
+      "payment": {
+        "type": "String",
+        "description": "How the passenger pays, e.g. GET.wallet."
+      },
+      "cancel": {
+        "type": "String",
+        "description": "The cancel terms, a whole sentence (\"Free to cancel until …\")."
+      }
+    }
+  },
+  "kMygigHirePlanLinkTitle": "{amount} by link to confirm",
+  "@kMygigHirePlanLinkTitle": {
+    "description": "How a booking is paid.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "Money, e.g. RM120.00."
+      }
+    }
+  },
+  "kMygigHirePlanLinkBody": "Nothing can be charged later without in-app payment, so the booking is confirmed once this is paid (card, FPX or DuitNow). {cancel}",
+  "@kMygigHirePlanLinkBody": {
+    "description": "How a booking is paid.",
+    "placeholders": {
+      "cancel": {
+        "type": "String",
+        "description": "The cancel terms, a whole sentence (\"Free to cancel until …\")."
+      }
+    }
+  },
+  "kMygigHirePlanDepositLinkTitle": "Deposit {amount} by link to confirm",
+  "@kMygigHirePlanDepositLinkTitle": {
+    "description": "How a booking is paid.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "Money, e.g. RM120.00."
+      }
+    }
+  },
+  "kMygigHirePlanDepositLinkBody": "Nothing can be charged later, so the booking is confirmed once the deposit is paid (card, FPX or DuitNow). The balance {balance} is paid before day 1 starts, {how}. {cancel}",
+  "@kMygigHirePlanDepositLinkBody": {
+    "description": "How a booking is paid.",
+    "placeholders": {
+      "balance": {
+        "type": "String",
+        "description": "Money, e.g. RM120.00."
+      },
+      "how": {
+        "type": "String",
+        "description": "How the balance is paid, e.g. \"cash or by link\"."
+      },
+      "cancel": {
+        "type": "String",
+        "description": "The cancel terms, a whole sentence (\"Free to cancel until …\")."
+      }
+    }
+  },
+  "kMygigHirePlanDepositAppTitle": "Deposit {amount} ({percent}%) when they accept",
+  "@kMygigHirePlanDepositAppTitle": {
+    "description": "How a booking is paid.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "Money, e.g. RM120.00."
+      },
+      "percent": {
+        "type": "String",
+        "description": "The deposit's share, a number."
+      }
+    }
+  },
+  "kMygigHirePlanDepositAppBody": "From {payment}. The balance {balance} is charged before day 1 starts. {cancel}",
+  "@kMygigHirePlanDepositAppBody": {
+    "description": "How a booking is paid.",
+    "placeholders": {
+      "payment": {
+        "type": "String",
+        "description": "How the passenger pays, e.g. GET.wallet."
+      },
+      "balance": {
+        "type": "String",
+        "description": "Money, e.g. RM120.00."
+      },
+      "cancel": {
+        "type": "String",
+        "description": "The cancel terms, a whole sentence (\"Free to cancel until …\")."
+      }
+    }
+  },
+  "kMygigHirePlanFullLinkTitle": "{amount} in full by link to confirm",
+  "@kMygigHirePlanFullLinkTitle": {
+    "description": "How a booking is paid.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "Money, e.g. RM120.00."
+      }
+    }
+  },
+  "kMygigHirePlanFullLinkBody": "Nothing can be charged later, so the booking is confirmed once this is paid (card, FPX or DuitNow). {cancel}",
+  "@kMygigHirePlanFullLinkBody": {
+    "description": "How a booking is paid.",
+    "placeholders": {
+      "cancel": {
+        "type": "String",
+        "description": "The cancel terms, a whole sentence (\"Free to cancel until …\")."
+      }
+    }
+  },
+  "kMygigHirePlanFullAppTitle": "{amount} in full when they accept",
+  "@kMygigHirePlanFullAppTitle": {
+    "description": "How a booking is paid.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "Money, e.g. RM120.00."
+      }
+    }
+  },
+  "kMygigHirePlanFromBody": "From {payment}. {cancel}",
+  "@kMygigHirePlanFromBody": {
+    "description": "How a booking is paid.",
+    "placeholders": {
+      "payment": {
+        "type": "String",
+        "description": "How the passenger pays, e.g. GET.wallet."
+      },
+      "cancel": {
+        "type": "String",
+        "description": "The cancel terms, a whole sentence (\"Free to cancel until …\")."
+      }
+    }
+  },
+  "kMygigHireThePickup": "the pickup",
+  "@kMygigHireThePickup": {
+    "description": "Stands in for a pickup with no name."
+  },
+  "kMygigHireTheDropOff": "the drop-off",
+  "@kMygigHireTheDropOff": {
+    "description": "Stands in for a drop-off with no name."
+  },
+  "kMygigHirePassenger": "myGiG passenger",
+  "@kMygigHirePassenger": {
+    "description": "Stands in for a passenger with no name."
+  },
+  "kMygigHireTo": "To {place}",
+  "@kMygigHireTo": {
+    "description": "A myGiG ride's destination.",
+    "placeholders": {
+      "place": {
+        "type": "String",
+        "description": "The drop-off's name."
+      }
+    }
+  },
+  "kMygigHireWhatPeriodic": "{hire} · {weekdays}, {hours} h a day",
+  "@kMygigHireWhatPeriodic": {
+    "description": "What a weekly or monthly myGiG hire is.",
+    "placeholders": {
+      "hire": {
+        "type": "String",
+        "description": "The hire's title, e.g. \"Weekly hire\"."
+      },
+      "weekdays": {
+        "type": "String",
+        "description": "The weekdays, e.g. \"Mon to Fri\"."
+      },
+      "hours": {
+        "type": "String",
+        "description": "Hours a day."
+      }
+    }
+  },
+  "kMygigHirePayInvoice": "Monthly invoice",
+  "@kMygigHirePayInvoice": {
+    "description": "How a booking is paid: on the business's monthly invoice."
+  },
+  "kMygigHirePayWaitingLink": "Waiting for {amount} by link",
+  "@kMygigHirePayWaitingLink": {
+    "description": "What is paid of a booking.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "Money, e.g. RM120.00."
+      }
+    }
+  },
+  "kMygigHirePayPaid": "{amount} paid",
+  "@kMygigHirePayPaid": {
+    "description": "What is paid of a booking.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "Money, e.g. RM120.00."
+      }
+    }
+  },
+  "kMygigHirePayPaidDue": "{paid} paid, {due} before day 1",
+  "@kMygigHirePayPaidDue": {
+    "description": "What is paid of a booking.",
+    "placeholders": {
+      "paid": {
+        "type": "String",
+        "description": "Money paid."
+      },
+      "due": {
+        "type": "String",
+        "description": "Money still due."
+      }
+    }
+  },
+  "kMygigHirePayAtStart": "Charged when the ride starts",
+  "kMygigHirePayBeforeStart": "Pays {amount} before it starts",
+  "@kMygigHirePayBeforeStart": {
+    "description": "What is paid of a booking.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "Money, e.g. RM120.00."
+      }
+    }
+  },
+  "kMygigHireFreeCancelUntil": "Free to cancel until {when}",
+  "@kMygigHireFreeCancelUntil": {
+    "description": "A booking's cancel terms.",
+    "placeholders": {
+      "when": {
+        "type": "String",
+        "description": "A day and time, e.g. \"Sun 1 Nov, 8:00 am\"."
+      }
+    }
+  },
+  "kMygigHireCancelKeeps": "Cancelling now keeps {amount} for the driver",
+  "@kMygigHireCancelKeeps": {
+    "description": "A booking's cancel terms.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "Money, e.g. RM120.00."
+      }
+    }
+  },
+  "kMygigHireCancelFee": "Cancelling now costs a {amount} cancellation fee",
+  "@kMygigHireCancelFee": {
+    "description": "A booking's cancel terms.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "Money, e.g. RM120.00."
+      }
+    }
+  },
+  "kMygigHireCancelFree": "Cancelling now is free",
+  "kMygigHireStatusAwaitingPayment": "Waiting for payment",
+  "@kMygigHireStatusAwaitingPayment": {
+    "description": "A myGiG booking's status."
+  },
+  "kMygigHireStatusBooked": "Booked",
+  "@kMygigHireStatusBooked": {
+    "description": "A myGiG booking's status."
+  },
+  "kMygigHireStatusInProgress": "Going",
+  "@kMygigHireStatusInProgress": {
+    "description": "A myGiG booking's status."
+  },
+  "kMygigHireStatusCompleted": "Done",
+  "@kMygigHireStatusCompleted": {
+    "description": "A myGiG booking's status."
+  },
+  "kMygigHireStatusCancelled": "Cancelled",
+  "@kMygigHireStatusCancelled": {
+    "description": "A myGiG booking's status."
+  },
+  "kMygigHireStatusExpired": "Ended",
+  "@kMygigHireStatusExpired": {
+    "description": "A myGiG booking's status."
+  },
+  "kMygigHireUsedHours": "{hours} h",
+  "@kMygigHireUsedHours": {
+    "description": "Time used on a hire day, e.g. \"3 h\".",
+    "placeholders": {
+      "hours": {
+        "type": "String",
+        "description": "Whole hours."
+      }
+    }
+  },
+  "kMygigHireUsedHoursMin": "{hours} h {minutes} min",
+  "@kMygigHireUsedHoursMin": {
+    "description": "Time used on a hire day, e.g. \"3 h 20 min\".",
+    "placeholders": {
+      "hours": {
+        "type": "String",
+        "description": "Whole hours."
+      },
+      "minutes": {
+        "type": "String",
+        "description": "Minutes."
+      }
+    }
+  },
+  "kMygigHireBookedPaidLink": "It is confirmed once they pay {amount} by link (sent to their phone).",
+  "@kMygigHireBookedPaidLink": {
+    "description": "Part of the driver's popup once a booking is accepted.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "Money, e.g. RM120.00."
+      }
+    }
+  },
+  "kMygigHireBookedPaidDeposit": "{amount} paid now as the deposit.",
+  "@kMygigHireBookedPaidDeposit": {
+    "description": "Part of the driver's popup once a booking is accepted.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "Money, e.g. RM120.00."
+      }
+    }
+  },
+  "kMygigHireBookedPaidFull": "{amount} paid now.",
+  "@kMygigHireBookedPaidFull": {
+    "description": "Part of the driver's popup once a booking is accepted.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "Money, e.g. RM120.00."
+      }
+    }
+  },
+  "kMygigHireBookedPaidBusiness": "On the business account’s monthly invoice.",
+  "kMygigHireBookedPaidStart": "Charged in the app when you start.",
+  "kMygigHireBookedPaidRide": "Paid as a myGiG ride.",
+  "kMygigHireBookedText": "{name} · {booking}, {total}. {paid} It is in your Scheduled myGiG, and you both get a reminder before.",
+  "@kMygigHireBookedText": {
+    "description": "The driver's popup once the passenger accepted a booking.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "description": "The passenger's name."
+      },
+      "booking": {
+        "type": "String",
+        "description": "What is booked, e.g. \"Weekly hire\"."
+      },
+      "total": {
+        "type": "String",
+        "description": "The total, e.g. RM1900.00."
+      },
+      "paid": {
+        "type": "String",
+        "description": "A sentence on what is paid, e.g. \"RM1900.00 paid now.\""
+      }
+    }
+  },
+  "kMygigHireBookedTextFrom": "{name} · {booking} from {when}, {total}. {paid} It is in your Scheduled myGiG, and you both get a reminder before.",
+  "@kMygigHireBookedTextFrom": {
+    "description": "The driver's popup once the passenger accepted a booking.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "description": "The passenger's name."
+      },
+      "booking": {
+        "type": "String",
+        "description": "What is booked, e.g. \"Weekly hire\"."
+      },
+      "when": {
+        "type": "String",
+        "description": "A day and time, e.g. \"Mon 2 Nov, 8:00 am\"."
+      },
+      "total": {
+        "type": "String",
+        "description": "The total, e.g. RM1900.00."
+      },
+      "paid": {
+        "type": "String",
+        "description": "A sentence on what is paid, e.g. \"RM1900.00 paid now.\""
+      }
+    }
+  },
+  "kPartnerRegistrationVehicleService": "Vehicle service",
+  "@kPartnerRegistrationVehicleService": {
+    "description": "Under a Partner Service type's name: it needs a vehicle."
+  },
+  "kPartnerRegistrationVehicleAge": "Vehicle up to {years} years old",
+  "@kPartnerRegistrationVehicleAge": {
+    "description": "Under a Partner Service type's name.",
+    "placeholders": {
+      "years": {
+        "type": "String",
+        "description": "The age limit in years."
+      }
+    }
+  },
+  "kPartnerRegistrationNoDocs": "No service documents set up yet",
+  "kPartnerRegistrationNeeds": "Needs: {documents}",
+  "@kPartnerRegistrationNeeds": {
+    "description": "Under a Partner Service type's name.",
+    "placeholders": {
+      "documents": {
+        "type": "String",
+        "description": "The documents' names, comma-separated."
+      }
+    }
+  },
+  "kPartnerRegistrationLeadPassport": "You are registering with a passport.",
+  "kPartnerRegistrationLeadPr": "You are registering as a permanent resident.",
+  "kPartnerRegistrationLeadNotCitizen": "Your ID shows you are not a citizen.",
+  "kPartnerRegistrationEnterIdNumber": "Enter your ID number.",
+  "kPartnerRegistrationEnterName": "Enter your full name as it is on your ID.",
+  "kPartnerRegistrationEnterDob": "Enter your date of birth.",
+  "kPartnerRegistrationEnterAddress": "Enter your address as it is on your ID.",
+  "kPartnerRegistrationDobMismatch": "For a {idType}, the date of birth must match the first six digits of the number.",
+  "@kPartnerRegistrationDobMismatch": {
+    "description": "ID details check.",
+    "placeholders": {
+      "idType": {
+        "type": "String",
+        "description": "The ID's kind, e.g. MyKad."
+      }
+    }
+  },
+  "kPartnerRegistrationYouOrCompany": "you or your company",
+  "@kPartnerRegistrationYouOrCompany": {
+    "description": "Fills {you} in \"The owner on the grant doesn't match {you}\"."
+  },
+  "kPartnerRegistrationYourId": "your ID",
+  "@kPartnerRegistrationYourId": {
+    "description": "Fills {you} in \"The owner on the grant doesn't match {you}\"."
+  },
+  "kPartnerRegistrationOwnerNameIdDiffer": "The owner's name and ID number on the grant don't match {you}",
+  "@kPartnerRegistrationOwnerNameIdDiffer": {
+    "description": "Vehicle grant check.",
+    "placeholders": {
+      "you": {
+        "type": "String",
+        "description": "\"you or your company\" or \"your ID\"."
+      }
+    }
+  },
+  "kPartnerRegistrationOwnerIdDiffers": "The owner's ID number on the grant doesn't match {you}",
+  "@kPartnerRegistrationOwnerIdDiffers": {
+    "description": "Vehicle grant check.",
+    "placeholders": {
+      "you": {
+        "type": "String",
+        "description": "\"you or your company\" or \"your ID\"."
+      }
+    }
+  },
+  "kPartnerRegistrationOwnerDiffers": "The owner on the grant doesn't match {you}",
+  "@kPartnerRegistrationOwnerDiffers": {
+    "description": "Vehicle grant check.",
+    "placeholders": {
+      "you": {
+        "type": "String",
+        "description": "\"you or your company\" or \"your ID\"."
+      }
+    }
+  },
+  "kPartnerRegistrationOwnerConsent": "{problem}. After saving, add the owner's consent (authorisation) letter to drive this vehicle.",
+  "@kPartnerRegistrationOwnerConsent": {
+    "description": "Vehicle grant check.",
+    "placeholders": {
+      "problem": {
+        "type": "String",
+        "description": "What differs, e.g. \"The owner on the grant doesn't match your ID\"."
+      }
+    }
+  },
+  "kPartnerRegistrationNameIdMatch": "Name and ID number match your ID",
+  "kPartnerRegistrationNameIdDiffer": "The name and ID number on the permit don't match your ID",
+  "kPartnerRegistrationNameDiffers": "The name on the permit doesn't match your ID",
+  "kPartnerRegistrationIdDiffers": "The ID number on the permit doesn't match your ID",
+  "kPartnerRegistrationOperatorMatches": "Operator matches your company",
+  "kPartnerRegistrationOperatorMatchesSsm": "Operator matches your company (SSM {ssm})",
+  "@kPartnerRegistrationOperatorMatchesSsm": {
+    "description": "Driver permit check.",
+    "placeholders": {
+      "ssm": {
+        "type": "String",
+        "description": "The company's SSM registration number."
+      }
+    }
+  },
+  "kPartnerRegistrationOperatorNotYours": "The operator on the permit isn't your company",
+  "kPartnerRegistrationOperatorNotYoursSsm": "The operator on the permit isn't your company (SSM {ssm})",
+  "@kPartnerRegistrationOperatorNotYoursSsm": {
+    "description": "Driver permit check.",
+    "placeholders": {
+      "ssm": {
+        "type": "String",
+        "description": "The company's SSM registration number."
+      }
+    }
+  },
+  "kPartnerRegistrationPlateLater": "Plate {plate} is checked against the vehicle you register next",
+  "@kPartnerRegistrationPlateLater": {
+    "description": "Driver permit check.",
+    "placeholders": {
+      "plate": {
+        "type": "String",
+        "description": "A vehicle plate, e.g. WXY 1234."
+      }
+    }
+  },
+  "kPartnerRegistrationPlateMatches": "Plate matches your vehicle",
+  "kPartnerRegistrationPlateDiffers": "The plate on the permit ({plate}) isn't your vehicle's ({vehicle})",
+  "@kPartnerRegistrationPlateDiffers": {
+    "description": "Driver permit check.",
+    "placeholders": {
+      "plate": {
+        "type": "String",
+        "description": "A vehicle plate, e.g. WXY 1234."
+      },
+      "vehicle": {
+        "type": "String",
+        "description": "The driver's vehicle plate."
+      }
+    }
+  },
+  "kPartnerRegistrationFirstDriver": "You are the 1st driver for {plate}.",
+  "@kPartnerRegistrationFirstDriver": {
+    "description": "Driver permit check.",
+    "placeholders": {
+      "plate": {
+        "type": "String",
+        "description": "A vehicle plate, e.g. WXY 1234."
+      }
+    }
+  },
+  "kPartnerRegistrationNthDriver": "You are the {position} for {plate}. The taxi is shared, not handed over.",
+  "@kPartnerRegistrationNthDriver": {
+    "description": "Driver permit check.",
+    "placeholders": {
+      "position": {
+        "type": "String",
+        "description": "The driver's place, e.g. \"2nd driver\"."
+      },
+      "plate": {
+        "type": "String",
+        "description": "A vehicle plate, e.g. WXY 1234."
+      }
+    }
+  },
+  "kPartnerRegistrationEnterValidUntil": "Enter the date the permit is valid until.",
+  "kPartnerRegistrationPermitExpired": "This permit has expired. Renew it, then upload the new one: an expired permit can't be submitted.",
+  "kPartnerRegistrationValidDaysSoonOne": "Valid for {days} more day. Renew it soon: we remind you before it ends.",
+  "@kPartnerRegistrationValidDaysSoonOne": {
+    "description": "Driver permit check.",
+    "placeholders": {
+      "days": {
+        "type": "String",
+        "description": "Days left (1)."
+      }
+    }
+  },
+  "kPartnerRegistrationValidDaysSoonMany": "Valid for {days} more days. Renew it soon: we remind you before it ends.",
+  "@kPartnerRegistrationValidDaysSoonMany": {
+    "description": "Driver permit check.",
+    "placeholders": {
+      "days": {
+        "type": "String",
+        "description": "Days left."
+      }
+    }
+  },
+  "kPartnerRegistrationValidMonthsOne": "Valid for {months} more month. We remind you {remind} days before it ends.",
+  "@kPartnerRegistrationValidMonthsOne": {
+    "description": "Driver permit check.",
+    "placeholders": {
+      "months": {
+        "type": "String",
+        "description": "Months left (1)."
+      },
+      "remind": {
+        "type": "String",
+        "description": "Days before the end that the driver is reminded (30)."
+      }
+    }
+  },
+  "kPartnerRegistrationValidMonthsMany": "Valid for {months} more months. We remind you {remind} days before it ends.",
+  "@kPartnerRegistrationValidMonthsMany": {
+    "description": "Driver permit check.",
+    "placeholders": {
+      "months": {
+        "type": "String",
+        "description": "Months left."
+      },
+      "remind": {
+        "type": "String",
+        "description": "Days before the end that the driver is reminded (30)."
+      }
+    }
+  },
+  "kPartnerRegistrationValidDays": "Valid for {days} more days. We remind you {remind} days before it ends.",
+  "@kPartnerRegistrationValidDays": {
+    "description": "Driver permit check.",
+    "placeholders": {
+      "days": {
+        "type": "String",
+        "description": "Days left."
+      },
+      "remind": {
+        "type": "String",
+        "description": "Days before the end that the driver is reminded (30)."
+      }
+    }
+  },
+  "kPartnerRegistrationNoAgeLimit": "{service}: no age limit.",
+  "@kPartnerRegistrationNoAgeLimit": {
+    "description": "A vehicle service's age line.",
+    "placeholders": {
+      "service": {
+        "type": "String",
+        "description": "A Partner Service type, e.g. eHailing."
+      }
+    }
+  },
+  "kPartnerRegistrationLimitYears": "limit {years} years",
+  "@kPartnerRegistrationLimitYears": {
+    "description": "Fills {limit} in a vehicle service's age line.",
+    "placeholders": {
+      "years": {
+        "type": "String",
+        "description": "The age limit in years."
+      }
+    }
+  },
+  "kPartnerRegistrationLimitCovered": "this vehicle is registered for {type}, so its limit of {years} years applies",
+  "@kPartnerRegistrationLimitCovered": {
+    "description": "Fills {limit} in a vehicle service's age line.",
+    "placeholders": {
+      "type": {
+        "type": "String",
+        "description": "Another Partner Service type, e.g. Teksi."
+      },
+      "years": {
+        "type": "String",
+        "description": "The age limit in years."
+      }
+    }
+  },
+  "kPartnerRegistrationAgePaused": "{service}: {limit}. Not active until you add a newer vehicle.",
+  "@kPartnerRegistrationAgePaused": {
+    "description": "A vehicle service's age line.",
+    "placeholders": {
+      "service": {
+        "type": "String",
+        "description": "A Partner Service type, e.g. eHailing."
+      },
+      "limit": {
+        "type": "String",
+        "description": "The limit, e.g. \"limit 15 years\"."
+      }
+    }
+  },
+  "kPartnerRegistrationAge": "{service}: {limit}.",
+  "@kPartnerRegistrationAge": {
+    "description": "A vehicle service's age line.",
+    "placeholders": {
+      "service": {
+        "type": "String",
+        "description": "A Partner Service type, e.g. eHailing."
+      },
+      "limit": {
+        "type": "String",
+        "description": "The limit, e.g. \"limit 15 years\"."
+      }
+    }
+  },
+  "kPartnerRegistrationAgeUntil": "{service}: {limit}. Active until {month}.",
+  "@kPartnerRegistrationAgeUntil": {
+    "description": "A vehicle service's age line.",
+    "placeholders": {
+      "service": {
+        "type": "String",
+        "description": "A Partner Service type, e.g. eHailing."
+      },
+      "limit": {
+        "type": "String",
+        "description": "The limit, e.g. \"limit 15 years\"."
+      },
+      "month": {
+        "type": "String",
+        "description": "Month and year, e.g. 03/2036."
+      }
+    }
+  },
+  "kPartnerRegistrationNoPermit": "{service}: no vehicle permit needed here.",
+  "@kPartnerRegistrationNoPermit": {
+    "description": "A vehicle service's permit line.",
+    "placeholders": {
+      "service": {
+        "type": "String",
+        "description": "A Partner Service type, e.g. eHailing."
+      }
+    }
+  },
+  "kPartnerRegistrationAVehiclePermit": "a vehicle permit",
+  "@kPartnerRegistrationAVehiclePermit": {
+    "description": "Fills {permit} when the permit has no name."
+  },
+  "kPartnerRegistrationNeedsPermit": "{service}: needs {permit}. GET.ride applies and uploads it for this vehicle after approval. {service} turns on once it is uploaded.",
+  "@kPartnerRegistrationNeedsPermit": {
+    "description": "A vehicle service's permit line.",
+    "placeholders": {
+      "service": {
+        "type": "String",
+        "description": "A Partner Service type, e.g. eHailing."
+      },
+      "permit": {
+        "type": "String",
+        "description": "The permit's name, e.g. EVP, or \"a vehicle permit\"."
+      }
+    }
+  },
+  "kPartnerRegistrationNeedsPermitBy": "{service}: needs {permit} ({issuer}). GET.ride applies and uploads it for this vehicle after approval. {service} turns on once it is uploaded.",
+  "@kPartnerRegistrationNeedsPermitBy": {
+    "description": "A vehicle service's permit line.",
+    "placeholders": {
+      "service": {
+        "type": "String",
+        "description": "A Partner Service type, e.g. eHailing."
+      },
+      "permit": {
+        "type": "String",
+        "description": "The permit's name, e.g. EVP, or \"a vehicle permit\"."
+      },
+      "issuer": {
+        "type": "String",
+        "description": "Who issues the permit, e.g. APAD."
+      }
+    }
+  },
+  "kPartnerStatementMonthJan": "Jan",
+  "@kPartnerStatementMonthJan": {
+    "description": "Short month name."
+  },
+  "kPartnerStatementMonthFeb": "Feb",
+  "@kPartnerStatementMonthFeb": {
+    "description": "Short month name."
+  },
+  "kPartnerStatementMonthMar": "Mar",
+  "@kPartnerStatementMonthMar": {
+    "description": "Short month name."
+  },
+  "kPartnerStatementMonthApr": "Apr",
+  "@kPartnerStatementMonthApr": {
+    "description": "Short month name."
+  },
+  "kPartnerStatementMonthMay": "May",
+  "@kPartnerStatementMonthMay": {
+    "description": "Short month name."
+  },
+  "kPartnerStatementMonthJun": "Jun",
+  "@kPartnerStatementMonthJun": {
+    "description": "Short month name."
+  },
+  "kPartnerStatementMonthJul": "Jul",
+  "@kPartnerStatementMonthJul": {
+    "description": "Short month name."
+  },
+  "kPartnerStatementMonthAug": "Aug",
+  "@kPartnerStatementMonthAug": {
+    "description": "Short month name."
+  },
+  "kPartnerStatementMonthSep": "Sep",
+  "@kPartnerStatementMonthSep": {
+    "description": "Short month name."
+  },
+  "kPartnerStatementMonthOct": "Oct",
+  "@kPartnerStatementMonthOct": {
+    "description": "Short month name."
+  },
+  "kPartnerStatementMonthNov": "Nov",
+  "@kPartnerStatementMonthNov": {
+    "description": "Short month name."
+  },
+  "kPartnerStatementMonthDec": "Dec",
+  "@kPartnerStatementMonthDec": {
+    "description": "Short month name."
+  },
+  "kPartnerStatementMonthYear": "{month} {year}",
+  "@kPartnerStatementMonthYear": {
+    "description": "A monthly statement's period, e.g. \"Sep 2026\".",
+    "placeholders": {
+      "month": {
+        "type": "String",
+        "description": "Short month name."
+      },
+      "year": {
+        "type": "String",
+        "description": "The year."
+      }
+    }
+  },
+  "kPartnerStatementWeekSameMonth": "{startDay} – {endDay} {month} {year}",
+  "@kPartnerStatementWeekSameMonth": {
+    "description": "A weekly statement's period, e.g. \"7 – 13 Sep 2026\".",
+    "placeholders": {
+      "startDay": {
+        "type": "String",
+        "description": "First day of the month."
+      },
+      "endDay": {
+        "type": "String",
+        "description": "Last day."
+      },
+      "month": {
+        "type": "String",
+        "description": "Short month name."
+      },
+      "year": {
+        "type": "String",
+        "description": "The year."
+      }
+    }
+  },
+  "kPartnerStatementWeekTwoMonths": "{startDay} {startMonth} – {endDay} {endMonth} {year}",
+  "@kPartnerStatementWeekTwoMonths": {
+    "description": "A weekly statement's period across two months, e.g. \"28 Sep – 4 Oct 2026\".",
+    "placeholders": {
+      "startDay": {
+        "type": "String",
+        "description": "First day."
+      },
+      "startMonth": {
+        "type": "String",
+        "description": "Its short month name."
+      },
+      "endDay": {
+        "type": "String",
+        "description": "Last day."
+      },
+      "endMonth": {
+        "type": "String",
+        "description": "Its short month name."
+      },
+      "year": {
+        "type": "String",
+        "description": "The year."
+      }
+    }
+  },
+  "kPartnerStatementTooMany": "You've downloaded a lot of statements this hour. Try again later.",
+  "kPartnerStatementApprovedOnly": "Statements are for approved drivers.",
+  "kPartnerStatementCantGet": "Couldn't get the statement. Check your connection and try again.",
+  "kPartnerStatementAccountNumber": "Enter the 6 to 20 digit account number.",
+  "kRideConfirmDurationMin": "~{minutes} min",
+  "@kRideConfirmDurationMin": {
+    "description": "The trip time, e.g. \"~25 min\".",
+    "placeholders": {
+      "minutes": {
+        "type": "String",
+        "description": "Minutes."
+      }
+    }
+  },
+  "kRideConfirmDurationHour": "~{hours} hr",
+  "@kRideConfirmDurationHour": {
+    "description": "The trip time, one hour.",
+    "placeholders": {
+      "hours": {
+        "type": "String",
+        "description": "Hours (1)."
+      }
+    }
+  },
+  "kRideConfirmDurationHours": "~{hours} hrs",
+  "@kRideConfirmDurationHours": {
+    "description": "The trip time, several hours.",
+    "placeholders": {
+      "hours": {
+        "type": "String",
+        "description": "Hours."
+      }
+    }
+  },
+  "kRideConfirmDurationHourMin": "~{hours} hr, {minutes} min",
+  "@kRideConfirmDurationHourMin": {
+    "description": "The trip time, e.g. \"~1 hr, 5 min\".",
+    "placeholders": {
+      "hours": {
+        "type": "String",
+        "description": "Hours (1)."
+      },
+      "minutes": {
+        "type": "String",
+        "description": "Minutes."
+      }
+    }
+  },
+  "kRideConfirmDurationHoursMin": "~{hours} hrs, {minutes} min",
+  "@kRideConfirmDurationHoursMin": {
+    "description": "The trip time, e.g. \"~2 hrs, 5 min\".",
+    "placeholders": {
+      "hours": {
+        "type": "String",
+        "description": "Hours."
+      },
+      "minutes": {
+        "type": "String",
+        "description": "Minutes."
+      }
+    }
+  },
+  "kRidePetsPickOne": "Pick at least one pet type.",
+  "kRidePetsSizeOne": "{count} size",
+  "@kRidePetsSizeOne": {
+    "description": "Fills the list in \"Still needed: {items}.\": one pet size missing.",
+    "placeholders": {
+      "count": {
+        "type": "String",
+        "description": "The number (1)."
+      }
+    }
+  },
+  "kRidePetsSizeMany": "{count} sizes",
+  "@kRidePetsSizeMany": {
+    "description": "Fills the list in \"Still needed: {items}.\": pet sizes missing.",
+    "placeholders": {
+      "count": {
+        "type": "String",
+        "description": "The number."
+      }
+    }
+  },
+  "kRidePetsPhotoOne": "{count} photo",
+  "@kRidePetsPhotoOne": {
+    "description": "Fills the list in \"Still needed: {items}.\": one pet photo missing.",
+    "placeholders": {
+      "count": {
+        "type": "String",
+        "description": "The number (1)."
+      }
+    }
+  },
+  "kRidePetsPhotoMany": "{count} photos",
+  "@kRidePetsPhotoMany": {
+    "description": "Fills the list in \"Still needed: {items}.\": pet photos missing.",
+    "placeholders": {
+      "count": {
+        "type": "String",
+        "description": "The number."
+      }
+    }
+  },
+  "kRidePetsAnd": "{first} and {second}",
+  "@kRidePetsAnd": {
+    "description": "Two things missing, e.g. \"1 size and 2 photos\".",
+    "placeholders": {
+      "first": {
+        "type": "String",
+        "description": "The first, e.g. \"1 size\"."
+      },
+      "second": {
+        "type": "String",
+        "description": "The second, e.g. \"2 photos\"."
+      }
+    }
+  },
+  "kRidePetsStillNeeded": "Still needed: {items}.",
+  "@kRidePetsStillNeeded": {
+    "description": "Hint beside Done on the pets sheet.",
+    "placeholders": {
+      "items": {
+        "type": "String",
+        "description": "What is missing, e.g. \"1 size and 2 photos\"."
+      }
+    }
+  },
+  "kRiderLiveMapBusyTitle": "Busy areas",
+  "@kRiderLiveMapBusyTitle": {
+    "description": "A map overlay the rider can turn on."
+  },
+  "kRiderLiveMapBusyHint": "Where bookings are high now",
+  "kRiderLiveMapPeopleTitle": "My people",
+  "@kRiderLiveMapPeopleTitle": {
+    "description": "A map overlay the rider can turn on: their Family members."
+  },
+  "kRiderLiveMapPeopleHint": "Family members on a trip",
+  "kRiderLiveMapTeamTitle": "Team",
+  "@kRiderLiveMapTeamTitle": {
+    "description": "A map overlay the rider can turn on: their company's staff."
+  },
+  "kRiderLiveMapTeamHint": "Staff on company trips",
+  "kRiderLiveMapLevelALittle": "A little busy",
+  "@kRiderLiveMapLevelALittle": {
+    "description": "How busy an area of the map is."
+  },
+  "kRiderLiveMapLevelBusy": "Busy",
+  "@kRiderLiveMapLevelBusy": {
+    "description": "How busy an area of the map is."
+  },
+  "kRiderLiveMapLevelQuite": "Quite busy",
+  "@kRiderLiveMapLevelQuite": {
+    "description": "How busy an area of the map is."
+  },
+  "kRiderLiveMapLevelVery": "Very busy",
+  "@kRiderLiveMapLevelVery": {
+    "description": "How busy an area of the map is."
+  },
+  "kRiderLiveMapLevelExtremely": "Extremely busy",
+  "@kRiderLiveMapLevelExtremely": {
+    "description": "How busy an area of the map is."
+  },
+  "kRiderLiveMapQuieter": "Quieter {distance} {direction}",
+  "@kRiderLiveMapQuieter": {
+    "description": "A quieter place near a busy area.",
+    "placeholders": {
+      "distance": {
+        "type": "String",
+        "description": "A distance, e.g. \"600 m\" or \"1.2 km\"."
+      },
+      "direction": {
+        "type": "String",
+        "description": "A direction from the server, e.g. north."
+      }
+    }
+  },
+  "kRiderLiveMapQuieterFare": "Quieter {distance} {direction}: about {factor}",
+  "@kRiderLiveMapQuieterFare": {
+    "description": "A quieter place near a busy area, with its fare.",
+    "placeholders": {
+      "distance": {
+        "type": "String",
+        "description": "A distance, e.g. \"600 m\" or \"1.2 km\"."
+      },
+      "direction": {
+        "type": "String",
+        "description": "A direction from the server, e.g. north."
+      },
+      "factor": {
+        "type": "String",
+        "description": "Fare times usual, e.g. 1.1x."
+      }
+    }
+  },
+  "kRiderLiveMapThisArea": "This area",
+  "@kRiderLiveMapThisArea": {
+    "description": "Title of a busy area's sheet with no name."
+  },
+  "kRiderLiveMapAreaName": "{area} area",
+  "@kRiderLiveMapAreaName": {
+    "description": "Title of a busy area's sheet, e.g. \"Mid Valley area\".",
+    "placeholders": {
+      "area": {
+        "type": "String",
+        "description": "The area's name."
+      }
+    }
+  },
+  "kRiderLiveMapUsualFares": "Usual fares",
+  "kRiderLiveMapFareTimes": "about {factor} usual",
+  "@kRiderLiveMapFareTimes": {
+    "description": "A busy area's fares, e.g. \"about 1.4x usual\".",
+    "placeholders": {
+      "factor": {
+        "type": "String",
+        "description": "Fare times usual, e.g. 1.4x."
+      }
+    }
+  },
+  "kRiderLiveMapAboutMin": "about {minutes} min",
+  "@kRiderLiveMapAboutMin": {
+    "description": "A busy area's pickup wait.",
+    "placeholders": {
+      "minutes": {
+        "type": "String",
+        "description": "Minutes."
+      }
+    }
+  },
+  "kRiderLiveMapGettingBusier": "Getting busier",
+  "kRiderLiveMapGettingQuieter": "Getting quieter",
+  "kRiderLiveMapAboutSame": "About the same",
+  "@kRiderLiveMapAboutSame": {
+    "description": "A busy area over the next hour."
+  },
+  "kRiderLiveMapUpdatedNow": "updated just now",
+  "@kRiderLiveMapUpdatedNow": {
+    "description": "Under the live map, lower case."
+  },
+  "kRiderLiveMapUpdatedSeconds": "updated {seconds} s ago",
+  "@kRiderLiveMapUpdatedSeconds": {
+    "description": "Under the live map, lower case.",
+    "placeholders": {
+      "seconds": {
+        "type": "String",
+        "description": "Seconds."
+      }
+    }
+  },
+  "kRiderLiveMapUpdatedMinutes": "updated {minutes} min ago",
+  "@kRiderLiveMapUpdatedMinutes": {
+    "description": "Under the live map, lower case.",
+    "placeholders": {
+      "minutes": {
+        "type": "String",
+        "description": "Minutes."
+      }
+    }
+  },
+  "kRiderLiveMapOnARide": "{name} · on a ride",
+  "@kRiderLiveMapOnARide": {
+    "description": "Label over a person's dot on the map.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "description": "A Family member's or colleague's name."
+      }
+    }
+  },
+  "kRiderLiveMapOnATrip": "{name} · on a trip",
+  "@kRiderLiveMapOnATrip": {
+    "description": "Label over a colleague's dot on the map.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "description": "A Family member's or colleague's name."
+      }
+    }
+  },
+  "kRiderLiveMapToPlace": "{name} · to {place}",
+  "@kRiderLiveMapToPlace": {
+    "description": "Label over a colleague's dot on the map.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "description": "A Family member's or colleague's name."
+      },
+      "place": {
+        "type": "String",
+        "description": "Where they are going."
+      }
+    }
+  },
+  "kRiderLiveMapDriverComing": "{name} · driver coming",
+  "@kRiderLiveMapDriverComing": {
+    "description": "Label over a person's dot on the map.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "description": "A Family member's or colleague's name."
+      }
+    }
+  },
+  "kRiderLiveMapWaiting": "{name} · waiting",
+  "@kRiderLiveMapWaiting": {
+    "description": "Label over a person's dot on the map.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "description": "A Family member's or colleague's name."
+      }
+    }
+  },
+  "kRiderLiveMapArrived": "{name} · arrived",
+  "@kRiderLiveMapArrived": {
+    "description": "Label over a person's dot on the map.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "description": "A Family member's or colleague's name."
+      }
+    }
+  },
+  "kRiderLiveMapTripOnARide": "On a ride",
+  "kRiderLiveMapTripRideTo": "Ride to {place}",
+  "@kRiderLiveMapTripRideTo": {
+    "description": "A person's trip on the map.",
+    "placeholders": {
+      "place": {
+        "type": "String",
+        "description": "Where they are going."
+      }
+    }
+  },
+  "kRiderLiveMapTripDriverOnWay": "Driver on the way",
+  "kRiderLiveMapTripLooking": "Looking for a driver",
+  "kRiderLiveMapTripArrived": "Arrived",
+  "kRiderLiveMapTripArrivedAt": "Arrived at {place}",
+  "@kRiderLiveMapTripArrivedAt": {
+    "description": "A person's trip on the map.",
+    "placeholders": {
+      "place": {
+        "type": "String",
+        "description": "Where they arrived."
+      }
+    }
+  },
+  "kRiderLiveMapTripLastSeen": "Last seen here",
+  "kRiderLiveMapTripOnMap": "On the map",
+  "kRiderLiveMapPickupIn": "Pickup in {minutes} min",
+  "@kRiderLiveMapPickupIn": {
+    "description": "A person's trip on the map.",
+    "placeholders": {
+      "minutes": {
+        "type": "String",
+        "description": "Minutes."
+      }
+    }
+  },
+  "kRiderLiveMapEta": "ETA {minutes} min",
+  "@kRiderLiveMapEta": {
+    "description": "A person's trip on the map.",
+    "placeholders": {
+      "minutes": {
+        "type": "String",
+        "description": "Minutes."
+      }
+    }
+  },
+  "kRiderLiveMapYourCompany": "your company",
+  "@kRiderLiveMapYourCompany": {
+    "description": "Fills {company} when the company has no name."
+  },
+  "kRiderLiveMapPaidByHidden": "Paid by {company}. Nobody at {company} sees it on a map.",
+  "@kRiderLiveMapPaidByHidden": {
+    "description": "The member's own company trip.",
+    "placeholders": {
+      "company": {
+        "type": "String",
+        "description": "The company's name, or \"your company\"."
+      }
+    }
+  },
+  "kRiderLiveMapEveryoneSees": "Everyone at {company} can see this trip on their map until drop-off.",
+  "@kRiderLiveMapEveryoneSees": {
+    "description": "The member's own company trip.",
+    "placeholders": {
+      "company": {
+        "type": "String",
+        "description": "The company's name, or \"your company\"."
+      }
+    }
+  },
+  "kRiderLiveMapAdminsSee": "Travel admins at {company} can see this trip on their map until drop-off.",
+  "@kRiderLiveMapAdminsSee": {
+    "description": "The member's own company trip.",
+    "placeholders": {
+      "company": {
+        "type": "String",
+        "description": "The company's name, or \"your company\"."
+      }
+    }
+  },
+  "kStoreReviewRefusal": "This is the store review demo account. It runs on simulated riders, drivers and trips only, so this real action is switched off.",
+  "kStoreReviewNewsOffers": "Send me news and offers",
+  "@kStoreReviewNewsOffers": {
+    "description": "Tick box on the permissions notice."
+  },
+  "kStoreReviewPermLocationTitle": "Location while using the app",
+  "kStoreReviewPermLocationWhy": "GET.ride uses your location while the app is open on your screen.\n\nWhat it is used for:\n• Setting your pickup point for you, so you do not have to type it.\n• Showing the cars near you and how long they will take to reach you.\n• Showing the prices and services where you are (some places, such as airports, have their own fees and pickup points).\n• Showing your driver where to pick you up, and where you are during the trip.\n• Sharing your trip with family or friends when you choose to.\n• Safety: SOS alerts our safety team with your exact position, and you can choose to text it to your emergency contacts.\n• While the app is open, a check-in every few minutes, so our support team can see you on its live map and announcements for your area reach you if you turned on News and offers.\n\nWho can see it: your driver or passenger, only during your trip; people you share your trip with; Family members you share with; and the GET.ride support and safety team. It is never sold.\n\nWhen it stops: when GET.ride is no longer on your screen, unless a trip is under way, you are online as a driver or Meter Digital is running (see Location all the time).\n\nYour choice: if you say no, you can still book by typing your pickup address.",
+  "kStoreReviewPermLocationBackgroundTitle": "Location all the time",
+  "kStoreReviewPermCameraTitle": "Camera",
+  "kStoreReviewPermCameraWhy": "The camera opens only when you tap a camera or scan button.\n\nWhat it is used for:\n• Photos of your documents, such as your ID, driving licence, vehicle grant and permits (drivers).\n• The live selfie check that confirms it is really you.\n• Photos of a parcel at pickup and delivery, a pet, or something left in a car.\n• Photos you send in chat.\n• Scanning QR codes, such as wallet payments, a driver's code and referral codes.\n\nWho can see the photos: documents and selfies: the GET.ride review team only, in private storage. Chat photos: the person you are chatting with, and our support team if you report a problem. Parcel photos: the people on that delivery and our support team.\n\nYour choice: if you say no, you can choose an existing photo instead, and use the rest of the app.",
+  "kStoreReviewPermMicrophoneTitle": "Microphone",
+  "kStoreReviewPermMicrophoneWhy": "The microphone is used only for the features below, and only when you start them or switch them on.\n\nIn-app calls: talk to your driver or passenger about the pickup, or to our support team, without sharing your phone number. The microphone is on only during the call. Calls are not recorded.\n\nVoice notes in chat: hold the microphone button to record a short message, then send it. Only the person you send it to, and our support team if you report a problem, can play it.\n\nAudio protection (optional, off until you turn it on): for your safety, a passenger (Audio protection) or a driver (VoiceProtection) can choose to record the sound in the car during a trip, from Start trip to the end. The recording stays encrypted on that phone; it cannot be played on the phone and is not uploaded. It is deleted automatically after 24 hours (for passengers, the time set for your area, up to 7 days, as the app shows). If a problem with that trip is reported, our support team can ask the phone to send it, and only authorised support staff can listen to it. When a passenger records, the driver is told. While a driver's phone records, the driver's trip screen shows it and the passenger sees \"Your driver is recording audio for safety\" on their trip screen, with a link to our Privacy Policy.\n\nWhen it stops: when the call ends, when you send or cancel the voice note, or when the trip ends.\n\nYour choice: if you say no, you can still chat by text and use the app, but you cannot make in-app calls, send voice notes or use audio protection.",
+  "kStoreReviewPermNotificationsTitle": "Notifications",
+  "kStoreReviewPermNotificationsWhy": "Notifications tell you what is happening when GET.ride is not open on your screen. You get the ones for the mode you are using: passenger or driver.\n\nYour trips (passengers): driver offers, and your driver accepting; your driver arriving, starting the trip and finishing it; reminders for rides you booked for later, hire bookings and City to City trips; updates on trips your Family books or pays for.\n\nYour work (drivers): new ride, delivery and hire requests near you, with a sound so you do not miss them; a passenger cancelling; reminders for bookings you accepted for later; your account: approvals, documents about to expire, GET.credit and statements.\n\nMessages and calls: chat messages and in-app calls from your driver, passenger or our support team. A call from your driver or passenger can ring over the lock screen like a normal call.\n\nMoney: payments, tips, wallet transfers, receipts and statements.\n\nSafety: trip safety checks and updates from our safety team.\n\nNews and offers from GET.ride: occasional announcements and promotions, sometimes for your area only, as notifications and as SMS to your number. Off unless you choose \"Send me news and offers\" below; turn them on or off any time in Settings > Notifications > News and offers, or reply STOP to a promotion SMS. Trip, safety, payment and account messages always come.\n\nYour choice: you can turn notifications off in your phone settings at any time. If you do, you may miss driver offers, your driver arriving, and new requests as a driver.",
+  "kStoreReviewPermBluetoothTitle": "Nearby devices (Bluetooth)",
+  "kStoreReviewPermBluetoothWhy": "Bluetooth connects your phone to devices close by. It is never used to find where you are.\n\nPickup and trip check (passengers and drivers, where GET.ride has turned it on): your phone and your driver's phone check that they are next to each other, to confirm you are getting into the right car, that you are still together during the trip, and in some places to start the trip without typing the code. Each phone sends a short code that changes every trip and never contains your name or phone number. If the network drops, chat messages with your driver or passenger can go phone to phone.\n\nDriver equipment (drivers): an OBD-II reader for the car's speed and distance (Meter Digital), and a receipt printer.\n\nWhen it runs: only around your trip, or while a device is connected.\n\nYour choice: if you say no, you type the trip code instead, and drivers can use the app without a reader or printer.",
+  "kStoreReviewPermCallsTitle": "Calls running in the background",
+  "kStoreReviewPermCallsWhy": "GET.ride has its own in-app calls, so your phone number stays private. You can call your driver or passenger about the pickup, and our support team.\n\nWhat it is used for:\n• Keeping a call connected when you switch to another app, such as maps or messages, or when the screen turns off.\n• Ringing you for a call from your driver or passenger, like a normal phone call, even when GET.ride is in the background.\n• Keeping the microphone and speaker working for that call only.\n\nWhat you will see: your phone shows that a GET.ride call is on for as long as it lasts.\n\nWhen it stops: as soon as the call ends. Nothing runs for calls when there is no call.\n\nWho can hear it: only you and the person on the call. Calls are not recorded (Audio protection, if you or your driver turned it on, records the sound in the car during a trip: see Microphone).",
+  "kStoreReviewPermPhotosTitle": "Photos and files",
+  "kStoreReviewPermPhotosWhy": "GET.ride opens your photos or files only when you tap a button to attach, upload or save something. You can give access to selected photos only. It sees only what you pick, never the rest of your gallery or folders.\n\nChoosing a photo or file you already have:\n• Your profile photo.\n• Photos of your documents and vehicle for your driver account.\n• A photo or file in chat with your driver, passenger or our support team.\n• A photo of a parcel, a pet or a lost item.\n• A driver's QR code saved as a picture.\n• Business accounts: invoices and company documents.\n\nSaving to your phone: receipts, meter receipts, invoices and driver statements you choose to download, as PDF.\n\nWho can see them: documents: the GET.ride review team only, in private storage. Chat photos and files: the person you send them to, and our support team if you report a problem. Your profile photo: your driver or passenger during a trip.\n\nYour choice: if you say no, you can still take a new photo with the camera instead, and use the rest of the app.",
+  "kStoreReviewPermLocalNetworkTitle": "Local network",
+  "kStoreReviewPermLocalNetworkWhy": "iPhone only, for drivers: to reach a Wi-Fi OBD-II reader or a Wi-Fi receipt printer in the vehicle, for Meter Digital.\n\nWhen it runs: only while you connect to or use such a device. Nothing else on your network is read.\n\nYour choice: if you say no, use a Bluetooth reader or printer, or none.",
+  "kStoreReviewTourRiderHomeTitle": "Home",
+  "kStoreReviewTourRiderHomeBody": "This is a passenger's home: the map around you, and the booking panel. Everything in this account is simulated: no real driver, rider or payment is involved.",
+  "kStoreReviewTourRiderPickADestinationTitle": "Pick a destination",
+  "kStoreReviewTourRiderPickADestinationBody": "Tap \"Where to?\" and choose a place. The pickup is where you are; you can move it.",
+  "kStoreReviewTourRiderFareAndVehiclesTitle": "Fare and vehicles",
+  "kStoreReviewTourRiderFareAndVehiclesBody": "Each vehicle type shows its fare for the trip. Pick one, and how you pay.",
+  "kStoreReviewTourRiderRequestARideTitle": "Request a ride",
+  "kStoreReviewTourRiderRequestARideBody": "Tap \"Find driver\". In this demo the request stays on this phone; no real driver gets it.",
+  "kStoreReviewTourRiderDriverOffersTitle": "Driver offers",
+  "kStoreReviewTourRiderDriverOffersBody": "Simulated drivers answer: each offer slides in with the driver, the car, the time to you and the price. Accept one. Offers you leave slide away.",
+  "kStoreReviewTourRiderDriverOnTheWayTitle": "Driver on the way",
+  "kStoreReviewTourRiderDriverOnTheWayBody": "The trip screen shows the car driving to your pickup and when it will arrive.",
+  "kStoreReviewTourRiderTripInProgressAndArrivalTitle": "Trip in progress and arrival",
+  "kStoreReviewTourRiderTripInProgressAndArrivalBody": "Once picked up, the car follows the route to your destination, and you are told when you arrive.",
+  "kStoreReviewTourRiderPayRateAndReceiptTitle": "Pay, rate and receipt",
+  "kStoreReviewTourRiderPayRateAndReceiptBody": "At the end you pay (simulated here), rate the driver, and the receipt is kept under Trips.",
+  "kStoreReviewTourRiderScheduledRidesTitle": "Scheduled rides",
+  "kStoreReviewTourRiderScheduledRidesBody": "Book a ride for later: pick the date and time on the booking panel. Your bookings are listed here.",
+  "kStoreReviewTourRiderHireByTimeAndCityToCityTitle": "Hire by time and City to City",
+  "kStoreReviewTourRiderHireByTimeAndCityToCityBody": "On the booking panel, \"Hire by time\" books a driver and car by the hour, day, week or month, and City to City books a long trip between cities. Demo drivers answer both.",
+  "kStoreReviewTourRiderCourierAndFreightTitle": "Courier and Freight",
+  "kStoreReviewTourRiderCourierAndFreightBody": "On the home page, Courier sends a parcel and Freight moves goods by van or lorry. Demo couriers and drivers send offers and deliver.",
+  "kStoreReviewTourRiderChatAndCallTitle": "Chat and call",
+  "kStoreReviewTourRiderChatAndCallBody": "On a demo trip, Chat and Call reach the demo driver: the chat answers and the call connects, with no real message or call.",
+  "kStoreReviewTourRiderFamilyTitle": "Family",
+  "kStoreReviewTourRiderFamilyBody": "Family lets a host book and pay rides for family members, with limits, a pickup code for children and trip sharing that every member can see. Here you host a demo family with two members.",
+  "kStoreReviewTourRiderWalletTitle": "Wallet",
+  "kStoreReviewTourRiderWalletBody": "GET.wallet pays for rides and tips. Top up and pay from the demo balance, and pay a shop by QR from How it works > Try every feature. No real money moves.",
+  "kStoreReviewTourRiderSafetyAndSOSTitle": "Safety and SOS",
+  "kStoreReviewTourRiderSafetyAndSOSBody": "Emergency contacts, trip sharing and the SOS button live here. In a real trip SOS alerts our safety team. Tap Emergency SOS to see every step: in this demo nothing is sent to anyone.",
+  "kStoreReviewTourRiderHelpAndSupportTitle": "Help and support",
+  "kStoreReviewTourRiderHelpAndSupportBody": "Chat with us opens a demo support chat that answers. Nothing is sent to our team.",
+  "kStoreReviewTourRiderTryEveryFeatureTitle": "Try every feature",
+  "kStoreReviewTourRiderTryEveryFeatureBody": "Menu > How it works > Try every feature lists every feature with how to try it and a button to open it.",
+  "kStoreReviewTourDriverGoOnlineTitle": "Go online",
+  "kStoreReviewTourDriverGoOnlineBody": "This is driver mode. Turn on the switch to go online. The app first explains why it needs your location all the time, then asks. This demo driver never reaches real riders.",
+  "kStoreReviewTourDriverARequestArrivesTitle": "A request arrives",
+  "kStoreReviewTourDriverARequestArrivesBody": "While online, simulated ride requests come in with the pickup, drop-off, distance and fare. Accept one.",
+  "kStoreReviewTourDriverOfferYourOwnFareTitle": "Offer your own fare",
+  "kStoreReviewTourDriverOfferYourOwnFareBody": "On a request, Offer a fare sends your own price. The demo passenger takes it (up to 30% more) or says no.",
+  "kStoreReviewTourDriverNavigateToThePickupTitle": "Navigate to the pickup",
+  "kStoreReviewTourDriverNavigateToThePickupBody": "The trip screen drives you to the passenger (simulated) and opens your navigation app if you want.",
+  "kStoreReviewTourDriverStartTheTripTitle": "Start the trip",
+  "kStoreReviewTourDriverStartTheTripBody": "At the pickup, tap Start trip once the passenger is in.",
+  "kStoreReviewTourDriverCompleteTheTripTitle": "Complete the trip",
+  "kStoreReviewTourDriverCompleteTheTripBody": "At the drop-off, complete the trip and collect the fare.",
+  "kStoreReviewTourDriverEarningsTitle": "Earnings",
+  "kStoreReviewTourDriverEarningsBody": "Earnings shows what you made by day and week (empty for this demo account: demo fares go to the demo GET.credit in Wallet).",
+  "kStoreReviewTourDriverStatementsTitle": "Statements",
+  "kStoreReviewTourDriverStatementsBody": "Monthly statements list every trip, fee and payout.",
+  "kStoreReviewTourDriverGETCreditTitle": "GET.credit",
+  "kStoreReviewTourDriverGETCreditBody": "GET.credit is the driver's balance that commission and fees come from. Move demo GET.wallet money into it with Recharge; demo fares arrive here too.",
+  "kStoreReviewTourDriverDocumentsAndPermitsTitle": "Documents and permits",
+  "kStoreReviewTourDriverDocumentsAndPermitsBody": "A driver's licence, vehicle documents and permits, with their expiry dates, are kept here.",
+  "kStoreReviewTourDriverMyGiGTitle": "myGiG",
+  "kStoreReviewTourDriverMyGiGBody": "myGiG lets a driver take a passenger who stops them on the street, priced by the app. Enter where they are going and send: the demo passenger accepts and the trip starts.",
+  "kStoreReviewTourDriverScheduledJobsTitle": "Scheduled jobs",
+  "kStoreReviewTourDriverScheduledJobsBody": "Bookings for later that a driver can take: accept a demo booking, or give it back.",
+  "kStoreReviewTourDriverPreferencesTitle": "Preferences",
+  "kStoreReviewTourDriverPreferencesBody": "Choose the services you take, and your request preferences.",
+  "kStoreReviewStep": "Step {step} of {count}",
+  "@kStoreReviewStep": {
+    "description": "On the demo tour's card.",
+    "placeholders": {
+      "step": {
+        "type": "String",
+        "description": "This step's number."
+      },
+      "count": {
+        "type": "String",
+        "description": "How many steps."
+      }
+    }
+  },
+  "kVehicleOnboardingStepPlate": "Grant",
+  "@kVehicleOnboardingStepPlate": {
+    "description": "A step of registering a vehicle."
+  },
+  "kVehicleOnboardingStepMakeModel": "Make & model",
+  "@kVehicleOnboardingStepMakeModel": {
+    "description": "A step of registering a vehicle."
+  },
+  "kVehicleOnboardingStepYearColor": "Year & colour",
+  "@kVehicleOnboardingStepYearColor": {
+    "description": "A step of registering a vehicle."
+  },
+  "kVehicleOnboardingStepPhotos": "Photos",
+  "@kVehicleOnboardingStepPhotos": {
+    "description": "A step of registering a vehicle."
+  },
+  "kVehicleOnboardingStepOwner": "Owner",
+  "@kVehicleOnboardingStepOwner": {
+    "description": "A step of registering a vehicle."
+  },
+  "kVehicleOnboardingStepDocuments": "Documents",
+  "@kVehicleOnboardingStepDocuments": {
+    "description": "A step of registering a vehicle."
+  },
+  "kVehicleOnboardingStepDone": "Submitted",
+  "@kVehicleOnboardingStepDone": {
+    "description": "A step of registering a vehicle."
+  },
+  "kVehicleOnboardingYearColor": "Please enter both the year and the colour.",
+  "kVehicleOnboardingYearDigits": "Enter the year as 4 digits, from {min} to {max}.",
+  "@kVehicleOnboardingYearDigits": {
+    "description": "Vehicle year check.",
+    "placeholders": {
+      "min": {
+        "type": "String",
+        "description": "The earliest year (1950)."
+      },
+      "max": {
+        "type": "String",
+        "description": "Next year."
+      }
+    }
+  },
+  "kVehicleOnboardingOwnVehicle": "Please tell us whether this is your own vehicle.",
+  "kVehicleOnboardingOwnerFields": "Please enter the owner's name, phone and ID number.",
+  "kVehicleOnboardingBlocked": "Blocked",
+  "@kVehicleOnboardingBlocked": {
+    "description": "A vehicle's review status."
+  },
+  "kVehicleOnboardingBlockedBody": "This vehicle has been blocked. Please contact support.",
+  "kVehicleOnboardingRejected": "Rejected",
+  "@kVehicleOnboardingRejected": {
+    "description": "A vehicle's review status."
+  },
+  "kVehicleOnboardingRejectedBody": "This vehicle was rejected. Check the documents below and upload any rejected ones again.",
+  "kVehicleOnboardingApproved": "Approved",
+  "@kVehicleOnboardingApproved": {
+    "description": "A vehicle's review status."
+  },
+  "kVehicleOnboardingApprovedBody": "This vehicle is approved and ready to use.",
+  "kVehicleOnboardingPending": "Pending review",
+  "@kVehicleOnboardingPending": {
+    "description": "A vehicle's review status."
+  },
+  "kVehicleOnboardingPendingBody": "An admin is reviewing the vehicle details and documents.",
+  "kVehicleOnboardingServiceMissing": "Choose the vehicle service.",
+  "kVehicleOnboardingNeededFor": "Needed for {services}: you can add it later",
+  "@kVehicleOnboardingNeededFor": {
+    "description": "On a vehicle document only some of its services need.",
+    "placeholders": {
+      "services": {
+        "type": "String",
+        "description": "The services, e.g. \"Teksi\" or \"Teksi and eHailing\"."
+      }
+    }
+  },
+  "kVehicleOnboardingAnd": "{first} and {second}",
+  "@kVehicleOnboardingAnd": {
+    "description": "Joins service names, e.g. \"Teksi and eHailing\".",
+    "placeholders": {
+      "first": {
+        "type": "String",
+        "description": "A service name (or names already joined)."
+      },
+      "second": {
+        "type": "String",
+        "description": "A service name."
+      }
+    }
+  }
 }

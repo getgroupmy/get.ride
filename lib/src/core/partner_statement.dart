@@ -8,6 +8,7 @@ library;
 import 'package:flutter/foundation.dart' show listEquals;
 
 import 'driver_earnings.dart' show EarningsPeriod;
+import '../l10n/l10n.dart' show appText;
 
 double _num(Object? v) => v is num ? v.toDouble() : double.tryParse('${v ?? ''}') ?? 0;
 
@@ -249,7 +250,9 @@ String _two(int n) => n.toString().padLeft(2, '0');
 /// `2026-09-07`.
 String isoDate(DateTime d) => '${d.year}-${_two(d.month)}-${_two(d.day)}';
 
-const _months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+List<String> get _months => [
+  appText.kPartnerStatementMonthJan, appText.kPartnerStatementMonthFeb, appText.kPartnerStatementMonthMar, appText.kPartnerStatementMonthApr, appText.kPartnerStatementMonthMay, appText.kPartnerStatementMonthJun, appText.kPartnerStatementMonthJul, appText.kPartnerStatementMonthAug, appText.kPartnerStatementMonthSep, appText.kPartnerStatementMonthOct, appText.kPartnerStatementMonthNov, appText.kPartnerStatementMonthDec,
+];
 
 /// One row of the statements list (`my_statement_periods`).
 class StatementPeriod {
@@ -281,11 +284,12 @@ class StatementPeriod {
   /// "7 – 13 Sep 2026", "Sep 2026", "2026".
   String get label => switch (type) {
     StatementType.annual => '${start.year}',
-    StatementType.monthly => '${_months[start.month - 1]} ${start.year}',
+    StatementType.monthly => appText.kPartnerStatementMonthYear(_months[start.month - 1], '${start.year}'),
     StatementType.weekly =>
       start.month == end.month
-          ? '${start.day} – ${end.day} ${_months[end.month - 1]} ${end.year}'
-          : '${start.day} ${_months[start.month - 1]} – ${end.day} ${_months[end.month - 1]} ${end.year}',
+          ? appText.kPartnerStatementWeekSameMonth('${start.day}', '${end.day}', _months[end.month - 1], '${end.year}')
+          : appText.kPartnerStatementWeekTwoMonths(
+              '${start.day}', _months[start.month - 1], '${end.day}', _months[end.month - 1], '${end.year}'),
   };
 
   /// Where a downloaded copy is kept on the device.
@@ -326,10 +330,10 @@ class StatementDownload {
 
 /// The function's or the database's refusal, in words.
 String statementErrorMessage(Object? error, {int? status}) => switch (status) {
-  429 => 'You\'ve downloaded a lot of statements this hour. Try again later.',
-  401 || 403 => 'Statements are for approved drivers.',
+  429 => appText.kPartnerStatementTooMany,
+  401 || 403 => appText.kPartnerStatementApprovedOnly,
   _ when error is String && error.trim().isNotEmpty => error.trim(),
-  _ => 'Couldn\'t get the statement. Check your connection and try again.',
+  _ => appText.kPartnerStatementCantGet,
 };
 
 /// What the verification page (`getride.my/verify/<token>`) shows.
@@ -391,5 +395,5 @@ bool isStatementToken(String s) => RegExp(r'^[0-9a-f]{24}$').hasMatch(s.trim());
 /// A payout account as the driver typed it: digits only, 6 to 20 of them.
 String? payoutAccountError(String account) {
   final digits = account.replaceAll(RegExp(r'[\s-]'), '');
-  return RegExp(r'^\d{6,20}$').hasMatch(digits) ? null : 'Enter the 6 to 20 digit account number.';
+  return RegExp(r'^\d{6,20}$').hasMatch(digits) ? null : appText.kPartnerStatementAccountNumber;
 }
