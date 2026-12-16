@@ -35805,6 +35805,2148 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Check code'**
   String get familyCheckCode;
+
+  /// Sign-in with the demo number: the code typed is wrong.
+  ///
+  /// In en, this message translates to:
+  /// **'That isn\'t the demo code.'**
+  String get kDemoAccountWrongCode;
+
+  /// No description provided for @kDemoAccountOff.
+  ///
+  /// In en, this message translates to:
+  /// **'The demo account is switched off right now. Go back and sign in with your own number.'**
+  String get kDemoAccountOff;
+
+  /// Sign-in with the demo number, too many tries.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many tries. Try again in a minute.'**
+  String get kDemoAccountTooManyTriesMinute;
+
+  /// Sign-in with the demo number, too many tries; {minutes} is a whole number of minutes (2 or more).
+  ///
+  /// In en, this message translates to:
+  /// **'Too many tries. Try again in {minutes} minutes.'**
+  String kDemoAccountTooManyTriesMinutes(String minutes);
+
+  /// No description provided for @kDemoAccountEnterCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-digit demo code.'**
+  String get kDemoAccountEnterCode;
+
+  /// No description provided for @kDemoAccountUnreachable.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t reach sign-in. Check your connection and try again.'**
+  String get kDemoAccountUnreachable;
+
+  /// Popup when the account was deleted or the demo account reset.
+  ///
+  /// In en, this message translates to:
+  /// **'This account was reset or removed, so you\'ve been signed out. Sign in again to carry on.'**
+  String get kDemoAccountGone;
+
+  /// {number} is the stop's place in order: 1, 2, 3 or 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop {number}'**
+  String kRideStopsStopN(String number);
+
+  /// Street hail destination: no route could be found.
+  ///
+  /// In en, this message translates to:
+  /// **'No route found'**
+  String get kStreetHailNoRoute;
+
+  /// Street hail route summary, e.g. "8.2 km · ~18 min"; {km} is the distance, {minutes} the minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km · ~{minutes} min'**
+  String kStreetHailRoute(String km, String minutes);
+
+  /// No description provided for @kTripChargesTollsNotAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the tolls as an amount, e.g. 5.50.'**
+  String get kTripChargesTollsNotAmount;
+
+  /// No description provided for @kTripChargesOtherNotAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the other charges as an amount, e.g. 3.00.'**
+  String get kTripChargesOtherNotAmount;
+
+  /// Trip charges check; {max} is the largest amount, e.g. "10000".
+  ///
+  /// In en, this message translates to:
+  /// **'A charge can be at most {max}.'**
+  String kTripChargesTooBig(String max);
+
+  /// No description provided for @kTripChargesSayWhatFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Say what the other charges are for.'**
+  String get kTripChargesSayWhatFor;
+
+  /// Trip charges check; {max} is a number of characters, e.g. "200".
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the note under {max} characters.'**
+  String kTripChargesNoteTooLong(String max);
+
+  /// No description provided for @kTripProgressPassengerAgreedCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'The passenger agreed to cancel this ride.'**
+  String get kTripProgressPassengerAgreedCancel;
+
+  /// No description provided for @kTripProgressRideCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'This ride was cancelled.'**
+  String get kTripProgressRideCancelled;
+
+  /// Driver popup; {reason} is the passenger's cancel reason, e.g. "Changed my mind".
+  ///
+  /// In en, this message translates to:
+  /// **'The passenger cancelled this ride: {reason}'**
+  String kTripProgressPassengerCancelledWhy(String reason);
+
+  /// Payment method: paying the driver in cash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get kPaymentTypesCash;
+
+  /// Beside a vehicle permit GET.ride provides: not uploaded yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for GET.ride to upload it'**
+  String get kProvidedPermitsWaiting;
+
+  /// Beside a vehicle permit GET.ride provides: on file.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploaded by GET.ride'**
+  String get kProvidedPermitsUploaded;
+
+  /// A vehicle permit with no name of its own.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle permit'**
+  String get kProvidedPermitsVehiclePermit;
+
+  /// {permitIc} is the IC number read from the permit; {profileIc} the profile's IC number(s), joined with " / ".
+  ///
+  /// In en, this message translates to:
+  /// **'The IC number on your taxi driver permit ({permitIc}) does not match your profile ({profileIc}). Update your documents so they match.'**
+  String kDriverPermitIcMismatch(String permitIc, String profileIc);
+
+  /// No description provided for @kDriverPermitExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Your taxi driver permit has expired. Renew it and upload the new permit.'**
+  String get kDriverPermitExpired;
+
+  /// {plate} is the plate of the vehicle being driven (or "—"); {permitPlate} the plate on the permit.
+  ///
+  /// In en, this message translates to:
+  /// **'The vehicle you are driving ({plate}) is not the one on your permit ({permitPlate}). Choose the matching vehicle.'**
+  String kDriverPermitPlateMismatch(String plate, String permitPlate);
+
+  /// A field the AI filled in on a document form; several numbers were read.
+  ///
+  /// In en, this message translates to:
+  /// **'Document number (multiple found)'**
+  String get kDocumentAiDocumentNumberMultiple;
+
+  /// A field the AI filled in on a document form.
+  ///
+  /// In en, this message translates to:
+  /// **'Document number'**
+  String get kDocumentAiDocumentNumber;
+
+  /// A field the AI filled in on a document form.
+  ///
+  /// In en, this message translates to:
+  /// **'Start date'**
+  String get kDocumentAiStartDate;
+
+  /// A field the AI filled in on a document form.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiry date'**
+  String get kDocumentAiExpiryDate;
+
+  /// A field the AI filled in on a document form.
+  ///
+  /// In en, this message translates to:
+  /// **'Insurance provider'**
+  String get kDocumentAiInsuranceProvider;
+
+  /// A field the AI filled in on a document form: the person-with-disability flag.
+  ///
+  /// In en, this message translates to:
+  /// **'PWD flag'**
+  String get kDocumentAiPwdFlag;
+
+  /// No description provided for @kDocumentAiNotSetUp.
+  ///
+  /// In en, this message translates to:
+  /// **'AI checks are not set up. An admin will review it.'**
+  String get kDocumentAiNotSetUp;
+
+  /// No description provided for @kDocumentAiOff.
+  ///
+  /// In en, this message translates to:
+  /// **'An admin will review it.'**
+  String get kDocumentAiOff;
+
+  /// No description provided for @kDocumentAiTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'The photo is too large to check automatically. An admin will review it.'**
+  String get kDocumentAiTooLarge;
+
+  /// No description provided for @kDocumentAiNotDeployed.
+  ///
+  /// In en, this message translates to:
+  /// **'AI checks are not available yet. An admin will review it.'**
+  String get kDocumentAiNotDeployed;
+
+  /// No description provided for @kDocumentAiSignedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in again to check documents automatically. An admin will review it.'**
+  String get kDocumentAiSignedOut;
+
+  /// No description provided for @kDocumentAiFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t check it automatically. An admin will review it.'**
+  String get kDocumentAiFailed;
+
+  /// The rider's home search bar, unless the admin words it.
+  ///
+  /// In en, this message translates to:
+  /// **'Where to & for how much?'**
+  String get kHomeLayoutSearchDefault;
+
+  /// Report a trip: under a safety category. SOS is the emergency button.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety reports go to the safety team first, any time of day. In danger now? Use SOS.'**
+  String get kRideSafetySosReminder;
+
+  /// Receipt: {insurer} is the insurer's name, {policy} the policy number, {amount} the cover with currency, e.g. "RM 50,000".
+  ///
+  /// In en, this message translates to:
+  /// **'Passenger personal accident cover by {insurer}, policy {policy}, up to {amount}.'**
+  String kRideSafetyCoverLine(String insurer, String policy, String amount);
+
+  /// Receipt: how to claim passenger cover.
+  ///
+  /// In en, this message translates to:
+  /// **'To claim: report the trip below. Cover details are set by the admin per region.'**
+  String get kRideSafetyClaim;
+
+  /// Receipt: how to claim passenger cover; {hotline} is a phone number.
+  ///
+  /// In en, this message translates to:
+  /// **'To claim: report the trip below or call {hotline}. Cover details are set by the admin per region.'**
+  String kRideSafetyClaimCall(String hotline);
+
+  /// Receipt: how to claim passenger cover; {days} is 1.
+  ///
+  /// In en, this message translates to:
+  /// **'To claim: report the trip below within {days} day. Cover details are set by the admin per region.'**
+  String kRideSafetyClaimWithinOne(String days);
+
+  /// Receipt: how to claim passenger cover; {days} is a number of days (not 1).
+  ///
+  /// In en, this message translates to:
+  /// **'To claim: report the trip below within {days} days. Cover details are set by the admin per region.'**
+  String kRideSafetyClaimWithinMany(String days);
+
+  /// Receipt: how to claim passenger cover; {hotline} is a phone number, {days} is 1.
+  ///
+  /// In en, this message translates to:
+  /// **'To claim: report the trip below or call {hotline} within {days} day. Cover details are set by the admin per region.'**
+  String kRideSafetyClaimCallWithinOne(String hotline, String days);
+
+  /// Receipt: how to claim passenger cover; {hotline} is a phone number, {days} a number of days (not 1).
+  ///
+  /// In en, this message translates to:
+  /// **'To claim: report the trip below or call {hotline} within {days} days. Cover details are set by the admin per region.'**
+  String kRideSafetyClaimCallWithinMany(String hotline, String days);
+
+  /// A driver's permit with no name.
+  ///
+  /// In en, this message translates to:
+  /// **'Permit'**
+  String get kRideSafetyPermit;
+
+  /// Receipt; {permit} is the permit's name, e.g. "E-hailing vehicle permit (eVP)".
+  ///
+  /// In en, this message translates to:
+  /// **'Driver licensed: {permit}.'**
+  String kRideSafetyPermitLine(String permit);
+
+  /// Receipt; {issuer} is who issued it, e.g. "APAD"; {permit} the permit's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver licensed by {issuer}: {permit}.'**
+  String kRideSafetyPermitLineBy(String issuer, String permit);
+
+  /// Receipt; {permit} is the permit's name; {date} the date it ends, e.g. "30/06/2027".
+  ///
+  /// In en, this message translates to:
+  /// **'Driver licensed: {permit} valid to {date}.'**
+  String kRideSafetyPermitLineUntil(String permit, String date);
+
+  /// Receipt; {issuer} is who issued it, e.g. "APAD"; {permit} the permit's name; {date} the date it ends.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver licensed by {issuer}: {permit} valid to {date}.'**
+  String kRideSafetyPermitLineByUntil(
+    String issuer,
+    String permit,
+    String date,
+  );
+
+  /// Stands for the driver when their name is unknown, inside sentences such as "Block this driver".
+  ///
+  /// In en, this message translates to:
+  /// **'this driver'**
+  String get kRideSafetyThisDriver;
+
+  /// Receipt card title.
+  ///
+  /// In en, this message translates to:
+  /// **'You were covered on this trip'**
+  String get kRideSafetyCoveredTitle;
+
+  /// Receipt card title when there is only the driver's permit.
+  ///
+  /// In en, this message translates to:
+  /// **'Your driver\'s permit'**
+  String get kRideSafetyPermitTitle;
+
+  /// No description provided for @kRideSafetyReportSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Report sent: ticket. Support replies in Help › My tickets.'**
+  String get kRideSafetyReportSent;
+
+  /// {number} is the ticket number.
+  ///
+  /// In en, this message translates to:
+  /// **'Report sent: ticket #{number}. Support replies in Help › My tickets.'**
+  String kRideSafetyReportSentNumber(String number);
+
+  /// {category} is the report category, e.g. "Safety".
+  ///
+  /// In en, this message translates to:
+  /// **'Report sent: ticket ({category}). Support replies in Help › My tickets.'**
+  String kRideSafetyReportSentCategory(String category);
+
+  /// {number} is the ticket number; {category} the report category, e.g. "Safety".
+  ///
+  /// In en, this message translates to:
+  /// **'Report sent: ticket #{number} ({category}). Support replies in Help › My tickets.'**
+  String kRideSafetyReportSentNumberCategory(String number, String category);
+
+  /// After a trip report; {driver} is the driver's name or "this driver".
+  ///
+  /// In en, this message translates to:
+  /// **'{driver} is blocked.'**
+  String kRideSafetyDriverBlocked(String driver);
+
+  /// After a trip report; {driver} is the driver's name or "this driver"; {error} the reason from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t block {driver}: {error}'**
+  String kRideSafetyCouldNotBlock(String driver, String error);
+
+  /// Block a driver sheet; {driver} is the driver's name or "this driver".
+  ///
+  /// In en, this message translates to:
+  /// **'You won\'t be matched with {driver} again: they won\'t see your requests and you won\'t get their offers. They aren\'t told. You can unblock them in Settings › Blocked drivers.'**
+  String kRideSafetyBlockSheet(String driver);
+
+  /// A blocked driver with no name.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver'**
+  String get kRideSafetyDriver;
+
+  /// Blocked drivers list, after the vehicle; {date} is when, e.g. "12/05/2027".
+  ///
+  /// In en, this message translates to:
+  /// **'blocked {date}'**
+  String kRideSafetyBlockedOn(String date);
+
+  /// Driver's request list sort choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Newest'**
+  String get kRideSafetySortNewest;
+
+  /// Driver's request list sort choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get kRideSafetySortPrice;
+
+  /// Driver's request list sort choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance'**
+  String get kRideSafetySortDistance;
+
+  /// Driver's request filters summary when nothing is filtered.
+  ///
+  /// In en, this message translates to:
+  /// **'All requests near you, nearest first'**
+  String get kRideSafetyAllRequests;
+
+  /// Driver's request filters summary part; {fare} is the minimum fare, e.g. "RM 10". Parts are joined with " · ".
+  ///
+  /// In en, this message translates to:
+  /// **'From {fare}'**
+  String kRideSafetyFromFare(String fare);
+
+  /// Driver's request filters summary part; {km} is a distance. Parts are joined with " · ".
+  ///
+  /// In en, this message translates to:
+  /// **'within {km} km'**
+  String kRideSafetyWithinKm(String km);
+
+  /// Driver's request filters summary part (sort order).
+  ///
+  /// In en, this message translates to:
+  /// **'newest first'**
+  String get kRideSafetyNewestFirst;
+
+  /// Driver's request filters summary part (sort order).
+  ///
+  /// In en, this message translates to:
+  /// **'highest fare first'**
+  String get kRideSafetyHighestFareFirst;
+
+  /// Driver's request filters summary part (sort order).
+  ///
+  /// In en, this message translates to:
+  /// **'nearest first'**
+  String get kRideSafetyNearestFirst;
+
+  /// Driver's requests; {count} is 1.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} request hidden by your filters'**
+  String kRideSafetyHiddenOne(String count);
+
+  /// Driver's requests; {count} is a number (not 1).
+  ///
+  /// In en, this message translates to:
+  /// **'{count} requests hidden by your filters'**
+  String kRideSafetyHiddenMany(String count);
+
+  /// Short day name under a chart bar.
+  ///
+  /// In en, this message translates to:
+  /// **'Mon'**
+  String get kTelematicsMon;
+
+  /// Short day name under a chart bar.
+  ///
+  /// In en, this message translates to:
+  /// **'Tue'**
+  String get kTelematicsTue;
+
+  /// Short day name under a chart bar.
+  ///
+  /// In en, this message translates to:
+  /// **'Wed'**
+  String get kTelematicsWed;
+
+  /// Short day name under a chart bar.
+  ///
+  /// In en, this message translates to:
+  /// **'Thu'**
+  String get kTelematicsThu;
+
+  /// Short day name under a chart bar.
+  ///
+  /// In en, this message translates to:
+  /// **'Fri'**
+  String get kTelematicsFri;
+
+  /// Short day name under a chart bar.
+  ///
+  /// In en, this message translates to:
+  /// **'Sat'**
+  String get kTelematicsSat;
+
+  /// Short day name under a chart bar.
+  ///
+  /// In en, this message translates to:
+  /// **'Sun'**
+  String get kTelematicsSun;
+
+  /// Short month name on a chart.
+  ///
+  /// In en, this message translates to:
+  /// **'Jan'**
+  String get kTelematicsJan;
+
+  /// Short month name on a chart.
+  ///
+  /// In en, this message translates to:
+  /// **'Feb'**
+  String get kTelematicsFeb;
+
+  /// Short month name on a chart.
+  ///
+  /// In en, this message translates to:
+  /// **'Mar'**
+  String get kTelematicsMar;
+
+  /// Short month name on a chart.
+  ///
+  /// In en, this message translates to:
+  /// **'Apr'**
+  String get kTelematicsApr;
+
+  /// Short month name on a chart.
+  ///
+  /// In en, this message translates to:
+  /// **'May'**
+  String get kTelematicsMay;
+
+  /// Short month name on a chart.
+  ///
+  /// In en, this message translates to:
+  /// **'Jun'**
+  String get kTelematicsJun;
+
+  /// Short month name on a chart.
+  ///
+  /// In en, this message translates to:
+  /// **'Jul'**
+  String get kTelematicsJul;
+
+  /// Short month name on a chart.
+  ///
+  /// In en, this message translates to:
+  /// **'Aug'**
+  String get kTelematicsAug;
+
+  /// Short month name on a chart.
+  ///
+  /// In en, this message translates to:
+  /// **'Sep'**
+  String get kTelematicsSep;
+
+  /// Short month name on a chart.
+  ///
+  /// In en, this message translates to:
+  /// **'Oct'**
+  String get kTelematicsOct;
+
+  /// Short month name on a chart.
+  ///
+  /// In en, this message translates to:
+  /// **'Nov'**
+  String get kTelematicsNov;
+
+  /// Short month name on a chart.
+  ///
+  /// In en, this message translates to:
+  /// **'Dec'**
+  String get kTelematicsDec;
+
+  /// Chart tooltip; {date} is the week's first day, e.g. "20 Oct".
+  ///
+  /// In en, this message translates to:
+  /// **'Week of {date}'**
+  String kTelematicsWeekOf(String date);
+
+  /// Trip type: a ride with no service name.
+  ///
+  /// In en, this message translates to:
+  /// **'Ride'**
+  String get kTelematicsRide;
+
+  /// Trip type.
+  ///
+  /// In en, this message translates to:
+  /// **'Taxi (meter)'**
+  String get kTelematicsTaxiMeter;
+
+  /// Trip type: a taxi stand order.
+  ///
+  /// In en, this message translates to:
+  /// **'Stand order'**
+  String get kTelematicsStandOrder;
+
+  /// Trip type.
+  ///
+  /// In en, this message translates to:
+  /// **'Airport queue'**
+  String get kTelematicsAirportQueue;
+
+  /// Trip type: a scheduled ride.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled'**
+  String get kTelematicsScheduled;
+
+  /// Trip type: booked by the call centre.
+  ///
+  /// In en, this message translates to:
+  /// **'Call centre'**
+  String get kTelematicsCallCentre;
+
+  /// A driver with no name.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver'**
+  String get kTelematicsDriver;
+
+  /// Telematics list row without a driver.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver not recorded'**
+  String get kTelematicsDriverNotRecorded;
+
+  /// Telematics list row without a vehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle not recorded'**
+  String get kTelematicsVehicleNotRecorded;
+
+  /// A vehicle with no plate number.
+  ///
+  /// In en, this message translates to:
+  /// **'No plate'**
+  String get kTelematicsNoPlate;
+
+  /// Button on the driver's trip screen during the trip.
+  ///
+  /// In en, this message translates to:
+  /// **'Hand over to another driver'**
+  String get kMygigExtrasHandOver;
+
+  /// Button on the driver's trip screen before the trip.
+  ///
+  /// In en, this message translates to:
+  /// **'Reassign to another driver'**
+  String get kMygigExtrasReassign;
+
+  /// What happens when the passenger doesn't answer; inside a longer sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'the first driver keeps the ride'**
+  String get kMygigExtrasFirstDriverKeeps;
+
+  /// What happens when the passenger doesn't answer; inside a longer sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'the ride is cancelled with no charge'**
+  String get kMygigExtrasCancelledNoCharge;
+
+  /// A driver with no name.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver'**
+  String get kMygigExtrasDriver;
+
+  /// A driver's rating when they have none yet.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get kMygigExtrasNewRating;
+
+  /// A reassign reason when none is given.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get kMygigExtrasOther;
+
+  /// What is being handed over when its kind has no name. myGiG is the product name.
+  ///
+  /// In en, this message translates to:
+  /// **'myGiG ride'**
+  String get kMygigExtrasRide;
+
+  /// Stands for the pickup place when it has no name, inside "From …".
+  ///
+  /// In en, this message translates to:
+  /// **'the pickup'**
+  String get kMygigExtrasThePickup;
+
+  /// Drop-off: the passenger says where on the way.
+  ///
+  /// In en, this message translates to:
+  /// **'As directed'**
+  String get kMygigExtrasAsDirected;
+
+  /// Stands for the drop-off place when it has no name, inside "To …".
+  ///
+  /// In en, this message translates to:
+  /// **'the drop-off'**
+  String get kMygigExtrasTheDropOff;
+
+  /// A stop on the way with no name.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get kMygigExtrasStop;
+
+  /// When a handed-over ride happens.
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get kMygigExtrasNow;
+
+  /// {driver} is the first driver's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Now: meet {driver} on the way to swap cars'**
+  String kMygigExtrasNowMeet(String driver);
+
+  /// {count} is 1. Joined with the luggage part by " · ".
+  ///
+  /// In en, this message translates to:
+  /// **'{count} passenger'**
+  String kMygigExtrasPassengerOne(String count);
+
+  /// {count} is a number (not 1). Joined with the luggage part by " · ".
+  ///
+  /// In en, this message translates to:
+  /// **'{count} passengers'**
+  String kMygigExtrasPassengerMany(String count);
+
+  /// After the passengers, e.g. "1 passenger · no luggage".
+  ///
+  /// In en, this message translates to:
+  /// **'no luggage'**
+  String get kMygigExtrasNoLuggage;
+
+  /// {count} is 1; after the passengers, e.g. "1 passenger · 1 bag".
+  ///
+  /// In en, this message translates to:
+  /// **'{count} bag'**
+  String kMygigExtrasBagOne(String count);
+
+  /// {count} is a number (not 1); after the passengers, e.g. "1 passenger · 2 bags".
+  ///
+  /// In en, this message translates to:
+  /// **'{count} bags'**
+  String kMygigExtrasBagMany(String count);
+
+  /// How a ride is paid.
+  ///
+  /// In en, this message translates to:
+  /// **'Business account'**
+  String get kMygigExtrasBusinessAccount;
+
+  /// How a ride is paid.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay by link'**
+  String get kMygigExtrasPayByLink;
+
+  /// How a ride is paid.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get kMygigExtrasCash;
+
+  /// New driver's money line; {pay} is how it is paid, e.g. "Cash"; {amount} money, e.g. "RM 12.00".
+  ///
+  /// In en, this message translates to:
+  /// **'Payment: {pay}; {amount} already paid moves to you.'**
+  String kMygigExtrasMoneyLineMoves(String pay, String amount);
+
+  /// New driver's money line; {pay} is how it is paid, e.g. "Cash".
+  ///
+  /// In en, this message translates to:
+  /// **'Payment: {pay}.'**
+  String kMygigExtrasMoneyLine(String pay);
+
+  /// Passenger's money line; {pay} is how it is paid, {amount} money, {driver} the new driver's name.
+  ///
+  /// In en, this message translates to:
+  /// **'{pay}. The {amount} you paid moves to {driver}. Nothing else changes.'**
+  String kMygigExtrasPassengerMoneyMoves(
+    String pay,
+    String amount,
+    String driver,
+  );
+
+  /// Passenger's money line; {pay} is how it is paid, e.g. "Cash".
+  ///
+  /// In en, this message translates to:
+  /// **'{pay}. Nothing else changes.'**
+  String kMygigExtrasPassengerMoney(String pay);
+
+  /// {driver} is the new driver's name; {amount} the price.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent to {driver}. They see the trip and the same price, {amount}, and must tick that they accept it at the agreed price.'**
+  String kMygigExtrasStatusDriver(String driver, String amount);
+
+  /// {driver} is the new driver's name; {where} is where the passenger is asked, e.g. "on the link sent by SMS".
+  ///
+  /// In en, this message translates to:
+  /// **'{driver} accepted. Waiting for the passenger: {where}. They confirm {driver}, keep you, or cancel free.'**
+  String kMygigExtrasStatusPassenger(String driver, String where);
+
+  /// {driver} is the new driver's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Handed over to {driver}.'**
+  String kMygigExtrasStatusDone(String driver);
+
+  /// {driver} is the new driver's name; {amount} money.
+  ///
+  /// In en, this message translates to:
+  /// **'Handed over to {driver}. You keep {amount} for coming to the pickup.'**
+  String kMygigExtrasStatusDoneKept(String driver, String amount);
+
+  /// {driver} is the new driver's name.
+  ///
+  /// In en, this message translates to:
+  /// **'{driver} can’t take it. The ride is still yours.'**
+  String kMygigExtrasStatusDeclined(String driver);
+
+  /// No description provided for @kMygigExtrasStatusKept.
+  ///
+  /// In en, this message translates to:
+  /// **'The passenger keeps you. Nothing has changed.'**
+  String get kMygigExtrasStatusKept;
+
+  /// No description provided for @kMygigExtrasStatusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled with no charge to the passenger.'**
+  String get kMygigExtrasStatusCancelled;
+
+  /// No description provided for @kMygigExtrasStatusExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer in time. The ride is still yours.'**
+  String get kMygigExtrasStatusExpired;
+
+  /// No description provided for @kMygigExtrasStatusStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'You stopped reassigning. The ride is still yours.'**
+  String get kMygigExtrasStatusStopped;
+
+  /// Where the passenger is asked; inside "Waiting for the passenger: …".
+  ///
+  /// In en, this message translates to:
+  /// **'in their get.ride app'**
+  String get kMygigExtrasReachApp;
+
+  /// Where the passenger is asked; inside "Waiting for the passenger: …".
+  ///
+  /// In en, this message translates to:
+  /// **'on the link sent by SMS'**
+  String get kMygigExtrasReachSms;
+
+  /// Where the passenger is asked; inside "Waiting for the passenger: …".
+  ///
+  /// In en, this message translates to:
+  /// **'on the WhatsApp link you send'**
+  String get kMygigExtrasReachWhatsapp;
+
+  /// Where the passenger is asked; inside "Waiting for the passenger: …".
+  ///
+  /// In en, this message translates to:
+  /// **'on your phone (show it to them)'**
+  String get kMygigExtrasReachHere;
+
+  /// A hotspot area with no name.
+  ///
+  /// In en, this message translates to:
+  /// **'Area near you'**
+  String get kMygigExtrasAreaNearYou;
+
+  /// Hour of the day, e.g. "6 am"; {hour} is 1 to 12.
+  ///
+  /// In en, this message translates to:
+  /// **'{hour} am'**
+  String kMygigExtrasHourAm(String hour);
+
+  /// Hour of the day, e.g. "6 pm"; {hour} is 1 to 12.
+  ///
+  /// In en, this message translates to:
+  /// **'{hour} pm'**
+  String kMygigExtrasHourPm(String hour);
+
+  /// No description provided for @kMygigExtrasNotEnoughRides.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough myGiG rides here on this day yet.'**
+  String get kMygigExtrasNotEnoughRides;
+
+  /// {hours} is a list of hours, e.g. "6 pm, 8 pm and 4 pm".
+  ///
+  /// In en, this message translates to:
+  /// **'Busiest at {hours}.'**
+  String kMygigExtrasBusiestAt(String hours);
+
+  /// Joins a list: {items} is the first ones joined with ", ", {last} the last one, e.g. "6 pm, 8 pm and 4 pm".
+  ///
+  /// In en, this message translates to:
+  /// **'{items} and {last}'**
+  String kMygigExtrasListAnd(String items, String last);
+
+  /// Stands for the driver when their name is unknown, inside a sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'your driver'**
+  String get kMygigExtrasYourDriver;
+
+  /// After a myGiG trip, to a passenger without the app.
+  ///
+  /// In en, this message translates to:
+  /// **'Get the get.ride app'**
+  String get kMygigExtrasAppTitle;
+
+  /// {driver} is the driver's name or "your driver".
+  ///
+  /// In en, this message translates to:
+  /// **'Book {driver} or any driver, follow your rides and keep your receipts.'**
+  String kMygigExtrasAppBody(String driver);
+
+  /// {driver} is the driver's name or "your driver"; {code} their referral code.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign up with {driver}’s code {code}. Book {driver} or any driver, follow your rides and keep your receipts.'**
+  String kMygigExtrasAppBodyCode(String driver, String code);
+
+  /// {driver} is the driver's name or "your driver"; {code} their referral code; {coins} a number of coins.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign up with {driver}’s code {code} and get {coins} GET.coin. Book {driver} or any driver, follow your rides and keep your receipts.'**
+  String kMygigExtrasAppBodyCoins(String driver, String code, String coins);
+
+  /// No description provided for @kMygigExtrasEnterTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a tip.'**
+  String get kMygigExtrasEnterTip;
+
+  /// {amount} is the largest tip, e.g. "RM 100.00".
+  ///
+  /// In en, this message translates to:
+  /// **'The most tip is {amount}.'**
+  String kMygigExtrasTipMax(String amount);
+
+  /// e-Invoice ID type.
+  ///
+  /// In en, this message translates to:
+  /// **'Passport'**
+  String get kMygigExtrasIdPassport;
+
+  /// e-Invoice ID type.
+  ///
+  /// In en, this message translates to:
+  /// **'Business registration'**
+  String get kMygigExtrasIdBrn;
+
+  /// e-Invoice ID type.
+  ///
+  /// In en, this message translates to:
+  /// **'Army or police ID'**
+  String get kMygigExtrasIdArmy;
+
+  /// No description provided for @kMygigExtrasEinvoiceName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the name on the invoice.'**
+  String get kMygigExtrasEinvoiceName;
+
+  /// No description provided for @kMygigExtrasEinvoiceEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an email address for the e-Invoice.'**
+  String get kMygigExtrasEinvoiceEmail;
+
+  /// TIN is the tax number.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your TIN, or your ID or passport number.'**
+  String get kMygigExtrasEinvoiceTinOrId;
+
+  /// TIN is the tax number.
+  ///
+  /// In en, this message translates to:
+  /// **'A TIN is 6 to 20 letters and numbers.'**
+  String get kMygigExtrasEinvoiceTinShape;
+
+  /// No description provided for @kMygigExtrasEinvoiceWholeId.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the whole ID number.'**
+  String get kMygigExtrasEinvoiceWholeId;
+
+  /// LHDN MyInvois is the official tax system; keep its name.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. get.ride sends it to LHDN MyInvois and emails you the e-Invoice once it is validated.'**
+  String get kMygigExtrasEinvoiceSaved;
+
+  /// A regular passenger; {place} is their usual drop-off.
+  ///
+  /// In en, this message translates to:
+  /// **'Usually goes to {place}'**
+  String kMygigExtrasUsuallyGoesTo(String place);
+
+  /// {count} is 1.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} myGiG ride with you'**
+  String kMygigExtrasRidesWithYouOne(String count);
+
+  /// {count} is a number (not 1).
+  ///
+  /// In en, this message translates to:
+  /// **'{count} myGiG rides with you'**
+  String kMygigExtrasRidesWithYouMany(String count);
+
+  /// A vehicle's load, e.g. "up to 500 kg"; {kg} is a number.
+  ///
+  /// In en, this message translates to:
+  /// **'up to {kg} kg'**
+  String kFreightUpToKg(String kg);
+
+  /// A courier vehicle's size in centimetres; each placeholder is a number or "-".
+  ///
+  /// In en, this message translates to:
+  /// **'{length} x {width} x {height} cm'**
+  String kFreightSizeCm(String length, String width, String height);
+
+  /// A freight vehicle's length, width and height in metres; each placeholder is a number or "-".
+  ///
+  /// In en, this message translates to:
+  /// **'len/wid/hgt {length}/{width}/{height} m'**
+  String kFreightSizeM(String length, String width, String height);
+
+  /// Freight option explained.
+  ///
+  /// In en, this message translates to:
+  /// **'The driver loads and carries, up to 30 kg per item'**
+  String get kFreightHelperOne;
+
+  /// Freight option explained.
+  ///
+  /// In en, this message translates to:
+  /// **'The driver plus one helper, heavier items'**
+  String get kFreightHelperTwo;
+
+  /// Freight option explained.
+  ///
+  /// In en, this message translates to:
+  /// **'Only covered vans and lorries, for rain and dust'**
+  String get kFreightClosedBody;
+
+  /// Freight option explained.
+  ///
+  /// In en, this message translates to:
+  /// **'One seat for you to travel with the cargo'**
+  String get kFreightRideAlong;
+
+  /// A freight option with no charge.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get kFreightFree;
+
+  /// When the cargo is picked up: in 10 to 20 minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'10-20 min'**
+  String get kFreightPickupSoon;
+
+  /// When the cargo is picked up.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to 1 hour'**
+  String get kFreightPickupWithinHour;
+
+  /// When the cargo is picked up: at a time picked.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule'**
+  String get kFreightPickupSchedule;
+
+  /// {low} and {high} are money amounts, e.g. "RM 120" and "RM 180".
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested {low} to {high} for this trip and vehicle.'**
+  String kFreightSuggested(String low, String high);
+
+  /// No description provided for @kFreightEnterFare.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your fare'**
+  String get kFreightEnterFare;
+
+  /// No description provided for @kFreightAddPickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the pickup location.'**
+  String get kFreightAddPickup;
+
+  /// No description provided for @kFreightAddDestination.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the destination.'**
+  String get kFreightAddDestination;
+
+  /// No description provided for @kFreightDescribeCargo.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe your cargo.'**
+  String get kFreightDescribeCargo;
+
+  /// No description provided for @kFreightChooseSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a vehicle size.'**
+  String get kFreightChooseSize;
+
+  /// No description provided for @kFreightEnterValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the value of your items.'**
+  String get kFreightEnterValue;
+
+  /// No description provided for @kFreightValueOverLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'The value of your items is over the limit here.'**
+  String get kFreightValueOverLimit;
+
+  /// No description provided for @kFreightConfirmProhibited.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm that your cargo has none of the prohibited items.'**
+  String get kFreightConfirmProhibited;
+
+  /// No description provided for @kFreightOfferFare.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer your fare.'**
+  String get kFreightOfferFare;
+
+  /// No description provided for @kFreightWaitPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait for the photo to finish uploading.'**
+  String get kFreightWaitPhoto;
+
+  /// A freight request's status.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for drivers'**
+  String get kFreightStatusOpen;
+
+  /// A freight request's status.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver on the way'**
+  String get kFreightStatusAccepted;
+
+  /// A freight request's status.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver has arrived'**
+  String get kFreightStatusArrived;
+
+  /// A freight request's status.
+  ///
+  /// In en, this message translates to:
+  /// **'On the way to the destination'**
+  String get kFreightStatusOnTrip;
+
+  /// A freight request's status.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered'**
+  String get kFreightStatusCompleted;
+
+  /// A freight request's status.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get kFreightStatusCancelled;
+
+  /// A freight request's status.
+  ///
+  /// In en, this message translates to:
+  /// **'No driver found'**
+  String get kFreightStatusExpired;
+
+  /// Waiting rule; {minutes} is a number of minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min free'**
+  String kFreightMinFree(String minutes);
+
+  /// Waiting rule; {minutes} is a number of minutes; {amount} money, e.g. "RM1".
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min free, then {amount} a minute'**
+  String kFreightMinFreeThen(String minutes, String amount);
+
+  /// {amount} is the most allowed, e.g. "RM 500".
+  ///
+  /// In en, this message translates to:
+  /// **'The value of your items can be at most {amount} here.'**
+  String kFreightValueAtMost(String amount);
+
+  /// Application review group heading (driver's "Changes needed").
+  ///
+  /// In en, this message translates to:
+  /// **'Your details'**
+  String get kPartnerReviewGroupDetails;
+
+  /// Application review group heading.
+  ///
+  /// In en, this message translates to:
+  /// **'National ID'**
+  String get kPartnerReviewGroupNationalId;
+
+  /// Application review group heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Your company'**
+  String get kPartnerReviewGroupCompany;
+
+  /// Application review group heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver permit'**
+  String get kPartnerReviewGroupDriverPermit;
+
+  /// Application review group heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Partner Service type'**
+  String get kPartnerReviewGroupServices;
+
+  /// Application review group heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle'**
+  String get kPartnerReviewGroupVehicle;
+
+  /// Application review group heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle documents'**
+  String get kPartnerReviewGroupVehicleDocs;
+
+  /// Application review group heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Service documents'**
+  String get kPartnerReviewGroupServiceDocs;
+
+  /// Application review group heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle permits'**
+  String get kPartnerReviewGroupVehiclePermits;
+
+  /// Photos or files of an application line; {added} and {total} are numbers.
+  ///
+  /// In en, this message translates to:
+  /// **'{added} of {total} added'**
+  String kPartnerReviewFilesAdded(String added, String total);
+
+  /// A document's expiry, after its number; {date} is a date.
+  ///
+  /// In en, this message translates to:
+  /// **'valid until {date}'**
+  String kPartnerReviewValidUntil(String date);
+
+  /// A document of an application.
+  ///
+  /// In en, this message translates to:
+  /// **'Not uploaded'**
+  String get kPartnerReviewNotUploaded;
+
+  /// A document of an application.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploaded'**
+  String get kPartnerReviewUploaded;
+
+  /// Driver's "Changes needed": a line they fixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed · will be sent with your application'**
+  String get kPartnerReviewFixed;
+
+  /// Driver's "Changes needed": a line the admin approved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get kPartnerReviewApproved;
+
+  /// Driver's "Changes needed"; {note} is the admin's reason (may be empty).
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected: {note}'**
+  String kPartnerReviewRejected(String note);
+
+  /// Driver's "Changes needed"; {note} is the admin's note (may be empty).
+  ///
+  /// In en, this message translates to:
+  /// **'Changed by admin: {note}'**
+  String kPartnerReviewChangedByAdmin(String note);
+
+  /// Button: fix an application line.
+  ///
+  /// In en, this message translates to:
+  /// **'Retake photo'**
+  String get kPartnerReviewRetakePhoto;
+
+  /// Button: fix an application line.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get kPartnerReviewEdit;
+
+  /// Button: fix an application line.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload again'**
+  String get kPartnerReviewUploadAgain;
+
+  /// Button: fix an application line.
+  ///
+  /// In en, this message translates to:
+  /// **'Change services'**
+  String get kPartnerReviewChangeServices;
+
+  /// Button: open an application line.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get kPartnerReviewView;
+
+  /// Button after a line was fixed once; {action} is the fix button's words, e.g. "Retake photo" or "Edit".
+  ///
+  /// In en, this message translates to:
+  /// **'{action} again'**
+  String kPartnerReviewFixAgain(String action);
+
+  /// What the family host may see of a member's location.
+  ///
+  /// In en, this message translates to:
+  /// **'Never'**
+  String get kFamilyRuleNever;
+
+  /// What the family host may see of a member's location.
+  ///
+  /// In en, this message translates to:
+  /// **'While on a ride'**
+  String get kFamilyRuleRide;
+
+  /// What the family host may see of a member's location.
+  ///
+  /// In en, this message translates to:
+  /// **'Always, if the member allows'**
+  String get kFamilyRuleAlways;
+
+  /// No description provided for @kFamilyMemberLineNever.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody in the family sees where you are.'**
+  String get kFamilyMemberLineNever;
+
+  /// "Shared with family" is the chip's own words.
+  ///
+  /// In en, this message translates to:
+  /// **'Your host sees your location while you are on a ride. A \"Shared with family\" chip shows whenever this is on.'**
+  String get kFamilyMemberLineRide;
+
+  /// "Share with family" is a switch's name; "Shared with family" the chip's own words.
+  ///
+  /// In en, this message translates to:
+  /// **'Your host may see your location at any time, but only after you turn on Share with family. A \"Shared with family\" chip shows whenever this is on.'**
+  String get kFamilyMemberLineAlways;
+
+  /// Joins a list: {items} is the first ones joined with ", ", {last} the last one, e.g. "Ride, Freight and Courier".
+  ///
+  /// In en, this message translates to:
+  /// **'{items} and {last}'**
+  String kFamilyListAnd(String items, String last);
+
+  /// A family member with no name.
+  ///
+  /// In en, this message translates to:
+  /// **'Member'**
+  String get kFamilyMember;
+
+  /// A family host with no name, in an invitation.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone'**
+  String get kFamilySomeone;
+
+  /// What the family pays for, when nothing: inside "…, for no services yet."
+  ///
+  /// In en, this message translates to:
+  /// **'no services yet'**
+  String get kFamilyNoServicesYet;
+
+  /// Invitation terms; {host} is the host's first name; {services} a list of services. Used when English writes the name with 's.
+  ///
+  /// In en, this message translates to:
+  /// **'You can pay with {host}\'s GET.wallet, for {services}.'**
+  String kFamilyPayWith(String host, String services);
+
+  /// Same as kFamilyPayWith, used when the host's first name ends in s (English writes only an apostrophe); translate it the same way.
+  ///
+  /// In en, this message translates to:
+  /// **'You can pay with {host}\' GET.wallet, for {services}.'**
+  String kFamilyPayWithS(String host, String services);
+
+  /// Invitation terms; {host} is the host's first name; {month} money; {services} a list of services.
+  ///
+  /// In en, this message translates to:
+  /// **'You can pay with {host}\'s GET.wallet, up to {month} a month, for {services}.'**
+  String kFamilyPayWithMonth(String host, String month, String services);
+
+  /// Same as kFamilyPayWithMonth, for a first name ending in s; translate it the same way.
+  ///
+  /// In en, this message translates to:
+  /// **'You can pay with {host}\' GET.wallet, up to {month} a month, for {services}.'**
+  String kFamilyPayWithMonthS(String host, String month, String services);
+
+  /// Invitation terms; {host} is the host's first name; {trip} the most per trip (money); {services} a list of services.
+  ///
+  /// In en, this message translates to:
+  /// **'You can pay with {host}\'s GET.wallet and {trip} a trip, for {services}.'**
+  String kFamilyPayWithTrip(String host, String trip, String services);
+
+  /// Same as kFamilyPayWithTrip, for a first name ending in s; translate it the same way.
+  ///
+  /// In en, this message translates to:
+  /// **'You can pay with {host}\' GET.wallet and {trip} a trip, for {services}.'**
+  String kFamilyPayWithTripS(String host, String trip, String services);
+
+  /// Invitation terms; {host} is the host's first name; {month} and {trip} money; {services} a list of services.
+  ///
+  /// In en, this message translates to:
+  /// **'You can pay with {host}\'s GET.wallet, up to {month} a month and {trip} a trip, for {services}.'**
+  String kFamilyPayWithMonthTrip(
+    String host,
+    String month,
+    String trip,
+    String services,
+  );
+
+  /// Same as kFamilyPayWithMonthTrip, for a first name ending in s; translate it the same way.
+  ///
+  /// In en, this message translates to:
+  /// **'You can pay with {host}\' GET.wallet, up to {month} a month and {trip} a trip, for {services}.'**
+  String kFamilyPayWithMonthTripS(
+    String host,
+    String month,
+    String trip,
+    String services,
+  );
+
+  /// Invitation terms; {host} is the host's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'{host} doesn\'t see your location. {host} sees the trips the family pays for.'**
+  String kFamilyTermsNever(String host);
+
+  /// Invitation terms; {host} is the host's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'{host} sees your location while you are on a ride the family covers, and those trips. A \"Shared with family\" chip shows whenever this is on.'**
+  String kFamilyTermsRide(String host);
+
+  /// Invitation terms; {host} is the host's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'{host} sees your location while you are on a ride, and at other times only if you turn on Share with family. A \"Shared with family\" chip shows whenever this is on.'**
+  String kFamilyTermsAlways(String host);
+
+  /// Invitation terms; {host} is the host's first name. GET.Plus is a product name.
+  ///
+  /// In en, this message translates to:
+  /// **'{host}\'s GET.Plus covers you too while {host} is a member: member prices, priority matching and the family\'s free cancels each month.'**
+  String kFamilyTermsPlus(String host);
+
+  /// Same as kFamilyTermsPlus, for a first name ending in s; translate it the same way.
+  ///
+  /// In en, this message translates to:
+  /// **'{host}\' GET.Plus covers you too while {host} is a member: member prices, priority matching and the family\'s free cancels each month.'**
+  String kFamilyTermsPlusS(String host);
+
+  /// Invitation terms.
+  ///
+  /// In en, this message translates to:
+  /// **'You can always see who can see you. Nobody can watch you without you knowing.'**
+  String get kFamilyTermsVisibility;
+
+  /// Invitation terms.
+  ///
+  /// In en, this message translates to:
+  /// **'You can leave at any time; sharing stops at once.'**
+  String get kFamilyTermsLeave;
+
+  /// Payment choice; {host} is the family host's first name. Family and GET.wallet are product names.
+  ///
+  /// In en, this message translates to:
+  /// **'Family · {host}\'s GET.wallet'**
+  String kFamilyPayLabel(String host);
+
+  /// Same as kFamilyPayLabel, for a first name ending in s; translate it the same way.
+  ///
+  /// In en, this message translates to:
+  /// **'Family · {host}\' GET.wallet'**
+  String kFamilyPayLabelS(String host);
+
+  /// The family host when their name is unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Family host'**
+  String get kFamilyHost;
+
+  /// Family payment row; {amount} is money.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} left this month for you'**
+  String kFamilyLeftThisMonth(String amount);
+
+  /// Family payment row.
+  ///
+  /// In en, this message translates to:
+  /// **'Not allowed for this service'**
+  String get kFamilyNotAllowedService;
+
+  /// Who a booking is for; {name} is a child's name.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (child)'**
+  String kFamilyChildChip(String name);
+
+  /// Who can see this ride; {name} is the host's name; {what} what they see, e.g. "live location".
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (family host): {what}.'**
+  String kFamilyViewerHost(String name, String what);
+
+  /// Who can see this ride; {name} is a family member's name; {what} what they see, e.g. "live location".
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {what}.'**
+  String kFamilyViewer(String name, String what);
+
+  /// What a family viewer sees; inside "Name: live location."
+  ///
+  /// In en, this message translates to:
+  /// **'live location'**
+  String get kFamilyLiveLocation;
+
+  /// Who can see this ride.
+  ///
+  /// In en, this message translates to:
+  /// **'GET.ride safety team: only when they open it for a report or SOS; every look is logged and you can ask to see the log.'**
+  String get kFamilySafetyTeamSees;
+
+  /// A family member's live state.
+  ///
+  /// In en, this message translates to:
+  /// **'On a ride'**
+  String get kFamilyOnARide;
+
+  /// A family member's live state; {route} is "pickup to drop-off" or one place.
+  ///
+  /// In en, this message translates to:
+  /// **'On a ride · {route}'**
+  String kFamilyOnARideRoute(String route);
+
+  /// A route: {from} is the pickup, {to} the drop-off.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} to {to}'**
+  String kFamilyFromTo(String from, String to);
+
+  /// A family member's live state.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing location'**
+  String get kFamilySharingLocation;
+
+  /// A family member's live state; {area} is a place name.
+  ///
+  /// In en, this message translates to:
+  /// **'Near {area}'**
+  String kFamilyNear(String area);
+
+  /// Who booked a child's ride, when unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Parent'**
+  String get kFamilyParent;
+
+  /// A child with no name.
+  ///
+  /// In en, this message translates to:
+  /// **'Child'**
+  String get kFamilyChild;
+
+  /// Driver's child check; {name} is the child's name; {bookedBy} who booked, e.g. a name or "Parent".
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, booked by {bookedBy}. Check the photo and ask for the 4-digit code before they get in.'**
+  String kFamilyChildIntro(String name, String bookedBy);
+
+  /// Driver's child check; {name} is the child's name; {age} their age; {bookedBy} who booked.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {age}, booked by {bookedBy}. Check the photo and ask for the 4-digit code before they get in.'**
+  String kFamilyChildIntroAge(String name, String age, String bookedBy);
+
+  /// Driver's child check; {name} is the child's name; {bookedBy} who booked.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, booked by {bookedBy}. Check the photo and ask for the 4-digit code before they get in (an adult rides along).'**
+  String kFamilyChildIntroAdult(String name, String bookedBy);
+
+  /// Driver's child check; {name} is the child's name; {age} their age; {bookedBy} who booked.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {age}, booked by {bookedBy}. Check the photo and ask for the 4-digit code before they get in (an adult rides along).'**
+  String kFamilyChildIntroAgeAdult(String name, String age, String bookedBy);
+
+  /// No description provided for @kFamilySignInAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in again to do this.'**
+  String get kFamilySignInAgain;
+
+  /// No description provided for @kFamilyDidntWork.
+  ///
+  /// In en, this message translates to:
+  /// **'That didn\'t work. Please try again.'**
+  String get kFamilyDidntWork;
+
+  /// No description provided for @kFamilyErrNotMember.
+  ///
+  /// In en, this message translates to:
+  /// **'You are not in a family that pays for you.'**
+  String get kFamilyErrNotMember;
+
+  /// Family is the feature's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Family isn\'t available in your area.'**
+  String get kFamilyErrOff;
+
+  /// No description provided for @kFamilyErrModuleOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Family payment isn\'t available for this service.'**
+  String get kFamilyErrModuleOff;
+
+  /// No description provided for @kFamilyErrServiceNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your family doesn\'t cover this service.'**
+  String get kFamilyErrServiceNotAllowed;
+
+  /// No description provided for @kFamilyErrRideLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'This is over the family limit for one trip.'**
+  String get kFamilyErrRideLimit;
+
+  /// No description provided for @kFamilyErrLimitReached.
+  ///
+  /// In en, this message translates to:
+  /// **'The family limit for this month doesn\'t cover this.'**
+  String get kFamilyErrLimitReached;
+
+  /// No description provided for @kFamilyErrNotHost.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the family host books for family members.'**
+  String get kFamilyErrNotHost;
+
+  /// No description provided for @kFamilyErrBookForOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking for a family member isn\'t available for this service.'**
+  String get kFamilyErrBookForOff;
+
+  /// No description provided for @kFamilyErrChildNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Children can\'t be booked on this service.'**
+  String get kFamilyErrChildNotAllowed;
+
+  /// No description provided for @kFamilyErrChildTooYoung.
+  ///
+  /// In en, this message translates to:
+  /// **'This child rides with an adult.'**
+  String get kFamilyErrChildTooYoung;
+
+  /// No description provided for @kFamilyErrChildrenOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Rides for children aren\'t available in your area.'**
+  String get kFamilyErrChildrenOff;
+
+  /// No description provided for @kFamilyErrOnlyForMember.
+  ///
+  /// In en, this message translates to:
+  /// **'Family payment is for a member\'s own trip.'**
+  String get kFamilyErrOnlyForMember;
+
+  /// No description provided for @kFamilyErrWomenDriversOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a child\'s trip: only women drivers take it.'**
+  String get kFamilyErrWomenDriversOnly;
+
+  /// No description provided for @kFamilyErrPickupCodeNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the child\'s pickup code to start the trip.'**
+  String get kFamilyErrPickupCodeNeeded;
+
+  /// No description provided for @kFamilyErrFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Your family is full. Ask for more members.'**
+  String get kFamilyErrFull;
+
+  /// No description provided for @kFamilyErrAlreadyInvited.
+  ///
+  /// In en, this message translates to:
+  /// **'This number is already in your family.'**
+  String get kFamilyErrAlreadyInvited;
+
+  /// No description provided for @kFamilyErrAlreadyMember.
+  ///
+  /// In en, this message translates to:
+  /// **'You are already in a family. Leave it first.'**
+  String get kFamilyErrAlreadyMember;
+
+  /// No description provided for @kFamilyErrCantInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'This number can\'t be invited.'**
+  String get kFamilyErrCantInvite;
+
+  /// No description provided for @kFamilyErrInviteGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This invitation has ended.'**
+  String get kFamilyErrInviteGone;
+
+  /// No description provided for @kFamilyErrMonthCap.
+  ///
+  /// In en, this message translates to:
+  /// **'That monthly limit is higher than your area allows.'**
+  String get kFamilyErrMonthCap;
+
+  /// No description provided for @kFamilyErrPerRideChoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick one of the per-trip limits offered.'**
+  String get kFamilyErrPerRideChoice;
+
+  /// No description provided for @kFamilyErrLocationNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your area doesn\'t allow that much location sharing.'**
+  String get kFamilyErrLocationNotAllowed;
+
+  /// No description provided for @kFamilyErrBadPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter their phone number.'**
+  String get kFamilyErrBadPhone;
+
+  /// No description provided for @kFamilyErrNameNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name.'**
+  String get kFamilyErrNameNeeded;
+
+  /// No description provided for @kFamilyErrChildAge.
+  ///
+  /// In en, this message translates to:
+  /// **'A child is under 18. Invite an adult by phone.'**
+  String get kFamilyErrChildAge;
+
+  /// No description provided for @kFamilyErrCapWanted.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for more members than you have now.'**
+  String get kFamilyErrCapWanted;
+
+  /// No description provided for @kFamilyErrReasonNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the reason, in at least 10 characters.'**
+  String get kFamilyErrReasonNeeded;
+
+  /// No description provided for @kFamilyErrCodeUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'The child was already picked up.'**
+  String get kFamilyErrCodeUsed;
+
+  /// No description provided for @kFamilyErrNotFamilyTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'The family doesn\'t pay for this trip.'**
+  String get kFamilyErrNotFamilyTrip;
+
+  /// No description provided for @kFamilyErrGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This family no longer exists.'**
+  String get kFamilyErrGone;
+
+  /// No description provided for @kFamilyErrRequestGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This request was already decided.'**
+  String get kFamilyErrRequestGone;
+
+  /// No description provided for @kFamilyErrUnknownService.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick services from the list.'**
+  String get kFamilyErrUnknownService;
+
+  /// No description provided for @kFamilyErrFixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Who the trip is for can\'t be changed.'**
+  String get kFamilyErrFixed;
+
+  /// No description provided for @kFamilyErrBusiness.
+  ///
+  /// In en, this message translates to:
+  /// **'A business trip is paid by the company, not the family.'**
+  String get kFamilyErrBusiness;
+
+  /// Family member status.
+  ///
+  /// In en, this message translates to:
+  /// **'Invited'**
+  String get kFamilyInvited;
+
+  /// Family member status.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite expired'**
+  String get kFamilyInviteExpired;
+
+  /// Family member status.
+  ///
+  /// In en, this message translates to:
+  /// **'Invited · expires today'**
+  String get kFamilyInvitedToday;
+
+  /// Family member status; {days} is 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Invited · expires in {days} day'**
+  String kFamilyInvitedDaysOne(String days);
+
+  /// Family member status; {days} is a number (not 1).
+  ///
+  /// In en, this message translates to:
+  /// **'Invited · expires in {days} days'**
+  String kFamilyInvitedDaysMany(String days);
+
+  /// Family member status.
+  ///
+  /// In en, this message translates to:
+  /// **'On a ride now'**
+  String get kFamilyOnARideNow;
+
+  /// Family member status.
+  ///
+  /// In en, this message translates to:
+  /// **'Child profile · you book their rides'**
+  String get kFamilyChildProfile;
+
+  /// Family member status.
+  ///
+  /// In en, this message translates to:
+  /// **'On a ride · shared with you'**
+  String get kFamilyOnARideShared;
+
+  /// Family member status; {spent} and {limit} are money.
+  ///
+  /// In en, this message translates to:
+  /// **'{spent} of {limit} this month'**
+  String kFamilySpentOfLimit(String spent, String limit);
+
+  /// Why GET.ride looked at a family's location (the log).
+  ///
+  /// In en, this message translates to:
+  /// **'A report'**
+  String get kFamilyReasonReport;
+
+  /// Why GET.ride looked at a family's location (the log).
+  ///
+  /// In en, this message translates to:
+  /// **'An SOS'**
+  String get kFamilyReasonSos;
+
+  /// Why GET.ride looked at a family's location (the log).
+  ///
+  /// In en, this message translates to:
+  /// **'A legal request'**
+  String get kFamilyReasonLegal;
+
+  /// Why GET.ride looked at a family's location (the log).
+  ///
+  /// In en, this message translates to:
+  /// **'Support'**
+  String get kFamilyReasonSupport;
+
+  /// Family page title; {host} is the host's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re in {host}\'s family'**
+  String kFamilyYoureIn(String host);
+
+  /// Same as kFamilyYoureIn, for a first name ending in s; translate it the same way.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re in {host}\' family'**
+  String kFamilyYoureInS(String host);
+
+  /// Popup; {host} is the host's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'You joined {host}\'s family. You can leave at any time.'**
+  String kFamilyJoined(String host);
+
+  /// Same as kFamilyJoined, for a first name ending in s; translate it the same way.
+  ///
+  /// In en, this message translates to:
+  /// **'You joined {host}\' family. You can leave at any time.'**
+  String kFamilyJoinedS(String host);
+
+  /// City to City payment; {owner} is the family host's first name. GET wallet is a product name.
+  ///
+  /// In en, this message translates to:
+  /// **'{owner}\'s GET wallet'**
+  String kFamilyOwnerGetWallet(String owner);
+
+  /// Same as kFamilyOwnerGetWallet, for a first name ending in s; translate it the same way.
+  ///
+  /// In en, this message translates to:
+  /// **'{owner}\' GET wallet'**
+  String kFamilyOwnerGetWalletS(String owner);
+
+  /// A ride's status.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding a driver'**
+  String get kModelsStatusOpen;
+
+  /// A ride's status.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver on the way'**
+  String get kModelsStatusAccepted;
+
+  /// A ride's status.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver has arrived'**
+  String get kModelsStatusArrived;
+
+  /// A ride's status.
+  ///
+  /// In en, this message translates to:
+  /// **'On trip'**
+  String get kModelsStatusOnTrip;
+
+  /// A ride's status.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get kModelsStatusCompleted;
+
+  /// A ride's status.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get kModelsStatusCancelled;
+
+  /// A ride's status.
+  ///
+  /// In en, this message translates to:
+  /// **'No driver found'**
+  String get kModelsStatusExpired;
+
+  /// The passenger when their name is unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Passenger'**
+  String get kModelsPassenger;
+
+  /// A proposed new drop-off with no name or address.
+  ///
+  /// In en, this message translates to:
+  /// **'new drop-off'**
+  String get kModelsNewDropOff;
+
+  /// A support ticket with no subject.
+  ///
+  /// In en, this message translates to:
+  /// **'Support'**
+  String get kModelsSupport;
+
+  /// Dispatch: adding staff to a stand.
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t give that role.'**
+  String get kDispatchRepositoryCantGiveRole;
+
+  /// Dispatch: adding staff to a taxi stand.
+  ///
+  /// In en, this message translates to:
+  /// **'They are already the stand admin there.'**
+  String get kDispatchRepositoryAlreadyAdmin;
+
+  /// Dispatch: adding staff to a stand.
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t add yourself as staff.'**
+  String get kDispatchRepositorySelf;
+
+  /// Dispatch: adding staff to a stand.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the name and phone number.'**
+  String get kDispatchRepositoryCheckNamePhone;
+
+  /// Dispatch: adding staff; {code} is a technical error code.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t create the ID ({code}). Try again.'**
+  String kDispatchRepositoryCouldntCreateId(String code);
+
+  /// No description provided for @kDispatchRepositoryNoGateway.
+  ///
+  /// In en, this message translates to:
+  /// **'No payment gateway set for dispatch: take it at the counter.'**
+  String get kDispatchRepositoryNoGateway;
+
+  /// Dispatch payment link.
+  ///
+  /// In en, this message translates to:
+  /// **'The link is made once the fare is known.'**
+  String get kDispatchRepositoryFareUnknown;
+
+  /// No description provided for @kDispatchRepositoryAlreadyPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'This order is already paid.'**
+  String get kDispatchRepositoryAlreadyPaid;
+
+  /// No description provided for @kDispatchRepositoryOrderClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'This order is closed.'**
+  String get kDispatchRepositoryOrderClosed;
+
+  /// No description provided for @kDispatchRepositoryGatewayNeedsForm.
+  ///
+  /// In en, this message translates to:
+  /// **'This payment gateway can\'t send a link. Pick another for dispatch payment links.'**
+  String get kDispatchRepositoryGatewayNeedsForm;
+
+  /// No description provided for @kDispatchRepositoryNotAuthorized.
+  ///
+  /// In en, this message translates to:
+  /// **'Only this stand\'s people can send its payment link.'**
+  String get kDispatchRepositoryNotAuthorized;
+
+  /// No description provided for @kDispatchRepositoryLinkFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The payment link couldn\'t be made. Try again.'**
+  String get kDispatchRepositoryLinkFailed;
+
+  /// Field of a vehicle grant (VOC) document.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration date'**
+  String get kApproverInboxRepositoryRegistrationDate;
+
+  /// Field of a document.
+  ///
+  /// In en, this message translates to:
+  /// **'Start date'**
+  String get kApproverInboxRepositoryStartDate;
+
+  /// A person with no name.
+  ///
+  /// In en, this message translates to:
+  /// **'User'**
+  String get kApproverInboxRepositoryUser;
+
+  /// A document with no name.
+  ///
+  /// In en, this message translates to:
+  /// **'Document'**
+  String get kApproverInboxRepositoryDocument;
+
+  /// Vehicle photo: from the front.
+  ///
+  /// In en, this message translates to:
+  /// **'Front'**
+  String get kApproverInboxRepositoryFront;
+
+  /// Vehicle photo: from the back.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get kApproverInboxRepositoryBack;
+
+  /// Vehicle photo: the left side.
+  ///
+  /// In en, this message translates to:
+  /// **'Left'**
+  String get kApproverInboxRepositoryLeft;
+
+  /// Vehicle photo: the right side.
+  ///
+  /// In en, this message translates to:
+  /// **'Right'**
+  String get kApproverInboxRepositoryRight;
 }
 
 class _AppLocalizationsDelegate

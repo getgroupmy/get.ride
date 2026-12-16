@@ -5,6 +5,8 @@
 /// charged on.
 library;
 
+import '../l10n/l10n.dart' show appText;
+
 /// Largest single charge accepted (migration 0100's check).
 const tripChargeMax = 10000.0;
 
@@ -49,15 +51,15 @@ double? parseChargeAmount(String raw) {
   required String note,
 }) {
   final t = parseChargeAmount(tolls), o = parseChargeAmount(other);
-  if (t == null) return (charges: null, problem: 'Enter the tolls as an amount, e.g. 5.50.');
-  if (o == null) return (charges: null, problem: 'Enter the other charges as an amount, e.g. 3.00.');
+  if (t == null) return (charges: null, problem: appText.kTripChargesTollsNotAmount);
+  if (o == null) return (charges: null, problem: appText.kTripChargesOtherNotAmount);
   if (t > tripChargeMax || o > tripChargeMax) {
-    return (charges: null, problem: 'A charge can be at most ${tripChargeMax.toStringAsFixed(0)}.');
+    return (charges: null, problem: appText.kTripChargesTooBig(tripChargeMax.toStringAsFixed(0)));
   }
   final n = note.trim();
-  if (o > 0 && n.isEmpty) return (charges: null, problem: 'Say what the other charges are for.');
+  if (o > 0 && n.isEmpty) return (charges: null, problem: appText.kTripChargesSayWhatFor);
   if (n.length > tripChargeNoteMax) {
-    return (charges: null, problem: 'Keep the note under $tripChargeNoteMax characters.');
+    return (charges: null, problem: appText.kTripChargesNoteTooLong('$tripChargeNoteMax'));
   }
   return (charges: TripCharges(tolls: t, other: o, note: n.isEmpty ? null : n), problem: null);
 }

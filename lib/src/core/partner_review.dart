@@ -16,6 +16,7 @@
 library;
 
 import '../admin/screens/people/people_logic.dart' show parseStringList;
+import '../l10n/l10n.dart' show appText;
 import 'date_order.dart' show formatStoredDateForUser;
 import 'doc_auto_check.dart' show platePhotoText;
 import 'document_text.dart' show IdDocType;
@@ -23,21 +24,32 @@ import 'partner_onboarding.dart' show OnboardingStep;
 
 /// The groups, in the order the admin and the driver read them.
 enum ReviewGroup {
-  details('details', 'Your details'),
-  nationalId('national_id', 'National ID'),
-  company('company', 'Your company'),
-  driverPermit('driver_permit', 'Driver permit'),
-  services('services', 'Partner Service type'),
-  vehicle('vehicle', 'Vehicle'),
-  vehicleDocs('vehicle_documents', 'Vehicle documents'),
-  serviceDocs('service_documents', 'Service documents'),
-  vehiclePermits('vehicle_permits', 'Vehicle permits');
+  details('details'),
+  nationalId('national_id'),
+  company('company'),
+  driverPermit('driver_permit'),
+  services('services'),
+  vehicle('vehicle'),
+  vehicleDocs('vehicle_documents'),
+  serviceDocs('service_documents'),
+  vehiclePermits('vehicle_permits');
 
-  const ReviewGroup(this.key, this.label);
+  const ReviewGroup(this.key);
 
   /// The value kept in `partner_review_items.item_group`.
   final String key;
-  final String label;
+
+  String get label => switch (this) {
+        ReviewGroup.details => appText.kPartnerReviewGroupDetails,
+        ReviewGroup.nationalId => appText.kPartnerReviewGroupNationalId,
+        ReviewGroup.company => appText.kPartnerReviewGroupCompany,
+        ReviewGroup.driverPermit => appText.kPartnerReviewGroupDriverPermit,
+        ReviewGroup.services => appText.kPartnerReviewGroupServices,
+        ReviewGroup.vehicle => appText.kPartnerReviewGroupVehicle,
+        ReviewGroup.vehicleDocs => appText.kPartnerReviewGroupVehicleDocs,
+        ReviewGroup.serviceDocs => appText.kPartnerReviewGroupServiceDocs,
+        ReviewGroup.vehiclePermits => appText.kPartnerReviewGroupVehiclePermits,
+      };
 
   static ReviewGroup? parse(Object? v) => values.where((g) => g.key == '$v').firstOrNull;
 }
@@ -143,15 +155,15 @@ String reviewValueText(String key, Object? value) {
   if (value is List) {
     final parts = [for (final v in value) if (_text(v) != null) _text(v)!];
     if (key == 'services') return parts.isEmpty ? '—' : parts.join(', ');
-    return '${parts.length} of ${value.length} added';
+    return appText.kPartnerReviewFilesAdded('${parts.length}', '${value.length}');
   }
   if (value is Map) {
     final number = _text(value['document_number']);
     final expiry = _text(value['expiry_date']);
     return [
       ?number,
-      if (expiry != null) 'valid until ${formatStoredDateForUser(expiry)}',
-    ].join(' · ').ifEmpty(_text(value['file_url']) == null ? 'Not uploaded' : 'Uploaded');
+      if (expiry != null) appText.kPartnerReviewValidUntil(formatStoredDateForUser(expiry)),
+    ].join(' · ').ifEmpty(_text(value['file_url']) == null ? appText.kPartnerReviewNotUploaded : appText.kPartnerReviewUploaded);
   }
   final t = _text(value);
   if (t == null) return '—';
@@ -606,11 +618,11 @@ String reviewAdminStatus(ReviewItem? i) => switch (i?.state) {
 
 /// The driver's line status, as on "Changes needed".
 String reviewDriverStatus(ReviewItem i) {
-  if (i.fixed) return 'Fixed · will be sent with your application';
+  if (i.fixed) return appText.kPartnerReviewFixed;
   return switch (i.state) {
-    ReviewState.approved => 'Approved',
-    ReviewState.rejected => 'Rejected: ${i.note ?? ''}',
-    ReviewState.edited => 'Changed by admin: ${i.note ?? ''}',
+    ReviewState.approved => appText.kPartnerReviewApproved,
+    ReviewState.rejected => appText.kPartnerReviewRejected(i.note ?? ''),
+    ReviewState.edited => appText.kPartnerReviewChangedByAdmin(i.note ?? ''),
   };
 }
 
@@ -625,22 +637,22 @@ bool reviewCanResend(Iterable<ReviewItem> items) => reviewItemsLeft(items) == 0;
 typedef ReviewFix = ({String label, bool photo, OnboardingStep? step});
 
 ReviewFix reviewFixFor(String key) {
-  if (key == 'details.photo') return (label: 'Retake photo', photo: true, step: OnboardingStep.avatar);
-  if (key.startsWith('details.')) return (label: 'Edit', photo: false, step: OnboardingStep.details);
-  if (key.startsWith('id.')) return (label: 'Retake photo', photo: true, step: OnboardingStep.id);
-  if (key == 'company.document') return (label: 'Upload again', photo: false, step: OnboardingStep.company);
-  if (key.startsWith('company.')) return (label: 'Edit', photo: false, step: OnboardingStep.company);
-  if (key == 'permit.photos') return (label: 'Retake photo', photo: true, step: OnboardingStep.driverPermit);
-  if (key.startsWith('permit.')) return (label: 'Edit', photo: false, step: OnboardingStep.driverPermit);
-  if (key == 'services') return (label: 'Change services', photo: false, step: OnboardingStep.partnerType);
-  if (key == 'vehicle.photos') return (label: 'Retake photo', photo: true, step: OnboardingStep.vehicle);
+  if (key == 'details.photo') return (label: appText.kPartnerReviewRetakePhoto, photo: true, step: OnboardingStep.avatar);
+  if (key.startsWith('details.')) return (label: appText.kPartnerReviewEdit, photo: false, step: OnboardingStep.details);
+  if (key.startsWith('id.')) return (label: appText.kPartnerReviewRetakePhoto, photo: true, step: OnboardingStep.id);
+  if (key == 'company.document') return (label: appText.kPartnerReviewUploadAgain, photo: false, step: OnboardingStep.company);
+  if (key.startsWith('company.')) return (label: appText.kPartnerReviewEdit, photo: false, step: OnboardingStep.company);
+  if (key == 'permit.photos') return (label: appText.kPartnerReviewRetakePhoto, photo: true, step: OnboardingStep.driverPermit);
+  if (key.startsWith('permit.')) return (label: appText.kPartnerReviewEdit, photo: false, step: OnboardingStep.driverPermit);
+  if (key == 'services') return (label: appText.kPartnerReviewChangeServices, photo: false, step: OnboardingStep.partnerType);
+  if (key == 'vehicle.photos') return (label: appText.kPartnerReviewRetakePhoto, photo: true, step: OnboardingStep.vehicle);
   if (const {'vehicle.grant', 'vehicle.authorisation', 'vehicle.agreement'}.contains(key)) {
-    return (label: 'Upload again', photo: false, step: OnboardingStep.vehicle);
+    return (label: appText.kPartnerReviewUploadAgain, photo: false, step: OnboardingStep.vehicle);
   }
-  if (key.startsWith('vehicle.')) return (label: 'Edit', photo: false, step: OnboardingStep.vehicle);
-  if (key.startsWith('doc:vehicle:')) return (label: 'Upload again', photo: false, step: OnboardingStep.vehicleDocs);
-  if (key.startsWith('doc:provider:')) return (label: 'Upload again', photo: false, step: OnboardingStep.requirements);
-  return (label: 'View', photo: false, step: null);
+  if (key.startsWith('vehicle.')) return (label: appText.kPartnerReviewEdit, photo: false, step: OnboardingStep.vehicle);
+  if (key.startsWith('doc:vehicle:')) return (label: appText.kPartnerReviewUploadAgain, photo: false, step: OnboardingStep.vehicleDocs);
+  if (key.startsWith('doc:provider:')) return (label: appText.kPartnerReviewUploadAgain, photo: false, step: OnboardingStep.requirements);
+  return (label: appText.kPartnerReviewView, photo: false, step: null);
 }
 
 /// Where the fix opens in the app.

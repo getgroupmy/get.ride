@@ -8,6 +8,8 @@
 // shape, both pages. Pure: the view-models come from the rows.
 library;
 
+import '../l10n/l10n.dart' show appText;
+
 /// Whether GET.ride has uploaded the permit yet.
 enum ProvidedPermitState { waiting, onFile }
 
@@ -32,7 +34,7 @@ class ProvidedPermit {
 
   /// What the driver / admin reads beside the permit.
   String get statusLine =>
-      waiting ? 'Waiting for GET.ride to upload it' : 'Uploaded by GET.ride';
+      waiting ? appText.kProvidedPermitsWaiting : appText.kProvidedPermitsUploaded;
 }
 
 String? _text(Object? v) {
@@ -58,7 +60,7 @@ List<ProvidedPermit> providedPermits(
     if (type == null && !waiting) continue;
     out.add(ProvidedPermit(
       service: _text(s['service']) ?? '',
-      name: _text(s['permit_name']) ?? 'Vehicle permit',
+      name: _text(s['permit_name']) ?? appText.kProvidedPermitsVehiclePermit,
       state: waiting ? ProvidedPermitState.waiting : ProvidedPermitState.onFile,
       plate: plate,
       permitType: type,

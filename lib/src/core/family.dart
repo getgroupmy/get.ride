@@ -11,6 +11,7 @@
 library;
 
 import 'booking_modules.dart' show bookingModule, familyModuleGetPlus;
+import '../l10n/l10n.dart' show appText;
 import 'commission.dart' show Geo;
 import 'payment_types.dart';
 
@@ -26,13 +27,18 @@ const familyC2cPayment = 'family';
 
 /// What the host may see of a member, at most the admin's rule.
 enum FamilyLocationRule {
-  never('never', 'Never'),
-  ride('ride', 'While on a ride'),
-  always('always', 'Always, if the member allows');
+  never('never'),
+  ride('ride'),
+  always('always');
 
-  const FamilyLocationRule(this.db, this.label);
+  const FamilyLocationRule(this.db);
   final String db;
-  final String label;
+
+  String get label => switch (this) {
+    never => appText.kFamilyRuleNever,
+    ride => appText.kFamilyRuleRide,
+    always => appText.kFamilyRuleAlways,
+  };
 
   static FamilyLocationRule parse(Object? v) {
     for (final r in values) {
@@ -46,10 +52,9 @@ enum FamilyLocationRule {
 
   /// What the member reads about it.
   String get memberLine => switch (this) {
-    never => 'Nobody in the family sees where you are.',
-    ride => 'Your host sees your location while you are on a ride. A "Shared with family" chip shows whenever this is on.',
-    always => 'Your host may see your location at any time, but only after you turn on Share with family. '
-        'A "Shared with family" chip shows whenever this is on.',
+    never => appText.kFamilyMemberLineNever,
+    ride => appText.kFamilyMemberLineRide,
+    always => appText.kFamilyMemberLineAlways,
   };
 }
 
@@ -421,7 +426,7 @@ class FamilyMember {
 
   factory FamilyMember.fromJson(Map<String, dynamic> m) => FamilyMember(
     id: '${m['id']}',
-    name: _s(m['name']) ?? 'Member',
+    name: _s(m['name']) ?? appText.kFamilyMember,
     kind: _s(m['kind']) ?? 'member',
     status: _s(m['status']) ?? 'active',
     relation: _s(m['relation']),
@@ -530,7 +535,7 @@ class FamilyInvite {
 
   factory FamilyInvite.fromJson(Map<String, dynamic> m) => FamilyInvite(
     member: FamilyMember.fromJson(m),
-    hostName: _s(m['hostName']) ?? 'Someone',
+    hostName: _s(m['hostName']) ?? appText.kFamilySomeone,
     adminLocationRule: FamilyLocationRule.parse(m['adminLocationRule']),
     modules: [if (m['modules'] is List) for (final x in m['modules'] as List) '$x'],
   );
@@ -543,13 +548,22 @@ class FamilyInvite {
 String familyList(List<String> items) => switch (items.length) {
   0 => '',
   1 => items.first,
-  _ => '${items.sublist(0, items.length - 1).join(', ')} and ${items.last}',
+  _ => appText.kFamilyListAnd(items.sublist(0, items.length - 1).join(', '), items.last),
 };
 
 /// "Karpal's" (or "James'").
 String possessive(String name) {
   final n = name.trim().split(RegExp(r'\s+')).first;
   return n.endsWith('s') ? "$n'" : "$n's";
+}
+
+/// A whole sentence about [name]'s (first name) family, wallet or plan, so
+/// translators get the sentence rather than an English "X's": [regular]
+/// takes the first name where English writes "Karpal's", [endsInS] where it
+/// writes "James'" (each language translates both the same way).
+String familyHostSentence(String name, String Function(String first) regular, String Function(String first) endsInS) {
+  final n = name.trim().split(RegExp(r'\s+')).first;
+  return n.endsWith('s') ? endsInS(n) : regular(n);
 }
 
 /// The plain terms an invitee reads before Join (icon name, words): what the
@@ -564,31 +578,39 @@ List<(String, String)> familyJoinTerms(FamilyInvite i, String Function(num) mone
   final plusName = bookingModule(familyModuleGetPlus)?.name ?? 'GET.Plus';
   final plus = i.modules.contains(plusName);
   final paid = [for (final m in i.modules) if (m != plusName) m];
-  final services = paid.isEmpty ? 'no services yet' : familyList(paid);
-  final pays = StringBuffer("You can pay with ${possessive(i.hostName)} GET.wallet");
-  if (limit != null) pays.write(', up to ${money(limit)} a month');
-  if (perTrip != null) pays.write(' and ${money(perTrip)} a trip');
-  pays.write(', for $services.');
+  final services = paid.isEmpty ? appText.kFamilyNoServicesYet : familyList(paid);
+  final month = limit == null ? null : money(limit);
+  final trip = perTrip == null ? null : money(perTrip);
+  final pays = familyHostSentence(
+    i.hostName,
+    (h) => month == null
+        ? (trip == null ? appText.kFamilyPayWith(h, services) : appText.kFamilyPayWithTrip(h, trip, services))
+        : (trip == null
+              ? appText.kFamilyPayWithMonth(h, month, services)
+              : appText.kFamilyPayWithMonthTrip(h, month, trip, services)),
+    (h) => month == null
+        ? (trip == null ? appText.kFamilyPayWithS(h, services) : appText.kFamilyPayWithTripS(h, trip, services))
+        : (trip == null
+              ? appText.kFamilyPayWithMonthS(h, month, services)
+              : appText.kFamilyPayWithMonthTripS(h, month, trip, services)),
+  );
   final where = switch (i.location) {
-    FamilyLocationRule.never => '$host doesn\'t see your location. $host sees the trips the family pays for.',
-    FamilyLocationRule.ride => '$host sees your location while you are on a ride the family covers, and those trips. '
-        'A "Shared with family" chip shows whenever this is on.',
-    FamilyLocationRule.always => '$host sees your location while you are on a ride, and at other times only if you '
-        'turn on Share with family. A "Shared with family" chip shows whenever this is on.',
+    FamilyLocationRule.never => appText.kFamilyTermsNever(host),
+    FamilyLocationRule.ride => appText.kFamilyTermsRide(host),
+    FamilyLocationRule.always => appText.kFamilyTermsAlways(host),
   };
   return [
-    ('payments', pays.toString()),
-    if (plus)
-      ('workspace_premium', "${possessive(i.hostName)} GET.Plus covers you too while $host is a member: "
-          "member prices, priority matching and the family's free cancels each month."),
+    ('payments', pays),
+    if (plus) ('workspace_premium', familyHostSentence(i.hostName, appText.kFamilyTermsPlus, appText.kFamilyTermsPlusS)),
     ('location_on', where),
-    ('visibility', 'You can always see who can see you. Nobody can watch you without you knowing.'),
-    ('logout', 'You can leave at any time; sharing stops at once.'),
+    ('visibility', appText.kFamilyTermsVisibility),
+    ('logout', appText.kFamilyTermsLeave),
   ];
 }
 
 /// The payment row's label: "Family · Karpal's GET.wallet".
-String familyPayLabel(String hostName) => 'Family · ${possessive(hostName)} GET.wallet';
+String familyPayLabel(String hostName) =>
+    familyHostSentence(hostName, appText.kFamilyPayLabel, appText.kFamilyPayLabelS);
 
 /// The Family row of a booking screen (family_pay_option).
 class FamilyPayOption {
@@ -605,7 +627,7 @@ class FamilyPayOption {
     if (json is! Map) return null;
     return FamilyPayOption(
       available: _b(json['available']),
-      hostName: _s(json['hostName']) ?? 'Family host',
+      hostName: _s(json['hostName']) ?? appText.kFamilyHost,
       left: _d(json['left']),
       code: _s(json['code']),
       message: _s(json['message']),
@@ -613,7 +635,7 @@ class FamilyPayOption {
   }
 
   String note(String Function(num) money) =>
-      available ? '${money(left ?? 0)} left this month for you' : (message ?? 'Not allowed for this service');
+      available ? appText.kFamilyLeftThisMonth(money(left ?? 0)) : (message ?? appText.kFamilyNotAllowedService);
 }
 
 /// A booking screen's payment list with the Family row first, while the
@@ -649,7 +671,7 @@ class FamilyPassenger {
 
   factory FamilyPassenger.fromJson(Map<String, dynamic> m) => FamilyPassenger(
     id: '${m['id']}',
-    name: _s(m['name']) ?? 'Member',
+    name: _s(m['name']) ?? appText.kFamilyMember,
     kind: _s(m['kind']) ?? 'member',
     phone: _s(m['phone']),
     age: _i(m['age']),
@@ -660,7 +682,7 @@ class FamilyPassenger {
   );
 
   /// The chip's words.
-  String get label => isChild ? '$name (child)' : name;
+  String get label => isChild ? appText.kFamilyChildChip(name) : name;
 }
 
 /// The host's pick of who rides in the family: a member or child, and
@@ -714,7 +736,7 @@ class FamilyTripStatus {
       viewers: [
         if (m['viewers'] is List)
           for (final v in m['viewers'] as List)
-            if (v is Map) (name: _s(v['name']) ?? 'Family host', what: _s(v['what']) ?? '', role: _s(v['role']) ?? 'host'),
+            if (v is Map) (name: _s(v['name']) ?? appText.kFamilyHost, what: _s(v['what']) ?? '', role: _s(v['role']) ?? 'host'),
       ],
     );
   }
@@ -724,8 +746,9 @@ class FamilyTripStatus {
 /// logged access (the only other way, never hidden).
 List<String> whoCanSeeLines(FamilyTripStatus s) => [
   for (final v in s.viewers)
-    '${v.name}${v.role == 'host' ? ' (family host)' : ''}: ${v.what.isEmpty ? 'live location' : v.what.toLowerCase()}.',
-  'GET.ride safety team: only when they open it for a report or SOS; every look is logged and you can ask to see the log.',
+    if (v.what.isEmpty ? appText.kFamilyLiveLocation : v.what.toLowerCase() case final what)
+      v.role == 'host' ? appText.kFamilyViewerHost(v.name, what) : appText.kFamilyViewer(v.name, what),
+  appText.kFamilySafetyTeamSees,
 ];
 
 /// One member the host may see now (family_live).
@@ -744,7 +767,7 @@ class FamilyLiveItem {
 
   factory FamilyLiveItem.fromJson(Map<String, dynamic> m) => FamilyLiveItem(
     memberId: '${m['memberId']}',
-    name: _s(m['name']) ?? 'Member',
+    name: _s(m['name']) ?? appText.kFamilyMember,
     kind: _s(m['kind']) ?? 'member',
     trip: _s(m['trip']),
     status: _s(m['status']),
@@ -761,10 +784,11 @@ class FamilyLiveItem {
 
   String get line {
     if (trip != null) {
-      final route = [pickup, drop].whereType<String>().join(' to ');
-      return 'On a ride${route.isEmpty ? '' : ' · $route'}';
+      final p = pickup, d = drop;
+      final route = p != null && d != null ? appText.kFamilyFromTo(p, d) : (p ?? d);
+      return route == null ? appText.kFamilyOnARide : appText.kFamilyOnARideRoute(route);
     }
-    return area == null ? 'Sharing location' : 'Near $area';
+    return area == null ? appText.kFamilySharingLocation : appText.kFamilyNear(area!);
   }
 }
 
@@ -773,17 +797,17 @@ bool isPickupCode(String s) => RegExp(r'^\d{4}$').hasMatch(s.trim());
 
 /// The child's check for the driver (family_driver_child).
 class FamilyChildCheck {
-  const FamilyChildCheck({
+  FamilyChildCheck({
     required this.name,
     this.age,
     this.photoUrl,
-    this.bookedBy = 'Parent',
+    String? bookedBy,
     this.relation,
     this.withAdult = false,
     this.verified = false,
     this.locked = false,
     this.triesLeft = 3,
-  });
+  }) : bookedBy = bookedBy ?? appText.kFamilyParent;
   final String name;
   final int? age;
   final String? photoUrl;
@@ -797,10 +821,10 @@ class FamilyChildCheck {
   static FamilyChildCheck? fromJson(Object? json) {
     if (json is! Map) return null;
     return FamilyChildCheck(
-      name: _s(json['name']) ?? 'Child',
+      name: _s(json['name']) ?? appText.kFamilyChild,
       age: _i(json['age']),
       photoUrl: _s(json['photoUrl']),
-      bookedBy: _s(json['bookedBy']) ?? 'Parent',
+      bookedBy: _s(json['bookedBy']),
       relation: _s(json['relation']),
       withAdult: _b(json['withAdult']),
       verified: _b(json['verified']),
@@ -812,9 +836,11 @@ class FamilyChildCheck {
   String get first => name.trim().split(RegExp(r'\s+')).first;
 
   /// The driver's line above the code boxes.
-  String get intro =>
-      '${age == null ? name : '$name, $age'}, booked by $bookedBy. Check the photo and ask for the 4-digit code '
-      'before ${withAdult ? 'they get in (an adult rides along)' : 'they get in'}.';
+  String get intro => age == null
+      ? (withAdult ? appText.kFamilyChildIntroAdult(name, bookedBy) : appText.kFamilyChildIntro(name, bookedBy))
+      : (withAdult
+            ? appText.kFamilyChildIntroAgeAdult(name, '$age', bookedBy)
+            : appText.kFamilyChildIntroAge(name, '$age', bookedBy));
 }
 
 /// The host's view of a child's code (family_child_code).
@@ -871,60 +897,64 @@ String familyProblem(Object error) {
   for (final e in _familyWords.entries) {
     if (s.contains(e.key)) return e.value;
   }
-  if (s.contains('not_authorized')) return 'Sign in again to do this.';
-  return 'That didn\'t work. Please try again.';
+  if (s.contains('not_authorized')) return appText.kFamilySignInAgain;
+  return appText.kFamilyDidntWork;
 }
 
-const _familyWords = {
-    'FAMILY_NOT_MEMBER': 'You are not in a family that pays for you.',
-    'FAMILY_OFF': 'Family isn\'t available in your area.',
-    'FAMILY_MODULE_OFF': 'Family payment isn\'t available for this service.',
-    'FAMILY_SERVICE_NOT_ALLOWED': 'Your family doesn\'t cover this service.',
-    'FAMILY_RIDE_LIMIT': 'This is over the family limit for one trip.',
-    'FAMILY_LIMIT_REACHED': 'The family limit for this month doesn\'t cover this.',
-    'FAMILY_NOT_HOST': 'Only the family host books for family members.',
-    'FAMILY_BOOK_FOR_OFF': 'Booking for a family member isn\'t available for this service.',
-    'FAMILY_CHILD_NOT_ALLOWED': 'Children can\'t be booked on this service.',
-    'FAMILY_CHILD_TOO_YOUNG': 'This child rides with an adult.',
-    'FAMILY_CHILDREN_OFF': 'Rides for children aren\'t available in your area.',
-    'FAMILY_ONLY_FOR_MEMBER': 'Family payment is for a member\'s own trip.',
-    'FAMILY_WOMEN_DRIVERS_ONLY': 'This is a child\'s trip: only women drivers take it.',
-    'FAMILY_PICKUP_CODE_NEEDED': 'Enter the child\'s pickup code to start the trip.',
-    'FAMILY_FULL': 'Your family is full. Ask for more members.',
-    'FAMILY_ALREADY_INVITED': 'This number is already in your family.',
-    'FAMILY_ALREADY_MEMBER': 'You are already in a family. Leave it first.',
-    'FAMILY_CANT_INVITE': 'This number can\'t be invited.',
-    'FAMILY_INVITE_GONE': 'This invitation has ended.',
-    'FAMILY_MONTH_CAP': 'That monthly limit is higher than your area allows.',
-    'FAMILY_PER_RIDE_CHOICE': 'Pick one of the per-trip limits offered.',
-    'FAMILY_LOCATION_NOT_ALLOWED': 'Your area doesn\'t allow that much location sharing.',
-    'FAMILY_BAD_PHONE': 'Enter their phone number.',
-    'FAMILY_NAME_NEEDED': 'Enter a name.',
-    'FAMILY_CHILD_AGE': 'A child is under 18. Invite an adult by phone.',
-    'FAMILY_CAP_WANTED': 'Ask for more members than you have now.',
-    'FAMILY_REASON_NEEDED': 'Give the reason, in at least 10 characters.',
-    'FAMILY_CODE_USED': 'The child was already picked up.',
-    'FAMILY_NOT_FAMILY_TRIP': 'The family doesn\'t pay for this trip.',
-    'FAMILY_GONE': 'This family no longer exists.',
-    'FAMILY_REQUEST_GONE': 'This request was already decided.',
-    'FAMILY_UNKNOWN_SERVICE': 'Pick services from the list.',
-    'FAMILY_FIXED': 'Who the trip is for can\'t be changed.',
-    'FAMILY_BUSINESS': 'A business trip is paid by the company, not the family.',
+Map<String, String> get _familyWords => {
+    'FAMILY_NOT_MEMBER': appText.kFamilyErrNotMember,
+    'FAMILY_OFF': appText.kFamilyErrOff,
+    'FAMILY_MODULE_OFF': appText.kFamilyErrModuleOff,
+    'FAMILY_SERVICE_NOT_ALLOWED': appText.kFamilyErrServiceNotAllowed,
+    'FAMILY_RIDE_LIMIT': appText.kFamilyErrRideLimit,
+    'FAMILY_LIMIT_REACHED': appText.kFamilyErrLimitReached,
+    'FAMILY_NOT_HOST': appText.kFamilyErrNotHost,
+    'FAMILY_BOOK_FOR_OFF': appText.kFamilyErrBookForOff,
+    'FAMILY_CHILD_NOT_ALLOWED': appText.kFamilyErrChildNotAllowed,
+    'FAMILY_CHILD_TOO_YOUNG': appText.kFamilyErrChildTooYoung,
+    'FAMILY_CHILDREN_OFF': appText.kFamilyErrChildrenOff,
+    'FAMILY_ONLY_FOR_MEMBER': appText.kFamilyErrOnlyForMember,
+    'FAMILY_WOMEN_DRIVERS_ONLY': appText.kFamilyErrWomenDriversOnly,
+    'FAMILY_PICKUP_CODE_NEEDED': appText.kFamilyErrPickupCodeNeeded,
+    'FAMILY_FULL': appText.kFamilyErrFull,
+    'FAMILY_ALREADY_INVITED': appText.kFamilyErrAlreadyInvited,
+    'FAMILY_ALREADY_MEMBER': appText.kFamilyErrAlreadyMember,
+    'FAMILY_CANT_INVITE': appText.kFamilyErrCantInvite,
+    'FAMILY_INVITE_GONE': appText.kFamilyErrInviteGone,
+    'FAMILY_MONTH_CAP': appText.kFamilyErrMonthCap,
+    'FAMILY_PER_RIDE_CHOICE': appText.kFamilyErrPerRideChoice,
+    'FAMILY_LOCATION_NOT_ALLOWED': appText.kFamilyErrLocationNotAllowed,
+    'FAMILY_BAD_PHONE': appText.kFamilyErrBadPhone,
+    'FAMILY_NAME_NEEDED': appText.kFamilyErrNameNeeded,
+    'FAMILY_CHILD_AGE': appText.kFamilyErrChildAge,
+    'FAMILY_CAP_WANTED': appText.kFamilyErrCapWanted,
+    'FAMILY_REASON_NEEDED': appText.kFamilyErrReasonNeeded,
+    'FAMILY_CODE_USED': appText.kFamilyErrCodeUsed,
+    'FAMILY_NOT_FAMILY_TRIP': appText.kFamilyErrNotFamilyTrip,
+    'FAMILY_GONE': appText.kFamilyErrGone,
+    'FAMILY_REQUEST_GONE': appText.kFamilyErrRequestGone,
+    'FAMILY_UNKNOWN_SERVICE': appText.kFamilyErrUnknownService,
+    'FAMILY_FIXED': appText.kFamilyErrFixed,
+    'FAMILY_BUSINESS': appText.kFamilyErrBusiness,
 };
 
 /// The host's line under a member's name.
 String familyMemberLine(FamilyMember m, String Function(num) money, DateTime now) {
   if (m.isInvited) {
     final left = m.expiresAt?.difference(now);
-    if (left == null) return 'Invited';
-    if (left.isNegative) return 'Invite expired';
+    if (left == null) return appText.kFamilyInvited;
+    if (left.isNegative) return appText.kFamilyInviteExpired;
     final days = left.inDays;
-    return days == 0 ? 'Invited · expires today' : 'Invited · expires in $days day${days == 1 ? '' : 's'}';
+    return days == 0
+        ? appText.kFamilyInvitedToday
+        : days == 1
+        ? appText.kFamilyInvitedDaysOne('$days')
+        : appText.kFamilyInvitedDaysMany('$days');
   }
-  if (m.status == 'expired') return 'Invite expired';
-  if (m.isChild) return m.onTrip ? 'On a ride now' : 'Child profile · you book their rides';
-  if (m.onTrip) return 'On a ride · shared with you';
-  return '${money(m.spent)} of ${money(m.limit)} this month';
+  if (m.status == 'expired') return appText.kFamilyInviteExpired;
+  if (m.isChild) return m.onTrip ? appText.kFamilyOnARideNow : appText.kFamilyChildProfile;
+  if (m.onTrip) return appText.kFamilyOnARideShared;
+  return appText.kFamilySpentOfLimit(money(m.spent), money(m.limit));
 }
 
 /// A row of the admin's family list (family_admin_list).
@@ -1006,11 +1036,11 @@ class FamilyViewLogEntry {
 }
 
 /// The reasons an admin can give for a logged look.
-const familyViewReasons = {
-  'report': 'A report',
-  'sos': 'An SOS',
-  'legal': 'A legal request',
-  'support': 'Support',
+Map<String, String> get familyViewReasons => {
+  'report': appText.kFamilyReasonReport,
+  'sos': appText.kFamilyReasonSos,
+  'legal': appText.kFamilyReasonLegal,
+  'support': appText.kFamilyReasonSupport,
 };
 
 /// Whether an admin's reason is enough (family_admin_view).

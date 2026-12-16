@@ -325,14 +325,14 @@ class _ChangeItemSheetState extends ConsumerState<ChangeItemSheet> {
               Row(key: const ValueKey('change-fixed'), children: [
                 Icon(Icons.check_circle, color: c.primary),
                 const SizedBox(width: 8),
-                Expanded(child: Text(fix.photo || fix.label == 'Upload again' ? context.t.drvRegNewFileAdded : context.t.drvRegChanged)),
+                Expanded(child: Text(fix.photo || fix.label == appText.kPartnerReviewUploadAgain ? context.t.drvRegNewFileAdded : context.t.drvRegChanged)),
               ]),
             if (route != null && (rejected || i.state == ReviewState.edited))
               _fixButton(
                 primary: rejected && !i.fixed,
                 onPressed: () => Navigator.pop(context, route),
-                icon: Icon(fix.photo ? Icons.add_a_photo_outlined : (fix.label == 'Upload again' ? Icons.upload_file : Icons.edit_outlined)),
-                label: Text(i.fixed ? '${fix.label} again' : fix.label),
+                icon: Icon(fix.photo ? Icons.add_a_photo_outlined : (fix.label == appText.kPartnerReviewUploadAgain ? Icons.upload_file : Icons.edit_outlined)),
+                label: Text(i.fixed ? appText.kPartnerReviewFixAgain(fix.label) : fix.label),
               ),
             FilledButton(
               key: const ValueKey('change-close'),

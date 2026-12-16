@@ -7,6 +7,7 @@
 library;
 
 import '../admin/screens/meterapp/display_logic.dart' show arrangeVehicles;
+import '../l10n/l10n.dart' show appText;
 import 'fare.dart';
 import 'fare_offer.dart';
 import 'option_charge.dart';
@@ -146,7 +147,7 @@ class FreightVehicle {
   }
 
   /// "up to 500 kg", or null without a load.
-  String? get loadText => maxLoadKg == null ? null : 'up to ${_groupedKg(maxLoadKg!)} kg';
+  String? get loadText => maxLoadKg == null ? null : appText.kFreightUpToKg(_groupedKg(maxLoadKg!));
 
   /// "len/wid/hgt 2.0/1.4/1.3 m", or null without any of them; a courier
   /// vehicle's in centimetres ("30 x 30 x 30 cm").
@@ -154,10 +155,10 @@ class FreightVehicle {
     if (lengthM == null && widthM == null && heightM == null) return null;
     if (isCourier) {
       String cm(double? v) => v == null ? '-' : (v * 100).round().toString();
-      return '${cm(lengthM)} x ${cm(widthM)} x ${cm(heightM)} cm';
+      return appText.kFreightSizeCm(cm(lengthM), cm(widthM), cm(heightM));
     }
     String m(double? v) => v == null ? '-' : v.toStringAsFixed(1);
-    return 'len/wid/hgt ${m(lengthM)}/${m(widthM)}/${m(heightM)} m';
+    return appText.kFreightSizeM(m(lengthM), m(widthM), m(heightM));
   }
 
   /// "up to 500 kg · boxes, small appliances", the size's own line.
@@ -238,10 +239,10 @@ FreightVehicle? freightVehicleNamed(List<FreightVehicle> vehicles, String? servi
 
 /// What each freight option means, on the (i) sheet.
 String freightOptionExplanation(RideOptionKind k) => switch (k) {
-  RideOptionKind.helperOne => 'The driver loads and carries, up to 30 kg per item',
-  RideOptionKind.helperTwo => 'The driver plus one helper, heavier items',
-  RideOptionKind.closedBody => 'Only covered vans and lorries, for rain and dust',
-  RideOptionKind.rideAlong => 'One seat for you to travel with the cargo',
+  RideOptionKind.helperOne => appText.kFreightHelperOne,
+  RideOptionKind.helperTwo => appText.kFreightHelperTwo,
+  RideOptionKind.closedBody => appText.kFreightClosedBody,
+  RideOptionKind.rideAlong => appText.kFreightRideAlong,
   _ => '',
 };
 
@@ -280,7 +281,7 @@ List<OptionChargeLine> freightOptionCharges(
 ];
 
 /// "RM 30", or "Free" for none.
-String freightChargeText(OptionCharge c, String Function(double) money) => c.isZero ? 'Free' : c.describe(money);
+String freightChargeText(OptionCharge c, String Function(double) money) => c.isZero ? appText.kFreightFree : c.describe(money);
 
 /// The freight options a request was booked with, by its names.
 List<RideOptionKind> freightOptionsOf(Map<String, String> optionNames) => [
@@ -292,12 +293,15 @@ List<RideOptionKind> freightOptionsOf(Map<String, String> optionNames) => [
 
 /// When the cargo is picked up.
 enum FreightPickupTime {
-  soon('10-20 min'),
-  withinHour('Up to 1 hour'),
-  scheduled('Schedule');
+  soon,
+  withinHour,
+  scheduled;
 
-  const FreightPickupTime(this.label);
-  final String label;
+  String get label => switch (this) {
+    FreightPickupTime.soon => appText.kFreightPickupSoon,
+    FreightPickupTime.withinHour => appText.kFreightPickupWithinHour,
+    FreightPickupTime.scheduled => appText.kFreightPickupSchedule,
+  };
 }
 
 /// The suggested offer for a size's estimate [recommended]: from a tenth
@@ -308,13 +312,13 @@ enum FreightPickupTime {
 /// "Suggested RM 120 to 180 for this trip and vehicle."
 String freightSuggestionText(double recommended, String Function(double) money) {
   final r = freightSuggestedRange(recommended);
-  return 'Suggested ${money(r.low)} to ${money(r.high)} for this trip and vehicle.';
+  return appText.kFreightSuggested(money(r.low), money(r.high));
 }
 
 /// Why [typed] can't be offered for an estimate of [recommended] (null
 /// for none known): the keypad's band around the estimate, as a ride's.
 String? freightOfferProblem(double? typed, double? recommended, String Function(double) money) {
-  if (typed == null || typed <= 0) return 'Enter your fare';
+  if (typed == null || typed <= 0) return appText.kFreightEnterFare;
   if (recommended == null || recommended <= 0) return null;
   return fareOfferProblem(typed, recommended, money);
 }
@@ -350,15 +354,15 @@ class FreightDraft {
 
 /// The first thing missing before the request can go out; null when ready.
 String? freightDraftProblem(FreightDraft d) {
-  if (!d.pickup) return 'Add the pickup location.';
-  if (!d.drop) return 'Add the destination.';
-  if (d.description.trim().isEmpty) return 'Describe your cargo.';
-  if (d.vehicle == null) return 'Choose a vehicle size.';
-  if (d.declaredValue == null || d.declaredValue! < 0) return 'Enter the value of your items.';
-  if (d.declaredValue! > d.declaredCap) return 'The value of your items is over the limit here.';
-  if (!d.prohibitedAck) return 'Confirm that your cargo has none of the prohibited items.';
-  if (d.offer == null || d.offer! <= 0) return 'Offer your fare.';
-  if (d.photoUploading) return 'Wait for the photo to finish uploading.';
+  if (!d.pickup) return appText.kFreightAddPickup;
+  if (!d.drop) return appText.kFreightAddDestination;
+  if (d.description.trim().isEmpty) return appText.kFreightDescribeCargo;
+  if (d.vehicle == null) return appText.kFreightChooseSize;
+  if (d.declaredValue == null || d.declaredValue! < 0) return appText.kFreightEnterValue;
+  if (d.declaredValue! > d.declaredCap) return appText.kFreightValueOverLimit;
+  if (!d.prohibitedAck) return appText.kFreightConfirmProhibited;
+  if (d.offer == null || d.offer! <= 0) return appText.kFreightOfferFare;
+  if (d.photoUploading) return appText.kFreightWaitPhoto;
   return null;
 }
 
@@ -399,13 +403,13 @@ Map<String, Object> freightRequestColumns({
 
 /// A request's status on My freight requests.
 String freightStatusLabel(String status) => switch (status) {
-  'open' => 'Looking for drivers',
-  'accepted' => 'Driver on the way',
-  'arrived' => 'Driver has arrived',
-  'on_trip' => 'On the way to the destination',
-  'completed' => 'Delivered',
-  'cancelled' => 'Cancelled',
-  'expired' => 'No driver found',
+  'open' => appText.kFreightStatusOpen,
+  'accepted' => appText.kFreightStatusAccepted,
+  'arrived' => appText.kFreightStatusArrived,
+  'on_trip' => appText.kFreightStatusOnTrip,
+  'completed' => appText.kFreightStatusCompleted,
+  'cancelled' => appText.kFreightStatusCancelled,
+  'expired' => appText.kFreightStatusExpired,
   _ => status,
 };
 
@@ -507,8 +511,8 @@ String freightTimerText(Duration d) {
 
 /// "20 min free, then RM1 a minute", or "20 min free" with no fee after.
 String freightWaitingRule(FreightPlaceValues v, String Function(double) money) {
-  final free = '${trimNumber(v.waitFreeMin)} min free';
-  return v.waitPerMin > 0 ? '$free, then ${money(v.waitPerMin)} a minute' : free;
+  final min = trimNumber(v.waitFreeMin);
+  return v.waitPerMin > 0 ? appText.kFreightMinFreeThen(min, money(v.waitPerMin)) : appText.kFreightMinFree(min);
 }
 
 // ---- Settings ---------------------------------------------------------------------------------
@@ -580,8 +584,8 @@ List<String> withProhibitedItem(List<String> items, String item) {
 
 /// Why [value] can't be declared under [cap]; null when it can.
 String? declaredValueProblem(double? value, double cap, String Function(double) money) {
-  if (value == null || value < 0) return 'Enter the value of your items.';
-  if (value > cap) return 'The value of your items can be at most ${money(cap)} here.';
+  if (value == null || value < 0) return appText.kFreightEnterValue;
+  if (value > cap) return appText.kFreightValueAtMost(money(cap));
   return null;
 }
 

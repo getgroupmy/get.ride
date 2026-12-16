@@ -379,7 +379,7 @@ class _MemberView extends ConsumerWidget {
     final sharedNow = me.locationNow == FamilyLocationRule.always;
     final canAlways = me.location == FamilyLocationRule.always;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Text(context.t.familyYoureIn(possessive(host)), style: t.textTheme.titleLarge),
+      Text(familyHostSentence(host, context.t.kFamilyYoureIn, context.t.kFamilyYoureInS), style: t.textTheme.titleLarge),
       const SizedBox(height: 8),
       if (sharedNow)
         Align(alignment: Alignment.centerLeft, child: SharedWithFamilyChip(onTap: () {}, open: true)),
@@ -586,7 +586,7 @@ class FamilyInviteScreen extends ConsumerWidget {
             shown: [for (final (_, text) in terms) text]);
         if (!context.mounted) return;
         Navigator.of(context).pop(true);
-        if (join) showInfo(context, context.t.familyJoined(possessive(invite.hostName)));
+        if (join) showInfo(context, familyHostSentence(invite.hostName, context.t.kFamilyJoined, context.t.kFamilyJoinedS));
       } catch (e) {
         if (context.mounted) showError(context, e);
       }

@@ -9,6 +9,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../core/dispatch.dart';
 import '../core/signin_checks.dart' show SignInAsks;
+import '../l10n/l10n.dart' show appText;
 import '../providers.dart';
 import 'realtime_backup.dart';
 import 'realtime_hub.dart';
@@ -34,11 +35,11 @@ class DispatchAccountError implements Exception {
 
   @override
   String toString() => switch (code) {
-    'not_authorized' => "You can't give that role.",
-    'DISPATCH_ALREADY_ADMIN' => 'They are already the stand admin there.',
-    'DISPATCH_SELF' => "You can't add yourself as staff.",
-    'bad_request' => 'Check the name and phone number.',
-    _ => "Couldn't create the ID ($code). Try again.",
+    'not_authorized' => appText.kDispatchRepositoryCantGiveRole,
+    'DISPATCH_ALREADY_ADMIN' => appText.kDispatchRepositoryAlreadyAdmin,
+    'DISPATCH_SELF' => appText.kDispatchRepositorySelf,
+    'bad_request' => appText.kDispatchRepositoryCheckNamePhone,
+    _ => appText.kDispatchRepositoryCouldntCreateId(code),
   };
 }
 
@@ -48,13 +49,13 @@ class DispatchPayLinkError implements Exception {
   final String code;
 
   String get message => switch (code) {
-    'no_gateway' || 'not_pay_link' => 'No payment gateway set for dispatch: take it at the counter.',
-    'fare_unknown' => 'The link is made once the fare is known.',
-    'already_paid' => 'This order is already paid.',
-    'order_closed' => 'This order is closed.',
-    'gateway_needs_form' => "This payment gateway can't send a link. Pick another for dispatch payment links.",
-    'not_authorized' => 'Only this stand\'s people can send its payment link.',
-    _ => "The payment link couldn't be made. Try again.",
+    'no_gateway' || 'not_pay_link' => appText.kDispatchRepositoryNoGateway,
+    'fare_unknown' => appText.kDispatchRepositoryFareUnknown,
+    'already_paid' => appText.kDispatchRepositoryAlreadyPaid,
+    'order_closed' => appText.kDispatchRepositoryOrderClosed,
+    'gateway_needs_form' => appText.kDispatchRepositoryGatewayNeedsForm,
+    'not_authorized' => appText.kDispatchRepositoryNotAuthorized,
+    _ => appText.kDispatchRepositoryLinkFailed,
   };
 
   @override

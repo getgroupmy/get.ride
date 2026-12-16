@@ -6,6 +6,7 @@
 import 'dart:math' as math;
 
 import '../admin/screens/meterapp/meter_logic.dart';
+import '../l10n/l10n.dart' show appText;
 
 /// Where a hailed passenger asked to go, with the route found to it.
 class HailDestination {
@@ -47,6 +48,6 @@ double? hailEstimate(MeterRates rates, HailDestination d, {double multiplier = 1
 
 /// `8.2 km · ~18 min`.
 String describeHailRoute(HailDestination d) {
-  if (!d.hasRoute) return 'No route found';
-  return '${d.routeKm!.toStringAsFixed(1)} km · ~${math.max(1, d.routeMin!.round())} min';
+  if (!d.hasRoute) return appText.kStreetHailNoRoute;
+  return appText.kStreetHailRoute(d.routeKm!.toStringAsFixed(1), '${math.max(1, d.routeMin!.round())}');
 }
