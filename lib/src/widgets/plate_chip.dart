@@ -4,6 +4,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../core/permits.dart' show PlateColours;
+import '../l10n/l10n.dart';
 export '../core/permits.dart' show PlateColours;
 
 class PlateChip extends StatelessWidget {
@@ -18,7 +19,7 @@ class PlateChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Semantics(
-    label: 'Number plate $plate',
+    label: context.t.wPlateChipSemantics(plate),
     excludeSemantics: true,
     child: Container(
       padding: EdgeInsets.symmetric(horizontal: fontSize * 0.66, vertical: fontSize / 3),
@@ -52,7 +53,7 @@ class RatingStars extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Semantics(
-    label: 'Rated ${rating.toStringAsFixed(1)} stars',
+    label: context.t.wPlateChipRatedStars(rating.toStringAsFixed(1)),
     excludeSemantics: true,
     child: Row(
       mainAxisSize: MainAxisSize.min,

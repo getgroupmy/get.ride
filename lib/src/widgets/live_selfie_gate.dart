@@ -12,6 +12,7 @@ import '../data/identity_repository.dart';
 import 'common.dart';
 import 'live_selfie.dart';
 import 'page_style_host.dart';
+import '../l10n/l10n.dart';
 
 /// Whether the document may be sent now.
 typedef LiveSelfieGate = Future<bool> Function(BuildContext context);
@@ -38,17 +39,14 @@ Future<bool> ensureLiveSelfie(
     builder: (c) => AlertDialog(
       key: const ValueKey('live-selfie-needed'),
       icon: const Icon(Icons.face),
-      title: const Text('Take a live selfie first'),
-      content: const Text(
-        'This document has your photo on it, so we match it with a live selfie. Hold the phone at eye level; '
-        'the photo is taken after two moves, when you look straight at the camera.',
-      ),
+      title: Text(c.t.wLiveSelfieGateTitle),
+      content: Text(c.t.wLiveSelfieGateBody),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
+        TextButton(onPressed: () => Navigator.pop(c, false), child: Text(c.t.wLiveSelfieGateCancel)),
         FilledButton(
           key: const ValueKey('live-selfie-take'),
           onPressed: () => Navigator.pop(c, true),
-          child: const Text('Take selfie'),
+          child: Text(c.t.wLiveSelfieGateTake),
         ),
       ],
     ),

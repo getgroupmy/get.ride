@@ -6,6 +6,7 @@ import '../config.dart';
 import '../core/format.dart';
 import '../core/route_estimate.dart';
 import 'page_style_host.dart';
+import '../l10n/l10n.dart';
 
 /// A toll mark on the map: its name in a pill above a toll badge (Expo's
 /// ride-confirm toll marker). Tapping it lists the booths.
@@ -70,7 +71,7 @@ Future<void> showTollBooths(BuildContext context, RouteEstimate e) => showAppShe
           shrinkWrap: true,
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
           children: [
-            Text('Toll Booths on Route', style: t.textTheme.titleLarge),
+            Text(c.t.wTollBoothsTitle, style: t.textTheme.titleLarge),
             const SizedBox(height: 8),
             for (var i = 0; i < rows.length; i++)
               ListTile(
@@ -81,22 +82,22 @@ Future<void> showTollBooths(BuildContext context, RouteEstimate e) => showAppShe
                     color: const Color(0xFFF59E0B).withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(6),
                   ),
-                  child: const Text(
-                    'TOLL',
+                  child: Text(
+                    c.t.wTollBoothsBadge,
                     style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: Color(0xFFB45309)),
                   ),
                 ),
-                title: Text(rows[i].name ?? 'Toll Plaza ${i + 1}'),
+                title: Text(rows[i].name ?? c.t.wTollBoothsPlaza('${i + 1}')),
                 subtitle: rows[i].located
                     ? Text('${rows[i].lat!.toStringAsFixed(5)}, ${rows[i].lng!.toStringAsFixed(5)}')
                     : null,
-                trailing: Text('Est. ${formatMoney(rows[i].charge, AppConfig.currency)}'),
+                trailing: Text(c.t.wTollBoothsEst(formatMoney(rows[i].charge, AppConfig.currency))),
               ),
             if (total != null) ...[
               const Divider(),
               Row(
                 children: [
-                  Expanded(child: Text('Total Estimated Toll', style: t.textTheme.titleSmall)),
+                  Expanded(child: Text(c.t.wTollBoothsTotal, style: t.textTheme.titleSmall)),
                   Text(formatMoney(total, AppConfig.currency), style: t.textTheme.titleSmall),
                 ],
               ),

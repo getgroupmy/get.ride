@@ -5,6 +5,7 @@
 library;
 
 import '../admin/screens/meterapp/display_logic.dart';
+import '../l10n/l10n.dart';
 import 'expo_routes.dart';
 
 class MenuEntry {
@@ -52,7 +53,7 @@ List<MenuEntry> resolveSideMenu(Map<String, dynamic> settings, String menu, {Nav
     for (final (id, label) in defaultNavItems(menu, kind))
       MenuEntry(
         id: id,
-        label: renames[id] ?? label,
+        label: _builtInLabel(menu, kind, id, label, renames[id]),
         custom: false,
         iconName: icons[id],
         route: routes[id] == null ? null : flutterRouteFor(routes[id]),
@@ -108,6 +109,104 @@ List<MenuEntry> resolveSideMenu(Map<String, dynamic> settings, String menu, {Nav
   return visible;
 }
 
+/// A built-in item's name in the language on screen (its English one is in
+/// [defaultNavItems]); null for an id that isn't built in.
+String? builtInNavLabel(String menu, String id, {NavKind kind = NavKind.menu, AppLocalizations? text}) {
+  final l = text ?? appText;
+  if (kind == NavKind.rail) {
+    return switch (id) {
+      'ride' => l.wSideMenuRide,
+      'trips' => l.wSideMenuTrips,
+      'wallet' => l.wSideMenuWallet,
+      'drive' => l.wSideMenuDrive,
+      'account' => l.wSideMenuAccount,
+      _ => null,
+    };
+  }
+  if (id == partnerModeMenuItemId) return l.wSideMenuPartnerModeButton;
+  if (id == passengerModeMenuItemId) return l.wSideMenuPassengerModeButton;
+  if (menu == 'user') {
+    return switch (id) {
+      'teksi-ev' => l.wSideMenuTeksiEv,
+      'city' => l.wSideMenuCity,
+      'request-history' => l.wSideMenuRequestHistory,
+      'scheduled-rides' => l.wSideMenuScheduledRides,
+      'my-ride' => l.wSideMenuMyRide,
+      'my-qr' => l.wSideMenuMyQr,
+      'family' => l.wSideMenuFamily,
+      'freight' => l.wSideMenuFreight,
+      'courier' => l.wSideMenuCourier,
+      'buy-sell' => l.wSideMenuBuySell,
+      'grocery' => l.wSideMenuGrocery,
+      'city-to-city' => l.wSideMenuCityToCity,
+      'food' => l.wSideMenuFood,
+      'pharmacy' => l.wSideMenuPharmacy,
+      'shopping' => l.wSideMenuShopping,
+      'mall' => l.wSideMenuMall,
+      'finance' => l.wSideMenuFinance,
+      'bills-prepaid' => l.wSideMenuBillsPrepaid,
+      'dine-out' => l.wSideMenuDineOut,
+      'mart' => l.wSideMenuMart,
+      'express' => l.wSideMenuExpress,
+      'hotel' => l.wSideMenuHotel,
+      'gift' => l.wSideMenuGift,
+      'loan' => l.wSideMenuLoan,
+      'pay-later' => l.wSideMenuPayLater,
+      'insurance' => l.wSideMenuInsurance,
+      'wallet' => l.wSideMenuWallet,
+      'approver' => l.wSideMenuApprover,
+      'my-team' => l.wSideMenuMyTeam,
+      'team-location' => l.wSideMenuTeamLocation,
+      'notifications' => l.wSideMenuNotifications,
+      'safety' => l.wSideMenuSafety,
+      'settings' => l.wSideMenuSettings,
+      'user-guide' => l.wSideMenuUserGuide,
+      'help-assistant' => l.wSideMenuHelpAssistant,
+      'support' => l.wSideMenuSupport,
+      'emergency-contacts' => l.wSideMenuEmergencyContacts,
+      'invite-friends' => l.wSideMenuInviteFriends,
+      'logout' => l.wSideMenuLogout,
+      _ => null,
+    };
+  }
+  return switch (id) {
+      'teksi-ev' => l.wSideMenuTeksiEv,
+      'dashboard' => l.wSideMenuDashboard,
+      'mygig' => l.wSideMenuMygig,
+      'mygig-scheduled' => l.wSideMenuMygigScheduled,
+      'mygig-hotspots' => l.wSideMenuMygigHotspots,
+      'my-ride-code' => l.wSideMenuMyRideCode,
+      'earnings' => l.wSideMenuEarnings,
+      'telematics' => l.wSideMenuTelematics,
+      'wallet' => l.wSideMenuWallet,
+      'my-qr' => l.wSideMenuMyQr,
+      'trip-history' => l.wSideMenuTripHistory,
+      'scheduled-rides' => l.wSideMenuScheduledRidesPartner,
+      'city-to-city' => l.wSideMenuCityToCity,
+      'vehicle' => l.wSideMenuVehicle,
+      'services' => l.wSideMenuServices,
+      'my-permit' => l.wSideMenuMyPermit,
+      'stand-groups' => l.wSideMenuStandGroups,
+      'vehicle-information' => l.wSideMenuVehicleInformation,
+      'documents' => l.wSideMenuDocuments,
+      'approver' => l.wSideMenuApprover,
+      'my-team' => l.wSideMenuMyTeam,
+      'team-location' => l.wSideMenuTeamLocation,
+      'notifications' => l.wSideMenuNotifications,
+      'help-assistant' => l.wSideMenuHelpAssistant,
+      'support' => l.wSideMenuSupport,
+      'settings' => l.wSideMenuSettings,
+      'sign-out' => l.wSideMenuSignOut,
+    _ => null,
+  };
+}
+
+/// What a built-in item reads: the admin's rename as typed, else (or when
+/// the rename is just the built-in English name) the name in the language
+/// on screen.
+String _builtInLabel(String menu, NavKind kind, String id, String english, String? rename) =>
+    rename != null && rename != english ? rename : (builtInNavLabel(menu, id, kind: kind) ?? english);
+
 /// The profile header at the top of a menu: whether it shows, and whether
 /// the admin marked it "coming soon" (Display → Side Menus → Profile).
 ({bool show, bool comingSoon}) sideMenuProfile(Map<String, dynamic> settings, String menu) {
@@ -124,8 +223,13 @@ List<MenuEntry> resolveSideMenu(Map<String, dynamic> settings, String menu, {Nav
   final cfg = normalizeMenu(settings[menu == 'user' ? 'userMenu' : 'partnerMenu']);
   final id = menu == 'user' ? partnerModeMenuItemId : passengerModeMenuItemId;
   if ((cfg['hidden'] as List).contains(id)) return null;
-  final label =
-      (cfg['renames'] as Map)[id] as String? ?? (menu == 'user' ? partnerModeDefaultLabel : passengerModeDefaultLabel);
+  final label = _builtInLabel(
+    menu,
+    NavKind.menu,
+    id,
+    menu == 'user' ? partnerModeDefaultLabel : passengerModeDefaultLabel,
+    (cfg['renames'] as Map)[id] as String?,
+  );
   return (label: label, comingSoon: (cfg['comingSoon'] as List).contains(id));
 }
 

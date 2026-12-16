@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/id_auto_check.dart';
 import '../data/identity_repository.dart';
+import '../l10n/l10n.dart';
 
 /// The newest auto-check for a user, or null.
 final idAutoCheckProvider = FutureProvider.autoDispose.family<IdAutoCheck?, String>((ref, userId) async {
@@ -91,7 +92,7 @@ class _IdAutoCheckPanelState extends ConsumerState<IdAutoCheckPanel> {
         color: theme.colorScheme.surfaceContainerHighest,
         onColor: theme.colorScheme.onSurface,
         icon: const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2)),
-        title: 'Checking your ID',
+        title: context.t.wIdAutoCheckPanelChecking,
         lines: const [],
       );
     }
@@ -112,7 +113,7 @@ class _IdAutoCheckPanelState extends ConsumerState<IdAutoCheckPanel> {
       footer: current.appliedFromId
           ? (widget.forAdmin
               ? 'The ID number matched, so name, birth date, gender and address were taken from the ID.'
-              : 'Your name, birth date, gender and address were filled in from your ID.')
+              : context.t.wIdAutoCheckPanelFilledFromId)
           : null,
     );
   }
@@ -144,7 +145,7 @@ class _IdAutoCheckPanelState extends ConsumerState<IdAutoCheckPanel> {
             child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Icon(l.passed ? Icons.check : Icons.close,
                   size: 18,
-                  semanticLabel: l.passed ? 'Passed' : 'Not passed',
+                  semanticLabel: l.passed ? context.t.wIdAutoCheckPanelPassed : context.t.wIdAutoCheckPanelNotPassed,
                   color: l.passed ? Colors.green.shade800 : theme.colorScheme.error),
               const SizedBox(width: 8),
               Expanded(child: Text(l.text, style: text.bodyMedium?.copyWith(color: onColor))),

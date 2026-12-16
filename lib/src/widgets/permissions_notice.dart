@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/store_review.dart';
 import 'page_style_host.dart';
+import '../l10n/l10n.dart';
 
 IconData permissionNoticeIcon(String id) => switch (id) {
   'location' => Icons.location_on_outlined,
@@ -52,14 +53,13 @@ class _PermissionsNoticeDialogState extends State<PermissionsNoticeDialog> {
       key: const ValueKey('permissions-notice'),
       scrollable: true,
       icon: Icon(Icons.verified_user_outlined, color: t.colorScheme.primary),
-      title: const Text('What GET.ride asks your phone for'),
+      title: Text(context.t.wPermissionsNoticeTitle),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            'Your phone asks you about each of these when the app first needs it. You can change them any time in '
-            'your phone\'s Settings. Tap one to read what it is for, who sees it and when it runs.',
+            context.t.wPermissionsNoticeIntro,
             style: t.textTheme.bodyMedium?.copyWith(color: muted),
           ),
           const SizedBox(height: 8),
@@ -87,7 +87,7 @@ class _PermissionsNoticeDialogState extends State<PermissionsNoticeDialog> {
                           borderRadius: BorderRadius.circular(6),
                         ),
                         child: Text(
-                          'Driver mode',
+                          context.t.wPermissionsNoticeDriverMode,
                           style: t.textTheme.labelSmall?.copyWith(color: t.colorScheme.onSecondaryContainer),
                         ),
                       ),
@@ -103,9 +103,8 @@ class _PermissionsNoticeDialogState extends State<PermissionsNoticeDialog> {
             controlAffinity: ListTileControlAffinity.leading,
             value: _news,
             onChanged: (v) => setState(() => _news = v ?? false),
-            title: const Text(newsOffersChoice),
-            subtitle: const Text('Occasional announcements and promotions, by notification and by SMS. Change it '
-                'any time in Settings > Notifications > News and offers, or reply STOP to a promotion SMS.'),
+            title: Text(context.t.wPermissionsNoticeNewsOffers),
+            subtitle: Text(context.t.wPermissionsNoticeNewsOffersSubtitle),
           ),
         ],
       ),
@@ -113,7 +112,7 @@ class _PermissionsNoticeDialogState extends State<PermissionsNoticeDialog> {
         FilledButton(
           key: const ValueKey('permissions-notice-ok'),
           onPressed: () => Navigator.pop(context, _news),
-          child: const Text('OK'),
+          child: Text(context.t.wPermissionsNoticeOk),
         ),
       ],
     );

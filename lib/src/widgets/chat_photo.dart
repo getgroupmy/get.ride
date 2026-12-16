@@ -8,6 +8,7 @@ import '../data/photo_picker.dart';
 import 'net_image.dart';
 import 'storage_image.dart';
 import 'page_style_host.dart';
+import '../l10n/l10n.dart';
 
 /// Gallery or camera; straight to the gallery where there is no camera.
 Future<PhotoSource?> choosePhotoSource(BuildContext context, {required bool camera}) async {
@@ -22,13 +23,13 @@ Future<PhotoSource?> choosePhotoSource(BuildContext context, {required bool came
           ListTile(
             key: const ValueKey('photo-camera'),
             leading: const Icon(Icons.photo_camera_outlined),
-            title: const Text('Take a photo'),
+            title: Text(c.t.wChatPhotoTakePhoto),
             onTap: () => Navigator.pop(c, PhotoSource.camera),
           ),
           ListTile(
             key: const ValueKey('photo-gallery'),
             leading: const Icon(Icons.photo_library_outlined),
-            title: const Text('Choose from gallery'),
+            title: Text(c.t.wChatPhotoChooseFromGallery),
             onTap: () => Navigator.pop(c, PhotoSource.gallery),
           ),
           const SizedBox(height: 8),
@@ -98,13 +99,13 @@ class _PhotoConfirmState extends State<_PhotoConfirm> {
                     minLines: 1,
                     maxLines: 3,
                     textCapitalization: TextCapitalization.sentences,
-                    decoration: const InputDecoration(hintText: 'Add a caption', counterText: ''),
+                    decoration: InputDecoration(hintText: context.t.wChatPhotoAddCaption, counterText: ''),
                   ),
                 ),
                 const SizedBox(width: 8),
                 IconButton.filled(
                   key: const ValueKey('photo-send'),
-                  tooltip: 'Send photo',
+                  tooltip: context.t.wChatPhotoSendPhoto,
                   onPressed: () => Navigator.pop(context, _caption.text.trim()),
                   icon: const Icon(Icons.send),
                 ),
@@ -127,7 +128,7 @@ void openPhotoViewer(BuildContext context, String url, {String? caption}) {
         return Scaffold(
           key: const ValueKey('photo-viewer'),
           backgroundColor: t.colorScheme.surfaceContainerLowest,
-          appBar: AppBar(title: const Text('Photo'), backgroundColor: t.colorScheme.surfaceContainerLowest),
+          appBar: AppBar(title: Text(c.t.wChatPhotoTitle), backgroundColor: t.colorScheme.surfaceContainerLowest),
           body: Column(
             children: [
               Expanded(

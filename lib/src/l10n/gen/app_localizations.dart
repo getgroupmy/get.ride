@@ -35805,6 +35805,750 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Check code'**
   String get familyCheckCode;
+
+  /// Button: share a PDF through another app.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get wPdfActionsShare;
+
+  /// No description provided for @wPdfActionsShareSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Send it by WhatsApp, email or another app'**
+  String get wPdfActionsShareSubtitle;
+
+  /// Button: save a PDF to the device.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get wPdfActionsDownload;
+
+  /// No description provided for @wPdfActionsDownloadSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save it to this device'**
+  String get wPdfActionsDownloadSubtitle;
+
+  /// After saving a PDF; {filename} is the file name.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved {filename}'**
+  String wPdfActionsSaved(String filename);
+
+  /// No description provided for @wChatPhotoTakePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get wChatPhotoTakePhoto;
+
+  /// No description provided for @wChatPhotoChooseFromGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get wChatPhotoChooseFromGallery;
+
+  /// Hint in the caption box under a photo about to be sent in a chat.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a caption'**
+  String get wChatPhotoAddCaption;
+
+  /// No description provided for @wChatPhotoSendPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Send photo'**
+  String get wChatPhotoSendPhoto;
+
+  /// Title of the full-screen view of a photo sent in a chat.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get wChatPhotoTitle;
+
+  /// No description provided for @wTollBoothsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Toll Booths on Route'**
+  String get wTollBoothsTitle;
+
+  /// Short badge beside a toll booth in a list (road toll).
+  ///
+  /// In en, this message translates to:
+  /// **'TOLL'**
+  String get wTollBoothsBadge;
+
+  /// A toll booth with no name; {number} is its position on the route (1, 2, …).
+  ///
+  /// In en, this message translates to:
+  /// **'Toll Plaza {number}'**
+  String wTollBoothsPlaza(String number);
+
+  /// Estimated toll charge; {amount} is a money amount like RM 2.50.
+  ///
+  /// In en, this message translates to:
+  /// **'Est. {amount}'**
+  String wTollBoothsEst(String amount);
+
+  /// No description provided for @wTollBoothsTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Estimated Toll'**
+  String get wTollBoothsTotal;
+
+  /// No description provided for @wPermissionsNoticeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What GET.ride asks your phone for'**
+  String get wPermissionsNoticeTitle;
+
+  /// No description provided for @wPermissionsNoticeIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone asks you about each of these when the app first needs it. You can change them any time in your phone\'s Settings. Tap one to read what it is for, who sees it and when it runs.'**
+  String get wPermissionsNoticeIntro;
+
+  /// Small tag: this phone permission is only asked for in driver mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver mode'**
+  String get wPermissionsNoticeDriverMode;
+
+  /// Tick box: agree to get promotions.
+  ///
+  /// In en, this message translates to:
+  /// **'Send me news and offers'**
+  String get wPermissionsNoticeNewsOffers;
+
+  /// "STOP" is the word the user replies by SMS; keep it as STOP.
+  ///
+  /// In en, this message translates to:
+  /// **'Occasional announcements and promotions, by notification and by SMS. Change it any time in Settings > Notifications > News and offers, or reply STOP to a promotion SMS.'**
+  String get wPermissionsNoticeNewsOffersSubtitle;
+
+  /// No description provided for @wPermissionsNoticeOk.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get wPermissionsNoticeOk;
+
+  /// No description provided for @wLiveSelfieGateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a live selfie first'**
+  String get wLiveSelfieGateTitle;
+
+  /// No description provided for @wLiveSelfieGateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This document has your photo on it, so we match it with a live selfie. Hold the phone at eye level; the photo is taken after two moves, when you look straight at the camera.'**
+  String get wLiveSelfieGateBody;
+
+  /// No description provided for @wLiveSelfieGateCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get wLiveSelfieGateCancel;
+
+  /// No description provided for @wLiveSelfieGateTake.
+  ///
+  /// In en, this message translates to:
+  /// **'Take selfie'**
+  String get wLiveSelfieGateTake;
+
+  /// Map button: move the map back to where you are.
+  ///
+  /// In en, this message translates to:
+  /// **'My location'**
+  String get wMapRecenterMyLocation;
+
+  /// Map compass button: turn the map so north is up.
+  ///
+  /// In en, this message translates to:
+  /// **'Point north'**
+  String get wMapRecenterPointNorth;
+
+  /// Map button: zoom out to show the whole route.
+  ///
+  /// In en, this message translates to:
+  /// **'Show whole route'**
+  String get wMapRecenterShowWholeRoute;
+
+  /// Map button: hide road traffic colours.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide traffic'**
+  String get wMapTrafficHide;
+
+  /// Map button: show road traffic colours.
+  ///
+  /// In en, this message translates to:
+  /// **'Show traffic'**
+  String get wMapTrafficShow;
+
+  /// Button that shows who made the map (copyright).
+  ///
+  /// In en, this message translates to:
+  /// **'Map credits'**
+  String get wMapCreditOpen;
+
+  /// No description provided for @wMapCreditClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close map credits'**
+  String get wMapCreditClose;
+
+  /// No description provided for @wIdAutoCheckPanelChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking your ID'**
+  String get wIdAutoCheckPanelChecking;
+
+  /// No description provided for @wIdAutoCheckPanelFilledFromId.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name, birth date, gender and address were filled in from your ID.'**
+  String get wIdAutoCheckPanelFilledFromId;
+
+  /// Screen-reader label: this ID check passed.
+  ///
+  /// In en, this message translates to:
+  /// **'Passed'**
+  String get wIdAutoCheckPanelPassed;
+
+  /// Screen-reader label: this ID check did not pass.
+  ///
+  /// In en, this message translates to:
+  /// **'Not passed'**
+  String get wIdAutoCheckPanelNotPassed;
+
+  /// Screen-reader label of the phone country button; {dialCode} is like +60, {country} the country name.
+  ///
+  /// In en, this message translates to:
+  /// **'Country code {dialCode}, {country}'**
+  String wDialCountryPickerSemantics(String dialCode, String country);
+
+  /// Hint in the search box of the phone country list; "code" is the dialling code like +60.
+  ///
+  /// In en, this message translates to:
+  /// **'Search country or code'**
+  String get wDialCountryPickerSearch;
+
+  /// No description provided for @wDialCountryPickerNoneFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No country found'**
+  String get wDialCountryPickerNoneFound;
+
+  /// The other side of the ride asks to cancel it.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this ride?'**
+  String get wCancelRequestPromptTitle;
+
+  /// Button: refuse the request to cancel the ride.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get wCancelRequestPromptDecline;
+
+  /// Button: agree to cancel the ride.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get wCancelRequestPromptApprove;
+
+  /// Button/tooltip: close the message.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get wAppNoticeClose;
+
+  /// No description provided for @wAppNoticeOk.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get wAppNoticeOk;
+
+  /// Screen-reader label of the bar showing time left before the message closes on its own.
+  ///
+  /// In en, this message translates to:
+  /// **'Closes by itself'**
+  String get wAppNoticeClosesByItself;
+
+  /// No description provided for @wAppIconChangedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'App icon updated'**
+  String get wAppIconChangedTitle;
+
+  /// No description provided for @wAppIconChangedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The app icon has been refreshed by the team. Enjoy the new look!'**
+  String get wAppIconChangedBody;
+
+  /// No description provided for @wAppIconChangedContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get wAppIconChangedContinue;
+
+  /// Button: open the vehicle or driver permit document.
+  ///
+  /// In en, this message translates to:
+  /// **'View permit'**
+  String get wPermitViewsViewPermit;
+
+  /// No description provided for @wPermitViewsClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get wPermitViewsClose;
+
+  /// Screen-reader label; {plate} is the car registration number.
+  ///
+  /// In en, this message translates to:
+  /// **'Number plate {plate}'**
+  String wPlateChipSemantics(String plate);
+
+  /// Screen-reader label of a driver rating; {rating} is like 4.8.
+  ///
+  /// In en, this message translates to:
+  /// **'Rated {rating} stars'**
+  String wPlateChipRatedStars(String rating);
+
+  /// No description provided for @wNotificationsOffBannerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off'**
+  String get wNotificationsOffBannerTitle;
+
+  /// No description provided for @wNotificationsOffBannerText.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off. You won\'t hear calls or new rides while GET.ride is closed.'**
+  String get wNotificationsOffBannerText;
+
+  /// Button: open the phone settings to turn notifications on.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Settings'**
+  String get wNotificationsOffBannerOpenSettings;
+
+  /// No description provided for @wSideMenuHostCloseMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Close menu'**
+  String get wSideMenuHostCloseMenu;
+
+  /// Tooltip of the button that opens the side menu.
+  ///
+  /// In en, this message translates to:
+  /// **'Menu'**
+  String get wSideMenuHostMenu;
+
+  /// No description provided for @wSideMenuTilesComingSoonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming Soon'**
+  String get wSideMenuTilesComingSoonTitle;
+
+  /// No description provided for @wSideMenuTilesComingSoonBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This feature isn\'t available yet.'**
+  String get wSideMenuTilesComingSoonBody;
+
+  /// No description provided for @wSideMenuTilesOk.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get wSideMenuTilesOk;
+
+  /// Screen-reader hint on a locked menu row.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs an active vehicle'**
+  String get wSideMenuTilesNeedsVehicle;
+
+  /// Short tag on a menu row: the feature is coming soon.
+  ///
+  /// In en, this message translates to:
+  /// **'Soon'**
+  String get wSideMenuTilesSoon;
+
+  /// Short tag beside the count of documents waiting for approval.
+  ///
+  /// In en, this message translates to:
+  /// **'NEW'**
+  String get wSideMenuTilesNew;
+
+  /// Side menu item (rider and driver app menu, or the side rail on a tablet).
+  ///
+  /// In en, this message translates to:
+  /// **'Book TEKSI EV'**
+  String get wSideMenuTeksiEv;
+
+  /// Side menu item (rider and driver app menu, or the side rail on a tablet).
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get wSideMenuCity;
+
+  /// Side menu item (rider and driver app menu, or the side rail on a tablet).
+  ///
+  /// In en, this message translates to:
+  /// **'Request history'**
+  String get wSideMenuRequestHistory;
+
+  /// Side menu item (rider and driver app menu, or the side rail on a tablet).
+  ///
+  /// In en, this message translates to:
+  /// **'Ride Later'**
+  String get wSideMenuScheduledRides;
+
+  /// Side menu item (rider and driver app menu, or the side rail on a tablet).
+  ///
+  /// In en, this message translates to:
+  /// **'My Ride'**
+  String get wSideMenuMyRide;
+
+  /// Side menu item (rider and driver app menu, or the side rail on a tablet).
+  ///
+  /// In en, this message translates to:
+  /// **'My QR'**
+  String get wSideMenuMyQr;
+
+  /// Side menu item (rider and driver app menu, or the side rail on a tablet).
+  ///
+  /// In en, this message translates to:
+  /// **'Family'**
+  String get wSideMenuFamily;
+
+  /// Side menu item (rider and driver app menu, or the side rail on a tablet).
+  ///
+  /// In en, this message translates to:
+  /// **'Freight'**
+  String get wSideMenuFreight;
+
+  /// Side menu item (rider and driver app menu, or the side rail on a tablet).
+  ///
+  /// In en, this message translates to:
+  /// **'Courier'**
+  String get wSideMenuCourier;
+
+  /// Side menu item (rider and driver app menu, or the side rail on a tablet).
+  ///
+  /// In en, this message translates to:
+  /// **'Buy & Sell'**
+  String get wSideMenuBuySell;
+
+  /// Side menu item (rider and driver app menu, or the side rail on a tablet).
+  ///
+  /// In en, this message translates to:
+  /// **'Groceries'**
+  String get wSideMenuGrocery;
+
+  /// Side menu item (rider and driver app menu, or the side rail on a tablet).
+  ///
+  /// In en, this message translates to:
+  /// **'City to City'**
+  String get wSideMenuCityToCity;
+
+  /// Side menu item (rider and driver app menu, or the side rail on a tablet).
+  ///
+  /// In en, this message translates to:
+  /// **'Food'**
+  String get wSideMenuFood;
+
+  /// Side menu item (rider and driver app menu, or the side rail on a tablet).
+  ///
+  /// In en, this message translates to:
+  /// **'Pharmacy'**
+  String get wSideMenuPharmacy;
+
+  /// Side menu item (rider and driver app menu, or the side rail on a tablet).
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping'**
+  String get wSideMenuShopping;
+
+  /// Side menu item (rider and driver app menu, or the side rail on a tablet).
+  ///
+  /// In en, this message translates to:
+  /// **'Mall'**
+  String get wSideMenuMall;
+
+  /// Side menu item (rider and driver app menu, or the side rail on a tablet).
+  ///
+  /// In en, this message translates to:
+  /// **'Finance'**
+  String get wSideMenuFinance;
+
+  /// Side menu item (rider and driver app menu, or the side rail on a tablet).
+  ///
+  /// In en, this message translates to:
+  /// **'Bills & Prepaid'**
+  String get wSideMenuBillsPrepaid;
+
+  /// Side menu item (rider and driver app menu, or the side rail on a tablet).
+  ///
+  /// In en, this message translates to:
+  /// **'Dine Out'**
+  String get wSideMenuDineOut;
+
+  /// Side menu item (rider and driver app menu, or the side rail on a tablet).
+  ///
+  /// In en, this message translates to:
+  /// **'Mart'**
+  String get wSideMenuMart;
+
+  /// Side menu item (rider and driver app menu, or the side rail on a tablet).
+  ///
+  /// In en, this message translates to:
+  /// **'Express'**
+  String get wSideMenuExpress;
+
+  /// Side menu item (rider and driver app menu, or the side rail on a tablet).
+  ///
+  /// In en, this message translates to:
+  /// **'Hotel'**
+  String get wSideMenuHotel;
+
+  /// Side menu item (rider and driver app menu, or the side rail on a tablet).
+  ///
+  /// In en, this message translates to:
+  /// **'Gift'**
+  String get wSideMenuGift;
+
+  /// Side menu item (rider and driver app menu, or the side rail on a tablet).
+  ///
+  /// In en, this message translates to:
+  /// **'Loan'**
+  String get wSideMenuLoan;
+
+  /// Side menu item (rider and driver app menu, or the side rail on a tablet).
+  ///
+  /// In en, this message translates to:
+  /// **'Pay Later'**
+  String get wSideMenuPayLater;
+
+  /// Side menu item (rider and driver app menu, or the side rail on a tablet).
+  ///
+  /// In en, this message translates to:
+  /// **'Insurance'**
+  String get wSideMenuInsurance;
+
+  /// Side rail tab on a tablet: Wallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet'**
+  String get wSideMenuWallet;
+
+  /// Side menu item (rider and driver app menu, or the side rail on a tablet).
+  ///
+  /// In en, this message translates to:
+  /// **'Approvals'**
+  String get wSideMenuApprover;
+
+  /// Side menu item (rider and driver app menu, or the side rail on a tablet).
+  ///
+  /// In en, this message translates to:
+  /// **'My Team'**
+  String get wSideMenuMyTeam;
+
+  /// Side menu item (rider and driver app menu, or the side rail on a tablet).
+  ///
+  /// In en, this message translates to:
+  /// **'Team Location'**
+  String get wSideMenuTeamLocation;
+
+  /// Side menu item (rider and driver app menu, or the side rail on a tablet).
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get wSideMenuNotifications;
+
+  /// Side menu item (rider and driver app menu, or the side rail on a tablet).
+  ///
+  /// In en, this message translates to:
+  /// **'Safety'**
+  String get wSideMenuSafety;
+
+  /// Side menu item (rider and driver app menu, or the side rail on a tablet).
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get wSideMenuSettings;
+
+  /// Side menu item (rider and driver app menu, or the side rail on a tablet).
+  ///
+  /// In en, this message translates to:
+  /// **'User Guide'**
+  String get wSideMenuUserGuide;
+
+  /// Side menu item (rider and driver app menu, or the side rail on a tablet).
+  ///
+  /// In en, this message translates to:
+  /// **'Help assistant'**
+  String get wSideMenuHelpAssistant;
+
+  /// Side menu item (rider and driver app menu, or the side rail on a tablet).
+  ///
+  /// In en, this message translates to:
+  /// **'Support'**
+  String get wSideMenuSupport;
+
+  /// Side menu item (rider and driver app menu, or the side rail on a tablet).
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency contacts'**
+  String get wSideMenuEmergencyContacts;
+
+  /// Side menu item (rider and driver app menu, or the side rail on a tablet).
+  ///
+  /// In en, this message translates to:
+  /// **'Invite friends'**
+  String get wSideMenuInviteFriends;
+
+  /// Side menu item (rider and driver app menu, or the side rail on a tablet).
+  ///
+  /// In en, this message translates to:
+  /// **'Logout'**
+  String get wSideMenuLogout;
+
+  /// Side menu item (rider and driver app menu, or the side rail on a tablet).
+  ///
+  /// In en, this message translates to:
+  /// **'Dashboard'**
+  String get wSideMenuDashboard;
+
+  /// Side menu item (rider and driver app menu, or the side rail on a tablet).
+  ///
+  /// In en, this message translates to:
+  /// **'myGiG'**
+  String get wSideMenuMygig;
+
+  /// Side menu item (rider and driver app menu, or the side rail on a tablet).
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled myGiG'**
+  String get wSideMenuMygigScheduled;
+
+  /// Side menu item (rider and driver app menu, or the side rail on a tablet).
+  ///
+  /// In en, this message translates to:
+  /// **'myGiG hotspots'**
+  String get wSideMenuMygigHotspots;
+
+  /// Side menu item (rider and driver app menu, or the side rail on a tablet).
+  ///
+  /// In en, this message translates to:
+  /// **'My Ride code'**
+  String get wSideMenuMyRideCode;
+
+  /// Side menu item (rider and driver app menu, or the side rail on a tablet).
+  ///
+  /// In en, this message translates to:
+  /// **'Earnings'**
+  String get wSideMenuEarnings;
+
+  /// Side menu item (rider and driver app menu, or the side rail on a tablet).
+  ///
+  /// In en, this message translates to:
+  /// **'Telematics'**
+  String get wSideMenuTelematics;
+
+  /// Side menu item (rider and driver app menu, or the side rail on a tablet).
+  ///
+  /// In en, this message translates to:
+  /// **'Trip history'**
+  String get wSideMenuTripHistory;
+
+  /// Side menu item (rider and driver app menu, or the side rail on a tablet).
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled rides'**
+  String get wSideMenuScheduledRidesPartner;
+
+  /// Side menu item (rider and driver app menu, or the side rail on a tablet).
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle'**
+  String get wSideMenuVehicle;
+
+  /// Side menu item (rider and driver app menu, or the side rail on a tablet).
+  ///
+  /// In en, this message translates to:
+  /// **'Services'**
+  String get wSideMenuServices;
+
+  /// Side menu item (rider and driver app menu, or the side rail on a tablet).
+  ///
+  /// In en, this message translates to:
+  /// **'My permit'**
+  String get wSideMenuMyPermit;
+
+  /// Side menu item (rider and driver app menu, or the side rail on a tablet).
+  ///
+  /// In en, this message translates to:
+  /// **'Stand groups'**
+  String get wSideMenuStandGroups;
+
+  /// Side menu item (rider and driver app menu, or the side rail on a tablet).
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle information'**
+  String get wSideMenuVehicleInformation;
+
+  /// Side menu item (rider and driver app menu, or the side rail on a tablet).
+  ///
+  /// In en, this message translates to:
+  /// **'Documents'**
+  String get wSideMenuDocuments;
+
+  /// Side menu item (rider and driver app menu, or the side rail on a tablet).
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get wSideMenuSignOut;
+
+  /// Side rail tab on a tablet: Ride.
+  ///
+  /// In en, this message translates to:
+  /// **'Ride'**
+  String get wSideMenuRide;
+
+  /// Side rail tab on a tablet: Trips.
+  ///
+  /// In en, this message translates to:
+  /// **'Trips'**
+  String get wSideMenuTrips;
+
+  /// Side rail tab on a tablet: Drive.
+  ///
+  /// In en, this message translates to:
+  /// **'Drive'**
+  String get wSideMenuDrive;
+
+  /// Side rail tab on a tablet: Account.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get wSideMenuAccount;
+
+  /// Side menu item (rider and driver app menu, or the side rail on a tablet).
+  ///
+  /// In en, this message translates to:
+  /// **'Partner Mode'**
+  String get wSideMenuPartnerModeButton;
+
+  /// Side menu item (rider and driver app menu, or the side rail on a tablet).
+  ///
+  /// In en, this message translates to:
+  /// **'Passenger Mode'**
+  String get wSideMenuPassengerModeButton;
 }
 
 class _AppLocalizationsDelegate

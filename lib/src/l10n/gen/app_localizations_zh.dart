@@ -20557,4 +20557,396 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get familyCheckCode => '核对代码';
+
+  @override
+  String get wPdfActionsShare => 'Share';
+
+  @override
+  String get wPdfActionsShareSubtitle =>
+      'Send it by WhatsApp, email or another app';
+
+  @override
+  String get wPdfActionsDownload => 'Download';
+
+  @override
+  String get wPdfActionsDownloadSubtitle => 'Save it to this device';
+
+  @override
+  String wPdfActionsSaved(String filename) {
+    return 'Saved $filename';
+  }
+
+  @override
+  String get wChatPhotoTakePhoto => 'Take a photo';
+
+  @override
+  String get wChatPhotoChooseFromGallery => 'Choose from gallery';
+
+  @override
+  String get wChatPhotoAddCaption => 'Add a caption';
+
+  @override
+  String get wChatPhotoSendPhoto => 'Send photo';
+
+  @override
+  String get wChatPhotoTitle => 'Photo';
+
+  @override
+  String get wTollBoothsTitle => 'Toll Booths on Route';
+
+  @override
+  String get wTollBoothsBadge => 'TOLL';
+
+  @override
+  String wTollBoothsPlaza(String number) {
+    return 'Toll Plaza $number';
+  }
+
+  @override
+  String wTollBoothsEst(String amount) {
+    return 'Est. $amount';
+  }
+
+  @override
+  String get wTollBoothsTotal => 'Total Estimated Toll';
+
+  @override
+  String get wPermissionsNoticeTitle => 'What GET.ride asks your phone for';
+
+  @override
+  String get wPermissionsNoticeIntro =>
+      'Your phone asks you about each of these when the app first needs it. You can change them any time in your phone\'s Settings. Tap one to read what it is for, who sees it and when it runs.';
+
+  @override
+  String get wPermissionsNoticeDriverMode => 'Driver mode';
+
+  @override
+  String get wPermissionsNoticeNewsOffers => 'Send me news and offers';
+
+  @override
+  String get wPermissionsNoticeNewsOffersSubtitle =>
+      'Occasional announcements and promotions, by notification and by SMS. Change it any time in Settings > Notifications > News and offers, or reply STOP to a promotion SMS.';
+
+  @override
+  String get wPermissionsNoticeOk => 'OK';
+
+  @override
+  String get wLiveSelfieGateTitle => 'Take a live selfie first';
+
+  @override
+  String get wLiveSelfieGateBody =>
+      'This document has your photo on it, so we match it with a live selfie. Hold the phone at eye level; the photo is taken after two moves, when you look straight at the camera.';
+
+  @override
+  String get wLiveSelfieGateCancel => 'Cancel';
+
+  @override
+  String get wLiveSelfieGateTake => 'Take selfie';
+
+  @override
+  String get wMapRecenterMyLocation => 'My location';
+
+  @override
+  String get wMapRecenterPointNorth => 'Point north';
+
+  @override
+  String get wMapRecenterShowWholeRoute => 'Show whole route';
+
+  @override
+  String get wMapTrafficHide => 'Hide traffic';
+
+  @override
+  String get wMapTrafficShow => 'Show traffic';
+
+  @override
+  String get wMapCreditOpen => 'Map credits';
+
+  @override
+  String get wMapCreditClose => 'Close map credits';
+
+  @override
+  String get wIdAutoCheckPanelChecking => 'Checking your ID';
+
+  @override
+  String get wIdAutoCheckPanelFilledFromId =>
+      'Your name, birth date, gender and address were filled in from your ID.';
+
+  @override
+  String get wIdAutoCheckPanelPassed => 'Passed';
+
+  @override
+  String get wIdAutoCheckPanelNotPassed => 'Not passed';
+
+  @override
+  String wDialCountryPickerSemantics(String dialCode, String country) {
+    return 'Country code $dialCode, $country';
+  }
+
+  @override
+  String get wDialCountryPickerSearch => 'Search country or code';
+
+  @override
+  String get wDialCountryPickerNoneFound => 'No country found';
+
+  @override
+  String get wCancelRequestPromptTitle => 'Cancel this ride?';
+
+  @override
+  String get wCancelRequestPromptDecline => 'Decline';
+
+  @override
+  String get wCancelRequestPromptApprove => 'Approve';
+
+  @override
+  String get wAppNoticeClose => 'Close';
+
+  @override
+  String get wAppNoticeOk => 'OK';
+
+  @override
+  String get wAppNoticeClosesByItself => 'Closes by itself';
+
+  @override
+  String get wAppIconChangedTitle => 'App icon updated';
+
+  @override
+  String get wAppIconChangedBody =>
+      'The app icon has been refreshed by the team. Enjoy the new look!';
+
+  @override
+  String get wAppIconChangedContinue => 'Continue';
+
+  @override
+  String get wPermitViewsViewPermit => 'View permit';
+
+  @override
+  String get wPermitViewsClose => 'Close';
+
+  @override
+  String wPlateChipSemantics(String plate) {
+    return 'Number plate $plate';
+  }
+
+  @override
+  String wPlateChipRatedStars(String rating) {
+    return 'Rated $rating stars';
+  }
+
+  @override
+  String get wNotificationsOffBannerTitle => 'Notifications are off';
+
+  @override
+  String get wNotificationsOffBannerText =>
+      'Notifications are off. You won\'t hear calls or new rides while GET.ride is closed.';
+
+  @override
+  String get wNotificationsOffBannerOpenSettings => 'Open Settings';
+
+  @override
+  String get wSideMenuHostCloseMenu => 'Close menu';
+
+  @override
+  String get wSideMenuHostMenu => 'Menu';
+
+  @override
+  String get wSideMenuTilesComingSoonTitle => 'Coming Soon';
+
+  @override
+  String get wSideMenuTilesComingSoonBody =>
+      'This feature isn\'t available yet.';
+
+  @override
+  String get wSideMenuTilesOk => 'OK';
+
+  @override
+  String get wSideMenuTilesNeedsVehicle => 'Needs an active vehicle';
+
+  @override
+  String get wSideMenuTilesSoon => 'Soon';
+
+  @override
+  String get wSideMenuTilesNew => 'NEW';
+
+  @override
+  String get wSideMenuTeksiEv => 'Book TEKSI EV';
+
+  @override
+  String get wSideMenuCity => 'City';
+
+  @override
+  String get wSideMenuRequestHistory => 'Request history';
+
+  @override
+  String get wSideMenuScheduledRides => 'Ride Later';
+
+  @override
+  String get wSideMenuMyRide => 'My Ride';
+
+  @override
+  String get wSideMenuMyQr => 'My QR';
+
+  @override
+  String get wSideMenuFamily => 'Family';
+
+  @override
+  String get wSideMenuFreight => 'Freight';
+
+  @override
+  String get wSideMenuCourier => 'Courier';
+
+  @override
+  String get wSideMenuBuySell => 'Buy & Sell';
+
+  @override
+  String get wSideMenuGrocery => 'Groceries';
+
+  @override
+  String get wSideMenuCityToCity => 'City to City';
+
+  @override
+  String get wSideMenuFood => 'Food';
+
+  @override
+  String get wSideMenuPharmacy => 'Pharmacy';
+
+  @override
+  String get wSideMenuShopping => 'Shopping';
+
+  @override
+  String get wSideMenuMall => 'Mall';
+
+  @override
+  String get wSideMenuFinance => 'Finance';
+
+  @override
+  String get wSideMenuBillsPrepaid => 'Bills & Prepaid';
+
+  @override
+  String get wSideMenuDineOut => 'Dine Out';
+
+  @override
+  String get wSideMenuMart => 'Mart';
+
+  @override
+  String get wSideMenuExpress => 'Express';
+
+  @override
+  String get wSideMenuHotel => 'Hotel';
+
+  @override
+  String get wSideMenuGift => 'Gift';
+
+  @override
+  String get wSideMenuLoan => 'Loan';
+
+  @override
+  String get wSideMenuPayLater => 'Pay Later';
+
+  @override
+  String get wSideMenuInsurance => 'Insurance';
+
+  @override
+  String get wSideMenuWallet => 'Wallet';
+
+  @override
+  String get wSideMenuApprover => 'Approvals';
+
+  @override
+  String get wSideMenuMyTeam => 'My Team';
+
+  @override
+  String get wSideMenuTeamLocation => 'Team Location';
+
+  @override
+  String get wSideMenuNotifications => 'Notifications';
+
+  @override
+  String get wSideMenuSafety => 'Safety';
+
+  @override
+  String get wSideMenuSettings => 'Settings';
+
+  @override
+  String get wSideMenuUserGuide => 'User Guide';
+
+  @override
+  String get wSideMenuHelpAssistant => 'Help assistant';
+
+  @override
+  String get wSideMenuSupport => 'Support';
+
+  @override
+  String get wSideMenuEmergencyContacts => 'Emergency contacts';
+
+  @override
+  String get wSideMenuInviteFriends => 'Invite friends';
+
+  @override
+  String get wSideMenuLogout => 'Logout';
+
+  @override
+  String get wSideMenuDashboard => 'Dashboard';
+
+  @override
+  String get wSideMenuMygig => 'myGiG';
+
+  @override
+  String get wSideMenuMygigScheduled => 'Scheduled myGiG';
+
+  @override
+  String get wSideMenuMygigHotspots => 'myGiG hotspots';
+
+  @override
+  String get wSideMenuMyRideCode => 'My Ride code';
+
+  @override
+  String get wSideMenuEarnings => 'Earnings';
+
+  @override
+  String get wSideMenuTelematics => 'Telematics';
+
+  @override
+  String get wSideMenuTripHistory => 'Trip history';
+
+  @override
+  String get wSideMenuScheduledRidesPartner => 'Scheduled rides';
+
+  @override
+  String get wSideMenuVehicle => 'Vehicle';
+
+  @override
+  String get wSideMenuServices => 'Services';
+
+  @override
+  String get wSideMenuMyPermit => 'My permit';
+
+  @override
+  String get wSideMenuStandGroups => 'Stand groups';
+
+  @override
+  String get wSideMenuVehicleInformation => 'Vehicle information';
+
+  @override
+  String get wSideMenuDocuments => 'Documents';
+
+  @override
+  String get wSideMenuSignOut => 'Sign out';
+
+  @override
+  String get wSideMenuRide => 'Ride';
+
+  @override
+  String get wSideMenuTrips => 'Trips';
+
+  @override
+  String get wSideMenuDrive => 'Drive';
+
+  @override
+  String get wSideMenuAccount => 'Account';
+
+  @override
+  String get wSideMenuPartnerModeButton => 'Partner Mode';
+
+  @override
+  String get wSideMenuPassengerModeButton => 'Passenger Mode';
 }

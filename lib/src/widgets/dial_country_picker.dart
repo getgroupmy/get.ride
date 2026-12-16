@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/dial_countries.dart';
 import 'page_style_host.dart';
+import '../l10n/l10n.dart';
 
 /// Opens the country picker (Expo's): search by name, ISO code or dial
 /// code, with [selected] ticked and scrolled to. Null when it was dismissed.
@@ -75,7 +76,7 @@ class DialCountryButton extends StatelessWidget {
   final double height;
 
   /// What a screen reader says: "Country code +60, Malaysia", not the flag.
-  static String semanticsLabelFor(DialCountry c) => 'Country code ${c.dialCode}, ${c.name}';
+  static String semanticsLabelFor(DialCountry c) => appText.wDialCountryPickerSemantics(c.dialCode, c.name);
 
   @override
   Widget build(BuildContext context) => Semantics(
@@ -151,13 +152,13 @@ class _DialCountrySheetState extends State<DialCountrySheet> {
                 key: const ValueKey('country-search'),
                 // The sheet is there to search: typing goes straight in.
                 autofocus: true,
-                decoration: const InputDecoration(prefixIcon: Icon(Icons.search), hintText: 'Search country or code'),
+                decoration: InputDecoration(prefixIcon: const Icon(Icons.search), hintText: context.t.wDialCountryPickerSearch),
                 onChanged: (v) => setState(() => _query = v),
               ),
             ),
             Expanded(
               child: list.isEmpty
-                  ? const Center(child: Text('No country found'))
+                  ? Center(child: Text(context.t.wDialCountryPickerNoneFound))
                   : ListView.builder(
                       controller: _query.isEmpty ? _scroll : null,
                       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
