@@ -12,6 +12,7 @@
 // Everything here is pure string/number crunching (no transport, no widgets),
 // so the whole surface is unit-tested in test/vehicle_info_test.dart.
 import 'obd.dart';
+import '../l10n/l10n.dart' show appText;
 
 /* ------------------------------------------------------------------ *
  * Frame extraction
@@ -162,19 +163,25 @@ String? nextSupportRange(String base, SupportedRange? range) {
 enum Mode09Key { vin, calibrationId, cvn, ecuName }
 
 class Mode09Item {
-  const Mode09Item({required this.pid, required this.key, required this.label, required this.ascii});
+  const Mode09Item({required this.pid, required this.key, required this.ascii});
   final String pid;
   final Mode09Key key;
-  final String label;
   final bool ascii;
+
+  String get label => switch (key) {
+    Mode09Key.vin => appText.kVehicleInfoIdVin,
+    Mode09Key.calibrationId => appText.kVehicleInfoIdCalibrationId,
+    Mode09Key.cvn => appText.kVehicleInfoIdCvn,
+    Mode09Key.ecuName => appText.kVehicleInfoIdEcuName,
+  };
 }
 
 /// Mode-09 requests the screen makes, in display order.
 const mode09Items = [
-  Mode09Item(pid: '02', key: Mode09Key.vin, label: 'VIN', ascii: true),
-  Mode09Item(pid: '04', key: Mode09Key.calibrationId, label: 'Calibration ID', ascii: true),
-  Mode09Item(pid: '06', key: Mode09Key.cvn, label: 'Calibration verification number', ascii: false),
-  Mode09Item(pid: '0A', key: Mode09Key.ecuName, label: 'ECU name', ascii: true),
+  Mode09Item(pid: '02', key: Mode09Key.vin, ascii: true),
+  Mode09Item(pid: '04', key: Mode09Key.calibrationId, ascii: true),
+  Mode09Item(pid: '06', key: Mode09Key.cvn, ascii: false),
+  Mode09Item(pid: '0A', key: Mode09Key.ecuName, ascii: true),
 ];
 
 /// Decode a mode-09 ASCII payload (VIN, calibration ID, ECU name).
@@ -242,6 +249,22 @@ const _wmiRegions = <(String, String)>[
   ('5Y', 'United States'),
 ];
 
+/// [_wmiRegions]' country in the language on screen.
+String _regionName(String english) => switch (english) {
+  'China' => appText.kVehicleInfoCountryChina,
+  'France' => appText.kVehicleInfoCountryFrance,
+  'Germany' => appText.kVehicleInfoCountryGermany,
+  'Indonesia' => appText.kVehicleInfoCountryIndonesia,
+  'Italy' => appText.kVehicleInfoCountryItaly,
+  'Japan' => appText.kVehicleInfoCountryJapan,
+  'Malaysia' => appText.kVehicleInfoCountryMalaysia,
+  'South Korea' => appText.kVehicleInfoCountrySouthKorea,
+  'Thailand' => appText.kVehicleInfoCountryThailand,
+  'United Kingdom' => appText.kVehicleInfoCountryUnitedKingdom,
+  'United States' => appText.kVehicleInfoCountryUnitedStates,
+  _ => english,
+};
+
 /// Model-year code from VIN position 10, per ISO 3779.
 const _vinYearCodes = 'ABCDEFGHJKLMNPRSTVWXY123456789';
 
@@ -301,7 +324,7 @@ VinDetails? decodeVin(String? vin, [DateTime? now]) {
   String? region;
   for (final (prefix, label) in _wmiRegions) {
     if (wmi.startsWith(prefix)) {
-      region = label;
+      region = _regionName(label);
       break;
     }
   }
@@ -324,12 +347,22 @@ VinDetails? decodeVin(String? vin, [DateTime? now]) {
 enum DtcStoreKey { stored, pending, permanent }
 
 class DtcMode {
-  const DtcMode({required this.mode, required this.header, required this.key, required this.label, required this.hint});
+  const DtcMode({required this.mode, required this.header, required this.key});
   final String mode;
   final String header;
   final DtcStoreKey key;
-  final String label;
-  final String hint;
+
+  String get label => switch (key) {
+    DtcStoreKey.stored => appText.kVehicleInfoDtcStored,
+    DtcStoreKey.pending => appText.kVehicleInfoDtcPending,
+    DtcStoreKey.permanent => appText.kVehicleInfoDtcPermanent,
+  };
+
+  String get hint => switch (key) {
+    DtcStoreKey.stored => appText.kVehicleInfoDtcStoredHint,
+    DtcStoreKey.pending => appText.kVehicleInfoDtcPendingHint,
+    DtcStoreKey.permanent => appText.kVehicleInfoDtcPermanentHint,
+  };
 }
 
 /// The three DTC stores, with the mode that reads each.
@@ -338,22 +371,16 @@ const dtcModes = [
     mode: '03',
     header: '43',
     key: DtcStoreKey.stored,
-    label: 'Stored codes',
-    hint: 'Confirmed faults — these are what turn the check-engine light on.',
   ),
   DtcMode(
     mode: '07',
     header: '47',
     key: DtcStoreKey.pending,
-    label: 'Pending codes',
-    hint: 'Seen once and not yet confirmed. They clear themselves if the fault does not repeat.',
   ),
   DtcMode(
     mode: '0A',
     header: '4A',
     key: DtcStoreKey.permanent,
-    label: 'Permanent codes',
-    hint: 'Cannot be cleared by a scan tool — the vehicle erases them itself once the repair is verified.',
   ),
 ];
 
@@ -392,20 +419,20 @@ List<String>? parseDtcResponse(String raw, String header) {
 }
 
 /// Which vehicle system a code's letter refers to.
-const _dtcSystemNames = {'P': 'Powertrain', 'C': 'Chassis', 'B': 'Body', 'U': 'Network'};
+Map<String, String> get _dtcSystemNames => {'P': appText.kVehicleInfoSystemPowertrain, 'C': appText.kVehicleInfoSystemChassis, 'B': appText.kVehicleInfoSystemBody, 'U': appText.kVehicleInfoSystemNetwork};
 
 /// Fault area for the powertrain code families (the "P0xyz" second digit).
-const _powertrainAreas = {
-  '0': 'Fuel and air metering, auxiliary emission controls',
-  '1': 'Fuel and air metering',
-  '2': 'Fuel and air metering — injector circuit',
-  '3': 'Ignition system or misfire',
-  '4': 'Auxiliary emission controls',
-  '5': 'Vehicle speed, idle control, auxiliary inputs',
-  '6': 'Computer output circuit',
-  '7': 'Transmission',
-  '8': 'Transmission',
-  '9': 'Transmission / control module',
+Map<String, String> get _powertrainAreas => {
+  '0': appText.kVehicleInfoAreaFuelAirAux,
+  '1': appText.kVehicleInfoAreaFuelAir,
+  '2': appText.kVehicleInfoAreaFuelAirInjector,
+  '3': appText.kVehicleInfoAreaIgnition,
+  '4': appText.kVehicleInfoAreaAuxEmission,
+  '5': appText.kVehicleInfoAreaSpeedIdle,
+  '6': appText.kVehicleInfoAreaComputerOutput,
+  '7': appText.kVehicleInfoAreaTransmission,
+  '8': appText.kVehicleInfoAreaTransmission,
+  '9': appText.kVehicleInfoAreaTransmissionModule,
 };
 
 /// The character at [i], or null past the end (JS `s[i]` is undefined there).
@@ -419,10 +446,10 @@ String? _charAt(String s, int i) => i < s.length ? s[i] : null;
 String describeDtc(String code) {
   final value = code.trim().toUpperCase();
   final letter = _charAt(value, 0);
-  final system = _dtcSystemNames[letter] ?? 'Unknown system';
+  final system = _dtcSystemNames[letter] ?? appText.kVehicleInfoSystemUnknown;
   final second = _charAt(value, 1);
   final generic = second == '0' || second == '2';
-  final scope = generic ? 'generic (SAE)' : 'manufacturer-specific';
+  final scope = generic ? appText.kVehicleInfoScopeGeneric : appText.kVehicleInfoScopeMaker;
   if (letter == 'P') {
     final area = _powertrainAreas[_charAt(value, 2)];
     return area != null ? '$system — $area · $scope' : '$system · $scope';
@@ -465,33 +492,55 @@ class MonitorStatus {
   final List<ReadinessMonitor> monitors;
 }
 
-typedef _MonitorDef = ({String key, String label, int bit});
+typedef _MonitorDef = ({String key, int bit});
 
 const List<_MonitorDef> _continuousMonitors = [
-  (key: 'misfire', label: 'Misfire', bit: 0),
-  (key: 'fuelSystem', label: 'Fuel system', bit: 1),
-  (key: 'components', label: 'Components', bit: 2),
+  (key: 'misfire', bit: 0),
+  (key: 'fuelSystem', bit: 1),
+  (key: 'components', bit: 2),
 ];
 
 const List<_MonitorDef> _sparkMonitors = [
-  (key: 'catalyst', label: 'Catalyst', bit: 0),
-  (key: 'heatedCatalyst', label: 'Heated catalyst', bit: 1),
-  (key: 'evap', label: 'Evaporative system', bit: 2),
-  (key: 'secondaryAir', label: 'Secondary air system', bit: 3),
-  (key: 'acRefrigerant', label: 'A/C refrigerant', bit: 4),
-  (key: 'oxygenSensor', label: 'Oxygen sensor', bit: 5),
-  (key: 'oxygenSensorHeater', label: 'Oxygen sensor heater', bit: 6),
-  (key: 'egr', label: 'EGR system', bit: 7),
+  (key: 'catalyst', bit: 0),
+  (key: 'heatedCatalyst', bit: 1),
+  (key: 'evap', bit: 2),
+  (key: 'secondaryAir', bit: 3),
+  (key: 'acRefrigerant', bit: 4),
+  (key: 'oxygenSensor', bit: 5),
+  (key: 'oxygenSensorHeater', bit: 6),
+  (key: 'egr', bit: 7),
 ];
 
 const List<_MonitorDef> _dieselMonitors = [
-  (key: 'nmhcCatalyst', label: 'NMHC catalyst', bit: 0),
-  (key: 'noxAftertreatment', label: 'NOx / SCR aftertreatment', bit: 1),
-  (key: 'boostPressure', label: 'Boost pressure', bit: 3),
-  (key: 'exhaustGasSensor', label: 'Exhaust gas sensor', bit: 5),
-  (key: 'pmFilter', label: 'Particulate filter', bit: 6),
-  (key: 'egrVvt', label: 'EGR and VVT', bit: 7),
+  (key: 'nmhcCatalyst', bit: 0),
+  (key: 'noxAftertreatment', bit: 1),
+  (key: 'boostPressure', bit: 3),
+  (key: 'exhaustGasSensor', bit: 5),
+  (key: 'pmFilter', bit: 6),
+  (key: 'egrVvt', bit: 7),
 ];
+
+/// A monitor's name in the language on screen.
+String _monitorLabel(String key) => switch (key) {
+  'misfire' => appText.kVehicleInfoMonitorMisfire,
+  'fuelSystem' => appText.kVehicleInfoMonitorFuelSystem,
+  'components' => appText.kVehicleInfoMonitorComponents,
+  'catalyst' => appText.kVehicleInfoMonitorCatalyst,
+  'heatedCatalyst' => appText.kVehicleInfoMonitorHeatedCatalyst,
+  'evap' => appText.kVehicleInfoMonitorEvap,
+  'secondaryAir' => appText.kVehicleInfoMonitorSecondaryAir,
+  'acRefrigerant' => appText.kVehicleInfoMonitorAcRefrigerant,
+  'oxygenSensor' => appText.kVehicleInfoMonitorOxygenSensor,
+  'oxygenSensorHeater' => appText.kVehicleInfoMonitorOxygenSensorHeater,
+  'egr' => appText.kVehicleInfoMonitorEgr,
+  'nmhcCatalyst' => appText.kVehicleInfoMonitorNmhcCatalyst,
+  'noxAftertreatment' => appText.kVehicleInfoMonitorNoxAftertreatment,
+  'boostPressure' => appText.kVehicleInfoMonitorBoostPressure,
+  'exhaustGasSensor' => appText.kVehicleInfoMonitorExhaustGasSensor,
+  'pmFilter' => appText.kVehicleInfoMonitorPmFilter,
+  'egrVvt' => appText.kVehicleInfoMonitorEgrVvt,
+  _ => key,
+};
 
 /// Decode the mode-01 PID 01 monitor-status frame.
 ///
@@ -507,7 +556,7 @@ MonitorStatus? parseMonitorStatus(List<int> bytes) {
     for (final m in _continuousMonitors)
       ReadinessMonitor(
         key: m.key,
-        label: m.label,
+        label: _monitorLabel(m.key),
         supported: (b & (1 << m.bit)) != 0,
         // The "incomplete" flags for the continuous monitors sit in the high
         // nibble of the same byte, four bits above their support flag.
@@ -516,7 +565,7 @@ MonitorStatus? parseMonitorStatus(List<int> bytes) {
     for (final m in compressionIgnition ? _dieselMonitors : _sparkMonitors)
       ReadinessMonitor(
         key: m.key,
-        label: m.label,
+        label: _monitorLabel(m.key),
         supported: (c & (1 << m.bit)) != 0,
         complete: (d & (1 << m.bit)) == 0,
       ),
@@ -540,18 +589,25 @@ MonitorStatus? parseMonitorStatusResponse(String raw) {
  * ------------------------------------------------------------------ */
 
 class AdapterProbe {
-  const AdapterProbe({required this.command, required this.key, required this.label});
+  const AdapterProbe({required this.command, required this.key});
   final String command;
   final String key;
-  final String label;
+
+  String get label => switch (key) {
+    'firmware' => appText.kVehicleInfoProbeFirmware,
+    'deviceDescription' => appText.kVehicleInfoProbeDeviceDescription,
+    'batteryVoltage' => appText.kVehicleInfoProbeBatteryVoltage,
+    'protocol' => appText.kVehicleInfoProbeProtocol,
+    _ => key,
+  };
 }
 
 /// Adapter-level probes shown under "Reader".
 const adapterProbes = [
-  AdapterProbe(command: 'ATI', key: 'firmware', label: 'Adapter firmware'),
-  AdapterProbe(command: 'AT@1', key: 'deviceDescription', label: 'Device description'),
-  AdapterProbe(command: 'ATRV', key: 'batteryVoltage', label: 'Battery voltage (adapter)'),
-  AdapterProbe(command: 'ATDP', key: 'protocol', label: 'Protocol'),
+  AdapterProbe(command: 'ATI', key: 'firmware'),
+  AdapterProbe(command: 'AT@1', key: 'deviceDescription'),
+  AdapterProbe(command: 'ATRV', key: 'batteryVoltage'),
+  AdapterProbe(command: 'ATDP', key: 'protocol'),
 ];
 
 /// Take the first meaningful line out of an AT-command reply.
@@ -596,18 +652,11 @@ enum WriteTarget { vehicle, adapter }
 class VehicleWriteAction {
   const VehicleWriteAction({
     required this.id,
-    required this.label,
-    required this.description,
     required this.target,
     required this.destructive,
-    required this.warningTitle,
-    required this.warningBody,
-    required this.confirmLabel,
   });
 
   final VehicleWriteId id;
-  final String label;
-  final String description;
 
   /// Whether the command reaches the car's ECUs or stops at the dongle. Only
   /// `vehicle` writes can change how the car behaves, and they are the ones
@@ -616,9 +665,41 @@ class VehicleWriteAction {
 
   /// Shown in red and confirmed with a destructive-styled button.
   final bool destructive;
-  final String warningTitle;
-  final String warningBody;
-  final String confirmLabel;
+
+  String get label => switch (id) {
+    VehicleWriteId.clearDtc => appText.kVehicleInfoWriteClearDtcLabel,
+    VehicleWriteId.setProtocol => appText.kVehicleInfoWriteSetProtocolLabel,
+    VehicleWriteId.resetAdapter => appText.kVehicleInfoWriteResetAdapterLabel,
+    VehicleWriteId.rawCommand => appText.kVehicleInfoWriteRawCommandLabel,
+  };
+
+  String get description => switch (id) {
+    VehicleWriteId.clearDtc => appText.kVehicleInfoWriteClearDtcDescription,
+    VehicleWriteId.setProtocol => appText.kVehicleInfoWriteSetProtocolDescription,
+    VehicleWriteId.resetAdapter => appText.kVehicleInfoWriteResetAdapterDescription,
+    VehicleWriteId.rawCommand => appText.kVehicleInfoWriteRawCommandDescription,
+  };
+
+  String get warningTitle => switch (id) {
+    VehicleWriteId.clearDtc => appText.kVehicleInfoWriteClearDtcWarningTitle,
+    VehicleWriteId.setProtocol => appText.kVehicleInfoWriteSetProtocolWarningTitle,
+    VehicleWriteId.resetAdapter => appText.kVehicleInfoWriteResetAdapterWarningTitle,
+    VehicleWriteId.rawCommand => appText.kVehicleInfoWriteRawCommandWarningTitle,
+  };
+
+  String get warningBody => switch (id) {
+    VehicleWriteId.clearDtc => appText.kVehicleInfoWriteClearDtcWarningBody,
+    VehicleWriteId.setProtocol => appText.kVehicleInfoWriteSetProtocolWarningBody,
+    VehicleWriteId.resetAdapter => appText.kVehicleInfoWriteResetAdapterWarningBody,
+    VehicleWriteId.rawCommand => appText.kVehicleInfoWriteRawCommandWarningBody,
+  };
+
+  String get confirmLabel => switch (id) {
+    VehicleWriteId.clearDtc => appText.kVehicleInfoWriteClearDtcConfirmLabel,
+    VehicleWriteId.setProtocol => appText.kVehicleInfoWriteSetProtocolConfirmLabel,
+    VehicleWriteId.resetAdapter => appText.kVehicleInfoWriteResetAdapterConfirmLabel,
+    VehicleWriteId.rawCommand => appText.kVehicleInfoWriteRawCommandConfirmLabel,
+  };
 }
 
 /// The writes this screen offers.
@@ -632,44 +713,23 @@ class VehicleWriteAction {
 const vehicleWriteActions = [
   VehicleWriteAction(
     id: VehicleWriteId.clearDtc,
-    label: 'Clear trouble codes',
-    description: 'Mode 04 — erases stored and pending fault codes, switches the check-engine light off and resets the readiness monitors.',
     target: WriteTarget.vehicle,
     destructive: true,
-    warningTitle: 'Clear diagnostic trouble codes?',
-    warningBody: 'This writes to your vehicle\'s ECU. It erases stored and pending fault codes, turns off the check-engine light and resets every readiness monitor to "not ready".\n\nThe underlying fault is not repaired — if it is still present the code comes back. Clearing also wipes the emissions readiness data, so the vehicle may fail an inspection until it has completed a full drive cycle.\n\nOnly do this with the engine off and the vehicle stationary.',
-    confirmLabel: 'Clear codes',
   ),
   VehicleWriteAction(
     id: VehicleWriteId.setProtocol,
-    label: 'Set CAN protocol',
-    description: 'Pins the adapter to a specific OBD-II protocol instead of auto-detecting it. Useful when a vehicle negotiates the wrong one.',
     target: WriteTarget.adapter,
     destructive: false,
-    warningTitle: 'Change the adapter protocol?',
-    warningBody: 'This reconfigures the reader, not the vehicle. The live link drops while it re-negotiates, and picking a protocol your vehicle does not speak means no data at all until you set it back to automatic.',
-    confirmLabel: 'Set protocol',
   ),
   VehicleWriteAction(
     id: VehicleWriteId.resetAdapter,
-    label: 'Reset reader',
-    description: 'Sends ATZ — a full adapter reset, as if it had been unplugged and plugged back in. Does not touch the vehicle.',
     target: WriteTarget.adapter,
     destructive: false,
-    warningTitle: 'Reset the reader?',
-    warningBody: 'The adapter restarts and the link drops. Nothing is written to the vehicle. The app reconnects afterwards, which takes a few seconds.',
-    confirmLabel: 'Reset reader',
   ),
   VehicleWriteAction(
     id: VehicleWriteId.rawCommand,
-    label: 'Send raw command',
-    description: 'Sends a command through the reader: AT commands go to the reader itself, OBD-II service commands '
-        'on to the car\'s ECUs. For diagnosing an uncooperative reader, or for vehicle-specific commands you already know.',
     target: WriteTarget.vehicle,
     destructive: true,
-    warningTitle: 'Send a raw command?',
-    warningBody: 'Raw commands are passed to the adapter, and OBD-II service commands are passed on to your vehicle\'s ECUs, unchecked.\n\nA mistyped command is usually harmless — the adapter answers "?" — but the writing services (04, 08, 2F, 31, 3E and the manufacturer-specific ranges) can change how the vehicle runs, clear data you cannot restore, or leave a module in a diagnostic state until it is power-cycled.\n\nOnly send commands you understand, with the vehicle stationary.',
-    confirmLabel: 'Send command',
   ),
 ];
 
@@ -714,21 +774,21 @@ class WriteAvailability {
 /// vehicle is moving.
 WriteAvailability evaluateWriteAvailability(VehicleWriteAction action, WriteContext ctx) {
   if (!ctx.online) {
-    return const WriteAvailability(allowed: false, reason: 'Connect the OBD-II reader first.');
+    return WriteAvailability(allowed: false, reason: appText.kVehicleInfoWriteNeedReader);
   }
   if (ctx.simulated) {
-    return const WriteAvailability(
+    return WriteAvailability(
       allowed: false,
-      reason: 'Demo Mode is virtual data — nothing can be written to a vehicle.',
+      reason: appText.kVehicleInfoWriteDemo,
     );
   }
   if (action.target == WriteTarget.vehicle && (ctx.speedKmh ?? 0) > 0) {
-    return const WriteAvailability(allowed: false, reason: 'Stop the vehicle before writing to it.');
+    return WriteAvailability(allowed: false, reason: appText.kVehicleInfoWriteStopFirst);
   }
   if (action.id == VehicleWriteId.clearDtc && ctx.supportsClearDtc == false) {
-    return const WriteAvailability(
+    return WriteAvailability(
       allowed: false,
-      reason: 'This vehicle did not report mode 04 (clear codes) as supported.',
+      reason: appText.kVehicleInfoWriteNoMode04,
     );
   }
   return const WriteAvailability(allowed: true);
@@ -768,25 +828,25 @@ final _commandCharsRe = RegExp(r'^[A-Z0-9@]+$');
 RawCommandCheck validateRawCommand(String? input) {
   final command = (input ?? '').replaceAll(_whitespaceRe, '').toUpperCase();
   if (command.isEmpty) {
-    return const RawCommandCheck(ok: false, error: 'Enter a command.');
+    return RawCommandCheck(ok: false, error: appText.kVehicleInfoRawEnter);
   }
   if (command.length > 24) {
-    return const RawCommandCheck(ok: false, error: 'Commands are at most 24 characters.');
+    return RawCommandCheck(ok: false, error: appText.kVehicleInfoRawTooLong);
   }
   if (!_commandCharsRe.hasMatch(command)) {
-    return const RawCommandCheck(ok: false, error: 'Only letters, digits and @ are valid in an ELM327 command.');
+    return RawCommandCheck(ok: false, error: appText.kVehicleInfoRawChars);
   }
   if (command.startsWith('AT') || command.startsWith('ST')) {
     return RawCommandCheck(ok: true, command: command, target: WriteTarget.adapter, write: false);
   }
   if (command.length % 2 != 0) {
-    return const RawCommandCheck(
+    return RawCommandCheck(
       ok: false,
-      error: 'An OBD-II request is whole bytes — use an even number of hex digits.',
+      error: appText.kVehicleInfoRawWholeBytes,
     );
   }
   if (!_hexLineRe.hasMatch(command)) {
-    return const RawCommandCheck(ok: false, error: 'An OBD-II request is hexadecimal. Adapter commands start with AT.');
+    return RawCommandCheck(ok: false, error: appText.kVehicleInfoRawHex);
   }
   return RawCommandCheck(
     ok: true,

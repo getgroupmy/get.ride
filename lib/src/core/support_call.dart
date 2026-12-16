@@ -11,6 +11,8 @@
 // calls (lib/src/core/ride_call.dart, migration 0131) run on it too, through
 // [CallRecord] and [CallSignalling].
 
+import '../l10n/l10n.dart' show appText;
+
 enum CallStatus {
   ringing,
   accepted,
@@ -124,7 +126,7 @@ bool rangOut(CallRecord c, DateTime now) {
 /// name; a user sees the agent who answered, or "Support".
 String callPeerName(SupportCall c, {required bool asAgent, String? userName}) {
   if (asAgent) return (c.fromUser ? c.callerName : null) ?? userName ?? 'Customer';
-  return (c.fromUser ? c.answeredByName : c.callerName) ?? 'Support';
+  return (c.fromUser ? c.answeredByName : c.callerName) ?? appText.kSupportCallSupport;
 }
 
 /// m:ss, then h:mm:ss.
@@ -143,12 +145,12 @@ String callHeadline(
   required bool connected,
   Duration elapsed = Duration.zero,
 }) => switch (status) {
-  CallStatus.ringing => outgoing ? 'Calling…' : 'Incoming call',
-  CallStatus.accepted => connected ? formatCallDuration(elapsed) : 'Connecting…',
-  CallStatus.declined => outgoing ? 'Call declined' : 'Call ended',
-  CallStatus.missed => outgoing ? 'No answer' : 'Missed call',
-  CallStatus.ended => 'Call ended',
-  CallStatus.cancelled => outgoing ? 'Call cancelled' : 'Missed call',
+  CallStatus.ringing => outgoing ? appText.kSupportCallCalling : appText.kSupportCallIncoming,
+  CallStatus.accepted => connected ? formatCallDuration(elapsed) : appText.kSupportCallConnecting,
+  CallStatus.declined => outgoing ? appText.kSupportCallDeclined : appText.kSupportCallEnded,
+  CallStatus.missed => outgoing ? appText.kSupportCallNoAnswer : appText.kSupportCallMissed,
+  CallStatus.ended => appText.kSupportCallEnded,
+  CallStatus.cancelled => outgoing ? appText.kSupportCallCancelled : appText.kSupportCallMissed,
 };
 
 /// The ICE servers turn-credentials answered, shaped for WebRTC; Google's

@@ -35805,6 +35805,2166 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Check code'**
   String get familyCheckCode;
+
+  /// A permission's name in Settings › Permissions.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get kAppPermissionsNotificationsTitle;
+
+  /// Why the app needs this permission, under its name in Settings › Permissions.
+  ///
+  /// In en, this message translates to:
+  /// **'Ride requests, calls and trip updates while GET.ride is closed.'**
+  String get kAppPermissionsNotificationsWhy;
+
+  /// A permission's name in Settings › Permissions.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get kAppPermissionsLocationTitle;
+
+  /// Why the app needs this permission, under its name in Settings › Permissions.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding pickups, and sharing where you are while online or on a trip.'**
+  String get kAppPermissionsLocationWhy;
+
+  /// A permission's name in Settings › Permissions.
+  ///
+  /// In en, this message translates to:
+  /// **'Microphone'**
+  String get kAppPermissionsMicrophoneTitle;
+
+  /// Why the app needs this permission, under its name in Settings › Permissions.
+  ///
+  /// In en, this message translates to:
+  /// **'Calls with your driver, passenger or support, voice notes, and trip audio recording if you turn it on.'**
+  String get kAppPermissionsMicrophoneWhy;
+
+  /// A permission's name in Settings › Permissions.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get kAppPermissionsCameraTitle;
+
+  /// Why the app needs this permission, under its name in Settings › Permissions.
+  ///
+  /// In en, this message translates to:
+  /// **'Scanning QR codes and photographing your documents.'**
+  String get kAppPermissionsCameraWhy;
+
+  /// A permission's name in Settings › Permissions.
+  ///
+  /// In en, this message translates to:
+  /// **'Bluetooth'**
+  String get kAppPermissionsBluetoothTitle;
+
+  /// Why the app needs this permission, under its name in Settings › Permissions.
+  ///
+  /// In en, this message translates to:
+  /// **'OBD-II readers and receipt printers for Meter Digital.'**
+  String get kAppPermissionsBluetoothWhy;
+
+  /// A permission's name in Settings › Permissions.
+  ///
+  /// In en, this message translates to:
+  /// **'Full-screen calls'**
+  String get kAppPermissionsFullScreenCallsTitle;
+
+  /// Why the app needs this permission, under its name in Settings › Permissions.
+  ///
+  /// In en, this message translates to:
+  /// **'Ringing calls over the lock screen.'**
+  String get kAppPermissionsFullScreenCallsWhy;
+
+  /// A permission's status beside it in Settings › Permissions.
+  ///
+  /// In en, this message translates to:
+  /// **'Always'**
+  String get kAppPermissionsStateAlways;
+
+  /// A permission's status beside it in Settings › Permissions.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowed'**
+  String get kAppPermissionsStateAllowed;
+
+  /// A permission's status beside it in Settings › Permissions.
+  ///
+  /// In en, this message translates to:
+  /// **'While using the app'**
+  String get kAppPermissionsStateWhileUsing;
+
+  /// A permission's status beside it in Settings › Permissions.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get kAppPermissionsStateOff;
+
+  /// A permission's status beside it in Settings › Permissions.
+  ///
+  /// In en, this message translates to:
+  /// **'Not asked yet'**
+  String get kAppPermissionsStateNotAsked;
+
+  /// A permission's status beside it in Settings › Permissions.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get kAppPermissionsStateUnknown;
+
+  /// The background-location disclosure: what the app collects in the background, when, why and who sees it. Shown before the phone asks for "Allow all the time" / "Always", and in Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'GET.ride collects location data to enable trip tracking, safety and ride requests, even when the app is closed or not in use.\n\nWhen it is collected in the background:\n• During a trip, for passengers and drivers: so your driver or passenger, and our safety team, can see where the car is, and SOS can share your exact position.\n• While you are online as a driver: to send you ride requests near you, match you with the closest passenger, and record the trip route and distance for the fare, the receipt and your statements.\n• While Meter Digital is running (taxi drivers): to measure the trip for the meter fare.\n• Drivers who choose \"Allow all the time\" (Always on iPhone): approximate location about every 15 minutes, or when you move about 200 m, even when the app is closed, so our safety and support team can see where you last were if you need help.\n• Passengers: only during your own trip, from pickup to drop-off. Where GET.ride offers it, you can also turn on \"Share my last location with GET.ride safety when the app is closed\" in Settings: then the same check-ins run for you too, until you turn it off. Off unless you turn it on.\n\nWho can see it: your driver or passenger, only during your trip, and the GET.ride safety and support team (on its live map). It is never sold.\n\nYour choice: you can change it any time in your phone settings. With \"While using the app\", the 15-minute check-ins never run, and location is collected only while GET.ride is open or shows that you are online, on a trip or running the meter. Drivers may need \"Always\" to go online on some phones.'**
+  String get kAppPermissionsBackgroundDisclosure;
+
+  /// Title of a permission the user must give before going on (permission gate).
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on Location'**
+  String get kAppPermissionsBlockServiceOffTitle;
+
+  /// Why the permission is needed, on the permission gate.
+  ///
+  /// In en, this message translates to:
+  /// **'Location is switched off on this phone.'**
+  String get kAppPermissionsBlockServiceOffMessage;
+
+  /// Title of a permission the user must give before going on (permission gate).
+  ///
+  /// In en, this message translates to:
+  /// **'Allow location'**
+  String get kAppPermissionsBlockLocationNotAskedTitle;
+
+  /// Why the permission is needed, on the permission gate.
+  ///
+  /// In en, this message translates to:
+  /// **'GET.ride needs your location to find your pickup and the drivers near you.'**
+  String get kAppPermissionsBlockLocationNotAskedMessage;
+
+  /// Title of a permission the user must give before going on (permission gate).
+  ///
+  /// In en, this message translates to:
+  /// **'Allow location in Settings'**
+  String get kAppPermissionsBlockLocationOffTitle;
+
+  /// Why the permission is needed, on the permission gate.
+  ///
+  /// In en, this message translates to:
+  /// **'Location is off for GET.ride. Turn it on in Settings.'**
+  String get kAppPermissionsBlockLocationOffMessage;
+
+  /// Title of the page that asks for location all the time.
+  ///
+  /// In en, this message translates to:
+  /// **'Location all the time'**
+  String get kAppPermissionsBlockAllTheTimeTitle;
+
+  /// Title of a permission the user must give before going on (permission gate).
+  ///
+  /// In en, this message translates to:
+  /// **'Precise location'**
+  String get kAppPermissionsBlockNotPreciseTitle;
+
+  /// Why the permission is needed, on the permission gate.
+  ///
+  /// In en, this message translates to:
+  /// **'GET.ride is only allowed your approximate location, which can be a few kilometres from where you are. That is too rough to find your pickup, show the cars near you or follow a trip. Allow your precise location.'**
+  String get kAppPermissionsBlockNotPreciseMessage;
+
+  /// Title of a permission the user must give before going on (permission gate).
+  ///
+  /// In en, this message translates to:
+  /// **'Allow notifications'**
+  String get kAppPermissionsBlockNotificationsNotAskedTitle;
+
+  /// Why the permission is needed, on the permission gate.
+  ///
+  /// In en, this message translates to:
+  /// **'So you hear ride requests, calls and trip updates when GET.ride is not on screen.'**
+  String get kAppPermissionsBlockNotificationsNotAskedMessage;
+
+  /// Title of a permission the user must give before going on (permission gate).
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on notifications'**
+  String get kAppPermissionsBlockNotificationsOffTitle;
+
+  /// Why the permission is needed, on the permission gate.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off for GET.ride, so you wouldn\'t hear ride requests, calls or trip updates. Turn them on in Settings.'**
+  String get kAppPermissionsBlockNotificationsOffMessage;
+
+  /// Where in the phone's own Settings app the user changes this permission. Use the phone's own menu names in this language.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings > GET.ride > Location > Always'**
+  String get kAppPermissionsPathIosAlways;
+
+  /// Where in the phone's own Settings app the user changes this permission. Use the phone's own menu names in this language.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings > Apps > GET.ride > Permissions > Location > Allow all the time'**
+  String get kAppPermissionsPathAndroidAllTheTime;
+
+  /// Where in the phone's own Settings app the user changes this permission. Use the phone's own menu names in this language.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings > GET.ride > Location > Precise Location'**
+  String get kAppPermissionsPathIosPrecise;
+
+  /// Where in the phone's own Settings app the user changes this permission. Use the phone's own menu names in this language.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings > Apps > GET.ride > Permissions > Location > Use precise location'**
+  String get kAppPermissionsPathAndroidPrecise;
+
+  /// Where in the phone's own Settings app the user changes this permission. Use the phone's own menu names in this language.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings > GET.ride > Notifications > Allow'**
+  String get kAppPermissionsPathIosNotifications;
+
+  /// No description provided for @kCoinTradeEnterAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount greater than 0.'**
+  String get kCoinTradeEnterAmount;
+
+  /// No description provided for @kCoinTradeRateUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Coin rate unavailable. Try again.'**
+  String get kCoinTradeRateUnavailable;
+
+  /// No description provided for @kCoinTradeTooSmall.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount is too small to trade.'**
+  String get kCoinTradeTooSmall;
+
+  /// No description provided for @kCoinTradeSupplyCapReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Supply cap reached — no more GC can be minted.'**
+  String get kCoinTradeSupplyCapReached;
+
+  /// Buying GET.coin: how much can still be bought. {coins} is the coin amount, e.g. "12.50".
+  ///
+  /// In en, this message translates to:
+  /// **'Only {coins} left before the supply cap.'**
+  String kCoinTradeOnlyLeft(String coins);
+
+  /// No description provided for @kCoinTradeNotEnoughWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough balance in GET.wallet.'**
+  String get kCoinTradeNotEnoughWallet;
+
+  /// No description provided for @kCoinTradeNotEnoughCoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough GET.coin to sell.'**
+  String get kCoinTradeNotEnoughCoin;
+
+  /// No description provided for @kCoinTradeSignInAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in again to trade GET.coin.'**
+  String get kCoinTradeSignInAgain;
+
+  /// No description provided for @kCoinTradeNotSetUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Coin trading is not set up on this server yet.'**
+  String get kCoinTradeNotSetUp;
+
+  /// No description provided for @kCoinTradeFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Trade failed. Please try again.'**
+  String get kCoinTradeFailed;
+
+  /// No description provided for @kEkycStartOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Identity checks are not available right now. Please try again later.'**
+  String get kEkycStartOff;
+
+  /// No description provided for @kEkycSignInAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Please sign in again.'**
+  String get kEkycSignInAgain;
+
+  /// No description provided for @kEkycStartFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t start the identity check. Check your connection and try again.'**
+  String get kEkycStartFailed;
+
+  /// No description provided for @kEkycVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Identity verified.'**
+  String get kEkycVerified;
+
+  /// No description provided for @kEkycBeingReviewed.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks. Your ID is being reviewed; we will let you know shortly.'**
+  String get kEkycBeingReviewed;
+
+  /// No description provided for @kEkycTimedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'The identity check timed out. Please start again.'**
+  String get kEkycTimedOut;
+
+  /// No description provided for @kEkycNotFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'The identity check didn\'t finish. Please try again.'**
+  String get kEkycNotFinished;
+
+  /// A reason to cancel a ride, picked from a list. Shown to the rider.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver taking too long'**
+  String get kRideCancelDriverTooLong;
+
+  /// A reason to cancel a ride, picked from a list. Shown to the rider.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver isn\'t moving'**
+  String get kRideCancelDriverNotMoving;
+
+  /// A reason to cancel a ride, picked from a list. Shown to the rider.
+  ///
+  /// In en, this message translates to:
+  /// **'Car doesn\'t match'**
+  String get kRideCancelWrongCar;
+
+  /// A reason to cancel a ride, picked from a list. Shown to the rider.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed my plans'**
+  String get kRideCancelChangedPlans;
+
+  /// A reason to cancel a ride, picked from a list. Shown to the rider.
+  ///
+  /// In en, this message translates to:
+  /// **'Booked by mistake'**
+  String get kRideCancelBookedByMistake;
+
+  /// A reason to cancel a ride, picked from a list. Shown to the rider.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver asked me to cancel'**
+  String get kRideCancelDriverAskedCancel;
+
+  /// A reason to cancel a ride, picked from a list.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get kRideCancelOther;
+
+  /// A reason to cancel a ride, picked from a list. Shown to the rider.
+  ///
+  /// In en, this message translates to:
+  /// **'Drivers are too far away'**
+  String get kRideCancelDriversTooFar;
+
+  /// A reason to cancel a ride, picked from a list. Shown to the rider.
+  ///
+  /// In en, this message translates to:
+  /// **'High fares'**
+  String get kRideCancelHighFares;
+
+  /// A reason to cancel a ride, picked from a list. Shown to the rider.
+  ///
+  /// In en, this message translates to:
+  /// **'Accidental request'**
+  String get kRideCancelAccidentalRequest;
+
+  /// A reason to cancel a ride, picked from a list. Shown to the rider.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong pickup or destination point'**
+  String get kRideCancelWrongPoints;
+
+  /// A reason to cancel a ride, picked from a list. Shown to the rider.
+  ///
+  /// In en, this message translates to:
+  /// **'No offers from drivers'**
+  String get kRideCancelNoOffers;
+
+  /// A reason to cancel a ride, picked from a list. Shown to the rider.
+  ///
+  /// In en, this message translates to:
+  /// **'Better alternative found'**
+  String get kRideCancelBetterAlternative;
+
+  /// A reason to cancel a ride, picked from a list. Shown to the driver.
+  ///
+  /// In en, this message translates to:
+  /// **'Passenger no-show'**
+  String get kRideCancelPassengerNoShow;
+
+  /// A reason to cancel a ride, picked from a list. Shown to the driver.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong pickup address'**
+  String get kRideCancelWrongAddress;
+
+  /// A reason to cancel a ride, picked from a list. Shown to the driver.
+  ///
+  /// In en, this message translates to:
+  /// **'Passenger asked to cancel'**
+  String get kRideCancelPassengerCancelled;
+
+  /// A reason to cancel a ride, picked from a list. Shown to the driver.
+  ///
+  /// In en, this message translates to:
+  /// **'Too far / heavy traffic'**
+  String get kRideCancelTrafficTooFar;
+
+  /// A reason to cancel a ride, picked from a list. Shown to the driver.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle issue'**
+  String get kRideCancelVehicleIssue;
+
+  /// Popup to the rider when the driver cancels.
+  ///
+  /// In en, this message translates to:
+  /// **'Your driver cancelled this ride.'**
+  String get kRideCancelDriverCancelled;
+
+  /// Popup to the rider when the driver cancels; {reason} is the driver's reason.
+  ///
+  /// In en, this message translates to:
+  /// **'Your driver cancelled this ride: {reason}'**
+  String kRideCancelDriverCancelledWhy(String reason);
+
+  /// A cancelled trip's status in the trip list.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled by you'**
+  String get kRideCancelByYou;
+
+  /// A cancelled trip's status in the driver's trip list.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled by passenger'**
+  String get kRideCancelByPassenger;
+
+  /// A cancelled trip's status in the rider's trip list.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled by driver'**
+  String get kRideCancelByDriver;
+
+  /// A cancelled trip's status in the trip list.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get kRideCancelCancelled;
+
+  /// Stands for the service's name in "{service} isn't offered here" when its name is unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'This service'**
+  String get kRegionServiceSwitchesThisService;
+
+  /// Title of the popup when a booking's service is off at the pickup. {service} is the service's name, e.g. "Premium".
+  ///
+  /// In en, this message translates to:
+  /// **'{service} isn\'t offered here'**
+  String kRegionServiceSwitchesNotOfferedTitle(String service);
+
+  /// Popup message when a booking's service is off at the pickup. {service} is the service's name.
+  ///
+  /// In en, this message translates to:
+  /// **'{service} isn\'t offered for pickups here. Choose another service for this trip.'**
+  String kRegionServiceSwitchesNotOfferedMessage(String service);
+
+  /// Name shown on the call screen for the support team when no agent has answered yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Support'**
+  String get kSupportCallSupport;
+
+  /// Status under the name on the call screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Calling…'**
+  String get kSupportCallCalling;
+
+  /// Status under the name on the call screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Incoming call'**
+  String get kSupportCallIncoming;
+
+  /// Status under the name on the call screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting…'**
+  String get kSupportCallConnecting;
+
+  /// Status under the name on the call screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Call declined'**
+  String get kSupportCallDeclined;
+
+  /// Status under the name on the call screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Call ended'**
+  String get kSupportCallEnded;
+
+  /// Status under the name on the call screen.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer'**
+  String get kSupportCallNoAnswer;
+
+  /// Status under the name on the call screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed call'**
+  String get kSupportCallMissed;
+
+  /// Status under the name on the call screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Call cancelled'**
+  String get kSupportCallCancelled;
+
+  /// A category chip that filters the wallet history.
+  ///
+  /// In en, this message translates to:
+  /// **'Ride'**
+  String get kWalletHistoryCatRide;
+
+  /// A category chip that filters the wallet history.
+  ///
+  /// In en, this message translates to:
+  /// **'Reward'**
+  String get kWalletHistoryCatReward;
+
+  /// A category chip that filters the wallet history.
+  ///
+  /// In en, this message translates to:
+  /// **'Referral'**
+  String get kWalletHistoryCatReferral;
+
+  /// A category chip that filters the wallet history.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer'**
+  String get kWalletHistoryCatTransfer;
+
+  /// A category chip that filters the wallet history.
+  ///
+  /// In en, this message translates to:
+  /// **'Reload'**
+  String get kWalletHistoryCatReload;
+
+  /// A category chip that filters the wallet history.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund'**
+  String get kWalletHistoryCatRefund;
+
+  /// A category chip that filters the wallet history.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get kWalletHistoryCatOther;
+
+  /// A wallet transaction's title in the wallet history.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet Reload'**
+  String get kWalletHistoryTopup;
+
+  /// A wallet transaction's title in the wallet history.
+  ///
+  /// In en, this message translates to:
+  /// **'Recharge received'**
+  String get kWalletHistoryRechargeIn;
+
+  /// A wallet transaction's title in the wallet history.
+  ///
+  /// In en, this message translates to:
+  /// **'Recharge to GET.credit'**
+  String get kWalletHistoryRechargeOut;
+
+  /// A wallet transaction's title in the wallet history.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment'**
+  String get kWalletHistoryPayment;
+
+  /// A wallet transaction's title in the wallet history.
+  ///
+  /// In en, this message translates to:
+  /// **'Commission'**
+  String get kWalletHistoryCommission;
+
+  /// A wallet transaction's title in the wallet history.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund'**
+  String get kWalletHistoryRefund;
+
+  /// A wallet transaction's title in the wallet history.
+  ///
+  /// In en, this message translates to:
+  /// **'Ride Reward'**
+  String get kWalletHistoryReward;
+
+  /// A wallet transaction's title in the wallet history.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid with GET.coin'**
+  String get kWalletHistoryRedeem;
+
+  /// A wallet transaction's title in the wallet history.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer Sent'**
+  String get kWalletHistoryTransferOut;
+
+  /// A wallet transaction's title in the wallet history.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer Received'**
+  String get kWalletHistoryTransferIn;
+
+  /// A wallet transaction's title in the wallet history.
+  ///
+  /// In en, this message translates to:
+  /// **'Referral Bonus'**
+  String get kWalletHistoryReferral;
+
+  /// A wallet transaction's title in the wallet history.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjustment'**
+  String get kWalletHistoryAdjustment;
+
+  /// How a wallet transaction was paid, in its details.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet Balance'**
+  String get kWalletHistoryMethodWallet;
+
+  /// How a wallet transaction was paid, in its details.
+  ///
+  /// In en, this message translates to:
+  /// **'QR payment'**
+  String get kWalletHistoryMethodQr;
+
+  /// How a wallet transaction was paid, in its details.
+  ///
+  /// In en, this message translates to:
+  /// **'GET.coin trade'**
+  String get kWalletHistoryMethodCoinTrade;
+
+  /// How a wallet transaction was paid, in its details.
+  ///
+  /// In en, this message translates to:
+  /// **'Ride fare'**
+  String get kWalletHistoryMethodRideFare;
+
+  /// A month to filter the wallet history by.
+  ///
+  /// In en, this message translates to:
+  /// **'This Month'**
+  String get kWalletHistoryThisMonth;
+
+  /// A month to filter the wallet history by.
+  ///
+  /// In en, this message translates to:
+  /// **'Last Month'**
+  String get kWalletHistoryLastMonth;
+
+  /// Why the delivery add-ons picked can't be booked; shown on the Freight / Courier booking screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Parcel cover isn\'t offered here.'**
+  String get kDeliveryAddonsCoverNotOffered;
+
+  /// Why the delivery add-ons picked can't be booked; shown on the Freight / Courier booking screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the value of your items to cover them.'**
+  String get kDeliveryAddonsCoverEnterValue;
+
+  /// Why the delivery add-ons picked can't be booked; shown on the Freight / Courier booking screen. {amount} is a money amount, e.g. "RM 5,000".
+  ///
+  /// In en, this message translates to:
+  /// **'Parcel cover goes up to {amount} here.'**
+  String kDeliveryAddonsCoverMax(String amount);
+
+  /// Why the delivery add-ons picked can't be booked; shown on the Freight / Courier booking screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Round trip isn\'t offered here.'**
+  String get kDeliveryAddonsRoundTripNotOffered;
+
+  /// Why the delivery add-ons picked can't be booked; shown on the Freight / Courier booking screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Stairs are for Freight only.'**
+  String get kDeliveryAddonsStairsFreightOnly;
+
+  /// Why the delivery add-ons picked can't be booked; shown on the Freight / Courier booking screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Stairs aren\'t offered here.'**
+  String get kDeliveryAddonsStairsNotOffered;
+
+  /// Why the delivery add-ons picked can't be booked; shown on the Freight / Courier booking screen. {floors} is a number of floors.
+  ///
+  /// In en, this message translates to:
+  /// **'At most {floors} floors without a lift at each end here.'**
+  String kDeliveryAddonsStairsMaxFloors(String floors);
+
+  /// Why the delivery add-ons picked can't be booked; shown on the Freight / Courier booking screen. {floors} is a number of floors.
+  ///
+  /// In en, this message translates to:
+  /// **'From {floors} floors without a lift, add a helper.'**
+  String kDeliveryAddonsStairsNeedHelper(String floors);
+
+  /// Why the delivery add-ons picked can't be booked; shown on the Freight / Courier booking screen.
+  ///
+  /// In en, this message translates to:
+  /// **'The cold truck is for Freight only.'**
+  String get kDeliveryAddonsColdFreightOnly;
+
+  /// Why the delivery add-ons picked can't be booked; shown on the Freight / Courier booking screen.
+  ///
+  /// In en, this message translates to:
+  /// **'The cold truck isn\'t offered here.'**
+  String get kDeliveryAddonsColdNotOffered;
+
+  /// Why the delivery add-ons picked can't be booked; shown on the Freight / Courier booking screen.
+  ///
+  /// In en, this message translates to:
+  /// **'That temperature isn\'t offered here.'**
+  String get kDeliveryAddonsColdLevelNotOffered;
+
+  /// Why the delivery add-ons picked can't be booked; shown on the Freight / Courier booking screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a refrigerated vehicle for the cold truck.'**
+  String get kDeliveryAddonsColdNeedsVehicle;
+
+  /// Why the delivery add-ons picked can't be booked; shown on the Freight / Courier booking screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash on delivery for the item is for Courier only.'**
+  String get kDeliveryAddonsCodCourierOnly;
+
+  /// Why the delivery add-ons picked can't be booked; shown on the Freight / Courier booking screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash on delivery isn\'t offered here.'**
+  String get kDeliveryAddonsCodNotOffered;
+
+  /// Why the delivery add-ons picked can't be booked; shown on the Freight / Courier booking screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the cash the courier collects for the item.'**
+  String get kDeliveryAddonsCodEnterCash;
+
+  /// Why the delivery add-ons picked can't be booked; shown on the Freight / Courier booking screen. {amount} is a money amount, e.g. "RM 5,000".
+  ///
+  /// In en, this message translates to:
+  /// **'Cash on delivery goes up to {amount} a parcel here.'**
+  String kDeliveryAddonsCodMax(String amount);
+
+  /// Under the parcel cover tick box: its price. {pct} is a number, {min} and {max} money amounts.
+  ///
+  /// In en, this message translates to:
+  /// **'{pct}% of the declared value, min {min}, up to {max}'**
+  String kDeliveryAddonsCoverNote(String pct, String min, String max);
+
+  /// Under the cash on delivery tick box. {pct} is a number, {min} a money amount.
+  ///
+  /// In en, this message translates to:
+  /// **'The recipient pays the driver; it reaches your GET.wallet less {pct}% (min {min})'**
+  String kDeliveryAddonsCodNote(String pct, String min);
+
+  /// Fills {price} in the round trip note. {pct} is a number.
+  ///
+  /// In en, this message translates to:
+  /// **'{pct}% off the way there'**
+  String kDeliveryAddonsRoundTripOff(String pct);
+
+  /// Fills {price} in the round trip note.
+  ///
+  /// In en, this message translates to:
+  /// **'at the fare of the way there'**
+  String get kDeliveryAddonsRoundTripFullFare;
+
+  /// Under the round trip tick box. {price} is "20% off the way there" or "at the fare of the way there".
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the pickup after the drop-off, {price}. For example, return the empty crates or the signed papers'**
+  String kDeliveryAddonsRoundTripNote(String price);
+
+  /// A round trip's wait at the drop-off. {minutes} is a number.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait at drop-off, first {minutes} min free'**
+  String kDeliveryAddonsReturnWait(String minutes);
+
+  /// After "Wait at drop-off, first 15 min free". {amount} is money, {minutes} a number.
+  ///
+  /// In en, this message translates to:
+  /// **'then {amount} a minute, up to {minutes} min'**
+  String kDeliveryAddonsReturnWaitRule(String amount, String minutes);
+
+  /// After "Wait at drop-off, first 15 min free" when waiting costs nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'no charge after'**
+  String get kDeliveryAddonsReturnWaitFree;
+
+  /// A line of the booking's price breakdown. {pct} is a number.
+  ///
+  /// In en, this message translates to:
+  /// **'Return leg ({pct}% off)'**
+  String kDeliveryAddonsReturnLegOff(String pct);
+
+  /// A line of the booking's price breakdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Return leg'**
+  String get kDeliveryAddonsReturnLeg;
+
+  /// A line of the booking's price breakdown. {amount} is money.
+  ///
+  /// In en, this message translates to:
+  /// **'COD: recipient pays {amount}'**
+  String kDeliveryAddonsCodPays(String amount);
+
+  /// Beside "COD: recipient pays RM 50": the cash reaches the sender less the fee {amount}.
+  ///
+  /// In en, this message translates to:
+  /// **'to you, less {amount}'**
+  String kDeliveryAddonsCodToYou(String amount);
+
+  /// Parcel cover claim form check.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the amount to claim.'**
+  String get kDeliveryAddonsClaimEnterAmount;
+
+  /// Parcel cover claim form check. {amount} is money.
+  ///
+  /// In en, this message translates to:
+  /// **'Claim up to the declared value, {amount}.'**
+  String kDeliveryAddonsClaimUpTo(String amount);
+
+  /// Parcel cover claim form check.
+  ///
+  /// In en, this message translates to:
+  /// **'Say what happened.'**
+  String get kDeliveryAddonsClaimSayWhat;
+
+  /// A parcel cover claim's status.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get kDeliveryAddonsClaimApproved;
+
+  /// A parcel cover claim's status.
+  ///
+  /// In en, this message translates to:
+  /// **'Not approved'**
+  String get kDeliveryAddonsClaimRejected;
+
+  /// A parcel cover claim's status.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for a decision'**
+  String get kDeliveryAddonsClaimWaiting;
+
+  /// A button on the trip card on the lock screen / notification.
+  ///
+  /// In en, this message translates to:
+  /// **'Call'**
+  String get kTripCardActionCall;
+
+  /// A button on the trip card on the lock screen / notification.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat'**
+  String get kTripCardActionChat;
+
+  /// A button on the trip card on the lock screen / notification.
+  ///
+  /// In en, this message translates to:
+  /// **'Share trip'**
+  String get kTripCardActionShare;
+
+  /// A button on the trip card on the lock screen / notification.
+  ///
+  /// In en, this message translates to:
+  /// **'SOS'**
+  String get kTripCardActionSos;
+
+  /// A button on the trip card on the lock screen / notification.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get kTripCardActionCancel;
+
+  /// A button on the trip card on the lock screen / notification.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate'**
+  String get kTripCardActionRate;
+
+  /// Trip card on the lock screen / in the notification: the parcel when its size is unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Parcel'**
+  String get kTripCardParcel;
+
+  /// Trip card on the lock screen / in the notification.
+  ///
+  /// In en, this message translates to:
+  /// **'Small parcel'**
+  String get kTripCardParcelSmall;
+
+  /// Trip card on the lock screen / in the notification.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium parcel'**
+  String get kTripCardParcelMedium;
+
+  /// Trip card on the lock screen / in the notification.
+  ///
+  /// In en, this message translates to:
+  /// **'Large parcel'**
+  String get kTripCardParcelLarge;
+
+  /// Trip card on the lock screen / in the notification: minutes left. {minutes} is a number of minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String kTripCardMinutes(String minutes);
+
+  /// Trip card on the lock screen / in the notification: distance left. {distance} is e.g. "2.3 km".
+  ///
+  /// In en, this message translates to:
+  /// **'{distance} left'**
+  String kTripCardKmLeft(String distance);
+
+  /// Trip card on the lock screen / in the notification: stands for the driver's name when it is unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Your driver'**
+  String get kTripCardYourDriver;
+
+  /// Trip card on the lock screen / in the notification: stands for the passenger's name when it is unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Passenger'**
+  String get kTripCardPassenger;
+
+  /// Trip card on the lock screen / in the notification: the trip's route. {pickup} and {drop} are place names.
+  ///
+  /// In en, this message translates to:
+  /// **'{pickup} to {drop}'**
+  String kTripCardRoute(String pickup, String drop);
+
+  /// Trip card on the lock screen / in the notification: the short status chip.
+  ///
+  /// In en, this message translates to:
+  /// **'On the way'**
+  String get kTripCardOnTheWay;
+
+  /// Trip card on the lock screen / in the notification: the headline. {rider} is the passenger's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick up {rider}'**
+  String kTripCardDrvPickUp(String rider);
+
+  /// Trip card on the lock screen / in the notification: the headline. {rider} is the passenger's first name. {minutes} is a number of minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick up {rider} in {minutes} min'**
+  String kTripCardDrvPickUpIn(String rider, String minutes);
+
+  /// Trip card on the lock screen / in the notification: the headline.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect the parcel'**
+  String get kTripCardDrvCollectParcel;
+
+  /// Trip card on the lock screen / in the notification: the headline. {minutes} is a number of minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect the parcel in {minutes} min'**
+  String kTripCardDrvCollectParcelIn(String minutes);
+
+  /// Trip card on the lock screen / in the notification: the headline.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to the loading point'**
+  String get kTripCardDrvGoToLoading;
+
+  /// Trip card on the lock screen / in the notification: the headline. {minutes} is a number of minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading point in {minutes} min'**
+  String kTripCardDrvLoadingIn(String minutes);
+
+  /// Trip card on the lock screen / in the notification: the short status chip.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting'**
+  String get kTripCardWaiting;
+
+  /// Trip card on the lock screen / in the notification: the headline. {rider} is the passenger's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for {rider}'**
+  String kTripCardDrvWaitingFor(String rider);
+
+  /// Trip card on the lock screen / in the notification: the headline. {rider} is the passenger's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect the parcel from {rider}'**
+  String kTripCardDrvCollectFrom(String rider);
+
+  /// Trip card on the lock screen / in the notification: the headline.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the cargo'**
+  String get kTripCardDrvLoadingCargo;
+
+  /// Trip card on the lock screen / in the notification: the line under the headline. {place} is the pickup.
+  ///
+  /// In en, this message translates to:
+  /// **'At {place}'**
+  String kTripCardDrvAt(String place);
+
+  /// Trip card on the lock screen / in the notification: the short status chip.
+  ///
+  /// In en, this message translates to:
+  /// **'On trip'**
+  String get kTripCardOnTrip;
+
+  /// Trip card on the lock screen / in the notification: the headline.
+  ///
+  /// In en, this message translates to:
+  /// **'On the way to the drop-off'**
+  String get kTripCardDrvToDropOff;
+
+  /// Trip card on the lock screen / in the notification: the headline.
+  ///
+  /// In en, this message translates to:
+  /// **'On the way to deliver'**
+  String get kTripCardDrvToDeliver;
+
+  /// Trip card on the lock screen / in the notification: the headline. {time} is a clock time, e.g. "10:42".
+  ///
+  /// In en, this message translates to:
+  /// **'Drop-off at {time}'**
+  String kTripCardDrvDropOffAt(String time);
+
+  /// Trip card on the lock screen / in the notification: the headline. {time} is a clock time, e.g. "10:42".
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery at {time}'**
+  String kTripCardDrvDeliveryAt(String time);
+
+  /// Trip card on the lock screen / in the notification: the short status chip.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get kTripCardDone;
+
+  /// Trip card on the lock screen / in the notification: the headline.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip complete'**
+  String get kTripCardDrvTripComplete;
+
+  /// Trip card on the lock screen / in the notification: the headline.
+  ///
+  /// In en, this message translates to:
+  /// **'Parcel delivered'**
+  String get kTripCardParcelDelivered;
+
+  /// Trip card on the lock screen / in the notification: the headline.
+  ///
+  /// In en, this message translates to:
+  /// **'Cargo delivered'**
+  String get kTripCardCargoDelivered;
+
+  /// Trip card on the lock screen / in the notification: the short status chip.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding'**
+  String get kTripCardFinding;
+
+  /// Trip card on the lock screen / in the notification: the headline.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for a driver'**
+  String get kTripCardLookingDriver;
+
+  /// Trip card on the lock screen / in the notification: the headline.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for a courier'**
+  String get kTripCardLookingCourier;
+
+  /// Trip card on the lock screen / in the notification: the headline.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for a van or lorry'**
+  String get kTripCardLookingVan;
+
+  /// Trip card on the lock screen / in the notification: the line under the headline. The service when its name is unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Freight'**
+  String get kTripCardFreight;
+
+  /// Trip card on the lock screen / in the notification: the line under the headline. The service when its name is unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Ride'**
+  String get kTripCardRide;
+
+  /// Trip card on the lock screen / in the notification: the footer.
+  ///
+  /// In en, this message translates to:
+  /// **'Offers will show here'**
+  String get kTripCardOffersHere;
+
+  /// Trip card on the lock screen / in the notification: the headline. {driver} is the driver's first name, or "Your driver".
+  ///
+  /// In en, this message translates to:
+  /// **'{driver} is on the way'**
+  String kTripCardDriverOnTheWay(String driver);
+
+  /// Trip card on the lock screen / in the notification: the headline. {driver} is the driver's first name, or "Your driver". {minutes} is a number of minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{driver} is {minutes} min away'**
+  String kTripCardDriverMinAway(String driver, String minutes);
+
+  /// Trip card on the lock screen / in the notification: the headline. {driver} is the driver's first name, or "Your driver".
+  ///
+  /// In en, this message translates to:
+  /// **'{driver} is coming for the parcel'**
+  String kTripCardDriverComingParcel(String driver);
+
+  /// Trip card on the lock screen / in the notification: the headline. {driver} is the driver's first name, or "Your driver". {minutes} is a number of minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{driver} picks up in {minutes} min'**
+  String kTripCardDriverPicksUpIn(String driver, String minutes);
+
+  /// Trip card on the lock screen / in the notification: the headline. {driver} is the driver's first name, or "Your driver".
+  ///
+  /// In en, this message translates to:
+  /// **'{driver} is coming to load'**
+  String kTripCardDriverComingLoad(String driver);
+
+  /// Trip card on the lock screen / in the notification: the headline. {driver} is the driver's first name, or "Your driver". {minutes} is a number of minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{driver} loads in {minutes} min'**
+  String kTripCardDriverLoadsIn(String driver, String minutes);
+
+  /// Trip card on the lock screen / in the notification: the short status chip.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrived'**
+  String get kTripCardArrived;
+
+  /// Trip card on the lock screen / in the notification: the shortest status, beside the clock (one short word).
+  ///
+  /// In en, this message translates to:
+  /// **'Here'**
+  String get kTripCardHere;
+
+  /// Trip card on the lock screen / in the notification: the headline. {driver} is the driver's first name, or "Your driver".
+  ///
+  /// In en, this message translates to:
+  /// **'{driver} has arrived'**
+  String kTripCardDriverArrived(String driver);
+
+  /// The words of "{driver} has arrived" shown in bold: copy them exactly from that translation.
+  ///
+  /// In en, this message translates to:
+  /// **'arrived'**
+  String get kTripCardArrivedEmphasis;
+
+  /// Trip card on the lock screen / in the notification: the line under the headline. {place} is the pickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Meet at {place}'**
+  String kTripCardMeetAt(String place);
+
+  /// Trip card on the lock screen / in the notification: the headline. {driver} is the driver's first name, or "Your driver".
+  ///
+  /// In en, this message translates to:
+  /// **'{driver} is at the pickup'**
+  String kTripCardDriverAtPickup(String driver);
+
+  /// The words of "{driver} is at the pickup" shown in bold: copy them exactly from that translation.
+  ///
+  /// In en, this message translates to:
+  /// **'at the pickup'**
+  String get kTripCardAtPickupEmphasis;
+
+  /// Trip card on the lock screen / in the notification: the line under the headline.
+  ///
+  /// In en, this message translates to:
+  /// **'Hand over the parcel'**
+  String get kTripCardHandOver;
+
+  /// Trip card on the lock screen / in the notification: the short status chip.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading'**
+  String get kTripCardLoading;
+
+  /// Trip card on the lock screen / in the notification: the shortest status (one short word).
+  ///
+  /// In en, this message translates to:
+  /// **'Load'**
+  String get kTripCardLoad;
+
+  /// Trip card on the lock screen / in the notification: the headline.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading your cargo'**
+  String get kTripCardLoadingYourCargo;
+
+  /// Trip card on the lock screen / in the notification: the line under the headline. {driver} is the driver's first name, or "Your driver".
+  ///
+  /// In en, this message translates to:
+  /// **'{driver} is at the loading point'**
+  String kTripCardDriverAtLoading(String driver);
+
+  /// Trip card on the lock screen / in the notification: the headline.
+  ///
+  /// In en, this message translates to:
+  /// **'You are on your way'**
+  String get kTripCardYouOnYourWay;
+
+  /// Trip card on the lock screen / in the notification: the headline. {time} is a clock time, e.g. "10:42".
+  ///
+  /// In en, this message translates to:
+  /// **'You will arrive at {time}'**
+  String kTripCardYouArriveAt(String time);
+
+  /// Trip card on the lock screen / in the notification: the footer.
+  ///
+  /// In en, this message translates to:
+  /// **'Share your trip'**
+  String get kTripCardShareTrip;
+
+  /// Trip card on the lock screen / in the notification: the footer.
+  ///
+  /// In en, this message translates to:
+  /// **'Family can follow you live'**
+  String get kTripCardFamilyFollow;
+
+  /// Trip card on the lock screen / in the notification: the shortest status (very short).
+  ///
+  /// In en, this message translates to:
+  /// **'On way'**
+  String get kTripCardOnWay;
+
+  /// Trip card on the lock screen / in the notification: the headline.
+  ///
+  /// In en, this message translates to:
+  /// **'Parcel on the way'**
+  String get kTripCardParcelOnTheWay;
+
+  /// Trip card on the lock screen / in the notification: the headline. {time} is a clock time, e.g. "10:42".
+  ///
+  /// In en, this message translates to:
+  /// **'Delivers at {time}'**
+  String kTripCardDeliversAt(String time);
+
+  /// Trip card on the lock screen / in the notification: the line under the headline.
+  ///
+  /// In en, this message translates to:
+  /// **'Parcel picked up'**
+  String get kTripCardParcelPickedUp;
+
+  /// Trip card on the lock screen / in the notification: the line under the headline. {time} is a clock time, e.g. "10:42".
+  ///
+  /// In en, this message translates to:
+  /// **'Parcel picked up at {time}'**
+  String kTripCardParcelPickedUpAt(String time);
+
+  /// Trip card on the lock screen / in the notification: the headline.
+  ///
+  /// In en, this message translates to:
+  /// **'Cargo on the way'**
+  String get kTripCardCargoOnTheWay;
+
+  /// Trip card on the lock screen / in the notification: the headline. {time} is a clock time, e.g. "10:42".
+  ///
+  /// In en, this message translates to:
+  /// **'Arrives at {time}'**
+  String kTripCardArrivesAt(String time);
+
+  /// Trip card on the lock screen / in the notification: the headline.
+  ///
+  /// In en, this message translates to:
+  /// **'You have arrived'**
+  String get kTripCardYouArrived;
+
+  /// Trip card on the lock screen / in the notification: the footer.
+  ///
+  /// In en, this message translates to:
+  /// **'How was your ride?'**
+  String get kTripCardHowWasRide;
+
+  /// Trip card on the lock screen / in the notification: the footer. {driver} is the driver's first name, or "Your driver".
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to rate {driver}'**
+  String kTripCardTapToRate(String driver);
+
+  /// Trip card on the lock screen / in the notification: the line under the headline.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered'**
+  String get kTripCardDelivered;
+
+  /// Trip card on the lock screen / in the notification: the line under the headline. {name} is the recipient's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Received by {name}'**
+  String kTripCardReceivedBy(String name);
+
+  /// Trip card on the lock screen / in the notification: the footer.
+  ///
+  /// In en, this message translates to:
+  /// **'How was the delivery?'**
+  String get kTripCardHowWasDelivery;
+
+  /// Trip card on the lock screen / in the notification: the footer.
+  ///
+  /// In en, this message translates to:
+  /// **'How was the move?'**
+  String get kTripCardHowWasMove;
+
+  /// The ETA pill on the trip map. {minutes} is a number of minutes, {distance} e.g. "2.3 km", {time} a clock time, e.g. "10:42".
+  ///
+  /// In en, this message translates to:
+  /// **'Arriving in {minutes} min · {distance}'**
+  String kLiveEtaArrivingNarrow(String minutes, String distance);
+
+  /// The ETA pill on the trip map. {minutes} is a number of minutes, {distance} e.g. "2.3 km", {time} a clock time, e.g. "10:42".
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min · {distance}'**
+  String kLiveEtaTripNarrow(String minutes, String distance);
+
+  /// The ETA pill on the trip map. {minutes} is a number of minutes, {distance} e.g. "2.3 km", {time} a clock time, e.g. "10:42".
+  ///
+  /// In en, this message translates to:
+  /// **'Arriving in {minutes} min · {time} · {distance}'**
+  String kLiveEtaArriving(String minutes, String time, String distance);
+
+  /// The ETA pill on the trip map. {minutes} is a number of minutes, {distance} e.g. "2.3 km", {time} a clock time, e.g. "10:42".
+  ///
+  /// In en, this message translates to:
+  /// **'Arrive at {time} · {minutes} min · {distance}'**
+  String kLiveEtaTrip(String time, String minutes, String distance);
+
+  /// A role's name, lower case, inside sentences on the dispatch sign-in steps (e.g. "We check the ID of every {role}").
+  ///
+  /// In en, this message translates to:
+  /// **'stand admin'**
+  String get kSigninChecksRoleStandAdmin;
+
+  /// A role's name, lower case, inside sentences on the dispatch sign-in steps (e.g. "We check the ID of every {role}").
+  ///
+  /// In en, this message translates to:
+  /// **'fleet owner'**
+  String get kSigninChecksRoleFleetOwner;
+
+  /// A role's name, lower case, inside sentences on the dispatch sign-in steps (e.g. "We check the ID of every {role}").
+  ///
+  /// In en, this message translates to:
+  /// **'stand staff'**
+  String get kSigninChecksRoleStandStaff;
+
+  /// A role's name, lower case, inside sentences on the dispatch sign-in steps (e.g. "We check the ID of every {role}").
+  ///
+  /// In en, this message translates to:
+  /// **'dispatch'**
+  String get kSigninChecksRoleDispatch;
+
+  /// The dispatch sign-in waiting page: the ID document sent.
+  ///
+  /// In en, this message translates to:
+  /// **'ID'**
+  String get kSigninChecksLineId;
+
+  /// The dispatch sign-in waiting page: the selfie sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get kSigninChecksLinePhoto;
+
+  /// The dispatch sign-in waiting page: where a thing sent stands.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get kSigninChecksStateApproved;
+
+  /// The dispatch sign-in waiting page: where a thing sent stands.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for review'**
+  String get kSigninChecksStateWaiting;
+
+  /// The dispatch sign-in waiting page: where a thing sent stands.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sent'**
+  String get kSigninChecksStateNotSent;
+
+  /// The dispatch sign-in waiting page: where a thing sent stands.
+  ///
+  /// In en, this message translates to:
+  /// **'Received'**
+  String get kSigninChecksStateReceived;
+
+  /// The dispatch sign-in waiting page: where a thing sent stands.
+  ///
+  /// In en, this message translates to:
+  /// **'Not accepted'**
+  String get kSigninChecksStateNotAccepted;
+
+  /// Why an admin did not accept the person's selfie or ID, shown to them on the dispatch sign-in steps.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo blurry'**
+  String get kSigninChecksRejectBlurry;
+
+  /// Why an admin did not accept the person's selfie or ID, shown to them on the dispatch sign-in steps.
+  ///
+  /// In en, this message translates to:
+  /// **'Face not clear'**
+  String get kSigninChecksRejectFaceUnclear;
+
+  /// Why an admin did not accept the person's selfie or ID, shown to them on the dispatch sign-in steps.
+  ///
+  /// In en, this message translates to:
+  /// **'Name doesn\'t match'**
+  String get kSigninChecksRejectNameMismatch;
+
+  /// Why an admin did not accept the person's selfie or ID, shown to them on the dispatch sign-in steps.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get kSigninChecksRejectExpired;
+
+  /// Why an admin did not accept the person's selfie or ID, shown to them on the dispatch sign-in steps.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong document'**
+  String get kSigninChecksRejectWrongDocument;
+
+  /// Why an admin did not accept the person's selfie or ID, shown to them on the dispatch sign-in steps.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get kSigninChecksRejectOther;
+
+  /// Why an admin did not accept the person's selfie or ID, shown to them on the dispatch sign-in steps.
+  ///
+  /// In en, this message translates to:
+  /// **'ID on another account'**
+  String get kSigninChecksRejectDuplicateId;
+
+  /// Why an admin did not accept the person's selfie or ID, shown to them on the dispatch sign-in steps.
+  ///
+  /// In en, this message translates to:
+  /// **'Face on another account'**
+  String get kSigninChecksRejectDuplicateFace;
+
+  /// A live engine reading on the OBD-II reader page (Meter Digital).
+  ///
+  /// In en, this message translates to:
+  /// **'Engine RPM'**
+  String get kObdPidRpm;
+
+  /// A live engine reading on the OBD-II reader page (Meter Digital).
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle speed'**
+  String get kObdPidSpeed;
+
+  /// A live engine reading on the OBD-II reader page (Meter Digital).
+  ///
+  /// In en, this message translates to:
+  /// **'Coolant temp'**
+  String get kObdPidCoolantTemp;
+
+  /// A live engine reading on the OBD-II reader page (Meter Digital).
+  ///
+  /// In en, this message translates to:
+  /// **'Engine load'**
+  String get kObdPidEngineLoad;
+
+  /// A live engine reading on the OBD-II reader page (Meter Digital).
+  ///
+  /// In en, this message translates to:
+  /// **'Throttle'**
+  String get kObdPidThrottle;
+
+  /// A live engine reading on the OBD-II reader page (Meter Digital).
+  ///
+  /// In en, this message translates to:
+  /// **'Fuel level'**
+  String get kObdPidFuelLevel;
+
+  /// A live engine reading on the OBD-II reader page (Meter Digital).
+  ///
+  /// In en, this message translates to:
+  /// **'Battery / ECU voltage'**
+  String get kObdPidModuleVoltage;
+
+  /// A live engine reading on the OBD-II reader page (Meter Digital).
+  ///
+  /// In en, this message translates to:
+  /// **'Intake air temp'**
+  String get kObdPidIntakeTemp;
+
+  /// A live engine reading on the OBD-II reader page (Meter Digital).
+  ///
+  /// In en, this message translates to:
+  /// **'Odometer'**
+  String get kObdPidOdometer;
+
+  /// OBD-II reader page: the reader is connected but the vehicle does not answer.
+  ///
+  /// In en, this message translates to:
+  /// **'The reader is connected, but the vehicle isn\'t answering standard OBD-II. Most electric cars don\'t: they keep battery, range and odometer in their own maker-specific data. On a car with an engine, switch the ignition on (or the car to Ready) and it will start answering.'**
+  String get kObdVehicleSilent;
+
+  /// An electric car's live reading on the meter's EV panel.
+  ///
+  /// In en, this message translates to:
+  /// **'Battery'**
+  String get kEvProfileSignalSoc;
+
+  /// An electric car's live reading on the meter's EV panel.
+  ///
+  /// In en, this message translates to:
+  /// **'Range'**
+  String get kEvProfileSignalRange;
+
+  /// An electric car's live reading on the meter's EV panel.
+  ///
+  /// In en, this message translates to:
+  /// **'Odometer'**
+  String get kEvProfileSignalOdometer;
+
+  /// An electric car's live reading on the meter's EV panel.
+  ///
+  /// In en, this message translates to:
+  /// **'Battery health'**
+  String get kEvProfileSignalSoh;
+
+  /// An electric car's live reading on the meter's EV panel.
+  ///
+  /// In en, this message translates to:
+  /// **'12 V battery'**
+  String get kEvProfileSignalAuxVoltage;
+
+  /// An electric car's live reading on the meter's EV panel.
+  ///
+  /// In en, this message translates to:
+  /// **'Charging'**
+  String get kEvProfileSignalCharging;
+
+  /// An electric car's live reading on the meter's EV panel.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed'**
+  String get kEvProfileSignalSpeed;
+
+  /// An electric car's live reading on the meter's EV panel.
+  ///
+  /// In en, this message translates to:
+  /// **'Battery temperature'**
+  String get kEvProfileSignalBatteryTemp;
+
+  /// An electric car's live reading on the meter's EV panel.
+  ///
+  /// In en, this message translates to:
+  /// **'High-voltage battery'**
+  String get kEvProfileSignalHvVoltage;
+
+  /// An electric car's live reading on the meter's EV panel.
+  ///
+  /// In en, this message translates to:
+  /// **'Battery current'**
+  String get kEvProfileSignalHvCurrent;
+
+  /// EV panel: the car is charging.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get kEvProfileYes;
+
+  /// EV panel: the car is not charging.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get kEvProfileNo;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): a vehicle identity row.
+  ///
+  /// In en, this message translates to:
+  /// **'VIN'**
+  String get kVehicleInfoIdVin;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): a vehicle identity row.
+  ///
+  /// In en, this message translates to:
+  /// **'Calibration ID'**
+  String get kVehicleInfoIdCalibrationId;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): a vehicle identity row.
+  ///
+  /// In en, this message translates to:
+  /// **'Calibration verification number'**
+  String get kVehicleInfoIdCvn;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): a vehicle identity row.
+  ///
+  /// In en, this message translates to:
+  /// **'ECU name'**
+  String get kVehicleInfoIdEcuName;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): the country a vehicle was made in, read from its VIN.
+  ///
+  /// In en, this message translates to:
+  /// **'China'**
+  String get kVehicleInfoCountryChina;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): the country a vehicle was made in, read from its VIN.
+  ///
+  /// In en, this message translates to:
+  /// **'France'**
+  String get kVehicleInfoCountryFrance;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): the country a vehicle was made in, read from its VIN.
+  ///
+  /// In en, this message translates to:
+  /// **'Germany'**
+  String get kVehicleInfoCountryGermany;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): the country a vehicle was made in, read from its VIN.
+  ///
+  /// In en, this message translates to:
+  /// **'Indonesia'**
+  String get kVehicleInfoCountryIndonesia;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): the country a vehicle was made in, read from its VIN.
+  ///
+  /// In en, this message translates to:
+  /// **'Italy'**
+  String get kVehicleInfoCountryItaly;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): the country a vehicle was made in, read from its VIN.
+  ///
+  /// In en, this message translates to:
+  /// **'Japan'**
+  String get kVehicleInfoCountryJapan;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): the country a vehicle was made in, read from its VIN.
+  ///
+  /// In en, this message translates to:
+  /// **'Malaysia'**
+  String get kVehicleInfoCountryMalaysia;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): the country a vehicle was made in, read from its VIN.
+  ///
+  /// In en, this message translates to:
+  /// **'South Korea'**
+  String get kVehicleInfoCountrySouthKorea;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): the country a vehicle was made in, read from its VIN.
+  ///
+  /// In en, this message translates to:
+  /// **'Thailand'**
+  String get kVehicleInfoCountryThailand;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): the country a vehicle was made in, read from its VIN.
+  ///
+  /// In en, this message translates to:
+  /// **'United Kingdom'**
+  String get kVehicleInfoCountryUnitedKingdom;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): the country a vehicle was made in, read from its VIN.
+  ///
+  /// In en, this message translates to:
+  /// **'United States'**
+  String get kVehicleInfoCountryUnitedStates;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): a list of fault codes.
+  ///
+  /// In en, this message translates to:
+  /// **'Stored codes'**
+  String get kVehicleInfoDtcStored;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): under the list's title.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed faults — these are what turn the check-engine light on.'**
+  String get kVehicleInfoDtcStoredHint;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): a list of fault codes.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending codes'**
+  String get kVehicleInfoDtcPending;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): under the list's title.
+  ///
+  /// In en, this message translates to:
+  /// **'Seen once and not yet confirmed. They clear themselves if the fault does not repeat.'**
+  String get kVehicleInfoDtcPendingHint;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): a list of fault codes.
+  ///
+  /// In en, this message translates to:
+  /// **'Permanent codes'**
+  String get kVehicleInfoDtcPermanent;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): under the list's title.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot be cleared by a scan tool — the vehicle erases them itself once the repair is verified.'**
+  String get kVehicleInfoDtcPermanentHint;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): the vehicle system a fault code belongs to.
+  ///
+  /// In en, this message translates to:
+  /// **'Powertrain'**
+  String get kVehicleInfoSystemPowertrain;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): the vehicle system a fault code belongs to.
+  ///
+  /// In en, this message translates to:
+  /// **'Chassis'**
+  String get kVehicleInfoSystemChassis;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): the vehicle system a fault code belongs to.
+  ///
+  /// In en, this message translates to:
+  /// **'Body'**
+  String get kVehicleInfoSystemBody;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): the vehicle system a fault code belongs to.
+  ///
+  /// In en, this message translates to:
+  /// **'Network'**
+  String get kVehicleInfoSystemNetwork;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): the vehicle system a fault code belongs to.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown system'**
+  String get kVehicleInfoSystemUnknown;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): what part of the engine a fault code covers.
+  ///
+  /// In en, this message translates to:
+  /// **'Fuel and air metering, auxiliary emission controls'**
+  String get kVehicleInfoAreaFuelAirAux;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): what part of the engine a fault code covers.
+  ///
+  /// In en, this message translates to:
+  /// **'Fuel and air metering'**
+  String get kVehicleInfoAreaFuelAir;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): what part of the engine a fault code covers.
+  ///
+  /// In en, this message translates to:
+  /// **'Fuel and air metering — injector circuit'**
+  String get kVehicleInfoAreaFuelAirInjector;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): what part of the engine a fault code covers.
+  ///
+  /// In en, this message translates to:
+  /// **'Ignition system or misfire'**
+  String get kVehicleInfoAreaIgnition;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): what part of the engine a fault code covers.
+  ///
+  /// In en, this message translates to:
+  /// **'Auxiliary emission controls'**
+  String get kVehicleInfoAreaAuxEmission;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): what part of the engine a fault code covers.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle speed, idle control, auxiliary inputs'**
+  String get kVehicleInfoAreaSpeedIdle;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): what part of the engine a fault code covers.
+  ///
+  /// In en, this message translates to:
+  /// **'Computer output circuit'**
+  String get kVehicleInfoAreaComputerOutput;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): what part of the engine a fault code covers.
+  ///
+  /// In en, this message translates to:
+  /// **'Transmission'**
+  String get kVehicleInfoAreaTransmission;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): what part of the engine a fault code covers.
+  ///
+  /// In en, this message translates to:
+  /// **'Transmission / control module'**
+  String get kVehicleInfoAreaTransmissionModule;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): a fault code that means the same on every car.
+  ///
+  /// In en, this message translates to:
+  /// **'generic (SAE)'**
+  String get kVehicleInfoScopeGeneric;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): a fault code whose meaning depends on the car maker.
+  ///
+  /// In en, this message translates to:
+  /// **'manufacturer-specific'**
+  String get kVehicleInfoScopeMaker;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): an emissions self-test (readiness monitor).
+  ///
+  /// In en, this message translates to:
+  /// **'Misfire'**
+  String get kVehicleInfoMonitorMisfire;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): an emissions self-test (readiness monitor).
+  ///
+  /// In en, this message translates to:
+  /// **'Fuel system'**
+  String get kVehicleInfoMonitorFuelSystem;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): an emissions self-test (readiness monitor).
+  ///
+  /// In en, this message translates to:
+  /// **'Components'**
+  String get kVehicleInfoMonitorComponents;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): an emissions self-test (readiness monitor).
+  ///
+  /// In en, this message translates to:
+  /// **'Catalyst'**
+  String get kVehicleInfoMonitorCatalyst;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): an emissions self-test (readiness monitor).
+  ///
+  /// In en, this message translates to:
+  /// **'Heated catalyst'**
+  String get kVehicleInfoMonitorHeatedCatalyst;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): an emissions self-test (readiness monitor).
+  ///
+  /// In en, this message translates to:
+  /// **'Evaporative system'**
+  String get kVehicleInfoMonitorEvap;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): an emissions self-test (readiness monitor).
+  ///
+  /// In en, this message translates to:
+  /// **'Secondary air system'**
+  String get kVehicleInfoMonitorSecondaryAir;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): an emissions self-test (readiness monitor).
+  ///
+  /// In en, this message translates to:
+  /// **'A/C refrigerant'**
+  String get kVehicleInfoMonitorAcRefrigerant;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): an emissions self-test (readiness monitor).
+  ///
+  /// In en, this message translates to:
+  /// **'Oxygen sensor'**
+  String get kVehicleInfoMonitorOxygenSensor;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): an emissions self-test (readiness monitor).
+  ///
+  /// In en, this message translates to:
+  /// **'Oxygen sensor heater'**
+  String get kVehicleInfoMonitorOxygenSensorHeater;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): an emissions self-test (readiness monitor).
+  ///
+  /// In en, this message translates to:
+  /// **'EGR system'**
+  String get kVehicleInfoMonitorEgr;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): an emissions self-test (readiness monitor).
+  ///
+  /// In en, this message translates to:
+  /// **'NMHC catalyst'**
+  String get kVehicleInfoMonitorNmhcCatalyst;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): an emissions self-test (readiness monitor).
+  ///
+  /// In en, this message translates to:
+  /// **'NOx / SCR aftertreatment'**
+  String get kVehicleInfoMonitorNoxAftertreatment;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): an emissions self-test (readiness monitor).
+  ///
+  /// In en, this message translates to:
+  /// **'Boost pressure'**
+  String get kVehicleInfoMonitorBoostPressure;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): an emissions self-test (readiness monitor).
+  ///
+  /// In en, this message translates to:
+  /// **'Exhaust gas sensor'**
+  String get kVehicleInfoMonitorExhaustGasSensor;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): an emissions self-test (readiness monitor).
+  ///
+  /// In en, this message translates to:
+  /// **'Particulate filter'**
+  String get kVehicleInfoMonitorPmFilter;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): an emissions self-test (readiness monitor).
+  ///
+  /// In en, this message translates to:
+  /// **'EGR and VVT'**
+  String get kVehicleInfoMonitorEgrVvt;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): a row about the OBD-II reader itself.
+  ///
+  /// In en, this message translates to:
+  /// **'Adapter firmware'**
+  String get kVehicleInfoProbeFirmware;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): a row about the OBD-II reader itself.
+  ///
+  /// In en, this message translates to:
+  /// **'Device description'**
+  String get kVehicleInfoProbeDeviceDescription;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): a row about the OBD-II reader itself.
+  ///
+  /// In en, this message translates to:
+  /// **'Battery voltage (adapter)'**
+  String get kVehicleInfoProbeBatteryVoltage;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): a row about the OBD-II reader itself.
+  ///
+  /// In en, this message translates to:
+  /// **'Protocol'**
+  String get kVehicleInfoProbeProtocol;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): a button that writes to the reader or the vehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear trouble codes'**
+  String get kVehicleInfoWriteClearDtcLabel;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): under the button, what it does.
+  ///
+  /// In en, this message translates to:
+  /// **'Mode 04 — erases stored and pending fault codes, switches the check-engine light off and resets the readiness monitors.'**
+  String get kVehicleInfoWriteClearDtcDescription;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): title of the warning before it runs.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear diagnostic trouble codes?'**
+  String get kVehicleInfoWriteClearDtcWarningTitle;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): the warning before it runs.
+  ///
+  /// In en, this message translates to:
+  /// **'This writes to your vehicle\'s ECU. It erases stored and pending fault codes, turns off the check-engine light and resets every readiness monitor to \"not ready\".\n\nThe underlying fault is not repaired — if it is still present the code comes back. Clearing also wipes the emissions readiness data, so the vehicle may fail an inspection until it has completed a full drive cycle.\n\nOnly do this with the engine off and the vehicle stationary.'**
+  String get kVehicleInfoWriteClearDtcWarningBody;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): the button that runs it, in the warning.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear codes'**
+  String get kVehicleInfoWriteClearDtcConfirmLabel;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): a button that writes to the reader or the vehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set CAN protocol'**
+  String get kVehicleInfoWriteSetProtocolLabel;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): under the button, what it does.
+  ///
+  /// In en, this message translates to:
+  /// **'Pins the adapter to a specific OBD-II protocol instead of auto-detecting it. Useful when a vehicle negotiates the wrong one.'**
+  String get kVehicleInfoWriteSetProtocolDescription;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): title of the warning before it runs.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the adapter protocol?'**
+  String get kVehicleInfoWriteSetProtocolWarningTitle;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): the warning before it runs.
+  ///
+  /// In en, this message translates to:
+  /// **'This reconfigures the reader, not the vehicle. The live link drops while it re-negotiates, and picking a protocol your vehicle does not speak means no data at all until you set it back to automatic.'**
+  String get kVehicleInfoWriteSetProtocolWarningBody;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): the button that runs it, in the warning.
+  ///
+  /// In en, this message translates to:
+  /// **'Set protocol'**
+  String get kVehicleInfoWriteSetProtocolConfirmLabel;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): a button that writes to the reader or the vehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset reader'**
+  String get kVehicleInfoWriteResetAdapterLabel;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): under the button, what it does.
+  ///
+  /// In en, this message translates to:
+  /// **'Sends ATZ — a full adapter reset, as if it had been unplugged and plugged back in. Does not touch the vehicle.'**
+  String get kVehicleInfoWriteResetAdapterDescription;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): title of the warning before it runs.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset the reader?'**
+  String get kVehicleInfoWriteResetAdapterWarningTitle;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): the warning before it runs.
+  ///
+  /// In en, this message translates to:
+  /// **'The adapter restarts and the link drops. Nothing is written to the vehicle. The app reconnects afterwards, which takes a few seconds.'**
+  String get kVehicleInfoWriteResetAdapterWarningBody;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): the button that runs it, in the warning.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset reader'**
+  String get kVehicleInfoWriteResetAdapterConfirmLabel;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): a button that writes to the reader or the vehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Send raw command'**
+  String get kVehicleInfoWriteRawCommandLabel;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): under the button, what it does.
+  ///
+  /// In en, this message translates to:
+  /// **'Sends a command through the reader: AT commands go to the reader itself, OBD-II service commands on to the car\'s ECUs. For diagnosing an uncooperative reader, or for vehicle-specific commands you already know.'**
+  String get kVehicleInfoWriteRawCommandDescription;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): title of the warning before it runs.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a raw command?'**
+  String get kVehicleInfoWriteRawCommandWarningTitle;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): the warning before it runs.
+  ///
+  /// In en, this message translates to:
+  /// **'Raw commands are passed to the adapter, and OBD-II service commands are passed on to your vehicle\'s ECUs, unchecked.\n\nA mistyped command is usually harmless — the adapter answers \"?\" — but the writing services (04, 08, 2F, 31, 3E and the manufacturer-specific ranges) can change how the vehicle runs, clear data you cannot restore, or leave a module in a diagnostic state until it is power-cycled.\n\nOnly send commands you understand, with the vehicle stationary.'**
+  String get kVehicleInfoWriteRawCommandWarningBody;
+
+  /// Vehicle info page (OBD-II reader, Meter Digital): the button that runs it, in the warning.
+  ///
+  /// In en, this message translates to:
+  /// **'Send command'**
+  String get kVehicleInfoWriteRawCommandConfirmLabel;
+
+  /// Vehicle info page: why a write can't run now, under its button.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect the OBD-II reader first.'**
+  String get kVehicleInfoWriteNeedReader;
+
+  /// Vehicle info page: why a write can't run now, under its button.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo Mode is virtual data — nothing can be written to a vehicle.'**
+  String get kVehicleInfoWriteDemo;
+
+  /// Vehicle info page: why a write can't run now, under its button.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop the vehicle before writing to it.'**
+  String get kVehicleInfoWriteStopFirst;
+
+  /// Vehicle info page: why a write can't run now, under its button.
+  ///
+  /// In en, this message translates to:
+  /// **'This vehicle did not report mode 04 (clear codes) as supported.'**
+  String get kVehicleInfoWriteNoMode04;
+
+  /// Vehicle info page: what is wrong with the raw command typed.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a command.'**
+  String get kVehicleInfoRawEnter;
+
+  /// Vehicle info page: what is wrong with the raw command typed.
+  ///
+  /// In en, this message translates to:
+  /// **'Commands are at most 24 characters.'**
+  String get kVehicleInfoRawTooLong;
+
+  /// Vehicle info page: what is wrong with the raw command typed.
+  ///
+  /// In en, this message translates to:
+  /// **'Only letters, digits and @ are valid in an ELM327 command.'**
+  String get kVehicleInfoRawChars;
+
+  /// Vehicle info page: what is wrong with the raw command typed.
+  ///
+  /// In en, this message translates to:
+  /// **'An OBD-II request is whole bytes — use an even number of hex digits.'**
+  String get kVehicleInfoRawWholeBytes;
+
+  /// Vehicle info page: what is wrong with the raw command typed.
+  ///
+  /// In en, this message translates to:
+  /// **'An OBD-II request is hexadecimal. Adapter commands start with AT.'**
+  String get kVehicleInfoRawHex;
 }
 
 class _AppLocalizationsDelegate

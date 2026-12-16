@@ -16,6 +16,8 @@
 // on (ATH1, as the capture script asks) each line is one raw ISO-TP frame
 // after the CAN id that sent it. Both are read here.
 
+import '../l10n/l10n.dart' show appText;
+
 /// The values a profile can read.
 const evSignalKeys = <String>[
   'soc',
@@ -31,17 +33,17 @@ const evSignalKeys = <String>[
 ];
 
 /// What the driver sees each value called.
-const evSignalLabels = <String, String>{
-  'soc': 'Battery',
-  'range_km': 'Range',
-  'odometer_km': 'Odometer',
-  'soh': 'Battery health',
-  'aux_voltage': '12 V battery',
-  'charging': 'Charging',
-  'speed_kmh': 'Speed',
-  'battery_temp_c': 'Battery temperature',
-  'hv_voltage': 'High-voltage battery',
-  'hv_current': 'Battery current',
+Map<String, String> get evSignalLabels => {
+  'soc': appText.kEvProfileSignalSoc,
+  'range_km': appText.kEvProfileSignalRange,
+  'odometer_km': appText.kEvProfileSignalOdometer,
+  'soh': appText.kEvProfileSignalSoh,
+  'aux_voltage': appText.kEvProfileSignalAuxVoltage,
+  'charging': appText.kEvProfileSignalCharging,
+  'speed_kmh': appText.kEvProfileSignalSpeed,
+  'battery_temp_c': appText.kEvProfileSignalBatteryTemp,
+  'hv_voltage': appText.kEvProfileSignalHvVoltage,
+  'hv_current': appText.kEvProfileSignalHvCurrent,
 };
 
 /// The unit each value is shown in when the profile names none.
@@ -714,7 +716,7 @@ String _grouped(int n) {
 String formatEvValue(String key, double value, {String? unit}) {
   final u = unit ?? evSignalUnits[key] ?? '';
   final text = switch (key) {
-    'charging' => value != 0 ? 'Yes' : 'No',
+    'charging' => value != 0 ? appText.kEvProfileYes : appText.kEvProfileNo,
     'odometer_km' => '${_grouped((value * 10).round() ~/ 10)}.${(value * 10).round().abs() % 10}',
     'soc' || 'soh' || 'range_km' || 'speed_kmh' => _grouped(value.round()),
     _ => value.toStringAsFixed(1),

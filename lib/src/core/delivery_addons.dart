@@ -12,6 +12,7 @@ import 'option_charge.dart' show cents, trimNumber;
 import 'partner_type_rules.dart' show RegionScope;
 import 'ride_option_charges.dart' show OptionChargeLine, optionChargesTotal;
 import 'ride_option_places.dart' show OptionPlaceScope;
+import '../l10n/l10n.dart' show appText;
 
 /// The five add-ons, as the rules' JSON keys them.
 enum DeliveryAddon {
@@ -395,57 +396,57 @@ String? addonPicksProblem(
   String m(double v) => money?.call(v) ?? trimNumber(v);
   if (!p.any) return null;
   if (p.cover) {
-    if (!a.on(DeliveryAddon.cover)) return "Parcel cover isn't offered here.";
-    if (declared == null || declared <= 0) return 'Enter the value of your items to cover them.';
-    if (declared > a.coverMax) return 'Parcel cover goes up to ${m(a.coverMax)} here.';
+    if (!a.on(DeliveryAddon.cover)) return appText.kDeliveryAddonsCoverNotOffered;
+    if (declared == null || declared <= 0) return appText.kDeliveryAddonsCoverEnterValue;
+    if (declared > a.coverMax) return appText.kDeliveryAddonsCoverMax(m(a.coverMax));
   }
-  if (p.roundTrip && !a.on(DeliveryAddon.roundTrip)) return "Round trip isn't offered here.";
+  if (p.roundTrip && !a.on(DeliveryAddon.roundTrip)) return appText.kDeliveryAddonsRoundTripNotOffered;
   final floors = p.stairsPickup > p.stairsDrop ? p.stairsPickup : p.stairsDrop;
   if (p.stairsPickup + p.stairsDrop > 0) {
-    if (!freight) return 'Stairs are for Freight only.';
-    if (!a.on(DeliveryAddon.stairs)) return "Stairs aren't offered here.";
-    if (floors > a.maxFloors) return 'At most ${a.maxFloors} floors without a lift at each end here.';
+    if (!freight) return appText.kDeliveryAddonsStairsFreightOnly;
+    if (!a.on(DeliveryAddon.stairs)) return appText.kDeliveryAddonsStairsNotOffered;
+    if (floors > a.maxFloors) return appText.kDeliveryAddonsStairsMaxFloors('${a.maxFloors}');
     if (a.helperFrom > 0 && floors >= a.helperFrom && !hasHelper) {
-      return 'From ${a.helperFrom} floors without a lift, add a helper.';
+      return appText.kDeliveryAddonsStairsNeedHelper('${a.helperFrom}');
     }
   }
   if (p.coldLevel != null) {
-    if (!freight) return 'The cold truck is for Freight only.';
-    if (!a.on(DeliveryAddon.cold)) return "The cold truck isn't offered here.";
-    if (a.coldLevel(p.coldLevel) == null) return "That temperature isn't offered here.";
-    if (!refrigerated) return 'Choose a refrigerated vehicle for the cold truck.';
+    if (!freight) return appText.kDeliveryAddonsColdFreightOnly;
+    if (!a.on(DeliveryAddon.cold)) return appText.kDeliveryAddonsColdNotOffered;
+    if (a.coldLevel(p.coldLevel) == null) return appText.kDeliveryAddonsColdLevelNotOffered;
+    if (!refrigerated) return appText.kDeliveryAddonsColdNeedsVehicle;
   }
   if (p.cod != null) {
-    if (freight) return 'Cash on delivery for the item is for Courier only.';
-    if (!a.on(DeliveryAddon.cod)) return "Cash on delivery isn't offered here.";
-    if (p.cod! <= 0) return 'Enter the cash the courier collects for the item.';
-    if (p.cod! > a.codMax) return 'Cash on delivery goes up to ${m(a.codMax)} a parcel here.';
+    if (freight) return appText.kDeliveryAddonsCodCourierOnly;
+    if (!a.on(DeliveryAddon.cod)) return appText.kDeliveryAddonsCodNotOffered;
+    if (p.cod! <= 0) return appText.kDeliveryAddonsCodEnterCash;
+    if (p.cod! > a.codMax) return appText.kDeliveryAddonsCodMax(m(a.codMax));
   }
   return null;
 }
 
 /// "1% of the declared value, min RM 2, up to RM 5,000".
 String coverNote(DeliveryAddons a, String Function(double) money) =>
-    '${trimNumber(a.coverPct)}% of the declared value, min ${money(a.coverMin)}, up to ${money(a.coverMax)}';
+    appText.kDeliveryAddonsCoverNote(trimNumber(a.coverPct), money(a.coverMin), money(a.coverMax));
 
 /// "The recipient pays the driver; it reaches your GET.wallet less 2% (min RM 1)".
 String codNote(DeliveryAddons a, String Function(double) money) =>
-    'The recipient pays the driver; it reaches your GET.wallet less ${trimNumber(a.codPct)}% (min ${money(a.codMin)})';
+    appText.kDeliveryAddonsCodNote(trimNumber(a.codPct), money(a.codMin));
 
 /// "Back to the pickup after the drop-off, 20% off the fare".
 String roundTripNote(DeliveryAddons a) {
   final off = 100 - a.returnPct;
-  final price = off > 0 ? '${trimNumber(off)}% off the way there' : 'at the fare of the way there';
-  return 'Back to the pickup after the drop-off, $price. For example, return the empty crates or the signed papers';
+  final price = off > 0 ? appText.kDeliveryAddonsRoundTripOff(trimNumber(off)) : appText.kDeliveryAddonsRoundTripFullFare;
+  return appText.kDeliveryAddonsRoundTripNote(price);
 }
 
 /// "Wait at drop-off, first 15 min free".
-String returnWaitLabel(DeliveryAddons a) => 'Wait at drop-off, first ${trimNumber(a.freeWait)} min free';
+String returnWaitLabel(DeliveryAddons a) => appText.kDeliveryAddonsReturnWait(trimNumber(a.freeWait));
 
 /// "then RM 0.50 a minute, up to 120 min".
 String returnWaitRule(DeliveryAddons a, String Function(double) money) => a.waitPerMin > 0
-    ? 'then ${money(a.waitPerMin)} a minute, up to ${trimNumber(a.maxWait)} min'
-    : 'no charge after';
+    ? appText.kDeliveryAddonsReturnWaitRule(money(a.waitPerMin), trimNumber(a.maxWait))
+    : appText.kDeliveryAddonsReturnWaitFree;
 
 /// The Booking board's breakdown: the trip, each line, the wait at the
 /// drop-off and the cash on delivery, then what the sender pays.
@@ -463,11 +464,11 @@ typedef BreakdownLine = ({String label, String value});
     (label: tripLabel, value: money(offer)),
     for (final l in lines)
       if (l.kind == AddonLineKind.roundTrip)
-        (label: a.returnPct < 100 ? 'Return leg (${trimNumber(100 - a.returnPct)}% off)' : 'Return leg', value: money(l.amount))
+        (label: a.returnPct < 100 ? appText.kDeliveryAddonsReturnLegOff(trimNumber(100 - a.returnPct)) : appText.kDeliveryAddonsReturnLeg, value: money(l.amount))
       else
         (label: l.name, value: money(l.amount)),
     if (picks.roundTrip) (label: returnWaitLabel(a), value: money(0)),
-    if (picks.cod case final c?) (label: 'COD: recipient pays ${money(c)}', value: 'to you, less ${money(codFee(c, a))}'),
+    if (picks.cod case final c?) (label: appText.kDeliveryAddonsCodPays(money(c)), value: appText.kDeliveryAddonsCodToYou(money(codFee(c, a)))),
   ];
   return (lines: out, total: cents(offer + optionChargesTotal(lines)));
 }
@@ -550,9 +551,9 @@ bool claimOpen({required bool covered, required DateTime? ended, required int cl
 
 /// Why a claim of [amount] for [reason] can't be filed; null when it can.
 String? claimProblem(double? amount, String reason, double declared, String Function(double) money) {
-  if (amount == null || amount <= 0) return 'Enter the amount to claim.';
-  if (amount > declared) return 'Claim up to the declared value, ${money(declared)}.';
-  if (reason.trim().length < 5) return 'Say what happened.';
+  if (amount == null || amount <= 0) return appText.kDeliveryAddonsClaimEnterAmount;
+  if (amount > declared) return appText.kDeliveryAddonsClaimUpTo(money(declared));
+  if (reason.trim().length < 5) return appText.kDeliveryAddonsClaimSayWhat;
   return null;
 }
 
@@ -595,9 +596,9 @@ class CoverClaim {
   bool get open => status == 'open';
 
   String get statusLabel => switch (status) {
-    'approved' => 'Approved',
-    'rejected' => 'Not approved',
-    _ => 'Waiting for a decision',
+    'approved' => appText.kDeliveryAddonsClaimApproved,
+    'rejected' => appText.kDeliveryAddonsClaimRejected,
+    _ => appText.kDeliveryAddonsClaimWaiting,
   };
 }
 
