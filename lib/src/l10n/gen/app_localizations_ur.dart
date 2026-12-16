@@ -50,980 +50,980 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get courierCodeConfirmed =>
-      'The courier confirmed the code. Delivered.';
+      'کوریئر نے کوڈ کی تصدیق کر دی۔ ڈیلیور ہو گیا۔';
 
   @override
-  String get courierConfirmationCode => 'Confirmation code';
+  String get courierConfirmationCode => 'تصدیقی کوڈ';
 
   @override
-  String get courierFewer => 'Fewer';
+  String get courierFewer => 'کم';
 
   @override
-  String get courierMore => 'More';
+  String get courierMore => 'زیادہ';
 
   @override
-  String get courierAddonRoundTrip => 'Round trip';
+  String get courierAddonRoundTrip => 'آنا جانا';
 
   @override
-  String get courierAddonStairsPickup => 'Stairs at pickup';
+  String get courierAddonStairsPickup => 'پک اپ پر سیڑھیاں';
 
   @override
   String courierAddonFloorsPrice(String price) {
-    return 'Floors without a lift, $price a floor';
+    return 'بغیر لفٹ کی منزلیں، $price فی منزل';
   }
 
   @override
-  String get courierAddonFewerFloors => 'Fewer floors';
+  String get courierAddonFewerFloors => 'کم منزلیں';
 
   @override
-  String get courierAddonMoreFloors => 'More floors';
+  String get courierAddonMoreFloors => 'زیادہ منزلیں';
 
   @override
-  String get courierAddonStairsDrop => 'Stairs at drop-off';
+  String get courierAddonStairsDrop => 'ڈراپ آف پر سیڑھیاں';
 
   @override
-  String get courierAddonFloorsNoLift => 'Floors without a lift';
+  String get courierAddonFloorsNoLift => 'بغیر لفٹ کی منزلیں';
 
   @override
   String courierAddonHelperFrom(String floors) {
-    return 'From $floors floors at either end, add a helper.';
+    return 'کسی بھی طرف $floors منزلوں سے زیادہ ہوں تو ایک ہیلپر شامل کریں۔';
   }
 
   @override
-  String get courierAddonColdTruck => 'Cold truck';
+  String get courierAddonColdTruck => 'کولڈ ٹرک';
 
   @override
-  String get courierAddonOr => ' or ';
+  String get courierAddonOr => ' یا ';
 
   @override
   String courierAddonColdNote(String levels) {
-    return '$levels; only refrigerated vehicles see it';
+    return '$levels؛ یہ صرف ریفریجریٹڈ گاڑیوں کو نظر آتا ہے';
   }
 
   @override
-  String get courierAddonParcelCover => 'Parcel cover';
+  String get courierAddonParcelCover => 'پارسل کور';
 
   @override
-  String get courierAddonDeclaredValue => 'Declared value';
+  String get courierAddonDeclaredValue => 'بتائی گئی قیمت';
 
   @override
-  String get courierAddonLower => 'Lower';
+  String get courierAddonLower => 'کم کریں';
 
   @override
-  String get courierAddonRaise => 'Raise';
+  String get courierAddonRaise => 'بڑھائیں';
 
   @override
   String courierAddonNotCovered(String items, String days) {
-    return 'Not covered: $items. Claims within $days days.';
+    return 'کور نہیں: $items۔ دعوے $days دن کے اندر۔';
   }
 
   @override
-  String get courierAddonCod => 'Cash on delivery for the item';
+  String get courierAddonCod => 'سامان کے لیے کیش آن ڈیلیوری';
 
   @override
-  String get courierAddonCollect => 'Collect from recipient';
+  String get courierAddonCollect => 'وصول کنندہ سے وصول کریں';
 
   @override
-  String get courierYouPay => 'You pay';
+  String get courierYouPay => 'آپ ادا کریں گے';
 
   @override
   String courierClaimStatus(String amount, String status) {
-    return 'Parcel cover claim for $amount: $status';
+    return '$amount کا پارسل کور دعویٰ: $status';
   }
 
   @override
   String courierClaimPaid(String amount) {
-    return ', $amount paid to your GET.wallet';
+    return '، $amount آپ کے GET.wallet میں ادا کیے گئے';
   }
 
   @override
-  String get courierClaimReport => 'Report a problem with the parcel';
+  String get courierClaimReport => 'پارسل کا مسئلہ رپورٹ کریں';
 
   @override
   String get courierClaimSent =>
-      'Claim sent. We will let you know the decision.';
+      'دعویٰ بھیج دیا گیا۔ فیصلہ ہونے پر ہم آپ کو بتائیں گے۔';
 
   @override
   String courierClaimCoveredUpTo(String amount) {
-    return 'Your parcel was covered up to $amount. The photos at pickup and hand-over are kept with the trip.';
+    return 'آپ کا پارسل $amount تک کور تھا۔ پک اپ اور حوالگی کی تصاویر ٹرپ کے ساتھ محفوظ رہتی ہیں۔';
   }
 
   @override
-  String get courierClaimAmount => 'Amount to claim';
+  String get courierClaimAmount => 'دعوے کی رقم';
 
   @override
   String courierClaimUpTo(String amount) {
-    return 'Up to $amount';
+    return '$amount تک';
   }
 
   @override
-  String get courierClaimWhatHappened => 'What happened';
+  String get courierClaimWhatHappened => 'کیا ہوا';
 
   @override
-  String get courierClaimSending => 'Sending...';
+  String get courierClaimSending => 'بھیجا جا رہا ہے...';
 
   @override
-  String get courierClaimSend => 'Send the claim';
+  String get courierClaimSend => 'دعویٰ بھیجیں';
 
   @override
-  String get courierWhereToPickUp => 'Where to pick up';
+  String get courierWhereToPickUp => 'کہاں سے پک اپ کرنا ہے';
 
   @override
-  String get courierWhereToDeliver => 'Where to deliver';
+  String get courierWhereToDeliver => 'کہاں ڈیلیور کرنا ہے';
 
   @override
   String get courierRecipientCallNote =>
-      'The courier calls this number at drop-off.';
+      'ڈراپ آف پر کوریئر اس نمبر پر کال کرے گا۔';
 
   @override
   String get courierRecipientSendNote =>
-      'We\'ll send them the tracking link and the confirmation code when the courier picks up.';
+      'کوریئر کے پک اپ کرتے ہی ہم انہیں ٹریکنگ لنک اور تصدیقی کوڈ بھیج دیں گے۔';
 
   @override
-  String get courierOfferYourPrice => 'Offer your price';
+  String get courierOfferYourPrice => 'اپنی قیمت پیش کریں';
 
   @override
   String courierOfferYourPriceFrom(String amount) {
-    return 'Offer your price, from $amount';
+    return 'اپنی قیمت پیش کریں، $amount سے';
   }
 
   @override
-  String get courierValueOfItems => 'Value of your items';
+  String get courierValueOfItems => 'آپ کے سامان کی قیمت';
 
   @override
   String courierDeclaredHint(String amount) {
-    return 'Up to $amount. Items worth more need another way to send.';
+    return '$amount تک۔ اس سے زیادہ قیمت کا سامان کسی اور طریقے سے بھیجیں۔';
   }
 
   @override
   String get courierDeviceBlocked =>
-      'This device is not permitted to place a request.';
+      'اس ڈیوائس سے درخواست دینے کی اجازت نہیں ہے۔';
 
   @override
-  String get courierYourCompany => 'your company';
+  String get courierYourCompany => 'آپ کی کمپنی';
 
   @override
   String get courierRequestSent =>
-      'Request sent. Couriers will send you their offers.';
+      'درخواست بھیج دی گئی۔ کوریئر آپ کو اپنی پیشکشیں بھیجیں گے۔';
 
   @override
-  String get courierMyDeliveries => 'My deliveries';
+  String get courierMyDeliveries => 'میری ڈیلیوریز';
 
   @override
-  String get courierTitle => 'Courier';
+  String get courierTitle => 'کوریئر';
 
   @override
-  String get courierTabSend => 'Send a parcel';
+  String get courierTabSend => 'پارسل بھیجیں';
 
   @override
-  String get courierAddressDetails => 'Address details (floor, unit)';
+  String get courierAddressDetails => 'پتے کی تفصیل (منزل، یونٹ)';
 
   @override
-  String get courierStreetBuilding => 'Street, building';
+  String get courierStreetBuilding => 'گلی، عمارت';
 
   @override
-  String get courierPickup => 'Pickup';
+  String get courierPickup => 'پک اپ';
 
   @override
-  String get courierDropOff => 'Drop-off';
+  String get courierDropOff => 'ڈراپ آف';
 
   @override
-  String get courierRecipient => 'Recipient';
+  String get courierRecipient => 'وصول کنندہ';
 
   @override
-  String get courierRecipientPhone => 'Recipient\'s phone number';
+  String get courierRecipientPhone => 'وصول کنندہ کا فون نمبر';
 
   @override
-  String get courierWhatToDeliver => 'What to deliver';
+  String get courierWhatToDeliver => 'کیا ڈیلیور کرنا ہے';
 
   @override
-  String get courierOptional => 'Optional';
+  String get courierOptional => 'اختیاری';
 
   @override
-  String get courierNoteHint => 'What is inside, how to handle it';
+  String get courierNoteHint => 'اندر کیا ہے، اسے کیسے سنبھالنا ہے';
 
   @override
-  String get courierVehicle => 'Vehicle';
+  String get courierVehicle => 'گاڑی';
 
   @override
   String courierNoVehicle(String size) {
-    return 'No vehicle takes a $size parcel yet.';
+    return 'ابھی کوئی گاڑی $size پارسل نہیں لیتی۔';
   }
 
   @override
-  String get courierSearchVehicles => 'Search vehicles';
+  String get courierSearchVehicles => 'گاڑیاں تلاش کریں';
 
   @override
   String get courierBiggerSeeOffer =>
-      'Couriers on this vehicle, or a bigger one, see your offer.';
+      'اس گاڑی یا اس سے بڑی گاڑی والے کوریئر آپ کی پیشکش دیکھیں گے۔';
 
   @override
-  String get courierAddons => 'Add-ons';
+  String get courierAddons => 'ایڈ آنز';
 
   @override
-  String get courierProhibitedAck =>
-      'My parcel has none of the prohibited items';
+  String get courierProhibitedAck => 'میرے پارسل میں کوئی ممنوعہ چیز نہیں ہے';
 
   @override
-  String get courierSeeProhibited => 'See the prohibited items';
+  String get courierSeeProhibited => 'ممنوعہ اشیاء دیکھیں';
 
   @override
-  String get courierWhoPays => 'Who pays';
+  String get courierWhoPays => 'کون ادا کرے گا';
 
   @override
   String get courierRecipientPaysNote =>
-      'Cash to the courier when the parcel arrives. You pay nothing now.';
+      'پارسل پہنچنے پر کوریئر کو نقد۔ ابھی آپ کو کچھ ادا نہیں کرنا۔';
 
   @override
-  String get courierYourPrice => 'Your price';
+  String get courierYourPrice => 'آپ کی قیمت';
 
   @override
   String courierDeliveryProtection(String help) {
-    return 'Delivery protection: a confirmation code. $help';
+    return 'ڈیلیوری تحفظ: ایک تصدیقی کوڈ۔ $help';
   }
 
   @override
-  String get courierFindCourier => 'Find a courier';
+  String get courierFindCourier => 'کوریئر تلاش کریں';
 
   @override
   String courierUpToKg(String kg) {
-    return 'up to $kg kg';
+    return '$kg کلو تک';
   }
 
   @override
-  String get freightClose => 'Close';
+  String get freightClose => 'بند کریں';
 
   @override
-  String get freightNotYet => 'Not yet';
+  String get freightNotYet => 'ابھی نہیں';
 
   @override
-  String get freightAdded => 'Added';
+  String get freightAdded => 'شامل کر دیا گیا';
 
   @override
-  String get freightProofOfDelivery => 'Proof of delivery';
+  String get freightProofOfDelivery => 'ڈیلیوری کا ثبوت';
 
   @override
-  String get freightAtPickup => 'At pickup';
+  String get freightAtPickup => 'پک اپ پر';
 
   @override
-  String get freightAtDropOff => 'At drop-off';
+  String get freightAtDropOff => 'ڈراپ آف پر';
 
   @override
-  String get freightSignature => 'Signature';
+  String get freightSignature => 'دستخط';
 
   @override
-  String get freightSignForDelivery => 'Sign for the delivery';
+  String get freightSignForDelivery => 'ڈیلیوری کے لیے دستخط کریں';
 
   @override
   String get freightSignNote =>
-      'Optional. Sign with your finger to confirm the cargo was delivered.';
+      'اختیاری۔ سامان کی ڈیلیوری کی تصدیق کے لیے انگلی سے دستخط کریں۔';
 
   @override
-  String get freightClear => 'Clear';
+  String get freightClear => 'صاف کریں';
 
   @override
-  String get freightSave => 'Save';
+  String get freightSave => 'محفوظ کریں';
 
   @override
-  String get freightSignatureSaved => 'Thanks, your signature is saved.';
+  String get freightSignatureSaved => 'شکریہ، آپ کے دستخط محفوظ ہو گئے۔';
 
   @override
   String freightCourierWaited(String minutes, String amount) {
-    return 'The courier waited $minutes min: + $amount on the fare';
+    return 'کوریئر نے $minutes منٹ انتظار کیا: کرایے میں + $amount';
   }
 
   @override
   String freightDriverWaited(String minutes, String amount) {
-    return 'The driver waited $minutes min: + $amount on the fare';
+    return 'ڈرائیور نے $minutes منٹ انتظار کیا: کرایے میں + $amount';
   }
 
   @override
-  String get freightNoColdVehicle => 'No refrigerated vehicle is offered yet.';
+  String get freightNoColdVehicle =>
+      'ابھی کوئی ریفریجریٹڈ گاڑی دستیاب نہیں ہے۔';
 
   @override
   String freightChangedToCold(String vehicle) {
-    return 'Changed to $vehicle, a refrigerated vehicle.';
+    return '$vehicle میں تبدیل کر دیا گیا، ایک ریفریجریٹڈ گاڑی۔';
   }
 
   @override
-  String get freightScheduledUnavailable =>
-      'Scheduled rides are not available.';
+  String get freightScheduledUnavailable => 'شیڈول رائیڈز دستیاب نہیں ہیں۔';
 
   @override
   String freightSchedulingFee(String amount) {
-    return '+ $amount scheduling fee';
+    return '+ $amount شیڈولنگ فیس';
   }
 
   @override
-  String get freightNoClosedVehicle => 'No closed body vehicle is offered yet.';
+  String get freightNoClosedVehicle =>
+      'ابھی کوئی بند باڈی والی گاڑی دستیاب نہیں ہے۔';
 
   @override
   String freightChangedToClosed(String vehicle) {
-    return 'Changed to $vehicle, a closed body vehicle.';
+    return '$vehicle میں تبدیل کر دیا گیا، ایک بند باڈی والی گاڑی۔';
   }
 
   @override
   String get freightCameraBlocked =>
-      'Couldn\'t open the camera. Check that GET.ride may use it in Settings.';
+      'کیمرا نہیں کھل سکا۔ سیٹنگز میں دیکھیں کہ GET.ride اسے استعمال کر سکتا ہے۔';
 
   @override
   String get freightPhotosBlocked =>
-      'Couldn\'t open your photos. Check that GET.ride may use them in Settings.';
+      'آپ کی تصاویر نہیں کھل سکیں۔ سیٹنگز میں دیکھیں کہ GET.ride انہیں استعمال کر سکتا ہے۔';
 
   @override
-  String get freightValueOfItems => 'Value of your items';
+  String get freightValueOfItems => 'آپ کے سامان کی قیمت';
 
   @override
   String freightDeclaredHint(String amount) {
-    return 'Up to $amount. Items worth more need another way to send.';
+    return '$amount تک۔ اس سے زیادہ قیمت کا سامان کسی اور طریقے سے بھیجیں۔';
   }
 
   @override
   String get freightDeviceBlocked =>
-      'This device is not permitted to place a request.';
+      'اس ڈیوائس سے درخواست دینے کی اجازت نہیں ہے۔';
 
   @override
-  String get freightChooseTime => 'Choose the pickup time.';
+  String get freightChooseTime => 'پک اپ کا وقت منتخب کریں۔';
 
   @override
-  String get freightYourCompany => 'your company';
+  String get freightYourCompany => 'آپ کی کمپنی';
 
   @override
-  String get freightScheduledTitle => 'Freight scheduled';
+  String get freightScheduledTitle => 'فریٹ شیڈول ہو گیا';
 
   @override
   String freightScheduledMessage(String time) {
-    return 'Pickup $time. We\'ll find your driver before then and let you know.';
+    return 'پک اپ $time۔ اس سے پہلے ہم آپ کا ڈرائیور تلاش کر کے آپ کو بتا دیں گے۔';
   }
 
   @override
   String get freightRequestSent =>
-      'Request sent. Drivers will send you their offers.';
+      'درخواست بھیج دی گئی۔ ڈرائیور آپ کو اپنی پیشکشیں بھیجیں گے۔';
 
   @override
-  String get freightMyRequestsTitle => 'My freight requests';
+  String get freightMyRequestsTitle => 'میری فریٹ درخواستیں';
 
   @override
-  String get freightTitle => 'Freight';
+  String get freightTitle => 'فریٹ';
 
   @override
-  String get freightTabCreate => 'Create request';
+  String get freightTabCreate => 'درخواست بنائیں';
 
   @override
-  String get freightTabMine => 'My requests';
+  String get freightTabMine => 'میری درخواستیں';
 
   @override
-  String get freightPickupLocation => 'Pickup location';
+  String get freightPickupLocation => 'پک اپ کی جگہ';
 
   @override
-  String get freightPickup => 'Pickup';
+  String get freightPickup => 'پک اپ';
 
   @override
-  String get freightDestination => 'Destination';
+  String get freightDestination => 'منزلِ مقصود';
 
   @override
-  String get freightPickupTime => 'Pickup time';
+  String get freightPickupTime => 'پک اپ کا وقت';
 
   @override
-  String get freightCargoDescription => 'Description of the cargo';
+  String get freightCargoDescription => 'سامان کی تفصیل';
 
   @override
-  String get freightVehicleSize => 'Vehicle size';
+  String get freightVehicleSize => 'گاڑی کا سائز';
 
   @override
-  String get freightNoVehicleSizes => 'No vehicle sizes yet';
+  String get freightNoVehicleSizes => 'ابھی کوئی گاڑی سائز نہیں';
 
   @override
-  String get freightOptions => 'Options';
+  String get freightOptions => 'آپشنز';
 
   @override
-  String get freightWhatOptionsMean => 'What the options mean';
+  String get freightWhatOptionsMean => 'آپشنز کا مطلب';
 
   @override
-  String get freightAddons => 'Add-ons';
+  String get freightAddons => 'ایڈ آنز';
 
   @override
-  String get freightProhibitedAck =>
-      'My cargo has none of the prohibited items';
+  String get freightProhibitedAck => 'میرے سامان میں کوئی ممنوعہ چیز نہیں ہے';
 
   @override
-  String get freightSeeProhibited => 'See the prohibited items';
+  String get freightSeeProhibited => 'ممنوعہ اشیاء دیکھیں';
 
   @override
-  String get freightRecipientOptional => 'Recipient (optional)';
+  String get freightRecipientOptional => 'وصول کنندہ (اختیاری)';
 
   @override
-  String get freightPayment => 'Payment';
+  String get freightPayment => 'ادائیگی';
 
   @override
-  String get freightCargoPicture => 'Picture of your cargo';
+  String get freightCargoPicture => 'آپ کے سامان کی تصویر';
 
   @override
-  String get freightPhotoNote => 'Optional. Drivers see it once they accept.';
+  String get freightPhotoNote =>
+      'اختیاری۔ ڈرائیور قبول کرنے کے بعد اسے دیکھتے ہیں۔';
 
   @override
-  String get freightUploading => 'Uploading...';
+  String get freightUploading => 'اپ لوڈ ہو رہا ہے...';
 
   @override
-  String get freightRemovePhoto => 'Remove the photo';
+  String get freightRemovePhoto => 'تصویر ہٹائیں';
 
   @override
-  String get freightYourOffer => 'Your offer';
+  String get freightYourOffer => 'آپ کی پیشکش';
 
   @override
-  String get freightOfferYourFare => 'Offer your fare';
+  String get freightOfferYourFare => 'اپنا کرایہ پیش کریں';
 
   @override
   String freightTotal(String amount) {
-    return 'Total $amount';
+    return 'کل $amount';
   }
 
   @override
-  String get freightCreateRequest => 'Create request';
+  String get freightCreateRequest => 'درخواست بنائیں';
 
   @override
-  String get freightPickupAddress => 'Pickup address';
+  String get freightPickupAddress => 'پک اپ کا پتہ';
 
   @override
-  String get freightDropAddress => 'Drop-off address';
+  String get freightDropAddress => 'ڈراپ آف کا پتہ';
 
   @override
-  String get freightLoadingPoint => 'Cargo loading point';
+  String get freightLoadingPoint => 'سامان لوڈ کرنے کی جگہ';
 
   @override
-  String get freightDropPoint => 'Cargo drop-off point';
+  String get freightDropPoint => 'سامان اتارنے کی جگہ';
 
   @override
-  String get freightAddress => 'Address';
+  String get freightAddress => 'پتہ';
 
   @override
-  String get freightSearchAddress => 'Search the address';
+  String get freightSearchAddress => 'پتہ تلاش کریں';
 
   @override
-  String get freightPinOnMap => 'Pin on the map';
+  String get freightPinOnMap => 'نقشے پر پن کریں';
 
   @override
-  String get freightHouseStreet => 'House number and street';
+  String get freightHouseStreet => 'مکان نمبر اور گلی';
 
   @override
   String get freightHouseStreetHint => 'No. 12, Jalan Ampang, Level 3';
 
   @override
-  String get freightNext => 'Next';
+  String get freightNext => 'آگے';
 
   @override
   String get freightDescriptionHint =>
-      'Single-door fridge and 6 boxes, 2nd floor, no lift';
+      'سنگل ڈور فریج اور 6 ڈبے، دوسری منزل، لفٹ نہیں';
 
   @override
-  String get freightDone => 'Done';
+  String get freightDone => 'ہو گیا';
 
   @override
-  String get freightWhichVehicle => 'Which vehicle suits your cargo?';
+  String get freightWhichVehicle => 'آپ کے سامان کے لیے کون سی گاڑی موزوں ہے؟';
 
   @override
-  String get freightSearchVehicles => 'Search vehicles';
+  String get freightSearchVehicles => 'گاڑیاں تلاش کریں';
 
   @override
-  String get freightClosedBody => 'Closed body';
+  String get freightClosedBody => 'بند باڈی';
 
   @override
-  String get freightNotClosedBody => 'Not a closed body';
+  String get freightNotClosedBody => 'بند باڈی نہیں';
 
   @override
   String get freightOptionsAdded =>
-      'Helpers and options are added to your offer.';
+      'ہیلپرز اور آپشنز آپ کی پیشکش میں شامل کر دیے جاتے ہیں۔';
 
   @override
-  String get freightProhibitedItems => 'Prohibited items';
+  String get freightProhibitedItems => 'ممنوعہ اشیاء';
 
   @override
-  String get freightSearchItems => 'Search items';
+  String get freightSearchItems => 'اشیاء تلاش کریں';
 
   @override
   String get freightRecipientNote =>
-      'We\'ll send them the tracking link when the trip starts.';
+      'ٹرپ شروع ہونے پر ہم انہیں ٹریکنگ لنک بھیج دیں گے۔';
 
   @override
-  String get freightEnterRecipientPhone =>
-      'Enter the recipient\'s phone number.';
+  String get freightEnterRecipientPhone => 'وصول کنندہ کا فون نمبر درج کریں۔';
 
   @override
-  String get freightEnterPhone =>
-      'Enter a phone number, such as +60 12 345 6789.';
+  String get freightEnterPhone => 'فون نمبر درج کریں، جیسے +60 12 345 6789۔';
 
   @override
-  String get freightWhoReceives => 'Who receives it?';
+  String get freightWhoReceives => 'اسے کون وصول کرے گا؟';
 
   @override
-  String get freightRecipientName => 'Recipient\'s name';
+  String get freightRecipientName => 'وصول کنندہ کا نام';
 
   @override
-  String get freightRecipientPhone => 'Recipient\'s phone';
+  String get freightRecipientPhone => 'وصول کنندہ کا فون';
 
   @override
-  String get freightLoadDeliveriesFailed => 'Couldn\'t load your deliveries.';
+  String get freightLoadDeliveriesFailed => 'آپ کی ڈیلیوریز لوڈ نہیں ہو سکیں۔';
 
   @override
   String get freightLoadRequestsFailed =>
-      'Couldn\'t load your freight requests.';
+      'آپ کی فریٹ درخواستیں لوڈ نہیں ہو سکیں۔';
 
   @override
-  String get freightTryAgain => 'Try again';
+  String get freightTryAgain => 'دوبارہ کوشش کریں';
 
   @override
   String get freightNoDeliveries =>
-      'No deliveries yet. Send a parcel and couriers will send you their offers.';
+      'ابھی کوئی ڈیلیوری نہیں۔ پارسل بھیجیں اور کوریئر آپ کو اپنی پیشکشیں بھیجیں گے۔';
 
   @override
   String get freightNoRequests =>
-      'No freight requests yet. Create one and drivers will send you their offers.';
+      'ابھی کوئی فریٹ درخواست نہیں۔ ایک بنائیں اور ڈرائیور آپ کو اپنی پیشکشیں بھیجیں گے۔';
 
   @override
-  String get freightCancelTitle => 'Cancel this request?';
+  String get freightCancelTitle => 'یہ درخواست منسوخ کریں؟';
 
   @override
   String get freightCancelCouriers =>
-      'Couriers will no longer see it or send offers.';
+      'کوریئر اسے مزید نہیں دیکھیں گے اور نہ پیشکش بھیجیں گے۔';
 
   @override
   String get freightCancelDrivers =>
-      'Drivers will no longer see it or send offers.';
+      'ڈرائیور اسے مزید نہیں دیکھیں گے اور نہ پیشکش بھیجیں گے۔';
 
   @override
-  String get freightKeepIt => 'Keep it';
+  String get freightKeepIt => 'رہنے دیں';
 
   @override
-  String get freightCancelRequest => 'Cancel request';
+  String get freightCancelRequest => 'درخواست منسوخ کریں';
 
   @override
   String freightYourOfferAmount(String amount) {
-    return 'your offer $amount';
+    return 'آپ کی پیشکش $amount';
   }
 
   @override
-  String get freightWaitingCourierOffers => 'Waiting for courier offers';
+  String get freightWaitingCourierOffers => 'کوریئر کی پیشکشوں کا انتظار';
 
   @override
-  String get freightWaitingDriverOffers => 'Waiting for driver offers';
+  String get freightWaitingDriverOffers => 'ڈرائیور کی پیشکشوں کا انتظار';
 
   @override
-  String get freightOfferGone => 'That offer is no longer there.';
+  String get freightOfferGone => 'وہ پیشکش اب موجود نہیں ہے۔';
 
   @override
-  String get cityToCity => 'City to City';
+  String get cityToCity => 'شہر سے شہر';
 
   @override
   String get cityHeroTitle =>
-      'Going further? Book a whole car to another city, door to door.';
+      'مزید دور جانا ہے؟ دوسرے شہر کے لیے پوری گاڑی بک کریں، گھر سے گھر تک۔';
 
   @override
   String get cityHeroBody =>
-      'GET.ride shows the fare most drivers accept. You choose, drivers offer.';
+      'GET.ride وہ کرایہ دکھاتا ہے جو زیادہ تر ڈرائیور قبول کرتے ہیں۔ آپ منتخب کریں، ڈرائیور پیشکش کریں۔';
 
   @override
-  String get cityPlanATrip => 'Plan a trip';
+  String get cityPlanATrip => 'ٹرپ پلان کریں';
 
   @override
-  String get cityBookSeatOnPosted => 'Book a seat on a posted trip';
+  String get cityBookSeatOnPosted => 'پوسٹ کیے گئے ٹرپ پر سیٹ بک کریں';
 
   @override
-  String get cityYourTrips => 'Your trips';
+  String get cityYourTrips => 'آپ کے ٹرپس';
 
   @override
-  String get cityNoTrips => 'No City to City trips yet. Plan one above.';
+  String get cityNoTrips =>
+      'ابھی کوئی شہر سے شہر ٹرپ نہیں۔ اوپر ایک پلان کریں۔';
 
   @override
-  String get cityOffersFromDrivers => 'Offers from drivers';
+  String get cityOffersFromDrivers => 'ڈرائیوروں کی پیشکشیں';
 
   @override
-  String get citySeatRequest => 'Seat request';
+  String get citySeatRequest => 'سیٹ کی درخواست';
 
   @override
-  String get cityTripDone => 'Trip done';
+  String get cityTripDone => 'ٹرپ مکمل';
 
   @override
-  String get cityYourTrip => 'Your trip';
+  String get cityYourTrip => 'آپ کا ٹرپ';
 
   @override
-  String get cityTripNotFound => 'Trip not found';
+  String get cityTripNotFound => 'ٹرپ نہیں ملا';
 
   @override
-  String get cityCancelRequestQ => 'Cancel this request?';
+  String get cityCancelRequestQ => 'یہ درخواست منسوخ کریں؟';
 
   @override
   String get cityCancelRequestFreeHeld =>
-      'It is free. The fare held comes back to you.';
+      'یہ مفت ہے۔ روکا گیا کرایہ آپ کو واپس مل جائے گا۔';
 
   @override
-  String get cityCancelRequestFreeTold => 'It is free. The driver is told.';
+  String get cityCancelRequestFreeTold =>
+      'یہ مفت ہے۔ ڈرائیور کو بتا دیا جائے گا۔';
 
   @override
-  String get cityKeepRequest => 'Keep request';
+  String get cityKeepRequest => 'درخواست برقرار رکھیں';
 
   @override
-  String get cityCancelRequest => 'Cancel request';
+  String get cityCancelRequest => 'درخواست منسوخ کریں';
 
   @override
-  String get cityRequestCancelled => 'Request cancelled.';
+  String get cityRequestCancelled => 'درخواست منسوخ ہو گئی۔';
 
   @override
-  String get cityFlexibleMark => '(± 30 min)';
+  String get cityFlexibleMark => '(± 30 منٹ)';
 
   @override
   String cityTripLineYourFare(String trip) {
-    return '$trip · your fare';
+    return '$trip · آپ کا کرایہ';
   }
 
   @override
   String get cityNoDriverYetFree =>
-      'No driver is booked yet, so it is free. Drivers stop seeing it.';
+      'ابھی کوئی ڈرائیور بک نہیں ہوا، اس لیے یہ مفت ہے۔ ڈرائیوروں کو یہ نظر آنا بند ہو جائے گا۔';
 
   @override
-  String get cityKeepIt => 'Keep it';
+  String get cityKeepIt => 'رہنے دیں';
 
   @override
-  String get cityDriverHadToCancel => 'Your driver had to cancel';
+  String get cityDriverHadToCancel => 'آپ کے ڈرائیور کو منسوخ کرنا پڑا';
 
   @override
-  String get cityChangeFare => 'Change fare';
+  String get cityChangeFare => 'کرایہ بدلیں';
 
   @override
   String cityCanLeave(String time) {
-    return 'Can leave $time';
+    return '$time پر روانہ ہو سکتے ہیں';
   }
 
   @override
-  String get cityDecline => 'Decline';
+  String get cityDecline => 'مسترد کریں';
 
   @override
-  String get cityAccept => 'Accept';
+  String get cityAccept => 'قبول کریں';
 
   @override
-  String get cityChangeYourFare => 'Change your fare';
+  String get cityChangeYourFare => 'اپنا کرایہ بدلیں';
 
   @override
   String cityFareBetween(String low, String high) {
-    return 'Between $low and $high on this route.';
+    return 'اس روٹ پر $low اور $high کے درمیان۔';
   }
 
   @override
   String cityLowerFareBy(String amount) {
-    return 'Lower fare by $amount';
+    return 'کرایہ $amount کم کریں';
   }
 
   @override
   String cityRaiseFareBy(String amount) {
-    return 'Raise fare by $amount';
+    return 'کرایہ $amount بڑھائیں';
   }
 
   @override
-  String get cityKeep => 'Keep';
+  String get cityKeep => 'رہنے دیں';
 
   @override
-  String get citySaveFare => 'Save fare';
+  String get citySaveFare => 'کرایہ محفوظ کریں';
 
   @override
   String get cityDriverPhoneNotYet =>
-      'The driver\'s phone number isn\'t available yet.';
+      'ڈرائیور کا فون نمبر ابھی دستیاب نہیں ہے۔';
 
   @override
-  String get cityCancelBookingQ => 'Cancel this booking?';
+  String get cityCancelBookingQ => 'یہ بکنگ منسوخ کریں؟';
 
   @override
   String cityCancelFeeHeld(String hours, String fee) {
-    return 'It is less than $hours hours before you leave, so the cancel fee of $fee applies. It is kept from the fare held; the rest comes back to you.';
+    return 'روانگی میں $hours گھنٹے سے کم رہ گئے ہیں، اس لیے $fee کی منسوخی فیس لاگو ہوگی۔ یہ روکے گئے کرایے سے کاٹی جائے گی؛ باقی آپ کو واپس مل جائے گا۔';
   }
 
   @override
   String cityCancelFeeWallet(String hours, String fee) {
-    return 'It is less than $hours hours before you leave, so the cancel fee of $fee applies. It comes from your GET wallet and goes to the driver.';
+    return 'روانگی میں $hours گھنٹے سے کم رہ گئے ہیں، اس لیے $fee کی منسوخی فیس لاگو ہوگی۔ یہ آپ کے GET wallet سے کٹ کر ڈرائیور کو جائے گی۔';
   }
 
   @override
   String get cityCancelFreeHeld =>
-      'It is free to cancel now. The fare held comes back to you, and the driver is told.';
+      'ابھی منسوخ کرنا مفت ہے۔ روکا گیا کرایہ آپ کو واپس مل جائے گا اور ڈرائیور کو بتا دیا جائے گا۔';
 
   @override
   String get cityCancelFreeTold =>
-      'It is free to cancel now. The driver is told.';
+      'ابھی منسوخ کرنا مفت ہے۔ ڈرائیور کو بتا دیا جائے گا۔';
 
   @override
-  String get cityKeepBooking => 'Keep booking';
+  String get cityKeepBooking => 'بکنگ برقرار رکھیں';
 
   @override
   String cityCancelAndPay(String amount) {
-    return 'Cancel and pay $amount';
+    return 'منسوخ کریں اور $amount ادا کریں';
   }
 
   @override
-  String get cityCancelBooking => 'Cancel booking';
+  String get cityCancelBooking => 'بکنگ منسوخ کریں';
 
   @override
   String cityCancelledHeldLessFee(String fee) {
-    return 'Booking cancelled. The fare held came back to you, less the $fee cancel fee.';
+    return 'بکنگ منسوخ ہو گئی۔ روکا گیا کرایہ $fee منسوخی فیس کاٹ کر آپ کو واپس مل گیا۔';
   }
 
   @override
   String cityCancelledWalletFee(String fee) {
-    return 'Booking cancelled. $fee was taken from your GET wallet.';
+    return 'بکنگ منسوخ ہو گئی۔ آپ کے GET wallet سے $fee کاٹے گئے۔';
   }
 
   @override
   String get cityCancelledHeldBack =>
-      'Booking cancelled. The fare held came back to your wallet.';
+      'بکنگ منسوخ ہو گئی۔ روکا گیا کرایہ آپ کے والیٹ میں واپس آ گیا۔';
 
   @override
   String cityCancelledFeeOwed(String fee) {
-    return 'Booking cancelled. Your GET wallet was short, so the fee of $fee is owed.';
+    return 'بکنگ منسوخ ہو گئی۔ آپ کے GET wallet میں رقم کم تھی، اس لیے $fee کی فیس واجب الادا ہے۔';
   }
 
   @override
-  String get cityBookingCancelled => 'Booking cancelled.';
+  String get cityBookingCancelled => 'بکنگ منسوخ ہو گئی۔';
 
   @override
-  String get cityChat => 'Chat';
+  String get cityChat => 'چیٹ';
 
   @override
-  String get cityCall => 'Call';
+  String get cityCall => 'کال';
 
   @override
-  String get cityDriverOnTheWay => 'Your driver is on the way';
+  String get cityDriverOnTheWay => 'آپ کا ڈرائیور راستے میں ہے';
 
   @override
-  String get cityOnTheTrip => 'On the trip';
+  String get cityOnTheTrip => 'ٹرپ پر';
 
   @override
-  String get cityBooked => 'Booked';
+  String get cityBooked => 'بک ہو گیا';
 
   @override
   String cityBookingLine(String ref, String kind, String price) {
-    return 'Booking $ref · $kind · $price';
+    return 'بکنگ $ref · $kind · $price';
   }
 
   @override
-  String get cityPickupAtAddress => 'Pickup at the address';
+  String get cityPickupAtAddress => 'پتے پر پک اپ';
 
   @override
-  String get cityDoorPickup => 'Door pickup';
+  String get cityDoorPickup => 'دروازے سے پک اپ';
 
   @override
   String cityDoorPickupExtra(String amount) {
-    return 'Door pickup, + $amount';
+    return 'دروازے سے پک اپ، + $amount';
   }
 
   @override
-  String get cityMeetingPoint => 'Meeting point';
+  String get cityMeetingPoint => 'ملنے کی جگہ';
 
   @override
-  String get cityTrip => 'Trip';
+  String get cityTrip => 'ٹرپ';
 
   @override
   String cityKindAtPrice(String kind, String price) {
-    return '$kind at $price';
+    return '$kind، $price پر';
   }
 
   @override
-  String get cityPayment => 'Payment';
+  String get cityPayment => 'ادائیگی';
 
   @override
-  String get cityYourDriver => 'Your driver';
+  String get cityYourDriver => 'آپ کا ڈرائیور';
 
   @override
-  String get cityIfPlansChange => 'If plans change';
+  String get cityIfPlansChange => 'اگر پلان بدل جائے';
 
   @override
-  String get cityRatingThanks => 'Thank you. Your rating helps other riders.';
+  String get cityRatingThanks =>
+      'شکریہ۔ آپ کی ریٹنگ دوسرے مسافروں کی مدد کرتی ہے۔';
 
   @override
-  String get cityYouHaveArrived => 'You have arrived';
+  String get cityYouHaveArrived => 'آپ پہنچ گئے ہیں';
 
   @override
   String cityDoneInCash(String ref, String price) {
-    return 'Booking $ref · $price in cash';
+    return 'بکنگ $ref · $price نقد';
   }
 
   @override
   String cityDoneToPayInApp(String ref, String price) {
-    return 'Booking $ref · $price to pay in the app';
+    return 'بکنگ $ref · $price ایپ میں ادا کرنا ہے';
   }
 
   @override
   String cityDoneInApp(String ref, String price) {
-    return 'Booking $ref · $price in the app';
+    return 'بکنگ $ref · $price ایپ میں';
   }
 
   @override
-  String get cityPayForYourTrip => 'Pay for your trip';
+  String get cityPayForYourTrip => 'اپنے ٹرپ کی ادائیگی کریں';
 
   @override
   String cityPayAfterNote(String amount) {
-    return 'In this region the fare is paid in the app after the trip: $amount.';
+    return 'اس علاقے میں کرایہ ٹرپ کے بعد ایپ میں ادا کیا جاتا ہے: $amount۔';
   }
 
   @override
   String cityPayAmount(String amount) {
-    return 'Pay $amount';
+    return '$amount ادا کریں';
   }
 
   @override
   String cityHowWasName(String name) {
-    return 'How was $name?';
+    return '$name کیسے رہے؟';
   }
 
   @override
-  String get cityHowWasYourDriver => 'How was your driver?';
+  String get cityHowWasYourDriver => 'آپ کا ڈرائیور کیسا رہا؟';
 
   @override
-  String get cityYouRatedTrip => 'You rated this trip';
+  String get cityYouRatedTrip => 'آپ نے اس ٹرپ کو ریٹ کیا';
 
   @override
   String cityOneStar(String count) {
-    return '$count star';
+    return '$count اسٹار';
   }
 
   @override
   String cityStars(String count) {
-    return '$count stars';
+    return '$count اسٹارز';
   }
 
   @override
-  String get cityAnythingToAdd => 'Anything to add? (optional)';
+  String get cityAnythingToAdd => 'کچھ اور کہنا ہے؟ (اختیاری)';
 
   @override
-  String get citySendRating => 'Send rating';
+  String get citySendRating => 'ریٹنگ بھیجیں';
 
   @override
-  String get cityPlanAnotherTrip => 'Plan another trip';
+  String get cityPlanAnotherTrip => 'دوسرا ٹرپ پلان کریں';
 
   @override
   String get cityEndedExpired =>
-      'No driver took this trip before the time to leave.';
+      'روانگی کے وقت سے پہلے کسی ڈرائیور نے یہ ٹرپ نہیں لیا۔';
 
   @override
   String get cityEndedRefunded =>
-      'Cancelled. The fare held in the app was given back.';
+      'منسوخ۔ ایپ میں روکا گیا کرایہ واپس کر دیا گیا۔';
 
   @override
   String cityEndedRefundedLessFee(String fee) {
-    return 'Cancelled. The fare held was given back, less the $fee cancel fee.';
+    return 'منسوخ۔ روکا گیا کرایہ $fee منسوخی فیس کاٹ کر واپس کر دیا گیا۔';
   }
 
   @override
   String cityEndedFeeOwed(String fee) {
-    return 'A cancel fee of $fee is owed. Pay it in Wallet.';
+    return '$fee کی منسوخی فیس واجب الادا ہے۔ اسے والیٹ میں ادا کریں۔';
   }
 
   @override
   String cityEndedFeePaid(String fee) {
-    return 'A cancel fee of $fee was paid from your GET wallet.';
+    return '$fee کی منسوخی فیس آپ کے GET wallet سے ادا کی گئی۔';
   }
 
   @override
-  String get cityEndedByGetRide => 'Cancelled by GET.ride. No fee.';
+  String get cityEndedByGetRide => 'GET.ride نے منسوخ کیا۔ کوئی فیس نہیں۔';
 
   @override
-  String get cityEndedNoFee => 'Cancelled. No fee.';
+  String get cityEndedNoFee => 'منسوخ۔ کوئی فیس نہیں۔';
 
   @override
-  String get cityFindAnotherTrip => 'Find another trip';
+  String get cityFindAnotherTrip => 'دوسرا ٹرپ تلاش کریں';
 
   @override
-  String get cityPlanTripAgain => 'Plan the trip again';
+  String get cityPlanTripAgain => 'ٹرپ دوبارہ پلان کریں';
 
   @override
-  String get cityFromCity => 'From city';
+  String get cityFromCity => 'کس شہر سے';
 
   @override
-  String get cityToCityLabel => 'To city';
+  String get cityToCityLabel => 'کس شہر تک';
 
   @override
   String cityRouteFromTo(String from, String to) {
-    return '$from to $to';
+    return '$from سے $to';
   }
 
   @override
-  String get cityPick => 'Pick';
+  String get cityPick => 'منتخب کریں';
 
   @override
-  String get cityBookASeat => 'Book a seat';
+  String get cityBookASeat => 'سیٹ بک کریں';
 
   @override
-  String get cityWholeCar => 'Whole car';
+  String get cityWholeCar => 'پوری گاڑی';
 
   @override
-  String get cityDayAnyNext14 => 'Day (any in the next 14 days if empty)';
+  String get cityDayAnyNext14 => 'دن (خالی ہو تو اگلے 14 دنوں میں کوئی بھی)';
 
   @override
-  String get citySeats => 'Seats';
+  String get citySeats => 'سیٹیں';
 
   @override
-  String get cityFewerSeats => 'Fewer seats';
+  String get cityFewerSeats => 'کم سیٹیں';
 
   @override
-  String get cityMoreSeats => 'More seats';
+  String get cityMoreSeats => 'زیادہ سیٹیں';
 
   @override
-  String get cityFindTrips => 'Find trips';
+  String get cityFindTrips => 'ٹرپس تلاش کریں';
 
   @override
   String citySeatCountOne(String count) {
-    return '$count seat';
+    return '$count سیٹ';
   }
 
   @override
   String citySeatCountMany(String count) {
-    return '$count seats';
+    return '$count سیٹیں';
   }
 
   @override
-  String get cityNoTripsFound => 'No trips found';
+  String get cityNoTripsFound => 'کوئی ٹرپ نہیں ملا';
 
   @override
-  String get cityTryAnotherDay => 'Try another day, or book a whole car.';
+  String get cityTryAnotherDay => 'کوئی اور دن آزمائیں، یا پوری گاڑی بک کریں۔';
 
   @override
   String get cityWomenOnlyVerify =>
-      'Women only: verify your ID as a woman to book.';
+      'صرف خواتین: بک کرنے کے لیے بطور خاتون اپنی ID کی تصدیق کریں۔';
 
   @override
-  String get cityYourPickupAddress => 'Your pickup address';
+  String get cityYourPickupAddress => 'آپ کا پک اپ پتہ';
 
   @override
-  String get cityProblemWomenOnly => 'This trip is for women only.';
+  String get cityProblemWomenOnly => 'یہ ٹرپ صرف خواتین کے لیے ہے۔';
 
   @override
-  String get cityProblemRecipient =>
-      'Give the recipient\'s name and phone number.';
+  String get cityProblemRecipient => 'وصول کنندہ کا نام اور فون نمبر دیں۔';
 
   @override
-  String get cityProblemSeats => 'Not enough seats are left.';
+  String get cityProblemSeats => 'کافی سیٹیں باقی نہیں ہیں۔';
 
   @override
-  String get cityProblemPickAddress => 'Pick your pickup address.';
+  String get cityProblemPickAddress => 'اپنا پک اپ پتہ منتخب کریں۔';
 
   @override
   String get cityProblemTooFar =>
-      'Your address is too far off the route. Pick a meeting point.';
+      'آپ کا پتہ روٹ سے بہت دور ہے۔ ملنے کی جگہ منتخب کریں۔';
 
   @override
-  String get cityProblemPickPay => 'Pick how to pay.';
+  String get cityProblemPickPay => 'ادائیگی کا طریقہ منتخب کریں۔';
 
   @override
-  String get cityProblemPickWay => 'Pick a way to pay.';
+  String get cityProblemPickWay => 'ادائیگی کا کوئی طریقہ منتخب کریں۔';
 
   @override
   String citySeatBooked(String driver) {
-    return 'Booked. $driver sees you on the trip; reminders follow your settings.';
+    return 'بک ہو گیا۔ $driver آپ کو ٹرپ پر دیکھیں گے؛ یاد دہانیاں آپ کی سیٹنگز کے مطابق آئیں گی۔';
   }
 
   @override
   String citySeatRequestSent(String driver) {
-    return 'Request sent. $driver answers soon; you can chat meanwhile.';
+    return 'درخواست بھیج دی گئی۔ $driver جلد جواب دیں گے؛ تب تک آپ چیٹ کر سکتے ہیں۔';
   }
 
   @override
-  String get cityFamilyHost => 'Family host';
+  String get cityFamilyHost => 'فیملی ہوسٹ';
 
   @override
   String cityOwnerGetWallet(String owner) {
@@ -1031,725 +1031,726 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
-  String get cityYourCoins => 'your coins';
+  String get cityYourCoins => 'آپ کے کوائنز';
 
   @override
-  String get cityYourGetWallet => 'your GET wallet';
+  String get cityYourGetWallet => 'آپ کا GET wallet';
 
   @override
-  String get citySendAParcel => 'Send a parcel';
+  String get citySendAParcel => 'پارسل بھیجیں';
 
   @override
   String citySeatsLeftOf(String left, String total) {
-    return '$left of $total seats left';
+    return '$total میں سے $left سیٹیں باقی';
   }
 
   @override
-  String get citySuitcaseEach => '1 suitcase each';
+  String get citySuitcaseEach => 'ہر ایک کے لیے 1 سوٹ کیس';
 
   @override
-  String get citySmallBagsOnly => 'Small bags only';
+  String get citySmallBagsOnly => 'صرف چھوٹے بیگ';
 
   @override
-  String get cityWomenOnly => 'Women only';
+  String get cityWomenOnly => 'صرف خواتین';
 
   @override
-  String get cityASeat => 'A seat';
+  String get cityASeat => 'ایک سیٹ';
 
   @override
-  String get cityAParcel => 'A parcel';
+  String get cityAParcel => 'ایک پارسل';
 
   @override
   String cityParcelUpTo(String size, String price) {
-    return 'Parcel up to $size, $price';
+    return '$size تک کا پارسل، $price';
   }
 
   @override
-  String get citySizeSmall => 'small';
+  String get citySizeSmall => 'چھوٹا';
 
   @override
-  String get cityWhoCollects => 'Who collects it';
+  String get cityWhoCollects => 'اسے کون لے گا';
 
   @override
-  String get cityTheirPhone => 'Their phone number';
+  String get cityTheirPhone => 'ان کا فون نمبر';
 
   @override
-  String get cityWhatsInIt => 'What\'s in it (optional)';
+  String get cityWhatsInIt => 'اس میں کیا ہے (اختیاری)';
 
   @override
-  String get cityWhoRides => 'Who rides';
+  String get cityWhoRides => 'کون سفر کرے گا';
 
   @override
-  String get cityMe => 'Me';
+  String get cityMe => 'میں';
 
   @override
-  String get cityYou => 'You';
+  String get cityYou => 'آپ';
 
   @override
   String cityPassengerN(String n) {
-    return 'Passenger $n';
+    return 'مسافر $n';
   }
 
   @override
-  String get cityWhereToHandOver => 'Where to hand it over';
+  String get cityWhereToHandOver => 'اسے کہاں حوالے کرنا ہے';
 
   @override
-  String get cityWhereToMeet => 'Where to meet';
+  String get cityWhereToMeet => 'کہاں ملنا ہے';
 
   @override
   String cityMeetingPointAt(String time) {
-    return 'Meeting point · $time';
+    return 'ملنے کی جگہ · $time';
   }
 
   @override
-  String get cityMyAddress => 'My address';
+  String get cityMyAddress => 'میرا پتہ';
 
   @override
   String cityMyAddressName(String name) {
-    return 'My address: $name';
+    return 'میرا پتہ: $name';
   }
 
   @override
   String cityDoorPickupWithin(String km, String price) {
-    return 'Door pickup within $km km of the route, + $price a km';
+    return 'روٹ سے $km کلومیٹر کے اندر دروازے سے پک اپ، + $price فی کلومیٹر';
   }
 
   @override
   String cityTooFar(String km, String max) {
-    return 'Too far: $km km off the route (up to $max km)';
+    return 'بہت دور: روٹ سے $km کلومیٹر (زیادہ سے زیادہ $max کلومیٹر)';
   }
 
   @override
-  String get citySeeCoriders => 'You see who else rides once you are booked.';
+  String get citySeeCoriders =>
+      'بک ہونے کے بعد آپ دیکھ سکیں گے کہ اور کون سفر کر رہا ہے۔';
 
   @override
   String cityPaidNowFrom(String from) {
-    return 'Paid now from $from.';
+    return 'ابھی $from سے ادا کیا گیا۔';
   }
 
   @override
   String cityPaidNowFromOwed(String from, String owed) {
-    return 'Paid now from $from, with $owed owed.';
+    return 'ابھی $from سے ادا کیا گیا، $owed واجب الادا کے ساتھ۔';
   }
 
   @override
   String cityPaidNowFromBack(String from) {
-    return 'Paid now from $from; back in full if the driver declines.';
+    return 'ابھی $from سے ادا کیا گیا؛ ڈرائیور انکار کرے تو پورا واپس۔';
   }
 
   @override
   String cityPaidNowFromOwedBack(String from, String owed) {
-    return 'Paid now from $from, with $owed owed; back in full if the driver declines.';
+    return 'ابھی $from سے ادا کیا گیا، $owed واجب الادا کے ساتھ؛ ڈرائیور انکار کرے تو پورا واپس۔';
   }
 
   @override
-  String get cityPaidAfterTrip => 'Paid in the app after the trip.';
+  String get cityPaidAfterTrip => 'ٹرپ کے بعد ایپ میں ادائیگی۔';
 
   @override
-  String get cityTotal => 'Total';
+  String get cityTotal => 'کل';
 
   @override
   String cityRiding(String names) {
-    return 'Riding: $names';
+    return 'سفر کر رہے ہیں: $names';
   }
 
   @override
-  String get cityRidingWithYou => 'Riding with you';
+  String get cityRidingWithYou => 'آپ کے ساتھ سفر کر رہے ہیں';
 
   @override
-  String get cityWaitingForDriver => 'Waiting for the driver';
+  String get cityWaitingForDriver => 'ڈرائیور کا انتظار';
 
   @override
-  String get cityDriverApproves => 'The driver approves each rider.';
+  String get cityDriverApproves => 'ڈرائیور ہر مسافر کو منظور کرتا ہے۔';
 
   @override
   String cityDriverAnswersBy(String time) {
-    return 'The driver answers by $time; if not, the request lapses.';
+    return 'ڈرائیور $time تک جواب دے گا؛ ورنہ درخواست ختم ہو جائے گی۔';
   }
 
   @override
   String cityDriverAnswersByHeld(String time) {
-    return 'The driver answers by $time; if not, the request lapses and the fare held comes back.';
+    return 'ڈرائیور $time تک جواب دے گا؛ ورنہ درخواست ختم ہو جائے گی اور روکا گیا کرایہ واپس آ جائے گا۔';
   }
 
   @override
-  String get cityHeadWhere => 'Where are you going?';
+  String get cityHeadWhere => 'آپ کہاں جا رہے ہیں؟';
 
   @override
-  String get cityHeadWhen => 'When do you leave?';
+  String get cityHeadWhen => 'آپ کب روانہ ہو رہے ہیں؟';
 
   @override
-  String get cityHeadCar => 'Which car?';
+  String get cityHeadCar => 'کون سی گاڑی؟';
 
   @override
-  String get cityHeadFare => 'Your fare';
+  String get cityHeadFare => 'آپ کا کرایہ';
 
   @override
-  String get cityHeadCheck => 'Check your trip';
+  String get cityHeadCheck => 'اپنا ٹرپ چیک کریں';
 
   @override
-  String get cityPickupAddress => 'Pickup address';
+  String get cityPickupAddress => 'پک اپ کا پتہ';
 
   @override
-  String get cityDropAddress => 'Drop-off address';
+  String get cityDropAddress => 'ڈراپ آف کا پتہ';
 
   @override
-  String get cityTimeToLeave => 'Time to leave';
+  String get cityTimeToLeave => 'روانگی کا وقت';
 
   @override
-  String get cityClose => 'Close';
+  String get cityClose => 'بند کریں';
 
   @override
   String cityStepOf5(String step) {
-    return 'Step $step of 5';
+    return 'مرحلہ $step از 5';
   }
 
   @override
-  String get cityBack => 'Back';
+  String get cityBack => 'پیچھے';
 
   @override
-  String get cityNext => 'Next';
+  String get cityNext => 'آگے';
 
   @override
-  String get cityFindADriver => 'Find a driver';
+  String get cityFindADriver => 'ڈرائیور تلاش کریں';
 
   @override
-  String get citySwap => 'Swap';
+  String get citySwap => 'تبدیل کریں';
 
   @override
   String get cityNoRoad =>
-      'We couldn\'t work out the road between these addresses. Pick them again.';
+      'ہم ان پتوں کے درمیان راستہ معلوم نہیں کر سکے۔ انہیں دوبارہ منتخب کریں۔';
 
   @override
-  String get cityPickADay => 'Pick a day';
+  String get cityPickADay => 'ایک دن منتخب کریں';
 
   @override
-  String get cityAndATime => 'and a time to leave';
+  String get cityAndATime => 'اور روانگی کا وقت';
 
   @override
-  String get cityDate => 'Date';
+  String get cityDate => 'تاریخ';
 
   @override
-  String get cityTime => 'Time';
+  String get cityTime => 'وقت';
 
   @override
-  String get cityFlexible30 => 'Flexible ± 30 min';
+  String get cityFlexible30 => 'لچکدار ± 30 منٹ';
 
   @override
-  String get cityMoreDrivers => 'More drivers can take it';
+  String get cityMoreDrivers => 'زیادہ ڈرائیور اسے لے سکتے ہیں';
 
   @override
   String cityBookAheadDay(String days) {
-    return 'Book up to $days day ahead on this route.';
+    return 'اس روٹ پر $days دن پہلے تک بک کریں۔';
   }
 
   @override
   String cityBookAheadDays(String days) {
-    return 'Book up to $days days ahead on this route.';
+    return 'اس روٹ پر $days دن پہلے تک بک کریں۔';
   }
 
   @override
-  String get cityOnlyYourGroup => 'Only your group, straight to the address';
+  String get cityOnlyYourGroup => 'صرف آپ کا گروپ، سیدھا پتے تک';
 
   @override
-  String get cityShareSeat => 'Share and pay per seat';
+  String get cityShareSeat => 'شیئر کریں اور فی سیٹ ادا کریں';
 
   @override
-  String get citySeatOnPosted => 'Book a seat on a trip a driver posted';
+  String get citySeatOnPosted =>
+      'کسی ڈرائیور کے پوسٹ کیے گئے ٹرپ پر سیٹ بک کریں';
 
   @override
-  String get cityPassengers => 'Passengers';
+  String get cityPassengers => 'مسافر';
 
   @override
-  String get cityFewerPassengers => 'Fewer passengers';
+  String get cityFewerPassengers => 'کم مسافر';
 
   @override
-  String get cityMorePassengers => 'More passengers';
+  String get cityMorePassengers => 'زیادہ مسافر';
 
   @override
-  String get cityLuggage => 'Luggage';
+  String get cityLuggage => 'سامان';
 
   @override
-  String get cityFareWholeCar => 'Your fare, whole car';
+  String get cityFareWholeCar => 'آپ کا کرایہ، پوری گاڑی';
 
   @override
   String get cityFewDriversLow =>
-      'Few drivers take this route at the bottom of the range. You may wait longer.';
+      'رینج کے نچلے حصے پر کم ڈرائیور یہ روٹ لیتے ہیں۔ آپ کو زیادہ انتظار کرنا پڑ سکتا ہے۔';
 
   @override
-  String get cityFixedFare =>
-      'Every driver on this route takes the fixed fare.';
+  String get cityFixedFare => 'اس روٹ کا ہر ڈرائیور مقررہ کرایہ لیتا ہے۔';
 
   @override
   String cityRoundedTo(String amount) {
-    return 'Rounded to $amount to start. Drivers may offer a different price; you choose.';
+    return 'شروع کرنے کے لیے $amount کر دیا گیا۔ ڈرائیور مختلف قیمت پیش کر سکتے ہیں؛ آپ منتخب کریں۔';
   }
 
   @override
-  String get cityYourFare => 'Your fare';
+  String get cityYourFare => 'آپ کا کرایہ';
 
   @override
   String citySuggested(String suggested, String card, String addOn) {
-    return 'Suggested $suggested: fare card $card + City to City $addOn';
+    return 'تجویز کردہ $suggested: کرایہ کارڈ $card + شہر سے شہر $addOn';
   }
 
   @override
-  String get cityPay => 'Pay';
+  String get cityPay => 'ادائیگی';
 
   @override
-  String get cityHere => 'here';
+  String get cityHere => 'یہاں';
 
   @override
   String cityNotAvailableFrom(String place) {
-    return 'City to City isn\'t available from $place yet.';
+    return 'شہر سے شہر ابھی $place سے دستیاب نہیں ہے۔';
   }
 
   @override
-  String get cityWhereFrom => 'Where from? Type the exact address';
+  String get cityWhereFrom => 'کہاں سے؟ مکمل پتہ لکھیں';
 
   @override
-  String get cityWhereTo => 'Where to? Type the exact address';
+  String get cityWhereTo => 'کہاں تک؟ مکمل پتہ لکھیں';
 
   @override
-  String get cityPickOnMap => 'Pick on map';
+  String get cityPickOnMap => 'نقشے پر منتخب کریں';
 
   @override
-  String get cityChooseAnotherPickup => 'Choose another pickup';
+  String get cityChooseAnotherPickup => 'دوسرا پک اپ منتخب کریں';
 
   @override
-  String get cityPaidThanks => 'Paid. Thank you.';
+  String get cityPaidThanks => 'ادا ہو گیا۔ شکریہ۔';
 
   @override
   String cityBookedHeldCoins(String amount) {
-    return 'Booked. $amount in coins is held until the trip is complete.';
+    return 'بک ہو گیا۔ ٹرپ مکمل ہونے تک کوائنز میں $amount روکے گئے ہیں۔';
   }
 
   @override
   String cityBookedHeldWallet(String amount) {
-    return 'Booked. $amount from your GET wallet is held until the trip is complete.';
+    return 'بک ہو گیا۔ ٹرپ مکمل ہونے تک آپ کے GET wallet سے $amount روکے گئے ہیں۔';
   }
 
   @override
-  String get cityYourDriverLower => 'your driver';
+  String get cityYourDriverLower => 'اپنے ڈرائیور';
 
   @override
   String citySwitchedToCash(String who, String amount) {
-    return 'Switched to cash: pay $who $amount in the car.';
+    return 'نقد میں تبدیل: گاڑی میں $who کو $amount ادا کریں۔';
   }
 
   @override
   String citySwitchedToCashOwed(String who, String amount, String owed) {
-    return 'Switched to cash: pay $who $amount in the car. The $owed owed stays on your wallet.';
+    return 'نقد میں تبدیل: گاڑی میں $who کو $amount ادا کریں۔ $owed واجب الادا آپ کے والیٹ پر رہے گا۔';
   }
 
   @override
   String cityAcceptNamesOffer(String name) {
-    return 'Accept $name\'s offer';
+    return '$name کی پیشکش قبول کریں';
   }
 
   @override
-  String get cityAcceptThisOffer => 'Accept this offer';
+  String get cityAcceptThisOffer => 'یہ پیشکش قبول کریں';
 
   @override
   String cityPayAfterSub(String route) {
-    return 'Trip complete: $route. In this region the fare is paid after the trip.';
+    return 'ٹرپ مکمل: $route۔ اس علاقے میں کرایہ ٹرپ کے بعد ادا کیا جاتا ہے۔';
   }
 
   @override
   String cityHeldSubName(String name) {
-    return 'The fare is held from your wallet now. $name gets it when the trip is complete; if it\'s cancelled it comes back to you (cancel rule applies).';
+    return 'کرایہ ابھی آپ کے والیٹ سے روکا جا رہا ہے۔ ٹرپ مکمل ہونے پر یہ $name کو ملے گا؛ منسوخ ہونے پر آپ کو واپس ملے گا (منسوخی کا اصول لاگو)۔';
   }
 
   @override
   String get cityHeldSubDriver =>
-      'The fare is held from your wallet now. The driver gets it when the trip is complete; if it\'s cancelled it comes back to you (cancel rule applies).';
+      'کرایہ ابھی آپ کے والیٹ سے روکا جا رہا ہے۔ ٹرپ مکمل ہونے پر یہ ڈرائیور کو ملے گا؛ منسوخ ہونے پر آپ کو واپس ملے گا (منسوخی کا اصول لاگو)۔';
 
   @override
-  String get cityCouldntLoadBalances => 'Couldn\'t load your balances.';
+  String get cityCouldntLoadBalances => 'آپ کا بیلنس لوڈ نہیں ہو سکا۔';
 
   @override
-  String get cityTryAgain => 'Try again';
+  String get cityTryAgain => 'دوبارہ کوشش کریں';
 
   @override
-  String get cityCancelFeeOwed => 'Cancel fee owed';
+  String get cityCancelFeeOwed => 'واجب الادا منسوخی فیس';
 
   @override
   String get cityPayInAppUnavailable =>
-      'Paying in the app isn\'t available for this trip.';
+      'اس ٹرپ کے لیے ایپ میں ادائیگی دستیاب نہیں ہے۔';
 
   @override
-  String get citySwitchToCash => 'Switch this trip to cash';
+  String get citySwitchToCash => 'اس ٹرپ کو نقد میں تبدیل کریں';
 
   @override
   String get cityWalletNotEnough =>
-      'Your wallet doesn\'t hold enough for this trip.';
+      'اس ٹرپ کے لیے آپ کے والیٹ میں کافی رقم نہیں ہے۔';
 
   @override
-  String get cityFewerBags => 'Fewer bags';
+  String get cityFewerBags => 'کم بیگ';
 
   @override
-  String get cityMoreBags => 'More bags';
+  String get cityMoreBags => 'زیادہ بیگ';
 
   @override
   String citySameClock(String note) {
-    return '$note You both see the same clock.';
+    return '$note آپ دونوں ایک ہی گھڑی دیکھتے ہیں۔';
   }
 
   @override
   String cityTipTypeAmount(String min, String max) {
-    return 'Type any amount from $min to $max.';
+    return '$min سے $max تک کوئی بھی رقم لکھیں۔';
   }
 
   @override
   String cityTipThanksSent(String amount, String name) {
-    return 'Thanks! $amount sent to $name.';
+    return 'شکریہ! $amount $name کو بھیج دیے گئے۔';
   }
 
   @override
   String cityTipYouTipped(String amount, String method) {
-    return 'You tipped $amount with $method. Thank you!';
+    return 'آپ نے $method سے $amount ٹپ دی۔ شکریہ!';
   }
 
   @override
   String cityTipLater(String date) {
-    return 'You can tip from the receipt until $date.';
+    return 'آپ $date تک رسید سے ٹپ دے سکتے ہیں۔';
   }
 
   @override
   String cityTipName(String name) {
-    return 'Tip $name?';
+    return '$name کو ٹپ دیں؟';
   }
 
   @override
-  String get cityTipOther => 'Other';
+  String get cityTipOther => 'دیگر';
 
   @override
-  String get cityTipAmount => 'Amount';
+  String get cityTipAmount => 'رقم';
 
   @override
   String cityTipFromTo(String min, String max) {
-    return 'From $min to $max';
+    return '$min سے $max تک';
   }
 
   @override
   String cityTipFromFamily(String payer) {
-    return 'From $payer, as the trip was.';
+    return '$payer سے، جیسے ٹرپ کی ادائیگی ہوئی تھی۔';
   }
 
   @override
-  String get cityTipEnterAmount => 'Enter an amount';
+  String get cityTipEnterAmount => 'رقم درج کریں';
 
   @override
   String cityTipAmountButton(String amount) {
-    return 'Tip $amount';
+    return '$amount ٹپ دیں';
   }
 
   @override
-  String get cityTipNotNow => 'Not now';
+  String get cityTipNotNow => 'ابھی نہیں';
 
   @override
-  String get hireHowManyHours => 'How many hours?';
+  String get hireHowManyHours => 'کتنے گھنٹے؟';
 
   @override
-  String get hireHowLong => 'How long?';
+  String get hireHowLong => 'کتنی دیر؟';
 
   @override
-  String get hireFewerHours => 'Fewer hours';
+  String get hireFewerHours => 'کم گھنٹے';
 
   @override
-  String get hireMoreHours => 'More hours';
+  String get hireMoreHours => 'زیادہ گھنٹے';
 
   @override
   String hireHourlyHireLine(String hours) {
-    return 'Hourly hire $hours';
+    return 'گھنٹے کے حساب سے ہائر $hours';
   }
 
   @override
-  String get hireTotal => 'Total';
+  String get hireTotal => 'کل';
 
   @override
   String hireBookPrice(String price) {
-    return 'Hire · $price';
+    return 'ہائر کریں · $price';
   }
 
   @override
   String hireLaterPrice(String price) {
-    return 'Hire later · $price';
+    return 'بعد میں ہائر کریں · $price';
   }
 
   @override
-  String get hireSetPickup => 'Set pickup';
+  String get hireSetPickup => 'پک اپ سیٹ کریں';
 
   @override
-  String get hireWhereToOptional => 'Where to? (optional)';
+  String get hireWhereToOptional => 'کہاں جانا ہے؟ (اختیاری)';
 
   @override
   String get hireDriverStaysAddStop =>
-      'The driver stays with you; add a stop any time';
+      'ڈرائیور آپ کے ساتھ رہتا ہے؛ کسی بھی وقت اسٹاپ شامل کریں';
 
   @override
-  String get hireNoDropOff => 'No drop-off';
+  String get hireNoDropOff => 'ڈراپ آف نہیں';
 
   @override
-  String get hireSetPickupForPrices => 'Set the pickup to see the prices.';
+  String get hireSetPickupForPrices => 'قیمتیں دیکھنے کے لیے پک اپ سیٹ کریں۔';
 
   @override
   String get hireNoVehicleHourly =>
-      'No vehicle can be hired by the hour here yet.';
+      'یہاں ابھی کوئی گاڑی گھنٹے کے حساب سے ہائر نہیں کی جا سکتی۔';
 
   @override
   String hirePaymentMethodChange(String method) {
-    return 'Payment method: $method. Change';
+    return 'ادائیگی کا طریقہ: $method۔ تبدیل کریں';
   }
 
   @override
   String get hireCashNote =>
-      'Hourly hire is paid in the app. Choose GET.wallet.';
+      'گھنٹے کے حساب سے ہائر کی ادائیگی ایپ میں ہوتی ہے۔ GET.wallet منتخب کریں۔';
 
   @override
   String hireHoldNote(String amount) {
-    return '$amount is held in your GET.wallet until the hire ends.';
+    return 'ہائر ختم ہونے تک آپ کے GET.wallet میں $amount روکے گئے ہیں۔';
   }
 
   @override
   String hireOvertimeRate(String rate, String minutes) {
-    return 'Overtime is $rate an hour, charged per $minutes min.';
+    return 'اوور ٹائم $rate فی گھنٹہ ہے، ہر $minutes منٹ پر لیا جاتا ہے۔';
   }
 
   @override
   String hireDurationMore(String duration) {
-    return '$duration more';
+    return '$duration مزید';
   }
 
   @override
-  String get hireDriverAsksMoreTime => 'Your driver asks for more time';
+  String get hireDriverAsksMoreTime => 'آپ کا ڈرائیور مزید وقت مانگ رہا ہے';
 
   @override
   String hireExtensionFor(String duration, String amount) {
-    return '$duration more for $amount. It is added to the price when the hire ends.';
+    return '$amount میں $duration مزید۔ ہائر ختم ہونے پر یہ قیمت میں شامل کیا جائے گا۔';
   }
 
   @override
-  String get hireDecline => 'Decline';
+  String get hireDecline => 'مسترد کریں';
 
   @override
-  String get hireApprove => 'Approve';
+  String get hireApprove => 'منظور کریں';
 
   @override
-  String get hireExtendTheHire => 'Extend the hire';
+  String get hireExtendTheHire => 'ہائر بڑھائیں';
 
   @override
-  String get hireExtendTheHireQuestion => 'Extend the hire?';
+  String get hireExtendTheHireQuestion => 'ہائر بڑھائیں؟';
 
   @override
-  String get hireCancel => 'Cancel';
+  String get hireCancel => 'منسوخ کریں';
 
   @override
-  String get hireExtend => 'Extend';
+  String get hireExtend => 'بڑھائیں';
 
   @override
   String hireLonger(String duration) {
-    return 'The hire is $duration longer.';
+    return 'ہائر $duration بڑھ گیا ہے۔';
   }
 
   @override
-  String get hireEndNowQuestion => 'End the hire now?';
+  String get hireEndNowQuestion => 'ہائر ابھی ختم کریں؟';
 
   @override
-  String get hireEndingEarlyPaysDay => 'Ending early still pays the day.';
+  String get hireEndingEarlyPaysDay =>
+      'جلد ختم کرنے پر بھی پورے دن کی ادائیگی ہوگی۔';
 
   @override
   String hireEndBody(String earlyEnd, String km) {
-    return '$earlyEnd Overtime you approved and km past the $km km included are added.';
+    return '$earlyEnd آپ کا منظور کردہ اوور ٹائم اور شامل $km کلومیٹر سے زیادہ کے کلومیٹر شامل کیے جائیں گے۔';
   }
 
   @override
-  String get hireKeepGoing => 'Keep going';
+  String get hireKeepGoing => 'جاری رکھیں';
 
   @override
-  String get hireEndHire => 'End hire';
+  String get hireEndHire => 'ہائر ختم کریں';
 
   @override
   String hireTimeUsed(String time) {
-    return 'Time used: $time';
+    return 'استعمال شدہ وقت: $time';
   }
 
   @override
   String hireEndsAt(String time) {
-    return 'Ends at $time';
+    return '$time پر ختم';
   }
 
   @override
   String hireClockStarts(String duration) {
-    return 'The clock starts when your trip starts. $duration booked.';
+    return 'آپ کا ٹرپ شروع ہونے پر گھڑی شروع ہوتی ہے۔ $duration بک کیے گئے۔';
   }
 
   @override
   String hireKmOfIncluded(String used, String included) {
-    return '$used km of $included km included';
+    return 'شامل $included کلومیٹر میں سے $used کلومیٹر';
   }
 
   @override
   String hireDriverAskedMore(String duration) {
-    return 'Your driver asked for $duration more.';
+    return 'آپ کے ڈرائیور نے $duration مزید مانگے۔';
   }
 
   @override
   String hireWaitingAnswer(String duration) {
-    return 'Waiting for an answer on $duration more.';
+    return '$duration مزید کے لیے جواب کا انتظار۔';
   }
 
   @override
-  String get hireAnswerDriver => 'Answer your driver';
+  String get hireAnswerDriver => 'اپنے ڈرائیور کو جواب دیں';
 
   @override
-  String get hireEachDayStarts => 'Each day starts at this time.';
+  String get hireEachDayStarts => 'ہر دن اسی وقت شروع ہوتا ہے۔';
 
   @override
-  String get hireHowManyHoursADay => 'How many hours a day?';
+  String get hireHowManyHoursADay => 'روزانہ کتنے گھنٹے؟';
 
   @override
-  String get hireLess => 'Less';
+  String get hireLess => 'کم';
 
   @override
-  String get hireMore => 'More';
+  String get hireMore => 'زیادہ';
 
   @override
-  String get hireRemoveStop => 'Remove this stop';
+  String get hireRemoveStop => 'یہ اسٹاپ ہٹائیں';
 
   @override
-  String get hireDriverStaysAllDay => 'The driver stays with you all day';
+  String get hireDriverStaysAllDay => 'ڈرائیور سارا دن آپ کے ساتھ رہتا ہے';
 
   @override
-  String get hireAddStopToPlan => 'Add a stop to the plan';
+  String get hireAddStopToPlan => 'پلان میں اسٹاپ شامل کریں';
 
   @override
-  String get hireFirstDay => 'First day';
+  String get hireFirstDay => 'پہلا دن';
 
   @override
   String hireBookLeadHours(String hours) {
-    return 'Book at least $hours hours ahead.';
+    return 'کم از کم $hours گھنٹے پہلے بک کریں۔';
   }
 
   @override
   String hireBookAheadDays(String days) {
-    return 'Book up to $days days ahead.';
+    return '$days دن پہلے تک بک کریں۔';
   }
 
   @override
   String hireStartsAtEachDay(String time) {
-    return 'Starts at $time each day';
+    return 'ہر دن $time پر شروع';
   }
 
   @override
-  String get hireStartTime => 'Start time';
+  String get hireStartTime => 'شروع ہونے کا وقت';
 
   @override
   String hireHowManyPeriods(String period) {
-    return 'How many ${period}s?';
+    return 'کتنے $period؟';
   }
 
   @override
-  String get hireWorkingDays => 'Working days';
+  String get hireWorkingDays => 'کام کے دن';
 
   @override
-  String get hireHowManyDays => 'How many days?';
+  String get hireHowManyDays => 'کتنے دن؟';
 
   @override
-  String get hireOneDay => '1 day';
+  String get hireOneDay => '1 دن';
 
   @override
   String hireNDays(String count) {
-    return '$count days';
+    return '$count دن';
   }
 
   @override
-  String get hireHoursADay => 'Hours a day';
+  String get hireHoursADay => 'روزانہ گھنٹے';
 
   @override
-  String get hireSameDriverEveryDay => 'Same driver every day';
+  String get hireSameDriverEveryDay => 'ہر دن وہی ڈرائیور';
 
   @override
   String get hireSameDriverFallback =>
-      'If no one driver can take every day, we find a driver for each day.';
+      'اگر کوئی ایک ڈرائیور ہر دن نہیں لے سکتا تو ہم ہر دن کے لیے ڈرائیور تلاش کریں گے۔';
 
   @override
-  String get hireDriverEachDay => 'A driver is found for each day.';
+  String get hireDriverEachDay => 'ہر دن کے لیے ڈرائیور تلاش کیا جاتا ہے۔';
 
   @override
-  String get hireOvernightTrip => 'Overnight trip';
+  String get hireOvernightTrip => 'رات بھر کا ٹرپ';
 
   @override
-  String get hireOvernightAway =>
-      'The driver stays away from home between the days.';
+  String get hireOvernightAway => 'دنوں کے درمیان ڈرائیور گھر سے دور رہتا ہے۔';
 
   @override
   String hireOvernightAwayRate(String amount) {
-    return 'The driver stays away from home: $amount a night.';
+    return 'ڈرائیور گھر سے دور رہتا ہے: $amount فی رات۔';
   }
 
   @override
   String get hireNoVehicleDaily =>
-      'No vehicle can be hired by the day here yet.';
+      'یہاں ابھی کوئی گاڑی دن کے حساب سے ہائر نہیں کی جا سکتی۔';
 
   @override
   String hirePeriodSummary(String days, String km, String period) {
-    return '$days working days · $km km a $period included';
+    return '$days کام کے دن · ہر $period $km کلومیٹر شامل';
   }
 
   @override
   String hireHolidaysOff(String count) {
-    return '$count public holiday off';
+    return '$count سرکاری چھٹی کی رخصت';
   }
 
   @override
   String hireChargedToBusiness(String account) {
-    return 'Charged to $account as each day ends, on its monthly invoice.';
+    return 'ہر دن ختم ہونے پر $account سے، اس کے ماہانہ انوائس پر وصول کیا جائے گا۔';
   }
 
   @override
   String get hireNoBusiness =>
-      'This hire can\'t be charged to a business account. Choose GET.wallet.';
+      'یہ ہائر بزنس اکاؤنٹ سے وصول نہیں کیا جا سکتا۔ GET.wallet منتخب کریں۔';
 
   @override
-  String get hireReview => 'Review';
+  String get hireReview => 'جائزہ لیں';
 
   @override
   String hireReviewPrice(String price) {
-    return 'Review · $price';
+    return 'جائزہ لیں · $price';
   }
 
   @override
   String hirePerDayLine(String price, String km) {
-    return '$price a day · $km km a day';
+    return '$price فی دن · $km کلومیٹر فی دن';
   }
 
   @override
   String hirePerWeekLine(String price, String km) {
-    return '$price a week · $km km included';
+    return '$price فی ہفتہ · $km کلومیٹر شامل';
   }
 
   @override
   String hirePerMonthLine(String price, String km) {
-    return '$price a month · $km km included';
+    return '$price فی مہینہ · $km کلومیٹر شامل';
   }
 
   @override
   String hireReviewYour(String title) {
-    return 'Review your $title';
+    return 'اپنے $title کا جائزہ لیں';
   }
 
   @override
   String hireFirstLastDay(String first, String last) {
-    return 'First day $first, last day $last';
+    return 'پہلا دن $first، آخری دن $last';
   }
 
   @override
-  String get hireSameDriverEveryDayNote => 'The same driver every day.';
+  String get hireSameDriverEveryDayNote => 'ہر دن وہی ڈرائیور۔';
 
   @override
   String hireReviewPeriodsBase(String periods, String days) {
-    return '$periods, $days working days';
+    return '$periods، $days کام کے دن';
   }
 
   @override
@@ -1759,52 +1760,52 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String hireMealAllowance(String days) {
-    return 'Driver meal allowance × $days';
+    return 'ڈرائیور کا کھانے کا الاؤنس × $days';
   }
 
   @override
   String hireOvernightAllowance(String nights) {
-    return 'Overnight allowance × $nights';
+    return 'رات کا الاؤنس × $nights';
   }
 
   @override
-  String get hirePaidNow => 'Paid now';
+  String get hirePaidNow => 'ابھی ادا شدہ';
 
   @override
   String hireDepositNow(String percent) {
-    return 'Deposit now ($percent%)';
+    return 'ابھی ڈپازٹ ($percent%)';
   }
 
   @override
-  String get hireOnDay1 => 'On day 1';
+  String get hireOnDay1 => 'پہلے دن';
 
   @override
   String get hireChargedBusinessEachDay =>
-      'Charged to the business account as each day ends.';
+      'ہر دن ختم ہونے پر بزنس اکاؤنٹ سے وصول کیا جائے گا۔';
 
   @override
   String hireFreeCancelUntil(String date, String time, String lateCancel) {
-    return 'Free cancellation until $date, $time. $lateCancel';
+    return '$date، $time تک مفت منسوخی۔ $lateCancel';
   }
 
   @override
   String hireNoticeDays(String days) {
-    return 'Once it has started, cancelling keeps the next $days days.';
+    return 'شروع ہونے کے بعد منسوخ کرنے پر اگلے $days دن کی ادائیگی برقرار رہے گی۔';
   }
 
   @override
   String hireKmADay(String km) {
-    return '$km km a day';
+    return '$km کلومیٹر فی دن';
   }
 
   @override
   String hireKmAPeriod(String km, String period) {
-    return '$km km a $period';
+    return '$km کلومیٹر فی $period';
   }
 
   @override
   String hireRatesLine(String km, String overtime, String extraKm) {
-    return '$km included. Overtime $overtime / hr, extra km $extraKm / km, fuel included. Tolls and parking are added as declared.';
+    return '$km شامل۔ اوور ٹائم $overtime / گھنٹہ، اضافی کلومیٹر $extraKm / کلومیٹر، ایندھن شامل۔ ٹول اور پارکنگ بتائے گئے مطابق شامل کیے جاتے ہیں۔';
   }
 
   @override
@@ -1814,540 +1815,540 @@ class AppLocalizationsUr extends AppLocalizations {
     String overtime,
     String extraKm,
   ) {
-    return '$km included, extra km settled at the end of each $period. Overtime $overtime / hr, extra km $extraKm / km, fuel included. Tolls and parking are added as declared.';
+    return '$km شامل، اضافی کلومیٹر ہر $period کے آخر میں طے کیے جاتے ہیں۔ اوور ٹائم $overtime / گھنٹہ، اضافی کلومیٹر $extraKm / کلومیٹر، ایندھن شامل۔ ٹول اور پارکنگ بتائے گئے مطابق شامل کیے جاتے ہیں۔';
   }
 
   @override
-  String get hirePayDeposit => 'Pay the deposit';
+  String get hirePayDeposit => 'ڈپازٹ ادا کریں';
 
   @override
-  String get hirePayAllNow => 'Pay it all now';
+  String get hirePayAllNow => 'سب ابھی ادا کریں';
 
   @override
-  String get hireBook => 'Book';
+  String get hireBook => 'بک کریں';
 
   @override
   String hireBookPayNow(String amount) {
-    return 'Book · pay $amount now';
+    return 'بک کریں · ابھی $amount ادا کریں';
   }
 
   @override
   String hireCancelYourQuestion(String title) {
-    return 'Cancel your $title?';
+    return 'اپنا $title منسوخ کریں؟';
   }
 
   @override
   String hireCancelStarted(String refund) {
-    return 'The days still to come are cancelled. $refund comes back to your GET.wallet.';
+    return 'آنے والے دن منسوخ کر دیے گئے ہیں۔ $refund آپ کے GET.wallet میں واپس آئے گا۔';
   }
 
   @override
   String hireCancelFree(String refund) {
-    return 'It is free to cancel now. $refund comes back to your GET.wallet.';
+    return 'ابھی منسوخ کرنا مفت ہے۔ $refund آپ کے GET.wallet میں واپس آئے گا۔';
   }
 
   @override
   String hireCancelLate(String fee, String refund) {
-    return '$fee is kept for cancelling late. $refund comes back to your GET.wallet.';
+    return 'دیر سے منسوخ کرنے پر $fee رکھ لیے جائیں گے۔ $refund آپ کے GET.wallet میں واپس آئے گا۔';
   }
 
   @override
-  String get hireKeepIt => 'Keep it';
+  String get hireKeepIt => 'رہنے دیں';
 
   @override
-  String get hireCancelTheHire => 'Cancel the hire';
+  String get hireCancelTheHire => 'ہائر منسوخ کریں';
 
   @override
-  String get hireCancelled => 'Your hire is cancelled.';
+  String get hireCancelled => 'آپ کا ہائر منسوخ ہو گیا ہے۔';
 
   @override
   String hireFrom(String address) {
-    return 'From $address';
+    return '$address سے';
   }
 
   @override
   String hireAndMoreDays(String count, String date) {
-    return 'and $count more days, to $date';
+    return 'اور $count دن مزید، $date تک';
   }
 
   @override
-  String get myRideUnavailable => 'Unavailable';
+  String get myRideUnavailable => 'دستیاب نہیں';
 
   @override
-  String get myRideOnline => 'Online';
+  String get myRideOnline => 'آن لائن';
 
   @override
   String myRideAway(String distance) {
-    return '$distance away';
+    return '$distance دور';
   }
 
   @override
-  String get myRideOfferToYourDrivers => 'Offer to your drivers';
+  String get myRideOfferToYourDrivers => 'اپنے ڈرائیوروں کو پیشکش کریں';
 
   @override
-  String get myRideDone => 'Done';
+  String get myRideDone => 'ہو گیا';
 
   @override
   String get myRidePickerIntro =>
-      'They see your request first. If none of them takes it, it opens to every driver nearby.';
+      'وہ آپ کی درخواست سب سے پہلے دیکھتے ہیں۔ اگر کوئی نہ لے تو یہ قریب کے تمام ڈرائیوروں کے لیے کھل جاتی ہے۔';
 
   @override
-  String get myRideSelectAll => 'Select all';
+  String get myRideSelectAll => 'سب منتخب کریں';
 
   @override
-  String get myRidePickADriver => 'Pick a driver';
+  String get myRidePickADriver => 'ڈرائیور منتخب کریں';
 
   @override
   String myRideFartherThanLimit(String limit) {
-    return 'Farther than your $limit limit';
+    return 'آپ کی $limit حد سے زیادہ دور';
   }
 
   @override
   String myRideToNamesFirst(String names) {
-    return 'To $names first · Change';
+    return 'پہلے $names کو · تبدیل کریں';
   }
 
   @override
   String get myRideOfferFavouritesFirst =>
-      'Offer it to your favourite drivers first';
+      'پہلے اپنے پسندیدہ ڈرائیوروں کو پیشکش کریں';
 
   @override
-  String get myRideNoLongerOpen => 'This request is no longer open.';
+  String get myRideNoLongerOpen => 'یہ درخواست اب کھلی نہیں ہے۔';
 
   @override
   String get myRideNotAvailableYet =>
-      'My Ride isn\'t available yet. Please check back later.';
+      'My Ride ابھی دستیاب نہیں ہے۔ براہ کرم بعد میں دیکھیں۔';
 
   @override
   String get myRideAllHaveIt =>
-      'All your available drivers already have this request.';
+      'آپ کے تمام دستیاب ڈرائیوروں کے پاس یہ درخواست پہلے سے موجود ہے۔';
 
   @override
-  String get myRideAddADriver => 'Add a driver';
+  String get myRideAddADriver => 'ڈرائیور شامل کریں';
 
   @override
-  String get myRideAdd => 'Add';
+  String get myRideAdd => 'شامل کریں';
 
   @override
   String get myRideCantOffer =>
-      'Those drivers can\'t be offered this ride right now.';
+      'ان ڈرائیوروں کو ابھی یہ رائیڈ پیش نہیں کی جا سکتی۔';
 
   @override
   String myRideOfferedToToo(String names) {
-    return 'Offered to $names too.';
+    return '$names کو بھی پیشکش کی گئی۔';
   }
 
   @override
-  String get myRideYourDriver => 'your driver';
+  String get myRideYourDriver => 'آپ کے ڈرائیور';
 
   @override
-  String get myRideNowOfferedAll => 'Now offered to all nearby drivers';
+  String get myRideNowOfferedAll => 'اب قریب کے تمام ڈرائیوروں کو پیشکش کی گئی';
 
   @override
   String myRideBookedDirectly(String name) {
-    return 'Booked directly with $name';
+    return 'براہ راست $name کے ساتھ بک کیا گیا';
   }
 
   @override
   String myRideOnlyNameGets(String name) {
-    return 'Only $name gets this request. If they can\'t take it, offer it to every driver nearby.';
+    return 'یہ درخواست صرف $name کو ملتی ہے۔ اگر وہ نہ لے سکیں تو قریب کے ہر ڈرائیور کو پیشکش کریں۔';
   }
 
   @override
-  String get myRideOfferAllNearby => 'Offer to all nearby';
+  String get myRideOfferAllNearby => 'قریب کے سب کو پیشکش کریں';
 
   @override
   String myRideOfferedToYourDrivers(String names) {
-    return 'Offered to your drivers: $names';
+    return 'آپ کے ڈرائیوروں کو پیشکش کی گئی: $names';
   }
 
   @override
   String myRideOpensIn(String seconds) {
-    return 'Opens to all nearby drivers in ${seconds}s';
+    return '$seconds سیکنڈ میں قریب کے تمام ڈرائیوروں کے لیے کھل جائے گی';
   }
 
   @override
-  String get myRideSettings => 'My Ride settings';
+  String get myRideSettings => 'My Ride سیٹنگز';
 
   @override
-  String get myRideAddDriver => 'Add driver';
+  String get myRideAddDriver => 'ڈرائیور شامل کریں';
 
   @override
-  String get myRideNotAvailableTitle => 'My Ride isn\'t available yet';
+  String get myRideNotAvailableTitle => 'My Ride ابھی دستیاب نہیں ہے';
 
   @override
   String get myRideComingSoon =>
-      'Favourite drivers are coming soon. Please check back later.';
+      'پسندیدہ ڈرائیور جلد آ رہے ہیں۔ براہ کرم بعد میں دیکھیں۔';
 
   @override
   String myRideRemoveName(String name) {
-    return 'Remove $name';
+    return '$name کو ہٹائیں';
   }
 
   @override
   String myRideRemoveNameQuestion(String name) {
-    return 'Remove $name?';
+    return '$name کو ہٹائیں؟';
   }
 
   @override
   String get myRideRemoveBody =>
-      'They won\'t get your My Ride requests any more. You can add them again with their code.';
+      'انہیں اب آپ کی My Ride درخواستیں نہیں ملیں گی۔ آپ ان کے کوڈ سے انہیں دوبارہ شامل کر سکتے ہیں۔';
 
   @override
-  String get myRideCancel => 'Cancel';
+  String get myRideCancel => 'منسوخ کریں';
 
   @override
-  String get myRideRemove => 'Remove';
+  String get myRideRemove => 'ہٹائیں';
 
   @override
   String myRideRemoved(String name) {
-    return '$name removed from My Ride.';
+    return '$name کو My Ride سے ہٹا دیا گیا۔';
   }
 
   @override
   String myRideCountOfMax(String count, String max) {
-    return '$count of $max favourite drivers';
+    return '$max میں سے $count پسندیدہ ڈرائیور';
   }
 
   @override
   String get myRideIntro =>
-      'Book with My Ride on and your request goes to these drivers first. If none of them takes it in time, it opens to every driver nearby.';
+      'My Ride آن کر کے بک کریں اور آپ کی درخواست سب سے پہلے ان ڈرائیوروں کو جائے گی۔ اگر ان میں سے کوئی وقت پر نہ لے تو یہ قریب کے ہر ڈرائیور کے لیے کھل جائے گی۔';
 
   @override
-  String get myRideKeepDrivers => 'Keep the drivers you like';
+  String get myRideKeepDrivers => 'اپنے پسندیدہ ڈرائیور رکھیں';
 
   @override
-  String get myRideStepAsk => 'Ask your driver for their My Ride code or QR.';
+  String get myRideStepAsk => 'اپنے ڈرائیور سے ان کا My Ride کوڈ یا QR مانگیں۔';
 
   @override
   String get myRideStepTap =>
-      'Tap Add driver and enter the code, or scan the QR.';
+      'ڈرائیور شامل کریں پر ٹیپ کریں اور کوڈ درج کریں، یا QR اسکین کریں۔';
 
   @override
   String get myRideStepBook =>
-      'When you book, turn on My Ride: your drivers see the request first, then it opens to everybody nearby.';
+      'بک کرتے وقت My Ride آن کریں: آپ کے ڈرائیور پہلے درخواست دیکھیں گے، پھر یہ قریب کے سب کے لیے کھل جائے گی۔';
 
   @override
-  String get myRideDriverAdded => 'Driver added to My Ride';
+  String get myRideDriverAdded => 'ڈرائیور My Ride میں شامل کر دیا گیا';
 
   @override
   String myRideNameAdded(String name) {
-    return '$name added to My Ride';
+    return '$name کو My Ride میں شامل کر دیا گیا';
   }
 
   @override
-  String get myRideAddAnother => 'Add another';
+  String get myRideAddAnother => 'ایک اور شامل کریں';
 
   @override
-  String get myRideCodeLabel => 'My Ride code';
+  String get myRideCodeLabel => 'My Ride کوڈ';
 
   @override
   String get myRideCodeHelp =>
-      'Ask your driver for their My Ride code: 8 letters and numbers.';
+      'اپنے ڈرائیور سے ان کا My Ride کوڈ مانگیں: 8 حروف اور نمبر۔';
 
   @override
-  String get myRideScanQr => 'Scan QR';
+  String get myRideScanQr => 'QR اسکین کریں';
 
   @override
   String get myRideCameraOff =>
-      'Camera access is off. Allow it in your settings to scan, or paste the code below.';
+      'کیمرا تک رسائی بند ہے۔ اسکین کرنے کے لیے سیٹنگز میں اجازت دیں، یا نیچے کوڈ پیسٹ کریں۔';
 
   @override
   String get myRideCameraUnavailable =>
-      'The camera is not available here. Paste the code below instead.';
+      'یہاں کیمرا دستیاب نہیں ہے۔ اس کے بجائے نیچے کوڈ پیسٹ کریں۔';
 
   @override
-  String get myRideNotGetCode => 'That isn\'t a GET.ride code.';
+  String get myRideNotGetCode => 'یہ GET.ride کوڈ نہیں ہے۔';
 
   @override
   String get myRideNotMyRideQr =>
-      'That isn\'t a My Ride QR. Ask your driver to show their My Ride code.';
+      'یہ My Ride QR نہیں ہے۔ اپنے ڈرائیور سے ان کا My Ride کوڈ دکھانے کو کہیں۔';
 
   @override
-  String get myRideNoFlashlightNow =>
-      'The flashlight isn\'t available right now.';
+  String get myRideNoFlashlightNow => 'فلیش لائٹ ابھی دستیاب نہیں ہے۔';
 
   @override
   String get myRideNoQrInImage =>
-      'No QR code found in that image. Try another, or paste the code below.';
+      'اس تصویر میں کوئی QR کوڈ نہیں ملا۔ کوئی اور آزمائیں، یا نیچے کوڈ پیسٹ کریں۔';
 
   @override
-  String get myRideScanGetCode => 'Scan a GET code';
+  String get myRideScanGetCode => 'GET کوڈ اسکین کریں';
 
   @override
-  String get myRideScanMyRideQr => 'Scan My Ride QR';
+  String get myRideScanMyRideQr => 'My Ride QR اسکین کریں';
 
   @override
-  String get myRideNoFlashlight => 'No flashlight on this device';
+  String get myRideNoFlashlight => 'اس ڈیوائس میں فلیش لائٹ نہیں ہے';
 
   @override
-  String get myRideFlashlightOff => 'Turn flashlight off';
+  String get myRideFlashlightOff => 'فلیش لائٹ بند کریں';
 
   @override
-  String get myRideFlashlightOn => 'Turn flashlight on';
+  String get myRideFlashlightOn => 'فلیش لائٹ آن کریں';
 
   @override
   String get myRidePointUniversal =>
-      'Point the camera at a GET.ride QR code: a GET.me, GET.now or referral code, a My Ride code or a wallet code.';
+      'کیمرے کو GET.ride QR کوڈ کی طرف کریں: GET.me، GET.now یا ریفرل کوڈ، My Ride کوڈ یا والیٹ کوڈ۔';
 
   @override
   String get myRidePointDriver =>
-      'Point the camera at your driver\'s My Ride QR.';
+      'کیمرے کو اپنے ڈرائیور کے My Ride QR کی طرف کریں۔';
 
   @override
-  String get myRidePhotoLibrary => 'Photo library';
+  String get myRidePhotoLibrary => 'فوٹو لائبریری';
 
   @override
-  String get myRideFiles => 'Files';
+  String get myRideFiles => 'فائلیں';
 
   @override
-  String get myRideOrPasteCode => 'Or paste the code';
+  String get myRideOrPasteCode => 'یا کوڈ پیسٹ کریں';
 
   @override
-  String get myRidePaste => 'Paste';
+  String get myRidePaste => 'پیسٹ کریں';
 
   @override
-  String get myRideContinue => 'Continue';
+  String get myRideContinue => 'جاری رکھیں';
 
   @override
-  String get myRideDefaultOn => 'Turn on My Ride by default when booking';
+  String get myRideDefaultOn => 'بک کرتے وقت My Ride بطور ڈیفالٹ آن کریں';
 
   @override
   String get myRideDefaultOnHelp =>
-      'Bookings start with your available drivers picked.';
+      'بکنگ آپ کے دستیاب ڈرائیوروں کو منتخب کر کے شروع ہوتی ہے۔';
 
   @override
-  String get myRideMaxDistance => 'Maximum distance';
+  String get myRideMaxDistance => 'زیادہ سے زیادہ فاصلہ';
 
   @override
   String get myRideMaxDistanceHelp =>
-      'Only drivers this close to your pickup get your request first. Drivers whose location is unknown still get it.';
+      'صرف آپ کے پک اپ کے اتنے قریب کے ڈرائیوروں کو آپ کی درخواست سب سے پہلے ملتی ہے۔ جن ڈرائیوروں کا مقام معلوم نہیں، انہیں بھی ملتی ہے۔';
 
   @override
-  String get myRideNoLimit => 'No limit';
+  String get myRideNoLimit => 'کوئی حد نہیں';
 
   @override
   String myRideKm(String km) {
-    return '$km km';
+    return '$km کلومیٹر';
   }
 
   @override
-  String get familyInviteWithPhone => 'Invite with a phone number';
+  String get familyInviteWithPhone => 'فون نمبر سے مدعو کریں';
 
   @override
   String get familyInviteWithPhoneSub =>
-      'They read what joining means and tap Join. Nothing is shared before.';
+      'وہ پڑھتے ہیں کہ شامل ہونے کا کیا مطلب ہے اور فیملی میں شامل ہوں پر ٹیپ کرتے ہیں۔ اس سے پہلے کچھ بھی شیئر نہیں ہوتا۔';
 
   @override
-  String get familyAddChildNoPhone => 'Add a child without a phone';
+  String get familyAddChildNoPhone => 'بغیر فون والا بچہ شامل کریں';
 
   @override
   String get familyAddChildNoPhoneSub =>
-      'A profile under you. You book their rides; the driver checks a pickup code.';
+      'آپ کے تحت ایک پروفائل۔ آپ ان کی رائیڈز بک کرتے ہیں؛ ڈرائیور پک اپ کوڈ چیک کرتا ہے۔';
 
   @override
-  String get familyAskMoreTitle => 'Ask for more members';
+  String get familyAskMoreTitle => 'مزید اراکین کی درخواست کریں';
 
   @override
   String familyAskCount(String count, String cap) {
-    return 'Your family has $count of $cap. An admin decides.';
+    return 'آپ کی فیملی میں $cap میں سے $count ہیں۔ فیصلہ ایڈمن کرتا ہے۔';
   }
 
   @override
-  String get familyAskMembers => 'Members';
+  String get familyAskMembers => 'اراکین';
 
   @override
-  String get familyFewer => 'Fewer';
+  String get familyFewer => 'کم';
 
   @override
-  String get familyMore => 'More';
+  String get familyMore => 'زیادہ';
 
   @override
-  String get familyAskWhy => 'Why (optional)';
+  String get familyAskWhy => 'کیوں (اختیاری)';
 
   @override
-  String get familyCancel => 'Cancel';
+  String get familyCancel => 'منسوخ کریں';
 
   @override
-  String get familySend => 'Send';
+  String get familySend => 'بھیجیں';
 
   @override
   String get familyAskSent =>
-      'Request sent. You get a message when an admin decides.';
+      'درخواست بھیج دی گئی۔ ایڈمن کے فیصلے پر آپ کو پیغام ملے گا۔';
 
   @override
-  String get familyServicesTitle => 'Services they can use';
+  String get familyServicesTitle => 'وہ کون سی سروسز استعمال کر سکتے ہیں';
 
   @override
-  String get familyServicesAll => 'All the family covers';
+  String get familyServicesAll => 'فیملی کی کور کردہ تمام';
 
   @override
-  String get familyLocationTitle => 'Their location you can see';
+  String get familyLocationTitle => 'ان کا مقام جو آپ دیکھ سکتے ہیں';
 
   @override
-  String get familyLocationAlways => 'Always, if allowed';
+  String get familyLocationAlways => 'ہمیشہ، اگر اجازت ہو';
 
   @override
   String get familyLocationNote =>
-      'They are told before joining and see \"Shared with family\" whenever it is on. More than they agreed to waits for them to accept.';
+      'شامل ہونے سے پہلے انہیں بتایا جاتا ہے اور جب بھی یہ آن ہو، انہیں \"فیملی کے ساتھ شیئر\" نظر آتا ہے۔ ان کی رضامندی سے زیادہ کچھ بھی ان کی منظوری کا انتظار کرتا ہے۔';
 
   @override
-  String get familyMonthlyLimit => 'Monthly limit';
+  String get familyMonthlyLimit => 'ماہانہ حد';
 
   @override
   String familyMonthlyHelper(String amount) {
-    return 'Empty: up to $amount, the most your area allows';
+    return 'خالی: $amount تک، آپ کے علاقے میں زیادہ سے زیادہ';
   }
 
   @override
-  String get familyPerTripLimit => 'Per-trip limit';
+  String get familyPerTripLimit => 'فی ٹرپ حد';
 
   @override
-  String get familyPerTripNone => 'None';
+  String get familyPerTripNone => 'کوئی نہیں';
 
   @override
-  String get familyEnterAmount => 'Enter an amount.';
+  String get familyEnterAmount => 'رقم درج کریں۔';
 
   @override
   String familyUpToAMonth(String amount) {
-    return 'Up to $amount a month.';
+    return '$amount ماہانہ تک۔';
   }
 
   @override
-  String get familyEnterName => 'Enter their name.';
+  String get familyEnterName => 'ان کا نام درج کریں۔';
 
   @override
-  String get familyEnterPhone => 'Enter their phone number.';
+  String get familyEnterPhone => 'ان کا فون نمبر درج کریں۔';
 
   @override
   String familySavedNotice(String name) {
-    return 'Saved. $name gets a notice of the change.';
+    return 'محفوظ ہو گیا۔ $name کو تبدیلی کی اطلاع ملے گی۔';
   }
 
   @override
   String get familyInvited =>
-      'Invited. They see the invite when they open GET.ride with that number.';
+      'مدعو کر دیا گیا۔ اس نمبر سے GET.ride کھولنے پر انہیں دعوت نظر آئے گی۔';
 
   @override
-  String get familyInviteTitle => 'Invite a family member';
+  String get familyInviteTitle => 'فیملی ممبر کو مدعو کریں';
 
   @override
-  String get familyName => 'Name';
+  String get familyName => 'نام';
 
   @override
-  String get familyPhone => 'Phone number';
+  String get familyPhone => 'فون نمبر';
 
   @override
-  String get familyRelationOptional => 'Relation (optional)';
+  String get familyRelationOptional => 'رشتہ (اختیاری)';
 
   @override
-  String get familyRelationHintAdult => 'Daughter, husband, mother';
+  String get familyRelationHintAdult => 'بیٹی، شوہر، ماں';
 
   @override
-  String get familyRelationHintChild => 'Son, daughter';
+  String get familyRelationHintChild => 'بیٹا، بیٹی';
 
   @override
-  String get familySave => 'Save';
+  String get familySave => 'محفوظ کریں';
 
   @override
-  String get familySendInvite => 'Send invite';
+  String get familySendInvite => 'دعوت بھیجیں';
 
   @override
-  String get familyEnterChildName => 'Enter the child\'s name.';
+  String get familyEnterChildName => 'بچے کا نام درج کریں۔';
 
   @override
-  String get familyEnterBirth => 'Enter the date of birth.';
+  String get familyEnterBirth => 'تاریخ پیدائش درج کریں۔';
 
   @override
-  String get familySaved => 'Saved.';
+  String get familySaved => 'محفوظ ہو گیا۔';
 
   @override
   String get familyChildAdded =>
-      'Added. Book their rides from any booking screen.';
+      'شامل کر دیا گیا۔ کسی بھی بکنگ اسکرین سے ان کی رائیڈز بک کریں۔';
 
   @override
-  String get familyAddChildTitle => 'Add a child';
+  String get familyAddChildTitle => 'بچہ شامل کریں';
 
   @override
   String familyChildUnder(String age) {
-    return 'Children under $age ride with an adult. ';
+    return '$age سال سے کم عمر بچے کسی بالغ کے ساتھ سفر کرتے ہیں۔ ';
   }
 
   @override
   String get familyChildWomenDrivers =>
-      'Women drivers take children\'s rides. ';
+      'بچوں کی رائیڈز خواتین ڈرائیور لیتی ہیں۔ ';
 
   @override
   String get familyChildCodeNote =>
-      'The driver checks a new 4-digit code at every pickup.';
+      'ہر پک اپ پر ڈرائیور ایک نیا 4 ہندسوں کا کوڈ چیک کرتا ہے۔';
 
   @override
-  String get familyDateOfBirth => 'Date of birth';
+  String get familyDateOfBirth => 'تاریخ پیدائش';
 
   @override
   String familyChildAgeLine(String age, String date) {
-    return 'Age $age · born $date';
+    return 'عمر $age · پیدائش $date';
   }
 
   @override
-  String get familyPhotoHelps => 'A photo helps the driver know them';
+  String get familyPhotoHelps =>
+      'تصویر سے ڈرائیور کو انہیں پہچاننے میں مدد ملتی ہے';
 
   @override
-  String get familyUploading => 'Uploading';
+  String get familyUploading => 'اپ لوڈ ہو رہا ہے';
 
   @override
-  String get familyAddPhoto => 'Add photo';
+  String get familyAddPhoto => 'تصویر شامل کریں';
 
   @override
-  String get familyChangePhoto => 'Change photo';
+  String get familyChangePhoto => 'تصویر تبدیل کریں';
 
   @override
-  String get familyAddChild => 'Add child';
+  String get familyAddChild => 'بچہ شامل کریں';
 
   @override
-  String get familyCancelInviteQ => 'Cancel the invite?';
+  String get familyCancelInviteQ => 'دعوت منسوخ کریں؟';
 
   @override
   String familyRemoveQ(String name) {
-    return 'Remove $name?';
+    return '$name کو ہٹائیں؟';
   }
 
   @override
-  String get familyInviteStops => 'The invite stops working.';
+  String get familyInviteStops => 'دعوت کام کرنا بند کر دے گی۔';
 
   @override
   String get familyRemoveBody =>
-      'Nothing is shared any more and the family stops paying for them, at once.';
+      'فوراً ہی کچھ بھی شیئر نہیں ہوگا اور فیملی ان کے لیے ادائیگی بند کر دے گی۔';
 
   @override
-  String get familyKeep => 'Keep';
+  String get familyKeep => 'رکھیں';
 
   @override
-  String get familyCancelInvite => 'Cancel invite';
+  String get familyCancelInvite => 'دعوت منسوخ کریں';
 
   @override
-  String get familyRemove => 'Remove';
+  String get familyRemove => 'ہٹائیں';
 
   @override
-  String get familyTitle => 'Family';
+  String get familyTitle => 'فیملی';
 
   @override
-  String get familyNotAvailable => 'Family isn\'t available in your area yet';
+  String get familyNotAvailable => 'فیملی ابھی آپ کے علاقے میں دستیاب نہیں ہے';
 
   @override
-  String get familyRideAsFamily => 'Ride as a family';
+  String get familyRideAsFamily => 'فیملی کے طور پر سفر کریں';
 
   @override
   String familyIntro(String max) {
-    return 'Invite up to $max people with their phone number, or add a child without a phone. They pay with your GET.wallet within the limits you set. Nobody is ever watched without knowing: members see what is shared and who can see them, and can leave at any time.';
+    return '$max افراد تک کو ان کے فون نمبر سے مدعو کریں، یا بغیر فون والا بچہ شامل کریں۔ وہ آپ کی مقرر کردہ حدود کے اندر آپ کے GET.wallet سے ادائیگی کرتے ہیں۔ کسی پر بھی اس کے علم کے بغیر کبھی نظر نہیں رکھی جاتی: اراکین دیکھتے ہیں کہ کیا شیئر ہے اور کون انہیں دیکھ سکتا ہے، اور کسی بھی وقت چھوڑ سکتے ہیں۔';
   }
 
   @override
-  String get familyAddMember => 'Add a member';
+  String get familyAddMember => 'ممبر شامل کریں';
 
   @override
   String familySummary(String count, String cap, String spent) {
-    return '$count of $cap members · spent this month $spent';
+    return '$cap میں سے $count اراکین · اس مہینے خرچ $spent';
   }
 
   @override
@@ -2357,163 +2358,163 @@ class AppLocalizationsUr extends AppLocalizations {
     String spent,
     String limits,
   ) {
-    return '$count of $cap members · spent this month $spent of $limits';
+    return '$cap میں سے $count اراکین · اس مہینے $limits میں سے $spent خرچ';
   }
 
   @override
-  String get familySharedWithYouNow => 'Shared with you now';
+  String get familySharedWithYouNow => 'ابھی آپ کے ساتھ شیئر';
 
   @override
   String familyCapPending(String count) {
-    return 'You asked for $count members. An admin decides.';
+    return 'آپ نے $count اراکین کی درخواست کی ہے۔ فیصلہ ایڈمن کرتا ہے۔';
   }
 
   @override
-  String get familyAskMoreButton => 'Ask for more members';
+  String get familyAskMoreButton => 'مزید اراکین کی درخواست کریں';
 
   @override
-  String get familyPillLive => 'Live';
+  String get familyPillLive => 'لائیو';
 
   @override
-  String get familyPillChild => 'Child';
+  String get familyPillChild => 'بچہ';
 
   @override
-  String get familyPillInvited => 'Invited';
+  String get familyPillInvited => 'مدعو';
 
   @override
-  String get familyPillMember => 'Member';
+  String get familyPillMember => 'ممبر';
 
   @override
-  String get familyNoPhone => '· no phone';
+  String get familyNoPhone => '· فون نہیں';
 
   @override
-  String get familyServicesNoneInArea => 'None in your area yet';
+  String get familyServicesNoneInArea => 'ابھی آپ کے علاقے میں کوئی نہیں';
 
   @override
-  String get familyServicesNone => 'None';
+  String get familyServicesNone => 'کوئی نہیں';
 
   @override
-  String get familyRowPaysWith => 'Pays with';
+  String get familyRowPaysWith => 'ادائیگی کا ذریعہ';
 
   @override
-  String get familyRowWalletOnly => 'My GET.wallet only';
+  String get familyRowWalletOnly => 'صرف میرا GET.wallet';
 
   @override
-  String get familyRowServices => 'Services';
+  String get familyRowServices => 'سروسز';
 
   @override
-  String get familyPickupCode => 'Pickup code';
+  String get familyPickupCode => 'پک اپ کوڈ';
 
   @override
-  String get familyRowNewDigits => 'New 4 digits every ride';
+  String get familyRowNewDigits => 'ہر رائیڈ پر نئے 4 ہندسے';
 
   @override
-  String get familyRowDriver => 'Driver';
+  String get familyRowDriver => 'ڈرائیور';
 
   @override
-  String get familyRowWomenDrivers => 'Women drivers (admin rule)';
+  String get familyRowWomenDrivers => 'خواتین ڈرائیور (ایڈمن کا اصول)';
 
   @override
-  String get familyRowRidesAlone => 'Rides alone';
+  String get familyRowRidesAlone => 'اکیلے سفر';
 
   @override
   String familyRowAloneFrom(String age) {
-    return 'From $age; younger with an adult';
+    return '$age سال سے؛ اس سے چھوٹے بالغ کے ساتھ';
   }
 
   @override
-  String get familyRowWillPay => 'Will pay with my GET.wallet';
+  String get familyRowWillPay => 'میرے GET.wallet سے ادائیگی کریں گے';
 
   @override
-  String get familyRowPays => 'Pays with my GET.wallet';
+  String get familyRowPays => 'میرے GET.wallet سے ادائیگی کرتے ہیں';
 
   @override
   String familyLimitUpTo(String amount) {
-    return 'Up to $amount a month';
+    return '$amount ماہانہ تک';
   }
 
   @override
   String familyLimitUpToLeft(String amount, String left) {
-    return 'Up to $amount a month · $left left';
+    return '$amount ماہانہ تک · $left باقی';
   }
 
   @override
   String familyLimitMonth(String amount) {
-    return '$amount a month';
+    return '$amount ماہانہ';
   }
 
   @override
   String familyLimitMonthLeft(String amount, String left) {
-    return '$amount a month · $left left';
+    return '$amount ماہانہ · $left باقی';
   }
 
   @override
-  String get familyRowPerTrip => 'Per trip';
+  String get familyRowPerTrip => 'فی ٹرپ';
 
   @override
   String familyUpTo(String amount) {
-    return 'Up to $amount';
+    return '$amount تک';
   }
 
   @override
   String familyRowServicesOf(String name) {
-    return 'Services $name can use';
+    return '$name کون سی سروسز استعمال کر سکتے ہیں';
   }
 
   @override
-  String get familyRowLocation => 'Location I can see';
+  String get familyRowLocation => 'مقام جو میں دیکھ سکتا ہوں';
 
   @override
-  String get familyLocationNever => 'Never';
+  String get familyLocationNever => 'کبھی نہیں';
 
   @override
-  String get familyLocationOnceJoined => 'Only once they join';
+  String get familyLocationOnceJoined => 'صرف شامل ہونے کے بعد';
 
   @override
   String familyLocationAsked(String rule) {
-    return ' (asked: $rule)';
+    return ' (درخواست کی گئی: $rule)';
   }
 
   @override
   String familyRowWhoCanSee(String name) {
-    return 'Who can see $name';
+    return '$name کو کون دیکھ سکتا ہے';
   }
 
   @override
-  String get familyRowMe => 'Me (they see this list)';
+  String get familyRowMe => 'میں (وہ یہ فہرست دیکھتے ہیں)';
 
   @override
   String familyNoteChild(String age) {
-    return 'Rides alone from $age (admin rule); younger rides with an adult.';
+    return '$age سال سے اکیلے سفر (ایڈمن کا اصول)؛ اس سے چھوٹے بالغ کے ساتھ۔';
   }
 
   @override
   String familyNoteInvited(String name) {
-    return '$name reads all of this before accepting.';
+    return '$name قبول کرنے سے پہلے یہ سب پڑھتے ہیں۔';
   }
 
   @override
   String familyNoteMember(String name) {
-    return '$name saw these rules when joining and gets a notice when they change. They can leave any time.';
+    return '$name نے شامل ہوتے وقت یہ اصول دیکھے تھے اور ان میں تبدیلی پر انہیں اطلاع ملتی ہے۔ وہ کسی بھی وقت چھوڑ سکتے ہیں۔';
   }
 
   @override
-  String get familyChange => 'Change';
+  String get familyChange => 'تبدیل کریں';
 
   @override
-  String get familyYourHost => 'Your host';
+  String get familyYourHost => 'آپ کے ہوسٹ';
 
   @override
   String familyYoureIn(String host) {
-    return 'You\'re in $host family';
+    return 'آپ $host فیملی میں ہیں';
   }
 
   @override
-  String get familyWhatCovers => 'What the family covers';
+  String get familyWhatCovers => 'فیملی کیا کور کرتی ہے';
 
   @override
   String familyCoversLine(String payer, String left, String limit) {
-    return '$payer: $left left of $limit this month.';
+    return '$payer: اس مہینے $limit میں سے $left باقی۔';
   }
 
   @override
@@ -2523,186 +2524,186 @@ class AppLocalizationsUr extends AppLocalizations {
     String limit,
     String perTrip,
   ) {
-    return '$payer: $left left of $limit this month, up to $perTrip a trip.';
+    return '$payer: اس مہینے $limit میں سے $left باقی، فی ٹرپ $perTrip تک۔';
   }
 
   @override
   String familyServicesLine(String services) {
-    return 'Services: $services.';
+    return 'سروسز: $services۔';
   }
 
   @override
   String familyCoversFees(String name) {
-    return 'Tips, waiting, luggage, add-ons, cancel fees and owed fees on a family trip go to $name too, inside your limit.';
+    return 'فیملی ٹرپ پر ٹپ، انتظار، سامان، ایڈ آنز، منسوخی فیس اور واجب الادا فیس بھی آپ کی حد کے اندر $name کو جاتی ہیں۔';
   }
 
   @override
-  String get familyWhoCanSeeYou => 'Who can see you';
+  String get familyWhoCanSeeYou => 'آپ کو کون دیکھ سکتا ہے';
 
   @override
   String familyWhoNever(String name) {
-    return '$name (family host): not your location. $name sees the trips the family pays for.';
+    return '$name (فیملی ہوسٹ): آپ کا مقام نہیں۔ $name وہ ٹرپس دیکھتے ہیں جن کی ادائیگی فیملی کرتی ہے۔';
   }
 
   @override
   String familyWhoRide(String name) {
-    return '$name (family host): your location while you are on a ride the family covers.';
+    return '$name (فیملی ہوسٹ): فیملی کی کور کردہ رائیڈ کے دوران آپ کا مقام۔';
   }
 
   @override
   String familyWhoAlways(String name) {
-    return '$name (family host): your location, while Share with family is on.';
+    return '$name (فیملی ہوسٹ): آپ کا مقام، جب تک فیملی کے ساتھ شیئر کریں آن ہے۔';
   }
 
   @override
   String get familySafetyTeam =>
-      'GET.ride safety team: only when they open it for a report or SOS; every look is logged.';
+      'GET.ride سیفٹی ٹیم: صرف جب وہ کسی رپورٹ یا SOS کے لیے اسے کھولیں؛ ہر بار دیکھنا ریکارڈ ہوتا ہے۔';
 
   @override
-  String get familyShareWithFamily => 'Share with family';
+  String get familyShareWithFamily => 'فیملی کے ساتھ شیئر کریں';
 
   @override
   String familyShareSub(String name) {
-    return 'Let $name see where you are, also when you are not on a ride.';
+    return '$name کو دیکھنے دیں کہ آپ کہاں ہیں، اس وقت بھی جب آپ رائیڈ پر نہ ہوں۔';
   }
 
   @override
   String familyAsksMore(String name) {
-    return '$name asks to see more';
+    return '$name مزید دیکھنے کی اجازت مانگ رہے ہیں';
   }
 
   @override
-  String get familyKeepAsIs => 'Keep as it is';
+  String get familyKeepAsIs => 'جیسا ہے ویسا رکھیں';
 
   @override
-  String get familyAccept => 'Accept';
+  String get familyAccept => 'قبول کریں';
 
   @override
-  String get familyLeaveQ => 'Leave the family?';
+  String get familyLeaveQ => 'فیملی چھوڑیں؟';
 
   @override
   String familyLeaveBody(String name) {
-    return 'Sharing stops at once and $name no longer pays for your trips.';
+    return 'شیئرنگ فوراً بند ہو جائے گی اور $name آپ کے ٹرپس کی ادائیگی نہیں کریں گے۔';
   }
 
   @override
-  String get familyStay => 'Stay';
+  String get familyStay => 'رہیں';
 
   @override
-  String get familyLeave => 'Leave';
+  String get familyLeave => 'چھوڑیں';
 
   @override
-  String get familyLeft => 'You left the family. Nothing is shared any more.';
+  String get familyLeft => 'آپ نے فیملی چھوڑ دی۔ اب کچھ بھی شیئر نہیں ہوتا۔';
 
   @override
-  String get familyLeaveFamily => 'Leave family';
+  String get familyLeaveFamily => 'فیملی چھوڑیں';
 
   @override
-  String get familyAdminLooks => 'Admin looks at my family';
+  String get familyAdminLooks => 'میری فیملی پر ایڈمن کی نظر';
 
   @override
   String get familyAdminLooksNote =>
-      'An admin opens a family only with a reason. Every look is logged here.';
+      'ایڈمن کسی فیملی کو صرف کسی وجہ سے کھولتا ہے۔ ہر بار دیکھنا یہاں ریکارڈ ہوتا ہے۔';
 
   @override
-  String get familyNoLooks => 'No looks so far.';
+  String get familyNoLooks => 'اب تک کسی نے نہیں دیکھا۔';
 
   @override
-  String get familyGetRideAdmin => 'GET.ride admin';
+  String get familyGetRideAdmin => 'GET.ride ایڈمن';
 
   @override
   String familyAddedYou(String name) {
-    return '$name added you to their family';
+    return '$name نے آپ کو اپنی فیملی میں شامل کیا';
   }
 
   @override
   String get familyReadWhatJoining =>
-      'Read what joining means. Nothing is shared until you tap Join.';
+      'پڑھیں کہ شامل ہونے کا کیا مطلب ہے۔ فیملی میں شامل ہوں پر ٹیپ کرنے تک کچھ بھی شیئر نہیں ہوتا۔';
 
   @override
   String familyJoined(String host) {
-    return 'You joined $host family. You can leave at any time.';
+    return 'آپ $host فیملی میں شامل ہو گئے۔ آپ کسی بھی وقت چھوڑ سکتے ہیں۔';
   }
 
   @override
-  String get familyInviteAppBar => 'Family invite';
+  String get familyInviteAppBar => 'فیملی دعوت';
 
   @override
-  String get familyNotNow => 'Not now';
+  String get familyNotNow => 'ابھی نہیں';
 
   @override
-  String get familyJoinFamily => 'Join family';
+  String get familyJoinFamily => 'فیملی میں شامل ہوں';
 
   @override
-  String get familySharedWithFamily => 'Shared with family';
+  String get familySharedWithFamily => 'فیملی کے ساتھ شیئر';
 
   @override
-  String get familyWhoCanSeeRide => 'Who can see this ride';
+  String get familyWhoCanSeeRide => 'یہ رائیڈ کون دیکھ سکتا ہے';
 
   @override
-  String get familyStopSharing => 'Stop sharing this trip';
+  String get familyStopSharing => 'اس ٹرپ کی شیئرنگ بند کریں';
 
   @override
   String familyPaidWith(String payer) {
-    return 'Paid with $payer';
+    return '$payer سے ادا کیا گیا';
   }
 
   @override
   String familyPaidWithLeft(String payer, String left) {
-    return 'Paid with $payer ($left left this month)';
+    return '$payer سے ادا کیا گیا (اس مہینے $left باقی)';
   }
 
   @override
-  String get familyYourChild => 'Your child';
+  String get familyYourChild => 'آپ کا بچہ';
 
   @override
   String familyChildsCode(String name) {
-    return '$name\'s pickup code';
+    return '$name کا پک اپ کوڈ';
   }
 
   @override
   String get familyCodeChecked =>
-      'Code checked. You get a message at pickup and drop-off.';
+      'کوڈ چیک ہو گیا۔ پک اپ اور ڈراپ آف پر آپ کو پیغام ملے گا۔';
 
   @override
   String get familyCodeLocked =>
-      'The code was wrong too many times. Call the driver, then give a new code.';
+      'کوڈ کئی بار غلط ڈالا گیا۔ ڈرائیور کو کال کریں، پھر نیا کوڈ دیں۔';
 
   @override
   String get familyCodeNeeded =>
-      'The ride can\'t start without the code. You get a message at pickup and drop-off.';
+      'کوڈ کے بغیر رائیڈ شروع نہیں ہو سکتی۔ پک اپ اور ڈراپ آف پر آپ کو پیغام ملے گا۔';
 
   @override
-  String get familyNewCode => 'New code';
+  String get familyNewCode => 'نیا کوڈ';
 
   @override
-  String get familyEnter4Digits => 'Enter the 4 digits.';
+  String get familyEnter4Digits => '4 ہندسے درج کریں۔';
 
   @override
   String get familyCodeCorrect =>
-      'Code correct. The parent is following this ride.';
+      'کوڈ درست ہے۔ والدین اس رائیڈ کو فالو کر رہے ہیں۔';
 
   @override
   String get familyWrongCodeLocked =>
-      'Wrong code too many times: the parent gets a call and the ride waits.';
+      'کئی بار غلط کوڈ: والدین کو کال جاتی ہے اور رائیڈ رکی رہتی ہے۔';
 
   @override
   String familyWrongCodeTry(String count) {
-    return 'Wrong code. $count try left.';
+    return 'غلط کوڈ۔ $count کوشش باقی۔';
   }
 
   @override
   String familyWrongCodeTries(String count) {
-    return 'Wrong code. $count tries left.';
+    return 'غلط کوڈ۔ $count کوششیں باقی۔';
   }
 
   @override
-  String get familyChildPassenger => 'Child passenger';
+  String get familyChildPassenger => 'بچہ مسافر';
 
   @override
   String get familyWrongCodeLockedWait =>
-      'Wrong code too many times: the parent gets a call and the ride waits for a new code.';
+      'کئی بار غلط کوڈ: والدین کو کال جاتی ہے اور رائیڈ نئے کوڈ کا انتظار کرتی ہے۔';
 
   @override
-  String get familyCheckCode => 'Check code';
+  String get familyCheckCode => 'کوڈ چیک کریں';
 }

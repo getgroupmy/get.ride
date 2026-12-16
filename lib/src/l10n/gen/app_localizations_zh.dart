@@ -49,981 +49,942 @@ class AppLocalizationsZh extends AppLocalizations {
   String get backend => '服务器';
 
   @override
-  String get courierCodeConfirmed =>
-      'The courier confirmed the code. Delivered.';
+  String get courierCodeConfirmed => '快递员已确认验证码。已送达。';
 
   @override
-  String get courierConfirmationCode => 'Confirmation code';
+  String get courierConfirmationCode => '确认码';
 
   @override
-  String get courierFewer => 'Fewer';
+  String get courierFewer => '减少';
 
   @override
-  String get courierMore => 'More';
+  String get courierMore => '增加';
 
   @override
-  String get courierAddonRoundTrip => 'Round trip';
+  String get courierAddonRoundTrip => '往返';
 
   @override
-  String get courierAddonStairsPickup => 'Stairs at pickup';
+  String get courierAddonStairsPickup => '取件处需走楼梯';
 
   @override
   String courierAddonFloorsPrice(String price) {
-    return 'Floors without a lift, $price a floor';
+    return '无电梯楼层，每层 $price';
   }
 
   @override
-  String get courierAddonFewerFloors => 'Fewer floors';
+  String get courierAddonFewerFloors => '减少楼层';
 
   @override
-  String get courierAddonMoreFloors => 'More floors';
+  String get courierAddonMoreFloors => '增加楼层';
 
   @override
-  String get courierAddonStairsDrop => 'Stairs at drop-off';
+  String get courierAddonStairsDrop => '送达处需走楼梯';
 
   @override
-  String get courierAddonFloorsNoLift => 'Floors without a lift';
+  String get courierAddonFloorsNoLift => '无电梯楼层';
 
   @override
   String courierAddonHelperFrom(String floors) {
-    return 'From $floors floors at either end, add a helper.';
+    return '任一端达 $floors 层起，请加一名帮手。';
   }
 
   @override
-  String get courierAddonColdTruck => 'Cold truck';
+  String get courierAddonColdTruck => '冷藏车';
 
   @override
-  String get courierAddonOr => ' or ';
+  String get courierAddonOr => ' 或 ';
 
   @override
   String courierAddonColdNote(String levels) {
-    return '$levels; only refrigerated vehicles see it';
+    return '$levels；只有冷藏车辆可见';
   }
 
   @override
-  String get courierAddonParcelCover => 'Parcel cover';
+  String get courierAddonParcelCover => '包裹保障';
 
   @override
-  String get courierAddonDeclaredValue => 'Declared value';
+  String get courierAddonDeclaredValue => '申报价值';
 
   @override
-  String get courierAddonLower => 'Lower';
+  String get courierAddonLower => '降低';
 
   @override
-  String get courierAddonRaise => 'Raise';
+  String get courierAddonRaise => '提高';
 
   @override
   String courierAddonNotCovered(String items, String days) {
-    return 'Not covered: $items. Claims within $days days.';
+    return '不保障：$items。须在 $days 天内索赔。';
   }
 
   @override
-  String get courierAddonCod => 'Cash on delivery for the item';
+  String get courierAddonCod => '物品货到付款';
 
   @override
-  String get courierAddonCollect => 'Collect from recipient';
+  String get courierAddonCollect => '向收件人收款';
 
   @override
-  String get courierYouPay => 'You pay';
+  String get courierYouPay => '您需支付';
 
   @override
   String courierClaimStatus(String amount, String status) {
-    return 'Parcel cover claim for $amount: $status';
+    return '包裹保障索赔 $amount：$status';
   }
 
   @override
   String courierClaimPaid(String amount) {
-    return ', $amount paid to your GET.wallet';
+    return '，$amount 已付至您的 GET.wallet';
   }
 
   @override
-  String get courierClaimReport => 'Report a problem with the parcel';
+  String get courierClaimReport => '报告包裹问题';
 
   @override
-  String get courierClaimSent =>
-      'Claim sent. We will let you know the decision.';
+  String get courierClaimSent => '索赔已提交。我们会通知您结果。';
 
   @override
   String courierClaimCoveredUpTo(String amount) {
-    return 'Your parcel was covered up to $amount. The photos at pickup and hand-over are kept with the trip.';
+    return '您的包裹保障额最高 $amount。取件和交付时的照片会随行程保存。';
   }
 
   @override
-  String get courierClaimAmount => 'Amount to claim';
+  String get courierClaimAmount => '索赔金额';
 
   @override
   String courierClaimUpTo(String amount) {
-    return 'Up to $amount';
+    return '最高 $amount';
   }
 
   @override
-  String get courierClaimWhatHappened => 'What happened';
+  String get courierClaimWhatHappened => '发生了什么';
 
   @override
-  String get courierClaimSending => 'Sending...';
+  String get courierClaimSending => '提交中...';
 
   @override
-  String get courierClaimSend => 'Send the claim';
+  String get courierClaimSend => '提交索赔';
 
   @override
-  String get courierWhereToPickUp => 'Where to pick up';
+  String get courierWhereToPickUp => '取件地点';
 
   @override
-  String get courierWhereToDeliver => 'Where to deliver';
+  String get courierWhereToDeliver => '送达地点';
 
   @override
-  String get courierRecipientCallNote =>
-      'The courier calls this number at drop-off.';
+  String get courierRecipientCallNote => '快递员送达时会拨打此号码。';
 
   @override
-  String get courierRecipientSendNote =>
-      'We\'ll send them the tracking link and the confirmation code when the courier picks up.';
+  String get courierRecipientSendNote => '快递员取件后，我们会把追踪链接和确认码发给对方。';
 
   @override
-  String get courierOfferYourPrice => 'Offer your price';
+  String get courierOfferYourPrice => '出您的价';
 
   @override
   String courierOfferYourPriceFrom(String amount) {
-    return 'Offer your price, from $amount';
+    return '出您的价，$amount 起';
   }
 
   @override
-  String get courierValueOfItems => 'Value of your items';
+  String get courierValueOfItems => '物品价值';
 
   @override
   String courierDeclaredHint(String amount) {
-    return 'Up to $amount. Items worth more need another way to send.';
+    return '最高 $amount。价值更高的物品需用其他方式寄送。';
   }
 
   @override
-  String get courierDeviceBlocked =>
-      'This device is not permitted to place a request.';
+  String get courierDeviceBlocked => '此设备不允许提交请求。';
 
   @override
-  String get courierYourCompany => 'your company';
+  String get courierYourCompany => '您的公司';
 
   @override
-  String get courierRequestSent =>
-      'Request sent. Couriers will send you their offers.';
+  String get courierRequestSent => '请求已发出。快递员会向您报价。';
 
   @override
-  String get courierMyDeliveries => 'My deliveries';
+  String get courierMyDeliveries => '我的快递';
 
   @override
-  String get courierTitle => 'Courier';
+  String get courierTitle => '快递';
 
   @override
-  String get courierTabSend => 'Send a parcel';
+  String get courierTabSend => '寄包裹';
 
   @override
-  String get courierAddressDetails => 'Address details (floor, unit)';
+  String get courierAddressDetails => '地址详情（楼层、单位）';
 
   @override
-  String get courierStreetBuilding => 'Street, building';
+  String get courierStreetBuilding => '街道、建筑';
 
   @override
-  String get courierPickup => 'Pickup';
+  String get courierPickup => '取件地点';
 
   @override
-  String get courierDropOff => 'Drop-off';
+  String get courierDropOff => '送达地点';
 
   @override
-  String get courierRecipient => 'Recipient';
+  String get courierRecipient => '收件人';
 
   @override
-  String get courierRecipientPhone => 'Recipient\'s phone number';
+  String get courierRecipientPhone => '收件人电话号码';
 
   @override
-  String get courierWhatToDeliver => 'What to deliver';
+  String get courierWhatToDeliver => '寄送物品';
 
   @override
-  String get courierOptional => 'Optional';
+  String get courierOptional => '选填';
 
   @override
-  String get courierNoteHint => 'What is inside, how to handle it';
+  String get courierNoteHint => '里面是什么、如何处理';
 
   @override
-  String get courierVehicle => 'Vehicle';
+  String get courierVehicle => '车辆';
 
   @override
   String courierNoVehicle(String size) {
-    return 'No vehicle takes a $size parcel yet.';
+    return '暂无车辆可运送 $size 号包裹。';
   }
 
   @override
-  String get courierSearchVehicles => 'Search vehicles';
+  String get courierSearchVehicles => '搜索车辆';
 
   @override
-  String get courierBiggerSeeOffer =>
-      'Couriers on this vehicle, or a bigger one, see your offer.';
+  String get courierBiggerSeeOffer => '使用此车型或更大车型的快递员会看到您的报价。';
 
   @override
-  String get courierAddons => 'Add-ons';
+  String get courierAddons => '附加服务';
 
   @override
-  String get courierProhibitedAck =>
-      'My parcel has none of the prohibited items';
+  String get courierProhibitedAck => '我的包裹不含任何违禁物品';
 
   @override
-  String get courierSeeProhibited => 'See the prohibited items';
+  String get courierSeeProhibited => '查看违禁物品';
 
   @override
-  String get courierWhoPays => 'Who pays';
+  String get courierWhoPays => '谁付款';
 
   @override
-  String get courierRecipientPaysNote =>
-      'Cash to the courier when the parcel arrives. You pay nothing now.';
+  String get courierRecipientPaysNote => '包裹送达时以现金付给快递员。您现在无需付款。';
 
   @override
-  String get courierYourPrice => 'Your price';
+  String get courierYourPrice => '您的价格';
 
   @override
   String courierDeliveryProtection(String help) {
-    return 'Delivery protection: a confirmation code. $help';
+    return '送货保障：确认码。$help';
   }
 
   @override
-  String get courierFindCourier => 'Find a courier';
+  String get courierFindCourier => '寻找快递员';
 
   @override
   String courierUpToKg(String kg) {
-    return 'up to $kg kg';
+    return '最多 $kg 公斤';
   }
 
   @override
-  String get freightClose => 'Close';
+  String get freightClose => '关闭';
 
   @override
-  String get freightNotYet => 'Not yet';
+  String get freightNotYet => '尚未添加';
 
   @override
-  String get freightAdded => 'Added';
+  String get freightAdded => '已添加';
 
   @override
-  String get freightProofOfDelivery => 'Proof of delivery';
+  String get freightProofOfDelivery => '送达证明';
 
   @override
-  String get freightAtPickup => 'At pickup';
+  String get freightAtPickup => '取货时';
 
   @override
-  String get freightAtDropOff => 'At drop-off';
+  String get freightAtDropOff => '送达时';
 
   @override
-  String get freightSignature => 'Signature';
+  String get freightSignature => '签名';
 
   @override
-  String get freightSignForDelivery => 'Sign for the delivery';
+  String get freightSignForDelivery => '签收';
 
   @override
-  String get freightSignNote =>
-      'Optional. Sign with your finger to confirm the cargo was delivered.';
+  String get freightSignNote => '选填。用手指签名以确认货物已送达。';
 
   @override
-  String get freightClear => 'Clear';
+  String get freightClear => '清除';
 
   @override
-  String get freightSave => 'Save';
+  String get freightSave => '保存';
 
   @override
-  String get freightSignatureSaved => 'Thanks, your signature is saved.';
+  String get freightSignatureSaved => '谢谢，您的签名已保存。';
 
   @override
   String freightCourierWaited(String minutes, String amount) {
-    return 'The courier waited $minutes min: + $amount on the fare';
+    return '快递员等了 $minutes 分钟：车费 + $amount';
   }
 
   @override
   String freightDriverWaited(String minutes, String amount) {
-    return 'The driver waited $minutes min: + $amount on the fare';
+    return '司机等了 $minutes 分钟：车费 + $amount';
   }
 
   @override
-  String get freightNoColdVehicle => 'No refrigerated vehicle is offered yet.';
+  String get freightNoColdVehicle => '暂无冷藏车辆。';
 
   @override
   String freightChangedToCold(String vehicle) {
-    return 'Changed to $vehicle, a refrigerated vehicle.';
+    return '已改为冷藏车辆 $vehicle。';
   }
 
   @override
-  String get freightScheduledUnavailable =>
-      'Scheduled rides are not available.';
+  String get freightScheduledUnavailable => '暂不提供预约行程。';
 
   @override
   String freightSchedulingFee(String amount) {
-    return '+ $amount scheduling fee';
+    return '+ $amount 预约费';
   }
 
   @override
-  String get freightNoClosedVehicle => 'No closed body vehicle is offered yet.';
+  String get freightNoClosedVehicle => '暂无封闭厢式车辆。';
 
   @override
   String freightChangedToClosed(String vehicle) {
-    return 'Changed to $vehicle, a closed body vehicle.';
+    return '已改为封闭厢式车辆 $vehicle。';
   }
 
   @override
-  String get freightCameraBlocked =>
-      'Couldn\'t open the camera. Check that GET.ride may use it in Settings.';
+  String get freightCameraBlocked => '无法打开相机。请在设置中确认 GET.ride 可以使用相机。';
 
   @override
-  String get freightPhotosBlocked =>
-      'Couldn\'t open your photos. Check that GET.ride may use them in Settings.';
+  String get freightPhotosBlocked => '无法打开您的照片。请在设置中确认 GET.ride 可以使用照片。';
 
   @override
-  String get freightValueOfItems => 'Value of your items';
+  String get freightValueOfItems => '物品价值';
 
   @override
   String freightDeclaredHint(String amount) {
-    return 'Up to $amount. Items worth more need another way to send.';
+    return '最高 $amount。价值更高的物品需用其他方式寄送。';
   }
 
   @override
-  String get freightDeviceBlocked =>
-      'This device is not permitted to place a request.';
+  String get freightDeviceBlocked => '此设备不允许提交请求。';
 
   @override
-  String get freightChooseTime => 'Choose the pickup time.';
+  String get freightChooseTime => '请选择取货时间。';
 
   @override
-  String get freightYourCompany => 'your company';
+  String get freightYourCompany => '您的公司';
 
   @override
-  String get freightScheduledTitle => 'Freight scheduled';
+  String get freightScheduledTitle => '货运已预约';
 
   @override
   String freightScheduledMessage(String time) {
-    return 'Pickup $time. We\'ll find your driver before then and let you know.';
+    return '取货时间 $time。我们会在此之前为您找到司机并通知您。';
   }
 
   @override
-  String get freightRequestSent =>
-      'Request sent. Drivers will send you their offers.';
+  String get freightRequestSent => '请求已发出。司机会向您报价。';
 
   @override
-  String get freightMyRequestsTitle => 'My freight requests';
+  String get freightMyRequestsTitle => '我的货运请求';
 
   @override
-  String get freightTitle => 'Freight';
+  String get freightTitle => '货运';
 
   @override
-  String get freightTabCreate => 'Create request';
+  String get freightTabCreate => '创建请求';
 
   @override
-  String get freightTabMine => 'My requests';
+  String get freightTabMine => '我的请求';
 
   @override
-  String get freightPickupLocation => 'Pickup location';
+  String get freightPickupLocation => '取货地点';
 
   @override
-  String get freightPickup => 'Pickup';
+  String get freightPickup => '取货地点';
 
   @override
-  String get freightDestination => 'Destination';
+  String get freightDestination => '目的地';
 
   @override
-  String get freightPickupTime => 'Pickup time';
+  String get freightPickupTime => '取货时间';
 
   @override
-  String get freightCargoDescription => 'Description of the cargo';
+  String get freightCargoDescription => '货物描述';
 
   @override
-  String get freightVehicleSize => 'Vehicle size';
+  String get freightVehicleSize => '车型大小';
 
   @override
-  String get freightNoVehicleSizes => 'No vehicle sizes yet';
+  String get freightNoVehicleSizes => '暂无车型';
 
   @override
-  String get freightOptions => 'Options';
+  String get freightOptions => '选项';
 
   @override
-  String get freightWhatOptionsMean => 'What the options mean';
+  String get freightWhatOptionsMean => '选项说明';
 
   @override
-  String get freightAddons => 'Add-ons';
+  String get freightAddons => '附加服务';
 
   @override
-  String get freightProhibitedAck =>
-      'My cargo has none of the prohibited items';
+  String get freightProhibitedAck => '我的货物不含任何违禁物品';
 
   @override
-  String get freightSeeProhibited => 'See the prohibited items';
+  String get freightSeeProhibited => '查看违禁物品';
 
   @override
-  String get freightRecipientOptional => 'Recipient (optional)';
+  String get freightRecipientOptional => '收件人（选填）';
 
   @override
-  String get freightPayment => 'Payment';
+  String get freightPayment => '付款';
 
   @override
-  String get freightCargoPicture => 'Picture of your cargo';
+  String get freightCargoPicture => '货物照片';
 
   @override
-  String get freightPhotoNote => 'Optional. Drivers see it once they accept.';
+  String get freightPhotoNote => '选填。司机接单后才能看到。';
 
   @override
-  String get freightUploading => 'Uploading...';
+  String get freightUploading => '上传中...';
 
   @override
-  String get freightRemovePhoto => 'Remove the photo';
+  String get freightRemovePhoto => '删除照片';
 
   @override
-  String get freightYourOffer => 'Your offer';
+  String get freightYourOffer => '您的报价';
 
   @override
-  String get freightOfferYourFare => 'Offer your fare';
+  String get freightOfferYourFare => '出您的价';
 
   @override
   String freightTotal(String amount) {
-    return 'Total $amount';
+    return '总计 $amount';
   }
 
   @override
-  String get freightCreateRequest => 'Create request';
+  String get freightCreateRequest => '创建请求';
 
   @override
-  String get freightPickupAddress => 'Pickup address';
+  String get freightPickupAddress => '取货地址';
 
   @override
-  String get freightDropAddress => 'Drop-off address';
+  String get freightDropAddress => '送达地址';
 
   @override
-  String get freightLoadingPoint => 'Cargo loading point';
+  String get freightLoadingPoint => '货物装载点';
 
   @override
-  String get freightDropPoint => 'Cargo drop-off point';
+  String get freightDropPoint => '货物卸货点';
 
   @override
-  String get freightAddress => 'Address';
+  String get freightAddress => '地址';
 
   @override
-  String get freightSearchAddress => 'Search the address';
+  String get freightSearchAddress => '搜索地址';
 
   @override
-  String get freightPinOnMap => 'Pin on the map';
+  String get freightPinOnMap => '在地图上标记';
 
   @override
-  String get freightHouseStreet => 'House number and street';
+  String get freightHouseStreet => '门牌号和街道';
 
   @override
   String get freightHouseStreetHint => 'No. 12, Jalan Ampang, Level 3';
 
   @override
-  String get freightNext => 'Next';
+  String get freightNext => '下一步';
 
   @override
-  String get freightDescriptionHint =>
-      'Single-door fridge and 6 boxes, 2nd floor, no lift';
+  String get freightDescriptionHint => '单门冰箱和 6 个箱子，2 楼，无电梯';
 
   @override
-  String get freightDone => 'Done';
+  String get freightDone => '完成';
 
   @override
-  String get freightWhichVehicle => 'Which vehicle suits your cargo?';
+  String get freightWhichVehicle => '哪种车适合您的货物？';
 
   @override
-  String get freightSearchVehicles => 'Search vehicles';
+  String get freightSearchVehicles => '搜索车辆';
 
   @override
-  String get freightClosedBody => 'Closed body';
+  String get freightClosedBody => '封闭厢式';
 
   @override
-  String get freightNotClosedBody => 'Not a closed body';
+  String get freightNotClosedBody => '非封闭厢式';
 
   @override
-  String get freightOptionsAdded =>
-      'Helpers and options are added to your offer.';
+  String get freightOptionsAdded => '帮手和选项已加入您的报价。';
 
   @override
-  String get freightProhibitedItems => 'Prohibited items';
+  String get freightProhibitedItems => '违禁物品';
 
   @override
-  String get freightSearchItems => 'Search items';
+  String get freightSearchItems => '搜索物品';
 
   @override
-  String get freightRecipientNote =>
-      'We\'ll send them the tracking link when the trip starts.';
+  String get freightRecipientNote => '行程开始时，我们会把追踪链接发给对方。';
 
   @override
-  String get freightEnterRecipientPhone =>
-      'Enter the recipient\'s phone number.';
+  String get freightEnterRecipientPhone => '请输入收件人的电话号码。';
 
   @override
-  String get freightEnterPhone =>
-      'Enter a phone number, such as +60 12 345 6789.';
+  String get freightEnterPhone => '请输入电话号码，例如 +60 12 345 6789。';
 
   @override
-  String get freightWhoReceives => 'Who receives it?';
+  String get freightWhoReceives => '谁来收货？';
 
   @override
-  String get freightRecipientName => 'Recipient\'s name';
+  String get freightRecipientName => '收件人姓名';
 
   @override
-  String get freightRecipientPhone => 'Recipient\'s phone';
+  String get freightRecipientPhone => '收件人电话';
 
   @override
-  String get freightLoadDeliveriesFailed => 'Couldn\'t load your deliveries.';
+  String get freightLoadDeliveriesFailed => '无法加载您的快递。';
 
   @override
-  String get freightLoadRequestsFailed =>
-      'Couldn\'t load your freight requests.';
+  String get freightLoadRequestsFailed => '无法加载您的货运请求。';
 
   @override
-  String get freightTryAgain => 'Try again';
+  String get freightTryAgain => '重试';
 
   @override
-  String get freightNoDeliveries =>
-      'No deliveries yet. Send a parcel and couriers will send you their offers.';
+  String get freightNoDeliveries => '还没有快递。寄个包裹，快递员会向您报价。';
 
   @override
-  String get freightNoRequests =>
-      'No freight requests yet. Create one and drivers will send you their offers.';
+  String get freightNoRequests => '还没有货运请求。创建一个，司机会向您报价。';
 
   @override
-  String get freightCancelTitle => 'Cancel this request?';
+  String get freightCancelTitle => '取消此请求？';
 
   @override
-  String get freightCancelCouriers =>
-      'Couriers will no longer see it or send offers.';
+  String get freightCancelCouriers => '快递员将不再看到它或报价。';
 
   @override
-  String get freightCancelDrivers =>
-      'Drivers will no longer see it or send offers.';
+  String get freightCancelDrivers => '司机将不再看到它或报价。';
 
   @override
-  String get freightKeepIt => 'Keep it';
+  String get freightKeepIt => '保留';
 
   @override
-  String get freightCancelRequest => 'Cancel request';
+  String get freightCancelRequest => '取消请求';
 
   @override
   String freightYourOfferAmount(String amount) {
-    return 'your offer $amount';
+    return '您的报价 $amount';
   }
 
   @override
-  String get freightWaitingCourierOffers => 'Waiting for courier offers';
+  String get freightWaitingCourierOffers => '等待快递员报价';
 
   @override
-  String get freightWaitingDriverOffers => 'Waiting for driver offers';
+  String get freightWaitingDriverOffers => '等待司机报价';
 
   @override
-  String get freightOfferGone => 'That offer is no longer there.';
+  String get freightOfferGone => '该报价已不存在。';
 
   @override
-  String get cityToCity => 'City to City';
+  String get cityToCity => '城际';
 
   @override
-  String get cityHeroTitle =>
-      'Going further? Book a whole car to another city, door to door.';
+  String get cityHeroTitle => '要去更远？包一辆车去另一个城市，门到门。';
 
   @override
-  String get cityHeroBody =>
-      'GET.ride shows the fare most drivers accept. You choose, drivers offer.';
+  String get cityHeroBody => 'GET.ride 显示大多数司机接受的车费。您来选择，司机报价。';
 
   @override
-  String get cityPlanATrip => 'Plan a trip';
+  String get cityPlanATrip => '规划行程';
 
   @override
-  String get cityBookSeatOnPosted => 'Book a seat on a posted trip';
+  String get cityBookSeatOnPosted => '预订已发布行程的座位';
 
   @override
-  String get cityYourTrips => 'Your trips';
+  String get cityYourTrips => '您的行程';
 
   @override
-  String get cityNoTrips => 'No City to City trips yet. Plan one above.';
+  String get cityNoTrips => '还没有城际行程。在上方规划一个吧。';
 
   @override
-  String get cityOffersFromDrivers => 'Offers from drivers';
+  String get cityOffersFromDrivers => '司机的报价';
 
   @override
-  String get citySeatRequest => 'Seat request';
+  String get citySeatRequest => '座位请求';
 
   @override
-  String get cityTripDone => 'Trip done';
+  String get cityTripDone => '行程已完成';
 
   @override
-  String get cityYourTrip => 'Your trip';
+  String get cityYourTrip => '您的行程';
 
   @override
-  String get cityTripNotFound => 'Trip not found';
+  String get cityTripNotFound => '找不到行程';
 
   @override
-  String get cityCancelRequestQ => 'Cancel this request?';
+  String get cityCancelRequestQ => '取消此请求？';
 
   @override
-  String get cityCancelRequestFreeHeld =>
-      'It is free. The fare held comes back to you.';
+  String get cityCancelRequestFreeHeld => '免费取消。冻结的车费会退还给您。';
 
   @override
-  String get cityCancelRequestFreeTold => 'It is free. The driver is told.';
+  String get cityCancelRequestFreeTold => '免费取消。司机会收到通知。';
 
   @override
-  String get cityKeepRequest => 'Keep request';
+  String get cityKeepRequest => '保留请求';
 
   @override
-  String get cityCancelRequest => 'Cancel request';
+  String get cityCancelRequest => '取消请求';
 
   @override
-  String get cityRequestCancelled => 'Request cancelled.';
+  String get cityRequestCancelled => '请求已取消。';
 
   @override
-  String get cityFlexibleMark => '(± 30 min)';
+  String get cityFlexibleMark => '（± 30 分钟）';
 
   @override
   String cityTripLineYourFare(String trip) {
-    return '$trip · your fare';
+    return '$trip · 您的车费';
   }
 
   @override
-  String get cityNoDriverYetFree =>
-      'No driver is booked yet, so it is free. Drivers stop seeing it.';
+  String get cityNoDriverYetFree => '还没有司机接单，所以免费取消。司机将不再看到它。';
 
   @override
-  String get cityKeepIt => 'Keep it';
+  String get cityKeepIt => '保留';
 
   @override
-  String get cityDriverHadToCancel => 'Your driver had to cancel';
+  String get cityDriverHadToCancel => '您的司机不得不取消';
 
   @override
-  String get cityChangeFare => 'Change fare';
+  String get cityChangeFare => '更改车费';
 
   @override
   String cityCanLeave(String time) {
-    return 'Can leave $time';
+    return '可于 $time 出发';
   }
 
   @override
-  String get cityDecline => 'Decline';
+  String get cityDecline => '拒绝';
 
   @override
-  String get cityAccept => 'Accept';
+  String get cityAccept => '接受';
 
   @override
-  String get cityChangeYourFare => 'Change your fare';
+  String get cityChangeYourFare => '更改您的车费';
 
   @override
   String cityFareBetween(String low, String high) {
-    return 'Between $low and $high on this route.';
+    return '此路线车费在 $low 至 $high 之间。';
   }
 
   @override
   String cityLowerFareBy(String amount) {
-    return 'Lower fare by $amount';
+    return '车费降低 $amount';
   }
 
   @override
   String cityRaiseFareBy(String amount) {
-    return 'Raise fare by $amount';
+    return '车费提高 $amount';
   }
 
   @override
-  String get cityKeep => 'Keep';
+  String get cityKeep => '保持不变';
 
   @override
-  String get citySaveFare => 'Save fare';
+  String get citySaveFare => '保存车费';
 
   @override
-  String get cityDriverPhoneNotYet =>
-      'The driver\'s phone number isn\'t available yet.';
+  String get cityDriverPhoneNotYet => '暂时还没有司机的电话号码。';
 
   @override
-  String get cityCancelBookingQ => 'Cancel this booking?';
+  String get cityCancelBookingQ => '取消此预订？';
 
   @override
   String cityCancelFeeHeld(String hours, String fee) {
-    return 'It is less than $hours hours before you leave, so the cancel fee of $fee applies. It is kept from the fare held; the rest comes back to you.';
+    return '距离出发不到 $hours 小时，因此需收取 $fee 取消费。该费用从冻结的车费中扣除，余额退还给您。';
   }
 
   @override
   String cityCancelFeeWallet(String hours, String fee) {
-    return 'It is less than $hours hours before you leave, so the cancel fee of $fee applies. It comes from your GET wallet and goes to the driver.';
+    return '距离出发不到 $hours 小时，因此需收取 $fee 取消费。该费用从您的 GET wallet 扣除并支付给司机。';
   }
 
   @override
-  String get cityCancelFreeHeld =>
-      'It is free to cancel now. The fare held comes back to you, and the driver is told.';
+  String get cityCancelFreeHeld => '现在可免费取消。冻结的车费会退还给您，司机也会收到通知。';
 
   @override
-  String get cityCancelFreeTold =>
-      'It is free to cancel now. The driver is told.';
+  String get cityCancelFreeTold => '现在可免费取消。司机会收到通知。';
 
   @override
-  String get cityKeepBooking => 'Keep booking';
+  String get cityKeepBooking => '保留预订';
 
   @override
   String cityCancelAndPay(String amount) {
-    return 'Cancel and pay $amount';
+    return '取消并支付 $amount';
   }
 
   @override
-  String get cityCancelBooking => 'Cancel booking';
+  String get cityCancelBooking => '取消预订';
 
   @override
   String cityCancelledHeldLessFee(String fee) {
-    return 'Booking cancelled. The fare held came back to you, less the $fee cancel fee.';
+    return '预订已取消。冻结的车费已退还给您，扣除 $fee 取消费。';
   }
 
   @override
   String cityCancelledWalletFee(String fee) {
-    return 'Booking cancelled. $fee was taken from your GET wallet.';
+    return '预订已取消。已从您的 GET wallet 扣除 $fee。';
   }
 
   @override
-  String get cityCancelledHeldBack =>
-      'Booking cancelled. The fare held came back to your wallet.';
+  String get cityCancelledHeldBack => '预订已取消。冻结的车费已退回您的钱包。';
 
   @override
   String cityCancelledFeeOwed(String fee) {
-    return 'Booking cancelled. Your GET wallet was short, so the fee of $fee is owed.';
+    return '预订已取消。您的 GET wallet 余额不足，因此欠下 $fee 费用。';
   }
 
   @override
-  String get cityBookingCancelled => 'Booking cancelled.';
+  String get cityBookingCancelled => '预订已取消。';
 
   @override
-  String get cityChat => 'Chat';
+  String get cityChat => '聊天';
 
   @override
-  String get cityCall => 'Call';
+  String get cityCall => '打电话';
 
   @override
-  String get cityDriverOnTheWay => 'Your driver is on the way';
+  String get cityDriverOnTheWay => '您的司机正在路上';
 
   @override
-  String get cityOnTheTrip => 'On the trip';
+  String get cityOnTheTrip => '行程中';
 
   @override
-  String get cityBooked => 'Booked';
+  String get cityBooked => '已预订';
 
   @override
   String cityBookingLine(String ref, String kind, String price) {
-    return 'Booking $ref · $kind · $price';
+    return '预订 $ref · $kind · $price';
   }
 
   @override
-  String get cityPickupAtAddress => 'Pickup at the address';
+  String get cityPickupAtAddress => '在地址上车';
 
   @override
-  String get cityDoorPickup => 'Door pickup';
+  String get cityDoorPickup => '上门接送';
 
   @override
   String cityDoorPickupExtra(String amount) {
-    return 'Door pickup, + $amount';
+    return '上门接送，+ $amount';
   }
 
   @override
-  String get cityMeetingPoint => 'Meeting point';
+  String get cityMeetingPoint => '集合点';
 
   @override
-  String get cityTrip => 'Trip';
+  String get cityTrip => '行程';
 
   @override
   String cityKindAtPrice(String kind, String price) {
-    return '$kind at $price';
+    return '$kind，每座 $price';
   }
 
   @override
-  String get cityPayment => 'Payment';
+  String get cityPayment => '付款';
 
   @override
-  String get cityYourDriver => 'Your driver';
+  String get cityYourDriver => '您的司机';
 
   @override
-  String get cityIfPlansChange => 'If plans change';
+  String get cityIfPlansChange => '如果计划有变';
 
   @override
-  String get cityRatingThanks => 'Thank you. Your rating helps other riders.';
+  String get cityRatingThanks => '谢谢。您的评分能帮助其他乘客。';
 
   @override
-  String get cityYouHaveArrived => 'You have arrived';
+  String get cityYouHaveArrived => '您已到达';
 
   @override
   String cityDoneInCash(String ref, String price) {
-    return 'Booking $ref · $price in cash';
+    return '预订 $ref · 现金 $price';
   }
 
   @override
   String cityDoneToPayInApp(String ref, String price) {
-    return 'Booking $ref · $price to pay in the app';
+    return '预订 $ref · $price 待在应用内支付';
   }
 
   @override
   String cityDoneInApp(String ref, String price) {
-    return 'Booking $ref · $price in the app';
+    return '预订 $ref · 应用内支付 $price';
   }
 
   @override
-  String get cityPayForYourTrip => 'Pay for your trip';
+  String get cityPayForYourTrip => '支付您的行程';
 
   @override
   String cityPayAfterNote(String amount) {
-    return 'In this region the fare is paid in the app after the trip: $amount.';
+    return '在此地区，车费于行程结束后在应用内支付：$amount。';
   }
 
   @override
   String cityPayAmount(String amount) {
-    return 'Pay $amount';
+    return '支付 $amount';
   }
 
   @override
   String cityHowWasName(String name) {
-    return 'How was $name?';
+    return '$name 怎么样？';
   }
 
   @override
-  String get cityHowWasYourDriver => 'How was your driver?';
+  String get cityHowWasYourDriver => '您的司机怎么样？';
 
   @override
-  String get cityYouRatedTrip => 'You rated this trip';
+  String get cityYouRatedTrip => '您已为此行程评分';
 
   @override
   String cityOneStar(String count) {
-    return '$count star';
+    return '$count 星';
   }
 
   @override
   String cityStars(String count) {
-    return '$count stars';
+    return '$count 星';
   }
 
   @override
-  String get cityAnythingToAdd => 'Anything to add? (optional)';
+  String get cityAnythingToAdd => '还有什么要补充吗？（选填）';
 
   @override
-  String get citySendRating => 'Send rating';
+  String get citySendRating => '提交评分';
 
   @override
-  String get cityPlanAnotherTrip => 'Plan another trip';
+  String get cityPlanAnotherTrip => '规划另一个行程';
 
   @override
-  String get cityEndedExpired =>
-      'No driver took this trip before the time to leave.';
+  String get cityEndedExpired => '出发时间前没有司机接单。';
 
   @override
-  String get cityEndedRefunded =>
-      'Cancelled. The fare held in the app was given back.';
+  String get cityEndedRefunded => '已取消。应用内冻结的车费已退还。';
 
   @override
   String cityEndedRefundedLessFee(String fee) {
-    return 'Cancelled. The fare held was given back, less the $fee cancel fee.';
+    return '已取消。冻结的车费已退还，扣除 $fee 取消费。';
   }
 
   @override
   String cityEndedFeeOwed(String fee) {
-    return 'A cancel fee of $fee is owed. Pay it in Wallet.';
+    return '您欠 $fee 取消费。请在钱包中支付。';
   }
 
   @override
   String cityEndedFeePaid(String fee) {
-    return 'A cancel fee of $fee was paid from your GET wallet.';
+    return '$fee 取消费已从您的 GET wallet 支付。';
   }
 
   @override
-  String get cityEndedByGetRide => 'Cancelled by GET.ride. No fee.';
+  String get cityEndedByGetRide => '已由 GET.ride 取消。不收费。';
 
   @override
-  String get cityEndedNoFee => 'Cancelled. No fee.';
+  String get cityEndedNoFee => '已取消。不收费。';
 
   @override
-  String get cityFindAnotherTrip => 'Find another trip';
+  String get cityFindAnotherTrip => '寻找其他行程';
 
   @override
-  String get cityPlanTripAgain => 'Plan the trip again';
+  String get cityPlanTripAgain => '重新规划行程';
 
   @override
-  String get cityFromCity => 'From city';
+  String get cityFromCity => '出发城市';
 
   @override
-  String get cityToCityLabel => 'To city';
+  String get cityToCityLabel => '目的城市';
 
   @override
   String cityRouteFromTo(String from, String to) {
-    return '$from to $to';
+    return '$from 至 $to';
   }
 
   @override
-  String get cityPick => 'Pick';
+  String get cityPick => '选择';
 
   @override
-  String get cityBookASeat => 'Book a seat';
+  String get cityBookASeat => '预订座位';
 
   @override
-  String get cityWholeCar => 'Whole car';
+  String get cityWholeCar => '包车';
 
   @override
-  String get cityDayAnyNext14 => 'Day (any in the next 14 days if empty)';
+  String get cityDayAnyNext14 => '日期（留空则为未来 14 天内任何一天）';
 
   @override
-  String get citySeats => 'Seats';
+  String get citySeats => '座位';
 
   @override
-  String get cityFewerSeats => 'Fewer seats';
+  String get cityFewerSeats => '减少座位';
 
   @override
-  String get cityMoreSeats => 'More seats';
+  String get cityMoreSeats => '增加座位';
 
   @override
-  String get cityFindTrips => 'Find trips';
+  String get cityFindTrips => '寻找行程';
 
   @override
   String citySeatCountOne(String count) {
-    return '$count seat';
+    return '$count 个座位';
   }
 
   @override
   String citySeatCountMany(String count) {
-    return '$count seats';
+    return '$count 个座位';
   }
 
   @override
-  String get cityNoTripsFound => 'No trips found';
+  String get cityNoTripsFound => '找不到行程';
 
   @override
-  String get cityTryAnotherDay => 'Try another day, or book a whole car.';
+  String get cityTryAnotherDay => '试试其他日期，或包车。';
 
   @override
-  String get cityWomenOnlyVerify =>
-      'Women only: verify your ID as a woman to book.';
+  String get cityWomenOnlyVerify => '仅限女性：请验证您的女性身份后预订。';
 
   @override
-  String get cityYourPickupAddress => 'Your pickup address';
+  String get cityYourPickupAddress => '您的上车地址';
 
   @override
-  String get cityProblemWomenOnly => 'This trip is for women only.';
+  String get cityProblemWomenOnly => '此行程仅限女性。';
 
   @override
-  String get cityProblemRecipient =>
-      'Give the recipient\'s name and phone number.';
+  String get cityProblemRecipient => '请提供收件人的姓名和电话号码。';
 
   @override
-  String get cityProblemSeats => 'Not enough seats are left.';
+  String get cityProblemSeats => '剩余座位不足。';
 
   @override
-  String get cityProblemPickAddress => 'Pick your pickup address.';
+  String get cityProblemPickAddress => '请选择您的上车地址。';
 
   @override
-  String get cityProblemTooFar =>
-      'Your address is too far off the route. Pick a meeting point.';
+  String get cityProblemTooFar => '您的地址离路线太远。请选择集合点。';
 
   @override
-  String get cityProblemPickPay => 'Pick how to pay.';
+  String get cityProblemPickPay => '请选择付款方式。';
 
   @override
-  String get cityProblemPickWay => 'Pick a way to pay.';
+  String get cityProblemPickWay => '请选择一种付款方式。';
 
   @override
   String citySeatBooked(String driver) {
-    return 'Booked. $driver sees you on the trip; reminders follow your settings.';
+    return '已预订。$driver 会在行程中看到您；提醒按照您的设置发送。';
   }
 
   @override
   String citySeatRequestSent(String driver) {
-    return 'Request sent. $driver answers soon; you can chat meanwhile.';
+    return '请求已发出。$driver 很快会回复；您可以先聊天。';
   }
 
   @override
-  String get cityFamilyHost => 'Family host';
+  String get cityFamilyHost => '家庭主账户';
 
   @override
   String cityOwnerGetWallet(String owner) {
@@ -1031,725 +992,713 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get cityYourCoins => 'your coins';
+  String get cityYourCoins => '您的金币';
 
   @override
-  String get cityYourGetWallet => 'your GET wallet';
+  String get cityYourGetWallet => '您的 GET wallet';
 
   @override
-  String get citySendAParcel => 'Send a parcel';
+  String get citySendAParcel => '寄包裹';
 
   @override
   String citySeatsLeftOf(String left, String total) {
-    return '$left of $total seats left';
+    return '剩余 $left/$total 个座位';
   }
 
   @override
-  String get citySuitcaseEach => '1 suitcase each';
+  String get citySuitcaseEach => '每人 1 个行李箱';
 
   @override
-  String get citySmallBagsOnly => 'Small bags only';
+  String get citySmallBagsOnly => '仅限小包';
 
   @override
-  String get cityWomenOnly => 'Women only';
+  String get cityWomenOnly => '仅限女性';
 
   @override
-  String get cityASeat => 'A seat';
+  String get cityASeat => '一个座位';
 
   @override
-  String get cityAParcel => 'A parcel';
+  String get cityAParcel => '一个包裹';
 
   @override
   String cityParcelUpTo(String size, String price) {
-    return 'Parcel up to $size, $price';
+    return '包裹最大 $size，$price';
   }
 
   @override
-  String get citySizeSmall => 'small';
+  String get citySizeSmall => '小';
 
   @override
-  String get cityWhoCollects => 'Who collects it';
+  String get cityWhoCollects => '谁来领取';
 
   @override
-  String get cityTheirPhone => 'Their phone number';
+  String get cityTheirPhone => '对方的电话号码';
 
   @override
-  String get cityWhatsInIt => 'What\'s in it (optional)';
+  String get cityWhatsInIt => '里面是什么（选填）';
 
   @override
-  String get cityWhoRides => 'Who rides';
+  String get cityWhoRides => '谁乘车';
 
   @override
-  String get cityMe => 'Me';
+  String get cityMe => '我';
 
   @override
-  String get cityYou => 'You';
+  String get cityYou => '您';
 
   @override
   String cityPassengerN(String n) {
-    return 'Passenger $n';
+    return '乘客 $n';
   }
 
   @override
-  String get cityWhereToHandOver => 'Where to hand it over';
+  String get cityWhereToHandOver => '交接地点';
 
   @override
-  String get cityWhereToMeet => 'Where to meet';
+  String get cityWhereToMeet => '集合地点';
 
   @override
   String cityMeetingPointAt(String time) {
-    return 'Meeting point · $time';
+    return '集合点 · $time';
   }
 
   @override
-  String get cityMyAddress => 'My address';
+  String get cityMyAddress => '我的地址';
 
   @override
   String cityMyAddressName(String name) {
-    return 'My address: $name';
+    return '我的地址：$name';
   }
 
   @override
   String cityDoorPickupWithin(String km, String price) {
-    return 'Door pickup within $km km of the route, + $price a km';
+    return '路线 $km 公里内可上门接送，每公里 + $price';
   }
 
   @override
   String cityTooFar(String km, String max) {
-    return 'Too far: $km km off the route (up to $max km)';
+    return '太远：离路线 $km 公里（最多 $max 公里）';
   }
 
   @override
-  String get citySeeCoriders => 'You see who else rides once you are booked.';
+  String get citySeeCoriders => '预订后您可以看到其他同行乘客。';
 
   @override
   String cityPaidNowFrom(String from) {
-    return 'Paid now from $from.';
+    return '现在从$from支付。';
   }
 
   @override
   String cityPaidNowFromOwed(String from, String owed) {
-    return 'Paid now from $from, with $owed owed.';
+    return '现在从$from支付，另欠 $owed。';
   }
 
   @override
   String cityPaidNowFromBack(String from) {
-    return 'Paid now from $from; back in full if the driver declines.';
+    return '现在从$from支付；如司机拒绝则全额退还。';
   }
 
   @override
   String cityPaidNowFromOwedBack(String from, String owed) {
-    return 'Paid now from $from, with $owed owed; back in full if the driver declines.';
+    return '现在从$from支付，另欠 $owed；如司机拒绝则全额退还。';
   }
 
   @override
-  String get cityPaidAfterTrip => 'Paid in the app after the trip.';
+  String get cityPaidAfterTrip => '行程结束后在应用内支付。';
 
   @override
-  String get cityTotal => 'Total';
+  String get cityTotal => '总计';
 
   @override
   String cityRiding(String names) {
-    return 'Riding: $names';
+    return '乘客：$names';
   }
 
   @override
-  String get cityRidingWithYou => 'Riding with you';
+  String get cityRidingWithYou => '与您同行';
 
   @override
-  String get cityWaitingForDriver => 'Waiting for the driver';
+  String get cityWaitingForDriver => '等待司机';
 
   @override
-  String get cityDriverApproves => 'The driver approves each rider.';
+  String get cityDriverApproves => '司机会审核每位乘客。';
 
   @override
   String cityDriverAnswersBy(String time) {
-    return 'The driver answers by $time; if not, the request lapses.';
+    return '司机会在 $time 前回复；否则请求将失效。';
   }
 
   @override
   String cityDriverAnswersByHeld(String time) {
-    return 'The driver answers by $time; if not, the request lapses and the fare held comes back.';
+    return '司机会在 $time 前回复；否则请求将失效，冻结的车费会退还。';
   }
 
   @override
-  String get cityHeadWhere => 'Where are you going?';
+  String get cityHeadWhere => '您要去哪里？';
 
   @override
-  String get cityHeadWhen => 'When do you leave?';
+  String get cityHeadWhen => '您什么时候出发？';
 
   @override
-  String get cityHeadCar => 'Which car?';
+  String get cityHeadCar => '选哪种车？';
 
   @override
-  String get cityHeadFare => 'Your fare';
+  String get cityHeadFare => '您的车费';
 
   @override
-  String get cityHeadCheck => 'Check your trip';
+  String get cityHeadCheck => '确认您的行程';
 
   @override
-  String get cityPickupAddress => 'Pickup address';
+  String get cityPickupAddress => '上车地址';
 
   @override
-  String get cityDropAddress => 'Drop-off address';
+  String get cityDropAddress => '下车地址';
 
   @override
-  String get cityTimeToLeave => 'Time to leave';
+  String get cityTimeToLeave => '出发时间';
 
   @override
-  String get cityClose => 'Close';
+  String get cityClose => '关闭';
 
   @override
   String cityStepOf5(String step) {
-    return 'Step $step of 5';
+    return '第 $step 步，共 5 步';
   }
 
   @override
-  String get cityBack => 'Back';
+  String get cityBack => '上一步';
 
   @override
-  String get cityNext => 'Next';
+  String get cityNext => '下一步';
 
   @override
-  String get cityFindADriver => 'Find a driver';
+  String get cityFindADriver => '寻找司机';
 
   @override
-  String get citySwap => 'Swap';
+  String get citySwap => '对调';
 
   @override
-  String get cityNoRoad =>
-      'We couldn\'t work out the road between these addresses. Pick them again.';
+  String get cityNoRoad => '我们无法算出这些地址之间的路线。请重新选择。';
 
   @override
-  String get cityPickADay => 'Pick a day';
+  String get cityPickADay => '选择日期';
 
   @override
-  String get cityAndATime => 'and a time to leave';
+  String get cityAndATime => '和出发时间';
 
   @override
-  String get cityDate => 'Date';
+  String get cityDate => '日期';
 
   @override
-  String get cityTime => 'Time';
+  String get cityTime => '时间';
 
   @override
-  String get cityFlexible30 => 'Flexible ± 30 min';
+  String get cityFlexible30 => '弹性 ± 30 分钟';
 
   @override
-  String get cityMoreDrivers => 'More drivers can take it';
+  String get cityMoreDrivers => '更多司机可以接单';
 
   @override
   String cityBookAheadDay(String days) {
-    return 'Book up to $days day ahead on this route.';
+    return '此路线最多可提前 $days 天预订。';
   }
 
   @override
   String cityBookAheadDays(String days) {
-    return 'Book up to $days days ahead on this route.';
+    return '此路线最多可提前 $days 天预订。';
   }
 
   @override
-  String get cityOnlyYourGroup => 'Only your group, straight to the address';
+  String get cityOnlyYourGroup => '只有您的同行者，直达地址';
 
   @override
-  String get cityShareSeat => 'Share and pay per seat';
+  String get cityShareSeat => '拼车，按座位付费';
 
   @override
-  String get citySeatOnPosted => 'Book a seat on a trip a driver posted';
+  String get citySeatOnPosted => '预订司机已发布行程的座位';
 
   @override
-  String get cityPassengers => 'Passengers';
+  String get cityPassengers => '乘客';
 
   @override
-  String get cityFewerPassengers => 'Fewer passengers';
+  String get cityFewerPassengers => '减少乘客';
 
   @override
-  String get cityMorePassengers => 'More passengers';
+  String get cityMorePassengers => '增加乘客';
 
   @override
-  String get cityLuggage => 'Luggage';
+  String get cityLuggage => '行李';
 
   @override
-  String get cityFareWholeCar => 'Your fare, whole car';
+  String get cityFareWholeCar => '您的车费，包车';
 
   @override
-  String get cityFewDriversLow =>
-      'Few drivers take this route at the bottom of the range. You may wait longer.';
+  String get cityFewDriversLow => '很少司机以最低价接这条路线。您可能需要等更久。';
 
   @override
-  String get cityFixedFare =>
-      'Every driver on this route takes the fixed fare.';
+  String get cityFixedFare => '此路线的每位司机都按固定车费接单。';
 
   @override
   String cityRoundedTo(String amount) {
-    return 'Rounded to $amount to start. Drivers may offer a different price; you choose.';
+    return '初始价格取整为 $amount。司机可能会给出不同价格，由您选择。';
   }
 
   @override
-  String get cityYourFare => 'Your fare';
+  String get cityYourFare => '您的车费';
 
   @override
   String citySuggested(String suggested, String card, String addOn) {
-    return 'Suggested $suggested: fare card $card + City to City $addOn';
+    return '建议 $suggested：车费标准 $card + 城际 $addOn';
   }
 
   @override
-  String get cityPay => 'Pay';
+  String get cityPay => '付款';
 
   @override
-  String get cityHere => 'here';
+  String get cityHere => '此地';
 
   @override
   String cityNotAvailableFrom(String place) {
-    return 'City to City isn\'t available from $place yet.';
+    return '$place暂未提供城际服务。';
   }
 
   @override
-  String get cityWhereFrom => 'Where from? Type the exact address';
+  String get cityWhereFrom => '从哪里出发？请输入准确地址';
 
   @override
-  String get cityWhereTo => 'Where to? Type the exact address';
+  String get cityWhereTo => '去哪里？请输入准确地址';
 
   @override
-  String get cityPickOnMap => 'Pick on map';
+  String get cityPickOnMap => '在地图上选择';
 
   @override
-  String get cityChooseAnotherPickup => 'Choose another pickup';
+  String get cityChooseAnotherPickup => '选择其他上车地点';
 
   @override
-  String get cityPaidThanks => 'Paid. Thank you.';
+  String get cityPaidThanks => '已付款。谢谢。';
 
   @override
   String cityBookedHeldCoins(String amount) {
-    return 'Booked. $amount in coins is held until the trip is complete.';
+    return '已预订。$amount 金币将被冻结，直到行程完成。';
   }
 
   @override
   String cityBookedHeldWallet(String amount) {
-    return 'Booked. $amount from your GET wallet is held until the trip is complete.';
+    return '已预订。您 GET wallet 中的 $amount 将被冻结，直到行程完成。';
   }
 
   @override
-  String get cityYourDriverLower => 'your driver';
+  String get cityYourDriverLower => '您的司机';
 
   @override
   String citySwitchedToCash(String who, String amount) {
-    return 'Switched to cash: pay $who $amount in the car.';
+    return '已改为现金：在车上付给$who $amount。';
   }
 
   @override
   String citySwitchedToCashOwed(String who, String amount, String owed) {
-    return 'Switched to cash: pay $who $amount in the car. The $owed owed stays on your wallet.';
+    return '已改为现金：在车上付给$who $amount。所欠的 $owed 仍记在您的钱包上。';
   }
 
   @override
   String cityAcceptNamesOffer(String name) {
-    return 'Accept $name\'s offer';
+    return '接受 $name 的报价';
   }
 
   @override
-  String get cityAcceptThisOffer => 'Accept this offer';
+  String get cityAcceptThisOffer => '接受此报价';
 
   @override
   String cityPayAfterSub(String route) {
-    return 'Trip complete: $route. In this region the fare is paid after the trip.';
+    return '行程完成：$route。在此地区，车费于行程结束后支付。';
   }
 
   @override
   String cityHeldSubName(String name) {
-    return 'The fare is held from your wallet now. $name gets it when the trip is complete; if it\'s cancelled it comes back to you (cancel rule applies).';
+    return '车费现在从您的钱包冻结。行程完成后 $name 才会收到；如果取消，车费会退还给您（适用取消规则）。';
   }
 
   @override
   String get cityHeldSubDriver =>
-      'The fare is held from your wallet now. The driver gets it when the trip is complete; if it\'s cancelled it comes back to you (cancel rule applies).';
+      '车费现在从您的钱包冻结。行程完成后司机才会收到；如果取消，车费会退还给您（适用取消规则）。';
 
   @override
-  String get cityCouldntLoadBalances => 'Couldn\'t load your balances.';
+  String get cityCouldntLoadBalances => '无法加载您的余额。';
 
   @override
-  String get cityTryAgain => 'Try again';
+  String get cityTryAgain => '重试';
 
   @override
-  String get cityCancelFeeOwed => 'Cancel fee owed';
+  String get cityCancelFeeOwed => '欠缴取消费';
 
   @override
-  String get cityPayInAppUnavailable =>
-      'Paying in the app isn\'t available for this trip.';
+  String get cityPayInAppUnavailable => '此行程无法在应用内支付。';
 
   @override
-  String get citySwitchToCash => 'Switch this trip to cash';
+  String get citySwitchToCash => '将此行程改为现金支付';
 
   @override
-  String get cityWalletNotEnough =>
-      'Your wallet doesn\'t hold enough for this trip.';
+  String get cityWalletNotEnough => '您的钱包余额不足以支付此行程。';
 
   @override
-  String get cityFewerBags => 'Fewer bags';
+  String get cityFewerBags => '减少行李';
 
   @override
-  String get cityMoreBags => 'More bags';
+  String get cityMoreBags => '增加行李';
 
   @override
   String citySameClock(String note) {
-    return '$note You both see the same clock.';
+    return '$note 您和司机看到的是同一个计时。';
   }
 
   @override
   String cityTipTypeAmount(String min, String max) {
-    return 'Type any amount from $min to $max.';
+    return '输入 $min 至 $max 之间的任意金额。';
   }
 
   @override
   String cityTipThanksSent(String amount, String name) {
-    return 'Thanks! $amount sent to $name.';
+    return '谢谢！已将 $amount 送给 $name。';
   }
 
   @override
   String cityTipYouTipped(String amount, String method) {
-    return 'You tipped $amount with $method. Thank you!';
+    return '您用 $method 打赏了 $amount。谢谢！';
   }
 
   @override
   String cityTipLater(String date) {
-    return 'You can tip from the receipt until $date.';
+    return '您可以在 $date 前通过收据打赏。';
   }
 
   @override
   String cityTipName(String name) {
-    return 'Tip $name?';
+    return '打赏 $name？';
   }
 
   @override
-  String get cityTipOther => 'Other';
+  String get cityTipOther => '其他';
 
   @override
-  String get cityTipAmount => 'Amount';
+  String get cityTipAmount => '金额';
 
   @override
   String cityTipFromTo(String min, String max) {
-    return 'From $min to $max';
+    return '$min 至 $max';
   }
 
   @override
   String cityTipFromFamily(String payer) {
-    return 'From $payer, as the trip was.';
+    return '由 $payer 支付，与行程相同。';
   }
 
   @override
-  String get cityTipEnterAmount => 'Enter an amount';
+  String get cityTipEnterAmount => '请输入金额';
 
   @override
   String cityTipAmountButton(String amount) {
-    return 'Tip $amount';
+    return '打赏 $amount';
   }
 
   @override
-  String get cityTipNotNow => 'Not now';
+  String get cityTipNotNow => '以后再说';
 
   @override
-  String get hireHowManyHours => 'How many hours?';
+  String get hireHowManyHours => '需要几小时？';
 
   @override
-  String get hireHowLong => 'How long?';
+  String get hireHowLong => '多长时间？';
 
   @override
-  String get hireFewerHours => 'Fewer hours';
+  String get hireFewerHours => '减少小时';
 
   @override
-  String get hireMoreHours => 'More hours';
+  String get hireMoreHours => '增加小时';
 
   @override
   String hireHourlyHireLine(String hours) {
-    return 'Hourly hire $hours';
+    return '按小时包车 $hours';
   }
 
   @override
-  String get hireTotal => 'Total';
+  String get hireTotal => '总计';
 
   @override
   String hireBookPrice(String price) {
-    return 'Hire · $price';
+    return '包车 · $price';
   }
 
   @override
   String hireLaterPrice(String price) {
-    return 'Hire later · $price';
+    return '稍后包车 · $price';
   }
 
   @override
-  String get hireSetPickup => 'Set pickup';
+  String get hireSetPickup => '设置上车地点';
 
   @override
-  String get hireWhereToOptional => 'Where to? (optional)';
+  String get hireWhereToOptional => '去哪里？（选填）';
 
   @override
-  String get hireDriverStaysAddStop =>
-      'The driver stays with you; add a stop any time';
+  String get hireDriverStaysAddStop => '司机全程陪同；随时可加停靠点';
 
   @override
-  String get hireNoDropOff => 'No drop-off';
+  String get hireNoDropOff => '不设下车地点';
 
   @override
-  String get hireSetPickupForPrices => 'Set the pickup to see the prices.';
+  String get hireSetPickupForPrices => '设置上车地点以查看价格。';
 
   @override
-  String get hireNoVehicleHourly =>
-      'No vehicle can be hired by the hour here yet.';
+  String get hireNoVehicleHourly => '此地暂无可按小时包车的车辆。';
 
   @override
   String hirePaymentMethodChange(String method) {
-    return 'Payment method: $method. Change';
+    return '付款方式：$method。更改';
   }
 
   @override
-  String get hireCashNote =>
-      'Hourly hire is paid in the app. Choose GET.wallet.';
+  String get hireCashNote => '按小时包车须在应用内付款。请选择 GET.wallet。';
 
   @override
   String hireHoldNote(String amount) {
-    return '$amount is held in your GET.wallet until the hire ends.';
+    return '$amount 将冻结在您的 GET.wallet 中，直到包车结束。';
   }
 
   @override
   String hireOvertimeRate(String rate, String minutes) {
-    return 'Overtime is $rate an hour, charged per $minutes min.';
+    return '超时每小时 $rate，每 $minutes 分钟计费一次。';
   }
 
   @override
   String hireDurationMore(String duration) {
-    return '$duration more';
+    return '再加 $duration';
   }
 
   @override
-  String get hireDriverAsksMoreTime => 'Your driver asks for more time';
+  String get hireDriverAsksMoreTime => '您的司机请求延长时间';
 
   @override
   String hireExtensionFor(String duration, String amount) {
-    return '$duration more for $amount. It is added to the price when the hire ends.';
+    return '再加 $duration，费用 $amount。包车结束时计入总价。';
   }
 
   @override
-  String get hireDecline => 'Decline';
+  String get hireDecline => '拒绝';
 
   @override
-  String get hireApprove => 'Approve';
+  String get hireApprove => '同意';
 
   @override
-  String get hireExtendTheHire => 'Extend the hire';
+  String get hireExtendTheHire => '延长包车';
 
   @override
-  String get hireExtendTheHireQuestion => 'Extend the hire?';
+  String get hireExtendTheHireQuestion => '延长包车？';
 
   @override
-  String get hireCancel => 'Cancel';
+  String get hireCancel => '取消';
 
   @override
-  String get hireExtend => 'Extend';
+  String get hireExtend => '延长';
 
   @override
   String hireLonger(String duration) {
-    return 'The hire is $duration longer.';
+    return '包车已延长 $duration。';
   }
 
   @override
-  String get hireEndNowQuestion => 'End the hire now?';
+  String get hireEndNowQuestion => '现在结束包车？';
 
   @override
-  String get hireEndingEarlyPaysDay => 'Ending early still pays the day.';
+  String get hireEndingEarlyPaysDay => '提前结束仍需支付当天费用。';
 
   @override
   String hireEndBody(String earlyEnd, String km) {
-    return '$earlyEnd Overtime you approved and km past the $km km included are added.';
+    return '$earlyEnd 您同意的超时时间和超出所含 $km 公里的里程将另计。';
   }
 
   @override
-  String get hireKeepGoing => 'Keep going';
+  String get hireKeepGoing => '继续';
 
   @override
-  String get hireEndHire => 'End hire';
+  String get hireEndHire => '结束包车';
 
   @override
   String hireTimeUsed(String time) {
-    return 'Time used: $time';
+    return '已用时间：$time';
   }
 
   @override
   String hireEndsAt(String time) {
-    return 'Ends at $time';
+    return '于 $time 结束';
   }
 
   @override
   String hireClockStarts(String duration) {
-    return 'The clock starts when your trip starts. $duration booked.';
+    return '计时从行程开始时算起。已预订 $duration。';
   }
 
   @override
   String hireKmOfIncluded(String used, String included) {
-    return '$used km of $included km included';
+    return '已用 $used 公里，共含 $included 公里';
   }
 
   @override
   String hireDriverAskedMore(String duration) {
-    return 'Your driver asked for $duration more.';
+    return '您的司机请求再加 $duration。';
   }
 
   @override
   String hireWaitingAnswer(String duration) {
-    return 'Waiting for an answer on $duration more.';
+    return '等待回复：再加 $duration。';
   }
 
   @override
-  String get hireAnswerDriver => 'Answer your driver';
+  String get hireAnswerDriver => '回复您的司机';
 
   @override
-  String get hireEachDayStarts => 'Each day starts at this time.';
+  String get hireEachDayStarts => '每天从这个时间开始。';
 
   @override
-  String get hireHowManyHoursADay => 'How many hours a day?';
+  String get hireHowManyHoursADay => '每天几小时？';
 
   @override
-  String get hireLess => 'Less';
+  String get hireLess => '减少';
 
   @override
-  String get hireMore => 'More';
+  String get hireMore => '增加';
 
   @override
-  String get hireRemoveStop => 'Remove this stop';
+  String get hireRemoveStop => '删除此停靠点';
 
   @override
-  String get hireDriverStaysAllDay => 'The driver stays with you all day';
+  String get hireDriverStaysAllDay => '司机全天陪同';
 
   @override
-  String get hireAddStopToPlan => 'Add a stop to the plan';
+  String get hireAddStopToPlan => '在计划中添加停靠点';
 
   @override
-  String get hireFirstDay => 'First day';
+  String get hireFirstDay => '第一天';
 
   @override
   String hireBookLeadHours(String hours) {
-    return 'Book at least $hours hours ahead.';
+    return '请至少提前 $hours 小时预订。';
   }
 
   @override
   String hireBookAheadDays(String days) {
-    return 'Book up to $days days ahead.';
+    return '最多可提前 $days 天预订。';
   }
 
   @override
   String hireStartsAtEachDay(String time) {
-    return 'Starts at $time each day';
+    return '每天 $time 开始';
   }
 
   @override
-  String get hireStartTime => 'Start time';
+  String get hireStartTime => '开始时间';
 
   @override
   String hireHowManyPeriods(String period) {
-    return 'How many ${period}s?';
+    return '多少个$period？';
   }
 
   @override
-  String get hireWorkingDays => 'Working days';
+  String get hireWorkingDays => '工作日';
 
   @override
-  String get hireHowManyDays => 'How many days?';
+  String get hireHowManyDays => '几天？';
 
   @override
-  String get hireOneDay => '1 day';
+  String get hireOneDay => '1 天';
 
   @override
   String hireNDays(String count) {
-    return '$count days';
+    return '$count 天';
   }
 
   @override
-  String get hireHoursADay => 'Hours a day';
+  String get hireHoursADay => '每天小时数';
 
   @override
-  String get hireSameDriverEveryDay => 'Same driver every day';
+  String get hireSameDriverEveryDay => '每天同一位司机';
 
   @override
-  String get hireSameDriverFallback =>
-      'If no one driver can take every day, we find a driver for each day.';
+  String get hireSameDriverFallback => '如果没有一位司机能接每一天，我们会为每天分别安排司机。';
 
   @override
-  String get hireDriverEachDay => 'A driver is found for each day.';
+  String get hireDriverEachDay => '每天分别安排一位司机。';
 
   @override
-  String get hireOvernightTrip => 'Overnight trip';
+  String get hireOvernightTrip => '过夜行程';
 
   @override
-  String get hireOvernightAway =>
-      'The driver stays away from home between the days.';
+  String get hireOvernightAway => '司机在这几天之间不回家过夜。';
 
   @override
   String hireOvernightAwayRate(String amount) {
-    return 'The driver stays away from home: $amount a night.';
+    return '司机在外过夜：每晚 $amount。';
   }
 
   @override
-  String get hireNoVehicleDaily =>
-      'No vehicle can be hired by the day here yet.';
+  String get hireNoVehicleDaily => '此地暂无可按天包车的车辆。';
 
   @override
   String hirePeriodSummary(String days, String km, String period) {
-    return '$days working days · $km km a $period included';
+    return '$days 个工作日 · 每$period含 $km 公里';
   }
 
   @override
   String hireHolidaysOff(String count) {
-    return '$count public holiday off';
+    return '$count 个公共假期不计';
   }
 
   @override
   String hireChargedToBusiness(String account) {
-    return 'Charged to $account as each day ends, on its monthly invoice.';
+    return '每天结束时计入 $account，列在其月结发票上。';
   }
 
   @override
-  String get hireNoBusiness =>
-      'This hire can\'t be charged to a business account. Choose GET.wallet.';
+  String get hireNoBusiness => '此包车不能计入企业账户。请选择 GET.wallet。';
 
   @override
-  String get hireReview => 'Review';
+  String get hireReview => '确认';
 
   @override
   String hireReviewPrice(String price) {
-    return 'Review · $price';
+    return '确认 · $price';
   }
 
   @override
   String hirePerDayLine(String price, String km) {
-    return '$price a day · $km km a day';
+    return '每天 $price · 每天 $km 公里';
   }
 
   @override
   String hirePerWeekLine(String price, String km) {
-    return '$price a week · $km km included';
+    return '每周 $price · 含 $km 公里';
   }
 
   @override
   String hirePerMonthLine(String price, String km) {
-    return '$price a month · $km km included';
+    return '每月 $price · 含 $km 公里';
   }
 
   @override
   String hireReviewYour(String title) {
-    return 'Review your $title';
+    return '确认您的$title';
   }
 
   @override
   String hireFirstLastDay(String first, String last) {
-    return 'First day $first, last day $last';
+    return '第一天 $first，最后一天 $last';
   }
 
   @override
-  String get hireSameDriverEveryDayNote => 'The same driver every day.';
+  String get hireSameDriverEveryDayNote => '每天同一位司机。';
 
   @override
   String hireReviewPeriodsBase(String periods, String days) {
-    return '$periods, $days working days';
+    return '$periods，$days 个工作日';
   }
 
   @override
@@ -1759,52 +1708,51 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String hireMealAllowance(String days) {
-    return 'Driver meal allowance × $days';
+    return '司机餐费 × $days';
   }
 
   @override
   String hireOvernightAllowance(String nights) {
-    return 'Overnight allowance × $nights';
+    return '过夜津贴 × $nights';
   }
 
   @override
-  String get hirePaidNow => 'Paid now';
+  String get hirePaidNow => '现在支付';
 
   @override
   String hireDepositNow(String percent) {
-    return 'Deposit now ($percent%)';
+    return '现在付订金（$percent%）';
   }
 
   @override
-  String get hireOnDay1 => 'On day 1';
+  String get hireOnDay1 => '第 1 天';
 
   @override
-  String get hireChargedBusinessEachDay =>
-      'Charged to the business account as each day ends.';
+  String get hireChargedBusinessEachDay => '每天结束时计入企业账户。';
 
   @override
   String hireFreeCancelUntil(String date, String time, String lateCancel) {
-    return 'Free cancellation until $date, $time. $lateCancel';
+    return '$date $time 前可免费取消。$lateCancel';
   }
 
   @override
   String hireNoticeDays(String days) {
-    return 'Once it has started, cancelling keeps the next $days days.';
+    return '开始后取消，仍需支付接下来 $days 天的费用。';
   }
 
   @override
   String hireKmADay(String km) {
-    return '$km km a day';
+    return '每天 $km 公里';
   }
 
   @override
   String hireKmAPeriod(String km, String period) {
-    return '$km km a $period';
+    return '每$period $km 公里';
   }
 
   @override
   String hireRatesLine(String km, String overtime, String extraKm) {
-    return '$km included. Overtime $overtime / hr, extra km $extraKm / km, fuel included. Tolls and parking are added as declared.';
+    return '含 $km。超时 $overtime / 小时，超出里程 $extraKm / 公里，含油费。过路费和停车费按申报另计。';
   }
 
   @override
@@ -1814,540 +1762,514 @@ class AppLocalizationsZh extends AppLocalizations {
     String overtime,
     String extraKm,
   ) {
-    return '$km included, extra km settled at the end of each $period. Overtime $overtime / hr, extra km $extraKm / km, fuel included. Tolls and parking are added as declared.';
+    return '含 $km，超出里程于每$period结束时结算。超时 $overtime / 小时，超出里程 $extraKm / 公里，含油费。过路费和停车费按申报另计。';
   }
 
   @override
-  String get hirePayDeposit => 'Pay the deposit';
+  String get hirePayDeposit => '支付订金';
 
   @override
-  String get hirePayAllNow => 'Pay it all now';
+  String get hirePayAllNow => '现在全额支付';
 
   @override
-  String get hireBook => 'Book';
+  String get hireBook => '预订';
 
   @override
   String hireBookPayNow(String amount) {
-    return 'Book · pay $amount now';
+    return '预订 · 现在支付 $amount';
   }
 
   @override
   String hireCancelYourQuestion(String title) {
-    return 'Cancel your $title?';
+    return '取消您的$title？';
   }
 
   @override
   String hireCancelStarted(String refund) {
-    return 'The days still to come are cancelled. $refund comes back to your GET.wallet.';
+    return '剩余的日子已取消。$refund 将退回您的 GET.wallet。';
   }
 
   @override
   String hireCancelFree(String refund) {
-    return 'It is free to cancel now. $refund comes back to your GET.wallet.';
+    return '现在可免费取消。$refund 将退回您的 GET.wallet。';
   }
 
   @override
   String hireCancelLate(String fee, String refund) {
-    return '$fee is kept for cancelling late. $refund comes back to your GET.wallet.';
+    return '因延迟取消扣留 $fee。$refund 将退回您的 GET.wallet。';
   }
 
   @override
-  String get hireKeepIt => 'Keep it';
+  String get hireKeepIt => '保留';
 
   @override
-  String get hireCancelTheHire => 'Cancel the hire';
+  String get hireCancelTheHire => '取消包车';
 
   @override
-  String get hireCancelled => 'Your hire is cancelled.';
+  String get hireCancelled => '您的包车已取消。';
 
   @override
   String hireFrom(String address) {
-    return 'From $address';
+    return '从 $address';
   }
 
   @override
   String hireAndMoreDays(String count, String date) {
-    return 'and $count more days, to $date';
+    return '及另外 $count 天，至 $date';
   }
 
   @override
-  String get myRideUnavailable => 'Unavailable';
+  String get myRideUnavailable => '不可用';
 
   @override
-  String get myRideOnline => 'Online';
+  String get myRideOnline => '在线';
 
   @override
   String myRideAway(String distance) {
-    return '$distance away';
+    return '距离 $distance';
   }
 
   @override
-  String get myRideOfferToYourDrivers => 'Offer to your drivers';
+  String get myRideOfferToYourDrivers => '发给您的司机';
 
   @override
-  String get myRideDone => 'Done';
+  String get myRideDone => '完成';
 
   @override
-  String get myRidePickerIntro =>
-      'They see your request first. If none of them takes it, it opens to every driver nearby.';
+  String get myRidePickerIntro => '他们会先看到您的请求。如果没人接单，就会开放给附近所有司机。';
 
   @override
-  String get myRideSelectAll => 'Select all';
+  String get myRideSelectAll => '全选';
 
   @override
-  String get myRidePickADriver => 'Pick a driver';
+  String get myRidePickADriver => '选择司机';
 
   @override
   String myRideFartherThanLimit(String limit) {
-    return 'Farther than your $limit limit';
+    return '超出您的 $limit 范围';
   }
 
   @override
   String myRideToNamesFirst(String names) {
-    return 'To $names first · Change';
+    return '先发给 $names · 更改';
   }
 
   @override
-  String get myRideOfferFavouritesFirst =>
-      'Offer it to your favourite drivers first';
+  String get myRideOfferFavouritesFirst => '先发给您的常用司机';
 
   @override
-  String get myRideNoLongerOpen => 'This request is no longer open.';
+  String get myRideNoLongerOpen => '此请求已关闭。';
 
   @override
-  String get myRideNotAvailableYet =>
-      'My Ride isn\'t available yet. Please check back later.';
+  String get myRideNotAvailableYet => 'My Ride 暂未开放。请稍后再来看看。';
 
   @override
-  String get myRideAllHaveIt =>
-      'All your available drivers already have this request.';
+  String get myRideAllHaveIt => '您所有可用的司机都已收到此请求。';
 
   @override
-  String get myRideAddADriver => 'Add a driver';
+  String get myRideAddADriver => '添加司机';
 
   @override
-  String get myRideAdd => 'Add';
+  String get myRideAdd => '添加';
 
   @override
-  String get myRideCantOffer =>
-      'Those drivers can\'t be offered this ride right now.';
+  String get myRideCantOffer => '目前无法将此行程发给这些司机。';
 
   @override
   String myRideOfferedToToo(String names) {
-    return 'Offered to $names too.';
+    return '也已发给 $names。';
   }
 
   @override
-  String get myRideYourDriver => 'your driver';
+  String get myRideYourDriver => '您的司机';
 
   @override
-  String get myRideNowOfferedAll => 'Now offered to all nearby drivers';
+  String get myRideNowOfferedAll => '现已发给附近所有司机';
 
   @override
   String myRideBookedDirectly(String name) {
-    return 'Booked directly with $name';
+    return '直接向 $name 预订';
   }
 
   @override
   String myRideOnlyNameGets(String name) {
-    return 'Only $name gets this request. If they can\'t take it, offer it to every driver nearby.';
+    return '只有 $name 会收到此请求。如果对方无法接单，请发给附近所有司机。';
   }
 
   @override
-  String get myRideOfferAllNearby => 'Offer to all nearby';
+  String get myRideOfferAllNearby => '发给附近所有司机';
 
   @override
   String myRideOfferedToYourDrivers(String names) {
-    return 'Offered to your drivers: $names';
+    return '已发给您的司机：$names';
   }
 
   @override
   String myRideOpensIn(String seconds) {
-    return 'Opens to all nearby drivers in ${seconds}s';
+    return '$seconds 秒后开放给附近所有司机';
   }
 
   @override
-  String get myRideSettings => 'My Ride settings';
+  String get myRideSettings => 'My Ride 设置';
 
   @override
-  String get myRideAddDriver => 'Add driver';
+  String get myRideAddDriver => '添加司机';
 
   @override
-  String get myRideNotAvailableTitle => 'My Ride isn\'t available yet';
+  String get myRideNotAvailableTitle => 'My Ride 暂未开放';
 
   @override
-  String get myRideComingSoon =>
-      'Favourite drivers are coming soon. Please check back later.';
+  String get myRideComingSoon => '常用司机功能即将推出。请稍后再来看看。';
 
   @override
   String myRideRemoveName(String name) {
-    return 'Remove $name';
+    return '移除 $name';
   }
 
   @override
   String myRideRemoveNameQuestion(String name) {
-    return 'Remove $name?';
+    return '移除 $name？';
   }
 
   @override
-  String get myRideRemoveBody =>
-      'They won\'t get your My Ride requests any more. You can add them again with their code.';
+  String get myRideRemoveBody => '对方将不再收到您的 My Ride 请求。您可以用对方的代码重新添加。';
 
   @override
-  String get myRideCancel => 'Cancel';
+  String get myRideCancel => '取消';
 
   @override
-  String get myRideRemove => 'Remove';
+  String get myRideRemove => '移除';
 
   @override
   String myRideRemoved(String name) {
-    return '$name removed from My Ride.';
+    return '已将 $name 从 My Ride 移除。';
   }
 
   @override
   String myRideCountOfMax(String count, String max) {
-    return '$count of $max favourite drivers';
+    return '$count/$max 位常用司机';
   }
 
   @override
   String get myRideIntro =>
-      'Book with My Ride on and your request goes to these drivers first. If none of them takes it in time, it opens to every driver nearby.';
+      '开启 My Ride 预订，您的请求会先发给这些司机。如果他们没有及时接单，就会开放给附近所有司机。';
 
   @override
-  String get myRideKeepDrivers => 'Keep the drivers you like';
+  String get myRideKeepDrivers => '留住您喜欢的司机';
 
   @override
-  String get myRideStepAsk => 'Ask your driver for their My Ride code or QR.';
+  String get myRideStepAsk => '向您的司机索取他们的 My Ride 代码或 QR。';
 
   @override
-  String get myRideStepTap =>
-      'Tap Add driver and enter the code, or scan the QR.';
+  String get myRideStepTap => '点击“添加司机”并输入代码，或扫描 QR。';
 
   @override
-  String get myRideStepBook =>
-      'When you book, turn on My Ride: your drivers see the request first, then it opens to everybody nearby.';
+  String get myRideStepBook => '预订时开启 My Ride：您的司机会先看到请求，然后再开放给附近所有人。';
 
   @override
-  String get myRideDriverAdded => 'Driver added to My Ride';
+  String get myRideDriverAdded => '司机已添加到 My Ride';
 
   @override
   String myRideNameAdded(String name) {
-    return '$name added to My Ride';
+    return '$name 已添加到 My Ride';
   }
 
   @override
-  String get myRideAddAnother => 'Add another';
+  String get myRideAddAnother => '再添加一位';
 
   @override
-  String get myRideCodeLabel => 'My Ride code';
+  String get myRideCodeLabel => 'My Ride 代码';
 
   @override
-  String get myRideCodeHelp =>
-      'Ask your driver for their My Ride code: 8 letters and numbers.';
+  String get myRideCodeHelp => '向您的司机索取 My Ride 代码：8 位字母和数字。';
 
   @override
-  String get myRideScanQr => 'Scan QR';
+  String get myRideScanQr => '扫描 QR';
 
   @override
-  String get myRideCameraOff =>
-      'Camera access is off. Allow it in your settings to scan, or paste the code below.';
+  String get myRideCameraOff => '相机权限已关闭。请在设置中允许后扫描，或在下方粘贴代码。';
 
   @override
-  String get myRideCameraUnavailable =>
-      'The camera is not available here. Paste the code below instead.';
+  String get myRideCameraUnavailable => '此处无法使用相机。请在下方粘贴代码。';
 
   @override
-  String get myRideNotGetCode => 'That isn\'t a GET.ride code.';
+  String get myRideNotGetCode => '这不是 GET.ride 代码。';
 
   @override
-  String get myRideNotMyRideQr =>
-      'That isn\'t a My Ride QR. Ask your driver to show their My Ride code.';
+  String get myRideNotMyRideQr => '这不是 My Ride QR。请让您的司机出示他们的 My Ride 代码。';
 
   @override
-  String get myRideNoFlashlightNow =>
-      'The flashlight isn\'t available right now.';
+  String get myRideNoFlashlightNow => '目前无法使用手电筒。';
 
   @override
-  String get myRideNoQrInImage =>
-      'No QR code found in that image. Try another, or paste the code below.';
+  String get myRideNoQrInImage => '该图片中找不到 QR 码。请换一张，或在下方粘贴代码。';
 
   @override
-  String get myRideScanGetCode => 'Scan a GET code';
+  String get myRideScanGetCode => '扫描 GET 代码';
 
   @override
-  String get myRideScanMyRideQr => 'Scan My Ride QR';
+  String get myRideScanMyRideQr => '扫描 My Ride QR';
 
   @override
-  String get myRideNoFlashlight => 'No flashlight on this device';
+  String get myRideNoFlashlight => '此设备没有手电筒';
 
   @override
-  String get myRideFlashlightOff => 'Turn flashlight off';
+  String get myRideFlashlightOff => '关闭手电筒';
 
   @override
-  String get myRideFlashlightOn => 'Turn flashlight on';
+  String get myRideFlashlightOn => '打开手电筒';
 
   @override
   String get myRidePointUniversal =>
-      'Point the camera at a GET.ride QR code: a GET.me, GET.now or referral code, a My Ride code or a wallet code.';
+      '将相机对准 GET.ride QR 码：GET.me、GET.now 或推荐码、My Ride 代码或钱包代码。';
 
   @override
-  String get myRidePointDriver =>
-      'Point the camera at your driver\'s My Ride QR.';
+  String get myRidePointDriver => '将相机对准您司机的 My Ride QR。';
 
   @override
-  String get myRidePhotoLibrary => 'Photo library';
+  String get myRidePhotoLibrary => '相册';
 
   @override
-  String get myRideFiles => 'Files';
+  String get myRideFiles => '文件';
 
   @override
-  String get myRideOrPasteCode => 'Or paste the code';
+  String get myRideOrPasteCode => '或粘贴代码';
 
   @override
-  String get myRidePaste => 'Paste';
+  String get myRidePaste => '粘贴';
 
   @override
-  String get myRideContinue => 'Continue';
+  String get myRideContinue => '继续';
 
   @override
-  String get myRideDefaultOn => 'Turn on My Ride by default when booking';
+  String get myRideDefaultOn => '预订时默认开启 My Ride';
 
   @override
-  String get myRideDefaultOnHelp =>
-      'Bookings start with your available drivers picked.';
+  String get myRideDefaultOnHelp => '预订时默认选中您可用的司机。';
 
   @override
-  String get myRideMaxDistance => 'Maximum distance';
+  String get myRideMaxDistance => '最远距离';
 
   @override
-  String get myRideMaxDistanceHelp =>
-      'Only drivers this close to your pickup get your request first. Drivers whose location is unknown still get it.';
+  String get myRideMaxDistanceHelp => '只有离您上车地点这么近的司机会先收到请求。位置未知的司机仍会收到。';
 
   @override
-  String get myRideNoLimit => 'No limit';
+  String get myRideNoLimit => '不限';
 
   @override
   String myRideKm(String km) {
-    return '$km km';
+    return '$km 公里';
   }
 
   @override
-  String get familyInviteWithPhone => 'Invite with a phone number';
+  String get familyInviteWithPhone => '用电话号码邀请';
 
   @override
-  String get familyInviteWithPhoneSub =>
-      'They read what joining means and tap Join. Nothing is shared before.';
+  String get familyInviteWithPhoneSub => '对方会先阅读加入的含义，再点击“加入”。在此之前不会共享任何内容。';
 
   @override
-  String get familyAddChildNoPhone => 'Add a child without a phone';
+  String get familyAddChildNoPhone => '添加没有手机的孩子';
 
   @override
-  String get familyAddChildNoPhoneSub =>
-      'A profile under you. You book their rides; the driver checks a pickup code.';
+  String get familyAddChildNoPhoneSub => '在您名下的个人资料。您为他们预订行程；司机会核对上车码。';
 
   @override
-  String get familyAskMoreTitle => 'Ask for more members';
+  String get familyAskMoreTitle => '申请更多成员';
 
   @override
   String familyAskCount(String count, String cap) {
-    return 'Your family has $count of $cap. An admin decides.';
+    return '您的家庭已有 $count/$cap 位成员。由管理员决定。';
   }
 
   @override
-  String get familyAskMembers => 'Members';
+  String get familyAskMembers => '成员';
 
   @override
-  String get familyFewer => 'Fewer';
+  String get familyFewer => '减少';
 
   @override
-  String get familyMore => 'More';
+  String get familyMore => '增加';
 
   @override
-  String get familyAskWhy => 'Why (optional)';
+  String get familyAskWhy => '原因（选填）';
 
   @override
-  String get familyCancel => 'Cancel';
+  String get familyCancel => '取消';
 
   @override
-  String get familySend => 'Send';
+  String get familySend => '发送';
 
   @override
-  String get familyAskSent =>
-      'Request sent. You get a message when an admin decides.';
+  String get familyAskSent => '申请已发送。管理员决定后您会收到消息。';
 
   @override
-  String get familyServicesTitle => 'Services they can use';
+  String get familyServicesTitle => '可使用的服务';
 
   @override
-  String get familyServicesAll => 'All the family covers';
+  String get familyServicesAll => '家庭支付的所有服务';
 
   @override
-  String get familyLocationTitle => 'Their location you can see';
+  String get familyLocationTitle => '您可以看到他们的位置';
 
   @override
-  String get familyLocationAlways => 'Always, if allowed';
+  String get familyLocationAlways => '始终，如获允许';
 
   @override
   String get familyLocationNote =>
-      'They are told before joining and see \"Shared with family\" whenever it is on. More than they agreed to waits for them to accept.';
+      '对方在加入前会被告知，并且在开启时会看到“已与家人共享”。超出对方同意范围的内容需等对方接受。';
 
   @override
-  String get familyMonthlyLimit => 'Monthly limit';
+  String get familyMonthlyLimit => '每月限额';
 
   @override
   String familyMonthlyHelper(String amount) {
-    return 'Empty: up to $amount, the most your area allows';
+    return '留空：最高 $amount，即您所在地区允许的上限';
   }
 
   @override
-  String get familyPerTripLimit => 'Per-trip limit';
+  String get familyPerTripLimit => '每趟限额';
 
   @override
-  String get familyPerTripNone => 'None';
+  String get familyPerTripNone => '无';
 
   @override
-  String get familyEnterAmount => 'Enter an amount.';
+  String get familyEnterAmount => '请输入金额。';
 
   @override
   String familyUpToAMonth(String amount) {
-    return 'Up to $amount a month.';
+    return '每月最高 $amount。';
   }
 
   @override
-  String get familyEnterName => 'Enter their name.';
+  String get familyEnterName => '请输入对方的姓名。';
 
   @override
-  String get familyEnterPhone => 'Enter their phone number.';
+  String get familyEnterPhone => '请输入对方的电话号码。';
 
   @override
   String familySavedNotice(String name) {
-    return 'Saved. $name gets a notice of the change.';
+    return '已保存。$name 会收到变更通知。';
   }
 
   @override
-  String get familyInvited =>
-      'Invited. They see the invite when they open GET.ride with that number.';
+  String get familyInvited => '已邀请。对方用该号码打开 GET.ride 时会看到邀请。';
 
   @override
-  String get familyInviteTitle => 'Invite a family member';
+  String get familyInviteTitle => '邀请家庭成员';
 
   @override
-  String get familyName => 'Name';
+  String get familyName => '姓名';
 
   @override
-  String get familyPhone => 'Phone number';
+  String get familyPhone => '电话号码';
 
   @override
-  String get familyRelationOptional => 'Relation (optional)';
+  String get familyRelationOptional => '关系（选填）';
 
   @override
-  String get familyRelationHintAdult => 'Daughter, husband, mother';
+  String get familyRelationHintAdult => '女儿、丈夫、母亲';
 
   @override
-  String get familyRelationHintChild => 'Son, daughter';
+  String get familyRelationHintChild => '儿子、女儿';
 
   @override
-  String get familySave => 'Save';
+  String get familySave => '保存';
 
   @override
-  String get familySendInvite => 'Send invite';
+  String get familySendInvite => '发送邀请';
 
   @override
-  String get familyEnterChildName => 'Enter the child\'s name.';
+  String get familyEnterChildName => '请输入孩子的姓名。';
 
   @override
-  String get familyEnterBirth => 'Enter the date of birth.';
+  String get familyEnterBirth => '请输入出生日期。';
 
   @override
-  String get familySaved => 'Saved.';
+  String get familySaved => '已保存。';
 
   @override
-  String get familyChildAdded =>
-      'Added. Book their rides from any booking screen.';
+  String get familyChildAdded => '已添加。可从任何预订页面为他们预订行程。';
 
   @override
-  String get familyAddChildTitle => 'Add a child';
+  String get familyAddChildTitle => '添加孩子';
 
   @override
   String familyChildUnder(String age) {
-    return 'Children under $age ride with an adult. ';
+    return '$age 岁以下的儿童须由成人陪同乘车。 ';
   }
 
   @override
-  String get familyChildWomenDrivers =>
-      'Women drivers take children\'s rides. ';
+  String get familyChildWomenDrivers => '儿童行程由女司机接送。 ';
 
   @override
-  String get familyChildCodeNote =>
-      'The driver checks a new 4-digit code at every pickup.';
+  String get familyChildCodeNote => '每次上车时，司机都会核对一个新的 4 位数代码。';
 
   @override
-  String get familyDateOfBirth => 'Date of birth';
+  String get familyDateOfBirth => '出生日期';
 
   @override
   String familyChildAgeLine(String age, String date) {
-    return 'Age $age · born $date';
+    return '$age 岁 · 出生于 $date';
   }
 
   @override
-  String get familyPhotoHelps => 'A photo helps the driver know them';
+  String get familyPhotoHelps => '照片能帮助司机认出他们';
 
   @override
-  String get familyUploading => 'Uploading';
+  String get familyUploading => '上传中';
 
   @override
-  String get familyAddPhoto => 'Add photo';
+  String get familyAddPhoto => '添加照片';
 
   @override
-  String get familyChangePhoto => 'Change photo';
+  String get familyChangePhoto => '更换照片';
 
   @override
-  String get familyAddChild => 'Add child';
+  String get familyAddChild => '添加孩子';
 
   @override
-  String get familyCancelInviteQ => 'Cancel the invite?';
+  String get familyCancelInviteQ => '取消邀请？';
 
   @override
   String familyRemoveQ(String name) {
-    return 'Remove $name?';
+    return '移除 $name？';
   }
 
   @override
-  String get familyInviteStops => 'The invite stops working.';
+  String get familyInviteStops => '邀请将失效。';
 
   @override
-  String get familyRemoveBody =>
-      'Nothing is shared any more and the family stops paying for them, at once.';
+  String get familyRemoveBody => '立即停止共享任何内容，家庭也将停止为对方付款。';
 
   @override
-  String get familyKeep => 'Keep';
+  String get familyKeep => '保留';
 
   @override
-  String get familyCancelInvite => 'Cancel invite';
+  String get familyCancelInvite => '取消邀请';
 
   @override
-  String get familyRemove => 'Remove';
+  String get familyRemove => '移除';
 
   @override
-  String get familyTitle => 'Family';
+  String get familyTitle => '家庭';
 
   @override
-  String get familyNotAvailable => 'Family isn\'t available in your area yet';
+  String get familyNotAvailable => '您所在地区暂未开放家庭功能';
 
   @override
-  String get familyRideAsFamily => 'Ride as a family';
+  String get familyRideAsFamily => '全家一起出行';
 
   @override
   String familyIntro(String max) {
-    return 'Invite up to $max people with their phone number, or add a child without a phone. They pay with your GET.wallet within the limits you set. Nobody is ever watched without knowing: members see what is shared and who can see them, and can leave at any time.';
+    return '用电话号码邀请最多 $max 人，或添加没有手机的孩子。他们在您设定的限额内用您的 GET.wallet 付款。任何人都不会在不知情的情况下被查看：成员可以看到共享了什么、谁能看到他们，并可随时退出。';
   }
 
   @override
-  String get familyAddMember => 'Add a member';
+  String get familyAddMember => '添加成员';
 
   @override
   String familySummary(String count, String cap, String spent) {
-    return '$count of $cap members · spent this month $spent';
+    return '$count/$cap 位成员 · 本月已花费 $spent';
   }
 
   @override
@@ -2357,163 +2279,163 @@ class AppLocalizationsZh extends AppLocalizations {
     String spent,
     String limits,
   ) {
-    return '$count of $cap members · spent this month $spent of $limits';
+    return '$count/$cap 位成员 · 本月已花费 $spent/$limits';
   }
 
   @override
-  String get familySharedWithYouNow => 'Shared with you now';
+  String get familySharedWithYouNow => '正在与您共享';
 
   @override
   String familyCapPending(String count) {
-    return 'You asked for $count members. An admin decides.';
+    return '您申请了 $count 位成员。由管理员决定。';
   }
 
   @override
-  String get familyAskMoreButton => 'Ask for more members';
+  String get familyAskMoreButton => '申请更多成员';
 
   @override
-  String get familyPillLive => 'Live';
+  String get familyPillLive => '行程中';
 
   @override
-  String get familyPillChild => 'Child';
+  String get familyPillChild => '孩子';
 
   @override
-  String get familyPillInvited => 'Invited';
+  String get familyPillInvited => '已邀请';
 
   @override
-  String get familyPillMember => 'Member';
+  String get familyPillMember => '成员';
 
   @override
-  String get familyNoPhone => '· no phone';
+  String get familyNoPhone => '· 无手机';
 
   @override
-  String get familyServicesNoneInArea => 'None in your area yet';
+  String get familyServicesNoneInArea => '您所在地区暂无';
 
   @override
-  String get familyServicesNone => 'None';
+  String get familyServicesNone => '无';
 
   @override
-  String get familyRowPaysWith => 'Pays with';
+  String get familyRowPaysWith => '付款方式';
 
   @override
-  String get familyRowWalletOnly => 'My GET.wallet only';
+  String get familyRowWalletOnly => '仅限我的 GET.wallet';
 
   @override
-  String get familyRowServices => 'Services';
+  String get familyRowServices => '服务';
 
   @override
-  String get familyPickupCode => 'Pickup code';
+  String get familyPickupCode => '上车码';
 
   @override
-  String get familyRowNewDigits => 'New 4 digits every ride';
+  String get familyRowNewDigits => '每趟新的 4 位数';
 
   @override
-  String get familyRowDriver => 'Driver';
+  String get familyRowDriver => '司机';
 
   @override
-  String get familyRowWomenDrivers => 'Women drivers (admin rule)';
+  String get familyRowWomenDrivers => '女司机（管理员规定）';
 
   @override
-  String get familyRowRidesAlone => 'Rides alone';
+  String get familyRowRidesAlone => '单独乘车';
 
   @override
   String familyRowAloneFrom(String age) {
-    return 'From $age; younger with an adult';
+    return '$age 岁起；更小须成人陪同';
   }
 
   @override
-  String get familyRowWillPay => 'Will pay with my GET.wallet';
+  String get familyRowWillPay => '将用我的 GET.wallet 付款';
 
   @override
-  String get familyRowPays => 'Pays with my GET.wallet';
+  String get familyRowPays => '用我的 GET.wallet 付款';
 
   @override
   String familyLimitUpTo(String amount) {
-    return 'Up to $amount a month';
+    return '每月最高 $amount';
   }
 
   @override
   String familyLimitUpToLeft(String amount, String left) {
-    return 'Up to $amount a month · $left left';
+    return '每月最高 $amount · 剩余 $left';
   }
 
   @override
   String familyLimitMonth(String amount) {
-    return '$amount a month';
+    return '每月 $amount';
   }
 
   @override
   String familyLimitMonthLeft(String amount, String left) {
-    return '$amount a month · $left left';
+    return '每月 $amount · 剩余 $left';
   }
 
   @override
-  String get familyRowPerTrip => 'Per trip';
+  String get familyRowPerTrip => '每趟';
 
   @override
   String familyUpTo(String amount) {
-    return 'Up to $amount';
+    return '最高 $amount';
   }
 
   @override
   String familyRowServicesOf(String name) {
-    return 'Services $name can use';
+    return '$name 可使用的服务';
   }
 
   @override
-  String get familyRowLocation => 'Location I can see';
+  String get familyRowLocation => '我能看到的位置';
 
   @override
-  String get familyLocationNever => 'Never';
+  String get familyLocationNever => '从不';
 
   @override
-  String get familyLocationOnceJoined => 'Only once they join';
+  String get familyLocationOnceJoined => '仅在对方加入后';
 
   @override
   String familyLocationAsked(String rule) {
-    return ' (asked: $rule)';
+    return ' （已申请：$rule）';
   }
 
   @override
   String familyRowWhoCanSee(String name) {
-    return 'Who can see $name';
+    return '谁能看到 $name';
   }
 
   @override
-  String get familyRowMe => 'Me (they see this list)';
+  String get familyRowMe => '我（对方能看到此列表）';
 
   @override
   String familyNoteChild(String age) {
-    return 'Rides alone from $age (admin rule); younger rides with an adult.';
+    return '$age 岁起可单独乘车（管理员规定）；更小须成人陪同。';
   }
 
   @override
   String familyNoteInvited(String name) {
-    return '$name reads all of this before accepting.';
+    return '$name 会在接受前阅读以上全部内容。';
   }
 
   @override
   String familyNoteMember(String name) {
-    return '$name saw these rules when joining and gets a notice when they change. They can leave any time.';
+    return '$name 加入时已看过这些规则，规则变更时会收到通知。对方可随时退出。';
   }
 
   @override
-  String get familyChange => 'Change';
+  String get familyChange => '更改';
 
   @override
-  String get familyYourHost => 'Your host';
+  String get familyYourHost => '您的家庭主账户';
 
   @override
   String familyYoureIn(String host) {
-    return 'You\'re in $host family';
+    return '您已加入 $host 家庭';
   }
 
   @override
-  String get familyWhatCovers => 'What the family covers';
+  String get familyWhatCovers => '家庭支付的范围';
 
   @override
   String familyCoversLine(String payer, String left, String limit) {
-    return '$payer: $left left of $limit this month.';
+    return '$payer：本月剩余 $left，限额 $limit。';
   }
 
   @override
@@ -2523,186 +2445,177 @@ class AppLocalizationsZh extends AppLocalizations {
     String limit,
     String perTrip,
   ) {
-    return '$payer: $left left of $limit this month, up to $perTrip a trip.';
+    return '$payer：本月剩余 $left，限额 $limit，每趟最高 $perTrip。';
   }
 
   @override
   String familyServicesLine(String services) {
-    return 'Services: $services.';
+    return '服务：$services。';
   }
 
   @override
   String familyCoversFees(String name) {
-    return 'Tips, waiting, luggage, add-ons, cancel fees and owed fees on a family trip go to $name too, inside your limit.';
+    return '家庭行程中的小费、等候费、行李费、附加服务、取消费和欠费也由 $name 支付，在您的限额内。';
   }
 
   @override
-  String get familyWhoCanSeeYou => 'Who can see you';
+  String get familyWhoCanSeeYou => '谁能看到您';
 
   @override
   String familyWhoNever(String name) {
-    return '$name (family host): not your location. $name sees the trips the family pays for.';
+    return '$name（家庭主账户）：看不到您的位置。$name 能看到家庭支付的行程。';
   }
 
   @override
   String familyWhoRide(String name) {
-    return '$name (family host): your location while you are on a ride the family covers.';
+    return '$name（家庭主账户）：在您乘坐家庭支付的行程时可看到您的位置。';
   }
 
   @override
   String familyWhoAlways(String name) {
-    return '$name (family host): your location, while Share with family is on.';
+    return '$name（家庭主账户）：在“与家人共享”开启时可看到您的位置。';
   }
 
   @override
-  String get familySafetyTeam =>
-      'GET.ride safety team: only when they open it for a report or SOS; every look is logged.';
+  String get familySafetyTeam => 'GET.ride 安全团队：仅在处理举报或 SOS 时查看；每次查看都有记录。';
 
   @override
-  String get familyShareWithFamily => 'Share with family';
+  String get familyShareWithFamily => '与家人共享';
 
   @override
   String familyShareSub(String name) {
-    return 'Let $name see where you are, also when you are not on a ride.';
+    return '让 $name 看到您的位置，包括您不在行程中时。';
   }
 
   @override
   String familyAsksMore(String name) {
-    return '$name asks to see more';
+    return '$name 请求查看更多';
   }
 
   @override
-  String get familyKeepAsIs => 'Keep as it is';
+  String get familyKeepAsIs => '保持不变';
 
   @override
-  String get familyAccept => 'Accept';
+  String get familyAccept => '接受';
 
   @override
-  String get familyLeaveQ => 'Leave the family?';
+  String get familyLeaveQ => '退出家庭？';
 
   @override
   String familyLeaveBody(String name) {
-    return 'Sharing stops at once and $name no longer pays for your trips.';
+    return '共享将立即停止，$name 也不再为您的行程付款。';
   }
 
   @override
-  String get familyStay => 'Stay';
+  String get familyStay => '留下';
 
   @override
-  String get familyLeave => 'Leave';
+  String get familyLeave => '退出';
 
   @override
-  String get familyLeft => 'You left the family. Nothing is shared any more.';
+  String get familyLeft => '您已退出家庭。不再共享任何内容。';
 
   @override
-  String get familyLeaveFamily => 'Leave family';
+  String get familyLeaveFamily => '退出家庭';
 
   @override
-  String get familyAdminLooks => 'Admin looks at my family';
+  String get familyAdminLooks => '管理员查看我家庭的记录';
 
   @override
-  String get familyAdminLooksNote =>
-      'An admin opens a family only with a reason. Every look is logged here.';
+  String get familyAdminLooksNote => '管理员只有在有理由时才会查看家庭。每次查看都记录在这里。';
 
   @override
-  String get familyNoLooks => 'No looks so far.';
+  String get familyNoLooks => '暂无查看记录。';
 
   @override
-  String get familyGetRideAdmin => 'GET.ride admin';
+  String get familyGetRideAdmin => 'GET.ride 管理员';
 
   @override
   String familyAddedYou(String name) {
-    return '$name added you to their family';
+    return '$name 把您加入了他们的家庭';
   }
 
   @override
-  String get familyReadWhatJoining =>
-      'Read what joining means. Nothing is shared until you tap Join.';
+  String get familyReadWhatJoining => '请阅读加入的含义。在您点击“加入家庭”之前不会共享任何内容。';
 
   @override
   String familyJoined(String host) {
-    return 'You joined $host family. You can leave at any time.';
+    return '您已加入 $host 家庭。您可以随时退出。';
   }
 
   @override
-  String get familyInviteAppBar => 'Family invite';
+  String get familyInviteAppBar => '家庭邀请';
 
   @override
-  String get familyNotNow => 'Not now';
+  String get familyNotNow => '以后再说';
 
   @override
-  String get familyJoinFamily => 'Join family';
+  String get familyJoinFamily => '加入家庭';
 
   @override
-  String get familySharedWithFamily => 'Shared with family';
+  String get familySharedWithFamily => '已与家人共享';
 
   @override
-  String get familyWhoCanSeeRide => 'Who can see this ride';
+  String get familyWhoCanSeeRide => '谁能看到此行程';
 
   @override
-  String get familyStopSharing => 'Stop sharing this trip';
+  String get familyStopSharing => '停止共享此行程';
 
   @override
   String familyPaidWith(String payer) {
-    return 'Paid with $payer';
+    return '已用 $payer 支付';
   }
 
   @override
   String familyPaidWithLeft(String payer, String left) {
-    return 'Paid with $payer ($left left this month)';
+    return '已用 $payer 支付（本月剩余 $left）';
   }
 
   @override
-  String get familyYourChild => 'Your child';
+  String get familyYourChild => '您的孩子';
 
   @override
   String familyChildsCode(String name) {
-    return '$name\'s pickup code';
+    return '$name 的上车码';
   }
 
   @override
-  String get familyCodeChecked =>
-      'Code checked. You get a message at pickup and drop-off.';
+  String get familyCodeChecked => '代码已核对。上车和下车时您会收到消息。';
 
   @override
-  String get familyCodeLocked =>
-      'The code was wrong too many times. Call the driver, then give a new code.';
+  String get familyCodeLocked => '代码错误次数过多。请打电话给司机，然后提供新代码。';
 
   @override
-  String get familyCodeNeeded =>
-      'The ride can\'t start without the code. You get a message at pickup and drop-off.';
+  String get familyCodeNeeded => '没有代码，行程无法开始。上车和下车时您会收到消息。';
 
   @override
-  String get familyNewCode => 'New code';
+  String get familyNewCode => '新代码';
 
   @override
-  String get familyEnter4Digits => 'Enter the 4 digits.';
+  String get familyEnter4Digits => '请输入 4 位数。';
 
   @override
-  String get familyCodeCorrect =>
-      'Code correct. The parent is following this ride.';
+  String get familyCodeCorrect => '代码正确。家长正在关注此行程。';
 
   @override
-  String get familyWrongCodeLocked =>
-      'Wrong code too many times: the parent gets a call and the ride waits.';
+  String get familyWrongCodeLocked => '代码错误次数过多：会致电家长，行程暂停等待。';
 
   @override
   String familyWrongCodeTry(String count) {
-    return 'Wrong code. $count try left.';
+    return '代码错误。还剩 $count 次机会。';
   }
 
   @override
   String familyWrongCodeTries(String count) {
-    return 'Wrong code. $count tries left.';
+    return '代码错误。还剩 $count 次机会。';
   }
 
   @override
-  String get familyChildPassenger => 'Child passenger';
+  String get familyChildPassenger => '儿童乘客';
 
   @override
-  String get familyWrongCodeLockedWait =>
-      'Wrong code too many times: the parent gets a call and the ride waits for a new code.';
+  String get familyWrongCodeLockedWait => '代码错误次数过多：会致电家长，行程等待新代码。';
 
   @override
-  String get familyCheckCode => 'Check code';
+  String get familyCheckCode => '核对代码';
 }

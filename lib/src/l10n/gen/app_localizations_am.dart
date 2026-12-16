@@ -49,981 +49,952 @@ class AppLocalizationsAm extends AppLocalizations {
   String get backend => 'አገልጋይ';
 
   @override
-  String get courierCodeConfirmed =>
-      'The courier confirmed the code. Delivered.';
+  String get courierCodeConfirmed => 'መልእክተኛው ኮዱን አረጋግጧል። ደርሷል።';
 
   @override
-  String get courierConfirmationCode => 'Confirmation code';
+  String get courierConfirmationCode => 'የማረጋገጫ ኮድ';
 
   @override
-  String get courierFewer => 'Fewer';
+  String get courierFewer => 'ቀንስ';
 
   @override
-  String get courierMore => 'More';
+  String get courierMore => 'ጨምር';
 
   @override
-  String get courierAddonRoundTrip => 'Round trip';
+  String get courierAddonRoundTrip => 'ደርሶ መልስ';
 
   @override
-  String get courierAddonStairsPickup => 'Stairs at pickup';
+  String get courierAddonStairsPickup => 'በመቀበያው ደረጃዎች';
 
   @override
   String courierAddonFloorsPrice(String price) {
-    return 'Floors without a lift, $price a floor';
+    return 'ሊፍት የሌላቸው ፎቆች፣ በአንድ ፎቅ $price';
   }
 
   @override
-  String get courierAddonFewerFloors => 'Fewer floors';
+  String get courierAddonFewerFloors => 'ያነሱ ፎቆች';
 
   @override
-  String get courierAddonMoreFloors => 'More floors';
+  String get courierAddonMoreFloors => 'ተጨማሪ ፎቆች';
 
   @override
-  String get courierAddonStairsDrop => 'Stairs at drop-off';
+  String get courierAddonStairsDrop => 'በማድረሻው ደረጃዎች';
 
   @override
-  String get courierAddonFloorsNoLift => 'Floors without a lift';
+  String get courierAddonFloorsNoLift => 'ሊፍት የሌላቸው ፎቆች';
 
   @override
   String courierAddonHelperFrom(String floors) {
-    return 'From $floors floors at either end, add a helper.';
+    return 'በየትኛውም ጫፍ ከ$floors ፎቆች ጀምሮ ረዳት ይጨምሩ።';
   }
 
   @override
-  String get courierAddonColdTruck => 'Cold truck';
+  String get courierAddonColdTruck => 'ማቀዝቀዣ ያለው መኪና';
 
   @override
-  String get courierAddonOr => ' or ';
+  String get courierAddonOr => ' ወይም ';
 
   @override
   String courierAddonColdNote(String levels) {
-    return '$levels; only refrigerated vehicles see it';
+    return '$levels፤ የሚያዩት ማቀዝቀዣ ያላቸው ተሽከርካሪዎች ብቻ ናቸው';
   }
 
   @override
-  String get courierAddonParcelCover => 'Parcel cover';
+  String get courierAddonParcelCover => 'የእሽግ ሽፋን';
 
   @override
-  String get courierAddonDeclaredValue => 'Declared value';
+  String get courierAddonDeclaredValue => 'የተገለጸ ዋጋ';
 
   @override
-  String get courierAddonLower => 'Lower';
+  String get courierAddonLower => 'ቀንስ';
 
   @override
-  String get courierAddonRaise => 'Raise';
+  String get courierAddonRaise => 'ጨምር';
 
   @override
   String courierAddonNotCovered(String items, String days) {
-    return 'Not covered: $items. Claims within $days days.';
+    return 'ሽፋን የሌላቸው፦ $items። የይገባኛል ጥያቄ በ$days ቀናት ውስጥ።';
   }
 
   @override
-  String get courierAddonCod => 'Cash on delivery for the item';
+  String get courierAddonCod => 'ለዕቃው በማድረስ ጊዜ በጥሬ ገንዘብ ክፍያ';
 
   @override
-  String get courierAddonCollect => 'Collect from recipient';
+  String get courierAddonCollect => 'ከተቀባዩ ይሰብሰቡ';
 
   @override
-  String get courierYouPay => 'You pay';
+  String get courierYouPay => 'የሚከፍሉት';
 
   @override
   String courierClaimStatus(String amount, String status) {
-    return 'Parcel cover claim for $amount: $status';
+    return 'የእሽግ ሽፋን ጥያቄ ለ$amount፦ $status';
   }
 
   @override
   String courierClaimPaid(String amount) {
-    return ', $amount paid to your GET.wallet';
+    return '፣ $amount ወደ GET.wallet ዎ ተከፍሏል';
   }
 
   @override
-  String get courierClaimReport => 'Report a problem with the parcel';
+  String get courierClaimReport => 'በእሽጉ ላይ ያለ ችግር ሪፖርት ያድርጉ';
 
   @override
-  String get courierClaimSent =>
-      'Claim sent. We will let you know the decision.';
+  String get courierClaimSent => 'ጥያቄው ተልኳል። ውሳኔውን እናሳውቅዎታለን።';
 
   @override
   String courierClaimCoveredUpTo(String amount) {
-    return 'Your parcel was covered up to $amount. The photos at pickup and hand-over are kept with the trip.';
+    return 'እሽግዎ እስከ $amount ድረስ ሽፋን ነበረው። በመቀበያና በርክክብ ጊዜ የተነሱት ፎቶዎች ከጉዞው ጋር ተቀምጠዋል።';
   }
 
   @override
-  String get courierClaimAmount => 'Amount to claim';
+  String get courierClaimAmount => 'የሚጠየቀው መጠን';
 
   @override
   String courierClaimUpTo(String amount) {
-    return 'Up to $amount';
+    return 'እስከ $amount';
   }
 
   @override
-  String get courierClaimWhatHappened => 'What happened';
+  String get courierClaimWhatHappened => 'ምን ተከሰተ';
 
   @override
-  String get courierClaimSending => 'Sending...';
+  String get courierClaimSending => 'በመላክ ላይ...';
 
   @override
-  String get courierClaimSend => 'Send the claim';
+  String get courierClaimSend => 'ጥያቄውን ላክ';
 
   @override
-  String get courierWhereToPickUp => 'Where to pick up';
+  String get courierWhereToPickUp => 'ከየት ይወሰድ';
 
   @override
-  String get courierWhereToDeliver => 'Where to deliver';
+  String get courierWhereToDeliver => 'የት ይድረስ';
 
   @override
-  String get courierRecipientCallNote =>
-      'The courier calls this number at drop-off.';
+  String get courierRecipientCallNote => 'መልእክተኛው በማድረሻው ላይ ወደዚህ ቁጥር ይደውላል።';
 
   @override
   String get courierRecipientSendNote =>
-      'We\'ll send them the tracking link and the confirmation code when the courier picks up.';
+      'መልእክተኛው እሽጉን ሲወስድ የመከታተያ ሊንኩንና የማረጋገጫ ኮዱን እንልክላቸዋለን።';
 
   @override
-  String get courierOfferYourPrice => 'Offer your price';
+  String get courierOfferYourPrice => 'ዋጋዎን ያቅርቡ';
 
   @override
   String courierOfferYourPriceFrom(String amount) {
-    return 'Offer your price, from $amount';
+    return 'ዋጋዎን ያቅርቡ፣ ከ$amount ጀምሮ';
   }
 
   @override
-  String get courierValueOfItems => 'Value of your items';
+  String get courierValueOfItems => 'የዕቃዎችዎ ዋጋ';
 
   @override
   String courierDeclaredHint(String amount) {
-    return 'Up to $amount. Items worth more need another way to send.';
+    return 'እስከ $amount። ከዚህ በላይ ዋጋ ያላቸው ዕቃዎች በሌላ መንገድ መላክ አለባቸው።';
   }
 
   @override
-  String get courierDeviceBlocked =>
-      'This device is not permitted to place a request.';
+  String get courierDeviceBlocked => 'ይህ መሣሪያ ጥያቄ እንዲያቀርብ አልተፈቀደለትም።';
 
   @override
-  String get courierYourCompany => 'your company';
+  String get courierYourCompany => 'ድርጅትዎ';
 
   @override
-  String get courierRequestSent =>
-      'Request sent. Couriers will send you their offers.';
+  String get courierRequestSent => 'ጥያቄው ተልኳል። መልእክተኞች አቅርቦታቸውን ይልኩልዎታል።';
 
   @override
-  String get courierMyDeliveries => 'My deliveries';
+  String get courierMyDeliveries => 'የእኔ ማድረሻዎች';
 
   @override
-  String get courierTitle => 'Courier';
+  String get courierTitle => 'መልእክተኛ';
 
   @override
-  String get courierTabSend => 'Send a parcel';
+  String get courierTabSend => 'እሽግ ይላኩ';
 
   @override
-  String get courierAddressDetails => 'Address details (floor, unit)';
+  String get courierAddressDetails => 'የአድራሻ ዝርዝር (ፎቅ፣ ክፍል)';
 
   @override
-  String get courierStreetBuilding => 'Street, building';
+  String get courierStreetBuilding => 'መንገድ፣ ሕንፃ';
 
   @override
-  String get courierPickup => 'Pickup';
+  String get courierPickup => 'መቀበያ';
 
   @override
-  String get courierDropOff => 'Drop-off';
+  String get courierDropOff => 'ማድረሻ';
 
   @override
-  String get courierRecipient => 'Recipient';
+  String get courierRecipient => 'ተቀባይ';
 
   @override
-  String get courierRecipientPhone => 'Recipient\'s phone number';
+  String get courierRecipientPhone => 'የተቀባዩ ስልክ ቁጥር';
 
   @override
-  String get courierWhatToDeliver => 'What to deliver';
+  String get courierWhatToDeliver => 'ምን ይድረስ';
 
   @override
-  String get courierOptional => 'Optional';
+  String get courierOptional => 'አማራጭ';
 
   @override
-  String get courierNoteHint => 'What is inside, how to handle it';
+  String get courierNoteHint => 'ውስጡ ምን እንዳለ፣ እንዴት መያዝ እንዳለበት';
 
   @override
-  String get courierVehicle => 'Vehicle';
+  String get courierVehicle => 'ተሽከርካሪ';
 
   @override
   String courierNoVehicle(String size) {
-    return 'No vehicle takes a $size parcel yet.';
+    return 'የ$size መጠን እሽግ የሚወስድ ተሽከርካሪ እስካሁን የለም።';
   }
 
   @override
-  String get courierSearchVehicles => 'Search vehicles';
+  String get courierSearchVehicles => 'ተሽከርካሪዎችን ፈልግ';
 
   @override
   String get courierBiggerSeeOffer =>
-      'Couriers on this vehicle, or a bigger one, see your offer.';
+      'በዚህ ወይም በትልቅ ተሽከርካሪ ላይ ያሉ መልእክተኞች አቅርቦትዎን ያያሉ።';
 
   @override
-  String get courierAddons => 'Add-ons';
+  String get courierAddons => 'ተጨማሪዎች';
 
   @override
-  String get courierProhibitedAck =>
-      'My parcel has none of the prohibited items';
+  String get courierProhibitedAck => 'እሽጌ ከተከለከሉ ዕቃዎች አንዱንም አልያዘም';
 
   @override
-  String get courierSeeProhibited => 'See the prohibited items';
+  String get courierSeeProhibited => 'የተከለከሉ ዕቃዎችን ይመልከቱ';
 
   @override
-  String get courierWhoPays => 'Who pays';
+  String get courierWhoPays => 'ማን ይከፍላል';
 
   @override
   String get courierRecipientPaysNote =>
-      'Cash to the courier when the parcel arrives. You pay nothing now.';
+      'እሽጉ ሲደርስ ለመልእክተኛው በጥሬ ገንዘብ። አሁን ምንም አይከፍሉም።';
 
   @override
-  String get courierYourPrice => 'Your price';
+  String get courierYourPrice => 'የእርስዎ ዋጋ';
 
   @override
   String courierDeliveryProtection(String help) {
-    return 'Delivery protection: a confirmation code. $help';
+    return 'የማድረስ ጥበቃ፦ የማረጋገጫ ኮድ። $help';
   }
 
   @override
-  String get courierFindCourier => 'Find a courier';
+  String get courierFindCourier => 'መልእክተኛ ፈልግ';
 
   @override
   String courierUpToKg(String kg) {
-    return 'up to $kg kg';
+    return 'እስከ $kg ኪ.ግ';
   }
 
   @override
-  String get freightClose => 'Close';
+  String get freightClose => 'ዝጋ';
 
   @override
-  String get freightNotYet => 'Not yet';
+  String get freightNotYet => 'ገና ነው';
 
   @override
-  String get freightAdded => 'Added';
+  String get freightAdded => 'ታክሏል';
 
   @override
-  String get freightProofOfDelivery => 'Proof of delivery';
+  String get freightProofOfDelivery => 'የማድረስ ማረጋገጫ';
 
   @override
-  String get freightAtPickup => 'At pickup';
+  String get freightAtPickup => 'በመቀበያው';
 
   @override
-  String get freightAtDropOff => 'At drop-off';
+  String get freightAtDropOff => 'በማድረሻው';
 
   @override
-  String get freightSignature => 'Signature';
+  String get freightSignature => 'ፊርማ';
 
   @override
-  String get freightSignForDelivery => 'Sign for the delivery';
+  String get freightSignForDelivery => 'ለማድረሱ ይፈርሙ';
 
   @override
-  String get freightSignNote =>
-      'Optional. Sign with your finger to confirm the cargo was delivered.';
+  String get freightSignNote => 'አማራጭ። ጭነቱ መድረሱን ለማረጋገጥ በጣትዎ ይፈርሙ።';
 
   @override
-  String get freightClear => 'Clear';
+  String get freightClear => 'አጽዳ';
 
   @override
-  String get freightSave => 'Save';
+  String get freightSave => 'አስቀምጥ';
 
   @override
-  String get freightSignatureSaved => 'Thanks, your signature is saved.';
+  String get freightSignatureSaved => 'እናመሰግናለን፣ ፊርማዎ ተቀምጧል።';
 
   @override
   String freightCourierWaited(String minutes, String amount) {
-    return 'The courier waited $minutes min: + $amount on the fare';
+    return 'መልእክተኛው $minutes ደቂቃ ጠብቋል፦ በዋጋው ላይ + $amount';
   }
 
   @override
   String freightDriverWaited(String minutes, String amount) {
-    return 'The driver waited $minutes min: + $amount on the fare';
+    return 'ሹፌሩ $minutes ደቂቃ ጠብቋል፦ በዋጋው ላይ + $amount';
   }
 
   @override
-  String get freightNoColdVehicle => 'No refrigerated vehicle is offered yet.';
+  String get freightNoColdVehicle => 'እስካሁን ማቀዝቀዣ ያለው ተሽከርካሪ የለም።';
 
   @override
   String freightChangedToCold(String vehicle) {
-    return 'Changed to $vehicle, a refrigerated vehicle.';
+    return 'ወደ $vehicle ተቀይሯል፣ ማቀዝቀዣ ያለው ተሽከርካሪ።';
   }
 
   @override
-  String get freightScheduledUnavailable =>
-      'Scheduled rides are not available.';
+  String get freightScheduledUnavailable => 'የታቀዱ ጉዞዎች አይገኙም።';
 
   @override
   String freightSchedulingFee(String amount) {
-    return '+ $amount scheduling fee';
+    return '+ $amount የቀጠሮ ክፍያ';
   }
 
   @override
-  String get freightNoClosedVehicle => 'No closed body vehicle is offered yet.';
+  String get freightNoClosedVehicle => 'እስካሁን ዝግ ሳጥን ያለው ተሽከርካሪ የለም።';
 
   @override
   String freightChangedToClosed(String vehicle) {
-    return 'Changed to $vehicle, a closed body vehicle.';
+    return 'ወደ $vehicle ተቀይሯል፣ ዝግ ሳጥን ያለው ተሽከርካሪ።';
   }
 
   @override
   String get freightCameraBlocked =>
-      'Couldn\'t open the camera. Check that GET.ride may use it in Settings.';
+      'ካሜራውን መክፈት አልተቻለም። GET.ride እንዲጠቀምበት በቅንብሮች ውስጥ መፈቀዱን ያረጋግጡ።';
 
   @override
   String get freightPhotosBlocked =>
-      'Couldn\'t open your photos. Check that GET.ride may use them in Settings.';
+      'ፎቶዎችዎን መክፈት አልተቻለም። GET.ride እንዲጠቀምባቸው በቅንብሮች ውስጥ መፈቀዱን ያረጋግጡ።';
 
   @override
-  String get freightValueOfItems => 'Value of your items';
+  String get freightValueOfItems => 'የዕቃዎችዎ ዋጋ';
 
   @override
   String freightDeclaredHint(String amount) {
-    return 'Up to $amount. Items worth more need another way to send.';
+    return 'እስከ $amount። ከዚህ በላይ ዋጋ ያላቸው ዕቃዎች በሌላ መንገድ መላክ አለባቸው።';
   }
 
   @override
-  String get freightDeviceBlocked =>
-      'This device is not permitted to place a request.';
+  String get freightDeviceBlocked => 'ይህ መሣሪያ ጥያቄ እንዲያቀርብ አልተፈቀደለትም።';
 
   @override
-  String get freightChooseTime => 'Choose the pickup time.';
+  String get freightChooseTime => 'የመቀበያ ሰዓቱን ይምረጡ።';
 
   @override
-  String get freightYourCompany => 'your company';
+  String get freightYourCompany => 'ድርጅትዎ';
 
   @override
-  String get freightScheduledTitle => 'Freight scheduled';
+  String get freightScheduledTitle => 'ጭነቱ ታቅዷል';
 
   @override
   String freightScheduledMessage(String time) {
-    return 'Pickup $time. We\'ll find your driver before then and let you know.';
+    return 'መቀበያ $time። ከዚያ በፊት ሹፌር አግኝተን እናሳውቅዎታለን።';
   }
 
   @override
-  String get freightRequestSent =>
-      'Request sent. Drivers will send you their offers.';
+  String get freightRequestSent => 'ጥያቄው ተልኳል። ሹፌሮች አቅርቦታቸውን ይልኩልዎታል።';
 
   @override
-  String get freightMyRequestsTitle => 'My freight requests';
+  String get freightMyRequestsTitle => 'የእኔ የጭነት ጥያቄዎች';
 
   @override
-  String get freightTitle => 'Freight';
+  String get freightTitle => 'ጭነት';
 
   @override
-  String get freightTabCreate => 'Create request';
+  String get freightTabCreate => 'ጥያቄ ፍጠር';
 
   @override
-  String get freightTabMine => 'My requests';
+  String get freightTabMine => 'የእኔ ጥያቄዎች';
 
   @override
-  String get freightPickupLocation => 'Pickup location';
+  String get freightPickupLocation => 'የመቀበያ ቦታ';
 
   @override
-  String get freightPickup => 'Pickup';
+  String get freightPickup => 'መቀበያ';
 
   @override
-  String get freightDestination => 'Destination';
+  String get freightDestination => 'መድረሻ';
 
   @override
-  String get freightPickupTime => 'Pickup time';
+  String get freightPickupTime => 'የመቀበያ ሰዓት';
 
   @override
-  String get freightCargoDescription => 'Description of the cargo';
+  String get freightCargoDescription => 'የጭነቱ መግለጫ';
 
   @override
-  String get freightVehicleSize => 'Vehicle size';
+  String get freightVehicleSize => 'የተሽከርካሪ መጠን';
 
   @override
-  String get freightNoVehicleSizes => 'No vehicle sizes yet';
+  String get freightNoVehicleSizes => 'እስካሁን የተሽከርካሪ መጠኖች የሉም';
 
   @override
-  String get freightOptions => 'Options';
+  String get freightOptions => 'አማራጮች';
 
   @override
-  String get freightWhatOptionsMean => 'What the options mean';
+  String get freightWhatOptionsMean => 'አማራጮቹ ምን ማለት ናቸው';
 
   @override
-  String get freightAddons => 'Add-ons';
+  String get freightAddons => 'ተጨማሪዎች';
 
   @override
-  String get freightProhibitedAck =>
-      'My cargo has none of the prohibited items';
+  String get freightProhibitedAck => 'ጭነቴ ከተከለከሉ ዕቃዎች አንዱንም አልያዘም';
 
   @override
-  String get freightSeeProhibited => 'See the prohibited items';
+  String get freightSeeProhibited => 'የተከለከሉ ዕቃዎችን ይመልከቱ';
 
   @override
-  String get freightRecipientOptional => 'Recipient (optional)';
+  String get freightRecipientOptional => 'ተቀባይ (አማራጭ)';
 
   @override
-  String get freightPayment => 'Payment';
+  String get freightPayment => 'ክፍያ';
 
   @override
-  String get freightCargoPicture => 'Picture of your cargo';
+  String get freightCargoPicture => 'የጭነትዎ ፎቶ';
 
   @override
-  String get freightPhotoNote => 'Optional. Drivers see it once they accept.';
+  String get freightPhotoNote => 'አማራጭ። ሹፌሮች ከተቀበሉ በኋላ ያዩታል።';
 
   @override
-  String get freightUploading => 'Uploading...';
+  String get freightUploading => 'በመጫን ላይ...';
 
   @override
-  String get freightRemovePhoto => 'Remove the photo';
+  String get freightRemovePhoto => 'ፎቶውን አስወግድ';
 
   @override
-  String get freightYourOffer => 'Your offer';
+  String get freightYourOffer => 'የእርስዎ አቅርቦት';
 
   @override
-  String get freightOfferYourFare => 'Offer your fare';
+  String get freightOfferYourFare => 'ዋጋዎን ያቅርቡ';
 
   @override
   String freightTotal(String amount) {
-    return 'Total $amount';
+    return 'ጠቅላላ $amount';
   }
 
   @override
-  String get freightCreateRequest => 'Create request';
+  String get freightCreateRequest => 'ጥያቄ ፍጠር';
 
   @override
-  String get freightPickupAddress => 'Pickup address';
+  String get freightPickupAddress => 'የመቀበያ አድራሻ';
 
   @override
-  String get freightDropAddress => 'Drop-off address';
+  String get freightDropAddress => 'የማድረሻ አድራሻ';
 
   @override
-  String get freightLoadingPoint => 'Cargo loading point';
+  String get freightLoadingPoint => 'ጭነት የሚጫንበት ቦታ';
 
   @override
-  String get freightDropPoint => 'Cargo drop-off point';
+  String get freightDropPoint => 'ጭነት የሚራገፍበት ቦታ';
 
   @override
-  String get freightAddress => 'Address';
+  String get freightAddress => 'አድራሻ';
 
   @override
-  String get freightSearchAddress => 'Search the address';
+  String get freightSearchAddress => 'አድራሻውን ፈልግ';
 
   @override
-  String get freightPinOnMap => 'Pin on the map';
+  String get freightPinOnMap => 'በካርታው ላይ ምልክት አድርግ';
 
   @override
-  String get freightHouseStreet => 'House number and street';
+  String get freightHouseStreet => 'የቤት ቁጥርና መንገድ';
 
   @override
-  String get freightHouseStreetHint => 'No. 12, Jalan Ampang, Level 3';
+  String get freightHouseStreetHint => 'ቁ. 12፣ Jalan Ampang፣ 3ኛ ፎቅ';
 
   @override
-  String get freightNext => 'Next';
+  String get freightNext => 'ቀጣይ';
 
   @override
-  String get freightDescriptionHint =>
-      'Single-door fridge and 6 boxes, 2nd floor, no lift';
+  String get freightDescriptionHint => 'ባለ አንድ በር ፍሪጅና 6 ሳጥኖች፣ 2ኛ ፎቅ፣ ሊፍት የለም';
 
   @override
-  String get freightDone => 'Done';
+  String get freightDone => 'ተጠናቋል';
 
   @override
-  String get freightWhichVehicle => 'Which vehicle suits your cargo?';
+  String get freightWhichVehicle => 'ለጭነትዎ የትኛው ተሽከርካሪ ይስማማል?';
 
   @override
-  String get freightSearchVehicles => 'Search vehicles';
+  String get freightSearchVehicles => 'ተሽከርካሪዎችን ፈልግ';
 
   @override
-  String get freightClosedBody => 'Closed body';
+  String get freightClosedBody => 'ዝግ ሳጥን';
 
   @override
-  String get freightNotClosedBody => 'Not a closed body';
+  String get freightNotClosedBody => 'ዝግ ሳጥን አይደለም';
 
   @override
-  String get freightOptionsAdded =>
-      'Helpers and options are added to your offer.';
+  String get freightOptionsAdded => 'ረዳቶችና አማራጮች በአቅርቦትዎ ላይ ይታከላሉ።';
 
   @override
-  String get freightProhibitedItems => 'Prohibited items';
+  String get freightProhibitedItems => 'የተከለከሉ ዕቃዎች';
 
   @override
-  String get freightSearchItems => 'Search items';
+  String get freightSearchItems => 'ዕቃዎችን ፈልግ';
 
   @override
-  String get freightRecipientNote =>
-      'We\'ll send them the tracking link when the trip starts.';
+  String get freightRecipientNote => 'ጉዞው ሲጀምር የመከታተያ ሊንኩን እንልክላቸዋለን።';
 
   @override
-  String get freightEnterRecipientPhone =>
-      'Enter the recipient\'s phone number.';
+  String get freightEnterRecipientPhone => 'የተቀባዩን ስልክ ቁጥር ያስገቡ።';
 
   @override
-  String get freightEnterPhone =>
-      'Enter a phone number, such as +60 12 345 6789.';
+  String get freightEnterPhone => 'እንደ +60 12 345 6789 ያለ ስልክ ቁጥር ያስገቡ።';
 
   @override
-  String get freightWhoReceives => 'Who receives it?';
+  String get freightWhoReceives => 'ማን ይቀበላል?';
 
   @override
-  String get freightRecipientName => 'Recipient\'s name';
+  String get freightRecipientName => 'የተቀባዩ ስም';
 
   @override
-  String get freightRecipientPhone => 'Recipient\'s phone';
+  String get freightRecipientPhone => 'የተቀባዩ ስልክ';
 
   @override
-  String get freightLoadDeliveriesFailed => 'Couldn\'t load your deliveries.';
+  String get freightLoadDeliveriesFailed => 'ማድረሻዎችዎን መጫን አልተቻለም።';
 
   @override
-  String get freightLoadRequestsFailed =>
-      'Couldn\'t load your freight requests.';
+  String get freightLoadRequestsFailed => 'የጭነት ጥያቄዎችዎን መጫን አልተቻለም።';
 
   @override
-  String get freightTryAgain => 'Try again';
+  String get freightTryAgain => 'እንደገና ይሞክሩ';
 
   @override
   String get freightNoDeliveries =>
-      'No deliveries yet. Send a parcel and couriers will send you their offers.';
+      'እስካሁን ማድረሻዎች የሉም። እሽግ ይላኩ፣ መልእክተኞችም አቅርቦታቸውን ይልኩልዎታል።';
 
   @override
   String get freightNoRequests =>
-      'No freight requests yet. Create one and drivers will send you their offers.';
+      'እስካሁን የጭነት ጥያቄዎች የሉም። አንድ ይፍጠሩ፣ ሹፌሮችም አቅርቦታቸውን ይልኩልዎታል።';
 
   @override
-  String get freightCancelTitle => 'Cancel this request?';
+  String get freightCancelTitle => 'ይህን ጥያቄ ይሰርዙ?';
 
   @override
-  String get freightCancelCouriers =>
-      'Couriers will no longer see it or send offers.';
+  String get freightCancelCouriers => 'መልእክተኞች ከአሁን በኋላ አያዩትም ወይም አቅርቦት አይልኩም።';
 
   @override
-  String get freightCancelDrivers =>
-      'Drivers will no longer see it or send offers.';
+  String get freightCancelDrivers => 'ሹፌሮች ከአሁን በኋላ አያዩትም ወይም አቅርቦት አይልኩም።';
 
   @override
-  String get freightKeepIt => 'Keep it';
+  String get freightKeepIt => 'ይቆይ';
 
   @override
-  String get freightCancelRequest => 'Cancel request';
+  String get freightCancelRequest => 'ጥያቄውን ሰርዝ';
 
   @override
   String freightYourOfferAmount(String amount) {
-    return 'your offer $amount';
+    return 'አቅርቦትዎ $amount';
   }
 
   @override
-  String get freightWaitingCourierOffers => 'Waiting for courier offers';
+  String get freightWaitingCourierOffers => 'የመልእክተኞችን አቅርቦት በመጠበቅ ላይ';
 
   @override
-  String get freightWaitingDriverOffers => 'Waiting for driver offers';
+  String get freightWaitingDriverOffers => 'የሹፌሮችን አቅርቦት በመጠበቅ ላይ';
 
   @override
-  String get freightOfferGone => 'That offer is no longer there.';
+  String get freightOfferGone => 'ያ አቅርቦት ከአሁን በኋላ የለም።';
 
   @override
-  String get cityToCity => 'City to City';
+  String get cityToCity => 'ከከተማ ወደ ከተማ';
 
   @override
-  String get cityHeroTitle =>
-      'Going further? Book a whole car to another city, door to door.';
+  String get cityHeroTitle => 'ራቅ ብለው ይሄዳሉ? ወደ ሌላ ከተማ ሙሉ መኪና ይያዙ፣ ከበር እስከ በር።';
 
   @override
   String get cityHeroBody =>
-      'GET.ride shows the fare most drivers accept. You choose, drivers offer.';
+      'GET.ride አብዛኞቹ ሹፌሮች የሚቀበሉትን ዋጋ ያሳያል። እርስዎ ይመርጣሉ፣ ሹፌሮች ያቀርባሉ።';
 
   @override
-  String get cityPlanATrip => 'Plan a trip';
+  String get cityPlanATrip => 'ጉዞ ያቅዱ';
 
   @override
-  String get cityBookSeatOnPosted => 'Book a seat on a posted trip';
+  String get cityBookSeatOnPosted => 'በተለጠፈ ጉዞ ላይ መቀመጫ ይያዙ';
 
   @override
-  String get cityYourTrips => 'Your trips';
+  String get cityYourTrips => 'ጉዞዎችዎ';
 
   @override
-  String get cityNoTrips => 'No City to City trips yet. Plan one above.';
+  String get cityNoTrips => 'እስካሁን የከተማ ወደ ከተማ ጉዞዎች የሉም። ከላይ አንዱን ያቅዱ።';
 
   @override
-  String get cityOffersFromDrivers => 'Offers from drivers';
+  String get cityOffersFromDrivers => 'ከሹፌሮች የቀረቡ አቅርቦቶች';
 
   @override
-  String get citySeatRequest => 'Seat request';
+  String get citySeatRequest => 'የመቀመጫ ጥያቄ';
 
   @override
-  String get cityTripDone => 'Trip done';
+  String get cityTripDone => 'ጉዞው ተጠናቋል';
 
   @override
-  String get cityYourTrip => 'Your trip';
+  String get cityYourTrip => 'ጉዞዎ';
 
   @override
-  String get cityTripNotFound => 'Trip not found';
+  String get cityTripNotFound => 'ጉዞው አልተገኘም';
 
   @override
-  String get cityCancelRequestQ => 'Cancel this request?';
+  String get cityCancelRequestQ => 'ይህን ጥያቄ ይሰርዙ?';
 
   @override
-  String get cityCancelRequestFreeHeld =>
-      'It is free. The fare held comes back to you.';
+  String get cityCancelRequestFreeHeld => 'ነጻ ነው። የተያዘው ዋጋ ይመለስልዎታል።';
 
   @override
-  String get cityCancelRequestFreeTold => 'It is free. The driver is told.';
+  String get cityCancelRequestFreeTold => 'ነጻ ነው። ሹፌሩ ይነገረዋል።';
 
   @override
-  String get cityKeepRequest => 'Keep request';
+  String get cityKeepRequest => 'ጥያቄው ይቆይ';
 
   @override
-  String get cityCancelRequest => 'Cancel request';
+  String get cityCancelRequest => 'ጥያቄውን ሰርዝ';
 
   @override
-  String get cityRequestCancelled => 'Request cancelled.';
+  String get cityRequestCancelled => 'ጥያቄው ተሰርዟል።';
 
   @override
-  String get cityFlexibleMark => '(± 30 min)';
+  String get cityFlexibleMark => '(± 30 ደቂቃ)';
 
   @override
   String cityTripLineYourFare(String trip) {
-    return '$trip · your fare';
+    return '$trip · የእርስዎ ዋጋ';
   }
 
   @override
   String get cityNoDriverYetFree =>
-      'No driver is booked yet, so it is free. Drivers stop seeing it.';
+      'እስካሁን ሹፌር አልተያዘም፣ ስለዚህ ነጻ ነው። ሹፌሮች ከእንግዲህ አያዩትም።';
 
   @override
-  String get cityKeepIt => 'Keep it';
+  String get cityKeepIt => 'ይቆይ';
 
   @override
-  String get cityDriverHadToCancel => 'Your driver had to cancel';
+  String get cityDriverHadToCancel => 'ሹፌርዎ መሰረዝ ነበረበት';
 
   @override
-  String get cityChangeFare => 'Change fare';
+  String get cityChangeFare => 'ዋጋ ቀይር';
 
   @override
   String cityCanLeave(String time) {
-    return 'Can leave $time';
+    return '$time መነሳት ይችላል';
   }
 
   @override
-  String get cityDecline => 'Decline';
+  String get cityDecline => 'አትቀበል';
 
   @override
-  String get cityAccept => 'Accept';
+  String get cityAccept => 'ተቀበል';
 
   @override
-  String get cityChangeYourFare => 'Change your fare';
+  String get cityChangeYourFare => 'ዋጋዎን ይቀይሩ';
 
   @override
   String cityFareBetween(String low, String high) {
-    return 'Between $low and $high on this route.';
+    return 'በዚህ መስመር ከ$low እስከ $high።';
   }
 
   @override
   String cityLowerFareBy(String amount) {
-    return 'Lower fare by $amount';
+    return 'ዋጋውን በ$amount ቀንስ';
   }
 
   @override
   String cityRaiseFareBy(String amount) {
-    return 'Raise fare by $amount';
+    return 'ዋጋውን በ$amount ጨምር';
   }
 
   @override
-  String get cityKeep => 'Keep';
+  String get cityKeep => 'ይቆይ';
 
   @override
-  String get citySaveFare => 'Save fare';
+  String get citySaveFare => 'ዋጋውን አስቀምጥ';
 
   @override
-  String get cityDriverPhoneNotYet =>
-      'The driver\'s phone number isn\'t available yet.';
+  String get cityDriverPhoneNotYet => 'የሹፌሩ ስልክ ቁጥር እስካሁን አይገኝም።';
 
   @override
-  String get cityCancelBookingQ => 'Cancel this booking?';
+  String get cityCancelBookingQ => 'ይህን ቦታ ማስያዝ ይሰርዙ?';
 
   @override
   String cityCancelFeeHeld(String hours, String fee) {
-    return 'It is less than $hours hours before you leave, so the cancel fee of $fee applies. It is kept from the fare held; the rest comes back to you.';
+    return 'ለመነሻዎ ከ$hours ሰዓት ያነሰ ቀርቷል፣ ስለዚህ የ$fee የስረዛ ክፍያ ተፈጻሚ ይሆናል። ከተያዘው ዋጋ ይቀነሳል፤ ቀሪው ይመለስልዎታል።';
   }
 
   @override
   String cityCancelFeeWallet(String hours, String fee) {
-    return 'It is less than $hours hours before you leave, so the cancel fee of $fee applies. It comes from your GET wallet and goes to the driver.';
+    return 'ለመነሻዎ ከ$hours ሰዓት ያነሰ ቀርቷል፣ ስለዚህ የ$fee የስረዛ ክፍያ ተፈጻሚ ይሆናል። ከGET wallet ዎ ተቀንሶ ለሹፌሩ ይሰጣል።';
   }
 
   @override
   String get cityCancelFreeHeld =>
-      'It is free to cancel now. The fare held comes back to you, and the driver is told.';
+      'አሁን መሰረዝ ነጻ ነው። የተያዘው ዋጋ ይመለስልዎታል፣ ሹፌሩም ይነገረዋል።';
 
   @override
-  String get cityCancelFreeTold =>
-      'It is free to cancel now. The driver is told.';
+  String get cityCancelFreeTold => 'አሁን መሰረዝ ነጻ ነው። ሹፌሩ ይነገረዋል።';
 
   @override
-  String get cityKeepBooking => 'Keep booking';
+  String get cityKeepBooking => 'ቦታ ማስያዙ ይቆይ';
 
   @override
   String cityCancelAndPay(String amount) {
-    return 'Cancel and pay $amount';
+    return 'ሰርዝና $amount ክፈል';
   }
 
   @override
-  String get cityCancelBooking => 'Cancel booking';
+  String get cityCancelBooking => 'ቦታ ማስያዙን ሰርዝ';
 
   @override
   String cityCancelledHeldLessFee(String fee) {
-    return 'Booking cancelled. The fare held came back to you, less the $fee cancel fee.';
+    return 'ቦታ ማስያዙ ተሰርዟል። የ$fee የስረዛ ክፍያ ተቀንሶ የተያዘው ዋጋ ተመልሶልዎታል።';
   }
 
   @override
   String cityCancelledWalletFee(String fee) {
-    return 'Booking cancelled. $fee was taken from your GET wallet.';
+    return 'ቦታ ማስያዙ ተሰርዟል። $fee ከGET wallet ዎ ተወስዷል።';
   }
 
   @override
-  String get cityCancelledHeldBack =>
-      'Booking cancelled. The fare held came back to your wallet.';
+  String get cityCancelledHeldBack => 'ቦታ ማስያዙ ተሰርዟል። የተያዘው ዋጋ ወደ ዋሌትዎ ተመልሷል።';
 
   @override
   String cityCancelledFeeOwed(String fee) {
-    return 'Booking cancelled. Your GET wallet was short, so the fee of $fee is owed.';
+    return 'ቦታ ማስያዙ ተሰርዟል። GET wallet ዎ በቂ አልነበረም፣ ስለዚህ የ$fee ክፍያ ዕዳ ሆኗል።';
   }
 
   @override
-  String get cityBookingCancelled => 'Booking cancelled.';
+  String get cityBookingCancelled => 'ቦታ ማስያዙ ተሰርዟል።';
 
   @override
-  String get cityChat => 'Chat';
+  String get cityChat => 'ውይይት';
 
   @override
-  String get cityCall => 'Call';
+  String get cityCall => 'ደውል';
 
   @override
-  String get cityDriverOnTheWay => 'Your driver is on the way';
+  String get cityDriverOnTheWay => 'ሹፌርዎ በመንገድ ላይ ነው';
 
   @override
-  String get cityOnTheTrip => 'On the trip';
+  String get cityOnTheTrip => 'በጉዞ ላይ';
 
   @override
-  String get cityBooked => 'Booked';
+  String get cityBooked => 'ተይዟል';
 
   @override
   String cityBookingLine(String ref, String kind, String price) {
-    return 'Booking $ref · $kind · $price';
+    return 'ቦታ ማስያዣ $ref · $kind · $price';
   }
 
   @override
-  String get cityPickupAtAddress => 'Pickup at the address';
+  String get cityPickupAtAddress => 'ከአድራሻው መሳፈር';
 
   @override
-  String get cityDoorPickup => 'Door pickup';
+  String get cityDoorPickup => 'ከበር መሳፈር';
 
   @override
   String cityDoorPickupExtra(String amount) {
-    return 'Door pickup, + $amount';
+    return 'ከበር መሳፈር፣ + $amount';
   }
 
   @override
-  String get cityMeetingPoint => 'Meeting point';
+  String get cityMeetingPoint => 'መገናኛ ቦታ';
 
   @override
-  String get cityTrip => 'Trip';
+  String get cityTrip => 'ጉዞ';
 
   @override
   String cityKindAtPrice(String kind, String price) {
-    return '$kind at $price';
+    return '$kind በ$price';
   }
 
   @override
-  String get cityPayment => 'Payment';
+  String get cityPayment => 'ክፍያ';
 
   @override
-  String get cityYourDriver => 'Your driver';
+  String get cityYourDriver => 'ሹፌርዎ';
 
   @override
-  String get cityIfPlansChange => 'If plans change';
+  String get cityIfPlansChange => 'ዕቅድ ከተቀየረ';
 
   @override
-  String get cityRatingThanks => 'Thank you. Your rating helps other riders.';
+  String get cityRatingThanks => 'እናመሰግናለን። ደረጃ አሰጣጥዎ ሌሎች ተሳፋሪዎችን ይረዳል።';
 
   @override
-  String get cityYouHaveArrived => 'You have arrived';
+  String get cityYouHaveArrived => 'ደርሰዋል';
 
   @override
   String cityDoneInCash(String ref, String price) {
-    return 'Booking $ref · $price in cash';
+    return 'ቦታ ማስያዣ $ref · $price በጥሬ ገንዘብ';
   }
 
   @override
   String cityDoneToPayInApp(String ref, String price) {
-    return 'Booking $ref · $price to pay in the app';
+    return 'ቦታ ማስያዣ $ref · $price በመተግበሪያው የሚከፈል';
   }
 
   @override
   String cityDoneInApp(String ref, String price) {
-    return 'Booking $ref · $price in the app';
+    return 'ቦታ ማስያዣ $ref · $price በመተግበሪያው';
   }
 
   @override
-  String get cityPayForYourTrip => 'Pay for your trip';
+  String get cityPayForYourTrip => 'ለጉዞዎ ይክፈሉ';
 
   @override
   String cityPayAfterNote(String amount) {
-    return 'In this region the fare is paid in the app after the trip: $amount.';
+    return 'በዚህ አካባቢ ዋጋው ከጉዞ በኋላ በመተግበሪያው ይከፈላል፦ $amount።';
   }
 
   @override
   String cityPayAmount(String amount) {
-    return 'Pay $amount';
+    return '$amount ክፈል';
   }
 
   @override
   String cityHowWasName(String name) {
-    return 'How was $name?';
+    return '$name እንዴት ነበር?';
   }
 
   @override
-  String get cityHowWasYourDriver => 'How was your driver?';
+  String get cityHowWasYourDriver => 'ሹፌርዎ እንዴት ነበር?';
 
   @override
-  String get cityYouRatedTrip => 'You rated this trip';
+  String get cityYouRatedTrip => 'ይህን ጉዞ ደረጃ ሰጥተውታል';
 
   @override
   String cityOneStar(String count) {
-    return '$count star';
+    return '$count ኮከብ';
   }
 
   @override
   String cityStars(String count) {
-    return '$count stars';
+    return '$count ኮከቦች';
   }
 
   @override
-  String get cityAnythingToAdd => 'Anything to add? (optional)';
+  String get cityAnythingToAdd => 'የሚጨምሩት ነገር አለ? (አማራጭ)';
 
   @override
-  String get citySendRating => 'Send rating';
+  String get citySendRating => 'ደረጃውን ላክ';
 
   @override
-  String get cityPlanAnotherTrip => 'Plan another trip';
+  String get cityPlanAnotherTrip => 'ሌላ ጉዞ ያቅዱ';
 
   @override
-  String get cityEndedExpired =>
-      'No driver took this trip before the time to leave.';
+  String get cityEndedExpired => 'ከመነሻ ሰዓቱ በፊት ይህን ጉዞ የወሰደ ሹፌር የለም።';
 
   @override
-  String get cityEndedRefunded =>
-      'Cancelled. The fare held in the app was given back.';
+  String get cityEndedRefunded => 'ተሰርዟል። በመተግበሪያው የተያዘው ዋጋ ተመልሷል።';
 
   @override
   String cityEndedRefundedLessFee(String fee) {
-    return 'Cancelled. The fare held was given back, less the $fee cancel fee.';
+    return 'ተሰርዟል። የ$fee የስረዛ ክፍያ ተቀንሶ የተያዘው ዋጋ ተመልሷል።';
   }
 
   @override
   String cityEndedFeeOwed(String fee) {
-    return 'A cancel fee of $fee is owed. Pay it in Wallet.';
+    return 'የ$fee የስረዛ ክፍያ ዕዳ አለ። በዋሌት ውስጥ ይክፈሉት።';
   }
 
   @override
   String cityEndedFeePaid(String fee) {
-    return 'A cancel fee of $fee was paid from your GET wallet.';
+    return 'የ$fee የስረዛ ክፍያ ከGET wallet ዎ ተከፍሏል።';
   }
 
   @override
-  String get cityEndedByGetRide => 'Cancelled by GET.ride. No fee.';
+  String get cityEndedByGetRide => 'በGET.ride ተሰርዟል። ክፍያ የለም።';
 
   @override
-  String get cityEndedNoFee => 'Cancelled. No fee.';
+  String get cityEndedNoFee => 'ተሰርዟል። ክፍያ የለም።';
 
   @override
-  String get cityFindAnotherTrip => 'Find another trip';
+  String get cityFindAnotherTrip => 'ሌላ ጉዞ ፈልግ';
 
   @override
-  String get cityPlanTripAgain => 'Plan the trip again';
+  String get cityPlanTripAgain => 'ጉዞውን እንደገና ያቅዱ';
 
   @override
-  String get cityFromCity => 'From city';
+  String get cityFromCity => 'መነሻ ከተማ';
 
   @override
-  String get cityToCityLabel => 'To city';
+  String get cityToCityLabel => 'መድረሻ ከተማ';
 
   @override
   String cityRouteFromTo(String from, String to) {
-    return '$from to $to';
+    return 'ከ$from ወደ $to';
   }
 
   @override
-  String get cityPick => 'Pick';
+  String get cityPick => 'ምረጥ';
 
   @override
-  String get cityBookASeat => 'Book a seat';
+  String get cityBookASeat => 'መቀመጫ ይያዙ';
 
   @override
-  String get cityWholeCar => 'Whole car';
+  String get cityWholeCar => 'ሙሉ መኪና';
 
   @override
-  String get cityDayAnyNext14 => 'Day (any in the next 14 days if empty)';
+  String get cityDayAnyNext14 => 'ቀን (ባዶ ከሆነ በሚቀጥሉት 14 ቀናት ውስጥ ማንኛውም)';
 
   @override
-  String get citySeats => 'Seats';
+  String get citySeats => 'መቀመጫዎች';
 
   @override
-  String get cityFewerSeats => 'Fewer seats';
+  String get cityFewerSeats => 'ያነሱ መቀመጫዎች';
 
   @override
-  String get cityMoreSeats => 'More seats';
+  String get cityMoreSeats => 'ተጨማሪ መቀመጫዎች';
 
   @override
-  String get cityFindTrips => 'Find trips';
+  String get cityFindTrips => 'ጉዞዎችን ፈልግ';
 
   @override
   String citySeatCountOne(String count) {
-    return '$count seat';
+    return '$count መቀመጫ';
   }
 
   @override
   String citySeatCountMany(String count) {
-    return '$count seats';
+    return '$count መቀመጫዎች';
   }
 
   @override
-  String get cityNoTripsFound => 'No trips found';
+  String get cityNoTripsFound => 'ምንም ጉዞ አልተገኘም';
 
   @override
-  String get cityTryAnotherDay => 'Try another day, or book a whole car.';
+  String get cityTryAnotherDay => 'ሌላ ቀን ይሞክሩ፣ ወይም ሙሉ መኪና ይያዙ።';
 
   @override
-  String get cityWomenOnlyVerify =>
-      'Women only: verify your ID as a woman to book.';
+  String get cityWomenOnlyVerify => 'ለሴቶች ብቻ፦ ለመያዝ መታወቂያዎን እንደ ሴት ያረጋግጡ።';
 
   @override
-  String get cityYourPickupAddress => 'Your pickup address';
+  String get cityYourPickupAddress => 'የመሳፈሪያ አድራሻዎ';
 
   @override
-  String get cityProblemWomenOnly => 'This trip is for women only.';
+  String get cityProblemWomenOnly => 'ይህ ጉዞ ለሴቶች ብቻ ነው።';
 
   @override
-  String get cityProblemRecipient =>
-      'Give the recipient\'s name and phone number.';
+  String get cityProblemRecipient => 'የተቀባዩን ስምና ስልክ ቁጥር ያስገቡ።';
 
   @override
-  String get cityProblemSeats => 'Not enough seats are left.';
+  String get cityProblemSeats => 'በቂ መቀመጫዎች አልቀሩም።';
 
   @override
-  String get cityProblemPickAddress => 'Pick your pickup address.';
+  String get cityProblemPickAddress => 'የመሳፈሪያ አድራሻዎን ይምረጡ።';
 
   @override
-  String get cityProblemTooFar =>
-      'Your address is too far off the route. Pick a meeting point.';
+  String get cityProblemTooFar => 'አድራሻዎ ከመስመሩ በጣም ርቋል። መገናኛ ቦታ ይምረጡ።';
 
   @override
-  String get cityProblemPickPay => 'Pick how to pay.';
+  String get cityProblemPickPay => 'እንዴት እንደሚከፍሉ ይምረጡ።';
 
   @override
-  String get cityProblemPickWay => 'Pick a way to pay.';
+  String get cityProblemPickWay => 'የመክፈያ መንገድ ይምረጡ።';
 
   @override
   String citySeatBooked(String driver) {
-    return 'Booked. $driver sees you on the trip; reminders follow your settings.';
+    return 'ተይዟል። $driver በጉዞው ላይ ያይዎታል፤ ማስታወሻዎች እንደ ቅንብሮችዎ ይመጣሉ።';
   }
 
   @override
   String citySeatRequestSent(String driver) {
-    return 'Request sent. $driver answers soon; you can chat meanwhile.';
+    return 'ጥያቄው ተልኳል። $driver በቅርቡ ይመልሳል፤ እስከዚያው መወያየት ይችላሉ።';
   }
 
   @override
-  String get cityFamilyHost => 'Family host';
+  String get cityFamilyHost => 'የቤተሰብ አስተናጋጅ';
 
   @override
   String cityOwnerGetWallet(String owner) {
@@ -1031,725 +1002,716 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get cityYourCoins => 'your coins';
+  String get cityYourCoins => 'ሳንቲሞችዎ';
 
   @override
-  String get cityYourGetWallet => 'your GET wallet';
+  String get cityYourGetWallet => 'GET wallet ዎ';
 
   @override
-  String get citySendAParcel => 'Send a parcel';
+  String get citySendAParcel => 'እሽግ ይላኩ';
 
   @override
   String citySeatsLeftOf(String left, String total) {
-    return '$left of $total seats left';
+    return 'ከ$total መቀመጫዎች $left ቀርተዋል';
   }
 
   @override
-  String get citySuitcaseEach => '1 suitcase each';
+  String get citySuitcaseEach => 'ለእያንዳንዱ 1 ሻንጣ';
 
   @override
-  String get citySmallBagsOnly => 'Small bags only';
+  String get citySmallBagsOnly => 'ትናንሽ ቦርሳዎች ብቻ';
 
   @override
-  String get cityWomenOnly => 'Women only';
+  String get cityWomenOnly => 'ለሴቶች ብቻ';
 
   @override
-  String get cityASeat => 'A seat';
+  String get cityASeat => 'አንድ መቀመጫ';
 
   @override
-  String get cityAParcel => 'A parcel';
+  String get cityAParcel => 'አንድ እሽግ';
 
   @override
   String cityParcelUpTo(String size, String price) {
-    return 'Parcel up to $size, $price';
+    return 'እስከ $size መጠን ያለ እሽግ፣ $price';
   }
 
   @override
-  String get citySizeSmall => 'small';
+  String get citySizeSmall => 'ትንሽ';
 
   @override
-  String get cityWhoCollects => 'Who collects it';
+  String get cityWhoCollects => 'ማን ይቀበለዋል';
 
   @override
-  String get cityTheirPhone => 'Their phone number';
+  String get cityTheirPhone => 'የእነሱ ስልክ ቁጥር';
 
   @override
-  String get cityWhatsInIt => 'What\'s in it (optional)';
+  String get cityWhatsInIt => 'ውስጡ ምን አለ (አማራጭ)';
 
   @override
-  String get cityWhoRides => 'Who rides';
+  String get cityWhoRides => 'ማን ይጓዛል';
 
   @override
-  String get cityMe => 'Me';
+  String get cityMe => 'እኔ';
 
   @override
-  String get cityYou => 'You';
+  String get cityYou => 'እርስዎ';
 
   @override
   String cityPassengerN(String n) {
-    return 'Passenger $n';
+    return 'ተሳፋሪ $n';
   }
 
   @override
-  String get cityWhereToHandOver => 'Where to hand it over';
+  String get cityWhereToHandOver => 'የት ይረከብ';
 
   @override
-  String get cityWhereToMeet => 'Where to meet';
+  String get cityWhereToMeet => 'የት እንገናኝ';
 
   @override
   String cityMeetingPointAt(String time) {
-    return 'Meeting point · $time';
+    return 'መገናኛ ቦታ · $time';
   }
 
   @override
-  String get cityMyAddress => 'My address';
+  String get cityMyAddress => 'አድራሻዬ';
 
   @override
   String cityMyAddressName(String name) {
-    return 'My address: $name';
+    return 'አድራሻዬ፦ $name';
   }
 
   @override
   String cityDoorPickupWithin(String km, String price) {
-    return 'Door pickup within $km km of the route, + $price a km';
+    return 'ከመስመሩ በ$km ኪ.ሜ ውስጥ ከበር መሳፈር፣ በኪ.ሜ + $price';
   }
 
   @override
   String cityTooFar(String km, String max) {
-    return 'Too far: $km km off the route (up to $max km)';
+    return 'በጣም ሩቅ፦ ከመስመሩ $km ኪ.ሜ (እስከ $max ኪ.ሜ)';
   }
 
   @override
-  String get citySeeCoriders => 'You see who else rides once you are booked.';
+  String get citySeeCoriders => 'ቦታ ከያዙ በኋላ ሌላ ማን እንደሚጓዝ ያያሉ።';
 
   @override
   String cityPaidNowFrom(String from) {
-    return 'Paid now from $from.';
+    return 'አሁን ከ$from ተከፍሏል።';
   }
 
   @override
   String cityPaidNowFromOwed(String from, String owed) {
-    return 'Paid now from $from, with $owed owed.';
+    return 'አሁን ከ$from ተከፍሏል፣ ከ$owed ዕዳ ጋር።';
   }
 
   @override
   String cityPaidNowFromBack(String from) {
-    return 'Paid now from $from; back in full if the driver declines.';
+    return 'አሁን ከ$from ተከፍሏል፤ ሹፌሩ ካልተቀበለ ሙሉ በሙሉ ይመለሳል።';
   }
 
   @override
   String cityPaidNowFromOwedBack(String from, String owed) {
-    return 'Paid now from $from, with $owed owed; back in full if the driver declines.';
+    return 'አሁን ከ$from ተከፍሏል፣ ከ$owed ዕዳ ጋር፤ ሹፌሩ ካልተቀበለ ሙሉ በሙሉ ይመለሳል።';
   }
 
   @override
-  String get cityPaidAfterTrip => 'Paid in the app after the trip.';
+  String get cityPaidAfterTrip => 'ከጉዞ በኋላ በመተግበሪያው ይከፈላል።';
 
   @override
-  String get cityTotal => 'Total';
+  String get cityTotal => 'ጠቅላላ';
 
   @override
   String cityRiding(String names) {
-    return 'Riding: $names';
+    return 'ተጓዦች፦ $names';
   }
 
   @override
-  String get cityRidingWithYou => 'Riding with you';
+  String get cityRidingWithYou => 'ከእርስዎ ጋር የሚጓዙ';
 
   @override
-  String get cityWaitingForDriver => 'Waiting for the driver';
+  String get cityWaitingForDriver => 'ሹፌሩን በመጠበቅ ላይ';
 
   @override
-  String get cityDriverApproves => 'The driver approves each rider.';
+  String get cityDriverApproves => 'ሹፌሩ እያንዳንዱን ተሳፋሪ ያጸድቃል።';
 
   @override
   String cityDriverAnswersBy(String time) {
-    return 'The driver answers by $time; if not, the request lapses.';
+    return 'ሹፌሩ እስከ $time ይመልሳል፤ ካልመለሰ ጥያቄው ይቋረጣል።';
   }
 
   @override
   String cityDriverAnswersByHeld(String time) {
-    return 'The driver answers by $time; if not, the request lapses and the fare held comes back.';
+    return 'ሹፌሩ እስከ $time ይመልሳል፤ ካልመለሰ ጥያቄው ይቋረጣልና የተያዘው ዋጋ ይመለሳል።';
   }
 
   @override
-  String get cityHeadWhere => 'Where are you going?';
+  String get cityHeadWhere => 'ወዴት ይሄዳሉ?';
 
   @override
-  String get cityHeadWhen => 'When do you leave?';
+  String get cityHeadWhen => 'መቼ ይነሳሉ?';
 
   @override
-  String get cityHeadCar => 'Which car?';
+  String get cityHeadCar => 'የትኛው መኪና?';
 
   @override
-  String get cityHeadFare => 'Your fare';
+  String get cityHeadFare => 'የእርስዎ ዋጋ';
 
   @override
-  String get cityHeadCheck => 'Check your trip';
+  String get cityHeadCheck => 'ጉዞዎን ያረጋግጡ';
 
   @override
-  String get cityPickupAddress => 'Pickup address';
+  String get cityPickupAddress => 'የመሳፈሪያ አድራሻ';
 
   @override
-  String get cityDropAddress => 'Drop-off address';
+  String get cityDropAddress => 'የመውረጃ አድራሻ';
 
   @override
-  String get cityTimeToLeave => 'Time to leave';
+  String get cityTimeToLeave => 'የመነሻ ሰዓት';
 
   @override
-  String get cityClose => 'Close';
+  String get cityClose => 'ዝጋ';
 
   @override
   String cityStepOf5(String step) {
-    return 'Step $step of 5';
+    return 'ደረጃ $step ከ5';
   }
 
   @override
-  String get cityBack => 'Back';
+  String get cityBack => 'ተመለስ';
 
   @override
-  String get cityNext => 'Next';
+  String get cityNext => 'ቀጣይ';
 
   @override
-  String get cityFindADriver => 'Find a driver';
+  String get cityFindADriver => 'ሹፌር ፈልግ';
 
   @override
-  String get citySwap => 'Swap';
+  String get citySwap => 'አቀያይር';
 
   @override
   String get cityNoRoad =>
-      'We couldn\'t work out the road between these addresses. Pick them again.';
+      'በእነዚህ አድራሻዎች መካከል ያለውን መንገድ ማግኘት አልቻልንም። እንደገና ይምረጧቸው።';
 
   @override
-  String get cityPickADay => 'Pick a day';
+  String get cityPickADay => 'ቀን ይምረጡ';
 
   @override
-  String get cityAndATime => 'and a time to leave';
+  String get cityAndATime => 'እና የመነሻ ሰዓት';
 
   @override
-  String get cityDate => 'Date';
+  String get cityDate => 'ቀን';
 
   @override
-  String get cityTime => 'Time';
+  String get cityTime => 'ሰዓት';
 
   @override
-  String get cityFlexible30 => 'Flexible ± 30 min';
+  String get cityFlexible30 => 'ተለዋዋጭ ± 30 ደቂቃ';
 
   @override
-  String get cityMoreDrivers => 'More drivers can take it';
+  String get cityMoreDrivers => 'ብዙ ሹፌሮች ሊወስዱት ይችላሉ';
 
   @override
   String cityBookAheadDay(String days) {
-    return 'Book up to $days day ahead on this route.';
+    return 'በዚህ መስመር እስከ $days ቀን አስቀድመው ይያዙ።';
   }
 
   @override
   String cityBookAheadDays(String days) {
-    return 'Book up to $days days ahead on this route.';
+    return 'በዚህ መስመር እስከ $days ቀናት አስቀድመው ይያዙ።';
   }
 
   @override
-  String get cityOnlyYourGroup => 'Only your group, straight to the address';
+  String get cityOnlyYourGroup => 'የእርስዎ ቡድን ብቻ፣ በቀጥታ ወደ አድራሻው';
 
   @override
-  String get cityShareSeat => 'Share and pay per seat';
+  String get cityShareSeat => 'ይጋሩና በመቀመጫ ይክፈሉ';
 
   @override
-  String get citySeatOnPosted => 'Book a seat on a trip a driver posted';
+  String get citySeatOnPosted => 'ሹፌር በለጠፈው ጉዞ ላይ መቀመጫ ይያዙ';
 
   @override
-  String get cityPassengers => 'Passengers';
+  String get cityPassengers => 'ተሳፋሪዎች';
 
   @override
-  String get cityFewerPassengers => 'Fewer passengers';
+  String get cityFewerPassengers => 'ያነሱ ተሳፋሪዎች';
 
   @override
-  String get cityMorePassengers => 'More passengers';
+  String get cityMorePassengers => 'ተጨማሪ ተሳፋሪዎች';
 
   @override
-  String get cityLuggage => 'Luggage';
+  String get cityLuggage => 'ሻንጣ';
 
   @override
-  String get cityFareWholeCar => 'Your fare, whole car';
+  String get cityFareWholeCar => 'የእርስዎ ዋጋ፣ ሙሉ መኪና';
 
   @override
   String get cityFewDriversLow =>
-      'Few drivers take this route at the bottom of the range. You may wait longer.';
+      'በዝቅተኛው ዋጋ ይህን መስመር የሚወስዱ ሹፌሮች ጥቂት ናቸው። ረዘም ያለ ጊዜ ሊጠብቁ ይችላሉ።';
 
   @override
-  String get cityFixedFare =>
-      'Every driver on this route takes the fixed fare.';
+  String get cityFixedFare => 'በዚህ መስመር ያሉ ሁሉም ሹፌሮች ቋሚውን ዋጋ ይቀበላሉ።';
 
   @override
   String cityRoundedTo(String amount) {
-    return 'Rounded to $amount to start. Drivers may offer a different price; you choose.';
+    return 'ለመጀመር ወደ $amount ተጠጋግቷል። ሹፌሮች የተለየ ዋጋ ሊያቀርቡ ይችላሉ፤ እርስዎ ይመርጣሉ።';
   }
 
   @override
-  String get cityYourFare => 'Your fare';
+  String get cityYourFare => 'የእርስዎ ዋጋ';
 
   @override
   String citySuggested(String suggested, String card, String addOn) {
-    return 'Suggested $suggested: fare card $card + City to City $addOn';
+    return 'የተጠቆመ $suggested፦ የዋጋ ሰንጠረዥ $card + ከከተማ ወደ ከተማ $addOn';
   }
 
   @override
-  String get cityPay => 'Pay';
+  String get cityPay => 'ክፍያ';
 
   @override
-  String get cityHere => 'here';
+  String get cityHere => 'እዚህ';
 
   @override
   String cityNotAvailableFrom(String place) {
-    return 'City to City isn\'t available from $place yet.';
+    return 'ከከተማ ወደ ከተማ ከ$place እስካሁን አይገኝም።';
   }
 
   @override
-  String get cityWhereFrom => 'Where from? Type the exact address';
+  String get cityWhereFrom => 'ከየት? ትክክለኛውን አድራሻ ይጻፉ';
 
   @override
-  String get cityWhereTo => 'Where to? Type the exact address';
+  String get cityWhereTo => 'ወዴት? ትክክለኛውን አድራሻ ይጻፉ';
 
   @override
-  String get cityPickOnMap => 'Pick on map';
+  String get cityPickOnMap => 'በካርታ ላይ ምረጥ';
 
   @override
-  String get cityChooseAnotherPickup => 'Choose another pickup';
+  String get cityChooseAnotherPickup => 'ሌላ የመሳፈሪያ ቦታ ይምረጡ';
 
   @override
-  String get cityPaidThanks => 'Paid. Thank you.';
+  String get cityPaidThanks => 'ተከፍሏል። እናመሰግናለን።';
 
   @override
   String cityBookedHeldCoins(String amount) {
-    return 'Booked. $amount in coins is held until the trip is complete.';
+    return 'ተይዟል። ጉዞው እስኪጠናቀቅ ድረስ $amount በሳንቲሞች ተይዟል።';
   }
 
   @override
   String cityBookedHeldWallet(String amount) {
-    return 'Booked. $amount from your GET wallet is held until the trip is complete.';
+    return 'ተይዟል። ጉዞው እስኪጠናቀቅ ድረስ ከGET wallet ዎ $amount ተይዟል።';
   }
 
   @override
-  String get cityYourDriverLower => 'your driver';
+  String get cityYourDriverLower => 'ሹፌርዎ';
 
   @override
   String citySwitchedToCash(String who, String amount) {
-    return 'Switched to cash: pay $who $amount in the car.';
+    return 'ወደ ጥሬ ገንዘብ ተቀይሯል፦ በመኪናው ውስጥ ለ$who $amount ይክፈሉ።';
   }
 
   @override
   String citySwitchedToCashOwed(String who, String amount, String owed) {
-    return 'Switched to cash: pay $who $amount in the car. The $owed owed stays on your wallet.';
+    return 'ወደ ጥሬ ገንዘብ ተቀይሯል፦ በመኪናው ውስጥ ለ$who $amount ይክፈሉ። የ$owed ዕዳው በዋሌትዎ ላይ ይቆያል።';
   }
 
   @override
   String cityAcceptNamesOffer(String name) {
-    return 'Accept $name\'s offer';
+    return 'የ$nameን አቅርቦት ተቀበል';
   }
 
   @override
-  String get cityAcceptThisOffer => 'Accept this offer';
+  String get cityAcceptThisOffer => 'ይህን አቅርቦት ተቀበል';
 
   @override
   String cityPayAfterSub(String route) {
-    return 'Trip complete: $route. In this region the fare is paid after the trip.';
+    return 'ጉዞው ተጠናቋል፦ $route። በዚህ አካባቢ ዋጋው ከጉዞ በኋላ ይከፈላል።';
   }
 
   @override
   String cityHeldSubName(String name) {
-    return 'The fare is held from your wallet now. $name gets it when the trip is complete; if it\'s cancelled it comes back to you (cancel rule applies).';
+    return 'ዋጋው አሁን ከዋሌትዎ ተይዟል። ጉዞው ሲጠናቀቅ $name ይቀበለዋል፤ ከተሰረዘ ይመለስልዎታል (የስረዛ ደንብ ተፈጻሚ ይሆናል)።';
   }
 
   @override
   String get cityHeldSubDriver =>
-      'The fare is held from your wallet now. The driver gets it when the trip is complete; if it\'s cancelled it comes back to you (cancel rule applies).';
+      'ዋጋው አሁን ከዋሌትዎ ተይዟል። ጉዞው ሲጠናቀቅ ሹፌሩ ይቀበለዋል፤ ከተሰረዘ ይመለስልዎታል (የስረዛ ደንብ ተፈጻሚ ይሆናል)።';
 
   @override
-  String get cityCouldntLoadBalances => 'Couldn\'t load your balances.';
+  String get cityCouldntLoadBalances => 'ቀሪ ሂሳቦችዎን መጫን አልተቻለም።';
 
   @override
-  String get cityTryAgain => 'Try again';
+  String get cityTryAgain => 'እንደገና ይሞክሩ';
 
   @override
-  String get cityCancelFeeOwed => 'Cancel fee owed';
+  String get cityCancelFeeOwed => 'የስረዛ ክፍያ ዕዳ';
 
   @override
-  String get cityPayInAppUnavailable =>
-      'Paying in the app isn\'t available for this trip.';
+  String get cityPayInAppUnavailable => 'ለዚህ ጉዞ በመተግበሪያው መክፈል አይቻልም።';
 
   @override
-  String get citySwitchToCash => 'Switch this trip to cash';
+  String get citySwitchToCash => 'ይህን ጉዞ ወደ ጥሬ ገንዘብ ቀይር';
 
   @override
-  String get cityWalletNotEnough =>
-      'Your wallet doesn\'t hold enough for this trip.';
+  String get cityWalletNotEnough => 'ዋሌትዎ ለዚህ ጉዞ በቂ ገንዘብ የለውም።';
 
   @override
-  String get cityFewerBags => 'Fewer bags';
+  String get cityFewerBags => 'ያነሱ ቦርሳዎች';
 
   @override
-  String get cityMoreBags => 'More bags';
+  String get cityMoreBags => 'ተጨማሪ ቦርሳዎች';
 
   @override
   String citySameClock(String note) {
-    return '$note You both see the same clock.';
+    return '$note ሁለታችሁም አንድ ዓይነት ሰዓት ታያላችሁ።';
   }
 
   @override
   String cityTipTypeAmount(String min, String max) {
-    return 'Type any amount from $min to $max.';
+    return 'ከ$min እስከ $max ማንኛውንም መጠን ይጻፉ።';
   }
 
   @override
   String cityTipThanksSent(String amount, String name) {
-    return 'Thanks! $amount sent to $name.';
+    return 'እናመሰግናለን! $amount ለ$name ተልኳል።';
   }
 
   @override
   String cityTipYouTipped(String amount, String method) {
-    return 'You tipped $amount with $method. Thank you!';
+    return 'በ$method $amount ጉርሻ ሰጥተዋል። እናመሰግናለን!';
   }
 
   @override
   String cityTipLater(String date) {
-    return 'You can tip from the receipt until $date.';
+    return 'እስከ $date ድረስ ከደረሰኙ ጉርሻ መስጠት ይችላሉ።';
   }
 
   @override
   String cityTipName(String name) {
-    return 'Tip $name?';
+    return 'ለ$name ጉርሻ?';
   }
 
   @override
-  String get cityTipOther => 'Other';
+  String get cityTipOther => 'ሌላ';
 
   @override
-  String get cityTipAmount => 'Amount';
+  String get cityTipAmount => 'መጠን';
 
   @override
   String cityTipFromTo(String min, String max) {
-    return 'From $min to $max';
+    return 'ከ$min እስከ $max';
   }
 
   @override
   String cityTipFromFamily(String payer) {
-    return 'From $payer, as the trip was.';
+    return 'ከ$payer፣ ልክ እንደ ጉዞው።';
   }
 
   @override
-  String get cityTipEnterAmount => 'Enter an amount';
+  String get cityTipEnterAmount => 'መጠን ያስገቡ';
 
   @override
   String cityTipAmountButton(String amount) {
-    return 'Tip $amount';
+    return '$amount ጉርሻ';
   }
 
   @override
-  String get cityTipNotNow => 'Not now';
+  String get cityTipNotNow => 'አሁን አይደለም';
 
   @override
-  String get hireHowManyHours => 'How many hours?';
+  String get hireHowManyHours => 'ስንት ሰዓት?';
 
   @override
-  String get hireHowLong => 'How long?';
+  String get hireHowLong => 'ለምን ያህል ጊዜ?';
 
   @override
-  String get hireFewerHours => 'Fewer hours';
+  String get hireFewerHours => 'ያነሱ ሰዓታት';
 
   @override
-  String get hireMoreHours => 'More hours';
+  String get hireMoreHours => 'ተጨማሪ ሰዓታት';
 
   @override
   String hireHourlyHireLine(String hours) {
-    return 'Hourly hire $hours';
+    return 'የሰዓት ኪራይ $hours';
   }
 
   @override
-  String get hireTotal => 'Total';
+  String get hireTotal => 'ጠቅላላ';
 
   @override
   String hireBookPrice(String price) {
-    return 'Hire · $price';
+    return 'ተከራይ · $price';
   }
 
   @override
   String hireLaterPrice(String price) {
-    return 'Hire later · $price';
+    return 'በኋላ ተከራይ · $price';
   }
 
   @override
-  String get hireSetPickup => 'Set pickup';
+  String get hireSetPickup => 'የመሳፈሪያ ቦታ ያስገቡ';
 
   @override
-  String get hireWhereToOptional => 'Where to? (optional)';
+  String get hireWhereToOptional => 'ወዴት? (አማራጭ)';
 
   @override
-  String get hireDriverStaysAddStop =>
-      'The driver stays with you; add a stop any time';
+  String get hireDriverStaysAddStop => 'ሹፌሩ ከእርስዎ ጋር ይቆያል፤ በማንኛውም ጊዜ ማቆሚያ ይጨምሩ';
 
   @override
-  String get hireNoDropOff => 'No drop-off';
+  String get hireNoDropOff => 'መውረጃ የለም';
 
   @override
-  String get hireSetPickupForPrices => 'Set the pickup to see the prices.';
+  String get hireSetPickupForPrices => 'ዋጋዎቹን ለማየት የመሳፈሪያ ቦታ ያስገቡ።';
 
   @override
-  String get hireNoVehicleHourly =>
-      'No vehicle can be hired by the hour here yet.';
+  String get hireNoVehicleHourly => 'እዚህ በሰዓት የሚከራይ ተሽከርካሪ እስካሁን የለም።';
 
   @override
   String hirePaymentMethodChange(String method) {
-    return 'Payment method: $method. Change';
+    return 'የመክፈያ ዘዴ፦ $method። ቀይር';
   }
 
   @override
-  String get hireCashNote =>
-      'Hourly hire is paid in the app. Choose GET.wallet.';
+  String get hireCashNote => 'የሰዓት ኪራይ በመተግበሪያው ይከፈላል። GET.wallet ይምረጡ።';
 
   @override
   String hireHoldNote(String amount) {
-    return '$amount is held in your GET.wallet until the hire ends.';
+    return 'ኪራዩ እስኪያልቅ ድረስ $amount በGET.wallet ዎ ውስጥ ይያዛል።';
   }
 
   @override
   String hireOvertimeRate(String rate, String minutes) {
-    return 'Overtime is $rate an hour, charged per $minutes min.';
+    return 'የትርፍ ሰዓት በሰዓት $rate ነው፣ በየ$minutes ደቂቃው ይታሰባል።';
   }
 
   @override
   String hireDurationMore(String duration) {
-    return '$duration more';
+    return 'ተጨማሪ $duration';
   }
 
   @override
-  String get hireDriverAsksMoreTime => 'Your driver asks for more time';
+  String get hireDriverAsksMoreTime => 'ሹፌርዎ ተጨማሪ ጊዜ ይጠይቃል';
 
   @override
   String hireExtensionFor(String duration, String amount) {
-    return '$duration more for $amount. It is added to the price when the hire ends.';
+    return 'ተጨማሪ $duration በ$amount። ኪራዩ ሲያልቅ በዋጋው ላይ ይታከላል።';
   }
 
   @override
-  String get hireDecline => 'Decline';
+  String get hireDecline => 'አትቀበል';
 
   @override
-  String get hireApprove => 'Approve';
+  String get hireApprove => 'አጽድቅ';
 
   @override
-  String get hireExtendTheHire => 'Extend the hire';
+  String get hireExtendTheHire => 'ኪራዩን አራዝም';
 
   @override
-  String get hireExtendTheHireQuestion => 'Extend the hire?';
+  String get hireExtendTheHireQuestion => 'ኪራዩን ያራዝሙ?';
 
   @override
-  String get hireCancel => 'Cancel';
+  String get hireCancel => 'ይቅር';
 
   @override
-  String get hireExtend => 'Extend';
+  String get hireExtend => 'አራዝም';
 
   @override
   String hireLonger(String duration) {
-    return 'The hire is $duration longer.';
+    return 'ኪራዩ በ$duration ተራዝሟል።';
   }
 
   @override
-  String get hireEndNowQuestion => 'End the hire now?';
+  String get hireEndNowQuestion => 'ኪራዩን አሁን ያቁሙ?';
 
   @override
-  String get hireEndingEarlyPaysDay => 'Ending early still pays the day.';
+  String get hireEndingEarlyPaysDay => 'ቀድሞ ማቆም የቀኑን ክፍያ አያስቀርም።';
 
   @override
   String hireEndBody(String earlyEnd, String km) {
-    return '$earlyEnd Overtime you approved and km past the $km km included are added.';
+    return '$earlyEnd ያጸደቁት የትርፍ ሰዓትና ከተካተተው $km ኪ.ሜ በላይ ያሉ ኪሎ ሜትሮች ይታከላሉ።';
   }
 
   @override
-  String get hireKeepGoing => 'Keep going';
+  String get hireKeepGoing => 'ቀጥል';
 
   @override
-  String get hireEndHire => 'End hire';
+  String get hireEndHire => 'ኪራዩን አቁም';
 
   @override
   String hireTimeUsed(String time) {
-    return 'Time used: $time';
+    return 'ጥቅም ላይ የዋለ ጊዜ፦ $time';
   }
 
   @override
   String hireEndsAt(String time) {
-    return 'Ends at $time';
+    return 'በ$time ያበቃል';
   }
 
   @override
   String hireClockStarts(String duration) {
-    return 'The clock starts when your trip starts. $duration booked.';
+    return 'ሰዓቱ መቁጠር የሚጀምረው ጉዞዎ ሲጀምር ነው። $duration ተይዟል።';
   }
 
   @override
   String hireKmOfIncluded(String used, String included) {
-    return '$used km of $included km included';
+    return 'ከተካተቱት $included ኪ.ሜ $used ኪ.ሜ';
   }
 
   @override
   String hireDriverAskedMore(String duration) {
-    return 'Your driver asked for $duration more.';
+    return 'ሹፌርዎ ተጨማሪ $duration ጠይቋል።';
   }
 
   @override
   String hireWaitingAnswer(String duration) {
-    return 'Waiting for an answer on $duration more.';
+    return 'ለተጨማሪ $duration መልስ በመጠበቅ ላይ።';
   }
 
   @override
-  String get hireAnswerDriver => 'Answer your driver';
+  String get hireAnswerDriver => 'ለሹፌርዎ ይመልሱ';
 
   @override
-  String get hireEachDayStarts => 'Each day starts at this time.';
+  String get hireEachDayStarts => 'እያንዳንዱ ቀን በዚህ ሰዓት ይጀምራል።';
 
   @override
-  String get hireHowManyHoursADay => 'How many hours a day?';
+  String get hireHowManyHoursADay => 'በቀን ስንት ሰዓት?';
 
   @override
-  String get hireLess => 'Less';
+  String get hireLess => 'ቀንስ';
 
   @override
-  String get hireMore => 'More';
+  String get hireMore => 'ጨምር';
 
   @override
-  String get hireRemoveStop => 'Remove this stop';
+  String get hireRemoveStop => 'ይህን ማቆሚያ አስወግድ';
 
   @override
-  String get hireDriverStaysAllDay => 'The driver stays with you all day';
+  String get hireDriverStaysAllDay => 'ሹፌሩ ቀኑን ሙሉ ከእርስዎ ጋር ይቆያል';
 
   @override
-  String get hireAddStopToPlan => 'Add a stop to the plan';
+  String get hireAddStopToPlan => 'በዕቅዱ ላይ ማቆሚያ ጨምር';
 
   @override
-  String get hireFirstDay => 'First day';
+  String get hireFirstDay => 'የመጀመሪያ ቀን';
 
   @override
   String hireBookLeadHours(String hours) {
-    return 'Book at least $hours hours ahead.';
+    return 'ቢያንስ $hours ሰዓት አስቀድመው ይያዙ።';
   }
 
   @override
   String hireBookAheadDays(String days) {
-    return 'Book up to $days days ahead.';
+    return 'እስከ $days ቀናት አስቀድመው ይያዙ።';
   }
 
   @override
   String hireStartsAtEachDay(String time) {
-    return 'Starts at $time each day';
+    return 'በየቀኑ በ$time ይጀምራል';
   }
 
   @override
-  String get hireStartTime => 'Start time';
+  String get hireStartTime => 'የመጀመሪያ ሰዓት';
 
   @override
   String hireHowManyPeriods(String period) {
-    return 'How many ${period}s?';
+    return 'ስንት $period?';
   }
 
   @override
-  String get hireWorkingDays => 'Working days';
+  String get hireWorkingDays => 'የሥራ ቀናት';
 
   @override
-  String get hireHowManyDays => 'How many days?';
+  String get hireHowManyDays => 'ስንት ቀን?';
 
   @override
-  String get hireOneDay => '1 day';
+  String get hireOneDay => '1 ቀን';
 
   @override
   String hireNDays(String count) {
-    return '$count days';
+    return '$count ቀናት';
   }
 
   @override
-  String get hireHoursADay => 'Hours a day';
+  String get hireHoursADay => 'በቀን ሰዓታት';
 
   @override
-  String get hireSameDriverEveryDay => 'Same driver every day';
+  String get hireSameDriverEveryDay => 'በየቀኑ ያው ሹፌር';
 
   @override
   String get hireSameDriverFallback =>
-      'If no one driver can take every day, we find a driver for each day.';
+      'አንድ ሹፌር ሁሉንም ቀናት መውሰድ ካልቻለ ለእያንዳንዱ ቀን ሹፌር እናገኛለን።';
 
   @override
-  String get hireDriverEachDay => 'A driver is found for each day.';
+  String get hireDriverEachDay => 'ለእያንዳንዱ ቀን ሹፌር ይገኛል።';
 
   @override
-  String get hireOvernightTrip => 'Overnight trip';
+  String get hireOvernightTrip => 'የማደሪያ ጉዞ';
 
   @override
-  String get hireOvernightAway =>
-      'The driver stays away from home between the days.';
+  String get hireOvernightAway => 'ሹፌሩ በቀናቱ መካከል ከቤቱ ርቆ ያድራል።';
 
   @override
   String hireOvernightAwayRate(String amount) {
-    return 'The driver stays away from home: $amount a night.';
+    return 'ሹፌሩ ከቤቱ ርቆ ያድራል፦ በአንድ ሌሊት $amount።';
   }
 
   @override
-  String get hireNoVehicleDaily =>
-      'No vehicle can be hired by the day here yet.';
+  String get hireNoVehicleDaily => 'እዚህ በቀን የሚከራይ ተሽከርካሪ እስካሁን የለም።';
 
   @override
   String hirePeriodSummary(String days, String km, String period) {
-    return '$days working days · $km km a $period included';
+    return '$days የሥራ ቀናት · በአንድ $period $km ኪ.ሜ ተካትቷል';
   }
 
   @override
   String hireHolidaysOff(String count) {
-    return '$count public holiday off';
+    return '$count የሕዝብ በዓል እረፍት';
   }
 
   @override
   String hireChargedToBusiness(String account) {
-    return 'Charged to $account as each day ends, on its monthly invoice.';
+    return 'እያንዳንዱ ቀን ሲያልቅ በወርሃዊ ደረሰኙ ላይ ለ$account ይከፈላል።';
   }
 
   @override
-  String get hireNoBusiness =>
-      'This hire can\'t be charged to a business account. Choose GET.wallet.';
+  String get hireNoBusiness => 'ይህ ኪራይ በንግድ መለያ ሊከፈል አይችልም። GET.wallet ይምረጡ።';
 
   @override
-  String get hireReview => 'Review';
+  String get hireReview => 'ይገምግሙ';
 
   @override
   String hireReviewPrice(String price) {
-    return 'Review · $price';
+    return 'ይገምግሙ · $price';
   }
 
   @override
   String hirePerDayLine(String price, String km) {
-    return '$price a day · $km km a day';
+    return 'በቀን $price · በቀን $km ኪ.ሜ';
   }
 
   @override
   String hirePerWeekLine(String price, String km) {
-    return '$price a week · $km km included';
+    return 'በሳምንት $price · $km ኪ.ሜ ተካትቷል';
   }
 
   @override
   String hirePerMonthLine(String price, String km) {
-    return '$price a month · $km km included';
+    return 'በወር $price · $km ኪ.ሜ ተካትቷል';
   }
 
   @override
   String hireReviewYour(String title) {
-    return 'Review your $title';
+    return 'የእርስዎን $title ይገምግሙ';
   }
 
   @override
   String hireFirstLastDay(String first, String last) {
-    return 'First day $first, last day $last';
+    return 'የመጀመሪያ ቀን $first፣ የመጨረሻ ቀን $last';
   }
 
   @override
-  String get hireSameDriverEveryDayNote => 'The same driver every day.';
+  String get hireSameDriverEveryDayNote => 'በየቀኑ ያው ሹፌር።';
 
   @override
   String hireReviewPeriodsBase(String periods, String days) {
-    return '$periods, $days working days';
+    return '$periods፣ $days የሥራ ቀናት';
   }
 
   @override
@@ -1759,52 +1721,51 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String hireMealAllowance(String days) {
-    return 'Driver meal allowance × $days';
+    return 'የሹፌር የምግብ አበል × $days';
   }
 
   @override
   String hireOvernightAllowance(String nights) {
-    return 'Overnight allowance × $nights';
+    return 'የማደሪያ አበል × $nights';
   }
 
   @override
-  String get hirePaidNow => 'Paid now';
+  String get hirePaidNow => 'አሁን የተከፈለ';
 
   @override
   String hireDepositNow(String percent) {
-    return 'Deposit now ($percent%)';
+    return 'ቅድመ ክፍያ አሁን ($percent%)';
   }
 
   @override
-  String get hireOnDay1 => 'On day 1';
+  String get hireOnDay1 => 'በቀን 1';
 
   @override
-  String get hireChargedBusinessEachDay =>
-      'Charged to the business account as each day ends.';
+  String get hireChargedBusinessEachDay => 'እያንዳንዱ ቀን ሲያልቅ በንግድ መለያው ይከፈላል።';
 
   @override
   String hireFreeCancelUntil(String date, String time, String lateCancel) {
-    return 'Free cancellation until $date, $time. $lateCancel';
+    return 'እስከ $date፣ $time ድረስ ነጻ ስረዛ። $lateCancel';
   }
 
   @override
   String hireNoticeDays(String days) {
-    return 'Once it has started, cancelling keeps the next $days days.';
+    return 'ከተጀመረ በኋላ መሰረዝ የሚቀጥሉትን $days ቀናት ያስቀራል።';
   }
 
   @override
   String hireKmADay(String km) {
-    return '$km km a day';
+    return 'በቀን $km ኪ.ሜ';
   }
 
   @override
   String hireKmAPeriod(String km, String period) {
-    return '$km km a $period';
+    return 'በአንድ $period $km ኪ.ሜ';
   }
 
   @override
   String hireRatesLine(String km, String overtime, String extraKm) {
-    return '$km included. Overtime $overtime / hr, extra km $extraKm / km, fuel included. Tolls and parking are added as declared.';
+    return '$km ተካትቷል። የትርፍ ሰዓት $overtime / ሰዓት፣ ተጨማሪ ኪ.ሜ $extraKm / ኪ.ሜ፣ ነዳጅ ተካትቷል። የመንገድ ክፍያና ፓርኪንግ በተገለጸው መሠረት ይታከላሉ።';
   }
 
   @override
@@ -1814,540 +1775,524 @@ class AppLocalizationsAm extends AppLocalizations {
     String overtime,
     String extraKm,
   ) {
-    return '$km included, extra km settled at the end of each $period. Overtime $overtime / hr, extra km $extraKm / km, fuel included. Tolls and parking are added as declared.';
+    return '$km ተካትቷል፣ ተጨማሪ ኪ.ሜ በእያንዳንዱ $period መጨረሻ ይወራረዳል። የትርፍ ሰዓት $overtime / ሰዓት፣ ተጨማሪ ኪ.ሜ $extraKm / ኪ.ሜ፣ ነዳጅ ተካትቷል። የመንገድ ክፍያና ፓርኪንግ በተገለጸው መሠረት ይታከላሉ።';
   }
 
   @override
-  String get hirePayDeposit => 'Pay the deposit';
+  String get hirePayDeposit => 'ቅድመ ክፍያውን ክፈል';
 
   @override
-  String get hirePayAllNow => 'Pay it all now';
+  String get hirePayAllNow => 'ሁሉንም አሁን ክፈል';
 
   @override
-  String get hireBook => 'Book';
+  String get hireBook => 'ያዝ';
 
   @override
   String hireBookPayNow(String amount) {
-    return 'Book · pay $amount now';
+    return 'ያዝ · አሁን $amount ክፈል';
   }
 
   @override
   String hireCancelYourQuestion(String title) {
-    return 'Cancel your $title?';
+    return 'የእርስዎን $title ይሰርዙ?';
   }
 
   @override
   String hireCancelStarted(String refund) {
-    return 'The days still to come are cancelled. $refund comes back to your GET.wallet.';
+    return 'የሚቀጥሉት ቀናት ይሰረዛሉ። $refund ወደ GET.wallet ዎ ይመለሳል።';
   }
 
   @override
   String hireCancelFree(String refund) {
-    return 'It is free to cancel now. $refund comes back to your GET.wallet.';
+    return 'አሁን መሰረዝ ነጻ ነው። $refund ወደ GET.wallet ዎ ይመለሳል።';
   }
 
   @override
   String hireCancelLate(String fee, String refund) {
-    return '$fee is kept for cancelling late. $refund comes back to your GET.wallet.';
+    return 'ዘግይቶ በመሰረዙ $fee ይያዛል። $refund ወደ GET.wallet ዎ ይመለሳል።';
   }
 
   @override
-  String get hireKeepIt => 'Keep it';
+  String get hireKeepIt => 'ይቆይ';
 
   @override
-  String get hireCancelTheHire => 'Cancel the hire';
+  String get hireCancelTheHire => 'ኪራዩን ሰርዝ';
 
   @override
-  String get hireCancelled => 'Your hire is cancelled.';
+  String get hireCancelled => 'ኪራይዎ ተሰርዟል።';
 
   @override
   String hireFrom(String address) {
-    return 'From $address';
+    return 'ከ$address';
   }
 
   @override
   String hireAndMoreDays(String count, String date) {
-    return 'and $count more days, to $date';
+    return 'እና ተጨማሪ $count ቀናት፣ እስከ $date';
   }
 
   @override
-  String get myRideUnavailable => 'Unavailable';
+  String get myRideUnavailable => 'አይገኝም';
 
   @override
-  String get myRideOnline => 'Online';
+  String get myRideOnline => 'መስመር ላይ';
 
   @override
   String myRideAway(String distance) {
-    return '$distance away';
+    return '$distance ርቀት';
   }
 
   @override
-  String get myRideOfferToYourDrivers => 'Offer to your drivers';
+  String get myRideOfferToYourDrivers => 'ለሹፌሮችዎ ያቅርቡ';
 
   @override
-  String get myRideDone => 'Done';
+  String get myRideDone => 'ተጠናቋል';
 
   @override
   String get myRidePickerIntro =>
-      'They see your request first. If none of them takes it, it opens to every driver nearby.';
+      'ጥያቄዎን መጀመሪያ እነሱ ያያሉ። ከእነሱ ማንም ካልወሰደው በአቅራቢያ ላሉ ሁሉም ሹፌሮች ይከፈታል።';
 
   @override
-  String get myRideSelectAll => 'Select all';
+  String get myRideSelectAll => 'ሁሉንም ምረጥ';
 
   @override
-  String get myRidePickADriver => 'Pick a driver';
+  String get myRidePickADriver => 'ሹፌር ይምረጡ';
 
   @override
   String myRideFartherThanLimit(String limit) {
-    return 'Farther than your $limit limit';
+    return 'ከ$limit ገደብዎ የራቀ';
   }
 
   @override
   String myRideToNamesFirst(String names) {
-    return 'To $names first · Change';
+    return 'መጀመሪያ ለ$names · ቀይር';
   }
 
   @override
-  String get myRideOfferFavouritesFirst =>
-      'Offer it to your favourite drivers first';
+  String get myRideOfferFavouritesFirst => 'መጀመሪያ ለተወዳጅ ሹፌሮችዎ ያቅርቡት';
 
   @override
-  String get myRideNoLongerOpen => 'This request is no longer open.';
+  String get myRideNoLongerOpen => 'ይህ ጥያቄ ከአሁን በኋላ ክፍት አይደለም።';
 
   @override
-  String get myRideNotAvailableYet =>
-      'My Ride isn\'t available yet. Please check back later.';
+  String get myRideNotAvailableYet => 'My Ride እስካሁን አይገኝም። እባክዎ ቆይተው ይመልከቱ።';
 
   @override
-  String get myRideAllHaveIt =>
-      'All your available drivers already have this request.';
+  String get myRideAllHaveIt => 'ሁሉም የሚገኙ ሹፌሮችዎ ይህ ጥያቄ አላቸው።';
 
   @override
-  String get myRideAddADriver => 'Add a driver';
+  String get myRideAddADriver => 'ሹፌር ጨምር';
 
   @override
-  String get myRideAdd => 'Add';
+  String get myRideAdd => 'ጨምር';
 
   @override
-  String get myRideCantOffer =>
-      'Those drivers can\'t be offered this ride right now.';
+  String get myRideCantOffer => 'እነዚያ ሹፌሮች አሁን ይህን ጉዞ ሊቀርብላቸው አይችልም።';
 
   @override
   String myRideOfferedToToo(String names) {
-    return 'Offered to $names too.';
+    return 'ለ$namesም ቀርቧል።';
   }
 
   @override
-  String get myRideYourDriver => 'your driver';
+  String get myRideYourDriver => 'ሹፌርዎ';
 
   @override
-  String get myRideNowOfferedAll => 'Now offered to all nearby drivers';
+  String get myRideNowOfferedAll => 'አሁን በአቅራቢያ ላሉ ሁሉም ሹፌሮች ቀርቧል';
 
   @override
   String myRideBookedDirectly(String name) {
-    return 'Booked directly with $name';
+    return 'በቀጥታ ከ$name ጋር ተይዟል';
   }
 
   @override
   String myRideOnlyNameGets(String name) {
-    return 'Only $name gets this request. If they can\'t take it, offer it to every driver nearby.';
+    return 'ይህን ጥያቄ የሚያገኘው $name ብቻ ነው። መውሰድ ካልቻለ በአቅራቢያ ላሉ ሁሉም ሹፌሮች ያቅርቡት።';
   }
 
   @override
-  String get myRideOfferAllNearby => 'Offer to all nearby';
+  String get myRideOfferAllNearby => 'በአቅራቢያ ላሉ ሁሉ ያቅርቡ';
 
   @override
   String myRideOfferedToYourDrivers(String names) {
-    return 'Offered to your drivers: $names';
+    return 'ለሹፌሮችዎ ቀርቧል፦ $names';
   }
 
   @override
   String myRideOpensIn(String seconds) {
-    return 'Opens to all nearby drivers in ${seconds}s';
+    return 'በ$seconds ሰ ውስጥ በአቅራቢያ ላሉ ሁሉም ሹፌሮች ይከፈታል';
   }
 
   @override
-  String get myRideSettings => 'My Ride settings';
+  String get myRideSettings => 'የMy Ride ቅንብሮች';
 
   @override
-  String get myRideAddDriver => 'Add driver';
+  String get myRideAddDriver => 'ሹፌር ጨምር';
 
   @override
-  String get myRideNotAvailableTitle => 'My Ride isn\'t available yet';
+  String get myRideNotAvailableTitle => 'My Ride እስካሁን አይገኝም';
 
   @override
-  String get myRideComingSoon =>
-      'Favourite drivers are coming soon. Please check back later.';
+  String get myRideComingSoon => 'ተወዳጅ ሹፌሮች በቅርቡ ይመጣሉ። እባክዎ ቆይተው ይመልከቱ።';
 
   @override
   String myRideRemoveName(String name) {
-    return 'Remove $name';
+    return '$nameን አስወግድ';
   }
 
   @override
   String myRideRemoveNameQuestion(String name) {
-    return 'Remove $name?';
+    return '$nameን ያስወግዱ?';
   }
 
   @override
   String get myRideRemoveBody =>
-      'They won\'t get your My Ride requests any more. You can add them again with their code.';
+      'ከአሁን በኋላ የMy Ride ጥያቄዎችዎን አያገኙም። በኮዳቸው እንደገና ሊጨምሯቸው ይችላሉ።';
 
   @override
-  String get myRideCancel => 'Cancel';
+  String get myRideCancel => 'ይቅር';
 
   @override
-  String get myRideRemove => 'Remove';
+  String get myRideRemove => 'አስወግድ';
 
   @override
   String myRideRemoved(String name) {
-    return '$name removed from My Ride.';
+    return '$name ከMy Ride ተወግዷል።';
   }
 
   @override
   String myRideCountOfMax(String count, String max) {
-    return '$count of $max favourite drivers';
+    return 'ከ$max ተወዳጅ ሹፌሮች $count';
   }
 
   @override
   String get myRideIntro =>
-      'Book with My Ride on and your request goes to these drivers first. If none of them takes it in time, it opens to every driver nearby.';
+      'My Ride አብርተው ሲይዙ ጥያቄዎ መጀመሪያ ወደ እነዚህ ሹፌሮች ይሄዳል። ከእነሱ ማንም በጊዜው ካልወሰደው በአቅራቢያ ላሉ ሁሉም ሹፌሮች ይከፈታል።';
 
   @override
-  String get myRideKeepDrivers => 'Keep the drivers you like';
+  String get myRideKeepDrivers => 'የሚወዷቸውን ሹፌሮች ያቆዩ';
 
   @override
-  String get myRideStepAsk => 'Ask your driver for their My Ride code or QR.';
+  String get myRideStepAsk => 'ሹፌርዎን የMy Ride ኮዳቸውን ወይም QR ይጠይቁ።';
 
   @override
-  String get myRideStepTap =>
-      'Tap Add driver and enter the code, or scan the QR.';
+  String get myRideStepTap => 'ሹፌር ጨምር የሚለውን ይንኩና ኮዱን ያስገቡ፣ ወይም QR ይቃኙ።';
 
   @override
   String get myRideStepBook =>
-      'When you book, turn on My Ride: your drivers see the request first, then it opens to everybody nearby.';
+      'ሲይዙ My Ride ያብሩ፦ ሹፌሮችዎ ጥያቄውን መጀመሪያ ያያሉ፣ ከዚያ በአቅራቢያ ላሉ ሁሉ ይከፈታል።';
 
   @override
-  String get myRideDriverAdded => 'Driver added to My Ride';
+  String get myRideDriverAdded => 'ሹፌሩ ወደ My Ride ታክሏል';
 
   @override
   String myRideNameAdded(String name) {
-    return '$name added to My Ride';
+    return '$name ወደ My Ride ታክሏል';
   }
 
   @override
-  String get myRideAddAnother => 'Add another';
+  String get myRideAddAnother => 'ሌላ ጨምር';
 
   @override
-  String get myRideCodeLabel => 'My Ride code';
+  String get myRideCodeLabel => 'የMy Ride ኮድ';
 
   @override
-  String get myRideCodeHelp =>
-      'Ask your driver for their My Ride code: 8 letters and numbers.';
+  String get myRideCodeHelp => 'ሹፌርዎን የMy Ride ኮዳቸውን ይጠይቁ፦ 8 ፊደላትና ቁጥሮች።';
 
   @override
-  String get myRideScanQr => 'Scan QR';
+  String get myRideScanQr => 'QR ቃኝ';
 
   @override
   String get myRideCameraOff =>
-      'Camera access is off. Allow it in your settings to scan, or paste the code below.';
+      'የካሜራ ፈቃድ ጠፍቷል። ለመቃኘት በቅንብሮችዎ ውስጥ ይፍቀዱ፣ ወይም ኮዱን ከታች ይለጥፉ።';
 
   @override
-  String get myRideCameraUnavailable =>
-      'The camera is not available here. Paste the code below instead.';
+  String get myRideCameraUnavailable => 'ካሜራው እዚህ አይገኝም። በምትኩ ኮዱን ከታች ይለጥፉ።';
 
   @override
-  String get myRideNotGetCode => 'That isn\'t a GET.ride code.';
+  String get myRideNotGetCode => 'ያ የGET.ride ኮድ አይደለም።';
 
   @override
   String get myRideNotMyRideQr =>
-      'That isn\'t a My Ride QR. Ask your driver to show their My Ride code.';
+      'ያ የMy Ride QR አይደለም። ሹፌርዎ የMy Ride ኮዳቸውን እንዲያሳዩ ይጠይቁ።';
 
   @override
-  String get myRideNoFlashlightNow =>
-      'The flashlight isn\'t available right now.';
+  String get myRideNoFlashlightNow => 'የእጅ ባትሪው አሁን አይገኝም።';
 
   @override
   String get myRideNoQrInImage =>
-      'No QR code found in that image. Try another, or paste the code below.';
+      'በዚያ ምስል ውስጥ QR ኮድ አልተገኘም። ሌላ ይሞክሩ፣ ወይም ኮዱን ከታች ይለጥፉ።';
 
   @override
-  String get myRideScanGetCode => 'Scan a GET code';
+  String get myRideScanGetCode => 'የGET ኮድ ቃኝ';
 
   @override
-  String get myRideScanMyRideQr => 'Scan My Ride QR';
+  String get myRideScanMyRideQr => 'የMy Ride QR ቃኝ';
 
   @override
-  String get myRideNoFlashlight => 'No flashlight on this device';
+  String get myRideNoFlashlight => 'በዚህ መሣሪያ ላይ የእጅ ባትሪ የለም';
 
   @override
-  String get myRideFlashlightOff => 'Turn flashlight off';
+  String get myRideFlashlightOff => 'የእጅ ባትሪውን አጥፋ';
 
   @override
-  String get myRideFlashlightOn => 'Turn flashlight on';
+  String get myRideFlashlightOn => 'የእጅ ባትሪውን አብራ';
 
   @override
   String get myRidePointUniversal =>
-      'Point the camera at a GET.ride QR code: a GET.me, GET.now or referral code, a My Ride code or a wallet code.';
+      'ካሜራውን ወደ GET.ride QR ኮድ ያቅኑ፦ GET.me፣ GET.now ወይም የሪፈራል ኮድ፣ የMy Ride ኮድ ወይም የዋሌት ኮድ።';
 
   @override
-  String get myRidePointDriver =>
-      'Point the camera at your driver\'s My Ride QR.';
+  String get myRidePointDriver => 'ካሜራውን ወደ ሹፌርዎ የMy Ride QR ያቅኑ።';
 
   @override
-  String get myRidePhotoLibrary => 'Photo library';
+  String get myRidePhotoLibrary => 'የፎቶ ማህደር';
 
   @override
-  String get myRideFiles => 'Files';
+  String get myRideFiles => 'ፋይሎች';
 
   @override
-  String get myRideOrPasteCode => 'Or paste the code';
+  String get myRideOrPasteCode => 'ወይም ኮዱን ይለጥፉ';
 
   @override
-  String get myRidePaste => 'Paste';
+  String get myRidePaste => 'ለጥፍ';
 
   @override
-  String get myRideContinue => 'Continue';
+  String get myRideContinue => 'ቀጥል';
 
   @override
-  String get myRideDefaultOn => 'Turn on My Ride by default when booking';
+  String get myRideDefaultOn => 'ሲይዙ My Ride በነባሪነት ይብራ';
 
   @override
-  String get myRideDefaultOnHelp =>
-      'Bookings start with your available drivers picked.';
+  String get myRideDefaultOnHelp => 'ቦታ ማስያዣዎች የሚገኙ ሹፌሮችዎ ተመርጠው ይጀምራሉ።';
 
   @override
-  String get myRideMaxDistance => 'Maximum distance';
+  String get myRideMaxDistance => 'ከፍተኛ ርቀት';
 
   @override
   String get myRideMaxDistanceHelp =>
-      'Only drivers this close to your pickup get your request first. Drivers whose location is unknown still get it.';
+      'ጥያቄዎን መጀመሪያ የሚያገኙት ለመሳፈሪያ ቦታዎ ይህን ያህል ቅርብ የሆኑ ሹፌሮች ብቻ ናቸው። አካባቢያቸው የማይታወቅ ሹፌሮችም ያገኙታል።';
 
   @override
-  String get myRideNoLimit => 'No limit';
+  String get myRideNoLimit => 'ገደብ የለም';
 
   @override
   String myRideKm(String km) {
-    return '$km km';
+    return '$km ኪ.ሜ';
   }
 
   @override
-  String get familyInviteWithPhone => 'Invite with a phone number';
+  String get familyInviteWithPhone => 'በስልክ ቁጥር ይጋብዙ';
 
   @override
   String get familyInviteWithPhoneSub =>
-      'They read what joining means and tap Join. Nothing is shared before.';
+      'መቀላቀል ምን ማለት እንደሆነ አንብበው ቤተሰቡን ተቀላቀል የሚለውን ይነካሉ። ከዚያ በፊት ምንም አይጋራም።';
 
   @override
-  String get familyAddChildNoPhone => 'Add a child without a phone';
+  String get familyAddChildNoPhone => 'ስልክ የሌለው ልጅ ይጨምሩ';
 
   @override
   String get familyAddChildNoPhoneSub =>
-      'A profile under you. You book their rides; the driver checks a pickup code.';
+      'በእርስዎ ስር ያለ መገለጫ። ጉዞዎቻቸውን እርስዎ ይይዛሉ፤ ሹፌሩ የመሳፈሪያ ኮድ ያረጋግጣል።';
 
   @override
-  String get familyAskMoreTitle => 'Ask for more members';
+  String get familyAskMoreTitle => 'ተጨማሪ አባላት ይጠይቁ';
 
   @override
   String familyAskCount(String count, String cap) {
-    return 'Your family has $count of $cap. An admin decides.';
+    return 'ቤተሰብዎ ከ$cap $count አባላት አሉት። አስተዳዳሪ ይወስናል።';
   }
 
   @override
-  String get familyAskMembers => 'Members';
+  String get familyAskMembers => 'አባላት';
 
   @override
-  String get familyFewer => 'Fewer';
+  String get familyFewer => 'ቀንስ';
 
   @override
-  String get familyMore => 'More';
+  String get familyMore => 'ጨምር';
 
   @override
-  String get familyAskWhy => 'Why (optional)';
+  String get familyAskWhy => 'ምክንያት (አማራጭ)';
 
   @override
-  String get familyCancel => 'Cancel';
+  String get familyCancel => 'ይቅር';
 
   @override
-  String get familySend => 'Send';
+  String get familySend => 'ላክ';
 
   @override
-  String get familyAskSent =>
-      'Request sent. You get a message when an admin decides.';
+  String get familyAskSent => 'ጥያቄው ተልኳል። አስተዳዳሪ ሲወስን መልእክት ይደርስዎታል።';
 
   @override
-  String get familyServicesTitle => 'Services they can use';
+  String get familyServicesTitle => 'ሊጠቀሙባቸው የሚችሉ አገልግሎቶች';
 
   @override
-  String get familyServicesAll => 'All the family covers';
+  String get familyServicesAll => 'ቤተሰቡ የሚሸፍነው ሁሉ';
 
   @override
-  String get familyLocationTitle => 'Their location you can see';
+  String get familyLocationTitle => 'ሊያዩት የሚችሉት አካባቢያቸው';
 
   @override
-  String get familyLocationAlways => 'Always, if allowed';
+  String get familyLocationAlways => 'ሁልጊዜ፣ ከተፈቀደ';
 
   @override
   String get familyLocationNote =>
-      'They are told before joining and see \"Shared with family\" whenever it is on. More than they agreed to waits for them to accept.';
+      'ከመቀላቀላቸው በፊት ይነገራቸዋል፣ በበራ ቁጥርም «ከቤተሰብ ጋር ተጋርቷል» ያያሉ። ከተስማሙበት በላይ የሆነ ነገር እስኪቀበሉት ይጠብቃል።';
 
   @override
-  String get familyMonthlyLimit => 'Monthly limit';
+  String get familyMonthlyLimit => 'ወርሃዊ ገደብ';
 
   @override
   String familyMonthlyHelper(String amount) {
-    return 'Empty: up to $amount, the most your area allows';
+    return 'ባዶ፦ እስከ $amount፣ አካባቢዎ የሚፈቅደው ከፍተኛ';
   }
 
   @override
-  String get familyPerTripLimit => 'Per-trip limit';
+  String get familyPerTripLimit => 'የአንድ ጉዞ ገደብ';
 
   @override
-  String get familyPerTripNone => 'None';
+  String get familyPerTripNone => 'የለም';
 
   @override
-  String get familyEnterAmount => 'Enter an amount.';
+  String get familyEnterAmount => 'መጠን ያስገቡ።';
 
   @override
   String familyUpToAMonth(String amount) {
-    return 'Up to $amount a month.';
+    return 'በወር እስከ $amount።';
   }
 
   @override
-  String get familyEnterName => 'Enter their name.';
+  String get familyEnterName => 'ስማቸውን ያስገቡ።';
 
   @override
-  String get familyEnterPhone => 'Enter their phone number.';
+  String get familyEnterPhone => 'ስልክ ቁጥራቸውን ያስገቡ።';
 
   @override
   String familySavedNotice(String name) {
-    return 'Saved. $name gets a notice of the change.';
+    return 'ተቀምጧል። $name ስለ ለውጡ ማሳወቂያ ይደርሰዋል።';
   }
 
   @override
-  String get familyInvited =>
-      'Invited. They see the invite when they open GET.ride with that number.';
+  String get familyInvited => 'ተጋብዘዋል። በዚያ ቁጥር GET.ride ሲከፍቱ ግብዣውን ያያሉ።';
 
   @override
-  String get familyInviteTitle => 'Invite a family member';
+  String get familyInviteTitle => 'የቤተሰብ አባል ይጋብዙ';
 
   @override
-  String get familyName => 'Name';
+  String get familyName => 'ስም';
 
   @override
-  String get familyPhone => 'Phone number';
+  String get familyPhone => 'ስልክ ቁጥር';
 
   @override
-  String get familyRelationOptional => 'Relation (optional)';
+  String get familyRelationOptional => 'ዝምድና (አማራጭ)';
 
   @override
-  String get familyRelationHintAdult => 'Daughter, husband, mother';
+  String get familyRelationHintAdult => 'ሴት ልጅ፣ ባል፣ እናት';
 
   @override
-  String get familyRelationHintChild => 'Son, daughter';
+  String get familyRelationHintChild => 'ወንድ ልጅ፣ ሴት ልጅ';
 
   @override
-  String get familySave => 'Save';
+  String get familySave => 'አስቀምጥ';
 
   @override
-  String get familySendInvite => 'Send invite';
+  String get familySendInvite => 'ግብዣ ላክ';
 
   @override
-  String get familyEnterChildName => 'Enter the child\'s name.';
+  String get familyEnterChildName => 'የልጁን ስም ያስገቡ።';
 
   @override
-  String get familyEnterBirth => 'Enter the date of birth.';
+  String get familyEnterBirth => 'የትውልድ ቀን ያስገቡ።';
 
   @override
-  String get familySaved => 'Saved.';
+  String get familySaved => 'ተቀምጧል።';
 
   @override
-  String get familyChildAdded =>
-      'Added. Book their rides from any booking screen.';
+  String get familyChildAdded => 'ታክሏል። ጉዞዎቻቸውን ከማንኛውም ቦታ ማስያዣ ገጽ ይያዙ።';
 
   @override
-  String get familyAddChildTitle => 'Add a child';
+  String get familyAddChildTitle => 'ልጅ ይጨምሩ';
 
   @override
   String familyChildUnder(String age) {
-    return 'Children under $age ride with an adult. ';
+    return 'ከ$age ዓመት በታች ያሉ ልጆች ከአዋቂ ጋር ይጓዛሉ። ';
   }
 
   @override
-  String get familyChildWomenDrivers =>
-      'Women drivers take children\'s rides. ';
+  String get familyChildWomenDrivers => 'የልጆችን ጉዞ ሴት ሹፌሮች ይወስዳሉ። ';
 
   @override
-  String get familyChildCodeNote =>
-      'The driver checks a new 4-digit code at every pickup.';
+  String get familyChildCodeNote => 'ሹፌሩ በእያንዳንዱ መሳፈሪያ አዲስ ባለ 4 አሃዝ ኮድ ያረጋግጣል።';
 
   @override
-  String get familyDateOfBirth => 'Date of birth';
+  String get familyDateOfBirth => 'የትውልድ ቀን';
 
   @override
   String familyChildAgeLine(String age, String date) {
-    return 'Age $age · born $date';
+    return 'ዕድሜ $age · የተወለደበት $date';
   }
 
   @override
-  String get familyPhotoHelps => 'A photo helps the driver know them';
+  String get familyPhotoHelps => 'ፎቶ ሹፌሩ እንዲያውቃቸው ይረዳል';
 
   @override
-  String get familyUploading => 'Uploading';
+  String get familyUploading => 'በመጫን ላይ';
 
   @override
-  String get familyAddPhoto => 'Add photo';
+  String get familyAddPhoto => 'ፎቶ ጨምር';
 
   @override
-  String get familyChangePhoto => 'Change photo';
+  String get familyChangePhoto => 'ፎቶ ቀይር';
 
   @override
-  String get familyAddChild => 'Add child';
+  String get familyAddChild => 'ልጅ ጨምር';
 
   @override
-  String get familyCancelInviteQ => 'Cancel the invite?';
+  String get familyCancelInviteQ => 'ግብዣውን ይሰርዙ?';
 
   @override
   String familyRemoveQ(String name) {
-    return 'Remove $name?';
+    return '$nameን ያስወግዱ?';
   }
 
   @override
-  String get familyInviteStops => 'The invite stops working.';
+  String get familyInviteStops => 'ግብዣው መሥራት ያቆማል።';
 
   @override
   String get familyRemoveBody =>
-      'Nothing is shared any more and the family stops paying for them, at once.';
+      'ከአሁን በኋላ ምንም አይጋራም፣ ቤተሰቡም ወዲያውኑ ለእነሱ መክፈል ያቆማል።';
 
   @override
-  String get familyKeep => 'Keep';
+  String get familyKeep => 'ይቆይ';
 
   @override
-  String get familyCancelInvite => 'Cancel invite';
+  String get familyCancelInvite => 'ግብዣውን ሰርዝ';
 
   @override
-  String get familyRemove => 'Remove';
+  String get familyRemove => 'አስወግድ';
 
   @override
-  String get familyTitle => 'Family';
+  String get familyTitle => 'ቤተሰብ';
 
   @override
-  String get familyNotAvailable => 'Family isn\'t available in your area yet';
+  String get familyNotAvailable => 'ቤተሰብ በአካባቢዎ እስካሁን አይገኝም';
 
   @override
-  String get familyRideAsFamily => 'Ride as a family';
+  String get familyRideAsFamily => 'እንደ ቤተሰብ ይጓዙ';
 
   @override
   String familyIntro(String max) {
-    return 'Invite up to $max people with their phone number, or add a child without a phone. They pay with your GET.wallet within the limits you set. Nobody is ever watched without knowing: members see what is shared and who can see them, and can leave at any time.';
+    return 'እስከ $max ሰዎችን በስልክ ቁጥራቸው ይጋብዙ፣ ወይም ስልክ የሌለው ልጅ ይጨምሩ። በሚያወጡት ገደብ ውስጥ በGET.wallet ዎ ይከፍላሉ። ማንም ሳያውቅ ፈጽሞ አይከታተልም፦ አባላት ምን እንደሚጋራና ማን ሊያያቸው እንደሚችል ያያሉ፣ በማንኛውም ጊዜም መልቀቅ ይችላሉ።';
   }
 
   @override
-  String get familyAddMember => 'Add a member';
+  String get familyAddMember => 'አባል ጨምር';
 
   @override
   String familySummary(String count, String cap, String spent) {
-    return '$count of $cap members · spent this month $spent';
+    return 'ከ$cap $count አባላት · በዚህ ወር የወጣ $spent';
   }
 
   @override
@@ -2357,163 +2302,163 @@ class AppLocalizationsAm extends AppLocalizations {
     String spent,
     String limits,
   ) {
-    return '$count of $cap members · spent this month $spent of $limits';
+    return 'ከ$cap $count አባላት · በዚህ ወር የወጣ $spent ከ$limits';
   }
 
   @override
-  String get familySharedWithYouNow => 'Shared with you now';
+  String get familySharedWithYouNow => 'አሁን ከእርስዎ ጋር የተጋራ';
 
   @override
   String familyCapPending(String count) {
-    return 'You asked for $count members. An admin decides.';
+    return '$count አባላት ጠይቀዋል። አስተዳዳሪ ይወስናል።';
   }
 
   @override
-  String get familyAskMoreButton => 'Ask for more members';
+  String get familyAskMoreButton => 'ተጨማሪ አባላት ይጠይቁ';
 
   @override
-  String get familyPillLive => 'Live';
+  String get familyPillLive => 'ቀጥታ';
 
   @override
-  String get familyPillChild => 'Child';
+  String get familyPillChild => 'ልጅ';
 
   @override
-  String get familyPillInvited => 'Invited';
+  String get familyPillInvited => 'ተጋብዟል';
 
   @override
-  String get familyPillMember => 'Member';
+  String get familyPillMember => 'አባል';
 
   @override
-  String get familyNoPhone => '· no phone';
+  String get familyNoPhone => '· ስልክ የለም';
 
   @override
-  String get familyServicesNoneInArea => 'None in your area yet';
+  String get familyServicesNoneInArea => 'በአካባቢዎ እስካሁን የለም';
 
   @override
-  String get familyServicesNone => 'None';
+  String get familyServicesNone => 'የለም';
 
   @override
-  String get familyRowPaysWith => 'Pays with';
+  String get familyRowPaysWith => 'የሚከፍለው በ';
 
   @override
-  String get familyRowWalletOnly => 'My GET.wallet only';
+  String get familyRowWalletOnly => 'የእኔ GET.wallet ብቻ';
 
   @override
-  String get familyRowServices => 'Services';
+  String get familyRowServices => 'አገልግሎቶች';
 
   @override
-  String get familyPickupCode => 'Pickup code';
+  String get familyPickupCode => 'የመሳፈሪያ ኮድ';
 
   @override
-  String get familyRowNewDigits => 'New 4 digits every ride';
+  String get familyRowNewDigits => 'በእያንዳንዱ ጉዞ አዲስ 4 አሃዞች';
 
   @override
-  String get familyRowDriver => 'Driver';
+  String get familyRowDriver => 'ሹፌር';
 
   @override
-  String get familyRowWomenDrivers => 'Women drivers (admin rule)';
+  String get familyRowWomenDrivers => 'ሴት ሹፌሮች (የአስተዳዳሪ ደንብ)';
 
   @override
-  String get familyRowRidesAlone => 'Rides alone';
+  String get familyRowRidesAlone => 'ብቻውን ይጓዛል';
 
   @override
   String familyRowAloneFrom(String age) {
-    return 'From $age; younger with an adult';
+    return 'ከ$age ዓመት ጀምሮ፤ ያነሱ ከአዋቂ ጋር';
   }
 
   @override
-  String get familyRowWillPay => 'Will pay with my GET.wallet';
+  String get familyRowWillPay => 'በእኔ GET.wallet ይከፍላል';
 
   @override
-  String get familyRowPays => 'Pays with my GET.wallet';
+  String get familyRowPays => 'በእኔ GET.wallet ይከፍላል';
 
   @override
   String familyLimitUpTo(String amount) {
-    return 'Up to $amount a month';
+    return 'በወር እስከ $amount';
   }
 
   @override
   String familyLimitUpToLeft(String amount, String left) {
-    return 'Up to $amount a month · $left left';
+    return 'በወር እስከ $amount · $left ቀርቷል';
   }
 
   @override
   String familyLimitMonth(String amount) {
-    return '$amount a month';
+    return 'በወር $amount';
   }
 
   @override
   String familyLimitMonthLeft(String amount, String left) {
-    return '$amount a month · $left left';
+    return 'በወር $amount · $left ቀርቷል';
   }
 
   @override
-  String get familyRowPerTrip => 'Per trip';
+  String get familyRowPerTrip => 'በአንድ ጉዞ';
 
   @override
   String familyUpTo(String amount) {
-    return 'Up to $amount';
+    return 'እስከ $amount';
   }
 
   @override
   String familyRowServicesOf(String name) {
-    return 'Services $name can use';
+    return '$name ሊጠቀምባቸው የሚችሉ አገልግሎቶች';
   }
 
   @override
-  String get familyRowLocation => 'Location I can see';
+  String get familyRowLocation => 'ማየት የምችለው አካባቢ';
 
   @override
-  String get familyLocationNever => 'Never';
+  String get familyLocationNever => 'በጭራሽ';
 
   @override
-  String get familyLocationOnceJoined => 'Only once they join';
+  String get familyLocationOnceJoined => 'ከተቀላቀሉ በኋላ ብቻ';
 
   @override
   String familyLocationAsked(String rule) {
-    return ' (asked: $rule)';
+    return ' (የተጠየቀው፦ $rule)';
   }
 
   @override
   String familyRowWhoCanSee(String name) {
-    return 'Who can see $name';
+    return '$nameን ማን ሊያይ ይችላል';
   }
 
   @override
-  String get familyRowMe => 'Me (they see this list)';
+  String get familyRowMe => 'እኔ (ይህን ዝርዝር ያያሉ)';
 
   @override
   String familyNoteChild(String age) {
-    return 'Rides alone from $age (admin rule); younger rides with an adult.';
+    return 'ከ$age ዓመት ጀምሮ ብቻውን ይጓዛል (የአስተዳዳሪ ደንብ)፤ ያነሱ ከአዋቂ ጋር ይጓዛሉ።';
   }
 
   @override
   String familyNoteInvited(String name) {
-    return '$name reads all of this before accepting.';
+    return '$name ከመቀበሉ በፊት ይህን ሁሉ ያነባል።';
   }
 
   @override
   String familyNoteMember(String name) {
-    return '$name saw these rules when joining and gets a notice when they change. They can leave any time.';
+    return '$name ሲቀላቀል እነዚህን ደንቦች አይቷል፣ ሲቀየሩም ማሳወቂያ ይደርሰዋል። በማንኛውም ጊዜ መልቀቅ ይችላል።';
   }
 
   @override
-  String get familyChange => 'Change';
+  String get familyChange => 'ቀይር';
 
   @override
-  String get familyYourHost => 'Your host';
+  String get familyYourHost => 'አስተናጋጅዎ';
 
   @override
   String familyYoureIn(String host) {
-    return 'You\'re in $host family';
+    return 'በ$host ቤተሰብ ውስጥ ነዎት';
   }
 
   @override
-  String get familyWhatCovers => 'What the family covers';
+  String get familyWhatCovers => 'ቤተሰቡ የሚሸፍነው';
 
   @override
   String familyCoversLine(String payer, String left, String limit) {
-    return '$payer: $left left of $limit this month.';
+    return '$payer፦ በዚህ ወር ከ$limit $left ቀርቷል።';
   }
 
   @override
@@ -2523,186 +2468,182 @@ class AppLocalizationsAm extends AppLocalizations {
     String limit,
     String perTrip,
   ) {
-    return '$payer: $left left of $limit this month, up to $perTrip a trip.';
+    return '$payer፦ በዚህ ወር ከ$limit $left ቀርቷል፣ በአንድ ጉዞ እስከ $perTrip።';
   }
 
   @override
   String familyServicesLine(String services) {
-    return 'Services: $services.';
+    return 'አገልግሎቶች፦ $services።';
   }
 
   @override
   String familyCoversFees(String name) {
-    return 'Tips, waiting, luggage, add-ons, cancel fees and owed fees on a family trip go to $name too, inside your limit.';
+    return 'በቤተሰብ ጉዞ ላይ ያሉ ጉርሻዎች፣ የጥበቃ፣ የሻንጣ፣ የተጨማሪዎች፣ የስረዛና የዕዳ ክፍያዎች በገደብዎ ውስጥ ለ$nameም ይሄዳሉ።';
   }
 
   @override
-  String get familyWhoCanSeeYou => 'Who can see you';
+  String get familyWhoCanSeeYou => 'ማን ሊያይዎት ይችላል';
 
   @override
   String familyWhoNever(String name) {
-    return '$name (family host): not your location. $name sees the trips the family pays for.';
+    return '$name (የቤተሰብ አስተናጋጅ)፦ አካባቢዎን አያይም። $name ቤተሰቡ የሚከፍልባቸውን ጉዞዎች ያያል።';
   }
 
   @override
   String familyWhoRide(String name) {
-    return '$name (family host): your location while you are on a ride the family covers.';
+    return '$name (የቤተሰብ አስተናጋጅ)፦ ቤተሰቡ በሚሸፍነው ጉዞ ላይ ሳሉ አካባቢዎን።';
   }
 
   @override
   String familyWhoAlways(String name) {
-    return '$name (family host): your location, while Share with family is on.';
+    return '$name (የቤተሰብ አስተናጋጅ)፦ «ከቤተሰብ ጋር አጋራ» በበራ ጊዜ አካባቢዎን።';
   }
 
   @override
   String get familySafetyTeam =>
-      'GET.ride safety team: only when they open it for a report or SOS; every look is logged.';
+      'የGET.ride የደኅንነት ቡድን፦ ለሪፖርት ወይም ለSOS ሲከፍቱት ብቻ፤ እያንዳንዱ እይታ ይመዘገባል።';
 
   @override
-  String get familyShareWithFamily => 'Share with family';
+  String get familyShareWithFamily => 'ከቤተሰብ ጋር አጋራ';
 
   @override
   String familyShareSub(String name) {
-    return 'Let $name see where you are, also when you are not on a ride.';
+    return 'በጉዞ ላይ ባልሆኑ ጊዜም $name ያሉበትን እንዲያይ ይፍቀዱ።';
   }
 
   @override
   String familyAsksMore(String name) {
-    return '$name asks to see more';
+    return '$name ተጨማሪ ለማየት ይጠይቃል';
   }
 
   @override
-  String get familyKeepAsIs => 'Keep as it is';
+  String get familyKeepAsIs => 'እንዳለ ይቆይ';
 
   @override
-  String get familyAccept => 'Accept';
+  String get familyAccept => 'ተቀበል';
 
   @override
-  String get familyLeaveQ => 'Leave the family?';
+  String get familyLeaveQ => 'ቤተሰቡን ይልቀቁ?';
 
   @override
   String familyLeaveBody(String name) {
-    return 'Sharing stops at once and $name no longer pays for your trips.';
+    return 'ማጋራት ወዲያውኑ ይቆማል፣ $nameም ከአሁን በኋላ ለጉዞዎችዎ አይከፍልም።';
   }
 
   @override
-  String get familyStay => 'Stay';
+  String get familyStay => 'ቆይ';
 
   @override
-  String get familyLeave => 'Leave';
+  String get familyLeave => 'ልቀቅ';
 
   @override
-  String get familyLeft => 'You left the family. Nothing is shared any more.';
+  String get familyLeft => 'ቤተሰቡን ለቅቀዋል። ከአሁን በኋላ ምንም አይጋራም።';
 
   @override
-  String get familyLeaveFamily => 'Leave family';
+  String get familyLeaveFamily => 'ቤተሰቡን ልቀቅ';
 
   @override
-  String get familyAdminLooks => 'Admin looks at my family';
+  String get familyAdminLooks => 'አስተዳዳሪ ቤተሰቤን ያየባቸው';
 
   @override
   String get familyAdminLooksNote =>
-      'An admin opens a family only with a reason. Every look is logged here.';
+      'አስተዳዳሪ ቤተሰብን የሚከፍተው በምክንያት ብቻ ነው። እያንዳንዱ እይታ እዚህ ይመዘገባል።';
 
   @override
-  String get familyNoLooks => 'No looks so far.';
+  String get familyNoLooks => 'እስካሁን ምንም እይታ የለም።';
 
   @override
-  String get familyGetRideAdmin => 'GET.ride admin';
+  String get familyGetRideAdmin => 'የGET.ride አስተዳዳሪ';
 
   @override
   String familyAddedYou(String name) {
-    return '$name added you to their family';
+    return '$name ወደ ቤተሰባቸው ጨምረውዎታል';
   }
 
   @override
   String get familyReadWhatJoining =>
-      'Read what joining means. Nothing is shared until you tap Join.';
+      'መቀላቀል ምን ማለት እንደሆነ ያንብቡ። ቤተሰቡን ተቀላቀል እስኪነኩ ድረስ ምንም አይጋራም።';
 
   @override
   String familyJoined(String host) {
-    return 'You joined $host family. You can leave at any time.';
+    return '$host ቤተሰብን ተቀላቅለዋል። በማንኛውም ጊዜ መልቀቅ ይችላሉ።';
   }
 
   @override
-  String get familyInviteAppBar => 'Family invite';
+  String get familyInviteAppBar => 'የቤተሰብ ግብዣ';
 
   @override
-  String get familyNotNow => 'Not now';
+  String get familyNotNow => 'አሁን አይደለም';
 
   @override
-  String get familyJoinFamily => 'Join family';
+  String get familyJoinFamily => 'ቤተሰቡን ተቀላቀል';
 
   @override
-  String get familySharedWithFamily => 'Shared with family';
+  String get familySharedWithFamily => 'ከቤተሰብ ጋር ተጋርቷል';
 
   @override
-  String get familyWhoCanSeeRide => 'Who can see this ride';
+  String get familyWhoCanSeeRide => 'ይህን ጉዞ ማን ሊያይ ይችላል';
 
   @override
-  String get familyStopSharing => 'Stop sharing this trip';
+  String get familyStopSharing => 'ይህን ጉዞ ማጋራት አቁም';
 
   @override
   String familyPaidWith(String payer) {
-    return 'Paid with $payer';
+    return 'በ$payer ተከፍሏል';
   }
 
   @override
   String familyPaidWithLeft(String payer, String left) {
-    return 'Paid with $payer ($left left this month)';
+    return 'በ$payer ተከፍሏል (በዚህ ወር $left ቀርቷል)';
   }
 
   @override
-  String get familyYourChild => 'Your child';
+  String get familyYourChild => 'ልጅዎ';
 
   @override
   String familyChildsCode(String name) {
-    return '$name\'s pickup code';
+    return 'የ$name የመሳፈሪያ ኮድ';
   }
 
   @override
-  String get familyCodeChecked =>
-      'Code checked. You get a message at pickup and drop-off.';
+  String get familyCodeChecked => 'ኮዱ ተረጋግጧል። በመሳፈሪያና በመውረጃ ጊዜ መልእክት ይደርስዎታል።';
 
   @override
-  String get familyCodeLocked =>
-      'The code was wrong too many times. Call the driver, then give a new code.';
+  String get familyCodeLocked => 'ኮዱ ብዙ ጊዜ ተሳስቷል። ለሹፌሩ ይደውሉ፣ ከዚያ አዲስ ኮድ ይስጡ።';
 
   @override
   String get familyCodeNeeded =>
-      'The ride can\'t start without the code. You get a message at pickup and drop-off.';
+      'ያለ ኮዱ ጉዞው መጀመር አይችልም። በመሳፈሪያና በመውረጃ ጊዜ መልእክት ይደርስዎታል።';
 
   @override
-  String get familyNewCode => 'New code';
+  String get familyNewCode => 'አዲስ ኮድ';
 
   @override
-  String get familyEnter4Digits => 'Enter the 4 digits.';
+  String get familyEnter4Digits => '4ቱን አሃዞች ያስገቡ።';
 
   @override
-  String get familyCodeCorrect =>
-      'Code correct. The parent is following this ride.';
+  String get familyCodeCorrect => 'ኮዱ ትክክል ነው። ወላጁ ይህን ጉዞ እየተከታተለ ነው።';
 
   @override
-  String get familyWrongCodeLocked =>
-      'Wrong code too many times: the parent gets a call and the ride waits.';
+  String get familyWrongCodeLocked => 'የተሳሳተ ኮድ ብዙ ጊዜ፦ ለወላጁ ይደወላል፣ ጉዞውም ይጠብቃል።';
 
   @override
   String familyWrongCodeTry(String count) {
-    return 'Wrong code. $count try left.';
+    return 'የተሳሳተ ኮድ። $count ሙከራ ቀርቷል።';
   }
 
   @override
   String familyWrongCodeTries(String count) {
-    return 'Wrong code. $count tries left.';
+    return 'የተሳሳተ ኮድ። $count ሙከራዎች ቀርተዋል።';
   }
 
   @override
-  String get familyChildPassenger => 'Child passenger';
+  String get familyChildPassenger => 'ልጅ ተሳፋሪ';
 
   @override
   String get familyWrongCodeLockedWait =>
-      'Wrong code too many times: the parent gets a call and the ride waits for a new code.';
+      'የተሳሳተ ኮድ ብዙ ጊዜ፦ ለወላጁ ይደወላል፣ ጉዞውም አዲስ ኮድ ይጠብቃል።';
 
   @override
-  String get familyCheckCode => 'Check code';
+  String get familyCheckCode => 'ኮዱን አረጋግጥ';
 }
