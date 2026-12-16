@@ -107,5 +107,7 @@ select public.send_sms_hook(jsonb_build_object(
 select pg_temp.check(pg_temp.sent('+60123400542')
   = 'Your GET.ride code is 654321. Do not share it.', 'no language given: English');
 
+select pg_temp.check(not exists (select 1 from public.server_text_translations where text like '%→%'), 'no arrow in a translation (0545)');
+
 do $$ begin raise notice 'server_text_translations_0541: all checks passed'; end $$;
 rollback;
