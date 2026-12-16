@@ -77,6 +77,16 @@ insert into public.server_text_translations (en, lang, text)
 values ('Your GET.ride code is {code}. Do not share it.', 'ms', 'Kod GET.ride anda ialah {code}. Jangan kongsi.')
 on conflict do nothing;
 update public.sms_settings set message_template = 'Your GET.ride code is {code}. Do not share it.' where id = 1;
+-- One gateway phone online and SMS sign-in on, as sms_signin_limits' test.
+update public.sms_settings set enabled = true, allowed_prefixes = '{+60}', blocked_numbers = '{}' where id = 1;
+insert into auth.users (id) values ('00000000-0000-0000-0000-0000000541d9') on conflict do nothing;
+insert into public.messaging_devices (id, user_id, device_id, label, kind, capabilities, last_seen_at)
+values ('00000000-0000-0000-0000-0000000541e1', '00000000-0000-0000-0000-0000000541d9', 'gw-541', 'Gateway', 'gateway',
+        '{sms}', now())
+on conflict (id) do update set last_seen_at = now();
+delete from public.messaging_routes where channel = 'otp';
+insert into public.messaging_routes (channel, direction, transport, enabled, device_ids)
+values ('otp', 'outbound', 'sms', true, array['00000000-0000-0000-0000-0000000541e1'::uuid]);
 -- Test numbers, as 0292's test: past the sign-up rules and limits.
 insert into public.otp_safe_numbers (phone, note) values ('+60123400541', 'test 0541'), ('+60123400542', 'test 0541')
 on conflict do nothing;
