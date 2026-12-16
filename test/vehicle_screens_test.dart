@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
+import 'vehicle_colour_pick.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_ride/src/core/saved_drafts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -319,7 +320,7 @@ void main() {
     await tester.pump();
     expect(repo.patches, isEmpty);
     await closeNotice(tester);
-    await tester.enterText(find.widgetWithText(TextField, 'Colour'), 'White');
+    await pickVehicleColour(tester, 'White');
     await tester.tap(find.text('Save and continue'));
     await tester.pump();
     await tester.pump();
@@ -573,7 +574,7 @@ void main() {
       const VehicleOnboardingScreen(vehicleId: 'v1'),
       vehicles: _FakeVehicles(existing: const {'id': 'v1', 'plate': 'WXY 1', 'make': 'Proton', 'model': 'Saga'}),
     );
-    await tester.enterText(find.widgetWithText(TextField, 'Colour'), 'White');
+    await pickVehicleColour(tester, 'White');
     await tester.enterText(find.widgetWithText(TextField, 'Year'), '1890');
     await tester.tap(find.text('Save and continue'));
     await tester.pump();
