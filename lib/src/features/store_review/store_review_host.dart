@@ -16,6 +16,7 @@ import '../../providers.dart';
 import '../../widgets/page_style_host.dart';
 import '../../widgets/permissions_notice.dart';
 import 'demo_flows.dart' show openDemoFeatures;
+import '../../l10n/l10n.dart';
 
 /// Where the tour is: its mode and step, or null when it is not running.
 class TourState {
@@ -73,15 +74,13 @@ class ReviewModeDialog extends StatelessWidget {
     return AlertDialog(
       key: const ValueKey('review-mode'),
       scrollable: true,
-      title: const Text('How do you want to use GET.ride?'),
+      title: Text(context.t.reviewHowUse),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            'This is the store review demo account. Everything works as for a real user, on simulated riders, '
-            'drivers, trips and money: nothing reaches real people or real payments. You can switch any time from '
-            'the menu, under How it works.',
+            context.t.reviewDemoIntro,
             style: t.textTheme.bodyMedium?.copyWith(color: t.colorScheme.onSurfaceVariant),
           ),
           const SizedBox(height: 16),
@@ -89,7 +88,7 @@ class ReviewModeDialog extends StatelessWidget {
             key: const ValueKey('review-mode-passenger'),
             onPressed: () => Navigator.pop(context, TourMode.passenger),
             icon: const Icon(Icons.hail),
-            label: const Text('Use as a passenger'),
+            label: Text(context.t.reviewUsePassenger),
           ),
           const SizedBox(height: 8),
           FilledButton.tonalIcon(
@@ -97,7 +96,7 @@ class ReviewModeDialog extends StatelessWidget {
             style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
             onPressed: () => Navigator.pop(context, TourMode.driver),
             icon: const Icon(Icons.local_taxi_outlined),
-            label: const Text('Use as a driver'),
+            label: Text(context.t.reviewUseDriver),
           ),
         ],
       ),
@@ -112,22 +111,21 @@ Future<bool> showReviewTourOffer(BuildContext context, TourMode mode) async =>
       context: context,
       builder: (c) => AlertDialog(
         key: const ValueKey('review-show-around'),
-        title: const Text('Show me around?'),
+        title: Text(context.t.reviewShowAroundQ),
         content: Text(
-          'A few short step cards point out how the ${mode == TourMode.driver ? 'driver' : 'passenger'} side works '
-          'while you use it. Skip them any time; restart them from the menu, under How it works.',
+          mode == TourMode.driver ? context.t.reviewTourDriverHelp : context.t.reviewTourPassengerHelp,
         ),
         actions: [
           TextButton(
             key: const ValueKey('review-show-around-skip'),
             onPressed: () => Navigator.pop(c, false),
-            child: const Text('Not now'),
+            child: Text(context.t.reviewNotNow),
           ),
           FilledButton(
             key: const ValueKey('review-show-around-yes'),
             style: FilledButton.styleFrom(minimumSize: const Size(0, 44)),
             onPressed: () => Navigator.pop(c, true),
-            child: const Text('Show me around'),
+            child: Text(context.t.reviewShowAround),
           ),
         ],
       ),
@@ -159,43 +157,43 @@ Future<void> showHowItWorks(BuildContext context, WidgetRef ref) async {
     showDragHandle: true,
     builder: (c) => SafeArea(
       child: Column(mainAxisSize: MainAxisSize.min, children: [
-        const ListTile(title: Text('How it works'), subtitle: Text('Store review demo account: simulated data only.')),
+        ListTile(title: Text(context.t.reviewHowItWorks), subtitle: Text(context.t.reviewDemoDataOnly)),
         ListTile(
           key: const ValueKey('how-features'),
           leading: const Icon(Icons.apps_outlined),
-          title: const Text('Try every feature'),
-          subtitle: const Text('Each feature, how to try it, and a button to open it'),
+          title: Text(context.t.reviewTryEvery),
+          subtitle: Text(context.t.reviewTryEverySub),
           onTap: () => Navigator.pop(c, 'features'),
         ),
         ListTile(
           key: const ValueKey('how-tour-passenger'),
           leading: const Icon(Icons.hail),
-          title: const Text('Passenger tour'),
+          title: Text(context.t.reviewPassengerTour),
           onTap: () => Navigator.pop(c, 'passenger'),
         ),
         ListTile(
           key: const ValueKey('how-tour-driver'),
           leading: const Icon(Icons.local_taxi_outlined),
-          title: const Text('Driver tour'),
+          title: Text(context.t.reviewDriverTour),
           onTap: () => Navigator.pop(c, 'driver'),
         ),
         ListTile(
           key: const ValueKey('how-switch-mode'),
           leading: const Icon(Icons.swap_horiz),
-          title: const Text('Switch passenger / driver'),
+          title: Text(context.t.reviewSwitchMode),
           onTap: () => Navigator.pop(c, 'mode'),
         ),
         ListTile(
           key: const ValueKey('how-permissions'),
           leading: const Icon(Icons.verified_user_outlined),
-          title: const Text('What the app asks your phone for'),
+          title: Text(context.t.reviewPermissions),
           onTap: () => Navigator.pop(c, 'permissions'),
         ),
         if (ref.read(reviewTourProvider) != null)
           ListTile(
             key: const ValueKey('how-stop'),
             leading: const Icon(Icons.close),
-            title: const Text('Stop the tour'),
+            title: Text(context.t.reviewStopTour),
             onTap: () => Navigator.pop(c, 'stop'),
           ),
       ]),
@@ -253,7 +251,7 @@ class _TourCardState extends State<TourCard> {
         child: ActionChip(
           key: const ValueKey('tour-pill'),
           avatar: const Icon(Icons.tour_outlined, size: 18),
-          label: Text('Tour · $label'),
+          label: Text(context.t.reviewTourPill(label)),
           onPressed: () => setState(() => _folded = false),
         ),
       );
@@ -273,7 +271,7 @@ class _TourCardState extends State<TourCard> {
               Row(children: [
                 Expanded(
                   child: Text(
-                    '$label: ${s.step.title}',
+                    context.t.reviewStepTitle(label, s.step.title),
                     key: const ValueKey('tour-step-title'),
                     style: t.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
                   ),
@@ -281,7 +279,7 @@ class _TourCardState extends State<TourCard> {
                 TextButton(
                   key: const ValueKey('tour-fold'),
                   onPressed: () => setState(() => _folded = true),
-                  child: const Text('Hide'),
+                  child: Text(context.t.reviewHide),
                 ),
               ]),
               Padding(
@@ -289,14 +287,14 @@ class _TourCardState extends State<TourCard> {
                 child: Text(s.step.body, style: t.textTheme.bodyMedium),
               ),
               Row(children: [
-                TextButton(key: const ValueKey('tour-skip'), onPressed: widget.onSkip, child: const Text('Skip')),
+                TextButton(key: const ValueKey('tour-skip'), onPressed: widget.onSkip, child: Text(context.t.reviewSkip)),
                 const Spacer(),
                 if (s.index > 0)
-                  TextButton(key: const ValueKey('tour-back'), onPressed: widget.onBack, child: const Text('Back')),
+                  TextButton(key: const ValueKey('tour-back'), onPressed: widget.onBack, child: Text(context.t.reviewBack)),
                 TextButton(
                   key: const ValueKey('tour-next'),
                   onPressed: widget.onNext,
-                  child: Text(s.last ? 'Finish' : 'Next'),
+                  child: Text(s.last ? context.t.reviewFinish : context.t.reviewNext),
                 ),
               ]),
             ],
@@ -316,8 +314,8 @@ class DemoSimulatedLabel extends StatelessWidget {
     key: const ValueKey('demo-simulated-label'),
     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
     decoration: BoxDecoration(color: const Color(0xFF7C3AED), borderRadius: BorderRadius.circular(8)),
-    child: const Text(
-      'Demo · simulated',
+    child: Text(
+      context.t.reviewDemoSimulated,
       style: TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w700),
     ),
   );

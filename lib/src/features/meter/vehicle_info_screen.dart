@@ -12,6 +12,7 @@ import '../../core/vehicle_info.dart';
 import '../../core/vehicle_scan.dart';
 import '../../data/obd/obd_session.dart';
 import '../../data/vehicle_fuel_store.dart';
+import '../../l10n/l10n.dart';
 import '../../widgets/busy.dart';
 import '../../widgets/common.dart' show mutedTextColor;
 import '../../widgets/side_menu_host.dart';
@@ -21,13 +22,14 @@ import '../../widgets/search_select.dart';
 
 /// Where a write goes, said as a caption: "On the car's ECU", "On the
 /// OBD-II reader".
-String writeTargetCaption(WriteTarget t) => t == WriteTarget.vehicle ? "On the car's ECU" : 'On the OBD-II reader';
+String writeTargetCaption(WriteTarget t) =>
+    t == WriteTarget.vehicle ? appText.meterOnCarEcu : appText.meterOnObdReader;
 
 /// An action's caption: its target's, except a raw command, which goes to
 /// the reader (AT commands) or on to the car's ECUs (OBD-II services), as
 /// [validateRawCommand] sorts it, and its description says.
 String writeActionCaption(VehicleWriteAction a) =>
-    a.id == VehicleWriteId.rawCommand ? "On the OBD-II reader or the car's ECU" : writeTargetCaption(a.target);
+    a.id == VehicleWriteId.rawCommand ? appText.meterOnReaderOrEcu : writeTargetCaption(a.target);
 
 /// Everything the linked OBD-II reader can tell about the vehicle it is
 /// plugged into (Expo `app/vehicle-information.tsx`): identity (VIN,
@@ -70,22 +72,23 @@ class _VehicleInfoScreenState extends ConsumerState<VehicleInfoScreen> {
 
   /// One command through the shared link; fails when the reader went away.
   Future<String> _send(String command) async {
+    final notConnected = context.t.meterReaderNotConnected;
     final reply = await ref.read(obdSessionProvider.notifier).request(command);
-    if (reply == null) throw StateError('The OBD-II reader is not connected.');
+    if (reply == null) throw StateError(notConnected);
     return reply;
   }
 
   Future<void> _scan() async {
     if (_scanning) return;
     if (!ref.read(obdSessionProvider).linked) {
-      setState(() => _scanError = 'The OBD-II reader is not connected.');
+      setState(() => _scanError = context.t.meterReaderNotConnected);
       return;
     }
     final session = ref.read(obdSessionProvider.notifier);
     setState(() {
       _scanning = true;
       _scanError = null;
-      _progress = const ScanProgress(done: 0, total: 1, label: 'Starting');
+      _progress = ScanProgress(done: 0, total: 1, label: context.t.meterScanStarting);
     });
     // The adapter answers one command at a time: hand it the whole link.
     session.setPollingPaused(true);
@@ -116,7 +119,7 @@ class _VehicleInfoScreenState extends ConsumerState<VehicleInfoScreen> {
         // A storage failure is not a failed scan: the vehicle answered.
       }
     } catch (e) {
-      if (mounted) setState(() => _scanError = _message(e, 'Could not read from the vehicle.'));
+      if (mounted) setState(() => _scanError = _message(e, context.t.meterCouldNotReadVehicle));
     } finally {
       session.setPollingPaused(false);
       if (mounted) {
@@ -150,10 +153,10 @@ class _VehicleInfoScreenState extends ConsumerState<VehicleInfoScreen> {
     return Scaffold(
       appBar: AppBar(
         leading: sideMenuLeading(context) ?? _homeButton(context),
-        title: const Text('Vehicle information'),
+        title: Text(context.t.meterVehicleInformation),
         actions: [
           if (obd.linked)
-            BusyIconButton(tooltip: 'Read again', icon: const Icon(Icons.refresh), onPressed: _scanning ? null : _scan),
+            BusyIconButton(tooltip: context.t.meterReadAgain, icon: const Icon(Icons.refresh), onPressed: _scanning ? null : _scan),
         ],
       ),
       body: ListView(
@@ -163,7 +166,7 @@ class _VehicleInfoScreenState extends ConsumerState<VehicleInfoScreen> {
           // Expo: the vehicle's cards appear once it has been read; before
           // that the reader card says what is happening.
           if (report != null) ...[
-            const _Header('Odometer & fuel'),
+            _Header(context.t.meterOdometerFuel),
             _FuelCard(
               report: report,
               obd: obd,
@@ -176,12 +179,12 @@ class _VehicleInfoScreenState extends ConsumerState<VehicleInfoScreen> {
             ),
             ..._reportSections(report),
           ],
-          const _Header('Write to vehicle'),
+          _Header(context.t.meterWriteToVehicle),
           _WritesCard(obd: obd, send: _send, onVehicleChanged: () => setState(() => _report = null), rescan: _scan),
           Padding(
             padding: const EdgeInsets.fromLTRB(4, 8, 4, 0),
             child: Text(
-              genericWriteNote,
+              context.t.meterGenericWriteNote,
               style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
             ),
           ),
@@ -197,7 +200,7 @@ class _VehicleInfoScreenState extends ConsumerState<VehicleInfoScreen> {
     if (router == null || router.canPop()) return null;
     return IconButton(
       key: const ValueKey('vehicle-info-home'),
-      tooltip: 'Back',
+      tooltip: context.t.meterBack,
       icon: const BackButtonIcon(),
       onPressed: () => context.go('/drive'),
     );
@@ -208,21 +211,21 @@ class _VehicleInfoScreenState extends ConsumerState<VehicleInfoScreen> {
     final codes = [for (final m in dtcModes) ...?r.dtcs[m.key]];
     final monitor = r.monitor;
     return [
-      const _Header('Vehicle identity'),
+      _Header(context.t.meterVehicleIdentity),
       Card(
         child: Column(
           children: [
-            if (r.identity.isEmpty) const _Row('Identity', 'The vehicle did not report any (mode 09).'),
+            if (r.identity.isEmpty) _Row(context.t.meterIdentity, context.t.meterNoIdentity),
             for (final v in r.identity) _Row(v.label, v.value),
             if (vin != null) ...[
-              _Row('Manufacturer code', '${vin.wmi}${vin.region == null ? '' : ' · ${vin.region}'}'),
-              if (vin.modelYears.isNotEmpty) _Row('Model year', modelYearText(vin.modelYears)),
-              _Row('Plant · serial', '${vin.plantCode} · ${vin.serial}'),
+              _Row(context.t.meterManufacturerCode, '${vin.wmi}${vin.region == null ? '' : ' · ${vin.region}'}'),
+              if (vin.modelYears.isNotEmpty) _Row(context.t.meterModelYear, modelYearText(vin.modelYears)),
+              _Row(context.t.meterPlantSerial, '${vin.plantCode} · ${vin.serial}'),
             ],
           ],
         ),
       ),
-      const _Header('Diagnostic trouble codes'),
+      _Header(context.t.meterDtcHeader),
       Card(
         key: const ValueKey('dtc-card'),
         child: Column(
@@ -246,7 +249,7 @@ class _VehicleInfoScreenState extends ConsumerState<VehicleInfoScreen> {
                     children: [
                       Text(m.hint),
                       if (list.isEmpty)
-                        const Text('None')
+                        Text(context.t.meterNoCodes)
                       else
                         for (final c in list)
                           Text('$c — ${describeDtc(c)}', style: const TextStyle(fontWeight: FontWeight.w600)),
@@ -257,20 +260,20 @@ class _VehicleInfoScreenState extends ConsumerState<VehicleInfoScreen> {
         ),
       ),
       if (monitor != null) ...[
-        const _Header('Emissions readiness'),
+        _Header(context.t.meterEmissionsReadiness),
         Card(
           child: Column(
             children: [
-              _Row('Check-engine light', monitor.milOn ? 'On' : 'Off'),
-              _Row('Confirmed faults', '${monitor.dtcCount}'),
-              _Row('Engine type', monitor.compressionIgnition ? 'Diesel (compression)' : 'Petrol (spark)'),
+              _Row(context.t.meterCheckEngine, monitor.milOn ? context.t.meterLightOn : context.t.meterLightOff),
+              _Row(context.t.meterConfirmedFaults, '${monitor.dtcCount}'),
+              _Row(context.t.meterEngineType, monitor.compressionIgnition ? context.t.meterDiesel : context.t.meterPetrol),
               for (final m in monitor.monitors.where((m) => m.supported))
-                _Row(m.label, m.complete ? 'Ready' : 'Not ready'),
+                _Row(m.label, m.complete ? context.t.meterReady : context.t.meterNotReady),
             ],
           ),
         ),
       ],
-      _Header('Live parameters', trailing: '${r.readings.length} of ${r.supportedPids.length}'),
+      _Header(context.t.meterLiveParameters, trailing: context.t.meterCountOf('${r.readings.length}', '${r.supportedPids.length}')),
       for (final g in groupReadings(r.readings, pidGroupOrder))
         Card(
           child: Column(
@@ -288,7 +291,7 @@ class _VehicleInfoScreenState extends ConsumerState<VehicleInfoScreen> {
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 8),
           child: Text(
-            'Listed as supported but did not answer: ${r.unreadablePids.join(', ')}',
+            context.t.meterUnreadablePids(r.unreadablePids.join(', ')),
             style: Theme.of(context).textTheme.bodySmall,
           ),
         ),
@@ -351,19 +354,19 @@ class _FuelCard extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 8),
               child: Row(
                 children: [
-                  stat(Icons.speed, null, formatKm(fuel.odometerKm), 'km odometer', const ValueKey('fuel-odometer')),
+                  stat(Icons.speed, null, formatKm(fuel.odometerKm), context.t.meterKmOdometer, const ValueKey('fuel-odometer')),
                   stat(
                     Icons.local_gas_station,
                     fuelLevelColor(fuel.fuelLevelPercent),
                     formatPercent(fuel.fuelLevelPercent),
-                    '% in the tank',
+                    context.t.meterPercentInTank,
                     const ValueKey('fuel-level'),
                   ),
                   stat(
                     Icons.navigation_outlined,
                     null,
                     fuel.rangeKm == null ? '—' : '${fuel.estimated ? '≈' : ''}${formatKm(fuel.rangeKm)}',
-                    'km remaining',
+                    context.t.meterKmRemaining,
                     const ValueKey('fuel-range'),
                   ),
                 ],
@@ -381,20 +384,21 @@ class _FuelCard extends StatelessWidget {
               ),
             ),
             if (fuel.fuelLevelPercent == null)
-              const _Row('Fuel level', 'Not reported by this vehicle')
+              _Row(context.t.meterFuelLevel, context.t.meterNotReported)
             else
               _Row(
-                'Fuel remaining',
-                '${formatLitres(fuel.litresRemaining)} L of ${formatLitres(profile.tankCapacityL)} L',
+                context.t.meterFuelRemaining,
+                context.t.meterLitresOf(formatLitres(fuel.litresRemaining), formatLitres(profile.tankCapacityL)),
               ),
-            _Row('Consumption used', '${formatConsumption(fuel.consumption.l100)} L/100 km'),
+            _Row(context.t.meterConsumptionUsed, '${formatConsumption(fuel.consumption.l100)} L/100 km'),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
               child: Text(
-                'Range is worked out from a ${formatLitres(profile.tankCapacityL)} L tank at '
-                '${formatConsumption(fuel.consumption.l100)} L/100 km — ${fuel.consumption.source.label}. OBD-II '
-                "publishes neither tank size nor distance to empty, so this is the app's own estimate, not the "
-                'figure on your dashboard.',
+                context.t.meterRangeNote(
+                  formatLitres(profile.tankCapacityL),
+                  formatConsumption(fuel.consumption.l100),
+                  fuel.consumption.source.label,
+                ),
                 style: t.textTheme.bodySmall,
               ),
             ),
@@ -402,13 +406,12 @@ class _FuelCard extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                 child: Text(
-                  'This vehicle does not answer the odometer parameter (mode 01 PID A6). Most cars built before the '
-                  'late 2010s keep the odometer on the instrument cluster and never put it on the diagnostic bus.',
+                  context.t.meterNoOdometerParam,
                   style: t.textTheme.bodySmall,
                 ),
               ),
               if (fuel.distanceSinceClearedKm != null)
-                _Row('Distance since codes cleared', '${formatKm(fuel.distanceSinceClearedKm)} km'),
+                _Row(context.t.meterDistanceSinceCleared, '${formatKm(fuel.distanceSinceClearedKm)} km'),
             ],
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -419,10 +422,10 @@ class _FuelCard extends StatelessWidget {
                     key: const ValueKey('fuel-edit'),
                     onPressed: onEdit,
                     icon: const Icon(Icons.edit_outlined, size: 18),
-                    child: const Text('Tank & consumption'),
+                    child: Text(context.t.meterTankConsumption),
                   ),
                   if (profile.measuredL100 != null)
-                    BusyButton.text(onPressed: onResetMeasured, child: const Text('Forget measured consumption')),
+                    BusyButton.text(onPressed: onResetMeasured, child: Text(context.t.meterForgetMeasured)),
                 ],
               ),
             ),
@@ -457,7 +460,7 @@ class _FuelEditorState extends State<_FuelEditor> {
     final check = validateFuelProfileInput(_tank.text, _consumption.text);
     final v = check.value;
     if (!check.ok || v == null) {
-      setState(() => _error = check.error ?? 'Check the values and try again.');
+      setState(() => _error = check.error ?? context.t.meterCheckValues);
       return;
     }
     Navigator.pop(context, widget.profile.copyWith(tankCapacityL: v.tankCapacityL, consumptionL100: v.consumptionL100));
@@ -465,26 +468,23 @@ class _FuelEditorState extends State<_FuelEditor> {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-    title: const Text('Tank & consumption'),
+    title: Text(context.t.meterTankConsumption),
     content: Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          'OBD-II does not report the tank size, so enter it from the owner\'s manual. The consumption is used '
-          'until the app has measured this vehicle\'s own.',
-        ),
+        Text(context.t.meterTankIntro),
         TextField(
           key: const ValueKey('fuel-tank'),
           controller: _tank,
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
-          decoration: const InputDecoration(labelText: 'Tank size', suffixText: 'L'),
+          decoration: InputDecoration(labelText: context.t.meterTankSize, suffixText: 'L'),
         ),
         TextField(
           key: const ValueKey('fuel-consumption'),
           controller: _consumption,
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
-          decoration: const InputDecoration(labelText: 'Average consumption', suffixText: 'L/100 km'),
+          decoration: InputDecoration(labelText: context.t.meterAvgConsumption, suffixText: 'L/100 km'),
         ),
         if (_error != null) ...[
           const SizedBox(height: 8),
@@ -493,8 +493,8 @@ class _FuelEditorState extends State<_FuelEditor> {
       ],
     ),
     actions: [
-      TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
-      FilledButton(onPressed: _save, child: const Text('Save')),
+      TextButton(onPressed: () => Navigator.pop(context), child: Text(context.t.meterCancel)),
+      FilledButton(onPressed: _save, child: Text(context.t.meterSave)),
     ],
   );
 }
@@ -559,18 +559,15 @@ class _ReaderCard extends StatelessWidget {
             ],
             if (!obd.linked && !connecting) ...[
               const SizedBox(height: 8),
-              const Text(
-                'Plug the OBD-II reader in with the ignition on and connect it. This screen reads everything the '
-                'reader can tell about the vehicle.',
-              ),
+              Text(context.t.meterPlugReaderIntro),
               const SizedBox(height: 8),
-              FilledButton.tonal(onPressed: () => context.push('/meter/reader'), child: const Text('OBD-II reader')),
+              FilledButton.tonal(onPressed: () => context.push('/meter/reader'), child: Text(context.t.meterObdReader)),
             ],
             if (scanning && p != null) ...[
               const SizedBox(height: 12),
               LinearProgressIndicator(value: p.total <= 0 ? null : (p.done / p.total).clamp(0.0, 1.0)),
               const SizedBox(height: 4),
-              Text('Reading: ${p.label}', style: t.textTheme.bodySmall),
+              Text(context.t.meterReadingItem(p.label), style: t.textTheme.bodySmall),
             ],
             if (error != null) ...[
               const SizedBox(height: 8),
@@ -580,7 +577,7 @@ class _ReaderCard extends StatelessWidget {
               for (final a in report!.adapter) _Row(a.label, a.value),
               const SizedBox(height: 4),
               Text(
-                'Read ${TimeOfDay.fromDateTime(DateTime.fromMillisecondsSinceEpoch(report!.finishedAt)).format(context)}',
+                context.t.meterReadAt(TimeOfDay.fromDateTime(DateTime.fromMillisecondsSinceEpoch(report!.finishedAt)).format(context)),
                 style: t.textTheme.bodySmall,
               ),
             ],
@@ -633,7 +630,7 @@ class _WritesCardState extends ConsumerState<_WritesCard> {
               key: const ValueKey('writes-offline'),
               leading: Icon(Icons.link_off, color: Theme.of(context).colorScheme.error),
               title: Text(
-                'Connect the OBD-II reader first.',
+                context.t.meterEvConnectReaderFirst,
                 style: TextStyle(color: Theme.of(context).colorScheme.error),
               ),
             ),
@@ -704,6 +701,7 @@ class _WriteDialogState extends ConsumerState<_WriteDialog> {
   }
 
   Future<void> _perform() async {
+    final l = context.t;
     final a = widget.action;
     final s = ref.read(obdSessionProvider);
     // Re-check against the link as it is now: the car may have started moving.
@@ -712,7 +710,7 @@ class _WriteDialogState extends ConsumerState<_WriteDialog> {
       WriteContext(online: s.linked, simulated: false, speedKmh: s.telemetry['speed']),
     );
     if (!avail.allowed) {
-      setState(() => _result = (ok: false, message: avail.reason ?? 'This write is not available right now.'));
+      setState(() => _result = (ok: false, message: avail.reason ?? l.meterWriteUnavailable));
       return;
     }
     final session = ref.read(obdSessionProvider.notifier);
@@ -730,18 +728,16 @@ class _WriteDialogState extends ConsumerState<_WriteDialog> {
           result = isWriteAcknowledged(raw, '44')
               ? (
                   ok: true,
-                  message:
-                      'Codes cleared. The readiness monitors are now "not ready" until the vehicle completes a '
-                      'drive cycle.',
+                  message: l.meterCodesCleared,
                 )
-              : (ok: false, message: 'The vehicle refused the request: ${raw.trim()}');
+              : (ok: false, message: l.meterVehicleRefused(raw.trim()));
         case VehicleWriteId.setProtocol:
           final raw = await send('ATSP$_protocol');
           final ok = isWriteAcknowledged(raw);
           final name = ok ? parseAtText(await send('ATDP')) : null;
           result = ok
-              ? (ok: true, message: 'Protocol set${name == null ? '' : ' — now $name'}.')
-              : (ok: false, message: 'The adapter refused the change: ${raw.trim()}');
+              ? (ok: true, message: name == null ? l.meterProtocolSet : l.meterProtocolSetNow(name))
+              : (ok: false, message: l.meterAdapterRefused(raw.trim()));
         case VehicleWriteId.resetAdapter:
           await send('ATZ');
           // ATZ restores power-on defaults: re-run the handshake, or echo comes
@@ -749,20 +745,20 @@ class _WriteDialogState extends ConsumerState<_WriteDialog> {
           for (final c in elmInitCommands.skip(1)) {
             await send(c);
           }
-          result = (ok: true, message: 'Reader reset and re-initialised.');
+          result = (ok: true, message: l.meterReaderReset);
         case VehicleWriteId.rawCommand:
           final check = validateRawCommand(_raw.text);
           if (!check.ok || check.command == null) {
-            result = (ok: false, message: check.error ?? 'Invalid command.');
+            result = (ok: false, message: check.error ?? l.meterInvalidCommand);
           } else {
             final raw = (await send(check.command!)).trim();
-            result = (ok: true, message: raw.isEmpty ? '(no response)' : raw);
+            result = (ok: true, message: raw.isEmpty ? l.meterNoResponse : raw);
           }
       }
       if (mounted) setState(() => _result = result);
     } catch (e) {
       if (mounted) {
-        setState(() => _result = (ok: false, message: _VehicleInfoScreenState._message(e, 'The command failed.')));
+        setState(() => _result = (ok: false, message: _VehicleInfoScreenState._message(e, l.meterCommandFailed)));
       }
     } finally {
       session.setPollingPaused(false);
@@ -792,7 +788,7 @@ class _WriteDialogState extends ConsumerState<_WriteDialog> {
               SearchableDropdownFormField<String>(
                 initialValue: _protocol,
                 isExpanded: true,
-                decoration: const InputDecoration(labelText: 'Protocol'),
+                decoration: InputDecoration(labelText: context.t.meterProtocolLabel),
                 items: [for (final e in elmProtocolNames.entries) DropdownMenuItem(value: e.key, child: Text(e.value))],
                 onChanged: _busy ? null : (v) => setState(() => _protocol = v ?? '0'),
               ),
@@ -805,13 +801,13 @@ class _WriteDialogState extends ConsumerState<_WriteDialog> {
                 enabled: !_busy,
                 textCapitalization: TextCapitalization.characters,
                 decoration: InputDecoration(
-                  labelText: 'Command',
-                  hintText: 'e.g. ATRV or 0100',
+                  labelText: context.t.meterCommand,
+                  hintText: context.t.meterCommandHint,
                   helperText: check == null || !check.ok
                       ? null
                       : (check.write == true
-                            ? 'Writes to the vehicle'
-                            : (check.target == WriteTarget.adapter ? 'Reader command' : 'Vehicle read')),
+                            ? context.t.meterWritesToVehicle
+                            : (check.target == WriteTarget.adapter ? context.t.meterReaderCommand : context.t.meterVehicleRead)),
                   errorText: check != null && !check.ok ? check.error : null,
                 ),
                 onChanged: (_) => setState(() {}),
@@ -832,11 +828,11 @@ class _WriteDialogState extends ConsumerState<_WriteDialog> {
         ),
       ),
       actions: done
-          ? [FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Close'))]
+          ? [FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(context.t.meterClose))]
           : [
               TextButton(
                 onPressed: _busy ? null : () => Navigator.pop(context, result?.ok == true),
-                child: Text(result == null ? 'Cancel' : 'Close'),
+                child: Text(result == null ? context.t.meterCancel : context.t.meterClose),
               ),
               BusyButton.filled(
                 style: a.destructive ? FilledButton.styleFrom(backgroundColor: t.colorScheme.error) : null,
@@ -896,27 +892,28 @@ class _Row extends StatelessWidget {
 String readerStatusTitle(ObdSessionState obd) {
   final name = obd.adapter?.name;
   return switch (obd.phase) {
-    ObdPhase.online => name == null ? 'Connected' : 'Connected — $name',
-    ObdPhase.connecting => name == null ? 'Connecting…' : 'Connecting to $name…',
-    ObdPhase.handshaking => 'Talking to the reader…',
-    ObdPhase.error => 'Could not connect',
-    ObdPhase.idle => 'Not connected',
+    ObdPhase.online => name == null ? appText.meterConnected : appText.meterConnectedTo(name),
+    ObdPhase.connecting => name == null ? appText.meterConnecting : appText.meterConnectingTo(name),
+    ObdPhase.handshaking => appText.meterTalkingToReader,
+    ObdPhase.error => appText.meterCouldNotConnect,
+    ObdPhase.idle => appText.meterNotConnected,
   };
 }
 
 /// The trouble-code card's headline.
 @visibleForTesting
-String dtcSummary(int codes) => codes == 0 ? 'No fault codes' : '$codes code${codes == 1 ? '' : 's'} reported';
+String dtcSummary(int codes) => codes == 0
+    ? appText.meterNoFaultCodes
+    : codes == 1
+    ? appText.meterOneCodeReported
+    : appText.meterCodesReported('$codes');
 
 /// The model year a VIN gives: its year letter repeats every 30 years, so
 /// two candidates are both named rather than one guessed (Expo).
 @visibleForTesting
 String modelYearText(List<int> years) => years.length > 1
-    ? '${years.join(' or ')} (the VIN year code repeats every 30 years)'
+    ? appText.meterModelYears(years.join(' ${appText.meterOr} '))
     : '${years.first}';
 
 /// Under the writes (Expo's footnote).
-const genericWriteNote =
-    'Generic OBD-II defines exactly one write every vehicle must accept — clearing diagnostic information. '
-    'Anything a workshop tool appears to reprogram beyond that is manufacturer-specific and outside what this '
-    'reader can safely be asked to do.';
+String get genericWriteNote => appText.meterGenericWriteNote;

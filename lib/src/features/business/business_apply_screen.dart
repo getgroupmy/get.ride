@@ -13,6 +13,7 @@ import '../../data/document_text_reader.dart';
 import '../../widgets/common.dart';
 import '../../widgets/search_select.dart';
 import '../partner/registration_steps.dart' show pickRegistrationDocument;
+import '../../l10n/l10n.dart';
 
 class BusinessApplyScreen extends ConsumerStatefulWidget {
   const BusinessApplyScreen({super.key});
@@ -81,11 +82,11 @@ class _BusinessApplyScreenState extends ConsumerState<BusinessApplyScreen> {
 
   Future<void> _submit() async {
     if (_name.text.trim().length < 2 || _reg.text.trim().length < 3) {
-      return showInfo(context, 'Enter the company name and its SSM number.');
+      return showInfo(context, context.t.bizEnterNameSsm);
     }
-    if (_stateValue.isEmpty) return showInfo(context, 'Pick the state the company is registered in.');
+    if (_stateValue.isEmpty) return showInfo(context, context.t.bizPickState);
     final doc = _documentUrl;
-    if (doc == null) return showInfo(context, "Upload the company's SSM document.");
+    if (doc == null) return showInfo(context, context.t.bizUploadSsm);
     setState(() => _busy = true);
     try {
       await ref.read(businessRepositoryProvider).apply(
@@ -102,8 +103,8 @@ class _BusinessApplyScreenState extends ConsumerState<BusinessApplyScreen> {
       if (!mounted) return;
       await showNotice(
         context,
-        title: 'Application sent',
-        message: "get.ride checks the company's documents and tells you when the account is ready. You are its Admin.",
+        title: context.t.bizApplicationSent,
+        message: context.t.bizApplicationSentBody,
       );
       if (mounted) Navigator.of(context).maybePop();
     } catch (e) {
@@ -131,16 +132,15 @@ class _BusinessApplyScreenState extends ConsumerState<BusinessApplyScreen> {
     final t = Theme.of(context);
     final busy = _busy || _reading;
     return Scaffold(
-      appBar: AppBar(title: const Text('Apply for a business account')),
+      appBar: AppBar(title: Text(context.t.bizApplyTitle)),
       body: ListView(padding: const EdgeInsets.all(16), children: [
         ResponsiveCenter(
           maxWidth: 640,
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Text('Company registration', style: t.textTheme.titleMedium),
+            Text(context.t.bizCompanyRegistration, style: t.textTheme.titleMedium),
             const SizedBox(height: 4),
             Text(
-              'Upload the SSM certificate or company profile (Form 9, Section 17, or an e-Info printout). '
-              'We read the company details from it; check them below.',
+              context.t.bizUploadHelp,
               style: t.textTheme.bodyMedium,
             ),
             const SizedBox(height: 8),
@@ -149,9 +149,9 @@ class _BusinessApplyScreenState extends ConsumerState<BusinessApplyScreen> {
                 key: const ValueKey('business-doc-photo'),
                 leading: Icon(_documentUrl == null ? Icons.upload_file : Icons.check_circle,
                     color: _documentUrl == null ? null : t.colorScheme.primary),
-                title: Text(_documentUrl == null ? 'Photo of the document' : 'Document uploaded'),
+                title: Text(_documentUrl == null ? context.t.bizPhotoOfDocument : context.t.bizDocumentUploaded),
                 subtitle: _reading ? const LinearProgressIndicator() : null,
-                trailing: Text(_documentUrl == null ? '' : 'Replace'),
+                trailing: Text(_documentUrl == null ? '' : context.t.bizReplace),
                 onTap: busy ? null : _upload,
               ),
             ),
@@ -159,7 +159,7 @@ class _BusinessApplyScreenState extends ConsumerState<BusinessApplyScreen> {
               child: ListTile(
                 key: const ValueKey('business-doc-pdf'),
                 leading: const Icon(Icons.picture_as_pdf_outlined),
-                title: const Text('Or upload the PDF'),
+                title: Text(context.t.bizOrUploadPdf),
                 onTap: busy ? null : () => _upload(pdf: true),
               ),
             ),
@@ -167,16 +167,16 @@ class _BusinessApplyScreenState extends ConsumerState<BusinessApplyScreen> {
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 8),
                 child: Text(
-                  _read! ? 'Read from your document. Check the details.' : "We couldn't read the document. Type the details as they are on it.",
+                  _read! ? context.t.bizReadFromDoc : context.t.bizCouldNotRead,
                   key: const ValueKey('business-read'),
                 ),
               ),
             const SizedBox(height: 12),
-            _field(_name, 'Company name', 'business-name'),
-            _field(_reg, 'Registration no. (SSM)', 'business-reg'),
-            _field(_type, 'Type (optional)', 'business-type', caps: false),
-            _field(_address, 'Registered address', 'business-address', maxLines: 3),
-            _field(_country, 'Country', 'business-country', caps: false),
+            _field(_name, context.t.bizCompanyName, 'business-name'),
+            _field(_reg, context.t.bizRegNo, 'business-reg'),
+            _field(_type, context.t.bizTypeOptional, 'business-type', caps: false),
+            _field(_address, context.t.bizRegisteredAddress, 'business-address', maxLines: 3),
+            _field(_country, context.t.bizCountry, 'business-country', caps: false),
             if (_malaysia)
               Padding(
                 padding: const EdgeInsets.only(bottom: 12),
@@ -184,16 +184,16 @@ class _BusinessApplyScreenState extends ConsumerState<BusinessApplyScreen> {
                   key: ValueKey('business-state-$_state'),
                   initialValue: _state.isEmpty ? null : _state,
                   isExpanded: true,
-                  decoration: const InputDecoration(labelText: 'State', border: OutlineInputBorder()),
+                  decoration: InputDecoration(labelText: context.t.bizState, border: OutlineInputBorder()),
                   items: [for (final s in malaysiaStates) DropdownMenuItem(value: s, child: Text(s))],
                   onChanged: busy ? null : (v) => setState(() => _state = v ?? ''),
                 ),
               )
             else
-              _field(_stateText, 'State or province', 'business-state-text', caps: false),
-            _field(_city, 'City (optional)', 'business-city', caps: false),
+              _field(_stateText, context.t.bizStateOrProvince, 'business-state-text', caps: false),
+            _field(_city, context.t.bizCityOptional, 'business-city', caps: false),
             Text(
-              "The company's state sets its starting credit limit and terms. You become its Admin and invite the others by phone.",
+              context.t.bizStateSetsCredit,
               style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
             ),
             const SizedBox(height: 16),
@@ -201,7 +201,7 @@ class _BusinessApplyScreenState extends ConsumerState<BusinessApplyScreen> {
               key: const ValueKey('business-apply-send'),
               style: FilledButton.styleFrom(minimumSize: const Size(0, 48)),
               onPressed: busy ? null : _submit,
-              child: const Text('Send application'),
+              child: Text(context.t.bizSendApplication),
             ),
           ]),
         ),

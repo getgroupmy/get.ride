@@ -11,6 +11,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/my_qr.dart';
 import '../../widgets/common.dart';
 import 'qr_result_sheet.dart';
+import '../../l10n/l10n.dart';
 
 class QrLinkScreen extends StatelessWidget {
   const QrLinkScreen({super.key, required this.kind, required this.token});
@@ -28,11 +29,11 @@ class QrLinkScreen extends StatelessWidget {
       appBar: AppBar(
         leading: IconButton(
           key: const ValueKey('qr-link-close'),
-          tooltip: 'Close',
+          tooltip: context.t.myQrClose,
           icon: const Icon(Icons.close),
           onPressed: home,
         ),
-        title: Text(k?.label ?? 'GET.ride code'),
+        title: Text(k?.label ?? context.t.myQrGetrideCode),
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 24, 16, 32),

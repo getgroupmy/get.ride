@@ -98,6 +98,23 @@ const appLocalizationsDelegates = <LocalizationsDelegate<dynamic>>[
   ...GlobalMaterialLocalizations.delegates,
 ];
 
+AppLocalizations _appText = lookupAppLocalizations(const Locale('en'));
+
+/// The app's text in the language on screen, for helpers with no
+/// BuildContext (the ones in lib/src/core that make a line a screen shows).
+/// English until the app has started, and in tests. Never use it for text
+/// that is saved or sent to the server: that stays English.
+AppLocalizations get appText => _appText;
+
+/// Set by the app (MaterialApp.builder) to the language on screen.
+void setAppTextLocale(Locale locale) {
+  try {
+    _appText = lookupAppLocalizations(locale);
+  } catch (_) {
+    _appText = lookupAppLocalizations(const Locale('en'));
+  }
+}
+
 extension AppText on BuildContext {
   /// The app's text in the current language; English where the app has no
   /// localizations set up (a widget tested on its own).

@@ -13,6 +13,7 @@ import 'package:go_router/go_router.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../l10n/l10n.dart';
 import '../../core/mygig.dart';
 import '../../core/mygig_extras.dart' show MygigPlace, MygigRegular, mygigSamePlace;
 import '../../core/mygig_hire.dart';
@@ -105,24 +106,24 @@ String? mygigSendProblem({
     if (when != null) return when;
   }
   if ((booking.kind == MygigKind.weekly || booking.kind == MygigKind.monthly) && booking.weekdays.isEmpty) {
-    return 'Choose the working days.';
+    return appText.gigSetNeedWeekdays;
   }
   if (hire != null && booking.isLater && quote != null) {
     final plan = mygigPlanFor(booking, pay.name, registered: lookup.registered, s: hire, total: quote.total);
     if (plan.problem != null) return plan.problem;
     if (plan.payNowByLink && !mygigPhoneComplete(phone)) {
-      return 'Paying by link needs the passenger’s phone: they pay before the booking is confirmed.';
+      return appText.gigSetLinkNeedsPhoneBooking;
     }
   }
-  if (lookup.state == MygigLookupState.blocked) return 'You blocked this number.';
+  if (lookup.state == MygigLookupState.blocked) return appText.gigSetBlockedNumberDot;
   final typed = phone.trim().isNotEmpty;
   final complete = mygigPhoneComplete(phone);
-  if (pay == MygigPay.link && !complete) return 'Pay by link needs the passenger’s phone.';
-  if (phoneRequired && !complete) return 'Enter the passenger’s phone number.';
-  if (typed && !complete) return 'Finish the phone number, or clear it.';
-  if (lookup.needsName && name.trim().isEmpty) return 'Enter the passenger’s name: this number isn’t registered.';
-  if (quote == null) return 'Working out the price…';
-  if (way == null) return 'Choose how the passenger accepts the fare.';
+  if (pay == MygigPay.link && !complete) return appText.gigSetLinkNeedsPhone;
+  if (phoneRequired && !complete) return appText.gigSetEnterPhone;
+  if (typed && !complete) return appText.gigSetFinishPhone;
+  if (lookup.needsName && name.trim().isEmpty) return appText.gigSetEnterName;
+  if (quote == null) return appText.gigSetPricing;
+  if (way == null) return appText.gigSetChooseWay;
   return null;
 }
 
@@ -220,14 +221,14 @@ class _MygigNewScreenState extends ConsumerState<MygigNewScreen> {
           ListTile(
             key: const ValueKey('mygig-pickup-here'),
             leading: const Icon(Icons.my_location),
-            title: const Text('Current location'),
+            title: Text(context.t.gigSetCurrentLocation),
             onTap: () => Navigator.pop(c, 'here'),
           ),
           ListTile(
             key: const ValueKey('mygig-pickup-search'),
             leading: const Icon(Icons.search),
-            title: const Text('Search another place'),
-            subtitle: const Text('For example, meeting the passenger at a mall entrance'),
+            title: Text(context.t.gigSetSearchPlace),
+            subtitle: Text(context.t.gigSetSearchPlaceSub),
             onTap: () => Navigator.pop(c, 'search'),
           ),
         ]),
@@ -242,14 +243,14 @@ class _MygigNewScreenState extends ConsumerState<MygigNewScreen> {
       });
       return _changed();
     }
-    final p = await _search('Pickup location');
+    final p = await _search(context.t.gigSetPickupLocation);
     if (p == null || !mounted) return;
     setState(() => _pickup = p);
     await _changed();
   }
 
   Future<void> _editDrop() async {
-    final p = await _search('Where to?');
+    final p = await _search(context.t.gigSetWhereTo);
     if (p == null || !mounted) return;
     setState(() {
       _drop = p;
@@ -263,7 +264,7 @@ class _MygigNewScreenState extends ConsumerState<MygigNewScreen> {
     final pickup = _pickup;
     if (pickup == null) return;
     setState(() {
-      _drop = MygigStop(name: 'No drop-off · as directed', at: pickup.at);
+      _drop = MygigStop(name: context.t.gigSetAsDirected, at: pickup.at);
       _directed = true;
       _stops.clear();
       _round = false;
@@ -293,7 +294,7 @@ class _MygigNewScreenState extends ConsumerState<MygigNewScreen> {
 
   Future<void> _addStop() async {
     if (_stops.length >= mygigMaxStops) return;
-    final p = await _search('Add a stop');
+    final p = await _search(context.t.gigSetAddAStop);
     if (p == null || !mounted) return;
     setState(() => _stops.add(p));
     await _changed();
@@ -464,7 +465,7 @@ class _MygigNewScreenState extends ConsumerState<MygigNewScreen> {
     final fare = _quote?.total ?? 0;
     final job = DemoJob(
       id: 'demo-mygig-${DateTime.now().millisecondsSinceEpoch}',
-      passenger: _name.text.trim().isEmpty ? 'myGiG passenger' : _name.text.trim(),
+      passenger: _name.text.trim().isEmpty ? context.t.gigSetDemoPassenger : _name.text.trim(),
       rating: 4.8,
       pickupName: a.name,
       pickupAddress: a.address ?? a.name,
@@ -483,9 +484,8 @@ class _MygigNewScreenState extends ConsumerState<MygigNewScreen> {
     await showAppNotice(
       id: 'notice.mygig-demo',
       context: context,
-      title: 'Accepted (demo)',
-      message: '${job.passenger} accepted ${formatMoney(job.fare, AppConfig.currency)}. In the demo nothing is sent '
-          'or texted; the trip now plays out on this phone.',
+      title: context.t.gigSetDemoTitle,
+      message: context.t.gigSetDemoBody(job.passenger, formatMoney(job.fare, AppConfig.currency)),
     );
     if (mounted) await context.push('/drive/demo', extra: job);
   }
@@ -500,7 +500,7 @@ class _MygigNewScreenState extends ConsumerState<MygigNewScreen> {
         actions: [
           IconButton(
             key: const ValueKey('mygig-tune'),
-            tooltip: 'myGiG settings',
+            tooltip: context.t.gigSetTitle,
             icon: const Icon(Icons.tune),
             onPressed: () async {
               await context.push(mygigSettingsPath);
@@ -520,7 +520,7 @@ class _MygigNewScreenState extends ConsumerState<MygigNewScreen> {
                 key: const ValueKey('mygig-where'),
                 onPressed: _editDrop,
                 icon: const Icon(Icons.search),
-                child: Align(alignment: Alignment.centerLeft, child: Text(_drop?.name ?? 'Where to?')),
+                child: Align(alignment: Alignment.centerLeft, child: Text(_drop?.name ?? context.t.gigSetWhereTo)),
               ),
               const SizedBox(height: 8),
               ClipRRect(
@@ -541,13 +541,13 @@ class _MygigNewScreenState extends ConsumerState<MygigNewScreen> {
                 _pickupTile(t),
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 8),
-                  child: Text('Search, or tap the map where the passenger is going.', style: t.textTheme.bodyLarge),
+                  child: Text(context.t.gigSetSearchOrTap, style: t.textTheme.bodyLarge),
                 ),
                 // 0331: quick trips, the driver's most used drop-offs, one tap.
                 ..._quickTrips(t),
                 // 0330: hire by time, with or without a drop-off.
                 if (_kinds(c).length > 1) ...[
-                  Text('Or hire by time', style: t.textTheme.titleSmall),
+                  Text(context.t.gigSetOrHire, style: t.textTheme.titleSmall),
                   const SizedBox(height: 6),
                   Wrap(spacing: 8, runSpacing: 8, children: [
                     for (final k in _kinds(c).where((k) => k.hire))
@@ -573,9 +573,9 @@ class _MygigNewScreenState extends ConsumerState<MygigNewScreen> {
     key: const ValueKey('mygig-pickup'),
     contentPadding: EdgeInsets.zero,
     leading: const Icon(Icons.trip_origin, color: Color(0xFF2E9E5B)),
-    title: Text(_pickup == null ? 'Finding where you are…' : (_pickup!.here ? 'Current location' : _pickup!.name)),
-    subtitle: Text(_pickup?.here ?? true ? 'Pickup · your current location' : 'Pickup'),
-    trailing: IconButton(tooltip: 'Change pickup', icon: const Icon(Icons.edit), onPressed: _editPickup),
+    title: Text(_pickup == null ? context.t.gigSetFindingYou : (_pickup!.here ? context.t.gigSetCurrentLocation : _pickup!.name)),
+    subtitle: Text(_pickup?.here ?? true ? context.t.gigSetPickupHere : context.t.gigSetPickup),
+    trailing: IconButton(tooltip: context.t.gigSetChangePickup, icon: const Icon(Icons.edit), onPressed: _editPickup),
   );
 
   List<Widget> _details(ThemeData t, MygigConfig? c) {
@@ -595,8 +595,14 @@ class _MygigNewScreenState extends ConsumerState<MygigNewScreen> {
         const SizedBox(height: 8),
       ],
       if (problem != null && problem.isNotEmpty)
-        _box(t, Icons.block, problem['end'] == 'pickup' ? 'No myGiG pickups at ${problem['name']}' : 'No myGiG drop-offs at ${problem['name']}',
-            '${problem['message']} Change it, or ask the passenger to book in the app.', bad: true),
+        _box(
+            t,
+            Icons.block,
+            problem['end'] == 'pickup'
+                ? context.t.gigSetNoPickupsAt('${problem['name']}')
+                : context.t.gigSetNoDropsAt('${problem['name']}'),
+            context.t.gigSetPlaceProblem('${problem['message']}'),
+            bad: true),
       Card(
         margin: EdgeInsets.zero,
         child: Column(children: [
@@ -606,9 +612,9 @@ class _MygigNewScreenState extends ConsumerState<MygigNewScreen> {
               key: ValueKey('mygig-stop-$i'),
               leading: CircleAvatar(radius: 12, child: Text('${i + 1}', style: const TextStyle(fontSize: 12))),
               title: Text(st.name, maxLines: 1, overflow: TextOverflow.ellipsis),
-              subtitle: Text('Stop ${i + 1}'),
+              subtitle: Text(context.t.gigSetStopN('${i + 1}')),
               trailing: IconButton(
-                tooltip: 'Remove stop ${i + 1}',
+                tooltip: context.t.gigSetRemoveStop('${i + 1}'),
                 icon: const Icon(Icons.close),
                 onPressed: () {
                   setState(() => _stops.removeAt(i));
@@ -620,8 +626,8 @@ class _MygigNewScreenState extends ConsumerState<MygigNewScreen> {
             key: const ValueKey('mygig-drop'),
             leading: Icon(_directed ? Icons.alt_route : Icons.location_on, color: t.colorScheme.error),
             title: Text(_drop!.name, maxLines: 1, overflow: TextOverflow.ellipsis),
-            subtitle: Text(_directed ? 'The passenger tells you where to go' : 'Drop-off'),
-            trailing: IconButton(tooltip: 'Change drop-off', icon: const Icon(Icons.edit), onPressed: _editDrop),
+            subtitle: Text(_directed ? context.t.gigSetDirectedSub : context.t.gigSetDropOff),
+            trailing: IconButton(tooltip: context.t.gigSetChangeDrop, icon: const Icon(Icons.edit), onPressed: _editDrop),
           ),
           if (hire && !_directed)
             Align(
@@ -630,7 +636,7 @@ class _MygigNewScreenState extends ConsumerState<MygigNewScreen> {
                 key: const ValueKey('mygig-as-directed'),
                 onPressed: _asDirected,
                 icon: const Icon(Icons.alt_route),
-                label: const Text('No drop-off · as directed'),
+                label: Text(context.t.gigSetAsDirected),
               ),
             ),
           if (_directed)
@@ -642,17 +648,17 @@ class _MygigNewScreenState extends ConsumerState<MygigNewScreen> {
                 key: const ValueKey('mygig-add-stop'),
                 onPressed: _addStop,
                 icon: const Icon(Icons.add),
-                label: const Text('Add stop'),
+                label: Text(context.t.gigSetAddStop),
               ),
             )
           else
-            const Padding(padding: EdgeInsets.fromLTRB(16, 0, 16, 8), child: Text('Up to $mygigMaxStops stops.')),
+            Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 8), child: Text(context.t.gigSetMaxStops('$mygigMaxStops'))),
           if (!hire)
           SwitchListTile(
             key: const ValueKey('mygig-round'),
             value: _round,
-            title: const Text('Round trip'),
-            subtitle: const Text('Back to the pickup at the end'),
+            title: Text(context.t.gigSetRoundTrip),
+            subtitle: Text(context.t.gigSetRoundTripSub),
             onChanged: (v) {
               setState(() => _round = v);
               _changed();
@@ -669,8 +675,8 @@ class _MygigNewScreenState extends ConsumerState<MygigNewScreen> {
             color: t.colorScheme.tertiaryContainer,
             child: ListTile(
               leading: Icon(Icons.schedule, color: t.colorScheme.onTertiaryContainer),
-              title: Text('Long round trip: about ${q.minutes} min', style: TextStyle(color: t.colorScheme.onTertiaryContainer)),
-              subtitle: Text('Hourly hire may suit better: the passenger keeps you by the hour.',
+              title: Text(context.t.gigSetLongRound('${q.minutes}'), style: TextStyle(color: t.colorScheme.onTertiaryContainer)),
+              subtitle: Text(context.t.gigSetLongRoundSub,
                   style: TextStyle(color: t.colorScheme.onTertiaryContainer)),
               trailing: TextButton(
                 onPressed: () {
@@ -678,7 +684,7 @@ class _MygigNewScreenState extends ConsumerState<MygigNewScreen> {
                       hours: ((q.minutes / 60).ceil()).clamp(hs.minHours.ceil(), hs.maxHours.floor()).toDouble()));
                   _kind(MygigKind.hourly);
                 },
-                child: const Text('Switch'),
+                child: Text(context.t.gigSetSwitch),
               ),
             ),
           ),
@@ -714,12 +720,16 @@ class _MygigNewScreenState extends ConsumerState<MygigNewScreen> {
         Expanded(
           child: Text(
             _routing
-                ? 'Finding the route…'
+                ? context.t.gigSetFindingRoute
                 : q == null
-                ? 'Working out the price…'
+                ? context.t.gigSetPricing
                 : hire
-                ? '${((q.raw['kmIncluded'] as num?) ?? 0).round()} km included · ${_booking.kind == MygigKind.hourly ? '${_booking.hours.round()} h' : '${q.raw['days'] ?? 1} days'}'
-                : '${q.km.toStringAsFixed(1)} km · ${q.minutes} min',
+                ? context.t.gigSetKmIncluded(
+                    '${((q.raw['kmIncluded'] as num?) ?? 0).round()}',
+                    _booking.kind == MygigKind.hourly
+                        ? context.t.gigSetHoursShort('${_booking.hours.round()}')
+                        : context.t.gigSetDaysN('${q.raw['days'] ?? 1}'))
+                : context.t.gigSetKmMin(q.km.toStringAsFixed(1), '${q.minutes}'),
             style: t.textTheme.bodyMedium?.copyWith(color: t.colorScheme.onSurfaceVariant),
           ),
         ),
@@ -729,15 +739,14 @@ class _MygigNewScreenState extends ConsumerState<MygigNewScreen> {
       if (q != null)
         MygigPriceLines(quote: q, what: hire ? _booking.whatText : 'myGiG', bags: _bags, stops: _stops.length, round: _round),
       if (q != null && q.guard && !hire)
-        _box(t, Icons.warning_amber, 'Much higher than the app price',
-            'The same trip is about ${mygigMoney(q.appPrice)} in the get.ride app. The passenger sees that price too.', warn: true),
+        _box(t, Icons.warning_amber, context.t.gigSetGuardTitle, context.t.gigSetGuardBody(mygigMoney(q.appPrice)), warn: true),
       if (q != null && q.approachFull > 0)
         SwitchListTile(
           key: const ValueKey('mygig-charge-approach'),
           contentPadding: EdgeInsets.zero,
           value: !_waive,
-          title: const Text('Charge for coming to the pickup'),
-          subtitle: Text('${q.approachKm.toStringAsFixed(1)} km from where you are · ${mygigMoney(q.approachFull)}'),
+          title: Text(context.t.gigSetChargeApproach),
+          subtitle: Text(context.t.gigSetApproachLine(q.approachKm.toStringAsFixed(1), mygigMoney(q.approachFull))),
           onChanged: (v) {
             setState(() => _waive = !v);
             _requote();
@@ -745,25 +754,25 @@ class _MygigNewScreenState extends ConsumerState<MygigNewScreen> {
         ),
       Text(
           hire
-              ? 'A fixed package price. Overtime and extra km are added at the end of each day; tolls and parking too.'
-              : 'A fixed price for the passenger. Tolls and parking are added at the end.',
+              ? context.t.gigSetFixedHire
+              : context.t.gigSetFixedTrip,
           style: t.textTheme.bodySmall),
       const SizedBox(height: 12),
-      _stepper(t, Icons.person_outline, 'Passengers', _pax, 1, 8, (v) => setState(() => _pax = v), key: 'mygig-pax'),
+      _stepper(t, Icons.person_outline, context.t.gigSetPassengers, _pax, 1, 8, (v) => setState(() => _pax = v), key: 'mygig-pax'),
       const SizedBox(height: 8),
       Row(children: [
         const Icon(Icons.luggage_outlined),
         const SizedBox(width: 8),
-        Text('Luggage', style: t.textTheme.titleSmall),
+        Text(context.t.gigSetLuggageTitle, style: t.textTheme.titleSmall),
         const Spacer(),
-        Text('${(c?.prefs.freeBags ?? 0) > 0 ? '${c!.prefs.freeBags} free · ' : ''}$bagsCount/${s.maxBags}',
+        Text('${(c?.prefs.freeBags ?? 0) > 0 ? context.t.gigSetBagsFree('${c!.prefs.freeBags}') : ''}$bagsCount/${s.maxBags}',
             style: t.textTheme.bodySmall),
       ]),
       for (final (k, label, hint) in mygigBagSizes)
         _stepper(
           t,
           null,
-          '$label ${(c?.prefs.lug(k) ?? 0) > 0 ? '+${mygigMoney(c!.prefs.lug(k))} each' : 'Free'}',
+          '$label ${(c?.prefs.lug(k) ?? 0) > 0 ? context.t.gigSetBagEach(mygigMoney(c!.prefs.lug(k))) : context.t.gigSetBagFree}',
           _bags[k]!,
           0,
           _bags[k]! + (s.maxBags - bagsCount),
@@ -778,15 +787,15 @@ class _MygigNewScreenState extends ConsumerState<MygigNewScreen> {
       Row(children: [
         const Icon(Icons.person),
         const SizedBox(width: 8),
-        Text('Passenger', style: t.textTheme.titleSmall),
+        Text(context.t.gigSetPassenger, style: t.textTheme.titleSmall),
         const SizedBox(width: 8),
-        Text(s.phoneRequired ? 'Phone required' : 'Phone optional', style: t.textTheme.bodySmall),
+        Text(s.phoneRequired ? context.t.gigSetPhoneRequired : context.t.gigSetPhoneOptional, style: t.textTheme.bodySmall),
       ]),
       const SizedBox(height: 8),
       PhoneNumberField(
         key: const ValueKey('mygig-phone'),
         keyPrefix: 'mygig-phone',
-        label: s.phoneRequired ? 'Phone' : 'Phone (optional)',
+        label: s.phoneRequired ? context.t.gigSetPhone : context.t.gigSetPhoneOpt,
         hintText: '12 345 6789',
         onChanged: _phoneChanged,
       ),
@@ -803,7 +812,7 @@ class _MygigNewScreenState extends ConsumerState<MygigNewScreen> {
             trailing: TextButton(
               key: const ValueKey('mygig-regular-use'),
               onPressed: () => _useDrop(reg.drop),
-              child: const Text('Use'),
+              child: Text(context.t.gigSetUse),
             ),
           ),
         ),
@@ -812,11 +821,11 @@ class _MygigNewScreenState extends ConsumerState<MygigNewScreen> {
           key: const ValueKey('mygig-name'),
           controller: _name,
           textCapitalization: TextCapitalization.words,
-          decoration: const InputDecoration(labelText: 'Passenger name (required)'),
+          decoration: InputDecoration(labelText: context.t.gigSetNameRequired),
           onChanged: (_) => setState(() {}),
         ),
       const SizedBox(height: 12),
-      Text('Payment', style: t.textTheme.titleSmall),
+      Text(context.t.gigSetPayment, style: t.textTheme.titleSmall),
       Wrap(spacing: 8, runSpacing: 8, children: [
         for (final p in mygigPayOptions(_lookup))
           ChoiceChip(
@@ -832,9 +841,12 @@ class _MygigNewScreenState extends ConsumerState<MygigNewScreen> {
           ),
       ]),
       if (_pay == MygigPay.family && _lookup.familyHost != null)
-        _box(t, Icons.family_restroom, 'Paid by ${_lookup.familyHost}',
-            'From ${_lookup.familyHost}’s GET.wallet, within the passenger’s Family limit'
-            '${_lookup.familyLeft == null ? '' : ' (${mygigMoney(_lookup.familyLeft!)} left this month)'}. They accept in the app.',
+        _box(
+            t,
+            Icons.family_restroom,
+            context.t.gigSetPaidBy('${_lookup.familyHost}'),
+            context.t.gigSetFamilyBody('${_lookup.familyHost}',
+                _lookup.familyLeft == null ? '' : context.t.gigSetFamilyLeft(mygigMoney(_lookup.familyLeft!))),
             ok: true),
       if (_pay == MygigPay.business && _lookup.businesses.length > 1)
         Wrap(spacing: 8, children: [
@@ -842,17 +854,17 @@ class _MygigNewScreenState extends ConsumerState<MygigNewScreen> {
             ChoiceChip(label: Text(b.name), selected: _businessId == b.id, onSelected: (_) => setState(() => _businessId = b.id)),
         ]),
       if (_pay == MygigPay.business)
-        _box(t, Icons.business_center_outlined, _lookup.businesses.where((b) => b.id == _businessId).firstOrNull?.name ?? 'Business',
-            'Charged to the business account, on its own settlement.', ok: true),
+        _box(t, Icons.business_center_outlined, _lookup.businesses.where((b) => b.id == _businessId).firstOrNull?.name ?? context.t.gigSetBusiness,
+            context.t.gigSetBusinessBody, ok: true),
       if (_pay == MygigPay.link && !_booking.isLater)
-        Text('The passenger pays on their phone by card, FPX or DuitNow when the trip ends. If they don’t, take cash.',
+        Text(context.t.gigSetLinkNote,
             style: t.textTheme.bodySmall),
       // 0330: how a booking or hire is paid (no losses: nothing later without in-app payment).
       if (q != null && (_booking.isLater || hire))
         Builder(builder: (_) {
           final plan = mygigPlanFor(_booking, _pay.name, registered: _lookup.registered, s: hs, total: q.total);
           if (plan.problem != null) {
-            return MygigNote(key: const ValueKey('mygig-plan'), icon: Icons.block, title: 'Not offered', body: plan.problem!, bad: true);
+            return MygigNote(key: const ValueKey('mygig-plan'), icon: Icons.block, title: context.t.gigSetNotOffered, body: plan.problem!, bad: true);
           }
           final text = mygigPlanText(_booking, plan, hs,
               payName: mygigPayName(_pay, familyHost: _lookup.familyHost),
@@ -878,7 +890,7 @@ class _MygigNewScreenState extends ConsumerState<MygigNewScreen> {
             child: Text(note, key: const ValueKey('mygig-fee-note'), style: t.textTheme.bodySmall),
           ),
       const SizedBox(height: 12),
-      Text('How they accept the fare', style: t.textTheme.titleSmall),
+      Text(context.t.gigSetHowAccept, style: t.textTheme.titleSmall),
       Card(
         margin: const EdgeInsets.only(top: 8),
         child: RadioGroup<MygigWay>(
@@ -899,7 +911,7 @@ class _MygigNewScreenState extends ConsumerState<MygigNewScreen> {
       if (!hasPhone && !s.phoneRequired)
         Padding(
           padding: const EdgeInsets.only(top: 6),
-          child: Text('With no phone, the fare can only be shown on this phone, and no receipt or trip link is sent.',
+          child: Text(context.t.gigSetNoPhoneNote,
               style: t.textTheme.bodySmall),
         ),
     ];
@@ -918,7 +930,7 @@ class _MygigNewScreenState extends ConsumerState<MygigNewScreen> {
     final places = ref.watch(mygigQuickTripsProvider).value ?? const <MygigPlace>[];
     if (places.isEmpty) return const [];
     return [
-      Text('Quick trips', style: t.textTheme.titleSmall),
+      Text(context.t.gigSetQuickTrips, style: t.textTheme.titleSmall),
       const SizedBox(height: 6),
       Wrap(spacing: 8, runSpacing: 8, children: [
         for (final p in places)
@@ -938,24 +950,23 @@ class _MygigNewScreenState extends ConsumerState<MygigNewScreen> {
     if (l.state == MygigLookupState.short) {
       return [
         if (_phone.trim().isNotEmpty)
-          Text('Checking when the number is complete…', style: t.textTheme.bodySmall),
+          Text(context.t.gigSetChecking, style: t.textTheme.bodySmall),
       ];
     }
     if (l.state == MygigLookupState.blocked) {
-      return [_box(t, Icons.block, 'You blocked this number', l.note, bad: true)];
+      return [_box(t, Icons.block, context.t.gigSetBlockedNumber, l.note, bad: true)];
     }
     if (l.registered) {
       return [
         _box(t, l.state == MygigLookupState.latest ? Icons.verified : Icons.system_update,
-            l.name ?? 'Registered passenger', [if (l.idLine != null) l.idLine!, l.note].join('\n'),
+            l.name ?? context.t.gigSetRegistered, [if (l.idLine != null) l.idLine!, l.note].join('\n'),
             ok: l.state == MygigLookupState.latest, warn: l.state == MygigLookupState.old),
       ];
     }
     return [
-      _box(t, Icons.person_add_alt, 'Not registered', l.note),
+      _box(t, Icons.person_add_alt, context.t.gigSetNotRegistered, l.note),
       if (l.flagged)
-        _box(t, Icons.flag_outlined, '${l.repeat} myGiG rides from this number this week',
-            'get.ride shows this to the admin. A regular passenger can book you in the app with your QR.', warn: true),
+        _box(t, Icons.flag_outlined, context.t.gigSetRepeat('${l.repeat}'), context.t.gigSetRepeatBody, warn: true),
     ];
   }
 
@@ -998,13 +1009,13 @@ class _MygigNewScreenState extends ConsumerState<MygigNewScreen> {
           ]),
         ),
         IconButton(
-          tooltip: 'Fewer',
+          tooltip: context.t.gigSetFewer,
           icon: const Icon(Icons.remove_circle_outline),
           onPressed: value > min ? () => set(value - 1) : null,
         ),
         Text('$value', style: t.textTheme.titleMedium),
         IconButton(
-          tooltip: 'More',
+          tooltip: context.t.gigSetMore,
           icon: const Icon(Icons.add_circle_outline),
           onPressed: value < max ? () => set(value + 1) : null,
         ),
@@ -1024,12 +1035,14 @@ class _MygigNewScreenState extends ConsumerState<MygigNewScreen> {
     );
     final at = _booking.at;
     final label = switch (_way) {
-      null => 'Choose how they accept',
-      _ when _booking.isLater && at != null => 'Send booking for ${mygigWhenText(at, DateTime.now())}',
-      MygigWay.app => 'Send to ${c.settings.nameMode == 'hide' || _lookup.name == null ? 'their' : '${_lookup.name}’s'} app',
-      MygigWay.whatsapp => 'Send WhatsApp link',
-      MygigWay.sms => 'Send SMS link',
-      MygigWay.here => 'Show the passenger',
+      null => context.t.gigSetChooseAccept,
+      _ when _booking.isLater && at != null => context.t.gigSetSendBooking(mygigWhenText(at, DateTime.now())),
+      MygigWay.app => c.settings.nameMode == 'hide' || _lookup.name == null
+          ? context.t.gigSetSendToTheirApp
+          : context.t.gigSetSendToNamedApp('${_lookup.name}'),
+      MygigWay.whatsapp => context.t.gigSetSendWhatsApp,
+      MygigWay.sms => context.t.gigSetSendSms,
+      MygigWay.here => context.t.gigSetShowPassenger,
     };
     return SafeArea(
       child: Padding(
@@ -1080,7 +1093,11 @@ class MygigPriceLines extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = Theme.of(context);
     final small = t.textTheme.bodySmall;
-    final label = [what, if (stops > 0) '$stops stop${stops > 1 ? 's' : ''}', if (round) 'round trip'].join(' · ');
+    final label = [
+      what,
+      if (stops > 0) stops > 1 ? context.t.gigSetStopsN('$stops') : context.t.gigSetStopOne,
+      if (round) context.t.gigSetRoundTripLower,
+    ].join(' · ');
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Column(key: const ValueKey('mygig-lines'), children: [

@@ -8,6 +8,7 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/telematics.dart';
+import '../../l10n/l10n.dart';
 import '../../widgets/date_boxes.dart';
 import '../../widgets/plate_chip.dart';
 import '../../widgets/search_select.dart';
@@ -40,6 +41,33 @@ class TelematicsColors {
   /// Actual over the estimate, and under it.
   final Color over, under;
 }
+
+// ---- Words -----------------------------------------------------------------------------------------
+/// A period's name on screen, in the app's language ([short] for a narrow
+/// picker).
+String telematicsPeriodText(BuildContext context, TelematicsPeriod p, {bool short = false}) {
+  final l = context.t;
+  return switch (p) {
+    TelematicsPeriod.today => l.teleToday,
+    TelematicsPeriod.week => short ? l.teleWeekShort : l.teleThisWeek,
+    TelematicsPeriod.month => short ? l.teleMonthShort : l.teleThisMonth,
+    TelematicsPeriod.custom => l.teleCustom,
+  };
+}
+
+/// What the period list is of: "Driver", "Vehicle", "Driver + vehicle".
+String telematicsGroupText(BuildContext context, TelematicsGroup g) => switch (g) {
+  TelematicsGroup.driver => context.t.teleGroupDriver,
+  TelematicsGroup.vehicle => context.t.teleGroupVehicle,
+  TelematicsGroup.pair => context.t.teleGroupPair,
+};
+
+/// The same, many: "drivers", "vehicles", "driver + vehicle pairs".
+String telematicsGroupPlural(BuildContext context, TelematicsGroup g) => switch (g) {
+  TelematicsGroup.driver => context.t.teleGroupDrivers,
+  TelematicsGroup.vehicle => context.t.teleGroupVehicles,
+  TelematicsGroup.pair => context.t.teleGroupPairs,
+};
 
 // ---- The period ------------------------------------------------------------------------------------
 /// Today / This week / This month / Custom, and for Custom the first and
@@ -81,9 +109,9 @@ class TelematicsPeriodPicker extends StatelessWidget {
                   ButtonSegment(
                     value: p,
                     label: Semantics(
-                      label: p.label,
+                      label: telematicsPeriodText(context, p),
                       excludeSemantics: true,
-                      child: Text(short ? p.shortLabel : p.label, maxLines: 1, softWrap: false),
+                      child: Text(telematicsPeriodText(context, p, short: short), maxLines: 1, softWrap: false),
                     ),
                   ),
               ],
@@ -102,7 +130,7 @@ class TelematicsPeriodPicker extends StatelessWidget {
                 width: 260,
                 child: DateBoxesField(
                   key: const ValueKey('telematics-from'),
-                  label: 'From',
+                  label: context.t.teleFrom,
                   initialValue: first,
                   firstDate: DateTime(2020),
                   lastDate: today,
@@ -115,7 +143,7 @@ class TelematicsPeriodPicker extends StatelessWidget {
                 width: 260,
                 child: DateBoxesField(
                   key: const ValueKey('telematics-to'),
-                  label: 'To',
+                  label: context.t.teleTo,
                   initialValue: last,
                   firstDate: DateTime(2020),
                   lastDate: today,
@@ -146,11 +174,11 @@ class TelematicsTiles extends StatelessWidget {
       (
         'telematics-tile-online',
         s.onlineRecorded ? formatTelematicsKm(s.onlineKm) : '—',
-        s.mode == 'stand' ? 'km driven online (not shown)' : 'km driven (online)',
+        s.mode == 'stand' ? context.t.teleKmOnlineNotShown : context.t.teleKmDrivenOnline,
       ),
-      ('telematics-tile-trips', '${s.trips}', s.trips == 1 ? 'trip completed' : 'trips completed'),
-      ('telematics-tile-trip-km', formatTelematicsKm(s.tripKm), 'km on trips'),
-      ('telematics-tile-share', share == null ? '—' : '${(share * 100).round()}%', 'of km on trips'),
+      ('telematics-tile-trips', '${s.trips}', s.trips == 1 ? context.t.teleTripCompleted : context.t.teleTripsCompleted),
+      ('telematics-tile-trip-km', formatTelematicsKm(s.tripKm), context.t.teleKmOnTrips),
+      ('telematics-tile-share', share == null ? '—' : '${(share * 100).round()}%', context.t.teleShareOfKm),
     ];
     final t = Theme.of(context);
     return LayoutBuilder(
@@ -251,9 +279,9 @@ class _TelematicsChartState extends State<TelematicsChart> {
           spacing: 14,
           runSpacing: 4,
           children: [
-            legend(c.pickup, 'To pickup'),
-            legend(c.passenger, 'With passenger'),
-            legend(c.other, 'Other driving while online'),
+            legend(c.pickup, context.t.teleToPickup),
+            legend(c.passenger, context.t.teleWithPassenger),
+            legend(c.other, context.t.teleOtherOnline),
           ],
         ),
         const SizedBox(height: 8),
@@ -262,7 +290,7 @@ class _TelematicsChartState extends State<TelematicsChart> {
             height: 60,
             child: Center(
               child: Text(
-                'No kilometres in this period',
+                context.t.teleNoKm,
                 key: const ValueKey('telematics-chart-empty'),
                 style: t.textTheme.bodyMedium?.copyWith(color: muted),
               ),
@@ -365,8 +393,12 @@ class _TelematicsChartState extends State<TelematicsChart> {
   }
 
   String _readout(TelematicsBucketRow b) =>
-      '${telematicsBucketTitle(b.start, widget.bucket)}: to pickup ${formatTelematicsKm(b.pickupKm)} km, '
-      'with passenger ${formatTelematicsKm(b.tripKm)} km, other ${formatTelematicsKm(b.otherKm)} km';
+      context.t.teleBarReadout(
+        telematicsBucketTitle(b.start, widget.bucket),
+        formatTelematicsKm(b.pickupKm),
+        formatTelematicsKm(b.tripKm),
+        formatTelematicsKm(b.otherKm),
+      );
 
   /// A round top for the axis: 1, 2 or 5 times a power of ten.
   static double _niceCeil(double v) {
@@ -397,7 +429,7 @@ class _Tooltip extends StatelessWidget {
           decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(2)),
         ),
         const SizedBox(width: 6),
-        Text('$label ${formatTelematicsKm(km)} km', style: t.textTheme.bodySmall),
+        Text(context.t.teleLabelKm(label, formatTelematicsKm(km)), style: t.textTheme.bodySmall),
       ],
     );
     return Material(
@@ -413,10 +445,10 @@ class _Tooltip extends StatelessWidget {
           children: [
             Text(telematicsBucketTitle(row.start, bucket), style: t.textTheme.labelLarge),
             const SizedBox(height: 4),
-            line(colors.pickup, 'To pickup', row.pickupKm),
-            line(colors.passenger, 'With passenger', row.tripKm),
-            line(colors.other, 'Other', row.otherKm),
-            Text(row.trips == 1 ? '1 trip' : '${row.trips} trips', style: t.textTheme.bodySmall),
+            line(colors.pickup, context.t.teleToPickup, row.pickupKm),
+            line(colors.passenger, context.t.teleWithPassenger, row.tripKm),
+            line(colors.other, context.t.teleOther, row.otherKm),
+            Text(row.trips == 1 ? context.t.teleOneTrip : context.t.teleTrips('${row.trips}'), style: t.textTheme.bodySmall),
           ],
         ),
       ),
@@ -545,27 +577,27 @@ class TelematicsKmTable extends StatelessWidget {
           children: [
             TableRow(
               children: [
-                cell('Completed trips, km', head: true, left: true),
-                cell('Estimated', head: true),
-                cell('Actual', head: true),
-                cell('Diff', head: true),
+                cell(context.t.teleCompletedTripsKm, head: true, left: true),
+                cell(context.t.teleEstimated, head: true),
+                cell(context.t.teleActual, head: true),
+                cell(context.t.teleDiff, head: true),
               ],
             ),
-            row('pickup', 'To pickup', km.estPickup, km.actPickup, km.pickupDiff),
-            row('trip', 'Pickup to drop', km.estTrip, km.actTrip, km.tripDiff),
-            row('total', 'Total', km.estTotal, km.actTotal, km.totalDiff, strong: true),
+            row('pickup', context.t.teleToPickup, km.estPickup, km.actPickup, km.pickupDiff),
+            row('trip', context.t.telePickupToDrop, km.estTrip, km.actTrip, km.tripDiff),
+            row('total', context.t.teleTotal, km.estTotal, km.actTotal, km.totalDiff, strong: true),
           ],
         ),
         const SizedBox(height: 6),
         Text(
           [
-            'Estimated: the app\'s route to the pickup when the trip was taken, and the booking\'s distance. '
-                'Actual: the phone\'s GPS track, or the car\'s odometer when a reader was connected.',
+            context.t.teleKmNote,
             if (km.withActual == 0)
-              'No actual km recorded in this period (trips before telematics have estimates only).'
+              context.t.teleNoActualKm
+            else if (km.obd > 0)
+              (pairs == 1 ? context.t.teleDiffOneTripObd('${km.obd}') : context.t.teleDiffTripsObd('$pairs', '${km.obd}'))
             else
-              'Diff compares the ${pairs == 1 ? 'trip' : '$pairs trips'} with both'
-                  '${km.obd > 0 ? '; ${km.obd} read off the car' : ''}.',
+              (pairs == 1 ? context.t.teleDiffOneTrip : context.t.teleDiffTrips('$pairs')),
           ].join(' '),
           key: const ValueKey('telematics-km-note'),
           style: t.textTheme.bodySmall?.copyWith(color: muted),
@@ -587,7 +619,7 @@ class TripTypeBars extends StatelessWidget {
     final c = TelematicsColors.of(context);
     if (types.isEmpty) {
       return Text(
-        'No completed trips in this period',
+        context.t.teleNoCompletedTrips,
         key: const ValueKey('telematics-types-empty'),
         style: t.textTheme.bodyMedium?.copyWith(color: t.colorScheme.onSurfaceVariant),
       );
@@ -654,11 +686,11 @@ class TelematicsReport extends StatelessWidget {
     );
     final km = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [head('Kilometres'), TelematicsKmTable(km: summary.km)],
+      children: [head(context.t.teleKilometres), TelematicsKmTable(km: summary.km)],
     );
     final types = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [head('Trips by type'), TripTypeBars(types: summary.types)],
+      children: [head(context.t.teleTripsByType), TripTypeBars(types: summary.types)],
     );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -672,7 +704,12 @@ class TelematicsReport extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text('Kilometres ${range.bucket.per}', style: t.textTheme.titleSmall),
+                Text(switch (range.bucket) {
+                  TelematicsBucket.hour => context.t.teleKmPerHour,
+                  TelematicsBucket.day => context.t.teleKmPerDay,
+                  TelematicsBucket.week => context.t.teleKmPerWeek,
+                  TelematicsBucket.month => context.t.teleKmPerMonth,
+                }, style: t.textTheme.titleSmall),
                 const SizedBox(height: 8),
                 TelematicsChart(buckets: summary.buckets, bucket: range.bucket, days: range.days),
               ],
@@ -683,7 +720,7 @@ class TelematicsReport extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(top: 8),
             child: Text(
-              "Your stand's orders only: what drivers drive between them is not shown.",
+              context.t.teleStandNote,
               key: const ValueKey('telematics-stand-note'),
               style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
             ),
@@ -730,7 +767,7 @@ class TelematicsListTable extends StatelessWidget {
       return Padding(
         padding: const EdgeInsets.symmetric(vertical: 12),
         child: Text(
-          'No ${group.plural} with trips or online km in this period',
+          context.t.teleListEmpty(telematicsGroupPlural(context, group)),
           key: const ValueKey('telematics-list-empty'),
           style: t.textTheme.bodyMedium?.copyWith(color: muted),
         ),
@@ -738,7 +775,7 @@ class TelematicsListTable extends StatelessWidget {
     }
     const figures = [FontFeature.tabularFigures()];
     Widget plate(TelematicsListRow r) => r.vehicleId == null
-        ? Text('Not recorded', style: TextStyle(color: muted))
+        ? Text(context.t.teleNotRecorded, style: TextStyle(color: muted))
         : Row(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -751,7 +788,7 @@ class TelematicsListTable extends StatelessWidget {
           );
     return ListSearchFilter(
       count: rows.length,
-      hint: 'Search ${group.plural}',
+      hint: context.t.teleSearchGroup(telematicsGroupPlural(context, group)),
       fieldKey: const ValueKey('telematics-list-search'),
       builder: (context, q) {
         final shown = rows.where((r) => _matches(r, q)).toList();
@@ -763,12 +800,12 @@ class TelematicsListTable extends StatelessWidget {
             headingTextStyle: t.textTheme.bodySmall?.copyWith(color: muted),
             columnSpacing: 20,
             columns: [
-              if (group != TelematicsGroup.vehicle) const DataColumn(label: Text('Driver')),
-              if (group != TelematicsGroup.driver) const DataColumn(label: Text('Vehicle')),
-              const DataColumn(label: Text('km driven'), numeric: true),
-              const DataColumn(label: Text('Trips'), numeric: true),
-              const DataColumn(label: Text('Trip km est.'), numeric: true),
-              const DataColumn(label: Text('Trip km actual'), numeric: true),
+              if (group != TelematicsGroup.vehicle) DataColumn(label: Text(context.t.teleGroupDriver)),
+              if (group != TelematicsGroup.driver) DataColumn(label: Text(context.t.teleGroupVehicle)),
+              DataColumn(label: Text(context.t.teleColKmDriven), numeric: true),
+              DataColumn(label: Text(context.t.teleColTrips), numeric: true),
+              DataColumn(label: Text(context.t.teleColTripKmEst), numeric: true),
+              DataColumn(label: Text(context.t.teleColTripKmActual), numeric: true),
             ],
             rows: [
               for (final r in shown)

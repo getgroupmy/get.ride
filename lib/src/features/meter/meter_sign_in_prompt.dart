@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../l10n/l10n.dart';
 import '../../widgets/page_style_host.dart';
 
 /// The question a TEKSI driver gets right after signing in when the rate
@@ -21,22 +22,19 @@ class MeterSignInPrompt extends StatelessWidget {
     return AlertDialog(
       key: const ValueKey('meter-sign-in-prompt'),
       icon: Icon(Icons.speed, color: t.colorScheme.primary),
-      title: const Text('Turn the meter on?'),
-      content: const Text(
-        'With the meter on, the app opens on the meter console for this sign-in. '
-        'Not now takes you to the app as usual, and you can turn the meter on later from the driver menu.',
-      ),
+      title: Text(context.t.meterTurnOnQuestion),
+      content: Text(context.t.meterTurnOnBody),
       actions: [
         TextButton(
           key: const ValueKey('meter-sign-in-not-now'),
           onPressed: () => Navigator.pop(context, false),
-          child: const Text('Not now'),
+          child: Text(context.t.meterNotNow),
         ),
         FilledButton.icon(
           key: const ValueKey('meter-sign-in-on'),
           icon: const Icon(Icons.speed),
           onPressed: () => Navigator.pop(context, true),
-          label: const Text('Turn the meter on'),
+          label: Text(context.t.meterTurnOn),
         ),
       ],
     );

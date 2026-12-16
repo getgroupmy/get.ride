@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/meter_sign_in.dart';
+import '../../l10n/l10n.dart';
 import 'meter_auto_launch.dart';
 
 /// "Meter on/off" in the driver menu: the driver's meter for this sign-in,
@@ -22,8 +23,8 @@ class MeterSessionToggle extends ConsumerWidget {
     return SwitchListTile(
       key: const ValueKey('meter-session-toggle'),
       secondary: const Icon(Icons.speed),
-      title: const Text('Meter on/off'),
-      subtitle: Text(on ? 'On for this sign-in' : 'Off for this sign-in'),
+      title: Text(context.t.meterOnOff),
+      subtitle: Text(on ? context.t.meterOnForSignIn : context.t.meterOffForSignIn),
       value: on,
       onChanged: (v) async {
         await ref.read(meterSessionChoiceProvider.notifier).set(v);

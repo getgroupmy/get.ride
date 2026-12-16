@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/team_repository.dart';
+import '../../l10n/l10n.dart';
 import '../../widgets/common.dart';
 import '../../widgets/net_image.dart';
 import '../../widgets/offline_strip.dart';
@@ -17,15 +18,15 @@ class TeamMembersScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final value = ref.watch(teamMembersProvider);
     return Scaffold(
-      appBar: AppBar(title: const Text('Team members')),
+      appBar: AppBar(title: Text(context.t.teamMembersTitle)),
       body: OfflineStrip.over(AsyncView<List<TeamMemberRow>>(
         value: value,
         onRetry: () => ref.invalidate(teamMembersProvider),
         data: (members) => members.isEmpty
-            ? const EmptyState(
+            ? EmptyState(
                 icon: Icons.groups_outlined,
-                title: 'No team yet',
-                message: 'Join a team from your profile to see its members here.',
+                title: context.t.teamNoTeamYet,
+                message: context.t.teamNoTeamYetBody,
               )
             : RefreshIndicator(
                 onRefresh: () async => ref.invalidate(teamMembersProvider),
@@ -51,7 +52,7 @@ class _MemberTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context);
-    final tag = member.isLead ? 'Team lead' : (member.isMe ? 'You' : null);
+    final tag = member.isLead ? context.t.teamLead : (member.isMe ? context.t.teamYou : null);
     return ListTile(
       key: ValueKey('team-member-${member.id}'),
       leading: NetAvatar(url: member.avatarUrl, radius: 22, fallback: const Icon(Icons.person)),
@@ -73,7 +74,7 @@ class _MemberTile extends StatelessWidget {
         ],
       ),
       subtitle: member.plate == null
-          ? Text('No vehicle on file',
+          ? Text(context.t.teamNoVehicleOnFile,
               style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant))
           : Padding(
               padding: const EdgeInsets.only(top: 6),
@@ -87,8 +88,8 @@ class _MemberTile extends StatelessWidget {
           : IconButton(
               key: ValueKey('team-chat-${member.id}'),
               icon: const Icon(Icons.chat_bubble_outline),
-              tooltip: 'Chat',
-              onPressed: () => showInfo(context, 'In-app chat with team members is coming soon.'),
+              tooltip: context.t.teamChat,
+              onPressed: () => showInfo(context, context.t.teamChatComingSoon),
             ),
     );
   }

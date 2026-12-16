@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/landscape_stage.dart';
+import '../../l10n/l10n.dart';
 
 /// Hands [child] a landscape box whatever shape the glass is (Expo
 /// `FixedLandscapeStage`). On a landscape viewport it is a plain passthrough,
@@ -66,10 +67,10 @@ class RotateHint extends StatelessWidget {
               children: [
                 Icon(Icons.screen_rotation, size: 64, color: t.colorScheme.primary),
                 const SizedBox(height: 16),
-                Text('Turn your phone sideways', textAlign: TextAlign.center, style: t.textTheme.titleLarge),
+                Text(context.t.meterTurnSideways, textAlign: TextAlign.center, style: t.textTheme.titleLarge),
                 const SizedBox(height: 8),
                 Text(
-                  'The meter is laid out for landscape. Turn off rotation lock if the page does not turn.',
+                  context.t.meterLandscapeHint,
                   textAlign: TextAlign.center,
                   style: t.textTheme.bodyMedium?.copyWith(color: t.colorScheme.onSurfaceVariant),
                 ),
@@ -77,7 +78,7 @@ class RotateHint extends StatelessWidget {
                 TextButton(
                   key: const ValueKey('meter-rotate-continue'),
                   onPressed: onContinue,
-                  child: const Text('Continue anyway'),
+                  child: Text(context.t.meterContinueAnyway),
                 ),
               ],
             ),

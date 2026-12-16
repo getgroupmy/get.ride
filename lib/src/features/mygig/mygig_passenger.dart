@@ -20,6 +20,7 @@ import '../../core/mygig_hire.dart';
 import '../../data/family_repository.dart' show familyPayOptionProvider;
 import '../../data/models.dart';
 import '../../data/mygig_repository.dart';
+import '../../l10n/l10n.dart';
 import '../../widgets/app_notice.dart';
 import '../../widgets/busy.dart';
 import '../../widgets/common.dart';
@@ -56,9 +57,8 @@ class MygigOfferScreen extends ConsumerWidget {
           id: 'notice.mygig',
           context: context,
           kind: NoticeKind.success,
-          title: 'Booked',
-          message: 'Your myGiG booking is in Scheduled rides, with what you paid and until when it is free to cancel. '
-              'You get a reminder before it starts.',
+          title: context.t.gigTripBooked,
+          message: context.t.gigTripBookedBody,
         );
         if (context.mounted) context.go(mygigMyBookingsPath);
         return;
@@ -66,10 +66,10 @@ class MygigOfferScreen extends ConsumerWidget {
       await showAppNotice(
         id: 'notice.mygig',
         context: context,
-        title: o.kind == 'change' ? 'Route not changed' : 'Declined',
+        title: o.kind == 'change' ? context.t.gigTripRouteNotChanged : context.t.gigTripDeclined,
         message: o.kind == 'change'
-            ? 'Your driver carries on with the route you accepted.'
-            : 'The ride wasn’t booked. Nothing was charged.',
+            ? context.t.gigTripDriverCarriesOn
+            : context.t.gigTripRideNotBooked,
       );
       if (context.mounted) context.go('/');
     } catch (e) {
@@ -90,8 +90,8 @@ class MygigOfferScreen extends ConsumerWidget {
         context.go(mygigDeliveryMinePath(ride));
         return;
       }
-      await showAppNotice(id: 'notice.mygig', context: context, title: 'Declined',
-          message: 'The delivery wasn’t booked. Nothing was charged.');
+      await showAppNotice(id: 'notice.mygig', context: context, title: context.t.gigTripDeclined,
+          message: context.t.gigTripDeliveryNotBooked);
       if (context.mounted) context.go('/');
     } catch (e) {
       if (context.mounted) showError(context, e);
@@ -103,7 +103,7 @@ class MygigOfferScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final async = ref.watch(mygigOfferProvider(offerId));
     return Scaffold(
-      appBar: AppBar(title: const Text('Accept your ride?')),
+      appBar: AppBar(title: Text(context.t.gigTripAcceptYourRide)),
       body: AsyncView(
         value: async,
         onRetry: () => ref.invalidate(mygigOfferProvider(offerId)),
@@ -134,9 +134,9 @@ class _MygigOfferBody extends ConsumerWidget {
           padding: const EdgeInsets.all(24),
           child: Text(
             switch (o.status) {
-              'accepted' => 'You accepted this ride.',
-              'declined' => 'You declined this ride.',
-              _ => 'This request has ended. Ask the driver to send it again.',
+              'accepted' => context.t.gigTripYouAcceptedRide,
+              'declined' => context.t.gigTripYouDeclinedRide,
+              _ => context.t.gigTripRequestEndedAskAgain,
             },
             textAlign: TextAlign.center,
           ),
@@ -152,7 +152,7 @@ class _MygigOfferBody extends ConsumerWidget {
           Card(
             child: ListTile(
               leading: const CircleAvatar(child: Icon(Icons.person)),
-              title: Text('${d['name'] ?? 'Your driver'} · ★ ${d['rating'] ?? '5'}'),
+              title: Text('${d['name'] ?? context.t.gigTripYourDriver} · ★ ${d['rating'] ?? '5'}'),
               subtitle: Text([d['vehicle'], d['plate']].whereType<String>().join(' · ')),
             ),
           ),
@@ -160,10 +160,10 @@ class _MygigOfferBody extends ConsumerWidget {
             child: Padding(
               padding: const EdgeInsets.all(12),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('From ${o.trip['pickup']?['name'] ?? 'the pickup'}'),
+                Text(context.t.gigTripFrom('${o.trip['pickup']?['name'] ?? context.t.gigTripThePickup}')),
                 for (final s in (o.trip['stops'] is List ? o.trip['stops'] as List : const []))
-                  Text('Stop: ${s is Map ? s['name'] : ''}'),
-                Text('To ${o.trip['drop']?['name'] ?? 'the drop-off'}'),
+                  Text(context.t.gigTripStop('${s is Map ? s['name'] : ''}')),
+                Text(context.t.gigTripTo('${o.trip['drop']?['name'] ?? context.t.gigTripTheDropOff}')),
               ]),
             ),
           ),
@@ -177,7 +177,7 @@ class _MygigOfferBody extends ConsumerWidget {
               kmIncluded: (q.raw['kmIncluded'] as num?)?.toDouble(),
             ),
           Row(children: [
-            Expanded(child: Text(o.kind == 'change' ? 'New fixed price' : 'Fixed price', style: t.textTheme.titleMedium)),
+            Expanded(child: Text(o.kind == 'change' ? context.t.gigTripNewFixedPrice : context.t.gigTripFixedPrice, style: t.textTheme.titleMedium)),
             Text(mygigMoney(q.total), key: const ValueKey('mygig-offer-total'), style: t.textTheme.headlineSmall),
           ]),
           if (q.guard)
@@ -185,9 +185,9 @@ class _MygigOfferBody extends ConsumerWidget {
               color: t.colorScheme.tertiaryContainer,
               child: ListTile(
                 leading: Icon(Icons.info_outline, color: t.colorScheme.onTertiaryContainer),
-                title: Text('Usual app price about ${mygigMoney(q.appPrice)}',
+                title: Text(context.t.gigTripUsualPrice(mygigMoney(q.appPrice)),
                     style: TextStyle(color: t.colorScheme.onTertiaryContainer)),
-                subtitle: Text('This driver’s price is higher. You can decline and book in the app.',
+                subtitle: Text(context.t.gigTripPriceHigherDecline,
                     style: TextStyle(color: t.colorScheme.onTertiaryContainer)),
               ),
             ),
@@ -196,21 +196,27 @@ class _MygigOfferBody extends ConsumerWidget {
             ListTile(
               key: const ValueKey('mygig-offer-family'),
               leading: const Icon(Icons.family_restroom),
-              title: Text(family?.label ?? '${bookingModule(familyModuleMygig)?.name ?? 'myGiG'} · Family'),
-              subtitle: Text(family?.note((v) => formatMoney(v, 'MYR')) ?? 'Paid by your Family host'),
+              title: Text(family?.label ?? context.t.gigTripModuleFamily(bookingModule(familyModuleMygig)?.name ?? 'myGiG')),
+              subtitle: Text(family?.note((v) => formatMoney(v, 'MYR')) ?? context.t.gigTripPaidByFamilyHost),
             ),
           Text(
-            '${o.trip['pax'] ?? 1} passenger${(o.trip['pax'] ?? 1) == 1 ? '' : 's'} · ${mygigBagsText(o.bags)} · '
-            'pay by ${mygigPayName(o.pay, familyHost: family?.hostName)}. Tolls and parking on the way are added.',
+            context.t.gigTripOfferTerms(
+              (o.trip['pax'] ?? 1) == 1
+                  ? context.t.gigTripPassengerOne('${o.trip['pax'] ?? 1}')
+                  : context.t.gigTripPassengerMany('${o.trip['pax'] ?? 1}'),
+              mygigBagsText(o.bags),
+              mygigPayName(o.pay, familyHost: family?.hostName),
+            ),
             style: t.textTheme.bodySmall,
           ),
           if (q.canCharge && (q.cancelFee > 0 || q.noShowFee > 0))
             Padding(
               padding: const EdgeInsets.only(top: 6),
               child: Text(
-                'If you cancel after accepting (after ${q.terms['cancelFreeMin'] ?? 2} min) or don’t come: '
-                '${q.cancelFee > 0 ? '${mygigMoney(q.cancelFee)} cancellation fee' : 'no cancellation fee'}, '
-                '${q.noShowFee > 0 ? '${mygigMoney(q.noShowFee)} no-show fee' : 'no no-show fee'}.',
+                context.t.gigTripCancelTerms(
+                  '${q.terms['cancelFreeMin'] ?? 2}',
+                  q.cancelFee > 0 ? context.t.gigTripCancelFee(mygigMoney(q.cancelFee)) : context.t.gigTripNoCancelFee,
+                  q.noShowFee > 0 ? context.t.gigTripNoShowFee(mygigMoney(q.noShowFee)) : context.t.gigTripNoNoShowFee),
                 style: t.textTheme.bodySmall,
               ),
             ),
@@ -218,13 +224,13 @@ class _MygigOfferBody extends ConsumerWidget {
           BusyButton.filled(
             key: const ValueKey('mygig-offer-accept'),
             onPressed: () => answer(true),
-            child: Text(_acceptLabel(o.raw['booking'], q.total)),
+            child: Text(_acceptLabel(context.t, o.raw['booking'], q.total)),
           ),
           const SizedBox(height: 8),
           BusyButton.tonal(
             key: const ValueKey('mygig-offer-decline'),
             onPressed: () => answer(false),
-            child: const Text('Decline'),
+            child: Text(context.t.gigTripDecline),
           ),
         ],
       ),
@@ -248,7 +254,7 @@ class MygigCancelButton extends StatelessWidget {
         key: const ValueKey('mygig-cancel-ride'),
         icon: const Icon(Icons.close),
         onPressed: onPressed,
-        label: Text(fee > 0 ? 'Cancel ride · ${mygigMoney(fee)} fee' : 'Cancel ride'),
+        label: Text(fee > 0 ? context.t.gigTripCancelRideFee(mygigMoney(fee)) : context.t.gigTripCancelRide),
       ),
     );
   }
@@ -271,14 +277,13 @@ Future<void> mygigRiderCancel(BuildContext context, WidgetRef ref, RideRequest r
     id: 'mygig.rider-cancel',
     context: context,
     builder: (c) => AlertDialog(
-      title: const Text('Cancel this ride?'),
+      title: Text(context.t.gigTripCancelRideQ),
       content: Text(fee > 0
-          ? 'You accepted more than ${g.cancelFreeMin} min ago and your driver is on the way, so a ${mygigMoney(fee)} '
-              'cancellation fee is charged to ${mygigPayName(g.pay)}.'
-          : 'There’s no charge to cancel.'),
+          ? context.t.gigTripCancelFeeCharged('${g.cancelFreeMin}', mygigMoney(fee), mygigPayName(g.pay))
+          : context.t.gigTripNoChargeToCancel),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Keep ride')),
-        FilledButton(key: const ValueKey('mygig-rider-cancel-ok'), onPressed: () => Navigator.pop(c, true), child: const Text('Cancel ride')),
+        TextButton(onPressed: () => Navigator.pop(c, false), child: Text(context.t.gigTripKeepRide)),
+        FilledButton(key: const ValueKey('mygig-rider-cancel-ok'), onPressed: () => Navigator.pop(c, true), child: Text(context.t.gigTripCancelRide)),
       ],
     ),
   );
@@ -348,13 +353,13 @@ class _MygigLinkScreenState extends ConsumerState<MygigLinkScreen> {
       id: 'mygig.link-cancel-booking',
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Cancel this booking?'),
+        title: Text(context.t.gigTripCancelBookingQ),
         content: Text(keep > 0
-            ? '${mygigMoney(keep)} you paid is kept for the driver; the rest is refunded.'
-            : 'It is free to cancel now. What you paid is refunded.'),
+            ? context.t.gigTripKeptForDriver(mygigMoney(keep))
+            : context.t.gigTripFreeToCancel),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Keep booking')),
-          FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Cancel booking')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(context.t.gigTripKeepBooking)),
+          FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(context.t.gigTripCancelBooking)),
         ],
       ),
     );
@@ -376,11 +381,15 @@ class _MygigLinkScreenState extends ConsumerState<MygigLinkScreen> {
       await showAppNotice(
         id: 'notice.mygig',
         context: context,
-        title: switch (answer) { 'confirm' => 'Driver changed', 'keep' => 'Driver kept', _ => 'Ride cancelled' },
+        title: switch (answer) {
+          'confirm' => context.t.gigTripDriverChanged,
+          'keep' => context.t.gigTripDriverKept,
+          _ => context.t.gigTripRideCancelled,
+        },
         message: switch (answer) {
-          'confirm' => 'Your new driver is on the way. Check the plate before you get in.',
-          'keep' => 'Your first driver keeps your ride. Nothing has changed.',
-          _ => 'Your ride is cancelled with no charge. Anything you paid is refunded.',
+          'confirm' => context.t.gigTripNewDriverOnWay,
+          'keep' => context.t.gigTripFirstDriverKeeps,
+          _ => context.t.gigTripCancelledNoCharge,
         },
       );
     } catch (e) {
@@ -393,11 +402,11 @@ class _MygigLinkScreenState extends ConsumerState<MygigLinkScreen> {
       id: 'mygig.link-cancel',
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Cancel this ride?'),
-        content: Text(fee > 0 ? 'A ${mygigMoney(fee)} cancellation fee applies.' : 'There’s no charge to cancel.'),
+        title: Text(context.t.gigTripCancelRideQ),
+        content: Text(fee > 0 ? context.t.gigTripCancelFeeApplies(mygigMoney(fee)) : context.t.gigTripNoChargeToCancel),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Keep ride')),
-          FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Cancel ride')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(context.t.gigTripKeepRide)),
+          FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(context.t.gigTripCancelRide)),
         ],
       ),
     );
@@ -415,7 +424,7 @@ class _MygigLinkScreenState extends ConsumerState<MygigLinkScreen> {
     final t = Theme.of(context);
     final v = _view;
     return Scaffold(
-      appBar: AppBar(title: const Text('Your trip'), automaticallyImplyLeading: false),
+      appBar: AppBar(title: Text(context.t.gigTripYourTrip), automaticallyImplyLeading: false),
       body: v == null
           ? Center(
               child: _error == null
@@ -460,13 +469,13 @@ class _MygigLinkScreenState extends ConsumerState<MygigLinkScreen> {
         Text(
           ride != null
               ? switch ('${ride['status']}') {
-                  'completed' => 'Your trip is done',
-                  'cancelled' => 'This ride was cancelled',
-                  'on_trip' => 'On the way',
-                  'arrived' => '${d['name'] ?? 'Your driver'} has arrived',
-                  _ => '${d['name'] ?? 'Your driver'} is coming to the pickup',
+                  'completed' => context.t.gigTripDone,
+                  'cancelled' => context.t.gigTripRideWasCancelled,
+                  'on_trip' => context.t.gigTripOnTheWay,
+                  'arrived' => context.t.gigTripDriverArrived('${d['name'] ?? context.t.gigTripYourDriver}'),
+                  _ => context.t.gigTripDriverComing('${d['name'] ?? context.t.gigTripYourDriver}'),
                 }
-              : name.isEmpty ? 'Here is your trip' : 'Hi $name, here is your trip',
+              : name.isEmpty ? context.t.gigTripHereIsYourTrip : context.t.gigTripHiHereIsYourTrip(name),
           style: t.textTheme.headlineSmall,
         ),
         // 0335: while the driver's VoiceProtection records the trip.
@@ -475,7 +484,7 @@ class _MygigLinkScreenState extends ConsumerState<MygigLinkScreen> {
         Card(
           child: ListTile(
             leading: const CircleAvatar(child: Icon(Icons.person)),
-            title: Text('${d['name'] ?? 'Your driver'} · ★ ${d['rating'] ?? '5'}'),
+            title: Text('${d['name'] ?? context.t.gigTripYourDriver} · ★ ${d['rating'] ?? '5'}'),
             subtitle: Text([d['vehicle'], d['plate']].whereType<String>().join(' · ')),
           ),
         ),
@@ -483,10 +492,10 @@ class _MygigLinkScreenState extends ConsumerState<MygigLinkScreen> {
           child: Padding(
             padding: const EdgeInsets.all(12),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text('From ${trip['pickup']?['name'] ?? 'the pickup'}'),
+              Text(context.t.gigTripFrom('${trip['pickup']?['name'] ?? context.t.gigTripThePickup}')),
               for (final s in (trip['stops'] is List ? trip['stops'] as List : const []))
-                Text('Stop: ${s is Map ? s['name'] : ''}'),
-              Text('To ${trip['drop']?['name'] ?? 'the drop-off'}'),
+                Text(context.t.gigTripStop('${s is Map ? s['name'] : ''}')),
+              Text(context.t.gigTripTo('${trip['drop']?['name'] ?? context.t.gigTripTheDropOff}')),
             ]),
           ),
         ),
@@ -505,7 +514,7 @@ class _MygigLinkScreenState extends ConsumerState<MygigLinkScreen> {
             onCancel: _cancelBooking,
           ),
         Row(children: [
-          Expanded(child: Text(ride != null && '${ride['status']}' == 'completed' ? 'Total' : 'Fixed price',
+          Expanded(child: Text(ride != null && '${ride['status']}' == 'completed' ? context.t.gigTripTotal : context.t.gigTripFixedPrice,
               style: t.textTheme.titleMedium)),
           Text(mygigMoney(ride != null && ride['total'] is num ? (ride['total'] as num).toDouble() : q.total),
               key: const ValueKey('mygig-link-total'), style: t.textTheme.headlineSmall),
@@ -513,13 +522,11 @@ class _MygigLinkScreenState extends ConsumerState<MygigLinkScreen> {
         if (q.guard && q.appPrice > 0)
           Padding(
             padding: const EdgeInsets.only(top: 8),
-            child: Text('Usual app price about ${mygigMoney(q.appPrice)}. This driver’s price is higher. You can decline '
-                'and book in the get.ride app.'),
+            child: Text(context.t.gigTripUsualPriceLink(mygigMoney(q.appPrice))),
           ),
         const SizedBox(height: 8),
         Text(
-          'Pay by ${mygigPayName(mygigPayFrom(trip['pay']))}. Tolls and parking on the way are added. '
-          'This price stays the same unless you change where you’re going or the stops.',
+          context.t.gigTripLinkPayTerms(mygigPayName(mygigPayFrom(trip['pay']))),
           style: t.textTheme.bodySmall,
         ),
         const SizedBox(height: 16),
@@ -527,22 +534,24 @@ class _MygigLinkScreenState extends ConsumerState<MygigLinkScreen> {
           BusyButton.filled(
             key: const ValueKey('mygig-link-accept'),
             onPressed: () => _answer(true),
-            child: Text(v['kind'] == 'change' ? 'Accept new price ${mygigMoney(q.total)}' : _acceptLabel(v['offerBooking'], q.total)),
+            child: Text(v['kind'] == 'change'
+                ? context.t.gigTripAcceptNewPrice(mygigMoney(q.total))
+                : _acceptLabel(context.t, v['offerBooking'], q.total)),
           ),
           const SizedBox(height: 8),
           BusyButton.tonal(
             key: const ValueKey('mygig-link-decline'),
             onPressed: () => _answer(false),
-            child: const Text('Decline'),
+            child: Text(context.t.gigTripDecline),
           ),
         ] else if (ride == null && v['booking'] is Map)
           const SizedBox.shrink()
         else if (ride == null)
           Text(
             switch (status) {
-              'declined' => 'You declined this trip. Nothing was booked.',
-              'cancelled' => 'The driver cancelled this request.',
-              _ => 'This request has ended. Ask the driver to send it again.',
+              'declined' => context.t.gigTripYouDeclinedTrip,
+              'cancelled' => context.t.gigTripDriverCancelledRequest,
+              _ => context.t.gigTripRequestEndedAskAgain,
             },
             textAlign: TextAlign.center,
           )
@@ -552,7 +561,7 @@ class _MygigLinkScreenState extends ConsumerState<MygigLinkScreen> {
               key: const ValueKey('mygig-link-follow'),
               icon: const Icon(Icons.map_outlined),
               onPressed: () => context.go('/share/${ride['shareToken']}'),
-              label: Text('${ride['status']}' == 'completed' ? 'See the trip' : 'Follow the ride live'),
+              label: Text('${ride['status']}' == 'completed' ? context.t.gigTripSeeTrip : context.t.gigTripFollowLive),
             ),
           // No losses (owner's rule): pay by link before the trip (and what
           // is added before it ends).
@@ -564,10 +573,10 @@ class _MygigLinkScreenState extends ConsumerState<MygigLinkScreen> {
                       key: const ValueKey('mygig-link-pay'),
                       icon: const Icon(Icons.payments_outlined),
                       onPressed: () => launchUrl(Uri.parse('${ride['payUrl']}'), mode: LaunchMode.externalApplication),
-                      label: Text('Pay ${mygigMoney((ride['owed'] as num).toDouble())} by card, FPX or DuitNow'),
+                      label: Text(context.t.gigTripPayByCard(mygigMoney((ride['owed'] as num).toDouble()))),
                     )
-                  : Text('Your driver sends you a link to pay ${mygigMoney((ride['owed'] as num).toDouble())} '
-                      'before the trip. Or pay them in cash.', textAlign: TextAlign.center),
+                  : Text(context.t.gigTripDriverSendsLinkBefore(mygigMoney((ride['owed'] as num).toDouble())),
+                      textAlign: TextAlign.center),
             ),
           if (ride['canCancel'] == true)
             TextButton.icon(
@@ -575,12 +584,12 @@ class _MygigLinkScreenState extends ConsumerState<MygigLinkScreen> {
               style: TextButton.styleFrom(foregroundColor: t.colorScheme.error),
               icon: const Icon(Icons.cancel_outlined),
               onPressed: () => _cancel(ride['cancelFee'] is num ? (ride['cancelFee'] as num).toDouble() : 0),
-              label: const Text('Cancel ride'),
+              label: Text(context.t.gigTripCancelRide),
             ),
           // 0331: after the trip (and splitting what is owed before it).
           if (ride['status'] != 'cancelled') MygigAfterTrip(key: ValueKey('mygig-after-${ride['status']}'), token: widget.token),
           const SizedBox(height: 8),
-          Text('This link shows the ride live until it ends, then the receipt.', textAlign: TextAlign.center,
+          Text(context.t.gigTripLinkShowsRide, textAlign: TextAlign.center,
               style: t.textTheme.bodySmall),
         ],
       ],
@@ -589,12 +598,12 @@ class _MygigLinkScreenState extends ConsumerState<MygigLinkScreen> {
 }
 
 /// The accept button: the fare, or what a booking takes now.
-String _acceptLabel(Object? booking, double total) {
-  if (booking is! Map) return 'Accept fare ${mygigMoney(total)}';
+String _acceptLabel(AppLocalizations l, Object? booking, double total) {
+  if (booking is! Map) return l.gigTripAcceptFare(mygigMoney(total));
   final payNow = booking['payNow'] is num ? (booking['payNow'] as num).toDouble() : 0.0;
-  if (payNow > 0 && booking['payNowBy'] == 'link') return 'Accept, then pay ${mygigMoney(payNow)}';
-  if (payNow > 0) return 'Accept and pay ${mygigMoney(payNow)}';
-  return booking['when'] == 'later' ? 'Accept booking ${mygigMoney(total)}' : 'Accept price ${mygigMoney(total)}';
+  if (payNow > 0 && booking['payNowBy'] == 'link') return l.gigTripAcceptThenPay(mygigMoney(payNow));
+  if (payNow > 0) return l.gigTripAcceptAndPay(mygigMoney(payNow));
+  return booking['when'] == 'later' ? l.gigTripAcceptBooking(mygigMoney(total)) : l.gigTripAcceptPrice(mygigMoney(total));
 }
 
 /// Where the passenger's myGiG bookings are listed in their app.
@@ -629,9 +638,9 @@ class MygigLinkBooking extends StatelessWidget {
                       key: const ValueKey('mygig-link-booking-pay'),
                       icon: const Icon(Icons.payments_outlined),
                       onPressed: () => launchUrl(Uri.parse(b.payUrl!), mode: LaunchMode.externalApplication),
-                      label: Text('Pay ${mygigMoney(b.linkOwed)} by card, FPX or DuitNow'),
+                      label: Text(context.t.gigTripPayByCard(mygigMoney(b.linkOwed))),
                     )
-                  : Text('Your driver sends you a link to pay ${mygigMoney(b.linkOwed)}.', style: t.textTheme.bodySmall),
+                  : Text(context.t.gigTripDriverSendsLink(mygigMoney(b.linkOwed)), style: t.textTheme.bodySmall),
             ),
           if (b.open) Text(b.cancelText(now), style: t.textTheme.bodySmall),
           if (b.canCancel)
@@ -642,10 +651,10 @@ class MygigLinkBooking extends StatelessWidget {
                 style: TextButton.styleFrom(foregroundColor: t.colorScheme.error),
                 icon: const Icon(Icons.cancel_outlined),
                 onPressed: () => onCancel(b),
-                label: const Text('Cancel booking'),
+                label: Text(context.t.gigTripCancelBooking),
               ),
             ),
-          Text('This link shows your booking until it ends.', style: t.textTheme.bodySmall),
+          Text(context.t.gigTripLinkShowsBooking, style: t.textTheme.bodySmall),
         ]),
       ),
     );

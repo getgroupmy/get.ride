@@ -9,6 +9,7 @@ import '../../data/dispatch_repository.dart';
 import '../../widgets/common.dart';
 import '../../widgets/search_select.dart';
 import 'dispatch_console.dart' show dispatchErrorText;
+import '../../l10n/l10n.dart';
 
 final standStaffProvider = FutureProvider.autoDispose.family<List<Map<String, dynamic>>, String>(
   (ref, standId) => ref.watch(dispatchRepositoryProvider).staff(standId),
@@ -44,8 +45,8 @@ class _StandStaffViewState extends ConsumerState<StandStaffView> {
   Future<void> _create() async {
     final name = _name.text.trim();
     final digits = _phone.text.replaceAll(RegExp(r'\D'), '');
-    if (name.isEmpty) return setState(() => _error = 'Give their name.');
-    if (digits.length < 8 || digits.length > 15) return setState(() => _error = "The phone number doesn't look right.");
+    if (name.isEmpty) return setState(() => _error = context.t.dispGiveName);
+    if (digits.length < 8 || digits.length > 15) return setState(() => _error = context.t.dispPhoneWrong);
     setState(() {
       _busy = true;
       _error = null;
@@ -58,7 +59,7 @@ class _StandStaffViewState extends ConsumerState<StandStaffView> {
       _name.clear();
       _phone.clear();
       ref.invalidate(standStaffProvider(_standId));
-      showInfo(context, made ? 'Staff ID made. They get an SMS to set their PIN.' : 'Staff added.');
+      showInfo(context, made ? context.t.dispStaffIdMade : context.t.dispStaffAdded);
     } catch (e) {
       if (mounted) setState(() => _error = e is DispatchAccountError ? '$e' : dispatchErrorText(e));
     } finally {
@@ -89,14 +90,14 @@ class _StandStaffViewState extends ConsumerState<StandStaffView> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('Add staff', style: t.textTheme.titleMedium),
+            Text(context.t.dispAddStaff, style: t.textTheme.titleMedium),
             if (widget.stands.length > 1) ...[
               const SizedBox(height: 8),
               SearchableDropdownFormField<String>(
                 key: const ValueKey('staff-stand'),
                 initialValue: _standId,
                 isExpanded: true,
-                decoration: const InputDecoration(labelText: 'Stand', border: OutlineInputBorder(), isDense: true),
+                decoration: InputDecoration(labelText: context.t.dispStand, border: OutlineInputBorder(), isDense: true),
                 items: [for (final s in widget.stands) DropdownMenuItem(value: s.id, child: Text(s.name))],
                 onChanged: (v) => setState(() => _standId = v ?? _standId),
               ),
@@ -105,21 +106,21 @@ class _StandStaffViewState extends ConsumerState<StandStaffView> {
             TextField(
               key: const ValueKey('staff-name'),
               controller: _name,
-              decoration: const InputDecoration(labelText: 'Name', border: OutlineInputBorder(), isDense: true),
+              decoration: InputDecoration(labelText: context.t.dispName, border: OutlineInputBorder(), isDense: true),
             ),
             const SizedBox(height: 8),
             TextField(
               key: const ValueKey('staff-phone'),
               controller: _phone,
               keyboardType: TextInputType.phone,
-              decoration: const InputDecoration(
-                labelText: 'Phone (their sign-in ID)',
+              decoration: InputDecoration(
+                labelText: context.t.dispPhoneSignInId,
                 border: OutlineInputBorder(),
                 isDense: true,
               ),
             ),
             const SizedBox(height: 8),
-            Text('Access', style: muted),
+            Text(context.t.dispAccess, style: muted),
             const SizedBox(height: 4),
             AccessChips(perms: _perms, onToggle: (a) => setState(() => _perms = _perms.toggled(a)), keyPrefix: 'new'),
             if (_error != null)
@@ -131,12 +132,11 @@ class _StandStaffViewState extends ConsumerState<StandStaffView> {
             FilledButton(
               key: const ValueKey('staff-create'),
               onPressed: _busy ? null : _create,
-              child: const Text('Create staff ID'),
+              child: Text(context.t.dispCreateStaffId),
             ),
             const SizedBox(height: 6),
             Text(
-              'Staff sign in with their phone and a PIN they set from the SMS. They only see the console for '
-              '${_stand.shortName}, with the access you give.',
+              context.t.dispStaffHelp(_stand.shortName),
               style: muted,
             ),
           ],
@@ -151,13 +151,13 @@ class _StandStaffViewState extends ConsumerState<StandStaffView> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('Staff at ${_stand.shortName}', style: t.textTheme.titleMedium),
+            Text(context.t.dispStaffAt(_stand.shortName), style: t.textTheme.titleMedium),
             const SizedBox(height: 8),
             if (async.isLoading && async.value == null) const LinearProgressIndicator(),
-            if (async.hasValue && staff.isEmpty) Text('No staff yet.', style: muted),
+            if (async.hasValue && staff.isEmpty) Text(context.t.dispNoStaffYet, style: muted),
             ListSearchFilter(
               count: staff.length,
-              hint: 'Search staff',
+              hint: context.t.dispSearchStaff,
               fieldKey: const ValueKey('staff-search'),
               builder: (_, q) => Column(
                 mainAxisSize: MainAxisSize.min,
@@ -228,7 +228,7 @@ class _StaffRow extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('${row['name'] ?? 'Staff'}', style: t.textTheme.bodyLarge),
+                    Text('${row['name'] ?? context.t.dispStaff}', style: t.textTheme.bodyLarge),
                     if (row['phone'] != null)
                       Text(
                         '${row['phone']}',

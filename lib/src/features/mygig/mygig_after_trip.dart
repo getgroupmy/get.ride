@@ -14,6 +14,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../core/mygig.dart' show mygigMoney, mygigPhoneComplete;
 import '../../core/mygig_extras.dart';
 import '../../data/mygig_repository.dart';
+import '../../l10n/l10n.dart';
 import '../../widgets/app_notice.dart';
 import '../../widgets/busy.dart';
 import '../../widgets/common.dart';
@@ -102,10 +103,10 @@ class _MygigAfterBodyState extends ConsumerState<MygigAfterBody> {
       await showAppNotice(
         id: 'notice.mygig',
         context: context,
-        title: 'Thank you',
+        title: context.t.gigTripThankYou,
         message: how == 'cash'
-            ? '${a.driver.name} is told you’ll tip ${mygigMoney(amount)} in cash.'
-            : '${mygigMoney(amount)} went to ${a.driver.name} from your GET.wallet.',
+            ? context.t.gigTripToldCashTip(a.driver.name, mygigMoney(amount))
+            : context.t.gigTripTipWentWallet(mygigMoney(amount), a.driver.name),
       );
     }
   });
@@ -113,7 +114,7 @@ class _MygigAfterBodyState extends ConsumerState<MygigAfterBody> {
   Future<void> _sendSplit() => _run(() async {
     final phones = [for (var i = 0; i < _split - 1; i++) _phones[i]];
     if (!phones.every(mygigPhoneComplete)) {
-      showInfo(context, 'Enter a phone number for each other person.');
+      showInfo(context, context.t.gigTripEnterPhones);
       return;
     }
     final v = await ref.read(mygigRepositoryProvider)
@@ -133,7 +134,7 @@ class _MygigAfterBodyState extends ConsumerState<MygigAfterBody> {
       final v = await ref.read(mygigRepositoryProvider)
           .einvoice(ride: _link ? null : a.rideId, token: widget.token, details: details);
       if (mounted) {
-        await showAppNotice(id: 'notice.mygig', context: context, title: 'e-Invoice requested',
+        await showAppNotice(id: 'notice.mygig', context: context, title: context.t.gigTripEinvoiceRequested,
             message: '${v['message'] ?? mygigEinvoiceSavedText}');
       }
     });
@@ -146,16 +147,16 @@ class _MygigAfterBodyState extends ConsumerState<MygigAfterBody> {
       await showAppNotice(
         id: 'notice.mygig',
         context: context,
-        title: '${a.driver.name} saved',
-        message: '${a.driver.name} is in your favourite drivers. Book them again from My Ride.',
+        title: context.t.gigTripDriverSaved(a.driver.name),
+        message: context.t.gigTripInFavourites(a.driver.name),
       );
     } else {
       final offer = a.appOffer;
       await showAppNotice(
         id: 'notice.mygig',
         context: context,
-        title: 'Book ${a.driver.name} in the app',
-        message: offer?.body ?? 'Get the get.ride app to book ${a.driver.name} again.',
+        title: context.t.gigTripBookInApp(a.driver.name),
+        message: offer?.body ?? context.t.gigTripGetAppToBook(a.driver.name),
       );
     }
   });
@@ -169,26 +170,26 @@ class _MygigAfterBodyState extends ConsumerState<MygigAfterBody> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (a.completed) ...[
-          Text('Thanks for riding with ${a.driver.name}', style: t.textTheme.titleLarge),
+          Text(context.t.gigTripThanksRiding(a.driver.name), style: t.textTheme.titleLarge),
           const SizedBox(height: 8),
           Card(
             key: const ValueKey('mygig-receipt'),
             child: Padding(
               padding: const EdgeInsets.all(12),
               child: Column(children: [
-                if (a.tolls > 0) _line('Tolls', a.tolls),
-                if (a.other > 0) _line('Other charges', a.other),
-                if (a.waiting > 0) _line('Waiting', a.waiting),
-                _line('Total', a.total, bold: true),
+                if (a.tolls > 0) _line(context.t.gigTripTolls, a.tolls),
+                if (a.other > 0) _line(context.t.gigTripOtherCharges, a.other),
+                if (a.waiting > 0) _line(context.t.gigTripWaiting, a.waiting),
+                _line(context.t.gigTripTotal, a.total, bold: true),
                 const SizedBox(height: 4),
                 Text(
                   a.paid
-                      ? 'Paid.'
+                      ? context.t.gigTripPaidDot
                       : switch (a.pay) {
-                          'cash' => 'Pay ${a.driver.name} in cash.',
-                          'family' => 'Paid from your Family’s GET.wallet.',
-                          'business' => 'Charged to the business account.',
-                          _ => a.owed > 0 ? '${mygigMoney(a.owed)} still to pay.' : 'Paid.',
+                          'cash' => context.t.gigTripPayInCash(a.driver.name),
+                          'family' => context.t.gigTripPaidFamily,
+                          'business' => context.t.gigTripChargedBusinessDot,
+                          _ => a.owed > 0 ? context.t.gigTripStillToPay(mygigMoney(a.owed)) : context.t.gigTripPaidDot,
                         },
                   style: t.textTheme.bodySmall,
                 ),
@@ -204,23 +205,23 @@ class _MygigAfterBodyState extends ConsumerState<MygigAfterBody> {
               key: const ValueKey('mygig-after-pay'),
               icon: const Icon(Icons.payments_outlined),
               onPressed: () => _run(() => _openPay(a.rideId)),
-              child: Text('Pay ${mygigMoney(a.owed)} by card, FPX or DuitNow'),
+              child: Text(context.t.gigTripPayByCard(mygigMoney(a.owed))),
             ),
           ),
         if (a.canSplit) ...[
           const SizedBox(height: 12),
-          Text('Split the fare', style: t.textTheme.titleSmall),
+          Text(context.t.gigTripSplitFare, style: t.textTheme.titleSmall),
           Wrap(spacing: 8, children: [
             for (var n = 1; n <= a.splitMax; n++)
               ChoiceChip(
                 key: ValueKey('mygig-split-$n'),
-                label: Text(n == 1 ? 'Just me' : '$n people'),
+                label: Text(n == 1 ? context.t.gigTripJustMe : context.t.gigTripPeople('$n')),
                 selected: _split == n,
                 onSelected: (_) => setState(() => _split = n),
               ),
           ]),
           if (_split > 1) ...[
-            Text('Each pays about ${mygigMoney(mygigSplitShares(a.owed, _split).last)}. The others get a pay link by SMS.',
+            Text(context.t.gigTripEachPays(mygigMoney(mygigSplitShares(a.owed, _split).last)),
                 style: t.textTheme.bodySmall),
             for (var i = 0; i < _split - 1; i++)
               Padding(
@@ -228,7 +229,7 @@ class _MygigAfterBodyState extends ConsumerState<MygigAfterBody> {
                 child: PhoneNumberField(
                   key: ValueKey('mygig-split-phone-$i'),
                   keyPrefix: 'mygig-split-phone-$i',
-                  label: 'Person ${i + 2}’s phone',
+                  label: context.t.gigTripPersonPhone('${i + 2}'),
                   onChanged: (v) => _phones[i] = v,
                 ),
               ),
@@ -236,7 +237,7 @@ class _MygigAfterBodyState extends ConsumerState<MygigAfterBody> {
             BusyButton.tonal(
               key: const ValueKey('mygig-split-send'),
               onPressed: _sendSplit,
-              child: Text('Send links and pay my ${mygigMoney(mygigSplitShares(a.owed, _split).first)}'),
+              child: Text(context.t.gigTripSendLinksPay(mygigMoney(mygigSplitShares(a.owed, _split).first))),
             ),
           ],
         ],
@@ -247,21 +248,25 @@ class _MygigAfterBodyState extends ConsumerState<MygigAfterBody> {
               key: ValueKey('mygig-part-${p['no']}'),
               dense: true,
               leading: Icon(p['paid'] == true ? Icons.check_circle : Icons.schedule),
-              title: Text('Share ${p['no']} of ${p['of']}: ${mygigMoney((p['amount'] as num).toDouble())}'),
-              subtitle: Text(p['paid'] == true ? 'Paid' : p['phone'] != null ? 'Link sent to ${p['phone']}' : 'Yours'),
+              title: Text(context.t.gigTripShareOf('${p['no']}', '${p['of']}', mygigMoney((p['amount'] as num).toDouble()))),
+              subtitle: Text(p['paid'] == true
+                  ? context.t.gigTripPaid
+                  : p['phone'] != null
+                  ? context.t.gigTripLinkSentTo('${p['phone']}')
+                  : context.t.gigTripYours),
               trailing: p['paid'] != true && p['no'] == 1 && _link
-                  ? TextButton(onPressed: () => _run(() => _openPay('${p['id']}')), child: const Text('Pay'))
+                  ? TextButton(onPressed: () => _run(() => _openPay('${p['id']}')), child: Text(context.t.gigTripPay))
                   : null,
             ),
         ],
         if (a.completed && a.canRate) ...[
           const SizedBox(height: 12),
-          Text('Rate ${a.driver.name}', style: t.textTheme.titleSmall, textAlign: TextAlign.center),
+          Text(context.t.gigTripRate(a.driver.name), style: t.textTheme.titleSmall, textAlign: TextAlign.center),
           Row(mainAxisAlignment: MainAxisAlignment.center, children: [
             for (var i = 1; i <= 5; i++)
               IconButton(
                 key: ValueKey('mygig-star-$i'),
-                tooltip: '$i star${i == 1 ? '' : 's'}',
+                tooltip: i == 1 ? context.t.gigTripStarOne('$i') : context.t.gigTripStars('$i'),
                 icon: Icon(i <= (a.stars ?? 0) ? Icons.star : Icons.star_border, color: t.colorScheme.primary),
                 onPressed: () => _run(() => ref.read(mygigRepositoryProvider).afterRate(widget.token!, i)),
               ),
@@ -272,19 +277,19 @@ class _MygigAfterBodyState extends ConsumerState<MygigAfterBody> {
             padding: const EdgeInsets.only(top: 8),
             child: Text(
               tipped['method'] == 'cash'
-                  ? 'You’ll tip ${mygigMoney((tipped['amount'] as num).toDouble())} in cash. Thank you!'
-                  : 'You tipped ${mygigMoney((tipped['amount'] as num).toDouble())}. Thank you!',
+                  ? context.t.gigTripYoullTipCash(mygigMoney((tipped['amount'] as num).toDouble()))
+                  : context.t.gigTripYouTipped(mygigMoney((tipped['amount'] as num).toDouble())),
               key: const ValueKey('mygig-tipped'),
               textAlign: TextAlign.center,
             ),
           )
         else if (a.completed && a.canTip) ...[
           const SizedBox(height: 12),
-          Text('Add a tip', style: t.textTheme.titleSmall, textAlign: TextAlign.center),
+          Text(context.t.gigTripAddTip, style: t.textTheme.titleSmall, textAlign: TextAlign.center),
           Wrap(alignment: WrapAlignment.center, spacing: 8, children: [
             ChoiceChip(
               key: const ValueKey('mygig-tip-0'),
-              label: const Text('No tip'),
+              label: Text(context.t.gigTripNoTip),
               selected: !_otherTip && _tip == 0,
               onSelected: (_) => setState(() {
                 _tip = 0;
@@ -303,7 +308,7 @@ class _MygigAfterBodyState extends ConsumerState<MygigAfterBody> {
               ),
             ChoiceChip(
               key: const ValueKey('mygig-tip-other'),
-              label: const Text('Other'),
+              label: Text(context.t.gigTripOther),
               selected: _otherTip,
               onSelected: (_) => setState(() => _otherTip = true),
             ),
@@ -314,7 +319,7 @@ class _MygigAfterBodyState extends ConsumerState<MygigAfterBody> {
               controller: _tipText,
               keyboardType: const TextInputType.numberWithOptions(decimal: true),
               inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.]'))],
-              decoration: InputDecoration(prefixText: 'RM ', labelText: 'Tip (up to ${mygigMoney(a.tipMax)})'),
+              decoration: InputDecoration(prefixText: 'RM ', labelText: context.t.gigTripTipUpTo(mygigMoney(a.tipMax))),
               onChanged: (_) => setState(() {}),
             ),
           if ((_tipAmount ?? 0) > 0) ...[
@@ -323,18 +328,18 @@ class _MygigAfterBodyState extends ConsumerState<MygigAfterBody> {
               BusyButton.tonal(
                 key: const ValueKey('mygig-tip-link'),
                 onPressed: () => _sendTip('link'),
-                child: Text('Tip ${mygigMoney(_tipAmount!)} by card, FPX or DuitNow'),
+                child: Text(context.t.gigTripTipByCard(mygigMoney(_tipAmount!))),
               ),
               BusyButton.text(
                 key: const ValueKey('mygig-tip-cash'),
                 onPressed: () => _sendTip('cash'),
-                child: const Text('I’ll tip in cash'),
+                child: Text(context.t.gigTripTipInCash),
               ),
             ] else
               BusyButton.tonal(
                 key: const ValueKey('mygig-tip-wallet'),
                 onPressed: () => _sendTip('wallet'),
-                child: Text('Tip ${mygigMoney(_tipAmount!)} from GET.wallet'),
+                child: Text(context.t.gigTripTipFromWallet(mygigMoney(_tipAmount!))),
               ),
           ],
         ],
@@ -344,24 +349,26 @@ class _MygigAfterBodyState extends ConsumerState<MygigAfterBody> {
             ListTile(
               key: const ValueKey('mygig-einvoice-done'),
               leading: const Icon(Icons.receipt_long),
-              title: Text(a.einvoice!['state'] == 'sent' ? 'e-Invoice sent' : 'e-Invoice requested'),
+              title: Text(a.einvoice!['state'] == 'sent' ? context.t.gigTripEinvoiceSent : context.t.gigTripEinvoiceRequested),
               subtitle: Text(a.einvoice!['state'] == 'sent'
-                  ? 'Emailed to ${a.einvoice!['email']}.'
-                  : 'get.ride sends it to LHDN MyInvois and emails it to ${a.einvoice!['email']} once validated.'),
+                  ? context.t.gigTripEmailedTo('${a.einvoice!['email']}')
+                  : context.t.gigTripEinvoiceWillSend('${a.einvoice!['email']}')),
             )
           else if (a.canEinvoice)
             OutlinedButton.icon(
               key: const ValueKey('mygig-einvoice'),
               icon: const Icon(Icons.receipt_long),
               onPressed: _einvoice,
-              label: const Text('Request e-Invoice'),
+              label: Text(context.t.gigTripRequestEinvoice),
             ),
           if (a.canBookAgain)
             BusyButton.outlined(
               key: const ValueKey('mygig-book-again'),
               icon: const Icon(Icons.event_repeat),
               onPressed: _bookAgain,
-              child: Text(a.bookedAgain && a.registered ? '${a.driver.name} is in My Ride' : 'Book ${a.driver.name} again'),
+              child: Text(a.bookedAgain && a.registered
+                  ? context.t.gigTripInMyRide(a.driver.name)
+                  : context.t.gigTripBookAgain(a.driver.name)),
             ),
           if (a.appOffer case final offer? when offer.enabled)
             Card(
@@ -430,35 +437,35 @@ class _MygigEinvoiceDialogState extends State<MygigEinvoiceDialog> {
   Widget build(BuildContext context) {
     final t = Theme.of(context);
     return AlertDialog(
-      title: const Text('Request e-Invoice'),
+      title: Text(context.t.gigTripRequestEinvoice),
       content: SingleChildScrollView(
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
           TextField(key: const ValueKey('mygig-einvoice-name'), controller: _name,
-              decoration: const InputDecoration(labelText: 'Name on the invoice')),
+              decoration: InputDecoration(labelText: context.t.gigTripInvoiceName)),
           TextField(key: const ValueKey('mygig-einvoice-email'), controller: _email, keyboardType: TextInputType.emailAddress,
-              decoration: const InputDecoration(labelText: 'Email')),
+              decoration: InputDecoration(labelText: context.t.gigTripEmail)),
           TextField(key: const ValueKey('mygig-einvoice-tin'), controller: _tin, textCapitalization: TextCapitalization.characters,
-              decoration: const InputDecoration(labelText: 'TIN (tax number)', helperText: 'Or give your ID below')),
+              decoration: InputDecoration(labelText: context.t.gigTripTin, helperText: context.t.gigTripOrGiveId)),
           const SizedBox(height: 8),
           Wrap(spacing: 6, runSpacing: 6, children: [
             for (final (k, l) in mygigEinvoiceIdTypes)
               ChoiceChip(label: Text(l), selected: _idType == k, onSelected: (_) => setState(() => _idType = k)),
           ]),
           TextField(key: const ValueKey('mygig-einvoice-id'), controller: _idNo,
-              decoration: const InputDecoration(labelText: 'ID or passport number')),
+              decoration: InputDecoration(labelText: context.t.gigTripIdOrPassport)),
           if (_problem != null)
             Padding(
               padding: const EdgeInsets.only(top: 8),
               child: Text(_problem!, style: TextStyle(color: t.colorScheme.error)),
             ),
           const SizedBox(height: 8),
-          Text('get.ride sends it to LHDN MyInvois and emails you the e-Invoice once it is validated.',
+          Text(context.t.gigTripEinvoiceNote,
               style: t.textTheme.bodySmall),
         ]),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
-        FilledButton(key: const ValueKey('mygig-einvoice-send'), onPressed: _send, child: const Text('Request')),
+        TextButton(onPressed: () => Navigator.pop(context), child: Text(context.t.gigTripCancel)),
+        FilledButton(key: const ValueKey('mygig-einvoice-send'), onPressed: _send, child: Text(context.t.gigTripRequest)),
       ],
     );
   }
@@ -491,7 +498,7 @@ class _MygigPayPartScreenState extends ConsumerState<MygigPayPartScreen> {
   Widget build(BuildContext context) {
     final t = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Your share'), automaticallyImplyLeading: false),
+      appBar: AppBar(title: Text(context.t.gigTripYourShare), automaticallyImplyLeading: false),
       body: FutureBuilder<Map<String, dynamic>>(
         future: _view,
         builder: (context, snap) {
@@ -509,22 +516,22 @@ class _MygigPayPartScreenState extends ConsumerState<MygigPayPartScreen> {
               key: const ValueKey('mygig-pay-part'),
               padding: const EdgeInsets.all(20),
               children: [
-                Text('Your share of a ride with ${driver.name}', style: t.textTheme.titleLarge),
+                Text(context.t.gigTripShareWith(driver.name), style: t.textTheme.titleLarge),
                 const SizedBox(height: 6),
-                Text('${v['pickup'] ?? ''} to ${v['drop'] ?? ''}'),
+                Text(context.t.gigTripPlaceToPlace('${v['pickup'] ?? ''}', '${v['drop'] ?? ''}')),
                 const SizedBox(height: 12),
                 Text(mygigMoney(amount), style: t.textTheme.headlineMedium, key: const ValueKey('mygig-pay-part-amount')),
                 const SizedBox(height: 12),
                 if (v['paid'] == true)
-                  const Text('Paid. Thank you!')
+                  Text(context.t.gigTripPaidThanks)
                 else if (v['cancelled'] == true)
-                  const Text('This share isn’t needed any more: the fare is paid.')
+                  Text(context.t.gigTripShareNotNeeded)
                 else
                   BusyButton.filled(
                     key: const ValueKey('mygig-pay-part-pay'),
                     icon: const Icon(Icons.payments_outlined),
                     onPressed: () => _pay('${v['id']}'),
-                    child: Text('Pay ${mygigMoney(amount)} by card, FPX or DuitNow'),
+                    child: Text(context.t.gigTripPayByCard(mygigMoney(amount))),
                   ),
                 if (offer != null && offer.enabled) ...[
                   const SizedBox(height: 20),

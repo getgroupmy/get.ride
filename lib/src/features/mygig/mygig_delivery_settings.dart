@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/mygig.dart';
 import '../../core/mygig_delivery.dart';
 import '../../data/mygig_repository.dart';
+import '../../l10n/l10n.dart';
 import '../../widgets/app_notice.dart';
 import '../../widgets/busy.dart';
 import '../../widgets/common.dart';
@@ -38,8 +39,8 @@ class _MygigDeliverySettingsScreenState extends ConsumerState<MygigDeliverySetti
         id: 'notice.mygig',
         context: context,
         kind: NoticeKind.success,
-        title: 'Delivery settings saved',
-        message: 'Used from your next myGiG delivery. Values above get.ride’s limits were brought within them.',
+        title: context.t.gigDelSettingsSaved,
+        message: context.t.gigDelSettingsSavedBody,
       );
     } catch (e) {
       if (mounted) showError(context, e);
@@ -50,7 +51,7 @@ class _MygigDeliverySettingsScreenState extends ConsumerState<MygigDeliverySetti
   Widget build(BuildContext context) {
     final async = ref.watch(mygigDeliveryConfigProvider(mygigAt(null, null)));
     return Scaffold(
-      appBar: AppBar(title: const Text('Delivery settings')),
+      appBar: AppBar(title: Text(context.t.gigDelSettingsTitle)),
       body: AsyncView(
         value: async,
         onRetry: () => ref.invalidate(mygigDeliveryConfigProvider),
@@ -74,6 +75,7 @@ class MygigDeliveryPrefsForm extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context);
+    final tr = context.t;
     final s = config.settings;
     final p = prefs;
     final g = config.gcard;
@@ -93,9 +95,8 @@ class MygigDeliveryPrefsForm extends StatelessWidget {
         key: const ValueKey('mygig-delivery-settings'),
         padding: const EdgeInsets.all(16),
         children: [
-          Text('Your own values for myGiG deliveries with your ${config.vehicleName.toLowerCase()}. '
-              'Senders see the price before they accept.', style: t.textTheme.bodySmall),
-          sec(Icons.payments_outlined, 'Delivery rates'),
+          Text(tr.gigDelSettingsIntro(config.vehicleName.toLowerCase()), style: t.textTheme.bodySmall),
+          sec(Icons.payments_outlined, tr.gigDelRates),
           if (s.allowOwnRates) ...[
             RadioGroup<bool>(
               groupValue: p.own,
@@ -104,65 +105,64 @@ class MygigDeliveryPrefsForm extends StatelessWidget {
                 RadioListTile<bool>(
                   key: const ValueKey('mygig-dprefs-getride'),
                   value: false,
-                  title: const Text('get.ride delivery rates'),
-                  subtitle: Text('${g.line}; Medium +${mygigMoney(g.extra('medium'))}, Large +${mygigMoney(g.extra('large'))}'),
+                  title: Text(tr.gigDelGetrideRates),
+                  subtitle: Text(tr.gigDelRatesLine(g.line, mygigMoney(g.extra('medium')), mygigMoney(g.extra('large')))),
                 ),
-                const RadioListTile<bool>(
-                  key: ValueKey('mygig-dprefs-own'),
+                RadioListTile<bool>(
+                  key: const ValueKey('mygig-dprefs-own'),
                   value: true,
-                  title: Text('My own delivery rates'),
-                  subtitle: Text('Set them below'),
+                  title: Text(tr.gigDelOwnRates),
+                  subtitle: Text(tr.gigDelSetThemBelow),
                 ),
               ]),
             ),
             if (p.own) ...[
-              field('base', 'Base (RM)', p.rates.base, (v) => onChanged(p.withRate('base', v))),
-              field('perKm', 'Per km (RM)', p.rates.perKm, (v) => onChanged(p.withRate('perKm', v))),
-              field('min', 'Minimum (RM)', p.rates.min, (v) => onChanged(p.withRate('min', v))),
+              field('base', tr.gigDelBaseRm, p.rates.base, (v) => onChanged(p.withRate('base', v))),
+              field('perKm', tr.gigDelPerKmRm, p.rates.perKm, (v) => onChanged(p.withRate('perKm', v))),
+              field('min', tr.gigDelMinRm, p.rates.min, (v) => onChanged(p.withRate('min', v))),
               for (final k in const ['medium', 'large', 'bulky'])
                 if (s.sizeFits(k, config.vehicle))
-                  field(k, '${mygigDeliverySizeName(k)} extra (RM)', p.rates.extra(k), (v) => onChanged(p.withRate(k, v))),
-              field('freeKg', 'Free weight (kg)', p.rates.freeKg, (v) => onChanged(p.withRate('freeKg', v)), whole: true),
-              field('perKg', 'Then per kg (RM)', p.rates.perKg, (v) => onChanged(p.withRate('perKg', v))),
-              field('fragile', 'Fragile (RM)', p.rates.fragile, (v) => onChanged(p.withRate('fragile', v))),
-              field('extraDrop', 'Each extra drop-off (RM)', p.rates.extraDrop, (v) => onChanged(p.withRate('extraDrop', v))),
-              Text('Allowed by get.ride: base up to ${mygigMoney(lim0('base', 20))}, per km ${mygigMoney(lim0('perKmMin', 0.5))} '
-                  'to ${mygigMoney(lim0('perKmMax', 3))}, each extra up to ${mygigMoney(lim0('extraMax', 30))}.',
+                  field(k, tr.gigDelExtraRm(mygigDeliverySizeName(k)), p.rates.extra(k), (v) => onChanged(p.withRate(k, v))),
+              field('freeKg', tr.gigDelFreeKg, p.rates.freeKg, (v) => onChanged(p.withRate('freeKg', v)), whole: true),
+              field('perKg', tr.gigDelPerKgRm, p.rates.perKg, (v) => onChanged(p.withRate('perKg', v))),
+              field('fragile', tr.gigDelFragileRm, p.rates.fragile, (v) => onChanged(p.withRate('fragile', v))),
+              field('extraDrop', tr.gigDelExtraDropRm, p.rates.extraDrop, (v) => onChanged(p.withRate('extraDrop', v))),
+              Text(tr.gigDelRateLimits(mygigMoney(lim0('base', 20)), mygigMoney(lim0('perKmMin', 0.5)),
+                  mygigMoney(lim0('perKmMax', 3)), mygigMoney(lim0('extraMax', 30))),
                   style: t.textTheme.bodySmall),
             ],
           ] else
             ListTile(
               leading: const Icon(Icons.lock_outline),
-              title: const Text('get.ride delivery rates'),
-              subtitle: Text('${g.line}. Your partner type uses get.ride’s rates.'),
+              title: Text(tr.gigDelGetrideRates),
+              subtitle: Text(tr.gigDelRatesLocked(g.line)),
             ),
-          sec(Icons.hourglass_top, 'Waiting at the pickup or a drop-off'),
+          sec(Icons.hourglass_top, tr.gigDelWaitingSec),
           if (s.allowOwnWait) ...[
             SwitchListTile(
               key: const ValueKey('mygig-dprefs-wait-own'),
               contentPadding: EdgeInsets.zero,
               value: p.waitOwn,
-              title: const Text('My own waiting charge'),
-              subtitle: Text(p.waitOwn ? 'Set it below' : 'get.ride’s: ${s.waitFreeMin.round()} min free, then ${mygigMoney(s.waitPerMin)} a minute'),
+              title: Text(tr.gigDelOwnWait),
+              subtitle: Text(p.waitOwn ? tr.gigDelSetItBelow : tr.gigDelGetrideWait('${s.waitFreeMin.round()}', mygigMoney(s.waitPerMin))),
               onChanged: (v) => onChanged(p.copyWith({'waitOwn': v})),
             ),
             if (p.waitOwn) ...[
-              field('waitFree', 'Free (min)', p.waitFree.toDouble(), (v) => onChanged(p.copyWith({'waitFree': v.round()})), whole: true),
-              field('waitPerMin', 'Then per minute (RM)', p.waitPerMin, (v) => onChanged(p.copyWith({'waitPerMin': v}))),
-              Text('Up to ${mygigMoney(lim0('waitMax', 1))} a minute (set by get.ride).', style: t.textTheme.bodySmall),
+              field('waitFree', tr.gigDelFreeMin, p.waitFree.toDouble(), (v) => onChanged(p.copyWith({'waitFree': v.round()})), whole: true),
+              field('waitPerMin', tr.gigDelPerMinRm, p.waitPerMin, (v) => onChanged(p.copyWith({'waitPerMin': v}))),
+              Text(tr.gigDelWaitLimit(mygigMoney(lim0('waitMax', 1))), style: t.textTheme.bodySmall),
             ],
           ] else
             ListTile(
               leading: const Icon(Icons.lock_outline),
-              title: const Text('get.ride waiting charge'),
-              subtitle: Text('${s.waitFreeMin.round()} min free, then ${mygigMoney(s.waitPerMin)} a minute.'),
+              title: Text(tr.gigDelGetrideWaitTitle),
+              subtitle: Text(tr.gigDelWaitLocked('${s.waitFreeMin.round()}', mygigMoney(s.waitPerMin))),
             ),
-          sec(Icons.keyboard_return, 'Returns'),
-          field('returnPct', 'Return charge (% of the return fare)', p.returnPct.toDouble(),
+          sec(Icons.keyboard_return, tr.gigDelReturns),
+          field('returnPct', tr.gigDelReturnPct, p.returnPct.toDouble(),
               (v) => onChanged(p.copyWith({'returnPct': v.round()})), whole: true),
-          Text('When the recipient refuses or isn’t there. The sender pays it, from their in-app account or their deposit; '
-              'up to ${s.returnPctMax.round()}% (set by get.ride).', style: t.textTheme.bodySmall),
-          sec(Icons.category_outlined, 'What you carry'),
+          Text(tr.gigDelReturnNote('${s.returnPctMax.round()}'), style: t.textTheme.bodySmall),
+          sec(Icons.category_outlined, tr.gigDelWhatYouCarry),
           Wrap(spacing: 8, runSpacing: 8, children: [
             for (final type in s.itemTypes)
               FilterChip(
@@ -174,40 +174,39 @@ class MygigDeliveryPrefsForm extends StatelessWidget {
                 })),
               ),
           ]),
-          Text('Tap to switch an item type off. Sizes follow your vehicle (get.ride’s list).', style: t.textTheme.bodySmall),
-          field('maxKm', 'Longest delivery (km)', p.maxKm.toDouble(), (v) => onChanged(p.copyWith({'maxKm': v.round()})), whole: true),
-          sec(Icons.point_of_sale, 'Payments you take'),
+          Text(tr.gigDelTypesHint, style: t.textTheme.bodySmall),
+          field('maxKm', tr.gigDelMaxKm, p.maxKm.toDouble(), (v) => onChanged(p.copyWith({'maxKm': v.round()})), whole: true),
+          sec(Icons.point_of_sale, tr.gigDelPaymentsYouTake),
           SwitchListTile(
             key: const ValueKey('mygig-dprefs-cod'),
             contentPadding: EdgeInsets.zero,
             value: p.takeCod,
-            title: const Text('Cash on delivery'),
-            subtitle: const Text('Collect the item’s price from the recipient'),
+            title: Text(tr.gigDelCod),
+            subtitle: Text(tr.gigDelCodSub),
             onChanged: (v) => onChanged(p.copyWith({'takeCod': v})),
           ),
           SwitchListTile(
             key: const ValueKey('mygig-dprefs-recipient'),
             contentPadding: EdgeInsets.zero,
             value: p.takeRecipientPays,
-            title: const Text('Recipient pays'),
-            subtitle: const Text('The recipient pays the delivery at the door'),
+            title: Text(tr.gigDelRecipientPaysTitle),
+            subtitle: Text(tr.gigDelRecipientPaysSub),
             onChanged: (v) => onChanged(p.copyWith({'takeRecipientPays': v})),
           ),
-          Text('These only narrow what get.ride allows; get.ride’s rules for senders without the app still apply.',
-              style: t.textTheme.bodySmall),
-          sec(Icons.receipt_long_outlined, 'How the price shows'),
+          Text(tr.gigDelNarrowNote, style: t.textTheme.bodySmall),
+          sec(Icons.receipt_long_outlined, tr.gigDelPriceShows),
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
             value: p.showTax,
-            title: const Text('Show service tax as its own line'),
-            subtitle: const Text('Off: one price that includes the tax'),
+            title: Text(tr.gigDelShowTax),
+            subtitle: Text(tr.gigDelShowTaxOff),
             onChanged: (v) => onChanged(p.copyWith({'showTax': v})),
           ),
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
             value: p.roundUp,
-            title: const Text('Round up to whole ringgit'),
-            subtitle: Text(p.roundUp ? 'RM16.37 shows as RM17' : 'Off: shows cents'),
+            title: Text(tr.gigDelRoundUp),
+            subtitle: Text(p.roundUp ? tr.gigDelRoundUpOn : tr.gigDelRoundUpOff),
             onChanged: (v) => onChanged(p.copyWith({'roundUp': v})),
           ),
           const SizedBox(height: 16),
@@ -215,7 +214,7 @@ class MygigDeliveryPrefsForm extends StatelessWidget {
             key: const ValueKey('mygig-dprefs-save'),
             icon: const Icon(Icons.check),
             onPressed: onSave,
-            child: const Text('Save'),
+            child: Text(tr.gigDelSave),
           ),
         ],
       ),

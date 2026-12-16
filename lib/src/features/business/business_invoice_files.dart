@@ -16,6 +16,7 @@ import '../../core/business_accounts.dart';
 import '../../data/business_repository.dart';
 import '../../widgets/common.dart';
 import '../../widgets/pdf_actions.dart';
+import '../../l10n/l10n.dart';
 
 /// The standard PDF fonts cover Latin-1 only.
 String _latin1(String s) => s
@@ -147,7 +148,7 @@ Future<void> saveBusinessInvoiceCsv(BuildContext context, WidgetRef ref, Busines
     final f = await ref.read(businessRepositoryProvider).invoiceFile(invoice.id);
     final bytes = Uint8List.fromList([0xef, 0xbb, 0xbf, ...utf8.encode(businessInvoiceCsv(f))]);
     final outcome = await ref.read(reportFileSaverProvider)(bytes, '${f.fileStem}.csv', csvMime, null);
-    if (outcome == ReportFileOutcome.failed && context.mounted) showInfo(context, "The CSV couldn't be saved.");
+    if (outcome == ReportFileOutcome.failed && context.mounted) showInfo(context, context.t.bizCsvNotSaved);
   } catch (e) {
     if (context.mounted) showError(context, e);
   }

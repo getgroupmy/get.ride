@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/telematics.dart';
 import '../../data/telematics_repository.dart';
+import '../../l10n/l10n.dart';
 import '../../widgets/app_notice.dart';
 import '../../widgets/common.dart';
 import '../../widgets/image_share.dart' show shareOriginOf;
@@ -44,15 +45,21 @@ class _TelematicsScopeViewState extends ConsumerState<TelematicsScopeView> {
       telematicsRange(_period, ref.read(telematicsClockProvider)(), first: _first, last: _last);
 
   String _allLabel() => switch (widget.scope.kind) {
-    'fleet' => 'All ${_group.plural} of ${widget.scope.name ?? 'the fleet'}',
-    'stand' => 'All ${_group.plural} of ${widget.scope.name ?? 'the stand'}',
-    _ => 'All ${_group.plural}',
+    'fleet' => widget.scope.name == null
+        ? context.t.teleAllOfFleet(telematicsGroupPlural(context, _group))
+        : context.t.teleAllOf(telematicsGroupPlural(context, _group), widget.scope.name!),
+    'stand' => widget.scope.name == null
+        ? context.t.teleAllOfStand(telematicsGroupPlural(context, _group))
+        : context.t.teleAllOf(telematicsGroupPlural(context, _group), widget.scope.name!),
+    _ => context.t.teleAll(telematicsGroupPlural(context, _group)),
   };
 
   String _rowLabel(TelematicsListRow r) => switch (_group) {
     TelematicsGroup.driver => r.driverLabel,
     TelematicsGroup.vehicle => r.vehicleLabel,
-    TelematicsGroup.pair => '${r.driverLabel} in ${r.plate ?? 'a vehicle not recorded'}',
+    TelematicsGroup.pair => r.plate == null
+        ? context.t.teleDriverInUnrecorded(r.driverLabel)
+        : context.t.teleDriverInPlate(r.driverLabel, r.plate!),
   };
 
   bool _pickable(TelematicsListRow r) => switch (_group) {
@@ -69,13 +76,17 @@ class _TelematicsScopeViewState extends ConsumerState<TelematicsScopeView> {
           (
             value: r.key(_group),
             label: _rowLabel(r),
-            subtitle: '${formatTelematicsKm(r.onlineKm)} km online · ${r.trips} trips',
+            subtitle: context.t.telePickSubtitle(formatTelematicsKm(r.onlineKm), '${r.trips}'),
             leading: null,
           ),
     ];
     final key = await showSearchPicker<String>(
       context,
-      title: 'Pick a ${_group.label.toLowerCase()}',
+      title: switch (_group) {
+        TelematicsGroup.driver => context.t.telePickDriver,
+        TelematicsGroup.vehicle => context.t.telePickVehicle,
+        TelematicsGroup.pair => context.t.telePickPair,
+      },
       choices: choices,
       selected: _picked?.key(_group) ?? '',
     );
@@ -84,6 +95,7 @@ class _TelematicsScopeViewState extends ConsumerState<TelematicsScopeView> {
   }
 
   Future<void> _export(BuildContext button, List<TelematicsListRow> rows) async {
+    final l = context.t;
     final name = telematicsCsvFileName(_group, _range);
     final outcome = await ref.read(earningsCsvSharerProvider)(
       telematicsListCsv(rows, _group),
@@ -92,9 +104,9 @@ class _TelematicsScopeViewState extends ConsumerState<TelematicsScopeView> {
     );
     final note = switch (outcome) {
       CsvShareOutcome.shared => null,
-      CsvShareOutcome.downloaded => 'Downloaded $name.',
-      CsvShareOutcome.copied => 'Couldn\'t open sharing; the CSV is on your clipboard.',
-      CsvShareOutcome.failed => 'Couldn\'t export the CSV.',
+      CsvShareOutcome.downloaded => l.teleDownloaded(name),
+      CsvShareOutcome.copied => l.teleCsvCopied,
+      CsvShareOutcome.failed => l.teleCsvFailed,
     };
     if (note != null && button.mounted) {
       unawaited(showAppNotice(
@@ -133,7 +145,7 @@ class _TelematicsScopeViewState extends ConsumerState<TelematicsScopeView> {
               key: const ValueKey('telematics-group'),
               showSelectedIcon: false,
               segments: [
-                for (final g in TelematicsGroup.values) ButtonSegment(value: g, label: Text(g.label)),
+                for (final g in TelematicsGroup.values) ButtonSegment(value: g, label: Text(telematicsGroupText(context, g))),
               ],
               selected: {_group},
               onSelectionChanged: (v) => setState(() {
@@ -155,7 +167,7 @@ class _TelematicsScopeViewState extends ConsumerState<TelematicsScopeView> {
                 key: const ValueKey('telematics-export'),
                 onPressed: rows.isEmpty ? null : () => _export(button, rows),
                 icon: const Icon(Icons.file_download_outlined, size: 18),
-                label: const Text('Export CSV'),
+                label: Text(context.t.teleExportCsv),
               ),
             ),
           ],
@@ -175,17 +187,17 @@ class _TelematicsScopeViewState extends ConsumerState<TelematicsScopeView> {
         const SizedBox(height: 12),
         AsyncView(
           value: summary,
-          errorTitle: "Couldn't load telematics",
+          errorTitle: context.t.teleLoadFailed,
           onRetry: () => ref.invalidate(telematicsSummaryProvider(query)),
           data: (s) => TelematicsReport(summary: s, range: range),
         ),
         Padding(
           padding: const EdgeInsets.only(top: 20, bottom: 4),
-          child: Text('All ${_group.plural} in this period', style: t.textTheme.titleSmall),
+          child: Text(context.t.teleAllInPeriod(telematicsGroupPlural(context, _group)), style: t.textTheme.titleSmall),
         ),
         AsyncView(
           value: list,
-          errorTitle: "Couldn't load the list",
+          errorTitle: context.t.teleListLoadFailed,
           onRetry: () => ref.invalidate(telematicsListProvider(listQuery)),
           data: (rows) => TelematicsListTable(
             rows: rows,

@@ -8,6 +8,7 @@ import '../../data/telematics_repository.dart';
 import '../../widgets/common.dart';
 import '../../widgets/search_select.dart';
 import '../telematics/telematics_scope_view.dart';
+import '../../l10n/l10n.dart';
 
 /// What the person may look at: each fleet they own, each stand they run
 /// or see reports of.
@@ -33,11 +34,11 @@ class _DispatchTelematicsTabState extends State<DispatchTelematicsTab> {
   Widget build(BuildContext context) {
     final scopes = widget.scopes;
     if (scopes.isEmpty) {
-      return const EmptyState(icon: Icons.speed_outlined, title: 'Nothing to show');
+      return EmptyState(icon: Icons.speed_outlined, title: context.t.dispNothingToShow);
     }
     final at = _at.clamp(0, scopes.length - 1);
     final scope = scopes[at];
-    String name(TelematicsScope s) => s.kind == 'fleet' ? 'Fleet: ${s.name}' : 'Stand: ${s.name}';
+    String name(TelematicsScope s) => s.kind == 'fleet' ? context.t.dispFleetName('${s.name}') : context.t.dispStandName('${s.name}');
     return ListView(
       padding: const EdgeInsets.fromLTRB(0, 16, 0, 32),
       children: [
@@ -51,7 +52,7 @@ class _DispatchTelematicsTabState extends State<DispatchTelematicsTab> {
                   key: const ValueKey('telematics-scope'),
                   isExpanded: true,
                   initialValue: at,
-                  decoration: const InputDecoration(labelText: 'Show', isDense: true),
+                  decoration: InputDecoration(labelText: context.t.dispShow, isDense: true),
                   items: [
                     for (var i = 0; i < scopes.length; i++) DropdownMenuItem(value: i, child: Text(name(scopes[i]))),
                   ],

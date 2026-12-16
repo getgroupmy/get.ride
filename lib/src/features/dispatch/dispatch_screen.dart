@@ -21,6 +21,7 @@ import 'signin_steps.dart';
 import 'stand_charges_view.dart';
 import 'stand_staff_view.dart';
 import 'telematics_tab.dart';
+import '../../l10n/l10n.dart';
 
 /// The tabs a person's roles give them.
 List<String> dispatchTabsFor(DispatchRoles r) => [
@@ -30,6 +31,15 @@ List<String> dispatchTabsFor(DispatchRoles r) => [
   if (r.fleets.isNotEmpty) 'My fleet',
   if (telematicsScopesFor(r).isNotEmpty) 'Telematics',
 ];
+
+/// A tab's name on screen, in the user's language.
+String _tabText(BuildContext context, String tab) => switch (tab) {
+  'Console' => context.t.dispTabConsole,
+  'My staff' => context.t.dispTabMyStaff,
+  'Charges' => context.t.dispTabCharges,
+  'My fleet' => context.t.dispTabMyFleet,
+  _ => context.t.dispTabTelematics,
+};
 
 class DispatchScreen extends ConsumerWidget {
   const DispatchScreen({super.key, this.ticking = true});
@@ -52,7 +62,7 @@ class DispatchScreen extends ConsumerWidget {
 
     if ((async.isLoading && async.value == null) || (checksAsync.isLoading && checksAsync.value == null)) {
       return Scaffold(
-        appBar: AppBar(leading: back, title: const Text('Dispatch')),
+        appBar: AppBar(leading: back, title: Text(context.t.dispDispatch)),
         body: const Center(child: CircularProgressIndicator()),
       );
     }
@@ -61,19 +71,19 @@ class DispatchScreen extends ConsumerWidget {
       return Scaffold(
         appBar: AppBar(
           leading: back,
-          title: const Text('Dispatch'),
-          actions: [IconButton(tooltip: 'Refresh', icon: const Icon(Icons.refresh), onPressed: refresh)],
+          title: Text(context.t.dispDispatch),
+          actions: [IconButton(tooltip: context.t.dispRefresh, icon: const Icon(Icons.refresh), onPressed: refresh)],
         ),
         body: SignInStepsView(checks: checks),
       );
     }
     if (tabs.isEmpty) {
       return Scaffold(
-        appBar: AppBar(leading: back, title: const Text('Dispatch')),
-        body: const EmptyState(
+        appBar: AppBar(leading: back, title: Text(context.t.dispDispatch)),
+        body: EmptyState(
           icon: Icons.storefront_outlined,
-          title: 'No stand or fleet',
-          message: 'Your account is not linked to a stand or a fleet. Ask the admin who gave you your ID.',
+          title: context.t.dispNoStandOrFleet,
+          message: context.t.dispNotLinked,
         ),
       );
     }
@@ -86,11 +96,11 @@ class DispatchScreen extends ConsumerWidget {
       child: Scaffold(
         appBar: AppBar(
           leading: back,
-          title: Text(roles.stands.length == 1 ? 'Dispatch · ${roles.stands.first.shortName}' : 'Dispatch'),
+          title: Text(roles.stands.length == 1 ? context.t.dispDispatchAt(roles.stands.first.shortName) : context.t.dispDispatch),
           actions: [
-            IconButton(tooltip: 'Refresh', icon: const Icon(Icons.refresh), onPressed: refresh),
+            IconButton(tooltip: context.t.dispRefresh, icon: const Icon(Icons.refresh), onPressed: refresh),
           ],
-          bottom: tabs.length < 2 ? null : TabBar(isScrollable: true, tabs: [for (final t in tabs) Tab(text: t)]),
+          bottom: tabs.length < 2 ? null : TabBar(isScrollable: true, tabs: [for (final t in tabs) Tab(text: _tabText(context, t))]),
         ),
         body: Column(
           children: [

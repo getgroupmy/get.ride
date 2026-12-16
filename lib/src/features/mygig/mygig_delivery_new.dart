@@ -21,6 +21,7 @@ import '../../core/mygig_delivery.dart';
 import '../../data/freight_repository.dart' show freightCargoPhotoUploadProvider;
 import '../../data/mygig_repository.dart';
 import '../../data/photo_picker.dart';
+import '../../l10n/l10n.dart';
 import '../../providers.dart';
 import '../../widgets/busy.dart';
 import '../../widgets/common.dart';
@@ -301,7 +302,7 @@ class _MygigDeliveryNewScreenState extends ConsumerState<MygigDeliveryNewScreen>
         offTypes: c.prefs.offTypes,
       ),
     1 => _pickup == null
-        ? 'Finding where you are…'
+        ? context.t.gigDelFindingYou
         : mygigRouteProblem(
             senderPhoneRequired: c.settings.senderPhoneRequired,
             senderPhone: _senderPhone,
@@ -335,11 +336,11 @@ class _MygigDeliveryNewScreenState extends ConsumerState<MygigDeliveryNewScreen>
       },
       child: Scaffold(
         appBar: AppBar(
-          title: Text(switch (_step) { 0 => 'myGiG delivery', 1 => 'Sender and drop-offs', _ => 'Price and payment' }),
+          title: Text(switch (_step) { 0 => context.t.gigDelNewTitle, 1 => context.t.gigDelStepRoute, _ => context.t.gigDelStepPrice }),
           actions: [
             IconButton(
               key: const ValueKey('mygig-delivery-tune'),
-              tooltip: 'Delivery settings',
+              tooltip: context.t.gigDelSettingsTitle,
               icon: const Icon(Icons.tune),
               onPressed: () async {
                 await context.push(mygigDeliverySettingsPath);
@@ -395,9 +396,9 @@ class _MygigDeliveryNewScreenState extends ConsumerState<MygigDeliveryNewScreen>
                             }
                           : _send,
                       child: Text(switch (_step) {
-                        0 => 'Next: sender and drop-offs',
-                        1 => 'Next: price and payment',
-                        _ => _way == MygigWay.here ? 'Show the sender' : 'Send to the sender',
+                        0 => context.t.gigDelNextRoute,
+                        1 => context.t.gigDelNextPrice,
+                        _ => _way == MygigWay.here ? context.t.gigDelShowSender : context.t.gigDelSendSender,
                       }),
                     ),
                   ]),
@@ -423,8 +424,9 @@ class _MygigDeliveryNewScreenState extends ConsumerState<MygigDeliveryNewScreen>
   List<Widget> _parcel(ThemeData t, MygigDeliveryConfig c) {
     final s = c.settings;
     final maxKg = s.maxKg(c.vehicle);
+    final tr = context.t;
     return [
-      _sec(t, Icons.category_outlined, 'What is it?'),
+      _sec(t, Icons.category_outlined, tr.gigDelWhatIsIt),
       Wrap(spacing: 8, runSpacing: 8, children: [
         for (final type in s.itemTypes)
           ChoiceChip(
@@ -436,8 +438,8 @@ class _MygigDeliveryNewScreenState extends ConsumerState<MygigDeliveryNewScreen>
           ),
       ]),
       if (c.prefs.offTypes.isNotEmpty)
-        Text('Crossed out: you don’t take these (Delivery settings).', style: t.textTheme.bodySmall),
-      _sec(t, Icons.inventory_2_outlined, 'Size', trailing: Text('Your ${c.vehicleName.toLowerCase()}', style: t.textTheme.bodySmall)),
+        Text(tr.gigDelCrossedOut, style: t.textTheme.bodySmall),
+      _sec(t, Icons.inventory_2_outlined, tr.gigDelSize, trailing: Text(tr.gigDelYourVehicle(c.vehicleName.toLowerCase()), style: t.textTheme.bodySmall)),
       Card(
         margin: EdgeInsets.zero,
         child: RadioGroup<String>(
@@ -459,17 +461,17 @@ class _MygigDeliveryNewScreenState extends ConsumerState<MygigDeliveryNewScreen>
       Row(children: [
         const Icon(Icons.scale_outlined),
         const SizedBox(width: 8),
-        Text('Weight', style: t.textTheme.titleSmall),
+        Text(tr.gigDelWeight, style: t.textTheme.titleSmall),
         const Spacer(),
         IconButton(
-          tooltip: 'Lighter',
+          tooltip: tr.gigDelLighter,
           icon: const Icon(Icons.remove_circle_outline),
           onPressed: _kg > 1 ? () => setState(() => _kg--) : null,
         ),
-        Text('${_kg.round()} kg', key: const ValueKey('mygig-delivery-kg'), style: t.textTheme.titleMedium),
+        Text(tr.gigDelKgValue('${_kg.round()}'), key: const ValueKey('mygig-delivery-kg'), style: t.textTheme.titleMedium),
         IconButton(
           key: const ValueKey('mygig-delivery-kg-plus'),
-          tooltip: 'Heavier',
+          tooltip: tr.gigDelHeavier,
           icon: const Icon(Icons.add_circle_outline),
           onPressed: _kg < maxKg ? () => setState(() => _kg++) : null,
         ),
@@ -479,38 +481,38 @@ class _MygigDeliveryNewScreenState extends ConsumerState<MygigDeliveryNewScreen>
         controller: _value,
         keyboardType: const TextInputType.numberWithOptions(decimal: true),
         inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.]'))],
-        decoration: const InputDecoration(prefixText: 'RM ', labelText: 'Declared value', hintText: '0.00'),
+        decoration: InputDecoration(prefixText: 'RM ', labelText: tr.gigDelDeclaredValue, hintText: '0.00'),
         onChanged: (_) => setState(() {}),
       ),
       Padding(
         padding: const EdgeInsets.only(top: 4),
-        child: Text('Covered up to ${mygigMoney(s.coverFree)} for a ${mygigMoney(s.coverFee)} cover fee; above that, '
-            '${s.coverPct}% of the value. Up to ${mygigMoney(s.maxValue)}.', style: t.textTheme.bodySmall),
+        child: Text(tr.gigDelCoverNote(mygigMoney(s.coverFree), mygigMoney(s.coverFee), '${s.coverPct}', mygigMoney(s.maxValue)),
+            style: t.textTheme.bodySmall),
       ),
       SwitchListTile(
         key: const ValueKey('mygig-delivery-fragile'),
         contentPadding: EdgeInsets.zero,
         value: _fragile,
-        title: const Text('Fragile'),
-        subtitle: Text('Handle with care · +${mygigMoney(c.card.fragile)}'),
+        title: Text(tr.gigDelFragile),
+        subtitle: Text(tr.gigDelFragileSub(mygigMoney(c.card.fragile))),
         onChanged: (v) => setState(() => _fragile = v),
       ),
       SwitchListTile(
         contentPadding: EdgeInsets.zero,
         value: _upright,
-        title: const Text('Keep upright'),
-        subtitle: const Text('Food, drinks, plants'),
+        title: Text(tr.gigDelUpright),
+        subtitle: Text(tr.gigDelUprightSub),
         onChanged: (v) => setState(() => _upright = v),
       ),
-      _sec(t, Icons.photo_camera_outlined, 'Photo of the item'),
+      _sec(t, Icons.photo_camera_outlined, tr.gigDelPhotoSec),
       Wrap(spacing: 8, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
         for (final (i, _) in _photos.indexed)
-          Chip(avatar: const Icon(Icons.image_outlined), label: Text('Photo ${i + 1}')),
+          Chip(avatar: const Icon(Icons.image_outlined), label: Text(tr.gigDelPhotoN('${i + 1}'))),
         OutlinedButton.icon(
           key: const ValueKey('mygig-delivery-photo'),
           onPressed: _uploading || _photos.length >= 6 ? null : _addPhoto,
           icon: const Icon(Icons.add_a_photo_outlined),
-          label: Text(_uploading ? 'Saving…' : _photos.isEmpty ? 'Take a photo' : 'Add another'),
+          label: Text(_uploading ? tr.gigDelSaving : _photos.isEmpty ? tr.gigDelTakePhoto : tr.gigDelAddAnother),
         ),
       ]),
       const SizedBox(height: 8),
@@ -518,7 +520,7 @@ class _MygigDeliveryNewScreenState extends ConsumerState<MygigDeliveryNewScreen>
         key: const ValueKey('mygig-delivery-prohibited'),
         contentPadding: EdgeInsets.zero,
         value: _noProhibited,
-        title: const Text('The sender says there are no prohibited items'),
+        title: Text(tr.gigDelNoProhibitedSender),
         subtitle: Text(s.prohibited.join(' · ')),
         onChanged: (v) => setState(() => _noProhibited = v ?? false),
       ),
@@ -527,47 +529,49 @@ class _MygigDeliveryNewScreenState extends ConsumerState<MygigDeliveryNewScreen>
 
   Widget _lookupNote(ThemeData t, MygigLookup l, {required bool sender}) {
     if (l.state == MygigLookupState.short) return const SizedBox.shrink();
+    final tr = context.t;
     if (l.state == MygigLookupState.blocked) {
-      return const MygigNote(icon: Icons.block, title: 'You blocked this number', body: 'Unblock it in myGiG settings first.', bad: true);
+      return MygigNote(icon: Icons.block, title: tr.gigDelBlocked, body: tr.gigDelBlockedBody, bad: true);
     }
     if (l.registered) {
       return MygigNote(
         icon: l.state == MygigLookupState.latest ? Icons.verified : Icons.system_update,
-        title: l.name ?? 'Registered',
+        title: l.name ?? tr.gigDelRegistered,
         body: l.state == MygigLookupState.latest
-            ? 'Registered, latest app. No name needed; ${sender ? 'can accept in the app' : 'tracks it in the app'}.'
-            : 'Registered, older app. No name needed; gets a link by WhatsApp or SMS.',
+            ? (sender ? tr.gigDelLatestSender : tr.gigDelLatestRecipient)
+            : tr.gigDelOldApp,
         ok: l.state == MygigLookupState.latest,
         warn: l.state == MygigLookupState.old,
       );
     }
-    return const MygigNote(icon: Icons.person_add_alt, title: 'Not registered', body: 'Enter the name. Gets a link by WhatsApp or SMS.');
+    return MygigNote(icon: Icons.person_add_alt, title: tr.gigDelNotRegistered, body: tr.gigDelNotRegisteredBody);
   }
 
   List<Widget> _route(ThemeData t, MygigDeliveryConfig c) {
     final s = c.settings;
+    final tr = context.t;
     return [
-      _sec(t, Icons.trip_origin, 'Pickup'),
+      _sec(t, Icons.trip_origin, tr.gigDelPickup),
       ListTile(
         key: const ValueKey('mygig-delivery-pickup'),
         contentPadding: EdgeInsets.zero,
         leading: Icon(Icons.trip_origin, color: t.colorScheme.primary),
-        title: Text(_pickup == null ? 'Finding where you are…' : _pickup!.here ? 'Here' : _pickup!.name),
-        subtitle: Text(_pickup?.here ?? true ? 'Where you are now' : 'Another place'),
+        title: Text(_pickup == null ? tr.gigDelFindingYou : _pickup!.here ? tr.gigDelHere : _pickup!.name),
+        subtitle: Text(_pickup?.here ?? true ? tr.gigDelWhereNow : tr.gigDelAnotherPlace),
         trailing: TextButton(
           onPressed: () async {
-            final p = await _search('Pickup location');
+            final p = await _search(tr.gigDelPickupLocation);
             if (p != null && mounted) setState(() => _pickup = p);
           },
-          child: const Text('Change'),
+          child: Text(tr.gigDelChange),
         ),
       ),
-      _sec(t, Icons.person_outline, 'Sender',
-          trailing: Text(s.senderPhoneRequired ? 'Phone required' : 'Phone optional', style: t.textTheme.bodySmall)),
+      _sec(t, Icons.person_outline, tr.gigDelSender,
+          trailing: Text(s.senderPhoneRequired ? tr.gigDelPhoneRequired : tr.gigDelPhoneOptional, style: t.textTheme.bodySmall)),
       PhoneNumberField(
         key: const ValueKey('mygig-delivery-sender-phone'),
         keyPrefix: 'mygig-delivery-sender-phone',
-        label: 'Sender’s phone',
+        label: tr.gigDelSenderPhone,
         hintText: '12 345 6789',
         onChanged: _senderChanged,
       ),
@@ -577,7 +581,7 @@ class _MygigDeliveryNewScreenState extends ConsumerState<MygigDeliveryNewScreen>
           key: const ValueKey('mygig-delivery-sender-name'),
           controller: _senderName,
           textCapitalization: TextCapitalization.words,
-          decoration: const InputDecoration(labelText: 'Sender’s name (required)'),
+          decoration: InputDecoration(labelText: tr.gigDelSenderName),
           onChanged: (_) => setState(() {}),
         ),
       for (final (i, d) in _drops.indexed)
@@ -590,20 +594,20 @@ class _MygigDeliveryNewScreenState extends ConsumerState<MygigDeliveryNewScreen>
               Row(children: [
                 Icon(Icons.location_on, color: t.colorScheme.error),
                 const SizedBox(width: 8),
-                Expanded(child: Text('Drop-off${_drops.length > 1 ? ' ${i + 1}' : ''}', style: t.textTheme.titleSmall)),
+                Expanded(child: Text(_drops.length > 1 ? tr.gigDelDropOffN('${i + 1}') : tr.gigDelDropOff, style: t.textTheme.titleSmall)),
                 if (_drops.length > 1)
                   IconButton(
-                    tooltip: 'Remove drop-off ${i + 1}',
+                    tooltip: tr.gigDelRemoveDrop('${i + 1}'),
                     icon: const Icon(Icons.close),
                     onPressed: () => setState(() => _drops.removeAt(i).dispose()),
                   ),
               ]),
               ListTile(
                 contentPadding: EdgeInsets.zero,
-                title: Text(d.place?.name ?? 'Choose the place'),
+                title: Text(d.place?.name ?? tr.gigDelChoosePlace),
                 trailing: const Icon(Icons.search),
                 onTap: () async {
-                  final p = await _search('Drop-off${_drops.length > 1 ? ' ${i + 1}' : ''}');
+                  final p = await _search(_drops.length > 1 ? tr.gigDelDropOffN('${i + 1}') : tr.gigDelDropOff);
                   if (p != null && mounted) setState(() => d.place = p);
                 },
               ),
@@ -612,7 +616,7 @@ class _MygigDeliveryNewScreenState extends ConsumerState<MygigDeliveryNewScreen>
                 // when a middle drop-off is removed and the list reindexes.
                 key: ObjectKey(d),
                 keyPrefix: 'mygig-delivery-drop-phone-$i',
-                label: 'Recipient’s phone',
+                label: tr.gigDelRecipientPhone,
                 hintText: '12 345 6789',
                 onChanged: (v) => _dropPhoneChanged(d, v),
               ),
@@ -622,7 +626,7 @@ class _MygigDeliveryNewScreenState extends ConsumerState<MygigDeliveryNewScreen>
                   key: ValueKey('mygig-delivery-drop-name-$i'),
                   controller: d.name,
                   textCapitalization: TextCapitalization.words,
-                  decoration: const InputDecoration(labelText: 'Recipient’s name (required)'),
+                  decoration: InputDecoration(labelText: tr.gigDelRecipientName),
                   onChanged: (_) => setState(() {}),
                 ),
             ]),
@@ -635,17 +639,18 @@ class _MygigDeliveryNewScreenState extends ConsumerState<MygigDeliveryNewScreen>
             key: const ValueKey('mygig-delivery-add-drop'),
             onPressed: () => setState(() => _drops.add(_Drop())),
             icon: const Icon(Icons.add_location_alt_outlined),
-            label: const Text('Add another drop-off'),
+            label: Text(tr.gigDelAddDrop),
           ),
         )
       else
-        Text('Up to ${s.maxDrops} drop-offs.', style: t.textTheme.bodySmall),
+        Text(tr.gigDelMaxDrops('${s.maxDrops}'), style: t.textTheme.bodySmall),
     ];
   }
 
   List<Widget> _price(ThemeData t, MygigDeliveryConfig c, MygigConfig? ride) {
     final s = c.settings;
     final q = _quote;
+    final tr = context.t;
     final recipientNo = mygigRecipientPaysNo(s: s, p: c.prefs, pay: _pay);
     final codNo = mygigCodNo(s: s, p: c.prefs, senderRegistered: _sender.registered);
     final hasPhone = mygigPhoneComplete(_senderPhone);
@@ -655,26 +660,26 @@ class _MygigDeliveryNewScreenState extends ConsumerState<MygigDeliveryNewScreen>
             .where((w) => _pay != MygigPay.family || w == MygigWay.app)
             .toList();
     if (_way != null && !ways.contains(_way)) _way = null;
-    final senderShown = _sender.name ?? (_senderName.text.trim().isEmpty ? 'the sender' : _senderName.text.trim().split(' ').first);
+    final senderShown = _sender.name ?? (_senderName.text.trim().isEmpty ? tr.gigDelTheSender : _senderName.text.trim().split(' ').first);
     return [
       Row(children: [
         Expanded(
-          child: Text(q == null ? 'Working out the price…' : '${q.km.toStringAsFixed(1)} km · ${c.vehicleName}',
+          child: Text(q == null ? tr.gigDelWorkingPrice : tr.gigDelKmVehicle(q.km.toStringAsFixed(1), c.vehicleName),
               style: t.textTheme.bodyMedium?.copyWith(color: t.colorScheme.onSurfaceVariant)),
         ),
         Text(q == null ? '' : mygigMoney(q.total), key: const ValueKey('mygig-delivery-total'), style: t.textTheme.headlineSmall),
       ]),
       if (_quoteError != null) Text(_quoteError!, style: TextStyle(color: t.colorScheme.error)),
       if (q != null) MygigDeliveryLines(quote: q, size: _size, kg: _kg, freeKg: c.card.freeKg),
-      if (q != null && q.own) Text('Your own delivery rates (Delivery settings).', style: t.textTheme.bodySmall),
-      Text('Waiting over ${c.waitFree.round()} min at the pickup or a drop-off is ${mygigMoney(c.waitPerMin)} a minute.',
+      if (q != null && q.own) Text(tr.gigDelOwnRatesNote, style: t.textTheme.bodySmall),
+      Text(tr.gigDelWaitNote('${c.waitFree.round()}', mygigMoney(c.waitPerMin)),
           style: t.textTheme.bodySmall),
-      _sec(t, Icons.payments_outlined, 'Who pays the delivery'),
+      _sec(t, Icons.payments_outlined, tr.gigDelWhoPays),
       SegmentedButton<String>(
         key: const ValueKey('mygig-delivery-payer'),
         segments: [
-          const ButtonSegment(value: 'sender', label: Text('Sender')),
-          ButtonSegment(value: 'recipient', label: const Text('Recipient'), enabled: recipientNo == null),
+          ButtonSegment(value: 'sender', label: Text(tr.gigDelSender)),
+          ButtonSegment(value: 'recipient', label: Text(tr.gigDelRecipient), enabled: recipientNo == null),
         ],
         selected: {_payer},
         onSelectionChanged: (v) {
@@ -684,7 +689,7 @@ class _MygigDeliveryNewScreenState extends ConsumerState<MygigDeliveryNewScreen>
       ),
       if (recipientNo != null) Text(recipientNo, style: t.textTheme.bodySmall),
       const SizedBox(height: 8),
-      Text(_payer == 'recipient' ? 'Sender’s account for a return trip' : 'Sender pays by', style: t.textTheme.bodySmall),
+      Text(_payer == 'recipient' ? tr.gigDelSenderAccountReturn : tr.gigDelSenderPaysBy, style: t.textTheme.bodySmall),
       Wrap(spacing: 8, runSpacing: 8, children: [
         for (final p in mygigDeliveryPayOptions(_sender))
           ChoiceChip(
@@ -700,14 +705,14 @@ class _MygigDeliveryNewScreenState extends ConsumerState<MygigDeliveryNewScreen>
       if (_payer == 'recipient' && q != null)
         MygigNote(
           icon: Icons.info_outline,
-          title: 'Recipient pays ${mygigMoney(q.total)} on delivery',
-          body: 'Guaranteed by ${_inApp ? mygigPayName(_pay) : 'the sender’s deposit'}: if the recipient doesn’t pay, the sender does.',
+          title: tr.gigDelRecipientPaysAmount(mygigMoney(q.total)),
+          body: tr.gigDelGuaranteed(_inApp ? mygigPayName(_pay) : tr.gigDelSenderDeposit),
         )
       else if (_pay == MygigPay.cash)
-        Text('Collect the cash at pickup, before you go.', style: t.textTheme.bodySmall)
+        Text(tr.gigDelCollectCash, style: t.textTheme.bodySmall)
       else if (_pay == MygigPay.link)
-        Text('The sender pays by card, FPX or DuitNow before you pick up.', style: t.textTheme.bodySmall),
-      _sec(t, Icons.point_of_sale, 'Cash on delivery',
+        Text(tr.gigDelLinkNote, style: t.textTheme.bodySmall),
+      _sec(t, Icons.point_of_sale, tr.gigDelCod,
           trailing: Switch(
             key: const ValueKey('mygig-delivery-cod'),
             value: _cod,
@@ -725,47 +730,48 @@ class _MygigDeliveryNewScreenState extends ConsumerState<MygigDeliveryNewScreen>
           controller: _codAmount,
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
           inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.]'))],
-          decoration: const InputDecoration(prefixText: 'RM ', labelText: 'Collect from the recipient', hintText: '0.00'),
+          decoration: InputDecoration(prefixText: 'RM ', labelText: tr.gigDelCollectFromRecipient, hintText: '0.00'),
           onChanged: (_) {
             setState(() {});
             _requote();
           },
         ),
-        Text('For the item, on top of any delivery fare. It goes to $senderShown’s GET.wallet after delivery, less the '
-            '${s.codFeePct}% COD fee${q == null ? '' : ' (${mygigMoney(q.codFee)})'}.', style: t.textTheme.bodySmall),
+        Text(q == null
+            ? tr.gigDelCodNote(senderShown, '${s.codFeePct}')
+            : tr.gigDelCodNoteFee(senderShown, '${s.codFeePct}', mygigMoney(q.codFee)), style: t.textTheme.bodySmall),
       ],
-      _sec(t, Icons.keyboard_return, 'If it comes back'),
+      _sec(t, Icons.keyboard_return, tr.gigDelComesBack),
       Card(
         margin: EdgeInsets.zero,
         child: Padding(
           padding: const EdgeInsets.all(12),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('Nobody there, or refused', style: t.textTheme.titleSmall),
+            Text(tr.gigDelNobodyThere, style: t.textTheme.titleSmall),
             Text(q == null
-                ? 'The sender pays ${c.prefs.returnPct}% of the return fare.'
-                : 'The sender pays ${q.retPct}% of the return fare, up to ${mygigMoney(q.maxFail)}. '
-                    '${q.deposit != null ? mygigDepositText(q.deposit!) : 'Charged to ${mygigPayName(_pay)} only if it happens.'}',
+                ? tr.gigDelFailTermsShort('${c.prefs.returnPct}')
+                : tr.gigDelFailTerms('${q.retPct}', mygigMoney(q.maxFail),
+                    q.deposit != null ? mygigDepositText(q.deposit!) : tr.gigDelChargedIfHappens(mygigPayName(_pay))),
                 key: const ValueKey('mygig-delivery-failed-terms'), style: t.textTheme.bodySmall),
             const SizedBox(height: 8),
-            Text('The recipient asks to send it back', style: t.textTheme.titleSmall),
-            Text('The full return fare${q == null ? '' : ' (up to ${mygigMoney(q.maxReturn)})'} is paid by:', style: t.textTheme.bodySmall),
+            Text(tr.gigDelRecipientAsks, style: t.textTheme.titleSmall),
+            Text(q == null ? tr.gigDelFullReturn : tr.gigDelFullReturnUpTo(mygigMoney(q.maxReturn)), style: t.textTheme.bodySmall),
             const SizedBox(height: 6),
             SegmentedButton<String>(
               key: const ValueKey('mygig-delivery-ret-payer'),
-              segments: const [
-                ButtonSegment(value: 'recipient', label: Text('Recipient')),
-                ButtonSegment(value: 'sender', label: Text('Sender')),
+              segments: [
+                ButtonSegment(value: 'recipient', label: Text(tr.gigDelRecipient)),
+                ButtonSegment(value: 'sender', label: Text(tr.gigDelSender)),
               ],
               selected: {_retPayer},
               onSelectionChanged: (v) => setState(() => _retPayer = v.first),
             ),
             const SizedBox(height: 6),
-            Text('Whoever pays, pays before the return starts. $senderShown must acknowledge every return before it leaves.',
+            Text(tr.gigDelWhoeverPays(senderShown),
                 style: t.textTheme.bodySmall),
           ]),
         ),
       ),
-      _sec(t, Icons.how_to_reg_outlined, 'How the sender accepts'),
+      _sec(t, Icons.how_to_reg_outlined, tr.gigDelHowAccepts),
       Card(
         margin: EdgeInsets.zero,
         child: RadioGroup<MygigWay>(
@@ -776,7 +782,7 @@ class _MygigDeliveryNewScreenState extends ConsumerState<MygigDeliveryNewScreen>
               RadioListTile<MygigWay>(
                 key: ValueKey('mygig-delivery-way-${w.name}'),
                 value: w,
-                title: Text(w == MygigWay.here ? 'Show on this phone' : w.label),
+                title: Text(w == MygigWay.here ? tr.gigDelShowOnPhone : w.label),
               ),
           ]),
         ),
@@ -808,7 +814,7 @@ class MygigDeliveryLines extends StatelessWidget {
             ]),
           ),
         if (!quote.showTax && quote.tax > 0)
-          Align(alignment: Alignment.centerLeft, child: Text('Price includes service tax', style: t.textTheme.bodySmall)),
+          Align(alignment: Alignment.centerLeft, child: Text(context.t.gigDelTaxIncluded, style: t.textTheme.bodySmall)),
       ]),
     );
   }
@@ -819,7 +825,10 @@ class MygigDeliveryLines extends StatelessWidget {
 Future<void> openMygigDeliveryPay(BuildContext context, WidgetRef ref, String request, {String? token}) async {
   try {
     final url = await ref.read(mygigRepositoryProvider).payLinkUrl(request, token: token);
-    if (url == null) throw const MygigError('Paying by link isn’t available right now. Pay in cash, or try again later.');
+    if (url == null) {
+      if (!context.mounted) return;
+      throw MygigError(context.t.gigDelPayLinkOff);
+    }
     await launchMygigUrl(url);
   } catch (e) {
     if (context.mounted) showError(context, e);

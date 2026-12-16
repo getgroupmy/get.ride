@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../l10n/l10n.dart';
 import '../../core/mygig_extras.dart';
 import '../../core/navigation_app.dart' show navigationUri;
 import '../../data/mygig_repository.dart';
@@ -38,16 +39,16 @@ class MygigHotspotsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final here = ref.watch(_hereProvider);
     return Scaffold(
-      appBar: AppBar(title: const Text('myGiG hotspots')),
+      appBar: AppBar(title: Text(context.t.gigSetHotspotsTitle)),
       body: AsyncView(
         value: here,
         onRetry: () => ref.invalidate(_hereProvider),
         data: (at) => at == null
-            ? ListView(children: const [
+            ? ListView(children: [
                 EmptyState(
                   icon: Icons.location_off_outlined,
-                  title: 'Where are you?',
-                  message: 'Turn on location to see where myGiG passengers wave near you.',
+                  title: context.t.gigSetWhereAreYou,
+                  message: context.t.gigSetTurnOnLocation,
                 ),
               ])
             : AsyncView(
@@ -70,12 +71,12 @@ class MygigHotspotsBody extends ConsumerWidget {
     final t = Theme.of(context);
     final h = hotspots;
     if (!h.enabled) {
-      return ListView(children: const [
+      return ListView(children: [
         EmptyState(
-          key: ValueKey('mygig-hotspots-off'),
+          key: const ValueKey('mygig-hotspots-off'),
           icon: Icons.local_fire_department_outlined,
-          title: 'Hotspots aren’t shown here',
-          message: 'get.ride hasn’t turned on myGiG hotspots in this area.',
+          title: context.t.gigSetHotspotsOff,
+          message: context.t.gigSetHotspotsOffBody,
         ),
       ]);
     }
@@ -115,12 +116,12 @@ class MygigHotspotsBody extends ConsumerWidget {
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-            child: Text('Busiest areas', style: t.textTheme.titleMedium),
+            child: Text(context.t.gigSetBusiestAreas, style: t.textTheme.titleMedium),
           ),
           if (areas.isEmpty)
-            const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16),
-              child: Text('Not enough myGiG rides around you yet to show an area.', key: ValueKey('mygig-hotspots-none')),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Text(context.t.gigSetNoAreas, key: const ValueKey('mygig-hotspots-none')),
             )
           else
             for (final a in areas)
@@ -128,10 +129,12 @@ class MygigHotspotsBody extends ConsumerWidget {
                 key: ValueKey('mygig-hotspot-${a.lat}-${a.lng}'),
                 leading: Icon(Icons.local_fire_department, color: t.colorScheme.error),
                 title: Text(a.name),
-                subtitle: Text('${a.count} myGiG ride${a.count == 1 ? '' : 's'} in the last ${h.weeks} weeks'
-                    '${a.nowCount > 0 ? ', ${a.nowCount} around this hour' : ''} · ${a.km.toStringAsFixed(1)} km away'),
+                subtitle: Text(
+                    '${a.count == 1 ? context.t.gigSetAreaRideOne('${h.weeks}') : context.t.gigSetAreaRides('${a.count}', '${h.weeks}')}'
+                    '${a.nowCount > 0 ? context.t.gigSetAreaNow('${a.nowCount}') : ''}'
+                    '${context.t.gigSetAreaKm(a.km.toStringAsFixed(1))}'),
                 trailing: IconButton(
-                  tooltip: 'Drive to ${a.name}',
+                  tooltip: context.t.gigSetDriveTo(a.name),
                   icon: const Icon(Icons.navigation_outlined),
                   onPressed: () => launchUrl(navigationUri(ref.read(navigationAppProvider), a.lat, a.lng),
                       mode: LaunchMode.externalApplication),
@@ -139,19 +142,18 @@ class MygigHotspotsBody extends ConsumerWidget {
               ),
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
-            child: Text('Best hours today', style: t.textTheme.titleMedium),
+            child: Text(context.t.gigSetBestHours, style: t.textTheme.titleMedium),
           ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: h.hasHours
                 ? MygigHourBars(counts: h.hours, now: h.hourNow)
-                : const Text('Not enough myGiG rides here on this day yet.'),
+                : Text(context.t.gigSetNoHours),
           ),
           Padding(
             padding: const EdgeInsets.all(16),
             child: Text(
-              '${h.hasHours ? '${mygigBestHoursText(h.hours)} ' : ''}From myGiG rides around you in the last ${h.weeks} weeks. '
-              'Counts only, no passenger details.',
+              '${h.hasHours ? '${mygigBestHoursText(h.hours)} ' : ''}${context.t.gigSetHotspotsFoot('${h.weeks}')}',
               style: t.textTheme.bodySmall,
             ),
           ),
@@ -173,7 +175,7 @@ class MygigHourBars extends StatelessWidget {
     final top = counts.fold<int>(0, (a, b) => a > b ? a : b);
     final best = mygigBestHours(counts, n: 1).firstOrNull;
     return Semantics(
-      label: 'myGiG rides by hour today. ${mygigBestHoursText(counts)}',
+      label: context.t.gigSetHourBarsLabel(mygigBestHoursText(counts)),
       child: SizedBox(
         key: const ValueKey('mygig-hour-bars'),
         height: 120,

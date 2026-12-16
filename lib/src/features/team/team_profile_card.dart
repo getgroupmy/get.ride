@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../data/team_repository.dart';
+import '../../l10n/l10n.dart';
 import '../../widgets/app_notice.dart';
 import '../../widgets/page_style_host.dart';
 
@@ -27,8 +28,8 @@ class TeamProfileCard extends ConsumerWidget {
       rows.add(ListTile(
         key: const ValueKey('team-join'),
         leading: Icon(Icons.group_add_outlined, color: muted),
-        title: const Text('Join a team'),
-        subtitle: Text('Enter a team-mate’s referral code', style: TextStyle(color: muted)),
+        title: Text(context.t.teamJoinATeam),
+        subtitle: Text(context.t.teamJoinSubtitle, style: TextStyle(color: muted)),
         trailing: const Icon(Icons.chevron_right),
         onTap: () => _openJoin(context),
       ));
@@ -36,21 +37,21 @@ class TeamProfileCard extends ConsumerWidget {
       rows.add(ListTile(
         dense: true,
         leading: Icon(Icons.groups_2_outlined, color: muted),
-        title: Text('Team lead', style: TextStyle(color: muted)),
-        subtitle: Text(status.leadName ?? 'Your team', style: t.textTheme.bodyLarge),
+        title: Text(context.t.teamLead, style: TextStyle(color: muted)),
+        subtitle: Text(status.leadName ?? context.t.teamYourTeam, style: t.textTheme.bodyLarge),
       ));
       if (status.pending case final p?) {
         rows.add(ListTile(
           key: const ValueKey('team-pending'),
           leading: Icon(Icons.hourglass_top_outlined, color: t.colorScheme.tertiary),
-          title: Text('Change to ${p.toName}'),
-          subtitle: Text('Waiting for admin review', style: TextStyle(color: muted)),
+          title: Text(context.t.teamChangeTo(p.toName)),
+          subtitle: Text(context.t.teamWaitingAdminReview, style: TextStyle(color: muted)),
         ));
       }
       rows.add(ListTile(
         key: const ValueKey('team-members'),
         leading: Icon(Icons.people_outline, color: muted),
-        title: const Text('View members'),
+        title: Text(context.t.teamViewMembers),
         trailing: const Icon(Icons.chevron_right),
         onTap: () => context.push('/team/members'),
       ));
@@ -59,8 +60,8 @@ class TeamProfileCard extends ConsumerWidget {
         rows.add(ListTile(
           key: const ValueKey('team-change'),
           leading: Icon(Icons.swap_horiz_outlined, color: muted),
-          title: const Text('Change team'),
-          subtitle: Text('Needs admin approval', style: TextStyle(color: muted)),
+          title: Text(context.t.teamChangeTeam),
+          subtitle: Text(context.t.teamNeedsAdminApproval, style: TextStyle(color: muted)),
           trailing: const Icon(Icons.chevron_right),
           onTap: () => _openChange(context),
         ));
@@ -73,7 +74,7 @@ class TeamProfileCard extends ConsumerWidget {
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 14, 16, 4),
-            child: Text('Team', style: t.textTheme.titleSmall),
+            child: Text(context.t.teamCardTitle, style: t.textTheme.titleSmall),
           ),
           ...rows,
         ],
@@ -143,8 +144,8 @@ class _TeamCodeSheetState extends ConsumerState<_TeamCodeSheet> {
         id: 'notice.team',
         context: context,
         message: _isChange
-            ? 'Request sent. An admin will review your team change.'
-            : 'You joined the team.',
+            ? context.t.teamChangeRequestSent
+            : context.t.teamJoined,
         kind: NoticeKind.success,
       ));
     } catch (e) {
@@ -153,7 +154,7 @@ class _TeamCodeSheetState extends ConsumerState<_TeamCodeSheet> {
       unawaited(showAppNotice(
         id: 'notice.team',
         context: context,
-        message: teamErrorText(e) ?? "Couldn't do that. Try again.",
+        message: teamErrorText(e) ?? context.t.teamCouldNotDoThat,
         kind: NoticeKind.error,
       ));
     }
@@ -168,12 +169,12 @@ class _TeamCodeSheetState extends ConsumerState<_TeamCodeSheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(_isChange ? 'Change team' : 'Join a team', style: t.textTheme.titleLarge),
+          Text(_isChange ? context.t.teamChangeTeam : context.t.teamJoinATeam, style: t.textTheme.titleLarge),
           const SizedBox(height: 4),
           Text(
             _isChange
-                ? 'Enter the new team lead’s referral code and why you’re moving. An admin reviews every change.'
-                : 'Enter the referral code of the person whose team you’re joining.',
+                ? context.t.teamChangeSheetBody
+                : context.t.teamJoinSheetBody,
             style: t.textTheme.bodyMedium?.copyWith(color: t.colorScheme.onSurfaceVariant),
           ),
           const SizedBox(height: 16),
@@ -184,9 +185,9 @@ class _TeamCodeSheetState extends ConsumerState<_TeamCodeSheet> {
             autofocus: true,
             textCapitalization: TextCapitalization.characters,
             textInputAction: _isChange ? TextInputAction.next : TextInputAction.done,
-            decoration: const InputDecoration(
-              labelText: 'Referral code',
-              hintText: 'e.g. TEAMALPHA or an 8-character account code',
+            decoration: InputDecoration(
+              labelText: context.t.teamReferralCode,
+              hintText: context.t.teamReferralCodeHint,
               border: OutlineInputBorder(),
             ),
             onChanged: (_) => setState(() {}),
@@ -202,9 +203,9 @@ class _TeamCodeSheetState extends ConsumerState<_TeamCodeSheet> {
               maxLines: 4,
               maxLength: 500,
               textInputAction: TextInputAction.newline,
-              decoration: const InputDecoration(
-                labelText: 'Reason for the change',
-                hintText: 'Tell the admin why you’re moving',
+              decoration: InputDecoration(
+                labelText: context.t.teamReasonForChange,
+                hintText: context.t.teamReasonForChangeHint,
                 border: OutlineInputBorder(),
               ),
               onChanged: (_) => setState(() {}),
@@ -216,7 +217,7 @@ class _TeamCodeSheetState extends ConsumerState<_TeamCodeSheet> {
             onPressed: (_busy || !_canSubmit) ? null : _submit,
             child: _busy
                 ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
-                : Text(_isChange ? 'Send request' : 'Join team'),
+                : Text(_isChange ? context.t.teamSendRequest : context.t.teamJoinTeam),
           ),
         ],
       ),

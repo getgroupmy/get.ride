@@ -11,6 +11,7 @@ import '../../data/models.dart';
 import '../../widgets/common.dart' show showInfo;
 import '../../widgets/page_style_host.dart';
 import '../ride/demo_ride.dart' show DemoChip;
+import '../../l10n/l10n.dart';
 
 /// The demo balances and their history, newest first.
 class DemoWalletState {
@@ -116,12 +117,12 @@ Future<bool> showDemoTopUp(BuildContext context, {required ValueChanged<double> 
     context: context,
     builder: (c) => AlertDialog(
       key: const ValueKey('demo-top-up'),
-      title: const Row(children: [Expanded(child: Text('Top up GET.wallet')), DemoChip()]),
+      title: Row(children: [Expanded(child: Text(context.t.reviewTopUp)), const DemoChip()]),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Text('Demo account: the top-up succeeds at once and no real money moves.'),
+          Text(context.t.reviewTopUpHelp),
           const SizedBox(height: 12),
           Wrap(
             spacing: 8,
@@ -137,7 +138,7 @@ Future<bool> showDemoTopUp(BuildContext context, {required ValueChanged<double> 
           ),
         ],
       ),
-      actions: [TextButton(onPressed: () => Navigator.pop(c), child: const Text('Cancel'))],
+      actions: [TextButton(onPressed: () => Navigator.pop(c), child: Text(context.t.reviewCancel))],
     ),
   );
   if (amount == null) return false;
@@ -165,10 +166,10 @@ class _DemoTripFinishState extends ConsumerState<DemoTripFinish> {
 
   void _pay(bool wallet) {
     if (wallet && !ref.read(demoWalletProvider.notifier).pay(widget.fare, 'Demo ride: ${widget.route}')) {
-      showInfo(context, 'Not enough in the demo GET.wallet. Top it up in Wallet, or pay cash.');
+      showInfo(context, context.t.reviewNotEnoughCash);
       return;
     }
-    setState(() => _paidBy = wallet ? 'GET.wallet' : 'Cash');
+    setState(() => _paidBy = wallet ? 'GET.wallet' : context.t.reviewCash);
   }
 
   @override
@@ -177,25 +178,25 @@ class _DemoTripFinishState extends ConsumerState<DemoTripFinish> {
     final fare = formatMoney(widget.fare, AppConfig.currency);
     if (_paidBy == null) {
       return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Text('Pay $fare', style: t.textTheme.titleMedium),
+        Text(context.t.reviewPayFare(fare), style: t.textTheme.titleMedium),
         const SizedBox(height: 8),
         FilledButton(
           key: const ValueKey('demo-pay-wallet'),
           onPressed: () => _pay(true),
-          child: Text('Pay with GET.wallet (${formatMoney(ref.watch(demoWalletProvider).wallet, AppConfig.currency)})'),
+          child: Text(context.t.reviewPayWithWallet(formatMoney(ref.watch(demoWalletProvider).wallet, AppConfig.currency))),
         ),
         const SizedBox(height: 8),
-        OutlinedButton(key: const ValueKey('demo-pay-cash'), onPressed: () => _pay(false), child: const Text('Paid cash')),
+        OutlinedButton(key: const ValueKey('demo-pay-cash'), onPressed: () => _pay(false), child: Text(context.t.reviewPaidCash)),
       ]);
     }
     if (!_rated) {
       return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Text('Rate ${widget.driver}', style: t.textTheme.titleMedium),
+        Text(context.t.reviewRate(widget.driver), style: t.textTheme.titleMedium),
         Row(mainAxisAlignment: MainAxisAlignment.center, children: [
           for (var i = 1; i <= 5; i++)
             IconButton(
               key: ValueKey('demo-star-$i'),
-              tooltip: '$i star${i == 1 ? '' : 's'}',
+              tooltip: i == 1 ? context.t.reviewOneStar : context.t.reviewStars('$i'),
               icon: Icon(i <= _stars ? Icons.star : Icons.star_border, color: Colors.amber.shade700),
               onPressed: () => setState(() => _stars = i),
             ),
@@ -203,7 +204,7 @@ class _DemoTripFinishState extends ConsumerState<DemoTripFinish> {
         FilledButton(
           key: const ValueKey('demo-rate'),
           onPressed: _stars == 0 ? null : () => setState(() => _rated = true),
-          child: const Text('Submit rating'),
+          child: Text(context.t.reviewSubmitRating),
         ),
       ]);
     }
@@ -212,12 +213,12 @@ class _DemoTripFinishState extends ConsumerState<DemoTripFinish> {
       child: Padding(
         padding: const EdgeInsets.all(12),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Row(children: [Expanded(child: Text('Receipt', style: t.textTheme.titleMedium)), const DemoChip()]),
+          Row(children: [Expanded(child: Text(context.t.reviewReceipt, style: t.textTheme.titleMedium)), const DemoChip()]),
           const SizedBox(height: 4),
           Text(widget.route),
-          Text('Driver: ${widget.driver} · rated $_stars of 5'),
-          Text('Fare $fare · paid by $_paidBy'),
-          Text('Simulated: no money moved.', style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant)),
+          Text(context.t.reviewDriverRated(widget.driver, '$_stars')),
+          Text(context.t.reviewFarePaidBy(fare, _paidBy!)),
+          Text(context.t.reviewSimulated, style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant)),
         ]),
       ),
     );

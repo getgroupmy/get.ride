@@ -12,6 +12,7 @@ import '../../core/demo/demo_script.dart';
 import '../../data/safety_incident_repository.dart';
 import '../../widgets/page_style_host.dart';
 import '../ride/demo_ride.dart' show DemoChip;
+import '../../l10n/l10n.dart';
 
 /// The "Demo" bar on top of every simulated page.
 class DemoBanner extends StatelessWidget {
@@ -65,9 +66,9 @@ class _DemoChatScreenState extends State<DemoChatScreen> {
   bool _typing = false;
 
   List<String> get _quick => switch (widget.peer) {
-    DemoPeer.support => const ['I was charged twice', 'I left something in the car', 'Thank you'],
-    DemoPeer.passenger => const ['I\'m outside', 'Where are you?', 'Thank you'],
-    _ => const ['Where are you?', 'Please wait 2 minutes', 'Thank you'],
+    DemoPeer.support => [context.t.reviewChargedTwice, context.t.reviewLeftSomething, context.t.reviewThankYou],
+    DemoPeer.passenger => [context.t.reviewImOutside, context.t.reviewWhereAreYou, context.t.reviewThankYou],
+    _ => [context.t.reviewWhereAreYou, context.t.reviewWait2Min, context.t.reviewThankYou],
   };
 
   void _send([String? quick]) {
@@ -110,7 +111,7 @@ class _DemoChatScreenState extends State<DemoChatScreen> {
         actions: [
           IconButton(
             key: const ValueKey('demo-chat-call'),
-            tooltip: 'Call',
+            tooltip: context.t.reviewCall,
             icon: const Icon(Icons.call_outlined),
             onPressed: () => openDemoCall(context, name: widget.name, role: switch (widget.peer) {
               DemoPeer.support => 'Support',
@@ -123,7 +124,7 @@ class _DemoChatScreenState extends State<DemoChatScreen> {
       ),
       body: SafeArea(
         child: Column(children: [
-          const DemoBanner(text: 'Demo chat: the replies are simulated. No message is sent to anyone.'),
+          DemoBanner(text: context.t.reviewDemoChatBanner),
           Expanded(
             child: ListView(
               key: const ValueKey('demo-chat-list'),
@@ -149,7 +150,7 @@ class _DemoChatScreenState extends State<DemoChatScreen> {
                 if (_typing)
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 4),
-                    child: Text('${widget.name} is typing…',
+                    child: Text(context.t.reviewTyping(widget.name),
                         key: const ValueKey('demo-chat-typing'), style: t.textTheme.bodySmall),
                   ),
               ],
@@ -175,12 +176,12 @@ class _DemoChatScreenState extends State<DemoChatScreen> {
                   controller: _text,
                   textInputAction: TextInputAction.send,
                   onSubmitted: (_) => _send(),
-                  decoration: const InputDecoration(hintText: 'Message', border: OutlineInputBorder()),
+                  decoration: InputDecoration(hintText: context.t.reviewMessage, border: OutlineInputBorder()),
                 ),
               ),
               IconButton(
                 key: const ValueKey('demo-chat-send'),
-                tooltip: 'Send',
+                tooltip: context.t.reviewSend,
                 icon: const Icon(Icons.send),
                 onPressed: _send,
               ),
@@ -211,6 +212,15 @@ class DemoCallScreen extends StatefulWidget {
   State<DemoCallScreen> createState() => _DemoCallScreenState();
 }
 
+/// The caller's role on screen, in the user's language.
+String _roleText(BuildContext context, String role) => switch (role) {
+  'Driver' => context.t.reviewRoleDriver,
+  'Passenger' => context.t.reviewRolePassenger,
+  'Courier' => context.t.reviewRoleCourier,
+  'Support' => context.t.reviewRoleSupport,
+  _ => role,
+};
+
 class _DemoCallScreenState extends State<DemoCallScreen> {
   Timer? _timer;
   Duration _elapsed = Duration.zero;
@@ -240,17 +250,17 @@ class _DemoCallScreenState extends State<DemoCallScreen> {
     final t = Theme.of(context);
     final state = demoCallStateAt(_elapsed, hungUp: _ended);
     final status = switch (state) {
-      DemoCallState.ringing => 'Ringing…',
-      DemoCallState.connected => 'Connected · ${demoCallClock(_elapsed)}',
-      DemoCallState.ended => 'Call ended',
+      DemoCallState.ringing => context.t.reviewRinging,
+      DemoCallState.connected => context.t.reviewConnected(demoCallClock(_elapsed)),
+      DemoCallState.ended => context.t.reviewCallEnded,
     };
     return Scaffold(
       appBar: AppBar(
-        title: const Row(mainAxisSize: MainAxisSize.min, children: [Text('Call'), SizedBox(width: 8), DemoChip()]),
+        title: Row(mainAxisSize: MainAxisSize.min, children: [Text(context.t.reviewCall), const SizedBox(width: 8), const DemoChip()]),
       ),
       body: SafeArea(
         child: Column(children: [
-          const DemoBanner(text: 'Demo call: simulated on this phone. No real call is made and the microphone is not used.'),
+          DemoBanner(text: context.t.reviewDemoCallBanner),
           const Spacer(),
           CircleAvatar(
             radius: 44,
@@ -260,14 +270,14 @@ class _DemoCallScreenState extends State<DemoCallScreen> {
           ),
           const SizedBox(height: 12),
           Text(widget.name, style: t.textTheme.headlineSmall),
-          Text(widget.role, style: t.textTheme.bodyMedium?.copyWith(color: t.colorScheme.onSurfaceVariant)),
+          Text(_roleText(context, widget.role), style: t.textTheme.bodyMedium?.copyWith(color: t.colorScheme.onSurfaceVariant)),
           const SizedBox(height: 8),
           Text(status, key: const ValueKey('demo-call-status'), style: t.textTheme.titleMedium),
           if (state == DemoCallState.connected)
             Padding(
               padding: const EdgeInsets.all(16),
               child: Text(
-                '"Hello, this is ${widget.name}. I can hear you." (demo voice)',
+                context.t.reviewDemoVoice(widget.name),
                 textAlign: TextAlign.center,
                 style: t.textTheme.bodyMedium?.copyWith(fontStyle: FontStyle.italic),
               ),
@@ -276,20 +286,20 @@ class _DemoCallScreenState extends State<DemoCallScreen> {
           if (state != DemoCallState.ended)
             Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
               IconButton.filledTonal(
-                tooltip: _muted ? 'Unmute' : 'Mute',
+                tooltip: _muted ? context.t.reviewUnmute : context.t.reviewMute,
                 icon: Icon(_muted ? Icons.mic_off : Icons.mic),
                 onPressed: () => setState(() => _muted = !_muted),
               ),
               IconButton.filled(
                 key: const ValueKey('demo-call-end'),
-                tooltip: 'End call',
+                tooltip: context.t.reviewEndCall,
                 style: IconButton.styleFrom(backgroundColor: const Color(0xFFE53935), foregroundColor: Colors.white),
                 iconSize: 32,
                 icon: const Icon(Icons.call_end),
                 onPressed: _hangUp,
               ),
               IconButton.filledTonal(
-                tooltip: _speaker ? 'Speaker off' : 'Speaker',
+                tooltip: _speaker ? context.t.reviewSpeakerOff : context.t.reviewSpeaker,
                 icon: Icon(_speaker ? Icons.volume_up : Icons.volume_down),
                 onPressed: () => setState(() => _speaker = !_speaker),
               ),
@@ -298,7 +308,7 @@ class _DemoCallScreenState extends State<DemoCallScreen> {
             FilledButton(
               key: const ValueKey('demo-call-close'),
               onPressed: () => Navigator.of(context).maybePop(),
-              child: const Text('Close'),
+              child: Text(context.t.reviewClose),
             ),
           const SizedBox(height: 32),
         ]),
@@ -318,26 +328,26 @@ Future<void> showDemoSos(BuildContext context, WidgetRef ref, {String? rideId}) 
     builder: (c) => SafeArea(
       child: SingleChildScrollView(
         child: Column(mainAxisSize: MainAxisSize.min, children: [
-          const DemoBanner(text: 'Demo SOS: you see every step, but nothing is sent to anyone.'),
+          DemoBanner(text: context.t.reviewDemoSosBanner),
           ListTile(
             key: const ValueKey('sos-ops'),
             leading: const Icon(Icons.support_agent),
-            title: const Text('Alert the GET.ride safety team'),
-            subtitle: const Text('They see your trip and location, and get in touch'),
+            title: Text(context.t.reviewAlertSafety),
+            subtitle: Text(context.t.reviewAlertSafetySub),
             onTap: () => Navigator.pop(c, 'ops'),
           ),
           ListTile(
             key: const ValueKey('sos-call'),
             leading: const Icon(Icons.call),
-            title: const Text('Call 999'),
-            subtitle: const Text('Police, ambulance and fire'),
+            title: Text(context.t.reviewCall999),
+            subtitle: Text(context.t.reviewPolice),
             onTap: () => Navigator.pop(c, 'call'),
           ),
           ListTile(
             key: const ValueKey('sos-contacts'),
             leading: const Icon(Icons.sms_outlined),
-            title: const Text('Alert my emergency contacts'),
-            subtitle: const Text('SMS with your location, driver and car'),
+            title: Text(context.t.reviewAlertContacts),
+            subtitle: Text(context.t.reviewAlertContactsSub),
             onTap: () => Navigator.pop(c, 'contacts'),
           ),
         ]),
@@ -351,27 +361,27 @@ Future<void> showDemoSos(BuildContext context, WidgetRef ref, {String? rideId}) 
   } catch (_) {}
   if (!context.mounted) return;
   final what = switch (choice) {
-    'call' => 'In a real emergency this calls 999 from your phone.',
-    'contacts' => 'In a real emergency this opens a text to your emergency contacts with your location.',
-    _ => 'In a real emergency GET.ride\'s safety team is alerted at once.',
+    'call' => context.t.reviewRealCalls999,
+    'contacts' => context.t.reviewRealContacts,
+    _ => context.t.reviewRealSafety,
   };
   await showAppDialog<void>(
     id: 'review.demo-sos-done',
     context: context,
     builder: (c) => AlertDialog(
       key: const ValueKey('demo-sos-done'),
-      title: const Row(children: [Expanded(child: Text('SOS (demo)')), DemoChip()]),
+      title: Row(children: [Expanded(child: Text(context.t.reviewSosDemo)), const DemoChip()]),
       content: SingleChildScrollView(
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(what),
           const SizedBox(height: 8),
-          const Text('Whichever you choose, a real SOS also does this:'),
+          Text(context.t.reviewRealSosAlso),
           for (final s in demoSosSteps) Text('• $s'),
           const SizedBox(height: 8),
           const Text(demoSosNothingSent, style: TextStyle(fontWeight: FontWeight.w700)),
         ]),
       ),
-      actions: [TextButton(onPressed: () => Navigator.pop(c), child: const Text('OK'))],
+      actions: [TextButton(onPressed: () => Navigator.pop(c), child: Text(context.t.reviewOk))],
     ),
   );
 }

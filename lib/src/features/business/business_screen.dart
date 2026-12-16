@@ -14,6 +14,7 @@ import '../../widgets/phone_number_field.dart';
 import '../../widgets/search_select.dart';
 import 'business_invoice_files.dart';
 import 'business_widgets.dart';
+import '../../l10n/l10n.dart';
 
 const businessHomePath = '/account/business';
 const businessApplyPath = '/account/business/apply';
@@ -29,7 +30,7 @@ class BusinessHomeScreen extends ConsumerWidget {
       join ? await repo.join(a.accountId) : await repo.leave(a.accountId);
       ref.invalidate(myBusinessAccountsProvider);
       if (context.mounted) {
-        showInfo(context, join ? 'You joined ${a.name}. Pick "Business: ${a.name}" as the payment when you book.' : 'Invitation declined.');
+        showInfo(context, join ? context.t.bizJoined(a.name) : context.t.bizInvitationDeclined);
       }
     } catch (e) {
       if (context.mounted) showError(context, e);
@@ -41,7 +42,7 @@ class BusinessHomeScreen extends ConsumerWidget {
     final async = ref.watch(myBusinessAccountsProvider);
     final t = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Business')),
+      appBar: AppBar(title: Text(context.t.bizBusiness)),
       body: AsyncView(
         value: async,
         onRetry: () => ref.invalidate(myBusinessAccountsProvider),
@@ -50,8 +51,7 @@ class BusinessHomeScreen extends ConsumerWidget {
             maxWidth: 760,
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               Text(
-                'Your company pays for the trips its people book: city rides, scheduled rides, Freight and Courier. '
-                'Book as usual and pick "Business: (your company)" as the payment.',
+                context.t.bizIntro,
                 style: t.textTheme.bodyMedium,
               ),
               const SizedBox(height: 12),
@@ -63,7 +63,7 @@ class BusinessHomeScreen extends ConsumerWidget {
                       leading: const Icon(Icons.business_center_outlined),
                       title: Text(a.name),
                       subtitle: Text(a.invited
-                          ? 'You were invited as ${a.role.label}'
+                          ? context.t.bizInvitedAs(a.role.label)
                           : [a.role.label, if ((a.team ?? '').isNotEmpty) a.team!].join(' · ')),
                       trailing: a.invited
                           ? null
@@ -79,22 +79,22 @@ class BusinessHomeScreen extends ConsumerWidget {
                           TextButton(
                             key: ValueKey('business-decline-${a.accountId}'),
                             onPressed: () => _join(context, ref, a, false),
-                            child: const Text('Decline'),
+                            child: Text(context.t.bizDecline),
                           ),
                           FilledButton(
                             key: ValueKey('business-join-${a.accountId}'),
                             onPressed: () => _join(context, ref, a, true),
-                            child: const Text('Join'),
+                            child: Text(context.t.bizJoin),
                           ),
                         ]),
                       ),
                   ]),
                 ),
               if (list.isEmpty)
-                const EmptyState(
+                EmptyState(
                   icon: Icons.business_center_outlined,
-                  title: 'No business account yet',
-                  message: 'Apply for your company, or ask its Admin to invite your phone number.',
+                  title: context.t.bizNoAccount,
+                  message: context.t.bizNoAccountHelp,
                 ),
               const SizedBox(height: 12),
               OutlinedButton.icon(
@@ -102,7 +102,7 @@ class BusinessHomeScreen extends ConsumerWidget {
                 style: OutlinedButton.styleFrom(minimumSize: const Size(0, 48)),
                 onPressed: () => context.push(businessApplyPath),
                 icon: const Icon(Icons.add_business_outlined),
-                label: const Text('Apply for a business account'),
+                label: Text(context.t.bizApplyTitle),
               ),
             ]),
           ),
@@ -130,10 +130,10 @@ class BusinessAccountScreen extends ConsumerWidget {
       length: tabs.length,
       child: Scaffold(
         appBar: AppBar(
-          title: Text(d?.name ?? 'Business'),
+          title: Text(d?.name ?? context.t.bizBusiness),
           bottom: tabs.length < 2
               ? null
-              : TabBar(isScrollable: true, tabs: [for (final t in tabs) Tab(key: ValueKey('business-tab-$t'), text: t)]),
+              : TabBar(isScrollable: true, tabs: [for (final t in tabs) Tab(key: ValueKey('business-tab-$t'), text: _tabText(context, t))]),
         ),
         body: AsyncView(
           value: async,
@@ -189,7 +189,7 @@ class _Overview extends ConsumerWidget {
             leading: const Icon(Icons.hourglass_top),
             title: BusinessStatusPill(d.status),
             subtitle: Text(d.statusNote ??
-                (d.status == 'pending' ? 'get.ride checks the company documents. You can book once it is approved.' : 'Bookings on this account are paused.')),
+                (d.status == 'pending' ? context.t.bizPendingNote : context.t.bizPausedNote)),
           ),
         ),
       if (d.pausedBy != null)
@@ -198,34 +198,34 @@ class _Overview extends ConsumerWidget {
           color: t.colorScheme.errorContainer,
           child: ListTile(
             leading: const Icon(Icons.pause_circle_outline),
-            title: const Text('Bookings are paused'),
-            subtitle: Text('Invoice ${d.pausedBy} is overdue. Bookings go on once it is paid.'),
+            title: Text(context.t.bizBookingsPaused),
+            subtitle: Text(context.t.bizInvoiceOverdue('${d.pausedBy}')),
           ),
         ),
       BusinessFigure(
-        label: 'This month',
+        label: context.t.bizThisMonth,
         value: businessMoneyCents(d.monthSpend),
         sub: d.monthCounts,
         valueKey: const ValueKey('business-month'),
       ),
       if (d.terms == BusinessTerms.invoice)
         BusinessFigure(
-          label: 'Credit limit',
+          label: context.t.bizCreditLimit,
           value: businessMoney(d.settings.creditLimit ?? 0),
-          sub: 'Set by get.ride',
+          sub: context.t.bizSetByGetride,
         )
       else
-        BusinessFigure(label: 'Business wallet', value: businessMoneyCents(d.walletBalance), sub: 'Prepaid; top-ups through get.ride'),
+        BusinessFigure(label: context.t.bizWallet, value: businessMoneyCents(d.walletBalance), sub: context.t.bizPrepaid),
       if (next != null)
-        BusinessFigure(label: 'Next invoice', value: '1 ${shortDate(next).split(' ').last}', sub: d.termsLine),
+        BusinessFigure(label: context.t.bizNextInvoice, value: '1 ${shortDate(next).split(' ').last}', sub: d.termsLine),
       BusinessFigure(
-        label: 'Your spend this month',
+        label: context.t.bizYourSpend,
         value: businessMoneyCents(d.mySpend),
-        sub: d.myLimit > 0 ? 'Of your ${businessMoney(d.myLimit)} monthly limit' : 'No monthly limit',
+        sub: d.myLimit > 0 ? context.t.bizOfYourLimit(businessMoney(d.myLimit)) : context.t.bizNoMonthlyLimit,
       ),
       if (pending.isNotEmpty) ...[
         const SizedBox(height: 8),
-        Text('Trips waiting for approval', style: t.textTheme.titleMedium),
+        Text(context.t.bizTripsWaiting, style: t.textTheme.titleMedium),
         for (final a in pending)
           Card(
             child: ListTile(
@@ -233,19 +233,19 @@ class _Overview extends ConsumerWidget {
               title: Text('${a.member}: ${businessMoney(a.amount)}'),
               subtitle: Text([
                 if ((a.service ?? '').isNotEmpty) a.service!,
-                if ((a.pickup ?? '').isNotEmpty) '${a.pickup} to ${a.dropoff ?? ''}',
+                if ((a.pickup ?? '').isNotEmpty) context.t.bizFromTo('${a.pickup}', a.dropoff ?? ''),
                 if ((a.note ?? '').isNotEmpty) a.note!,
               ].join(' · ')),
               trailing: Wrap(spacing: 4, children: [
                 IconButton(
                   key: ValueKey('business-decline-approval-${a.id}'),
-                  tooltip: 'Decline',
+                  tooltip: context.t.bizDecline,
                   icon: const Icon(Icons.close),
                   onPressed: () => _decide(context, ref, a, false),
                 ),
                 IconButton.filled(
                   key: ValueKey('business-approve-${a.id}'),
-                  tooltip: 'Approve',
+                  tooltip: context.t.bizApprove,
                   icon: const Icon(Icons.check),
                   onPressed: () => _decide(context, ref, a, true),
                 ),
@@ -255,7 +255,7 @@ class _Overview extends ConsumerWidget {
       ],
       const SizedBox(height: 8),
       Text(
-        'Members book as usual and pick "${businessPaymentLabel(d.name)}" as the payment.',
+        context.t.bizMembersBook(businessPaymentLabel(d.name)),
         key: const ValueKey('business-how'),
         style: t.textTheme.bodyMedium?.copyWith(color: t.colorScheme.onSurfaceVariant),
       ),
@@ -292,12 +292,12 @@ class _Members extends ConsumerWidget {
           if (ok == true) await onChanged();
         },
         icon: const Icon(Icons.person_add_alt_1_outlined),
-        label: const Text('Invite by phone'),
+        label: Text(context.t.bizInviteByPhone),
       ),
       const SizedBox(height: 8),
       ListSearchFilter(
         count: d.members.length,
-        hint: 'Search members',
+        hint: context.t.bizSearchMembers,
         builder: (context, q) {
           final shown = [
             for (final m in d.members)
@@ -314,13 +314,13 @@ class _Members extends ConsumerWidget {
                       Expanded(
                         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                           Text(m.display, style: t.textTheme.titleMedium),
-                          Text([m.role.label, if ((m.team ?? '').isNotEmpty) m.team!, if (m.status == 'invited') 'Invited']
+                          Text([m.role.label, if ((m.team ?? '').isNotEmpty) m.team!, if (m.status == 'invited') context.t.bizInvited]
                               .join(' · ')),
                         ]),
                       ),
                       IconButton(
                         key: ValueKey('business-member-edit-${m.id}'),
-                        tooltip: 'Change ${m.display}',
+                        tooltip: context.t.bizChange(m.display),
                         icon: const Icon(Icons.edit_outlined),
                         onPressed: () async {
                           final ok = await showMemberSheet(context, ref, m);
@@ -329,11 +329,11 @@ class _Members extends ConsumerWidget {
                       ),
                     ]),
                     BusinessStepper(
-                      label: 'Monthly limit',
-                      hint: m.monthlyLimit == null ? 'The account\'s default' : 'Spent ${businessMoney(m.spend)} this month',
+                      label: context.t.bizMonthlyLimit,
+                      hint: m.monthlyLimit == null ? context.t.bizAccountDefault : context.t.bizSpentThisMonth(businessMoney(m.spend)),
                       value: m.monthlyLimit == null
-                          ? (def <= 0 ? 'No limit' : businessMoney(def))
-                          : (m.monthlyLimit! <= 0 ? 'No limit' : businessMoney(m.monthlyLimit!)),
+                          ? (def <= 0 ? context.t.bizNoLimit : businessMoney(def))
+                          : (m.monthlyLimit! <= 0 ? context.t.bizNoLimit : businessMoney(m.monthlyLimit!)),
                       valueKey: ValueKey('business-member-limit-${m.id}'),
                       onDown: (m.monthlyLimit ?? def) <= 0
                           ? null
@@ -383,7 +383,7 @@ class _InviteSheetState extends ConsumerState<_InviteSheet> {
 
   Future<void> _send() async {
     if (_phone.replaceAll(RegExp(r'\D'), '').length < 8) {
-      showInfo(context, "Enter the person's phone number.");
+      showInfo(context, context.t.bizEnterPhone);
       return;
     }
     setState(() => _busy = true);
@@ -408,11 +408,11 @@ class _InviteSheetState extends ConsumerState<_InviteSheet> {
     padding: EdgeInsets.fromLTRB(16, 0, 16, 16 + MediaQuery.viewInsetsOf(context).bottom),
     child: SingleChildScrollView(
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
-        Text('Invite by phone', style: Theme.of(context).textTheme.titleLarge),
+        Text(context.t.bizInviteByPhone, style: Theme.of(context).textTheme.titleLarge),
         const SizedBox(height: 12),
         PhoneNumberField(
           keyPrefix: 'business-invite-phone',
-          label: 'Phone number',
+          label: context.t.bizPhoneNumber,
           onChanged: (v) => _phone = v,
         ),
         const SizedBox(height: 12),
@@ -420,14 +420,14 @@ class _InviteSheetState extends ConsumerState<_InviteSheet> {
           key: const ValueKey('business-invite-name'),
           controller: _name,
           textCapitalization: TextCapitalization.words,
-          decoration: const InputDecoration(labelText: 'Name (optional)', border: OutlineInputBorder()),
+          decoration: InputDecoration(labelText: context.t.bizNameOptional, border: OutlineInputBorder()),
         ),
         const SizedBox(height: 12),
         TextField(
           key: const ValueKey('business-invite-team'),
           controller: _team,
           textCapitalization: TextCapitalization.words,
-          decoration: const InputDecoration(labelText: 'Team (optional)', border: OutlineInputBorder()),
+          decoration: InputDecoration(labelText: context.t.bizTeamOptional, border: OutlineInputBorder()),
         ),
         const SizedBox(height: 12),
         _RolePicker(value: _role, onChanged: (r) => setState(() => _role = r)),
@@ -436,7 +436,7 @@ class _InviteSheetState extends ConsumerState<_InviteSheet> {
           key: const ValueKey('business-invite-send'),
           style: FilledButton.styleFrom(minimumSize: const Size(0, 48)),
           onPressed: _busy ? null : _send,
-          child: const Text('Send invitation'),
+          child: Text(context.t.bizSendInvitation),
         ),
       ]),
     ),
@@ -520,26 +520,26 @@ class _MemberSheetState extends ConsumerState<_MemberSheet> {
             key: const ValueKey('business-member-team'),
             controller: _team,
             textCapitalization: TextCapitalization.words,
-            decoration: const InputDecoration(labelText: 'Team', border: OutlineInputBorder()),
+            decoration: InputDecoration(labelText: context.t.bizTeam, border: OutlineInputBorder()),
           ),
           const SizedBox(height: 16),
           FilledButton(
             key: const ValueKey('business-member-save'),
             style: FilledButton.styleFrom(minimumSize: const Size(0, 48)),
             onPressed: _busy ? null : () => _go(() => repo.updateMember(m.id, role: _role, team: _team.text)),
-            child: const Text('Save'),
+            child: Text(context.t.bizSave),
           ),
           if (m.monthlyLimit != null)
             TextButton(
               key: const ValueKey('business-member-default-limit'),
               onPressed: _busy ? null : () => _go(() => repo.updateMember(m.id, defaultLimit: true)),
-              child: const Text("Use the account's default limit"),
+              child: Text(context.t.bizUseDefaultLimit),
             ),
           TextButton(
             key: const ValueKey('business-member-remove'),
             style: TextButton.styleFrom(foregroundColor: Theme.of(context).colorScheme.error),
             onPressed: _busy ? null : () => _go(() => repo.removeMember(m.id)),
-            child: const Text('Remove from the account'),
+            child: Text(context.t.bizRemoveFromAccount),
           ),
         ]),
       ),
@@ -574,7 +574,7 @@ class _RulesPageState extends ConsumerState<_RulesPage> {
     try {
       await ref.read(businessRepositoryProvider).setRules(widget.d.id, _r);
       await widget.onChanged();
-      if (mounted) showInfo(context, 'Rules saved.');
+      if (mounted) showInfo(context, context.t.bizRulesSaved);
     } catch (e) {
       if (mounted) showError(context, e);
     } finally {
@@ -604,54 +604,62 @@ class _RulesPageState extends ConsumerState<_RulesPage> {
     final r = _r;
     void set(BusinessRules v) => setState(() => _r = v);
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      _rule('hours', 'Business trips only at set hours', r.hoursOn, (v) => set(r.copyWith(hoursOn: v)), values: [
+      _rule('hours', context.t.bizRuleHours, r.hoursOn, (v) => set(r.copyWith(hoursOn: v)), values: [
         BusinessStepper(
-          label: 'From',
+          label: context.t.bizFrom,
           value: businessHour(r.hoursFrom),
           valueKey: const ValueKey('business-hours-from'),
           onDown: r.hoursFrom > 0 ? () => set(r.copyWith(hoursFrom: r.hoursFrom - 1)) : null,
           onUp: r.hoursFrom < 23 ? () => set(r.copyWith(hoursFrom: r.hoursFrom + 1)) : null,
         ),
         BusinessStepper(
-          label: 'Until',
+          label: context.t.bizUntil,
           value: businessHour(r.hoursUntil),
           valueKey: const ValueKey('business-hours-until'),
           onDown: r.hoursUntil > 1 ? () => set(r.copyWith(hoursUntil: r.hoursUntil - 1)) : null,
           onUp: r.hoursUntil < 24 ? () => set(r.copyWith(hoursUntil: r.hoursUntil + 1)) : null,
         ),
       ]),
-      _rule('note', 'A trip note (project or reason) is required', r.noteRequired, (v) => set(r.copyWith(noteRequired: v))),
-      _rule('approval', "Trips above an amount need an Admin's approval", r.approvalOn, (v) => set(r.copyWith(approvalOn: v)),
+      _rule('note', context.t.bizRuleNote, r.noteRequired, (v) => set(r.copyWith(noteRequired: v))),
+      _rule('approval', context.t.bizRuleApproval, r.approvalOn, (v) => set(r.copyWith(approvalOn: v)),
           values: [
             BusinessStepper(
-              label: 'Above',
+              label: context.t.bizAbove,
               value: businessMoney(r.approvalOver),
               valueKey: const ValueKey('business-approval-over'),
               onDown: r.approvalOver >= 10 ? () => set(r.copyWith(approvalOver: r.approvalOver - 10)) : null,
               onUp: r.approvalOver < 1000000 ? () => set(r.copyWith(approvalOver: r.approvalOver + 10)) : null,
             ),
           ]),
-      _rule('cap', 'Company spend cap per month', r.capOn, (v) => set(r.copyWith(capOn: v)), values: [
+      _rule('cap', context.t.bizRuleCap, r.capOn, (v) => set(r.copyWith(capOn: v)), values: [
         BusinessStepper(
-          label: 'Cap',
+          label: context.t.bizCap,
           value: businessMoney(r.monthlyCap),
           valueKey: const ValueKey('business-cap'),
           onDown: r.monthlyCap >= 500 ? () => set(r.copyWith(monthlyCap: r.monthlyCap - 500)) : null,
           onUp: () => set(r.copyWith(monthlyCap: r.monthlyCap + 500)),
         ),
       ]),
-      _rule('freight', 'Bookers may book Freight and Courier', r.bookersFreight, (v) => set(r.copyWith(bookersFreight: v))),
+      _rule('freight', context.t.bizRuleFreight, r.bookersFreight, (v) => set(r.copyWith(bookersFreight: v))),
       const SizedBox(height: 12),
       FilledButton.icon(
         key: const ValueKey('business-rules-save'),
         style: FilledButton.styleFrom(minimumSize: const Size(0, 48)),
         onPressed: _busy || r == widget.d.rules ? null : _save,
         icon: const Icon(Icons.save_outlined),
-        label: const Text('Save rules'),
+        label: Text(context.t.bizSaveRules),
       ),
     ]);
   }
 }
+
+/// A tab's name on screen, in the user's language.
+String _tabText(BuildContext context, String tab) => switch (tab) {
+  'Overview' => context.t.bizTabOverview,
+  'Members' => context.t.bizTabMembers,
+  'Rules' => context.t.bizTabRules,
+  _ => context.t.bizTabInvoices,
+};
 
 // ---- Invoices ----------------------------------------------------------------------------------------------
 class _Invoices extends StatelessWidget {
@@ -663,10 +671,10 @@ class _Invoices extends StatelessWidget {
     final t = Theme.of(context);
     final now = DateTime.now();
     if (d.invoices.isEmpty) {
-      return const EmptyState(
+      return EmptyState(
         icon: Icons.receipt_long_outlined,
-        title: 'No invoices yet',
-        message: 'The first one starts with the first trip.',
+        title: context.t.bizNoInvoices,
+        message: context.t.bizFirstInvoice,
       );
     }
     return Column(children: [
@@ -681,7 +689,7 @@ class _Invoices extends StatelessWidget {
                 Text(i.amountLabel, style: t.textTheme.titleMedium),
               ]),
               Text(
-                '${i.invoiceNo} · ${i.statusLabel(now)} · ${i.trips} ${i.trips == 1 ? 'trip' : 'trips'}',
+                i.trips == 1 ? context.t.bizInvoiceLineOne(i.invoiceNo, i.statusLabel(now)) : context.t.bizInvoiceLine(i.invoiceNo, i.statusLabel(now), '${i.trips}'),
                 style: TextStyle(color: i.overdue(now) ? t.colorScheme.error : t.colorScheme.onSurfaceVariant),
               ),
               Align(alignment: Alignment.centerRight, child: BusinessInvoiceFileButtons(invoice: i)),

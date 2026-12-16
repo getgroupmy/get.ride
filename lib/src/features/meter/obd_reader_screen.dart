@@ -15,6 +15,7 @@ import '../../core/obd_mfi.dart';
 import '../../data/ble.dart';
 import '../../data/obd/obd_mfi_transport.dart';
 import '../../data/obd/obd_session.dart';
+import '../../l10n/l10n.dart';
 import '../../widgets/back_or_go_button.dart';
 import '../../widgets/page_add_action.dart';
 import '../../widgets/busy.dart';
@@ -128,11 +129,11 @@ class _ObdReaderScreenState extends ConsumerState<ObdReaderScreen> {
     final ok = await showAppDialog<bool>(id: 'obd-reader.delete',
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Remove reader?'),
-        content: Text('${a.name} will be removed from this phone.'),
+        title: Text(context.t.meterRemoveReaderQuestion),
+        content: Text(context.t.meterReaderWillBeRemoved(a.name)),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
-          TextButton(onPressed: () => Navigator.pop(c, true), child: const Text('Remove')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(context.t.meterCancel)),
+          TextButton(onPressed: () => Navigator.pop(c, true), child: Text(context.t.meterRemove)),
         ],
       ),
     );
@@ -150,25 +151,25 @@ class _ObdReaderScreenState extends ConsumerState<ObdReaderScreen> {
       context: context,
       builder: (c) => SafeArea(
         child: Column(mainAxisSize: MainAxisSize.min, children: [
-          const ListTile(title: Text('How does the reader connect?')),
+          ListTile(title: Text(context.t.meterHowReaderConnects)),
           ListTile(
             leading: const Icon(Icons.bluetooth),
-            title: const Text('Bluetooth reader'),
-            subtitle: const Text('Plugged in and powered by the car; found with a scan'),
+            title: Text(context.t.meterBluetoothReader),
+            subtitle: Text(context.t.meterBluetoothReaderHint),
             onTap: () => Navigator.pop(c, 'bluetooth'),
           ),
           if (mfiSupported)
             ListTile(
               key: const ValueKey('add-mfi-reader'),
               leading: const Icon(Icons.bluetooth_connected),
-              title: const Text('Bluetooth MFi reader'),
-              subtitle: const Text('Certified readers such as OBDLink MX+, paired in Settings > Bluetooth'),
+              title: Text(context.t.meterMfiReader),
+              subtitle: Text(context.t.meterMfiReaderHint),
               onTap: () => Navigator.pop(c, 'mfi'),
             ),
           ListTile(
             leading: const Icon(Icons.wifi),
-            title: const Text('Wi-Fi reader'),
-            subtitle: const Text("Join the reader's Wi-Fi network first"),
+            title: Text(context.t.meterWifiReader),
+            subtitle: Text(context.t.meterWifiReaderHint),
             onTap: () => Navigator.pop(c, 'wifi'),
           ),
         ]),
@@ -212,21 +213,18 @@ class _ObdReaderScreenState extends ConsumerState<ObdReaderScreen> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const ListTile(title: Text('Paired MFi readers')),
+            ListTile(title: Text(context.t.meterPairedMfiReaders)),
             if (ordered.isEmpty)
-              const ListTile(
-                leading: Icon(Icons.info_outline),
-                title: Text('No MFi reader is connected'),
-                subtitle: Text(
-                  'Pair the reader in Settings > Bluetooth with the ignition on, then come back here. '
-                  'Readers that are not MFi-certified are added as Bluetooth readers instead.',
-                ),
+              ListTile(
+                leading: const Icon(Icons.info_outline),
+                title: Text(context.t.meterNoMfiReader),
+                subtitle: Text(context.t.meterNoMfiReaderHint),
               ),
             for (final a in ordered)
               ListTile(
                 leading: const Icon(Icons.settings_input_component),
-                title: Text(a.name.isEmpty ? 'MFi accessory' : a.name),
-                subtitle: a.serial.isEmpty ? null : Text('Serial ${a.serial}'),
+                title: Text(a.name.isEmpty ? context.t.meterMfiAccessory : a.name),
+                subtitle: a.serial.isEmpty ? null : Text(context.t.meterSerial(a.serial)),
                 onTap: () => Navigator.pop(c, a),
               ),
           ],
@@ -247,11 +245,11 @@ class _ObdReaderScreenState extends ConsumerState<ObdReaderScreen> {
       context: context,
       isScrollControlled: true,
       builder: (_) => BleScanSheet(
-        title: 'Bluetooth readers nearby',
+        title: context.t.meterReadersNearby,
         filter: (d) => matchesElmAdvertisement(name: d.name, services: d.services),
-        showAllHint: 'For a reader that does not advertise an OBD-II name',
-        looking: 'Looking for readers… Keep the phone near the car with the ignition on.',
-        nothingFound: 'No reader found. Check it is plugged in with the ignition on, then scan again.',
+        showAllHint: context.t.meterReadersShowAllHint,
+        looking: context.t.meterLookingForReaders,
+        nothingFound: context.t.meterNoReaderFound,
       ),
     );
     if (d == null) return null;
@@ -270,11 +268,11 @@ class _ObdReaderScreenState extends ConsumerState<ObdReaderScreen> {
     // sat over the Connected card's speed and coolant.
     final add = kIsWeb
         ? null
-        : PageAddAction(key: const ValueKey('obd-add'), onPressed: _add, label: const Text('Add reader'));
+        : PageAddAction(key: const ValueKey('obd-add'), onPressed: _add, label: Text(context.t.meterAddReader));
     return Scaffold(
       appBar: AppBar(
         leading: const BackOrGoButton(fallback: '/meter'),
-        title: const Text('OBD-II reader'),
+        title: Text(context.t.meterObdReader),
         actions: pageAddActions(context, add),
       ),
       floatingActionButton: pageAddFab(context, add),
@@ -282,11 +280,11 @@ class _ObdReaderScreenState extends ConsumerState<ObdReaderScreen> {
         padding: EdgeInsets.fromLTRB(16, 16, 16, add == null ? 16 : addActionListBottomPadding(context)),
         children: [
           if (kIsWeb)
-            const Card(
+            Card(
               child: ListTile(
-                leading: Icon(Icons.info_outline),
-                title: Text('Use the phone app'),
-                subtitle: Text('A browser cannot talk to an OBD-II reader. Open GET.ride on the phone in the car.'),
+                leading: const Icon(Icons.info_outline),
+                title: Text(context.t.meterUsePhoneApp),
+                subtitle: Text(context.t.meterBrowserNoReader),
               ),
             ),
           _StatusCard(
@@ -295,19 +293,16 @@ class _ObdReaderScreenState extends ConsumerState<ObdReaderScreen> {
             odometerAbsent: _odometerKm == null && _odometerMisses >= odometerAbsentReads,
           ),
           const SizedBox(height: 16),
-          Text('Saved readers', style: Theme.of(context).textTheme.titleMedium),
+          Text(context.t.meterSavedReaders, style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 4),
-          const Text(
-            'The meter connects to the selected reader when it opens and bills on the vehicle speed while it '
-            'answers, falling back to GPS where the rate card allows it.',
-          ),
+          Text(context.t.meterSavedReadersNote),
           const SizedBox(height: 8),
           if (_loaded && _adapters.isEmpty)
-            const Card(
+            Card(
               child: ListTile(
-                leading: Icon(Icons.settings_input_component),
-                title: Text('No reader yet'),
-                subtitle: Text('Plug the reader into the OBD-II port with the ignition on, then add it here.'),
+                leading: const Icon(Icons.settings_input_component),
+                title: Text(context.t.meterNoReaderYet),
+                subtitle: Text(context.t.meterNoReaderYetHint),
               ),
             ),
           for (final a in _adapters) _adapterTile(a, session),
@@ -348,12 +343,12 @@ class _ObdReaderScreenState extends ConsumerState<ObdReaderScreen> {
             if (current && session.phase != ObdPhase.error)
               BusyButton.text(
                 onPressed: busy ? null : () => ref.read(obdSessionProvider.notifier).disconnect(),
-                child: Text(busy ? 'Connecting…' : 'Disconnect'),
+                child: Text(busy ? context.t.meterConnecting : context.t.meterDisconnect),
               )
             else if (!kIsWeb)
-              BusyButton.text(onPressed: () => _use(a), child: const Text('Connect')),
+              BusyButton.text(onPressed: () => _use(a), child: Text(context.t.meterConnect)),
             BusyIconButton(
-              tooltip: 'Remove ${a.name}',
+              tooltip: context.t.meterRemoveNamed(a.name),
               icon: const Icon(Icons.delete_outline),
               onPressed: () => _delete(a),
             ),
@@ -380,11 +375,11 @@ class _StatusCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final (label, color) = switch (session.phase) {
-      ObdPhase.idle => ('Not connected', scheme.outline),
-      ObdPhase.connecting => ('Connecting…', scheme.tertiary),
-      ObdPhase.handshaking => ('Talking to the reader…', scheme.tertiary),
-      ObdPhase.online => ('Connected', Colors.green),
-      ObdPhase.error => ('Not reachable', scheme.error),
+      ObdPhase.idle => (context.t.meterNotConnected, scheme.outline),
+      ObdPhase.connecting => (context.t.meterConnecting, scheme.tertiary),
+      ObdPhase.handshaking => (context.t.meterTalkingToReader, scheme.tertiary),
+      ObdPhase.online => (context.t.meterConnected, Colors.green),
+      ObdPhase.error => (context.t.meterNotReachable, scheme.error),
     };
     final values = [
       for (final k in _liveKeys)
@@ -404,8 +399,8 @@ class _StatusCard extends StatelessWidget {
               ],
             ),
             if (session.adapter != null) ...[const SizedBox(height: 4), Text(session.adapter!.name)],
-            if (session.device != null) Text('Device ${session.device}'),
-            if (session.protocol != null) Text('Protocol ${session.protocol}'),
+            if (session.device != null) Text(context.t.meterDevice(session.device!)),
+            if (session.protocol != null) Text(context.t.meterProtocol(session.protocol!)),
             if (session.phase != ObdPhase.error && session.error != null) ...[
               const SizedBox(height: 4),
               Text(session.error!, key: const ValueKey('obd-reconnecting')),
@@ -433,7 +428,7 @@ class _StatusCard extends StatelessWidget {
                   OutlinedButton.icon(
                     key: const ValueKey('open-vehicle-info'),
                     icon: const Icon(Icons.directions_car_outlined),
-                    label: const Text('Vehicle information'),
+                    label: Text(context.t.meterVehicleInformation),
                     onPressed: () => context.push('/meter/vehicle'),
                   ),
                   // An electric car the app can't read yet: what it answers
@@ -441,7 +436,7 @@ class _StatusCard extends StatelessWidget {
                   OutlinedButton.icon(
                     key: const ValueKey('record-for-support'),
                     icon: const Icon(Icons.fiber_manual_record_outlined),
-                    label: const Text('Record for support'),
+                    label: Text(context.t.meterEvRecordForSupport),
                     onPressed: () => showEvCaptureSheet(context),
                   ),
                 ],
@@ -457,8 +452,8 @@ class _StatusCard extends StatelessWidget {
                   Expanded(
                     child: Text(
                       odometerKm != null
-                          ? 'Odometer ${NumberFormat('#,##0.0').format(odometerKm)} km'
-                          : 'This vehicle does not publish its odometer (PID A6).',
+                          ? context.t.meterOdometerKm(NumberFormat('#,##0.0').format(odometerKm))
+                          : context.t.meterNoOdometer,
                       style: Theme.of(context).textTheme.titleSmall,
                     ),
                   ),
@@ -525,32 +520,29 @@ class _AddWifiReaderDialogState extends State<_AddWifiReaderDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text('Add Wi-Fi reader'),
+      title: Text(context.t.meterAddWifiReader),
       content: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text(
-              'Join the reader\'s Wi-Fi network (often "OBDII" or "WiFi_OBDII") in the phone\'s settings first. '
-              'Leave the address blank for the usual 192.168.0.10:35000.',
-            ),
+            Text(context.t.meterWifiReaderIntro),
             const SizedBox(height: 12),
             TextField(
               controller: _name,
               textInputAction: TextInputAction.next,
-              decoration: const InputDecoration(labelText: 'Name (optional)'),
+              decoration: InputDecoration(labelText: context.t.meterNameOptional),
             ),
             TextField(
               controller: _host,
               keyboardType: TextInputType.url,
               textInputAction: TextInputAction.next,
-              decoration: const InputDecoration(labelText: 'IP address', hintText: wifiAdapterHost),
+              decoration: InputDecoration(labelText: context.t.meterIpAddress, hintText: wifiAdapterHost),
             ),
             TextField(
               controller: _port,
               keyboardType: TextInputType.number,
               textInputAction: TextInputAction.done,
-              decoration: InputDecoration(labelText: 'Port', hintText: '$wifiAdapterPort'),
+              decoration: InputDecoration(labelText: context.t.meterPort, hintText: '$wifiAdapterPort'),
             ),
             if (_error != null) ...[
               const SizedBox(height: 8),
@@ -560,8 +552,8 @@ class _AddWifiReaderDialogState extends State<_AddWifiReaderDialog> {
         ),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
-        FilledButton(onPressed: _save, child: const Text('Save & connect')),
+        TextButton(onPressed: () => Navigator.pop(context), child: Text(context.t.meterCancel)),
+        FilledButton(onPressed: _save, child: Text(context.t.meterSaveConnect)),
       ],
     );
   }

@@ -25,6 +25,7 @@ import '../../data/driver_services_repository.dart' show hailGateProvider;
 import '../../data/geo_service.dart';
 import '../../data/obd/obd_session.dart';
 import '../../data/vehicle_assignment_repository.dart';
+import '../../l10n/l10n.dart';
 import '../../core/printers.dart' show SavedPrinter;
 import '../../data/printer/printer_service.dart';
 import '../../widgets/app_notice.dart';
@@ -311,7 +312,7 @@ class _MeterScreenState extends ConsumerState<MeterScreen> with WidgetsBindingOb
         _checkHeld();
       },
       onError: (Object e) {
-        if (mounted) setState(() => _locationProblem = 'Lost the location feed ($e).');
+        if (mounted) setState(() => _locationProblem = context.t.meterLostLocationFeed('$e'));
       },
     );
   }
@@ -438,7 +439,7 @@ class _MeterScreenState extends ConsumerState<MeterScreen> with WidgetsBindingOb
     // from the check kept for this spot; unknown lets it open.
     if (ref.read(partnerTypeCheckProvider(_hailKey)).value?.hailBlocked ?? false) {
       _held = false;
-      return _explain('Street hail not available here', hailNotOfferedMessage);
+      return _explain(context.t.meterStreetHailUnavailable, hailNotOfferedMessage);
     }
     // Services (0263): the driver turned street hail off for this car, or
     // get.ride keeps it off. Known from the page's read; unknown lets it open.
@@ -465,7 +466,7 @@ class _MeterScreenState extends ConsumerState<MeterScreen> with WidgetsBindingOb
       if (!mounted) return;
       setState(() => _opening = false);
       final gate = meterOdometerGate(_profile, odometer, _obdLinked);
-      if (!gate.canStart) return _explain('Cannot start the meter', gate.reason ?? '');
+      if (!gate.canStart) return _explain(context.t.meterCannotStart, gate.reason ?? '');
     }
     final now = _now();
     setState(() => _m = startMeter(_m, now));
@@ -549,32 +550,32 @@ class _MeterScreenState extends ConsumerState<MeterScreen> with WidgetsBindingOb
               TextButton(
                 key: const ValueKey('meter-gate-cancel'),
                 onPressed: () => Navigator.pop(c, 'cancel'),
-                child: const Text('CANCEL'),
+                child: Text(context.t.meterGateCancel),
               ),
               if (g.opensOn == MeterStartSource.vehicle) ...[
                 if (readerSaved && !g.waiting)
                   TextButton(
                     key: const ValueKey('meter-gate-retry'),
                     onPressed: () => Navigator.pop(c, 'retry'),
-                    child: const Text('RETRY'),
+                    child: Text(context.t.meterGateRetry),
                   ),
                 TextButton(
                   key: const ValueKey('meter-gate-reader'),
                   onPressed: () => Navigator.pop(c, 'reader'),
-                  child: Text(readerSaved ? 'READER SETTINGS' : 'ADD A READER'),
+                  child: Text(readerSaved ? context.t.meterGateReaderSettings : context.t.meterGateAddReader),
                 ),
               ],
               if (g.opensOn == MeterStartSource.gps && _locationProblem != null)
                 TextButton(
                   key: const ValueKey('meter-gate-location'),
                   onPressed: () => Navigator.pop(c, 'location'),
-                  child: const Text('LOCATION SETTINGS'),
+                  child: Text(context.t.meterGateLocationSettings),
                 ),
               if (g.gpsFallback)
                 FilledButton(
                   key: const ValueKey('meter-gate-gps'),
                   onPressed: () => Navigator.pop(c, 'gps'),
-                  child: const Text('START ON GPS'),
+                  child: Text(context.t.meterGateStartOnGps),
                 ),
             ],
           );
@@ -632,7 +633,7 @@ class _MeterScreenState extends ConsumerState<MeterScreen> with WidgetsBindingOb
       final fleet = list ?? await ref.read(meterFleetProvider.future);
       if (!mounted) return;
       if (fleet == null) {
-        return _explain('Vehicle', 'Your vehicles could not be read, so the meter runs unassigned for now.');
+        return _explain(context.t.meterVehicle, context.t.meterVehiclesUnreadable);
       }
       final picked = await showAppSheet<AssignableVehicle>(id: 'meter.choose-vehicle',
         context: _stageContext,
@@ -645,7 +646,7 @@ class _MeterScreenState extends ConsumerState<MeterScreen> with WidgetsBindingOb
         try {
           await ref.read(meterClaimVehicleProvider)(picked.id);
         } catch (e) {
-          if (mounted) _explain('Could not take ${picked.plate}', claimVehicleErrorMessage(e));
+          if (mounted) _explain(context.t.meterCouldNotTake(picked.plate), claimVehicleErrorMessage(e));
           return;
         } finally {
           ref.invalidate(assignableVehiclesProvider);
@@ -769,7 +770,7 @@ class _MeterScreenState extends ConsumerState<MeterScreen> with WidgetsBindingOb
       useRootNavigator: false,
       builder: (c) => AlertDialog(
         key: const ValueKey('meter-leave'),
-        title: const Text('Leave the meter?'),
+        title: Text(context.t.meterLeaveQuestion),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -792,7 +793,7 @@ class _MeterScreenState extends ConsumerState<MeterScreen> with WidgetsBindingOb
           TextButton(
             key: const ValueKey('meter-leave-stay'),
             onPressed: () => Navigator.pop(c),
-            child: const Text('STAY ON THE METER'),
+            child: Text(context.t.meterStayOnMeter),
           ),
         ],
       ),
@@ -801,14 +802,14 @@ class _MeterScreenState extends ConsumerState<MeterScreen> with WidgetsBindingOb
     switch (pick.action) {
       case 'exit':
         final exit = describeMeterExit(launcher.os, launcher.canExit);
-        if (!exit.supported) return _explain('Leave the app', exit.note);
+        if (!exit.supported) return _explain(context.t.meterLeaveApp, exit.note);
         await launcher.exit();
       case 'link':
         final url = pick.url;
         if (url != null && await launcher.open(url)) return;
         final store = pick.store;
         if (store != null && await launcher.open(store)) return;
-        if (mounted) _explain('Could not open the app', describeMeterLinkFailure(url ?? store ?? ''));
+        if (mounted) _explain(context.t.meterCouldNotOpenApp, describeMeterLinkFailure(url ?? store ?? ''));
       default:
         // The in-app screens: passenger mode is home, e-hailing is the drive tab.
         final route = pick.route == '/partner-ehailing' ? '/drive' : (pick.route ?? '/');
@@ -820,7 +821,7 @@ class _MeterScreenState extends ConsumerState<MeterScreen> with WidgetsBindingOb
   /// sign-in and goes to the app, so a reopen no longer lands here. A hire
   /// in progress has to end first.
   Future<void> _turnMeterOff() async {
-    if (_m.hasHire) return _explain('Meter on', 'End the hire before turning the meter off.');
+    if (_m.hasHire) return _explain(context.t.meterOn, context.t.meterEndHireBeforeOff);
     await ref.read(meterSessionChoiceProvider.notifier).set(false);
     if (mounted) GoRouter.of(context).go('/');
   }
@@ -831,7 +832,7 @@ class _MeterScreenState extends ConsumerState<MeterScreen> with WidgetsBindingOb
     builder: (c) => AlertDialog(
       title: Text(title),
       content: Text(message),
-      actions: [TextButton(onPressed: () => Navigator.pop(c), child: const Text('OK'))],
+      actions: [TextButton(onPressed: () => Navigator.pop(c), child: Text(context.t.meterOk))],
     ),
   );
 
@@ -913,7 +914,7 @@ class _MeterScreenState extends ConsumerState<MeterScreen> with WidgetsBindingOb
           unawaited(showAppNotice(
             id: 'notice.meter',
             context: context,
-            message: 'End the hire before leaving the meter.',
+            message: context.t.meterEndHireBeforeLeaving,
           ));
           return;
         }
@@ -955,7 +956,7 @@ class _MeterScreenState extends ConsumerState<MeterScreen> with WidgetsBindingOb
       toolbarHeight: 44,
       automaticallyImplyLeading: false,
       leading: IconButton(
-        tooltip: 'Back',
+        tooltip: context.t.meterBack,
         icon: const Icon(Icons.arrow_back),
         onPressed: () => Navigator.maybePop(context),
       ),
@@ -995,11 +996,11 @@ class _MeterScreenState extends ConsumerState<MeterScreen> with WidgetsBindingOb
         ),
         if (showMeterSessionToggle(ref.watch(meterAtSignInProvider).value ?? 'off'))
           Tooltip(
-            message: 'Meter on/off: turn the meter off for this sign-in',
+            message: context.t.meterOnOffTooltip,
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Text('METER', style: TextStyle(color: _muted, fontSize: 12)),
+                Text(context.t.meterSwitchLabel, style: const TextStyle(color: _muted, fontSize: 12)),
                 Switch(
                   key: const ValueKey('meter-session-switch'),
                   value: true,
@@ -1013,8 +1014,8 @@ class _MeterScreenState extends ConsumerState<MeterScreen> with WidgetsBindingOb
           IconButton(
             key: const ValueKey('meter-panel-printer'),
             tooltip: printer == null
-                ? 'No receipt printer set up: receipts use the phone\'s print service'
-                : 'Printing to ${printer.name}',
+                ? context.t.meterNoPrinterTooltip
+                : context.t.meterPrintingTo(printer.name),
             icon: Icon(
               printer == null ? Icons.print_disabled_outlined : Icons.print_outlined,
               color: printer == null ? _muted : _lcd,
@@ -1023,14 +1024,14 @@ class _MeterScreenState extends ConsumerState<MeterScreen> with WidgetsBindingOb
           ),
         if (obd.linked && _access('obd').show)
           IconButton(
-            tooltip: 'Vehicle information',
+            tooltip: context.t.meterVehicleInformation,
             icon: const Icon(Icons.directions_car_outlined, color: _muted),
             onPressed: _access('obd').tap ? () => _openSettings('/meter/vehicle') : null,
           ),
         if (_access('obd').show)
           IconButton(
             key: const ValueKey('meter-panel-obd'),
-            tooltip: 'OBD-II reader',
+            tooltip: context.t.meterObdReader,
             icon: Icon(Icons.settings_input_component, color: obd.linked ? _lcd : _muted),
             onPressed: _access('obd').tap ? () => _openSettings('/meter/reader') : null,
           ),
@@ -1051,7 +1052,7 @@ class _MeterScreenState extends ConsumerState<MeterScreen> with WidgetsBindingOb
                 for (final id in _rail)
                   NavigationRailDestination(
                     icon: Icon(_railIcons[id]),
-                    label: Text(_railLabels[id]!, key: ValueKey('meter-tab-$id')),
+                    label: Text(_railLabel(id), key: ValueKey('meter-tab-$id')),
                     disabled: !_access(id).tap,
                   ),
               ],
@@ -1112,10 +1113,10 @@ class _MeterScreenState extends ConsumerState<MeterScreen> with WidgetsBindingOb
           materialTapTargetSize: MaterialTapTargetSize.padded,
           avatar: Icon(v == null ? Icons.add : Icons.directions_car, size: 16, color: v == null ? _amber : _lcd),
           label: Text(
-            v == null ? 'SELECT' : (v.plate.isEmpty ? v.title : v.plate),
+            v == null ? context.t.meterSelect : (v.plate.isEmpty ? v.title : v.plate),
             style: TextStyle(color: v == null ? _amber : _lcd, fontWeight: FontWeight.w700),
           ),
-          tooltip: v == null ? 'Select the vehicle you are driving' : 'Change vehicle',
+          tooltip: v == null ? context.t.meterSelectVehicle : context.t.meterChangeVehicle,
           // The car is frozen for the life of a hire, like its card.
           onPressed: _m.hasHire || _ending ? null : () => _chooseVehicle(),
         ),
@@ -1128,11 +1129,11 @@ class _MeterScreenState extends ConsumerState<MeterScreen> with WidgetsBindingOb
   String _pickupText(MeterWaypoint p) {
     final km = p.odometerKm;
     return [
-      'PICKUP',
-      if (km != null) 'ODO ${km.toStringAsFixed(0)} km' else if (meterReadsOdometer(_profile)) 'ODO —',
+      context.t.meterPickup,
+      if (km != null) context.t.meterOdoKm(km.toStringAsFixed(0)) else if (meterReadsOdometer(_profile)) context.t.meterOdoNone,
       // The place once it is known; bare coordinates mean nothing to read
       // at a glance (the trip log keeps them).
-      if ((p.place ?? '').isNotEmpty) p.place! else 'Locating…',
+      if ((p.place ?? '').isNotEmpty) p.place! else context.t.meterLocating,
     ].join(' · ');
   }
 
@@ -1145,27 +1146,27 @@ class _MeterScreenState extends ConsumerState<MeterScreen> with WidgetsBindingOb
     String gps() {
       final fix = _freshFix;
       if (!sources.gps) {
-        return 'Not used: this rate card bills on the vehicle only';
+        return context.t.meterGpsNotUsed;
       } else if (_locationProblem != null) {
         return _locationProblem!;
       } else if (fix == null) {
-        return _fix == null ? 'Waiting for a fix…' : 'Fix lost, waiting…';
+        return _fix == null ? context.t.meterWaitingForFix : context.t.meterFixLost;
       } else {
-        return fix.accuracyM == null ? 'Fix' : 'Fix ±${fix.accuracyM!.round()} m';
+        return fix.accuracyM == null ? context.t.meterFix : context.t.meterFixAccuracy('${fix.accuracyM!.round()}');
       }
     }
 
     final String reader;
     if (!sources.obd) {
-      reader = 'Not used: this rate card bills on GPS only';
+      reader = context.t.meterObdNotUsed;
     } else if (obd.linked) {
-      reader = ['Linked', if (obd.device != null) obd.device!, if (obd.protocol != null) obd.protocol!].join(' · ');
+      reader = [context.t.meterLinked, if (obd.device != null) obd.device!, if (obd.protocol != null) obd.protocol!].join(' · ');
     } else if (obd.phase == ObdPhase.connecting || obd.phase == ObdPhase.handshaking) {
-      reader = 'Connecting…';
+      reader = context.t.meterConnecting;
     } else if (obd.adapter == null && !_readerSaved) {
-      reader = 'No reader saved on this phone';
+      reader = context.t.meterNoReaderSaved;
     } else {
-      reader = obd.error ?? 'Not connected';
+      reader = obd.error ?? context.t.meterNotConnected;
     }
     Widget row(IconData icon, String label, String value, {Key? key}) => Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
@@ -1187,20 +1188,20 @@ class _MeterScreenState extends ConsumerState<MeterScreen> with WidgetsBindingOb
       children: [
         _Panel(
           children: [
-            const Text(
-              'RATE CARD',
-              style: TextStyle(color: _muted, fontWeight: FontWeight.w600),
+            Text(
+              context.t.meterRateCard,
+              style: const TextStyle(color: _muted, fontWeight: FontWeight.w600),
             ),
             const SizedBox(height: 4),
             Text(
-              operator ? (_profile.label ?? 'Operator rate card') : 'Built-in TEKSI tariff · $_rateLabel',
+              operator ? (_profile.label ?? context.t.meterOperatorRateCard) : context.t.meterBuiltInTariff(_rateLabel),
               key: const ValueKey('meter-settings-card'),
               style: const TextStyle(color: _lcd, fontSize: 16, fontWeight: FontWeight.w700),
             ),
             if (operator)
-              const Text(
-                "Set by your operator. It replaces the OLD / NEW keys, and a hire keeps the card it opened on.",
-                style: TextStyle(color: _muted, fontSize: 12),
+              Text(
+                context.t.meterOperatorCardNote,
+                style: const TextStyle(color: _muted, fontSize: 12),
               ),
             const SizedBox(height: 8),
             for (final l in describeMeterRates(_profile.copyWith(rates: _rates)))
@@ -1209,9 +1210,9 @@ class _MeterScreenState extends ConsumerState<MeterScreen> with WidgetsBindingOb
         ),
         _Panel(
           children: [
-            const Text(
-              'SENSORS',
-              style: TextStyle(color: _muted, fontWeight: FontWeight.w600),
+            Text(
+              context.t.meterSensors,
+              style: const TextStyle(color: _muted, fontWeight: FontWeight.w600),
             ),
             ValueListenableBuilder(
               valueListenable: _gpsTicks,
@@ -1223,18 +1224,22 @@ class _MeterScreenState extends ConsumerState<MeterScreen> with WidgetsBindingOb
                 Icons.battery_charging_full_outlined,
                 'EV',
                 obd.ev == null || obd.ev!.isEmpty
-                    ? 'Reading ${obd.evProfile!.title}…'
+                    ? context.t.meterReadingProfile(obd.evProfile!.title)
                     : '${evSummary(obd.ev!)} · ${obd.evProfile!.title}',
                 key: const ValueKey('meter-settings-ev'),
               ),
-            row(Icons.directions_car_outlined, 'Vehicle', _vehicle == null ? 'Not selected' : _vehicle!.plate),
+            row(Icons.directions_car_outlined, context.t.meterVehicle, _vehicle == null ? context.t.meterNotSelected : _vehicle!.plate),
           ],
         ),
       ],
     );
   }
 
-  static const _railLabels = {'meter': 'Meter', 'trips': 'Trip log', 'settings': 'Settings'};
+  String _railLabel(String id) => switch (id) {
+    'trips' => context.t.meterTabTrips,
+    'settings' => context.t.meterTabSettings,
+    _ => context.t.meterTabMeter,
+  };
   static const _railIcons = {'meter': Icons.speed, 'trips': Icons.receipt_long_outlined, 'settings': Icons.tune};
 
   /// The panels on the rail: the meter is pinned on, the rest are the card's.
@@ -1253,10 +1258,10 @@ class _MeterScreenState extends ConsumerState<MeterScreen> with WidgetsBindingOb
   /// accessibility setting must not push the fare out of its panel.
   Widget _console() {
     final status = _m.running
-        ? 'HIRED'
+        ? context.t.meterStatusHired
         : _m.hasHire
-        ? 'STOPPED'
-        : 'FOR HIRE';
+        ? context.t.meterStatusStopped
+        : context.t.meterStatusForHire;
     // The readouts a running meter moves each second, rebuilt on their own.
     Widget live(Widget Function() build) =>
         ValueListenableBuilder(valueListenable: _meterTicks, builder: (_, _, _) => build());
@@ -1284,13 +1289,13 @@ class _MeterScreenState extends ConsumerState<MeterScreen> with WidgetsBindingOb
         const SizedBox(height: 8),
         live(
           () => _Readout(
-            label: 'FARE',
+            label: context.t.meterFare,
             value: meterGrandTotal(_fareNow, [_extra]).toStringAsFixed(2),
             unit: _currency,
             large: true,
           ),
         ),
-        Text(_extra > 0 ? 'incl. extras ${_money(_extra)}' : ' ', style: const TextStyle(color: _muted, fontSize: 12)),
+        Text(_extra > 0 ? context.t.meterInclExtras(_money(_extra)) : ' ', style: const TextStyle(color: _muted, fontSize: 12)),
         if (_m.hasHire && _pickup != null)
           Text(
             _pickupText(_pickup!),
@@ -1308,21 +1313,21 @@ class _MeterScreenState extends ConsumerState<MeterScreen> with WidgetsBindingOb
         Row(
           children: [
             Expanded(
-              child: live(() => _Readout(label: 'DISTANCE', value: formatMeterKm(_m.distanceM), unit: 'km')),
+              child: live(() => _Readout(label: context.t.meterDistance, value: formatMeterKm(_m.distanceM), unit: 'km')),
             ),
             Expanded(
-              child: live(() => _Readout(label: 'TIME', value: formatMeterClock(_m.elapsedMs))),
+              child: live(() => _Readout(label: context.t.meterTime, value: formatMeterClock(_m.elapsedMs))),
             ),
           ],
         ),
         Row(
           children: [
             Expanded(
-              child: live(() => _Readout(label: 'WAITING', value: formatMeterClock(_m.waitingMs), small: true)),
+              child: live(() => _Readout(label: context.t.meterWaiting, value: formatMeterClock(_m.waitingMs), small: true)),
             ),
             Expanded(
               child: live(
-                () => _Readout(label: 'SPEED', value: _m.speedKmh.toStringAsFixed(0), unit: 'km/h', small: true),
+                () => _Readout(label: context.t.meterSpeed, value: _m.speedKmh.toStringAsFixed(0), unit: 'km/h', small: true),
               ),
             ),
           ],
@@ -1374,8 +1379,8 @@ class _MeterScreenState extends ConsumerState<MeterScreen> with WidgetsBindingOb
         Expanded(
           child: Text(
             d == null
-                ? 'NO DESTINATION'
-                : [d.name, describeHailRoute(d), if (quote != null) 'est. ${_money(quote)}'].join(' · '),
+                ? context.t.meterNoDestination
+                : [d.name, describeHailRoute(d), if (quote != null) context.t.meterEstShort(_money(quote))].join(' · '),
             key: const ValueKey('meter-destination-text'),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
@@ -1384,7 +1389,7 @@ class _MeterScreenState extends ConsumerState<MeterScreen> with WidgetsBindingOb
         ),
         if (d != null)
           IconButton(
-            tooltip: 'Navigate',
+            tooltip: context.t.meterNavigate,
             visualDensity: VisualDensity.compact,
             icon: const Icon(Icons.navigation_outlined, color: _muted, size: 18),
             onPressed: _navigateToDestination,
@@ -1398,7 +1403,7 @@ class _MeterScreenState extends ConsumerState<MeterScreen> with WidgetsBindingOb
             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
           ),
           onPressed: _ending ? null : _setDestination,
-          child: Text(d == null ? 'SET' : 'CHANGE'),
+          child: Text(d == null ? context.t.meterSet : context.t.meterChange),
         ),
       ],
     );
@@ -1434,10 +1439,10 @@ class _MeterScreenState extends ConsumerState<MeterScreen> with WidgetsBindingOb
         ],
         SegmentedButton<MeterPeriod>(
           segments: [
-            const ButtonSegment(value: MeterPeriod.day, label: Text('DAY'), icon: Icon(Icons.wb_sunny_outlined)),
+            ButtonSegment(value: MeterPeriod.day, label: Text(context.t.meterDay), icon: const Icon(Icons.wb_sunny_outlined)),
             ButtonSegment(
               value: MeterPeriod.night,
-              label: Text('NIGHT +${((_profile.nightMultiplier - 1) * 100).round()}%'),
+              label: Text(context.t.meterNight('${((_profile.nightMultiplier - 1) * 100).round()}')),
               icon: const Icon(Icons.nightlight_outlined),
             ),
           ],
@@ -1450,13 +1455,13 @@ class _MeterScreenState extends ConsumerState<MeterScreen> with WidgetsBindingOb
         const SizedBox(height: 12),
         Row(
           children: [
-            const Text(
-              'EXTRA',
-              style: TextStyle(color: _muted, fontWeight: FontWeight.w600),
+            Text(
+              context.t.meterExtra,
+              style: const TextStyle(color: _muted, fontWeight: FontWeight.w600),
             ),
             const Spacer(),
             IconButton.filledTonal(
-              tooltip: 'Less extra',
+              tooltip: context.t.meterLessExtra,
               onPressed: _extra > 0
                   ? () => setState(
                       () => _extra = adjustExtra(_extra, -1, step: _profile.extraStep, max: _profile.maxExtra),
@@ -1473,7 +1478,7 @@ class _MeterScreenState extends ConsumerState<MeterScreen> with WidgetsBindingOb
               ),
             ),
             IconButton.filledTonal(
-              tooltip: 'More extra',
+              tooltip: context.t.meterMoreExtra,
               onPressed: () =>
                   setState(() => _extra = adjustExtra(_extra, 1, step: _profile.extraStep, max: _profile.maxExtra)),
               icon: const Icon(Icons.add),
@@ -1488,7 +1493,7 @@ class _MeterScreenState extends ConsumerState<MeterScreen> with WidgetsBindingOb
                   style: FilledButton.styleFrom(backgroundColor: _amber, foregroundColor: Colors.black),
                   onPressed: _pause,
                   icon: const Icon(Icons.pause),
-                  label: const Text('PAUSE', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
+                  label: Text(context.t.meterPause, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
                 )
               : FilledButton.icon(
                   // Greyed while the hire has nothing to open on; a press still
@@ -1500,7 +1505,7 @@ class _MeterScreenState extends ConsumerState<MeterScreen> with WidgetsBindingOb
                   onPressed: _ending || _opening ? null : () => _start(),
                   icon: const Icon(Icons.play_arrow),
                   label: Text(
-                    _opening ? 'READING ODOMETER…' : (_m.hasHire ? 'RESUME' : 'START'),
+                    _opening ? context.t.meterReadingOdometer : (_m.hasHire ? context.t.meterResume : context.t.meterStart),
                     style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
                   ),
                 ),
@@ -1513,7 +1518,7 @@ class _MeterScreenState extends ConsumerState<MeterScreen> with WidgetsBindingOb
               style: OutlinedButton.styleFrom(foregroundColor: Colors.redAccent),
               onPressed: _ending ? null : _end,
               icon: const Icon(Icons.stop),
-              label: const Text('END', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
+              label: Text(context.t.meterEnd, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
             ),
           ),
         ],
@@ -1524,8 +1529,8 @@ class _MeterScreenState extends ConsumerState<MeterScreen> with WidgetsBindingOb
   Widget _tripLog() {
     final s = summarizeMeterTrips(_trips);
     if (_trips.isEmpty) {
-      return const Center(
-        child: Text('No hires on this device yet.', style: TextStyle(color: _muted)),
+      return Center(
+        child: Text(context.t.meterNoHires, style: const TextStyle(color: _muted)),
       );
     }
     return ListView(
@@ -1534,7 +1539,7 @@ class _MeterScreenState extends ConsumerState<MeterScreen> with WidgetsBindingOb
         _Panel(
           children: [
             Text(
-              '${s.count} hire${s.count == 1 ? '' : 's'} · ${formatMeterDistance(s.distanceM)}',
+              '${s.count == 1 ? context.t.meterOneHire : context.t.meterHires('${s.count}')} · ${formatMeterDistance(s.distanceM)}',
               style: const TextStyle(color: _muted),
             ),
             Text(_money(s.total), style: _digits(28, _lcd)),
@@ -1549,9 +1554,9 @@ class _MeterScreenState extends ConsumerState<MeterScreen> with WidgetsBindingOb
                 [
                   formatMeterDistance(t.distanceM),
                   if (t.pickup != null && t.dropoff != null)
-                    '${t.pickup!.label} to ${t.dropoff!.label}'
+                    context.t.meterFromTo(t.pickup!.label, t.dropoff!.label)
                   else if (t.destination != null)
-                    'to ${t.destination}',
+                    context.t.meterToPlace(t.destination!),
                 ].join(' · '),
               ),
               trailing: Text('${t.currency} ${t.total.toStringAsFixed(2)}', style: _digits(16, _lcd)),
@@ -1562,7 +1567,7 @@ class _MeterScreenState extends ConsumerState<MeterScreen> with WidgetsBindingOb
         BusyButton.text(
           onPressed: _m.hasHire ? null : _clearLog,
           icon: const Icon(Icons.delete_outline),
-          child: const Text('Clear the trip log'),
+          child: Text(context.t.meterClearTripLog),
         ),
       ],
     );
@@ -1573,11 +1578,11 @@ class _MeterScreenState extends ConsumerState<MeterScreen> with WidgetsBindingOb
       context: _stageContext,
       useRootNavigator: false,
       builder: (c) => AlertDialog(
-        title: const Text('Clear the trip log?'),
-        content: const Text('Every hire recorded on this device is removed. This cannot be undone.'),
+        title: Text(context.t.meterClearTripLogQuestion),
+        content: Text(context.t.meterClearTripLogBody),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
-          FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Clear')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(context.t.meterCancel)),
+          FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(context.t.meterClear)),
         ],
       ),
     );
@@ -1736,40 +1741,40 @@ class _DeclarationSheetState extends State<_DeclarationSheet> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text('Hire ended · fare ${widget.fareText}', style: Theme.of(context).textTheme.titleMedium),
+              Text(context.t.meterHireEnded(widget.fareText), style: Theme.of(context).textTheme.titleMedium),
               const SizedBox(height: 4),
-              const Text(
-                'Declare what the meter cannot measure. Each charge prints on the receipt on its own line.',
-                style: TextStyle(color: _muted, fontSize: 12),
+              Text(
+                context.t.meterDeclareIntro,
+                style: const TextStyle(color: _muted, fontSize: 12),
               ),
               const SizedBox(height: 14),
               _choices<int>(
-                'PASSENGERS',
+                context.t.meterPassengers,
                 [for (var i = minPax; i <= maxPax; i++) i],
                 _d.pax,
                 (v) => '$v',
                 (v) => setState(() => _d = _d.copyWith(pax: v)),
               ),
               _choices<int>(
-                'LUGGAGE',
+                context.t.meterLuggage,
                 [for (var i = minLuggage; i <= maxLuggage; i++) i],
                 _d.luggage,
-                (v) => v == 0 ? 'None' : '$v',
+                (v) => v == 0 ? context.t.meterNone : '$v',
                 (v) => setState(() => _d = _d.copyWith(luggage: v)),
               ),
               _choices<MeterAirport>(
-                'AIRPORT',
+                context.t.meterAirport,
                 MeterAirport.values,
                 _d.airport,
-                (a) => describeAirportLeg(a) ?? 'No airport',
+                (a) => describeAirportLeg(a) ?? context.t.meterNoAirport,
                 (v) => setState(() => _d = _d.copyWith(airport: v)),
               ),
-              const Text('TOLLS & OTHER CHARGES', style: TextStyle(color: _muted, fontSize: 12, letterSpacing: 1)),
+              Text(context.t.meterTollsCharges, style: const TextStyle(color: _muted, fontSize: 12, letterSpacing: 1)),
               const SizedBox(height: 6),
               Row(
                 children: [
                   IconButton.filledTonal(
-                    tooltip: 'Less',
+                    tooltip: context.t.meterLess,
                     // 44 square: a finger-sized target.
                     style: IconButton.styleFrom(minimumSize: const Size(44, 44)),
                     onPressed: () => _stepCharges(-1),
@@ -1794,7 +1799,7 @@ class _DeclarationSheetState extends State<_DeclarationSheet> {
                   ),
                   const SizedBox(width: 8),
                   IconButton.filledTonal(
-                    tooltip: 'More',
+                    tooltip: context.t.meterMore,
                     style: IconButton.styleFrom(minimumSize: const Size(44, 44)),
                     onPressed: () => _stepCharges(1),
                     icon: const Icon(Icons.add),
@@ -1809,10 +1814,10 @@ class _DeclarationSheetState extends State<_DeclarationSheet> {
                 ),
               FilledButton(
                 onPressed: resolved == null ? null : () => Navigator.pop(context, resolved),
-                child: const Text('CONFIRM & RECORD'),
+                child: Text(context.t.meterConfirmRecord),
               ),
               const SizedBox(height: 8),
-              OutlinedButton(onPressed: () => Navigator.pop(context), child: const Text('RESUME HIRE')),
+              OutlinedButton(onPressed: () => Navigator.pop(context), child: Text(context.t.meterResumeHire)),
             ],
           ),
         ),
@@ -1863,9 +1868,9 @@ class _ReceiptDialogState extends ConsumerState<_ReceiptDialog> {
     }
     if (!mounted) return;
     if (done) {
-      _printed('Receipt sent to the print service.');
+      _printed(context.t.meterReceiptSentToService);
     } else {
-      _say('Not printed. Check a printer is set up in this phone\'s print settings.');
+      _say(context.t.meterNotPrinted);
     }
   }
 
@@ -1884,19 +1889,16 @@ class _ReceiptDialogState extends ConsumerState<_ReceiptDialog> {
         context: context,
         useRootNavigator: false,
         builder: (c) => AlertDialog(
-          title: const Text('No printer set up'),
-          content: const Text(
-            'Add a Bluetooth or Wi-Fi receipt printer to print receipts, or use the phone\'s print '
-            'service. This receipt stays in the trip log either way.',
-          ),
+          title: Text(context.t.meterNoPrinterSetUp),
+          content: Text(context.t.meterNoPrinterBody),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(c), child: const Text('Not now')),
+            TextButton(onPressed: () => Navigator.pop(c), child: Text(context.t.meterNotNow)),
             TextButton(
               key: const ValueKey('receipt-system-print'),
               onPressed: () => Navigator.pop(c, 'system'),
-              child: const Text('Use system print'),
+              child: Text(context.t.meterUseSystemPrint),
             ),
-            FilledButton(onPressed: () => Navigator.pop(c, 'setup'), child: const Text('Set up printer')),
+            FilledButton(onPressed: () => Navigator.pop(c, 'setup'), child: Text(context.t.meterSetUpPrinter)),
           ],
         ),
       );
@@ -1913,19 +1915,19 @@ class _ReceiptDialogState extends ConsumerState<_ReceiptDialog> {
         .send(printer, buildMeterReceiptEscpos(trip, paper: printer.paper, subtitle: licence));
     if (!mounted) return;
     setState(() => _printing = false);
-    if (error == null) return _printed('Receipt sent to ${printer.name}.');
+    if (error == null) return _printed(context.t.meterReceiptSentTo(printer.name));
     final fallback = await showAppDialog<bool>(id: 'meter.print-2',
       context: context,
       useRootNavigator: false,
       builder: (c) => AlertDialog(
-        title: const Text('Printer not reachable'),
+        title: Text(context.t.meterPrinterNotReachable),
         content: Text(error),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(context.t.meterCancel)),
           FilledButton(
             key: const ValueKey('receipt-system-print'),
             onPressed: () => Navigator.pop(c, true),
-            child: const Text('Use system print'),
+            child: Text(context.t.meterUseSystemPrint),
           ),
         ],
       ),
@@ -1935,15 +1937,15 @@ class _ReceiptDialogState extends ConsumerState<_ReceiptDialog> {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-    title: const Text('Receipt'),
+    title: Text(context.t.meterReceipt),
     content: SizedBox(
       width: 360,
       child: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (trip.plate != null) Text('Vehicle ${trip.plate}'),
-            if (trip.driver != null) Text('Driver ${trip.driver}'),
+            if (trip.plate != null) Text(context.t.meterReceiptVehicle(trip.plate!)),
+            if (trip.driver != null) Text(context.t.meterReceiptDriver(trip.driver!)),
             const Divider(),
             for (final l in meterReceiptLines(trip))
               Padding(
@@ -1976,22 +1978,22 @@ class _ReceiptDialogState extends ConsumerState<_ReceiptDialog> {
           unawaited(showAppNotice(
             id: 'notice.meter',
             context: context,
-            message: 'Receipt copied',
+            message: context.t.meterReceiptCopied,
             kind: NoticeKind.success,
           ));
         },
         icon: const Icon(Icons.copy),
-        label: const Text('Copy'),
+        label: Text(context.t.meterCopy),
       ),
       BusyButton.text(
         onPressed: _printing ? null : _print,
         icon: const Icon(Icons.print_outlined),
-        child: const Text('Print'),
+        child: Text(context.t.meterPrint),
       ),
       FilledButton(
         key: const ValueKey('receipt-done'),
         onPressed: () => Navigator.pop(context),
-        child: const Text('Done'),
+        child: Text(context.t.meterDone),
       ),
     ],
   );

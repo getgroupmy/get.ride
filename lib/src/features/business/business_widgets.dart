@@ -2,6 +2,7 @@
 // rider app and the admin: a value with − and + buttons, a figure on the
 // overview and a status pill.
 import 'package:material_ui/material_ui.dart';
+import '../../l10n/l10n.dart';
 
 /// A labelled value with − and + buttons. A null callback: that way is at
 /// its limit, or the page is read-only.
@@ -32,12 +33,12 @@ class BusinessStepper extends StatelessWidget {
       if (hint != null) Text(hint!, style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant)),
     ]);
     final buttons = Row(mainAxisSize: MainAxisSize.min, children: [
-      IconButton.outlined(tooltip: 'Lower $label', icon: const Icon(Icons.remove), onPressed: onDown),
+      IconButton.outlined(tooltip: context.t.bizLower(label), icon: const Icon(Icons.remove), onPressed: onDown),
       ConstrainedBox(
         constraints: const BoxConstraints(minWidth: 84),
         child: Text(value, key: valueKey, textAlign: TextAlign.center, style: t.textTheme.titleMedium),
       ),
-      IconButton.outlined(tooltip: 'Raise $label', icon: const Icon(Icons.add), onPressed: onUp),
+      IconButton.outlined(tooltip: context.t.bizRaise(label), icon: const Icon(Icons.add), onPressed: onUp),
     ]);
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
@@ -90,11 +91,11 @@ class BusinessStatusPill extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = Theme.of(context).colorScheme;
     final (label, bg, fg) = switch (status) {
-      'active' => ('Active', s.primaryContainer, s.onPrimaryContainer),
-      'pending' => ('Waiting for approval', s.tertiaryContainer, s.onTertiaryContainer),
-      'suspended' => ('Suspended', s.errorContainer, s.onErrorContainer),
-      'rejected' => ('Not approved', s.errorContainer, s.onErrorContainer),
-      'invited' => ('Invited', s.secondaryContainer, s.onSecondaryContainer),
+      'active' => (context.t.bizActive, s.primaryContainer, s.onPrimaryContainer),
+      'pending' => (context.t.bizWaitingApproval, s.tertiaryContainer, s.onTertiaryContainer),
+      'suspended' => (context.t.bizSuspended, s.errorContainer, s.onErrorContainer),
+      'rejected' => (context.t.bizNotApproved, s.errorContainer, s.onErrorContainer),
+      'invited' => (context.t.bizInvited, s.secondaryContainer, s.onSecondaryContainer),
       _ => (status, s.surfaceContainerHighest, s.onSurface),
     };
     return Container(

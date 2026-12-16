@@ -15,6 +15,7 @@ import '../../widgets/common.dart' show mutedTextColor;
 import '../../widgets/loading_skeleton.dart';
 import '../../widgets/side_menu_host.dart';
 import '../../widgets/search_select.dart';
+import '../../l10n/l10n.dart';
 
 /// Book TEKSI EV (Expo `app/teksi-ev.tsx`): the customer's nine-step car
 /// order, from choosing a model to accepting the handover. The order is
@@ -106,7 +107,7 @@ class _EvOrderScreenState extends ConsumerState<EvOrderScreen> {
       if (mounted) {
         setState(() {
           _loading = false;
-          _loadError = 'Could not load your order. Check your connection and try again.';
+          _loadError = context.t.evCouldNotLoadOrder;
         });
       }
     }
@@ -153,7 +154,7 @@ class _EvOrderScreenState extends ConsumerState<EvOrderScreen> {
       if (done != null) _say(done);
       return true;
     } catch (e) {
-      _say('Could not save: $e');
+      _say(context.t.evCouldNotSave('$e'));
       return false;
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -220,16 +221,16 @@ class _EvOrderScreenState extends ConsumerState<EvOrderScreen> {
     return Scaffold(
       appBar: AppBar(
         leading: sideMenuLeading(context),
-        title: const Text('Book TEKSI EV'),
+        title: Text(context.t.evBookTitle),
         actions: [
           if (_orderId != null)
-            BusyIconButton(tooltip: 'Refresh', icon: const Icon(Icons.refresh), onPressed: _busy ? null : _reload),
+            BusyIconButton(tooltip: context.t.evRefresh, icon: const Icon(Icons.refresh), onPressed: _busy ? null : _reload),
         ],
       ),
       body: _loading || catalog.isLoading
           ? const LoadingSkeletonPage()
           : _loadError != null || catalog.hasError
-              ? Center(child: Padding(padding: const EdgeInsets.all(24), child: Text(_loadError ?? 'Could not load the TEKSI EV catalogue.')))
+              ? Center(child: Padding(padding: const EdgeInsets.all(24), child: Text(_loadError ?? context.t.evCouldNotLoadCatalogue)))
               : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                   _progress(),
                   Expanded(
@@ -252,7 +253,7 @@ class _EvOrderScreenState extends ConsumerState<EvOrderScreen> {
   Widget _progress() => Padding(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('Step ${_step + 1} of ${evStepKeys.length}', style: Theme.of(context).textTheme.labelMedium),
+          Text(context.t.evStepOf('${_step + 1}', '${evStepKeys.length}'), style: Theme.of(context).textTheme.labelMedium),
           const SizedBox(height: 6),
           LinearProgressIndicator(value: (_step + 1) / evStepKeys.length),
         ]),
@@ -268,7 +269,7 @@ class _EvOrderScreenState extends ConsumerState<EvOrderScreen> {
       child: Padding(
         padding: const EdgeInsets.all(12),
         child: Row(children: [
-          OutlinedButton(onPressed: _step == 0 || _busy ? null : () => setState(() => _step--), child: const Text('Back')),
+          OutlinedButton(onPressed: _step == 0 || _busy ? null : () => setState(() => _step--), child: Text(context.t.evBack)),
           const SizedBox(width: 12),
           const Spacer(),
           if (!last)
@@ -280,7 +281,7 @@ class _EvOrderScreenState extends ConsumerState<EvOrderScreen> {
                 onPressed: _busy || !_canProceed(c) ? null : () => setState(() => _step++),
                 // On the specification, the running total rides along.
                 child: Text(
-                  total == null ? 'Continue' : 'Continue · $total',
+                  total == null ? context.t.evContinue : context.t.evContinueTotal(total),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -320,8 +321,7 @@ class _EvOrderScreenState extends ConsumerState<EvOrderScreen> {
           trailing: Text(evMoney(toNumOrNull(v['total']) ?? 0)),
         ),
       ),
-      const Text('Your order has been placed, so its build can no longer be changed here. '
-          'Contact TEKSI if you need to change it.'),
+      Text(context.t.evOrderPlacedFixed),
     ];
   }
 
@@ -333,26 +333,26 @@ class _EvOrderScreenState extends ConsumerState<EvOrderScreen> {
     final units = _units(c);
     return [
       SegmentedButton<bool>(
-        segments: const [
-          ButtonSegment(value: false, label: Text('Custom build')),
-          ButtonSegment(value: true, label: Text('In stock')),
+        segments: [
+          ButtonSegment(value: false, label: Text(context.t.evCustomBuild)),
+          ButtonSegment(value: true, label: Text(context.t.evInStock)),
         ],
         selected: {_inventoryMode},
         onSelectionChanged: (s) => setState(() => _inventoryMode = s.first),
       ),
       const SizedBox(height: 12),
       if (_inventoryMode) ...[
-        const Text('Ready units, assigned with a VIN, for faster delivery.'),
-        if (units.isEmpty) const _Empty('No units in stock right now. Try a custom build.'),
+        Text(context.t.evReadyUnits),
+        if (units.isEmpty) _Empty(context.t.evNoUnits),
         for (final u in units)
           _choice(
             selected: u.id == _unitId,
             image: u.vehicle?.imageUri,
             title: u.name,
             subtitle: (u.vehicle?.price ?? 0) > 0
-                ? 'From ${evMoney(u.vehicle!.price)}${u.vehicle!.tax > 0 ? ' + ${evMoney(u.vehicle!.tax)} tax' : ''}'
-                : 'VIN ${u.vin.isEmpty ? '—' : u.vin}',
-            badge: 'In stock',
+                ? u.vehicle!.tax > 0 ? context.t.evFromPlusTax(evMoney(u.vehicle!.price), evMoney(u.vehicle!.tax)) : context.t.evFrom(evMoney(u.vehicle!.price))
+                : context.t.evVin(u.vin.isEmpty ? '—' : u.vin),
+            badge: context.t.evInStock,
             onTap: () => setState(() {
               _unitId = u.id;
               _wheel = u.factoryWheels;
@@ -360,15 +360,15 @@ class _EvOrderScreenState extends ConsumerState<EvOrderScreen> {
             }),
           ),
       ] else ...[
-        if (vehicles.isEmpty) const _Empty('No models are available yet.'),
+        if (vehicles.isEmpty) _Empty(context.t.evNoModels),
         for (final v in vehicles)
           _choice(
             selected: v.id == _vehicleId,
             image: v.imageUri,
             title: v.name,
             subtitle: v.price > 0
-                ? 'From ${evMoney(v.price)}${v.tax > 0 ? ' · tax ${evMoney(v.tax)}' : ''}'
-                : 'Configure your build',
+                ? v.tax > 0 ? context.t.evFromTax(evMoney(v.price), evMoney(v.tax)) : context.t.evFrom(evMoney(v.price))
+                : context.t.evConfigureBuild,
             onTap: () => setState(() {
               if (_vehicleId != v.id) {
                 _exterior = v.exteriorColours.firstOrNull?.name;
@@ -436,18 +436,18 @@ class _EvOrderScreenState extends ConsumerState<EvOrderScreen> {
         ),
       if (unit != null) ...[
         _Facts({
-          'Exterior': unit.exteriorColour,
-          'Interior': unit.interiorColour,
-          'VIN': unit.vin,
-          if (unit.includedFeatures.isNotEmpty) 'Features': unit.includedFeatures.map((f) => f.name).join(', '),
-          if (unit.includedAccessories.isNotEmpty) 'Accessories': unit.includedAccessories.map((a) => a.name).join(', '),
+          context.t.evExterior: unit.exteriorColour,
+          context.t.evInterior: unit.interiorColour,
+          context.t.evVinLabel: unit.vin,
+          if (unit.includedFeatures.isNotEmpty) context.t.evFeatures: unit.includedFeatures.map((f) => f.name).join(', '),
+          if (unit.includedAccessories.isNotEmpty) context.t.evAccessories: unit.includedAccessories.map((a) => a.name).join(', '),
         }),
         const SizedBox(height: 8),
-        _section('Wheels'),
+        _section(context.t.evWheels),
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
-          title: Text('Factory fitted: ${unit.factoryWheels}'),
-          subtitle: const Text('Change the wheels (they will be re-fitted before delivery)'),
+          title: Text(context.t.evFactoryFitted(unit.factoryWheels)),
+          subtitle: Text(context.t.evChangeWheels),
           value: _wheelsUnlocked,
           onChanged: (v) => setState(() {
             _wheelsUnlocked = v;
@@ -456,15 +456,15 @@ class _EvOrderScreenState extends ConsumerState<EvOrderScreen> {
         ),
         if (_wheelsUnlocked) _chips({unit.factoryWheels, ...evWheelOptions}.toList(), _wheel, (w) => setState(() => _wheel = w)),
       ] else if (vehicle != null) ...[
-        _section('Exterior colour'),
+        _section(context.t.evExteriorColour),
         _colourChips(vehicle.exteriorColours, _exterior, (n) => setState(() => _exterior = n)),
-        _section('Interior colour'),
+        _section(context.t.evInteriorColour),
         _colourChips(vehicle.interiorColours, _interior, (n) => setState(() => _interior = n)),
-        _section('Wheels'),
+        _section(context.t.evWheels),
         _chips(evWheelOptions, _wheel, (w) => setState(() => _wheel = w)),
         if (vehicle.accessories.isNotEmpty) ...[
-          _section('Accessories'),
-          ListSearchFilter(count: vehicle.accessories.length, hint: 'Search accessories', builder: (context, q) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+          _section(context.t.evAccessories),
+          ListSearchFilter(count: vehicle.accessories.length, hint: context.t.evSearchAccessories, builder: (context, q) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
   for (final a in vehicle.accessories)
     if (q.isEmpty || searchSelectMatches(a.name, q) || _accessoryIds.contains(a.id))
       CheckboxListTile(
@@ -479,10 +479,10 @@ class _EvOrderScreenState extends ConsumerState<EvOrderScreen> {
       ],
       const SizedBox(height: 12),
       _Facts(key: const ValueKey('ev-price-summary'), {
-        'Base price': evMoney(price.base),
-        'Tax': evMoney(price.tax),
-        'Options': evMoney(price.extras),
-        'Estimated total': evMoney(price.total),
+        context.t.evBasePrice: evMoney(price.base),
+        context.t.evTax: evMoney(price.tax),
+        context.t.evOptions: evMoney(price.extras),
+        context.t.evEstimatedTotal: evMoney(price.total),
       }),
     ];
   }
@@ -536,9 +536,6 @@ class _EvOrderScreenState extends ConsumerState<EvOrderScreen> {
 
   // ---- 3. Order fee -----------------------------------------------------------
 
-  /// Under the order fee, above Place order.
-  static const evPlaceOrderNote = 'Place the order to continue; the next steps are delivery details.';
-
   List<Widget> _depositStep(EvCatalog c) {
     final v = _order;
     if (v != null) {
@@ -547,13 +544,13 @@ class _EvOrderScreenState extends ConsumerState<EvOrderScreen> {
         Card(
           child: ListTile(
             leading: Icon(fee?.received == true ? Icons.check_circle : Icons.schedule),
-            title: Text('Order fee ${evMoney(fee?.amount ?? 0, fee?.currency ?? 'RM')}'),
+            title: Text(context.t.evOrderFeeAmount(evMoney(fee?.amount ?? 0, fee?.currency ?? 'RM'))),
             subtitle: Text(fee?.received == true
-                ? 'Received by TEKSI. Thank you.'
-                : 'Due. TEKSI will contact you to collect it; your order goes ahead meanwhile.'),
+                ? context.t.evReceivedThanks
+                : context.t.evFeeDue),
           ),
         ),
-        Text('Order placed · ${evOrderStatusLabel(v['status'])}'),
+        Text(context.t.evOrderPlacedStatus(evOrderStatusLabel(v['status']))),
       ];
     }
     final fee = _fee(c);
@@ -563,24 +560,23 @@ class _EvOrderScreenState extends ConsumerState<EvOrderScreen> {
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('Order fee', style: Theme.of(context).textTheme.labelLarge),
+            Text(context.t.evOrderFee, style: Theme.of(context).textTheme.labelLarge),
             Text(evMoney(fee.amount, fee.currency), style: Theme.of(context).textTheme.headlineMedium),
             const SizedBox(height: 8),
-            const Text('Non-refundable. It secures your vehicle and counts towards its price.'),
+            Text(context.t.evNonRefundable),
           ]),
         ),
       ),
       const SizedBox(height: 8),
-      const _Note(
-        'Nothing is charged in the app. Placing the order records the fee as due, and TEKSI will contact you '
-        'with how to pay it (bank transfer or at the showroom). You can carry on with the next steps meanwhile.',
+      _Note(
+        context.t.evNothingCharged,
       ),
       const SizedBox(height: 8),
-      _Facts({'Vehicle total': evMoney(total), 'Order fee': evMoney(fee.amount, fee.currency)}),
+      _Facts({context.t.evVehicleTotal: evMoney(total), context.t.evOrderFee: evMoney(fee.amount, fee.currency)}),
       const SizedBox(height: 16),
       // Placing the order comes before the last steps: say so.
       Text(
-        evPlaceOrderNote,
+        context.t.evPlaceOrderNote,
         key: const ValueKey('ev-place-order-note'),
         style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: mutedTextColor(Theme.of(context))),
       ),
@@ -588,7 +584,7 @@ class _EvOrderScreenState extends ConsumerState<EvOrderScreen> {
       BusyButton.filled(
         onPressed: _busy ? null : () => _placeOrder(c),
         icon: const Icon(Icons.check),
-        child: const Text('Place order'),
+        child: Text(context.t.evPlaceOrder),
       ),
     ];
   }
@@ -616,9 +612,9 @@ class _EvOrderScreenState extends ConsumerState<EvOrderScreen> {
         _order = values;
         _step++;
       });
-      _say('Order placed. The order fee is recorded as due.');
+      _say(context.t.evOrderPlacedDue);
     } catch (e) {
-      _say('Could not place the order: $e');
+      _say(context.t.evCouldNotPlace('$e'));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -638,31 +634,31 @@ class _EvOrderScreenState extends ConsumerState<EvOrderScreen> {
           ),
         );
     return [
-      const Text('Who will the vehicle be registered to?'),
+      Text(context.t.evRegisteredTo),
       const SizedBox(height: 8),
       SegmentedButton<String>(
-        segments: const [
-          ButtonSegment(value: 'self', label: Text('Myself')),
-          ButtonSegment(value: 'other', label: Text('Someone else')),
-          ButtonSegment(value: 'company', label: Text('Company')),
+        segments: [
+          ButtonSegment(value: 'self', label: Text(context.t.evMyself)),
+          ButtonSegment(value: 'other', label: Text(context.t.evSomeoneElse)),
+          ButtonSegment(value: 'company', label: Text(context.t.evCompany)),
         ],
         selected: {_ownerType},
         onSelectionChanged: (s) => setState(() => _ownerType = s.first),
       ),
       const SizedBox(height: 12),
       if (_ownerType == 'company') ...[
-        field('companyName', 'Company name'),
-        field('companyRegNo', 'Registration number'),
-        field('companyAddress', 'Company address', lines: 2),
-        _section("Director's or authorised person's ID"),
+        field('companyName', context.t.evCompanyName),
+        field('companyRegNo', context.t.evRegistrationNumber),
+        field('companyAddress', context.t.evCompanyAddress, lines: 2),
+        _section(context.t.evDirectorId),
       ],
-      if (_ownerType == 'other') field('relationship', 'Relationship to you'),
+      if (_ownerType == 'other') field('relationship', context.t.evRelationship),
       Row(children: [
         Expanded(
           child: SegmentedButton<String>(
-            segments: const [
-              ButtonSegment(value: 'national', label: Text('National ID')),
-              ButtonSegment(value: 'passport', label: Text('Passport')),
+            segments: [
+              ButtonSegment(value: 'national', label: Text(context.t.evNationalId)),
+              ButtonSegment(value: 'passport', label: Text(context.t.evPassport)),
             ],
             selected: {_idType},
             onSelectionChanged: (s) => setState(() => _idType = s.first),
@@ -673,21 +669,21 @@ class _EvOrderScreenState extends ConsumerState<EvOrderScreen> {
       SearchableDropdownFormField<String>(
         isExpanded: true,
         initialValue: evIdCountries.contains(_idCountry) ? _idCountry : 'Other',
-        decoration: const InputDecoration(labelText: 'Country of issue', border: OutlineInputBorder()),
+        decoration: InputDecoration(labelText: context.t.evCountryOfIssue, border: OutlineInputBorder()),
         items: [for (final c in evIdCountries) DropdownMenuItem(value: c, child: Text(c))],
         onChanged: (c) => setState(() => _idCountry = c ?? _idCountry),
       ),
       const SizedBox(height: 8),
-      field('fullName', 'Full name (as on the ID)'),
-      field('idNumber', _idType == 'passport' ? 'Passport number' : 'ID number'),
-      field('address', 'Address', lines: 2),
+      field('fullName', context.t.evFullName),
+      field('idNumber', _idType == 'passport' ? context.t.evPassportNumber : context.t.evIdNumber),
+      field('address', context.t.evAddress, lines: 2),
       _idPhoto(v),
       const SizedBox(height: 12),
       BusyButton.filled(
         onPressed: _busy ? null : _confirmOwnership,
-        child: Text(confirmed ? 'Update owner details' : 'Confirm owner details'),
+        child: Text(confirmed ? context.t.evUpdateOwner : context.t.evConfirmOwner),
       ),
-      if (confirmed) const Padding(padding: EdgeInsets.only(top: 8), child: Text('Owner details saved.')),
+      if (confirmed) Padding(padding: EdgeInsets.only(top: 8), child: Text(context.t.evOwnerSaved)),
     ];
   }
 
@@ -698,23 +694,24 @@ class _EvOrderScreenState extends ConsumerState<EvOrderScreen> {
         leading: url.isEmpty
             ? const Icon(Icons.badge_outlined)
             : ClipRRect(borderRadius: BorderRadius.circular(6), child: StoredImage(url, width: 56, height: 40)),
-        title: Text(url.isEmpty ? 'Photo of the ID (optional)' : 'ID photo added'),
-        subtitle: const Text('Helps TEKSI check the details. Only you and TEKSI can see your order.'),
-        trailing: BusyButton.text(onPressed: _busy ? null : _pickIdPhoto, child: Text(url.isEmpty ? 'Add' : 'Replace')),
+        title: Text(url.isEmpty ? context.t.evIdPhotoOptional : context.t.evIdPhotoAdded),
+        subtitle: Text(context.t.evIdPhotoHelp),
+        trailing: BusyButton.text(onPressed: _busy ? null : _pickIdPhoto, child: Text(url.isEmpty ? context.t.evAdd : context.t.evReplace)),
       ),
     );
   }
 
   Future<void> _pickIdPhoto() async {
+    final l = context.t;
     final picked = await pickImage(context);
     final id = _orderId;
     if (picked == null || id == null) return;
     setState(() => _busy = true);
     try {
       final url = await _repo.uploadIdImage(id, picked.bytes, picked.ext == 'png' ? 'png' : 'jpg');
-      await _save({'ownerIdImage': url, 'ownerPhoto': url}, done: 'ID photo added.');
+      await _save({'ownerIdImage': url, 'ownerPhoto': url}, done: l.evIdPhotoAddedDone);
     } catch (e) {
-      _say('Could not upload the photo: $e');
+      _say(l.evCouldNotUpload('$e'));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -734,13 +731,13 @@ class _EvOrderScreenState extends ConsumerState<EvOrderScreen> {
     final v = _order!;
     final choice = '${v['plateTransfer'] ?? ''}';
     return [
-      const Text('Are you transferring a number plate you already own to this vehicle?'),
+      Text(context.t.evPlateQuestion),
       const SizedBox(height: 8),
       SegmentedButton<String>(
         emptySelectionAllowed: true,
-        segments: const [
-          ButtonSegment(value: 'yes', label: Text('Yes, transfer')),
-          ButtonSegment(value: 'no', label: Text('No, issue new')),
+        segments: [
+          ButtonSegment(value: 'yes', label: Text(context.t.evYesTransfer)),
+          ButtonSegment(value: 'no', label: Text(context.t.evNoIssueNew)),
         ],
         selected: {if (choice.isNotEmpty) choice},
         onSelectionChanged: (s) {
@@ -750,12 +747,12 @@ class _EvOrderScreenState extends ConsumerState<EvOrderScreen> {
       ),
       const SizedBox(height: 12),
       if (choice == 'yes') ...[
-        const _Note('The plate must be registered to the vehicle\'s new owner. JPJ completes the transfer.'),
+        _Note(context.t.evPlateNote),
         const SizedBox(height: 8),
         TextField(
           controller: _plate,
           textCapitalization: TextCapitalization.characters,
-          decoration: const InputDecoration(labelText: 'Plate number', hintText: 'WXY 1234', border: OutlineInputBorder()),
+          decoration: InputDecoration(labelText: context.t.evPlateNumber, hintText: 'WXY 1234', border: OutlineInputBorder()),
         ),
         const SizedBox(height: 8),
         BusyButton.filled(
@@ -763,15 +760,15 @@ class _EvOrderScreenState extends ConsumerState<EvOrderScreen> {
               ? null
               : () {
                   if (_plate.text.trim().isEmpty) {
-                    _say('Enter the plate number.');
+                    _say(context.t.evEnterPlate);
                     return null;
                   }
-                  return _save({'plateNumber': _plate.text.trim().toUpperCase()}, done: 'Plate number saved.');
+                  return _save({'plateNumber': _plate.text.trim().toUpperCase()}, done: context.t.evPlateSaved);
                 },
-          child: const Text('Save plate number'),
+          child: Text(context.t.evSavePlate),
         ),
       ],
-      if (choice == 'no') const Text('JPJ will issue a new plate number on delivery.'),
+      if (choice == 'no') Text(context.t.evJpjNewPlate),
     ];
   }
 
@@ -786,19 +783,19 @@ class _EvOrderScreenState extends ConsumerState<EvOrderScreen> {
     final fee = toNumOrNull(v['depositAmount']) ?? 0;
     final balance = outstandingBalance(total, fee);
     return [
-      _Facts({'Vehicle total': evMoney(total), 'Order fee': evMoney(fee, '${v['depositCurrency'] ?? 'RM'}')}),
+      _Facts({context.t.evVehicleTotal: evMoney(total), context.t.evOrderFee: evMoney(fee, '${v['depositCurrency'] ?? 'RM'}')}),
       const SizedBox(height: 12),
-      if (types.isEmpty) const _Empty('No financing options are available yet. TEKSI will contact you.'),
+      if (types.isEmpty) _Empty(context.t.evNoFinancing),
       if (types.isNotEmpty) ...[
-        _section('How will you pay?'),
+        _section(context.t.evHowPay),
         _chips([for (final t in types) evFinanceTypeLabels[t]!], evFinanceTypeLabels[type] ?? '', (label) {
           final t = evFinanceTypeLabels.entries.firstWhere((e) => e.value == label).key;
           if (t != type) _save(financeTypePatch(t));
         }),
       ],
       if (type != null) ...[
-        _section('Plan'),
-        if (plans.isEmpty) const _Empty('No plans of this kind are available.'),
+        _section(context.t.evPlan),
+        if (plans.isEmpty) _Empty(context.t.evNoPlans),
         RadioGroup<String>(
           groupValue: '${v['financeChoice'] ?? ''}',
           onChanged: (id) {
@@ -810,7 +807,7 @@ class _EvOrderScreenState extends ConsumerState<EvOrderScreen> {
               RadioListTile<String>(
                 contentPadding: EdgeInsets.zero,
                 value: p.id,
-                title: Text('${p.values['name'] ?? 'Plan'}'),
+                title: Text('${p.values['name'] ?? context.t.evPlan}'),
                 subtitle: Text([
                   if ('${p.values['details'] ?? ''}'.isNotEmpty) '${p.values['details']}',
                   describeFinancePlan(p.values),
@@ -823,27 +820,27 @@ class _EvOrderScreenState extends ConsumerState<EvOrderScreen> {
         const SizedBox(height: 8),
         Card(
           child: ListTile(
-            title: Text('Balance to pay: ${evMoney(balance)}'),
+            title: Text(context.t.evBalanceToPay(evMoney(balance))),
             subtitle: Text(evFlag(v['cashBalancePaid'])
-                ? 'Received by TEKSI.'
+                ? context.t.evReceived
                 : evFlag(v['cashBalanceConfirmed'])
-                    ? 'Recorded as due. TEKSI will contact you with how to pay it.'
-                    : 'The vehicle total less the order fee, paid to TEKSI before delivery.'),
+                    ? context.t.evRecordedDueContact
+                    : context.t.evBalanceHelp),
             trailing: evFlag(v['cashBalanceConfirmed']) || evFlag(v['cashBalancePaid'])
                 ? const Icon(Icons.check_circle)
                 : BusyButton.filled(
                     style: FilledButton.styleFrom(minimumSize: const Size(0, 40)),
                     onPressed: _busy ? null : () => _save({'cashBalanceConfirmed': true, 'balanceDueAmount': balance}),
-                    child: const Text('Confirm'),
+                    child: Text(context.t.evConfirm),
                   ),
           ),
         ),
       ],
       if (type == 'leasing' && '${v['financeChoice'] ?? ''}'.isNotEmpty) ..._leasingAddon(v),
       if (type == 'hp' || type == 'rental')
-        const Padding(
+        Padding(
           padding: EdgeInsets.only(top: 8),
-          child: _Note('Your delivery advisor will arrange the paperwork for this plan with you.'),
+          child: _Note(context.t.evAdvisorPaperwork),
         ),
     ];
   }
@@ -852,12 +849,12 @@ class _EvOrderScreenState extends ConsumerState<EvOrderScreen> {
     final required = '${v['leasingAddonRequired'] ?? ''}';
     final settled = evFlag(v['leasingAddonConfirmed']) || evFlag(v['leasingAddonPaid']);
     return [
-      _section('Does your lease need an add-on payment?'),
+      _section(context.t.evAddonQuestion),
       SegmentedButton<String>(
         emptySelectionAllowed: true,
-        segments: const [
-          ButtonSegment(value: 'no', label: Text('No add-on')),
-          ButtonSegment(value: 'yes', label: Text('Yes, add-on')),
+        segments: [
+          ButtonSegment(value: 'no', label: Text(context.t.evNoAddon)),
+          ButtonSegment(value: 'yes', label: Text(context.t.evYesAddon)),
         ],
         selected: {if (required.isNotEmpty) required},
         onSelectionChanged: (s) {
@@ -870,8 +867,8 @@ class _EvOrderScreenState extends ConsumerState<EvOrderScreen> {
         if (settled)
           ListTile(
             leading: const Icon(Icons.check_circle),
-            title: Text('Add-on ${evMoney(toNumOrNull(v['leasingAddonAmount']) ?? 0)}'),
-            subtitle: Text(evFlag(v['leasingAddonPaid']) ? 'Received by TEKSI.' : 'Recorded as due.'),
+            title: Text(context.t.evAddonAmountLine(evMoney(toNumOrNull(v['leasingAddonAmount']) ?? 0))),
+            subtitle: Text(evFlag(v['leasingAddonPaid']) ? context.t.evReceived : context.t.evRecordedDue),
           )
         else
           Row(children: [
@@ -879,7 +876,7 @@ class _EvOrderScreenState extends ConsumerState<EvOrderScreen> {
               child: TextField(
                 controller: _addon,
                 keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                decoration: const InputDecoration(labelText: 'Add-on amount (RM)', border: OutlineInputBorder()),
+                decoration: InputDecoration(labelText: context.t.evAddonAmount, border: OutlineInputBorder()),
               ),
             ),
             const SizedBox(width: 8),
@@ -890,12 +887,12 @@ class _EvOrderScreenState extends ConsumerState<EvOrderScreen> {
                   : () {
                       final amount = double.tryParse(_addon.text.trim());
                       if (amount == null || amount <= 0) {
-                        _say('Enter the add-on amount.');
+                        _say(context.t.evEnterAddon);
                         return null;
                       }
                       return _save({'leasingAddonConfirmed': true, 'leasingAddonAmount': amount});
                     },
-              child: const Text('Confirm'),
+              child: Text(context.t.evConfirm),
             ),
           ]),
       ],
@@ -908,30 +905,30 @@ class _EvOrderScreenState extends ConsumerState<EvOrderScreen> {
     final v = _order!;
     if ('${v['advisorId'] ?? ''}'.isNotEmpty) {
       return [
-        const Text('Your delivery advisor will guide you through to handover.'),
+        Text(context.t.evAdvisorGuide),
         const SizedBox(height: 8),
         _Facts({
-          'Advisor': '${v['advisorName'] ?? ''}',
-          'Dealership': '${v['advisorDealership'] ?? ''}',
-          'DA number': '${v['advisorDaNumber'] ?? ''}',
-          'Phone': '${v['advisorContact'] ?? ''}',
-          'Email': '${v['advisorEmail'] ?? ''}',
-          'Location': [v['advisorCity'], v['advisorState'], v['advisorCountry']]
+          context.t.evAdvisor: '${v['advisorName'] ?? ''}',
+          context.t.evDealership: '${v['advisorDealership'] ?? ''}',
+          context.t.evDaNumber: '${v['advisorDaNumber'] ?? ''}',
+          context.t.evPhone: '${v['advisorContact'] ?? ''}',
+          context.t.evEmail: '${v['advisorEmail'] ?? ''}',
+          context.t.evLocation: [v['advisorCity'], v['advisorState'], v['advisorCountry']]
               .where((s) => '${s ?? ''}'.isNotEmpty)
               .join(', '),
         }),
       ];
     }
     return [
-      const _Note('Awaiting assignment. TEKSI will assign a delivery advisor to your order; check back here.'),
+      _Note(context.t.evAwaitingAdvisor),
       const SizedBox(height: 16),
-      _section('Already have a delivery advisor?'),
+      _section(context.t.evHaveAdvisor),
       Row(children: [
         Expanded(
           child: TextField(
             controller: _daCode,
             textCapitalization: TextCapitalization.characters,
-            decoration: const InputDecoration(labelText: 'Their DA code', hintText: 'DA-0001', border: OutlineInputBorder()),
+            decoration: InputDecoration(labelText: context.t.evTheirDaCode, hintText: 'DA-0001', border: OutlineInputBorder()),
           ),
         ),
         const SizedBox(width: 8),
@@ -942,13 +939,13 @@ class _EvOrderScreenState extends ConsumerState<EvOrderScreen> {
               : () {
                   final advisor = advisorByDaCode(c.advisors, _daCode.text);
                   if (advisor == null) {
-                    _say('No delivery advisor has that code.');
+                    _say(context.t.evNoAdvisorCode);
                     return null;
                   }
                   return _save(advisorAssignmentPatch(advisor.id, advisor.values, DateTime.now()),
-                      done: 'Linked to ${advisor.values['name'] ?? 'your advisor'}.');
+                      done: context.t.evLinkedTo('${advisor.values['name'] ?? context.t.evYourAdvisor}'));
                 },
-          child: const Text('Link'),
+          child: Text(context.t.evLink),
         ),
       ]),
     ];
@@ -960,10 +957,23 @@ class _EvOrderScreenState extends ConsumerState<EvOrderScreen> {
     final v = _order!;
     final chosen = '${v['deliveryDate'] ?? ''}';
     final ready = evOrderStatusAtLeast(v['status'], 'ready_for_delivery');
-    const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    final days = [context.t.evDayMon, context.t.evDayTue, context.t.evDayWed, context.t.evDayThu, context.t.evDayFri, context.t.evDaySat, context.t.evDaySun];
+    final months = [
+      context.t.evMonthJan,
+      context.t.evMonthFeb,
+      context.t.evMonthMar,
+      context.t.evMonthApr,
+      context.t.evMonthMay,
+      context.t.evMonthJun,
+      context.t.evMonthJul,
+      context.t.evMonthAug,
+      context.t.evMonthSep,
+      context.t.evMonthOct,
+      context.t.evMonthNov,
+      context.t.evMonthDec,
+    ];
     return [
-      _Note(ready ? 'Your vehicle is ready for delivery.' : 'Your vehicle is being prepared. Pick the day that suits you.'),
+      _Note(ready ? context.t.evReady : context.t.evBeingPrepared),
       const SizedBox(height: 12),
       Wrap(spacing: 8, runSpacing: 8, children: [
         for (final d in deliverySlots(DateTime.now()))
@@ -973,7 +983,7 @@ class _EvOrderScreenState extends ConsumerState<EvOrderScreen> {
             onSelected: _busy ? null : (_) => _save({'deliveryDate': isoDate(d)}),
           ),
       ]),
-      if (chosen.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 12), child: Text('Delivery booked for $chosen.')),
+      if (chosen.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 12), child: Text(context.t.evDeliveryBooked(chosen))),
     ];
   }
 
@@ -987,12 +997,12 @@ class _EvOrderScreenState extends ConsumerState<EvOrderScreen> {
     final due = evPaymentsDue(v).where((p) => !p.received).toList();
     return [
       _Note(accepted
-          ? 'Delivery accepted. Enjoy your TEKSI EV!'
+          ? context.t.evDeliveryAcceptedEnjoy
           : submitted
-              ? 'Your advisor has completed the handover checklist. Check it, then accept delivery.'
-              : 'Your advisor will complete this checklist at handover.'),
+              ? context.t.evChecklistDone
+              : context.t.evChecklistAtHandover),
       const SizedBox(height: 8),
-      if (items.isEmpty) const _Empty('No delivery checklist has been set up yet.'),
+      if (items.isEmpty) _Empty(context.t.evNoChecklist),
       for (final i in items)
         ListTile(
           contentPadding: EdgeInsets.zero,
@@ -1002,7 +1012,7 @@ class _EvOrderScreenState extends ConsumerState<EvOrderScreen> {
         ),
       if (due.isNotEmpty) ...[
         const SizedBox(height: 8),
-        _Note('Still to pay TEKSI: ${due.map((p) => '${p.label} ${evMoney(p.amount, p.currency)}').join(', ')}.'),
+        _Note(context.t.evStillToPay(due.map((p) => '${p.label} ${evMoney(p.amount, p.currency)}').join(', '))),
       ],
       const SizedBox(height: 12),
       BusyButton.filled(
@@ -1013,10 +1023,10 @@ class _EvOrderScreenState extends ConsumerState<EvOrderScreen> {
                   'checklistAccepted': true,
                   'checklistAcceptedAt': DateTime.now().toUtc().toIso8601String(),
                   'status': 'delivered',
-                }, done: 'Delivery accepted.');
+                }, done: context.t.evDeliveryAcceptedDone);
                 if (ok) await _repo.rememberActive(null);
               },
-        child: Text(accepted ? 'Delivery accepted' : 'Accept delivery'),
+        child: Text(accepted ? context.t.evDeliveryAccepted : context.t.evAcceptDelivery),
       ),
     ];
   }
