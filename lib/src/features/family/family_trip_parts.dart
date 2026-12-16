@@ -9,6 +9,7 @@ import '../../core/family.dart';
 import '../../core/format.dart' show formatMoney;
 import '../../data/family_repository.dart';
 import '../../data/rider_live_map_repository.dart' show riderLiveMapRepositoryProvider;
+import '../../l10n/l10n.dart';
 import '../../widgets/busy.dart';
 import '../../widgets/common.dart';
 import '../../widgets/net_image.dart';
@@ -31,7 +32,7 @@ class SharedWithFamilyChip extends StatelessWidget {
       child: ActionChip(
         key: const ValueKey('family-shared-chip'),
         avatar: Icon(Icons.family_restroom, size: 18, color: c.primary),
-        label: const Text('Shared with family'),
+        label: Text(context.t.familySharedWithFamily),
         labelStyle: TextStyle(color: c.primary, fontWeight: FontWeight.w600),
         backgroundColor: c.primaryContainer.withValues(alpha: 0.5),
         side: BorderSide(color: c.primary),
@@ -58,7 +59,7 @@ class WhoCanSeeCard extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.all(12),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('Who can see this ride', style: t.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600)),
+          Text(context.t.familyWhoCanSeeRide, style: t.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600)),
           const SizedBox(height: 6),
           for (final l in whoCanSeeLines(status))
             Padding(padding: const EdgeInsets.only(bottom: 4), child: Text(l, style: t.textTheme.bodyMedium)),
@@ -69,7 +70,7 @@ class WhoCanSeeCard extends StatelessWidget {
               child: BusyButton.text(
                 key: const ValueKey('family-stop-sharing'),
                 onPressed: onStop,
-                child: const Text('Stop sharing this trip'),
+                child: Text(context.t.familyStopSharing),
               ),
             ),
         ]),
@@ -124,7 +125,9 @@ class _FamilyTripStripState extends ConsumerState<FamilyTripStrip> {
           Padding(
             padding: const EdgeInsets.only(top: 6),
             child: Text(
-              'Paid with ${familyPayLabel(s.payer!)}${s.left == null ? '' : ' (${_m(s.left!)} left this month)'}',
+              s.left == null
+                  ? context.t.familyPaidWith(familyPayLabel(s.payer!))
+                  : context.t.familyPaidWithLeft(familyPayLabel(s.payer!), _m(s.left!)),
               key: const ValueKey('family-paid-line'),
               style: TextStyle(color: muted),
             ),
@@ -146,14 +149,14 @@ class FamilyChildCodeCard extends ConsumerWidget {
     if (c == null) return const SizedBox.shrink();
     final t = Theme.of(context);
     final muted = t.colorScheme.onSurfaceVariant;
-    final who = c.name?.split(' ').first ?? 'Your child';
+    final who = c.name?.split(' ').first ?? context.t.familyYourChild;
     return Card(
       key: const ValueKey('family-child-code'),
       margin: const EdgeInsets.only(top: 8),
       child: Padding(
         padding: const EdgeInsets.all(14),
         child: Column(children: [
-          Text('$who\'s pickup code', style: TextStyle(color: muted)),
+          Text(context.t.familyChildsCode(who), style: TextStyle(color: muted)),
           const SizedBox(height: 4),
           Text(
             c.spaced,
@@ -163,10 +166,10 @@ class FamilyChildCodeCard extends ConsumerWidget {
           const SizedBox(height: 4),
           Text(
             c.verified
-                ? 'Code checked. You get a message at pickup and drop-off.'
+                ? context.t.familyCodeChecked
                 : c.locked
-                    ? 'The code was wrong too many times. Call the driver, then give a new code.'
-                    : 'The ride can\'t start without the code. You get a message at pickup and drop-off.',
+                    ? context.t.familyCodeLocked
+                    : context.t.familyCodeNeeded,
             textAlign: TextAlign.center,
             style: t.textTheme.bodySmall?.copyWith(color: muted),
           ),
@@ -181,7 +184,7 @@ class FamilyChildCodeCard extends ConsumerWidget {
                   if (context.mounted) showError(context, e);
                 }
               },
-              child: const Text('New code'),
+              child: Text(context.t.familyNewCode),
             ),
         ]),
       ),
@@ -214,7 +217,7 @@ class _DriverChildCheckState extends ConsumerState<DriverChildCheck> {
   Future<void> _check() async {
     final code = _code.text.trim();
     if (!isPickupCode(code)) {
-      setState(() => _line = 'Enter the 4 digits.');
+      setState(() => _line = context.t.familyEnter4Digits);
       return;
     }
     try {
@@ -223,10 +226,12 @@ class _DriverChildCheckState extends ConsumerState<DriverChildCheck> {
       ref.invalidate(familyDriverChildProvider(widget.tripId));
       setState(() {
         _line = r.ok
-            ? 'Code correct. The parent is following this ride.'
+            ? context.t.familyCodeCorrect
             : r.locked
-                ? 'Wrong code too many times: the parent gets a call and the ride waits.'
-                : 'Wrong code. ${r.triesLeft} ${r.triesLeft == 1 ? 'try' : 'tries'} left.';
+                ? context.t.familyWrongCodeLocked
+                : r.triesLeft == 1
+                    ? context.t.familyWrongCodeTry('${r.triesLeft}')
+                    : context.t.familyWrongCodeTries('${r.triesLeft}');
       });
       _code.clear();
       if (r.ok) widget.onVerified?.call();
@@ -246,7 +251,7 @@ class _DriverChildCheckState extends ConsumerState<DriverChildCheck> {
       child: Padding(
         padding: const EdgeInsets.all(14),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Text('Child passenger', style: t.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
+          Text(context.t.familyChildPassenger, style: t.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
           const SizedBox(height: 8),
           Container(
             padding: const EdgeInsets.all(12),
@@ -261,10 +266,10 @@ class _DriverChildCheckState extends ConsumerState<DriverChildCheck> {
           ),
           const SizedBox(height: 10),
           if (child.verified)
-            Text('Code correct. The parent is following this ride.',
+            Text(context.t.familyCodeCorrect,
                 key: const ValueKey('family-driver-child-ok'), style: TextStyle(color: t.colorScheme.primary))
           else if (child.locked)
-            Text('Wrong code too many times: the parent gets a call and the ride waits for a new code.',
+            Text(context.t.familyWrongCodeLockedWait,
                 key: const ValueKey('family-driver-child-locked'), style: TextStyle(color: t.colorScheme.error))
           else ...[
             CodeField(
@@ -272,13 +277,13 @@ class _DriverChildCheckState extends ConsumerState<DriverChildCheck> {
               controller: _code,
               length: 4,
               autofocus: false,
-              label: 'Pickup code',
+              label: context.t.familyPickupCode,
             ),
             const SizedBox(height: 8),
             BusyButton.filled(
               key: const ValueKey('family-driver-child-check'),
               onPressed: _check,
-              child: const Text('Check code'),
+              child: Text(context.t.familyCheckCode),
             ),
           ],
           if (_line != null)

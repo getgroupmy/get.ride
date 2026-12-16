@@ -11,6 +11,7 @@ import '../../core/delivery_addons.dart';
 import '../../data/delivery_addons_repository.dart';
 import '../../widgets/common.dart';
 import '../../widgets/page_style_host.dart';
+import '../../l10n/l10n.dart';
 
 /// A round outlined − or + button.
 class AddonStepButton extends StatelessWidget {
@@ -50,11 +51,12 @@ class AddonStepperRow extends StatelessWidget {
     this.onDown,
     this.onUp,
     this.valueWidth = 28,
-    this.downTooltip = 'Fewer',
-    this.upTooltip = 'More',
+    this.downTooltip,
+    this.upTooltip,
   });
 
-  final String keyPrefix, title, value, downTooltip, upTooltip;
+  final String keyPrefix, title, value;
+  final String? downTooltip, upTooltip;
   final String? note;
   final VoidCallback? onDown, onUp;
   final double valueWidth;
@@ -72,7 +74,7 @@ class AddonStepperRow extends StatelessWidget {
               Text(note!, style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant)),
           ]),
         ),
-        AddonStepButton(key: ValueKey('$keyPrefix-down'), add: false, tooltip: downTooltip, onPressed: onDown),
+        AddonStepButton(key: ValueKey('$keyPrefix-down'), add: false, tooltip: downTooltip ?? context.t.courierFewer, onPressed: onDown),
         SizedBox(
           width: valueWidth,
           child: Text(
@@ -82,7 +84,7 @@ class AddonStepperRow extends StatelessWidget {
             style: t.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
           ),
         ),
-        AddonStepButton(key: ValueKey('$keyPrefix-up'), add: true, tooltip: upTooltip, onPressed: onUp),
+        AddonStepButton(key: ValueKey('$keyPrefix-up'), add: true, tooltip: upTooltip ?? context.t.courierMore, onPressed: onUp),
       ]),
     );
   }
@@ -179,7 +181,7 @@ class DeliveryAddonsSection extends StatelessWidget {
       rows.add(_Box(
         child: AddonTickTile(
           key: const ValueKey('addon-round-trip'),
-          title: 'Round trip',
+          title: context.t.courierAddonRoundTrip,
           note: roundTripNote(a),
           on: picks.roundTrip,
           onTap: () => onChanged(picks.copyWith(roundTrip: !picks.roundTrip)),
@@ -190,27 +192,27 @@ class DeliveryAddonsSection extends StatelessWidget {
       if (rows.isNotEmpty) gap();
       rows.add(AddonStepperRow(
         keyPrefix: 'addon-stairs-pickup',
-        title: 'Stairs at pickup',
-        note: 'Floors without a lift, ${money(a.perFloor)} a floor',
+        title: context.t.courierAddonStairsPickup,
+        note: context.t.courierAddonFloorsPrice(money(a.perFloor)),
         value: '${picks.stairsPickup}',
-        downTooltip: 'Fewer floors',
-        upTooltip: 'More floors',
+        downTooltip: context.t.courierAddonFewerFloors,
+        upTooltip: context.t.courierAddonMoreFloors,
         onDown: picks.stairsPickup > 0 ? () => onChanged(picks.copyWith(stairsPickup: picks.stairsPickup - 1)) : null,
         onUp: picks.stairsPickup < a.maxFloors ? () => onChanged(picks.copyWith(stairsPickup: picks.stairsPickup + 1)) : null,
       ));
       rows.add(AddonStepperRow(
         keyPrefix: 'addon-stairs-drop',
-        title: 'Stairs at drop-off',
-        note: 'Floors without a lift',
+        title: context.t.courierAddonStairsDrop,
+        note: context.t.courierAddonFloorsNoLift,
         value: '${picks.stairsDrop}',
-        downTooltip: 'Fewer floors',
-        upTooltip: 'More floors',
+        downTooltip: context.t.courierAddonFewerFloors,
+        upTooltip: context.t.courierAddonMoreFloors,
         onDown: picks.stairsDrop > 0 ? () => onChanged(picks.copyWith(stairsDrop: picks.stairsDrop - 1)) : null,
         onUp: picks.stairsDrop < a.maxFloors ? () => onChanged(picks.copyWith(stairsDrop: picks.stairsDrop + 1)) : null,
       ));
       if (a.helperFrom > 0) {
         rows.add(Text(
-          'From ${a.helperFrom} floors at either end, add a helper.',
+          context.t.courierAddonHelperFrom('${a.helperFrom}'),
           key: const ValueKey('addon-stairs-helper-note'),
           style: t.textTheme.bodySmall?.copyWith(color: muted),
         ));
@@ -223,8 +225,8 @@ class DeliveryAddonsSection extends StatelessWidget {
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           AddonTickTile(
             key: const ValueKey('addon-cold'),
-            title: 'Cold truck',
-            note: '${levels.map((l) => l.name).join(' or ')}; only refrigerated vehicles see it',
+            title: context.t.courierAddonColdTruck,
+            note: context.t.courierAddonColdNote(levels.map((l) => l.name).join(context.t.courierAddonOr)),
             on: picks.coldLevel != null,
             onTap: () => onChanged(picks.copyWith(coldLevel: () => picks.coldLevel == null ? levels.first.id : null)),
           ),
@@ -252,7 +254,7 @@ class DeliveryAddonsSection extends StatelessWidget {
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           AddonTickTile(
             key: const ValueKey('addon-cover'),
-            title: 'Parcel cover',
+            title: context.t.courierAddonParcelCover,
             note: coverNote(a, money),
             on: picks.cover,
             onTap: () => onChanged(picks.copyWith(cover: !picks.cover)),
@@ -260,11 +262,11 @@ class DeliveryAddonsSection extends StatelessWidget {
           if (picks.cover && onDeclared != null) ...[
             AddonStepperRow(
               keyPrefix: 'addon-cover-value',
-              title: 'Declared value',
+              title: context.t.courierAddonDeclaredValue,
               value: money(v),
               valueWidth: 88,
-              downTooltip: 'Lower',
-              upTooltip: 'Raise',
+              downTooltip: context.t.courierAddonLower,
+              upTooltip: context.t.courierAddonRaise,
               onDown: v - step >= step ? () => onDeclared!(v - step) : null,
               onUp: v + step <= a.coverMax ? () => onDeclared!(v + step) : null,
             ),
@@ -272,7 +274,7 @@ class DeliveryAddonsSection extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(bottom: 6),
                 child: Text(
-                  'Not covered: ${a.excluded.join(', ')}. Claims within ${a.claimDays} days.',
+                  context.t.courierAddonNotCovered(a.excluded.join(', '), '${a.claimDays}'),
                   key: const ValueKey('addon-cover-excluded'),
                   style: t.textTheme.bodySmall?.copyWith(color: muted),
                 ),
@@ -289,7 +291,7 @@ class DeliveryAddonsSection extends StatelessWidget {
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           AddonTickTile(
             key: const ValueKey('addon-cod'),
-            title: 'Cash on delivery for the item',
+            title: context.t.courierAddonCod,
             note: codNote(a, money),
             on: picks.cod != null,
             onTap: () => onChanged(picks.copyWith(
@@ -299,11 +301,11 @@ class DeliveryAddonsSection extends StatelessWidget {
           if (picks.cod != null)
             AddonStepperRow(
               keyPrefix: 'addon-cod-amount',
-              title: 'Collect from recipient',
+              title: context.t.courierAddonCollect,
               value: money(c),
               valueWidth: 88,
-              downTooltip: 'Lower',
-              upTooltip: 'Raise',
+              downTooltip: context.t.courierAddonLower,
+              upTooltip: context.t.courierAddonRaise,
               onDown: c - step >= step ? () => onChanged(picks.copyWith(cod: () => c - step)) : null,
               onUp: c + step <= a.codMax ? () => onChanged(picks.copyWith(cod: () => c + step)) : null,
             ),
@@ -348,7 +350,7 @@ class DeliveryBreakdown extends StatelessWidget {
           ),
         const SizedBox(height: 4),
         Row(children: [
-          Expanded(child: Text('You pay', style: t.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700))),
+          Expanded(child: Text(context.t.courierYouPay, style: t.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700))),
           Text(
             money(total),
             key: const ValueKey('delivery-breakdown-total'),
@@ -396,8 +398,8 @@ class CoverClaimTile extends ConsumerWidget {
     final claim = ref.watch(rideCoverClaimProvider(rideId)).value;
     if (claim != null) {
       return Text(
-        'Parcel cover claim for ${money(claim.amount)}: ${claim.statusLabel}'
-        '${claim.paidAmount != null ? ', ${money(claim.paidAmount!)} paid to your GET.wallet' : ''}'
+        '${context.t.courierClaimStatus(money(claim.amount), claim.statusLabel)}'
+        '${claim.paidAmount != null ? context.t.courierClaimPaid(money(claim.paidAmount!)) : ''}'
         '${claim.adminNote != null && !claim.open ? '. ${claim.adminNote}' : ''}',
         key: const ValueKey('cover-claim-status'),
         style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
@@ -411,7 +413,7 @@ class CoverClaimTile extends ConsumerWidget {
       child: TextButton.icon(
         key: const ValueKey('cover-claim-open'),
         icon: const Icon(Icons.verified_user_outlined, size: 18),
-        label: const Text('Report a problem with the parcel'),
+        label: Text(context.t.courierClaimReport),
         onPressed: () => showAppSheet<void>(
           id: 'ride.cover-claim',
           context: context,
@@ -457,7 +459,7 @@ class _CoverClaimSheetState extends ConsumerState<CoverClaimSheet> {
       ref.invalidate(rideCoverClaimProvider(widget.rideId));
       if (!mounted) return;
       Navigator.of(context).pop();
-      showInfo(context, 'Claim sent. We will let you know the decision.');
+      showInfo(context, context.t.courierClaimSent);
     } catch (e) {
       if (mounted) showError(context, e);
     } finally {
@@ -471,11 +473,10 @@ class _CoverClaimSheetState extends ConsumerState<CoverClaimSheet> {
     return Padding(
       padding: EdgeInsets.fromLTRB(16, 16, 16, 16 + MediaQuery.viewInsetsOf(context).bottom),
       child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Text('Report a problem with the parcel', style: t.textTheme.titleLarge),
+        Text(context.t.courierClaimReport, style: t.textTheme.titleLarge),
         const SizedBox(height: 4),
         Text(
-          'Your parcel was covered up to ${widget.money(widget.declared)}. The photos at pickup and hand-over are '
-          'kept with the trip.',
+          context.t.courierClaimCoveredUpTo(widget.money(widget.declared)),
           style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
         ),
         const SizedBox(height: 12),
@@ -483,7 +484,7 @@ class _CoverClaimSheetState extends ConsumerState<CoverClaimSheet> {
           key: const ValueKey('cover-claim-amount'),
           controller: _amount,
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
-          decoration: InputDecoration(labelText: 'Amount to claim', helperText: 'Up to ${widget.money(widget.declared)}'),
+          decoration: InputDecoration(labelText: context.t.courierClaimAmount, helperText: context.t.courierClaimUpTo(widget.money(widget.declared))),
         ),
         const SizedBox(height: 8),
         TextField(
@@ -493,13 +494,13 @@ class _CoverClaimSheetState extends ConsumerState<CoverClaimSheet> {
           maxLines: 5,
           maxLength: 1000,
           textCapitalization: TextCapitalization.sentences,
-          decoration: const InputDecoration(labelText: 'What happened'),
+          decoration: InputDecoration(labelText: context.t.courierClaimWhatHappened),
         ),
         const SizedBox(height: 8),
         FilledButton(
           key: const ValueKey('cover-claim-send'),
           onPressed: _busy ? null : _send,
-          child: Text(_busy ? 'Sending...' : 'Send the claim'),
+          child: Text(_busy ? context.t.courierClaimSending : context.t.courierClaimSend),
         ),
       ]),
     );

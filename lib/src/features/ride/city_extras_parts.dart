@@ -17,6 +17,7 @@ import '../../data/family_repository.dart' show familyPayOptionProvider, familyT
 import '../../data/models.dart';
 import '../../widgets/busy.dart';
 import '../../widgets/common.dart';
+import '../../l10n/l10n.dart';
 
 // ---- Booking --------------------------------------------------------------------------------------
 
@@ -60,14 +61,14 @@ class CityExtrasBookingRows extends StatelessWidget {
             const SizedBox(width: 10),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('Luggage', style: t.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w500)),
+                Text(context.t.cityLuggage, style: t.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w500)),
                 Text(luggage.note(bags, money),
                     key: const ValueKey('luggage-note'), style: t.textTheme.bodySmall?.copyWith(color: muted)),
               ]),
             ),
             IconButton.outlined(
               key: const ValueKey('luggage-down'),
-              tooltip: 'Fewer bags',
+              tooltip: context.t.cityFewerBags,
               onPressed: bags > 0 ? () => onBags(bags - 1) : null,
               icon: const Icon(Icons.remove, size: 20),
             ),
@@ -81,7 +82,7 @@ class CityExtrasBookingRows extends StatelessWidget {
             ),
             IconButton.outlined(
               key: const ValueKey('luggage-up'),
-              tooltip: 'More bags',
+              tooltip: context.t.cityMoreBags,
               onPressed: bags < luggage.maxBags ? () => onBags(bags + 1) : null,
               icon: const Icon(Icons.add, size: 20),
             ),
@@ -162,7 +163,7 @@ class _WaitingClockCardState extends State<WaitingClockCard> {
           Text(clock.headline(money),
               key: const ValueKey('waiting-clock-headline'),
               style: t.textTheme.headlineSmall?.copyWith(color: fg, fontWeight: FontWeight.w700)),
-          Text('${clock.note(money)} You both see the same clock.',
+          Text(context.t.citySameClock(clock.note(money)),
               style: t.textTheme.bodySmall?.copyWith(color: fg)),
         ]),
       ),
@@ -214,7 +215,7 @@ class _TipCardState extends ConsumerState<TipCard> {
     final amount = _picked;
     String money(double v) => formatMoney(v, terms.currency);
     if (amount == null || !terms.allows(amount)) {
-      return showInfo(context, 'Type any amount from ${money(terms.min)} to ${money(terms.max)}.');
+      return showInfo(context, context.t.cityTipTypeAmount(money(terms.min), money(terms.max)));
     }
     try {
       await ref.read(cityRideExtrasRepositoryProvider).tip(widget.ride.id, amount, _method);
@@ -223,7 +224,7 @@ class _TipCardState extends ConsumerState<TipCard> {
       return;
     }
     if (!mounted) return;
-    setState(() => _done = 'Thanks! ${money(amount)} sent to ${terms.driverFirstName}.');
+    setState(() => _done = context.t.cityTipThanksSent(money(amount), terms.driverFirstName));
     ref.invalidate(tipTermsProvider(widget.ride.id));
   }
 
@@ -244,7 +245,7 @@ class _TipCardState extends ConsumerState<TipCard> {
           const SizedBox(width: 10),
           Expanded(
             child: Text(
-              _done ?? 'You tipped ${money(given!.amount)} with ${given.methodLabel}. Thank you!',
+              _done ?? context.t.cityTipYouTipped(money(given!.amount), given.methodLabel),
               style: t.textTheme.bodyMedium,
             ),
           ),
@@ -256,7 +257,7 @@ class _TipCardState extends ConsumerState<TipCard> {
       return Padding(
         key: const ValueKey('tip-later'),
         padding: const EdgeInsets.symmetric(vertical: 8),
-        child: Text('You can tip from the receipt until ${tipUntilLabel(terms.until)}.',
+        child: Text(context.t.cityTipLater(tipUntilLabel(terms.until)),
             style: t.textTheme.bodySmall?.copyWith(color: muted)),
       );
     }
@@ -275,7 +276,7 @@ class _TipCardState extends ConsumerState<TipCard> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           const SizedBox(height: 8),
-          Text('Tip ${terms.driverFirstName}?', style: t.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
+          Text(context.t.cityTipName(terms.driverFirstName), style: t.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
           const SizedBox(height: 2),
           Text('${terms.shareLine} ${terms.laterLine}', style: t.textTheme.bodySmall?.copyWith(color: muted)),
           const SizedBox(height: 10),
@@ -292,7 +293,7 @@ class _TipCardState extends ConsumerState<TipCard> {
               ),
             ChoiceChip(
               key: const ValueKey('tip-other'),
-              label: const Text('Other'),
+              label: Text(context.t.cityTipOther),
               selected: _other,
               onSelected: (_) => setState(() => _other = true),
             ),
@@ -305,8 +306,8 @@ class _TipCardState extends ConsumerState<TipCard> {
               keyboardType: const TextInputType.numberWithOptions(decimal: true),
               inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'))],
               decoration: InputDecoration(
-                labelText: 'Amount',
-                helperText: 'From ${money(terms.min)} to ${money(terms.max)}',
+                labelText: context.t.cityTipAmount,
+                helperText: context.t.cityTipFromTo(money(terms.min), money(terms.max)),
               ),
               onChanged: (_) => setState(() {}),
             ),
@@ -320,19 +321,19 @@ class _TipCardState extends ConsumerState<TipCard> {
           ),
           if (familyPayer != null && _method == TipMethod.wallet) ...[
             const SizedBox(height: 6),
-            Text('From ${familyPayLabel(familyPayer)}, as the trip was.',
+            Text(context.t.cityTipFromFamily(familyPayLabel(familyPayer)),
                 key: const ValueKey('tip-family'), style: t.textTheme.bodySmall?.copyWith(color: muted)),
           ],
           const SizedBox(height: 10),
           BusyButton.filled(
             key: const ValueKey('tip-send'),
             onPressed: picked == null || picked <= 0 ? null : () => _send(terms),
-            child: Text(picked == null || picked <= 0 ? 'Enter an amount' : 'Tip ${money(picked)}'),
+            child: Text(picked == null || picked <= 0 ? context.t.cityTipEnterAmount : context.t.cityTipAmountButton(money(picked))),
           ),
           TextButton(
             key: const ValueKey('tip-not-now'),
             onPressed: () => setState(() => _later = true),
-            child: const Text('Not now'),
+            child: Text(context.t.cityTipNotNow),
           ),
         ],
       ),

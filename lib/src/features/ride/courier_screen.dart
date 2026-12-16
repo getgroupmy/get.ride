@@ -53,6 +53,7 @@ import '../../widgets/media_image.dart' show MediaIcon;
 import '../../widgets/search_select.dart' show ListSearchFilter, searchSelectMatches;
 import '../../core/business_accounts.dart';
 import '../../data/business_repository.dart';
+import '../../l10n/l10n.dart';
 import '../business/business_booking.dart';
 import 'confirm_parts.dart' show paymentLook;
 import 'rider_id_gate_flow.dart' show ensureRiderIdVerified, invalidateRiderIdGate, isRiderIdRequired;
@@ -300,7 +301,7 @@ class _CourierScreenState extends ConsumerState<CourierScreen> with SingleTicker
   Future<void> _place({required bool pickup}) async {
     final p = await ref.read(freightPlaceSearchProvider)(
       context,
-      title: pickup ? 'Where to pick up' : 'Where to deliver',
+      title: pickup ? context.t.courierWhereToPickUp : context.t.courierWhereToDeliver,
       near: (pickup ? _pickup : _drop)?.point ?? _pickup?.point,
     );
     if (p == null || !mounted) return;
@@ -317,8 +318,8 @@ class _CourierScreenState extends ConsumerState<CourierScreen> with SingleTicker
         initial: _recipient,
         phoneRequired: true,
         note: _config.messageChannels.isEmpty
-            ? 'The courier calls this number at drop-off.'
-            : "We'll send them the tracking link and the confirmation code when the courier picks up.",
+            ? context.t.courierRecipientCallNote
+            : context.t.courierRecipientSendNote,
       ),
     );
     if (r != null && mounted) setState(() => _recipient = r.phone.trim().isEmpty ? null : r);
@@ -332,8 +333,8 @@ class _CourierScreenState extends ConsumerState<CourierScreen> with SingleTicker
       isScrollControlled: true,
       useSafeArea: true,
       builder: (_) => FreightOfferSheet(
-        title: 'Offer your price',
-        note: null,
+        title: context.t.courierOfferYourPrice,
+        noNote: true,
         initial: _offer ?? rec?.roundToDouble(),
         recommended: rec,
         currencyLabel: (style?.symbol ?? _currency).trim(),
@@ -351,10 +352,10 @@ class _CourierScreenState extends ConsumerState<CourierScreen> with SingleTicker
       isScrollControlled: true,
       useSafeArea: true,
       builder: (_) => FreightAmountSheet(
-        title: 'Value of your items',
+        title: context.t.courierValueOfItems,
         initial: _declared,
         currencyLabel: (style?.symbol ?? _currency).trim(),
-        hint: 'Up to ${_money(cap)}. Items worth more need another way to send.',
+        hint: context.t.courierDeclaredHint(_money(cap)),
         problem: (v) => declaredValueProblem(v, cap, _money),
       ),
     );
@@ -395,7 +396,7 @@ class _CourierScreenState extends ConsumerState<CourierScreen> with SingleTicker
     try {
       try {
         if (await ref.read(deviceBlockedProvider.future).timeout(const Duration(seconds: 5))) {
-          if (mounted) showInfo(context, 'This device is not permitted to place a request.');
+          if (mounted) showInfo(context, context.t.courierDeviceBlocked);
           return;
         }
       } catch (_) {}
@@ -431,7 +432,7 @@ class _CourierScreenState extends ConsumerState<CourierScreen> with SingleTicker
           ref,
           accountId: businessId,
           company: businessAccountFor(payment, ref.read(myBusinessAccountsProvider).value ?? const [])?.name ??
-              'your company',
+              context.t.courierYourCompany,
           service: v!.name,
           fare: freightFare(_offer!, charges),
           payer: _payer.id,
@@ -492,7 +493,7 @@ class _CourierScreenState extends ConsumerState<CourierScreen> with SingleTicker
       // The store review account (0333): demo couriers answer on the phone.
       if (openDemoRequest(context, booked.now)) return;
       _tabs.animateTo(1);
-      showInfo(context, 'Request sent. Couriers will send you their offers.');
+      showInfo(context, context.t.courierRequestSent);
     } on DuplicateRideRequest catch (e) {
       if (mounted) showInfo(context, e.toString());
     } catch (e) {
@@ -526,12 +527,12 @@ class _CourierScreenState extends ConsumerState<CourierScreen> with SingleTicker
     final mine = _tabs.index == 1;
     return Scaffold(
       appBar: AppBar(
-        title: Text(mine ? 'My deliveries' : 'Courier'),
+        title: Text(mine ? context.t.courierMyDeliveries : context.t.courierTitle),
         bottom: TabBar(
           controller: _tabs,
-          tabs: const [
-            Tab(key: ValueKey('courier-tab-create'), text: 'Send a parcel'),
-            Tab(key: ValueKey('courier-tab-mine'), text: 'My deliveries'),
+          tabs: [
+            Tab(key: const ValueKey('courier-tab-create'), text: context.t.courierTabSend),
+            Tab(key: const ValueKey('courier-tab-mine'), text: context.t.courierMyDeliveries),
           ],
         ),
       ),
@@ -563,7 +564,7 @@ class _CourierScreenState extends ConsumerState<CourierScreen> with SingleTicker
         controller: c,
         maxLength: 80,
         decoration: InputDecoration(
-          labelText: 'Address details (floor, unit)',
+          labelText: context.t.courierAddressDetails,
           prefixIcon: const Icon(Icons.apartment_outlined),
           counterText: '',
           isDense: true,
@@ -578,36 +579,36 @@ class _CourierScreenState extends ConsumerState<CourierScreen> with SingleTicker
             key: const ValueKey('courier-form'),
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
             children: [
-              label('Where to pick up'),
+              label(context.t.courierWhereToPickUp),
               FreightField(
                 key: const ValueKey('courier-pickup'),
-                label: 'Street, building',
+                label: context.t.courierStreetBuilding,
                 value: _pickup?.name,
-                leading: const Icon(Icons.emoji_people, semanticLabel: 'Pickup'),
+                leading: Icon(Icons.emoji_people, semanticLabel: context.t.courierPickup),
                 onTap: () => _place(pickup: true),
               ),
               details(_pickupDetails, 'courier-pickup-details'),
-              label('Where to deliver'),
+              label(context.t.courierWhereToDeliver),
               FreightField(
                 key: const ValueKey('courier-drop'),
-                label: 'Street, building',
+                label: context.t.courierStreetBuilding,
                 value: _drop?.name,
-                leading: const Icon(Icons.flag, semanticLabel: 'Drop-off'),
+                leading: Icon(Icons.flag, semanticLabel: context.t.courierDropOff),
                 onTap: () => _place(pickup: false),
               ),
               details(_dropDetails, 'courier-drop-details'),
               const SizedBox(height: 8),
               FreightField(
                 key: const ValueKey('courier-recipient'),
-                label: 'Recipient',
-                placeholder: "Recipient's phone number",
+                label: context.t.courierRecipient,
+                placeholder: context.t.courierRecipientPhone,
                 value: _recipient == null
                     ? null
                     : [if (_recipient!.name.trim().isNotEmpty) _recipient!.name.trim(), _recipient!.phone.trim()].join(' · '),
                 leading: const Icon(Icons.contacts_outlined),
                 onTap: _chooseRecipient,
               ),
-              label('What to deliver'),
+              label(context.t.courierWhatToDeliver),
               Row(children: [
                 for (final p in ParcelSize.values)
                   Expanded(
@@ -643,22 +644,22 @@ class _CourierScreenState extends ConsumerState<CourierScreen> with SingleTicker
                 maxLines: 3,
                 textCapitalization: TextCapitalization.sentences,
                 decoration: InputDecoration(
-                  labelText: 'Optional',
-                  hintText: 'What is inside, how to handle it',
+                  labelText: context.t.courierOptional,
+                  hintText: context.t.courierNoteHint,
                   fillColor: look.field,
                 ),
               ),
-              label('Vehicle'),
+              label(context.t.courierVehicle),
               if (vehicles.isEmpty)
                 Text(
-                  'No vehicle takes a ${_size.id} parcel yet.',
+                  context.t.courierNoVehicle(_size.id),
                   key: const ValueKey('courier-no-vehicle'),
                   style: t.textTheme.bodyMedium?.copyWith(color: muted),
                 )
               else
                 ListSearchFilter(
                   count: vehicles.length,
-                  hint: 'Search vehicles',
+                  hint: context.t.courierSearchVehicles,
                   builder: (context, q) => Column(children: [
                     for (final x in vehicles)
                       if (q.isEmpty || searchSelectMatches(x.shortName, q))
@@ -677,19 +678,19 @@ class _CourierScreenState extends ConsumerState<CourierScreen> with SingleTicker
               Padding(
                 padding: const EdgeInsets.only(top: 4),
                 child: Text(
-                  'Couriers on this vehicle, or a bigger one, see your offer.',
+                  context.t.courierBiggerSeeOffer,
                   style: t.textTheme.bodySmall?.copyWith(color: muted),
                 ),
               ),
               const SizedBox(height: 12),
               FreightField(
                 key: const ValueKey('courier-declared'),
-                label: 'Value of your items',
+                label: context.t.courierValueOfItems,
                 value: _declared == null ? null : _money(_declared!),
                 onTap: _declare,
               ),
               if (addonRule.offered(freight: false).isNotEmpty) ...[
-                label('Add-ons'),
+                label(context.t.courierAddons),
                 DeliveryAddonsSection(
                   freight: false,
                   addons: addonRule,
@@ -707,18 +708,18 @@ class _CourierScreenState extends ConsumerState<CourierScreen> with SingleTicker
                 controlAffinity: ListTileControlAffinity.leading,
                 value: _ack,
                 onChanged: (x) => setState(() => _ack = x ?? false),
-                title: const Text('My parcel has none of the prohibited items'),
+                title: Text(context.t.courierProhibitedAck),
                 subtitle: Align(
                   alignment: Alignment.centerLeft,
                   child: TextButton(
                     key: const ValueKey('courier-prohibited-list'),
                     style: TextButton.styleFrom(padding: EdgeInsets.zero, visualDensity: VisualDensity.compact),
                     onPressed: _showProhibited,
-                    child: const Text('See the prohibited items'),
+                    child: Text(context.t.courierSeeProhibited),
                   ),
                 ),
               ),
-              label('Who pays'),
+              label(context.t.courierWhoPays),
               SegmentedButton<CourierPayer>(
                 key: const ValueKey('courier-payer'),
                 segments: [
@@ -735,7 +736,7 @@ class _CourierScreenState extends ConsumerState<CourierScreen> with SingleTicker
               const SizedBox(height: 8),
               if (_payer == CourierPayer.recipient)
                 Text(
-                  'Cash to the courier when the parcel arrives. You pay nothing now.',
+                  context.t.courierRecipientPaysNote,
                   key: const ValueKey('courier-payer-note'),
                   style: t.textTheme.bodySmall?.copyWith(color: muted),
                 )
@@ -753,12 +754,12 @@ class _CourierScreenState extends ConsumerState<CourierScreen> with SingleTicker
               const SizedBox(height: 12),
               FreightField(
                 key: const ValueKey('courier-offer'),
-                label: 'Your price',
+                label: context.t.courierYourPrice,
                 value: _offer == null ? null : _money(_offer!),
                 emphasis: true,
                 placeholder: switch (_recommendedFor(v)) {
-                  final r? => 'Offer your price, from ${_money(freightSuggestedRange(r).low)}',
-                  null => 'Offer your price',
+                  final r? => context.t.courierOfferYourPriceFrom(_money(freightSuggestedRange(r).low)),
+                  null => context.t.courierOfferYourPrice,
                 },
                 onTap: _offerPrice,
               ),
@@ -767,7 +768,7 @@ class _CourierScreenState extends ConsumerState<CourierScreen> with SingleTicker
                   padding: const EdgeInsets.only(top: 10),
                   child: () {
                     final b = addonBreakdown(
-                      tripLabel: [v?.shortName ?? 'Courier', if (_route case final r?) '${r.km.round()} km'].join(', '),
+                      tripLabel: [v?.shortName ?? context.t.courierTitle, if (_route case final r?) '${r.km.round()} km'].join(', '),
                       offer: _offer!,
                       lines: _addonCharges,
                       picks: addonPicks,
@@ -802,7 +803,7 @@ class _CourierScreenState extends ConsumerState<CourierScreen> with SingleTicker
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        'Delivery protection: a confirmation code. ${courierCodeHelp(config)}',
+                        context.t.courierDeliveryProtection(courierCodeHelp(config)),
                         key: const ValueKey('courier-code-help'),
                         style: t.textTheme.bodySmall?.copyWith(color: muted),
                       ),
@@ -816,7 +817,7 @@ class _CourierScreenState extends ConsumerState<CourierScreen> with SingleTicker
       DeliveryFooter(
         buttonKey: const ValueKey('courier-create'),
         hintKey: const ValueKey('courier-create-hint'),
-        label: 'Find a courier',
+        label: context.t.courierFindCourier,
         busy: _booking,
         problem: problem,
         onPressed: _create,
@@ -852,7 +853,7 @@ class _SizeTile extends StatelessWidget {
             Icon(Icons.inventory_2_outlined, color: fg, size: 18 + ParcelSize.values.indexOf(size) * 4.0),
             const SizedBox(height: 4),
             Text(size.id, style: t.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800, color: fg)),
-            Text('up to ${trimKg(kg)} kg', style: t.textTheme.labelSmall?.copyWith(color: fg)),
+            Text(context.t.courierUpToKg(trimKg(kg)), style: t.textTheme.labelSmall?.copyWith(color: fg)),
           ]),
         ),
       ),

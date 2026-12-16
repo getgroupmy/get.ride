@@ -16,6 +16,7 @@ import '../../widgets/common.dart' show showError, showInfo;
 import '../../widgets/page_style_host.dart';
 import '../wallet/wallet_topup.dart' show showWalletTopUp;
 import 'city_to_city_parts.dart';
+import '../../l10n/l10n.dart';
 
 /// Opens the wallet top-up; overridden in tests.
 final c2cTopUpProvider = Provider<Future<void> Function(BuildContext)>((_) => (c) => showWalletTopUp(c));
@@ -123,15 +124,15 @@ class _C2cPaySheetState extends ConsumerState<C2cPaySheet> {
         await repo.acceptOfferPay(widget.offer!.id, way: way, expected: total);
       }
       if (!mounted) return;
+      final held = c2cMoney(way == C2cPayWay.coin ? split.coinValue : split.walletPart, cur);
+      final message = _after
+          ? context.t.cityPaidThanks
+          : way == C2cPayWay.coin
+          ? context.t.cityBookedHeldCoins(held)
+          : context.t.cityBookedHeldWallet(held);
       final nav = Navigator.of(context);
       nav.pop(C2cPayOutcome.paid);
-      showInfo(
-        nav.context,
-        _after
-            ? 'Paid. Thank you.'
-            : 'Booked. ${c2cMoney(way == C2cPayWay.coin ? split.coinValue : split.walletPart, cur)} '
-                  '${way == C2cPayWay.coin ? 'in coins' : 'from your GET wallet'} is held until the trip is complete.',
-      );
+      showInfo(nav.context, message);
     } catch (e) {
       if (mounted) showError(context, e);
       await _load();
@@ -144,11 +145,14 @@ class _C2cPaySheetState extends ConsumerState<C2cPaySheet> {
       await repo.switchToCash(widget.booking.id);
       if (!_after) await repo.acceptOffer(widget.offer!.id);
       if (!mounted) return;
+      final who = widget.offer?.driverName ?? context.t.cityYourDriverLower;
+      final amount = c2cMoney(_fare, widget.booking.currency);
+      final message = (_info?.duesTotal ?? 0) > 0
+          ? context.t.citySwitchedToCashOwed(who, amount, c2cMoney(_info!.duesTotal, widget.booking.currency))
+          : context.t.citySwitchedToCash(who, amount);
       final nav = Navigator.of(context);
       nav.pop(C2cPayOutcome.cash);
-      final who = widget.offer?.driverName ?? 'your driver';
-      showInfo(nav.context, 'Switched to cash: pay $who ${c2cMoney(_fare, widget.booking.currency)} in the car.'
-          '${(_info?.duesTotal ?? 0) > 0 ? ' The ${c2cMoney(_info!.duesTotal, widget.booking.currency)} owed stays on your wallet.' : ''}');
+      showInfo(nav.context, message);
     } catch (e) {
       if (mounted) showError(context, e);
     }
@@ -161,11 +165,17 @@ class _C2cPaySheetState extends ConsumerState<C2cPaySheet> {
     final b = widget.booking;
     final info = _info;
     final first = (widget.offer?.driverName ?? '').split(' ').first;
-    final title = _after ? 'Pay for your trip' : "Accept ${first.isEmpty ? 'this' : "$first's"} offer";
+    final tr = context.t;
+    final title = _after
+        ? tr.cityPayForYourTrip
+        : first.isEmpty
+        ? tr.cityAcceptThisOffer
+        : tr.cityAcceptNamesOffer(first);
     final sub = _after
-        ? 'Trip complete: ${b.route}. In this region the fare is paid after the trip.'
-        : "The fare is held from your wallet now. ${first.isEmpty ? 'The driver' : first} gets it when the trip is "
-              "complete; if it's cancelled it comes back to you (cancel rule applies).";
+        ? tr.cityPayAfterSub(b.route)
+        : first.isEmpty
+        ? tr.cityHeldSubDriver
+        : tr.cityHeldSubName(first);
     Widget body;
     if (info == null) {
       body = _error == null
@@ -173,8 +183,8 @@ class _C2cPaySheetState extends ConsumerState<C2cPaySheet> {
           : Padding(
               padding: const EdgeInsets.all(16),
               child: Column(children: [
-                const Text("Couldn't load your balances."),
-                TextButton(onPressed: _load, child: const Text('Try again')),
+                Text(context.t.cityCouldntLoadBalances),
+                TextButton(onPressed: _load, child: Text(context.t.cityTryAgain)),
               ]),
             );
     } else {
@@ -189,14 +199,14 @@ class _C2cPaySheetState extends ConsumerState<C2cPaySheet> {
           C2cBanner(
             key: const ValueKey('c2c-pay-dues'),
             icon: Icons.receipt_long,
-            title: 'Cancel fee owed',
+            title: context.t.cityCancelFeeOwed,
             line: dues,
             fill: look.warn,
             ink: look.onWarn,
           ),
         const SizedBox(height: 8),
         if (info.ways.isEmpty)
-          const Text("Paying in the app isn't available for this trip.")
+          Text(context.t.cityPayInAppUnavailable)
         else
           for (final w in info.ways)
             Padding(
@@ -252,12 +262,12 @@ class _C2cPaySheetState extends ConsumerState<C2cPaySheet> {
             child: BusyButton.outlined(
               key: const ValueKey('c2c-pay-cash'),
               onPressed: _cash,
-              child: const Text('Switch this trip to cash'),
+              child: Text(context.t.citySwitchToCash),
             ),
           ),
         ],
         if (short && !info.offerTopup && !info.offerCash)
-          Text("Your wallet doesn't hold enough for this trip.", style: TextStyle(color: t.colorScheme.error)),
+          Text(context.t.cityWalletNotEnough, style: TextStyle(color: t.colorScheme.error)),
       ]);
     }
     return SingleChildScrollView(

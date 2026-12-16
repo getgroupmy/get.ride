@@ -11,6 +11,7 @@ import '../../core/date_order.dart' show formatDateForUser;
 import '../../core/family.dart';
 import '../../core/format.dart' show formatMoney;
 import '../../data/family_repository.dart';
+import '../../l10n/l10n.dart';
 import '../../widgets/busy.dart';
 import '../../widgets/common.dart';
 import '../../widgets/page_style_host.dart';
@@ -44,7 +45,7 @@ class _FamilyScreenState extends ConsumerState<FamilyScreen> {
     final async = ref.watch(familyMineProvider);
     final invites = ref.watch(familyInvitesProvider).value ?? const <FamilyInvite>[];
     return Scaffold(
-      appBar: AppBar(title: const Text('Family')),
+      appBar: AppBar(title: Text(context.t.familyTitle)),
       body: AsyncView(
         value: async,
         onRetry: _reload,
@@ -86,18 +87,16 @@ class _NoFamily extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = Theme.of(context);
     if (!view.settings.enabled) {
-      return const EmptyState(icon: Icons.family_restroom, title: 'Family isn\'t available in your area yet');
+      return EmptyState(icon: Icons.family_restroom, title: context.t.familyNotAvailable);
     }
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       const SizedBox(height: 12),
       Icon(Icons.family_restroom, size: 56, color: t.colorScheme.primary),
       const SizedBox(height: 12),
-      Text('Ride as a family', textAlign: TextAlign.center, style: t.textTheme.titleLarge),
+      Text(context.t.familyRideAsFamily, textAlign: TextAlign.center, style: t.textTheme.titleLarge),
       const SizedBox(height: 8),
       Text(
-        'Invite up to ${view.settings.maxMembers} people with their phone number, or add a child without a phone. '
-        'They pay with your GET.wallet within the limits you set. Nobody is ever watched without knowing: '
-        'members see what is shared and who can see them, and can leave at any time.',
+        context.t.familyIntro('${view.settings.maxMembers}'),
         textAlign: TextAlign.center,
       ),
       const SizedBox(height: 20),
@@ -107,7 +106,7 @@ class _NoFamily extends StatelessWidget {
         onPressed: () async {
           if (await openAddFamilyMember(context, view)) onChanged();
         },
-        child: const Text('Add a member'),
+        child: Text(context.t.familyAddMember),
       ),
     ]);
   }
@@ -131,8 +130,9 @@ class _HostView extends ConsumerWidget {
     final live = ref.watch(familyLiveProvider).value ?? const <FamilyLiveItem>[];
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Text(
-        '${view.count} of ${view.cap} members · spent this month ${_m(view.spent)}'
-        '${limits > 0 ? ' of ${_m(limits)}' : ''}',
+        limits > 0
+            ? context.t.familySummaryWithLimit('${view.count}', '${view.cap}', _m(view.spent), _m(limits))
+            : context.t.familySummary('${view.count}', '${view.cap}', _m(view.spent)),
         key: const ValueKey('family-summary'),
         style: TextStyle(color: muted),
       ),
@@ -142,7 +142,7 @@ class _HostView extends ConsumerWidget {
       if (current != null) _MemberCard(view: view, member: current, onChanged: onChanged),
       if (live.isNotEmpty) ...[
         const SizedBox(height: 12),
-        Text('Shared with you now', style: t.textTheme.titleSmall),
+        Text(context.t.familySharedWithYouNow, style: t.textTheme.titleSmall),
         for (final l in live) ...[
           ListTile(
             key: ValueKey('family-live-${l.memberId}'),
@@ -164,7 +164,7 @@ class _HostView extends ConsumerWidget {
       if (view.capRequest?.status == 'pending')
         Padding(
           padding: const EdgeInsets.only(bottom: 8),
-          child: Text('You asked for ${view.capRequest!.wanted} members. An admin decides.',
+          child: Text(context.t.familyCapPending('${view.capRequest!.wanted}'),
               key: const ValueKey('family-cap-pending'), style: TextStyle(color: muted)),
         ),
       FilledButton(
@@ -173,7 +173,7 @@ class _HostView extends ConsumerWidget {
         onPressed: () async {
           if (await openAddFamilyMember(context, view)) onChanged();
         },
-        child: Text(view.full ? 'Ask for more members' : 'Add a member'),
+        child: Text(view.full ? context.t.familyAskMoreButton : context.t.familyAddMember),
       ),
       const SizedBox(height: 4),
       const _ViewLogButton(),
@@ -196,17 +196,17 @@ class _MemberTile extends StatelessWidget {
     final kidBg = dark ? const Color(0xFF3A2A12) : const Color(0xFFFDF2E3);
     final kidFg = dark ? const Color(0xFFFFCF8F) : const Color(0xFF8A4B00);
     final (pill, pillBg, pillFg) = member.onTrip && !member.isChild
-        ? ('Live', c.errorContainer, c.onErrorContainer)
+        ? (context.t.familyPillLive, c.errorContainer, c.onErrorContainer)
         : member.isChild
-            ? ('Child', kidBg, kidFg)
+            ? (context.t.familyPillChild, kidBg, kidFg)
             : member.isInvited
-                ? ('Invited', c.surfaceContainerHighest, c.onSurfaceVariant)
-                : ('Member', c.surfaceContainerHighest, c.onSurfaceVariant);
+                ? (context.t.familyPillInvited, c.surfaceContainerHighest, c.onSurfaceVariant)
+                : (context.t.familyPillMember, c.surfaceContainerHighest, c.onSurfaceVariant);
     final title = [
       member.name,
       if (member.relation != null || (member.isChild && member.birthDate != null))
         '(${[?member.relation, if (member.isChild && member.birthDate != null) '${childAge(member.birthDate!, now)}'].join(', ')})',
-      if (member.isChild) '· no phone',
+      if (member.isChild) context.t.familyNoPhone,
     ].join(' ');
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
@@ -252,13 +252,13 @@ class _MemberTile extends StatelessWidget {
   }
 }
 
-String _servicesLine(FamilyView view, List<String>? keys) {
+String _servicesLine(AppLocalizations l, FamilyView view, List<String>? keys) {
   final mods = view.payModules;
-  if (keys == null) return mods.isEmpty ? 'None in your area yet' : familyList([for (final m in mods) m.name]);
+  if (keys == null) return mods.isEmpty ? l.familyServicesNoneInArea : familyList([for (final m in mods) m.name]);
   final names = [
     for (final k in keys) mods.where((m) => m.key == k).firstOrNull?.name ?? bookingModule(k)?.name ?? k,
   ];
-  return names.isEmpty ? 'None' : familyList(names);
+  return names.isEmpty ? l.familyServicesNone : familyList(names);
 }
 
 /// What one member gets and has agreed to (the host's view).
@@ -276,37 +276,41 @@ class _MemberCard extends StatelessWidget {
     final s = view.settings;
     final rows = <(IconData, String, String)>[
       if (m.isChild) ...[
-        (Icons.payments_outlined, 'Pays with', 'My GET.wallet only'),
-        (Icons.apps, 'Services', _servicesLine(view, m.services)),
-        (Icons.pin_outlined, 'Pickup code', 'New 4 digits every ride'),
-        if (s.womenDriversForChildren) (Icons.woman_outlined, 'Driver', 'Women drivers (admin rule)'),
-        (Icons.directions_walk, 'Rides alone', 'From ${s.aloneAge}; younger with an adult'),
+        (Icons.payments_outlined, context.t.familyRowPaysWith, context.t.familyRowWalletOnly),
+        (Icons.apps, context.t.familyRowServices, _servicesLine(context.t, view, m.services)),
+        (Icons.pin_outlined, context.t.familyPickupCode, context.t.familyRowNewDigits),
+        if (s.womenDriversForChildren) (Icons.woman_outlined, context.t.familyRowDriver, context.t.familyRowWomenDrivers),
+        (Icons.directions_walk, context.t.familyRowRidesAlone, context.t.familyRowAloneFrom('${s.aloneAge}')),
       ] else ...[
         (
           Icons.payments_outlined,
-          m.isInvited ? 'Will pay with my GET.wallet' : 'Pays with my GET.wallet',
+          m.isInvited ? context.t.familyRowWillPay : context.t.familyRowPays,
           m.monthlyLimit == null
-              ? 'Up to ${_m(m.limit)} a month${m.isActive ? ' · ${_m(m.left)} left' : ''}'
-              : '${_m(m.monthlyLimit!)} a month${m.isActive ? ' · ${_m(m.left)} left' : ''}',
+              ? (m.isActive
+                  ? context.t.familyLimitUpToLeft(_m(m.limit), _m(m.left))
+                  : context.t.familyLimitUpTo(_m(m.limit)))
+              : (m.isActive
+                  ? context.t.familyLimitMonthLeft(_m(m.monthlyLimit!), _m(m.left))
+                  : context.t.familyLimitMonth(_m(m.monthlyLimit!))),
         ),
-        if (m.perRideLimit != null) (Icons.receipt_long_outlined, 'Per trip', 'Up to ${_m(m.perRideLimit!)}'),
-        (Icons.apps, 'Services $first can use', _servicesLine(view, m.services)),
+        if (m.perRideLimit != null) (Icons.receipt_long_outlined, context.t.familyRowPerTrip, context.t.familyUpTo(_m(m.perRideLimit!))),
+        (Icons.apps, context.t.familyRowServicesOf(first), _servicesLine(context.t, view, m.services)),
         (
           Icons.location_on_outlined,
-          'Location I can see',
+          context.t.familyRowLocation,
           m.isInvited
-              ? (m.location == FamilyLocationRule.never ? 'Never' : 'Only once they join')
+              ? (m.location == FamilyLocationRule.never ? context.t.familyLocationNever : context.t.familyLocationOnceJoined)
               : m.locationNow.label +
-                  (m.locationPending != null ? ' (asked: ${m.locationPending!.label.toLowerCase()})' : ''),
+                  (m.locationPending != null ? context.t.familyLocationAsked(m.locationPending!.label.toLowerCase()) : ''),
         ),
-        (Icons.visibility_outlined, 'Who can see $first', 'Me (they see this list)'),
+        (Icons.visibility_outlined, context.t.familyRowWhoCanSee(first), context.t.familyRowMe),
       ],
     ];
     final note = m.isChild
-        ? 'Rides alone from ${s.aloneAge} (admin rule); younger rides with an adult.'
+        ? context.t.familyNoteChild('${s.aloneAge}')
         : m.isInvited
-            ? '$first reads all of this before accepting.'
-            : '$first saw these rules when joining and gets a notice when they change. They can leave any time.';
+            ? context.t.familyNoteInvited(first)
+            : context.t.familyNoteMember(first);
     return Card(
       key: const ValueKey('family-member-card'),
       margin: const EdgeInsets.only(top: 4),
@@ -333,7 +337,7 @@ class _MemberCard extends StatelessWidget {
               onPressed: () async {
                 if (await confirmRemoveFamilyMember(context, m)) onChanged();
               },
-              child: Text(m.isInvited ? 'Cancel invite' : 'Remove'),
+              child: Text(m.isInvited ? context.t.familyCancelInvite : context.t.familyRemove),
             ),
             if (!m.isInvited || !m.isChild)
               TextButton(
@@ -341,7 +345,7 @@ class _MemberCard extends StatelessWidget {
                 onPressed: () async {
                   if (await openEditFamilyMember(context, view, m)) onChanged();
                 },
-                child: const Text('Change'),
+                child: Text(context.t.familyChange),
               ),
           ]),
         ]),
@@ -370,12 +374,12 @@ class _MemberView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final t = Theme.of(context);
     final me = view.me!;
-    final host = view.hostName ?? 'Your host';
+    final host = view.hostName ?? context.t.familyYourHost;
     final first = host.split(' ').first;
     final sharedNow = me.locationNow == FamilyLocationRule.always;
     final canAlways = me.location == FamilyLocationRule.always;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Text('You\'re in ${possessive(host)} family', style: t.textTheme.titleLarge),
+      Text(context.t.familyYoureIn(possessive(host)), style: t.textTheme.titleLarge),
       const SizedBox(height: 8),
       if (sharedNow)
         Align(alignment: Alignment.centerLeft, child: SharedWithFamilyChip(onTap: () {}, open: true)),
@@ -383,18 +387,19 @@ class _MemberView extends ConsumerWidget {
         child: Padding(
           padding: const EdgeInsets.all(14),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('What the family covers', style: t.textTheme.titleSmall),
+            Text(context.t.familyWhatCovers, style: t.textTheme.titleSmall),
             const SizedBox(height: 4),
             Text(
-              '${familyPayLabel(host)}: ${_m(me.left)} left of ${_m(me.limit)} this month'
-              '${me.perRideLimit == null ? '' : ', up to ${_m(me.perRideLimit!)} a trip'}.',
+              me.perRideLimit == null
+                  ? context.t.familyCoversLine(familyPayLabel(host), _m(me.left), _m(me.limit))
+                  : context.t.familyCoversLinePerTrip(
+                      familyPayLabel(host), _m(me.left), _m(me.limit), _m(me.perRideLimit!)),
               key: const ValueKey('family-me-covers'),
             ),
-            Text('Services: ${_servicesLine(view, me.services)}.'),
+            Text(context.t.familyServicesLine(_servicesLine(context.t, view, me.services))),
             const SizedBox(height: 4),
             Text(
-              'Tips, waiting, luggage, add-ons, cancel fees and owed fees on a family trip go to $first too, '
-              'inside your limit.',
+              context.t.familyCoversFees(first),
               style: t.textTheme.bodySmall,
             ),
           ]),
@@ -405,21 +410,21 @@ class _MemberView extends ConsumerWidget {
         child: Padding(
           padding: const EdgeInsets.all(14),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('Who can see you', style: t.textTheme.titleSmall),
+            Text(context.t.familyWhoCanSeeYou, style: t.textTheme.titleSmall),
             const SizedBox(height: 4),
             Text(switch (me.locationNow) {
-              FamilyLocationRule.never => '$first (family host): not your location. $first sees the trips the family pays for.',
-              FamilyLocationRule.ride => '$first (family host): your location while you are on a ride the family covers.',
-              FamilyLocationRule.always => '$first (family host): your location, while Share with family is on.',
+              FamilyLocationRule.never => context.t.familyWhoNever(first),
+              FamilyLocationRule.ride => context.t.familyWhoRide(first),
+              FamilyLocationRule.always => context.t.familyWhoAlways(first),
             }),
             const SizedBox(height: 4),
-            const Text('GET.ride safety team: only when they open it for a report or SOS; every look is logged.'),
+            Text(context.t.familySafetyTeam),
             if (canAlways)
               SwitchListTile(
                 key: const ValueKey('family-share-always'),
                 contentPadding: EdgeInsets.zero,
-                title: const Text('Share with family'),
-                subtitle: Text('Let $first see where you are, also when you are not on a ride.'),
+                title: Text(context.t.familyShareWithFamily),
+                subtitle: Text(context.t.familyShareSub(first)),
                 value: me.shareAlways,
                 onChanged: (v) => _consent(context, ref, shareAlways: v),
               ),
@@ -432,7 +437,7 @@ class _MemberView extends ConsumerWidget {
           child: Padding(
             padding: const EdgeInsets.all(14),
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              Text('$first asks to see more', style: t.textTheme.titleSmall),
+              Text(context.t.familyAsksMore(first), style: t.textTheme.titleSmall),
               const SizedBox(height: 4),
               Text(me.locationPending!.memberLine),
               const SizedBox(height: 8),
@@ -441,7 +446,7 @@ class _MemberView extends ConsumerWidget {
                   child: OutlinedButton(
                     key: const ValueKey('family-raise-keep'),
                     onPressed: () => _consent(context, ref, acceptRaise: false),
-                    child: const Text('Keep as it is'),
+                    child: Text(context.t.familyKeepAsIs),
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -449,7 +454,7 @@ class _MemberView extends ConsumerWidget {
                   child: FilledButton(
                     key: const ValueKey('family-raise-accept'),
                     onPressed: () => _consent(context, ref, acceptRaise: true),
-                    child: const Text('Accept'),
+                    child: Text(context.t.familyAccept),
                   ),
                 ),
               ]),
@@ -467,12 +472,12 @@ class _MemberView extends ConsumerWidget {
             id: 'family.leave',
             context: context,
             builder: (c) => AlertDialog(
-              title: const Text('Leave the family?'),
-              content: Text('Sharing stops at once and $first no longer pays for your trips.'),
+              title: Text(context.t.familyLeaveQ),
+              content: Text(context.t.familyLeaveBody(first)),
               actions: [
-                TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Stay')),
+                TextButton(onPressed: () => Navigator.pop(c, false), child: Text(context.t.familyStay)),
                 FilledButton(key: const ValueKey('family-leave-confirm'), onPressed: () => Navigator.pop(c, true),
-                    child: const Text('Leave')),
+                    child: Text(context.t.familyLeave)),
               ],
             ),
           );
@@ -480,12 +485,12 @@ class _MemberView extends ConsumerWidget {
           try {
             await ref.read(familyRepositoryProvider).leave();
             onChanged();
-            if (context.mounted) showInfo(context, 'You left the family. Nothing is shared any more.');
+            if (context.mounted) showInfo(context, context.t.familyLeft);
           } catch (e) {
             if (context.mounted) showError(context, e);
           }
         },
-        child: const Text('Leave family'),
+        child: Text(context.t.familyLeaveFamily),
       ),
     ]);
   }
@@ -499,7 +504,7 @@ class _ViewLogButton extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) => TextButton.icon(
     key: const ValueKey('family-view-log'),
     icon: const Icon(Icons.policy_outlined),
-    label: const Text('Admin looks at my family'),
+    label: Text(context.t.familyAdminLooks),
     onPressed: () => showAppSheet<void>(
       id: 'family.view-log',
       context: context,
@@ -508,22 +513,22 @@ class _ViewLogButton extends ConsumerWidget {
         builder: (c, ref, _) => Padding(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Text('Admin looks at my family', style: Theme.of(c).textTheme.titleMedium),
+            Text(c.t.familyAdminLooks, style: Theme.of(c).textTheme.titleMedium),
             const SizedBox(height: 4),
-            const Text('An admin opens a family only with a reason. Every look is logged here.'),
+            Text(c.t.familyAdminLooksNote),
             const SizedBox(height: 8),
             AsyncView(
               value: ref.watch(familyViewLogProvider),
               onRetry: () => ref.invalidate(familyViewLogProvider),
               data: (log) => log.isEmpty
-                  ? const Padding(padding: EdgeInsets.all(8), child: Text('No looks so far.', key: ValueKey('family-log-empty')))
+                  ? Padding(padding: const EdgeInsets.all(8), child: Text(c.t.familyNoLooks, key: const ValueKey('family-log-empty')))
                   : Column(children: [
                       for (final e in log)
                         ListTile(
                           contentPadding: EdgeInsets.zero,
                           leading: const Icon(Icons.history),
                           title: Text('${familyViewReasons[e.kind] ?? e.kind}: ${e.reason}'),
-                          subtitle: Text('${e.by ?? 'GET.ride admin'} · ${e.at == null ? '' : formatDateForUser(e.at)}'),
+                          subtitle: Text('${e.by ?? c.t.familyGetRideAdmin} · ${e.at == null ? '' : formatDateForUser(e.at)}'),
                         ),
                     ]),
             ),
@@ -545,8 +550,8 @@ class _InviteCard extends StatelessWidget {
     key: ValueKey('family-invite-${invite.member.id}'),
     child: ListTile(
       leading: const Icon(Icons.mail_outline),
-      title: Text('${invite.hostName} added you to their family'),
-      subtitle: const Text('Read what joining means. Nothing is shared until you tap Join.'),
+      title: Text(context.t.familyAddedYou(invite.hostName)),
+      subtitle: Text(context.t.familyReadWhatJoining),
       trailing: const Icon(Icons.chevron_right),
       onTap: () async {
         final changed = await Navigator.of(context).push<bool>(
@@ -581,21 +586,21 @@ class FamilyInviteScreen extends ConsumerWidget {
             shown: [for (final (_, text) in terms) text]);
         if (!context.mounted) return;
         Navigator.of(context).pop(true);
-        if (join) showInfo(context, 'You joined ${possessive(invite.hostName)} family. You can leave at any time.');
+        if (join) showInfo(context, context.t.familyJoined(possessive(invite.hostName)));
       } catch (e) {
         if (context.mounted) showError(context, e);
       }
     }
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Family invite')),
+      appBar: AppBar(title: Text(context.t.familyInviteAppBar)),
       body: ListView(padding: const EdgeInsets.all(16), children: [
         ResponsiveCenter(
           maxWidth: 560,
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Text('${invite.hostName.split(' ').first} added you to their family', style: t.textTheme.titleLarge),
+            Text(context.t.familyAddedYou(invite.hostName.split(' ').first), style: t.textTheme.titleLarge),
             const SizedBox(height: 6),
-            const Text('Read what joining means. Nothing is shared until you tap Join.'),
+            Text(context.t.familyReadWhatJoining),
             const SizedBox(height: 12),
             for (final (icon, text) in terms)
               Padding(
@@ -612,7 +617,7 @@ class FamilyInviteScreen extends ConsumerWidget {
                 child: BusyButton.outlined(
                   key: const ValueKey('family-not-now'),
                   onPressed: () => answer(false),
-                  child: const Text('Not now'),
+                  child: Text(context.t.familyNotNow),
                 ),
               ),
               const SizedBox(width: 8),
@@ -620,7 +625,7 @@ class FamilyInviteScreen extends ConsumerWidget {
                 child: BusyButton.filled(
                   key: const ValueKey('family-join'),
                   onPressed: () => answer(true),
-                  child: const Text('Join family'),
+                  child: Text(context.t.familyJoinFamily),
                 ),
               ),
             ]),
