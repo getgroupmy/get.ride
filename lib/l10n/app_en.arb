@@ -37808,5 +37808,2070 @@
   "wSideMenuPassengerModeButton": "Passenger Mode",
   "@wSideMenuPassengerModeButton": {
     "description": "Side menu item (rider and driver app menu, or the side rail on a tablet)."
-  }
+  },
+  "kGateSnapOther": "Other",
+  "@kGateSnapOther": {
+    "description": "Heading of the airport gate group for gates that have no group, in the gate picker."
+  },
+  "kRideCallYourDriver": "Your driver",
+  "@kRideCallYourDriver": {
+    "description": "On the in-app call screen: the other person when no name is known and they are the driver."
+  },
+  "kRideCallYourPassenger": "Your passenger",
+  "@kRideCallYourPassenger": {
+    "description": "On the in-app call screen: the other person when no name is known and they are the passenger."
+  },
+  "kRideCallRideTo": "Ride to {place}",
+  "@kRideCallRideTo": {
+    "description": "Line under the caller's name on the in-app call screen. {place} is the ride's drop-off.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "kRideCallAlreadyOnCall": "There is already a call on this ride.",
+  "kRideCallOnlyDuringRide": "Calls are only available during the ride.",
+  "kRideCallCouldNotPlace": "Couldn't place the call. Check your connection and try again.",
+  "kRiderRatingTripOne": "1 trip",
+  "@kRiderRatingTripOne": {
+    "description": "Next to a rider's name on a ride request: their trip count when it is one."
+  },
+  "kRiderRatingTripsMany": "{count} trips",
+  "@kRiderRatingTripsMany": {
+    "description": "Next to a rider's name on a ride request: their trip count.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "kRiderRatingNoRatings": "No ratings yet",
+  "@kRiderRatingNoRatings": {
+    "description": "The rider's own rating on Profile when they have none."
+  },
+  "kRiderRatingFromOne": "{rating} from 1 rating",
+  "@kRiderRatingFromOne": {
+    "description": "The rider's own rating on Profile. {rating} is the average, e.g. 4.80.",
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      }
+    }
+  },
+  "kRiderRatingFromMany": "{rating} from {count} ratings",
+  "@kRiderRatingFromMany": {
+    "description": "The rider's own rating on Profile. {rating} is the average, e.g. 4.80; {count} how many ratings.",
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "kRiderRatingTooLate": "It's too late to rate this trip.",
+  "kRiderRatingNotFinished": "You can rate a rider once the trip is finished.",
+  "kRiderRatingSendFailed": "Couldn't send the rating. Check your connection and try again.",
+  "kSearchStageSearchingTitle": "Searching for drivers",
+  "@kSearchStageSearchingTitle": {
+    "description": "Headline on the rider's search sheet while drivers are found (cycles every few seconds)."
+  },
+  "kSearchStageSearchingSubtitle": "All drivers verified",
+  "@kSearchStageSearchingSubtitle": {
+    "description": "Line under the headline on the rider's search sheet while drivers are found."
+  },
+  "kSearchStageOfferingTitle": "Offering your fare",
+  "@kSearchStageOfferingTitle": {
+    "description": "Headline on the rider's search sheet while drivers are found (cycles every few seconds)."
+  },
+  "kSearchStageOfferingSubtitle": "Drivers nearby can see your price",
+  "@kSearchStageOfferingSubtitle": {
+    "description": "Line under the headline on the rider's search sheet while drivers are found."
+  },
+  "kSearchStageWaitingTitle": "Waiting for responses",
+  "@kSearchStageWaitingTitle": {
+    "description": "Headline on the rider's search sheet while drivers are found (cycles every few seconds)."
+  },
+  "kSearchStageWaitingSubtitle": "You choose your driver",
+  "@kSearchStageWaitingSubtitle": {
+    "description": "Line under the headline on the rider's search sheet while drivers are found."
+  },
+  "kSearchStageFurtherTitle": "Searching further",
+  "@kSearchStageFurtherTitle": {
+    "description": "Headline on the rider's search sheet while drivers are found (cycles every few seconds)."
+  },
+  "kSearchStageFurtherSubtitle": "Expanding search area",
+  "@kSearchStageFurtherSubtitle": {
+    "description": "Line under the headline on the rider's search sheet while drivers are found."
+  },
+  "kSearchStageSendingTitle": "Sending your request",
+  "@kSearchStageSendingTitle": {
+    "description": "Headline on the rider's search sheet while drivers are found (cycles every few seconds)."
+  },
+  "kSearchStageSendingSubtitle": "Drivers nearby can see your ride",
+  "@kSearchStageSendingSubtitle": {
+    "description": "Line under the headline on the rider's search sheet while drivers are found."
+  },
+  "kTripStartWrongCode": "That code is not correct. Ask the passenger to check it in their app.",
+  "kTripStartTooManyTries": "Too many wrong codes. Try again in {minutes} min, or ask the passenger to contact support.",
+  "@kTripStartTooManyTries": {
+    "description": "Shown to the driver when the trip start code was wrong too often. {minutes} is a whole number of minutes.",
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "kPartnerDocCheckNotUploaded": "not uploaded",
+  "@kPartnerDocCheckNotUploaded": {
+    "description": "Why a document blocks the driver from going online, in brackets after its name: \"• Driving licence (not uploaded)\"."
+  },
+  "kPartnerDocCheckRejected": "rejected",
+  "@kPartnerDocCheckRejected": {
+    "description": "Why a document blocks the driver from going online, in brackets after its name: \"• Driving licence (rejected)\"."
+  },
+  "kPartnerDocCheckExpired": "expired",
+  "@kPartnerDocCheckExpired": {
+    "description": "Why a document blocks the driver from going online, in brackets after its name: \"• Driving licence (expired)\"."
+  },
+  "kPartnerDocCheckMore": "• +{count} more",
+  "@kPartnerDocCheckMore": {
+    "description": "Last line of the list of documents that block the driver: how many more are not listed.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "kReferralMessage": "Join me on GET.ride!\n\nSign up with my referral code {code} and we both earn bonus GET.coin to spend on rides.\n\n{link}",
+  "@kReferralMessage": {
+    "description": "Invitation text the user shares with a friend. {code} is their referral code; {link} the invite link.",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "link": {
+        "type": "String"
+      }
+    }
+  },
+  "kReferralInvitedToRide": "You're invited to ride",
+  "@kReferralInvitedToRide": {
+    "description": "Headline of the invite card image when the inviter has no name."
+  },
+  "kReferralNameInviting": "{name} is inviting you to ride",
+  "@kReferralNameInviting": {
+    "description": "Headline of the invite card image. {name} is the inviter's name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "kReferralAppliedBonus": "Referral applied. Welcome bonus: {coins} added to your GET.coin.",
+  "@kReferralAppliedBonus": {
+    "description": "After sign-up with a referral code. {coins} is an amount of GET.coin, e.g. \"5 GC\".",
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "kReferralApplied": "Referral applied.",
+  "kReferralNotFound": "That referral code wasn't found.",
+  "kReferralOwnCode": "You can't use your own referral code.",
+  "kReferralAlreadyApplied": "A referral code was already applied to this account.",
+  "kReferralOff": "Referral rewards are switched off right now.",
+  "kReferralNewOnly": "Referral codes can only be used when an account is new.",
+  "kReferralSignInAgain": "Sign in again to apply the referral code.",
+  "kReferralCouldNotApply": "The referral code couldn't be applied.",
+  "kReferralBonusBoth": "Invite a friend: they get {friendCoins} and you get {yourCoins} when they sign up with your code.",
+  "@kReferralBonusBoth": {
+    "description": "On the invite card. Both are an amount of GET.coin, e.g. \"5 GC\".",
+    "placeholders": {
+      "friendCoins": {
+        "type": "String"
+      },
+      "yourCoins": {
+        "type": "String"
+      }
+    }
+  },
+  "kReferralBonusFriend": "Invite a friend: they get {coins} when they sign up with your code.",
+  "@kReferralBonusFriend": {
+    "description": "On the invite card. {coins} is an amount of GET.coin, e.g. \"5 GC\".",
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "kReferralBonusYou": "Invite a friend: you get {coins} when they sign up with your code.",
+  "@kReferralBonusYou": {
+    "description": "On the invite card. {coins} is an amount of GET.coin, e.g. \"5 GC\".",
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "kReferralSignupHint": "Invited by a friend? You get {coins}.",
+  "@kReferralSignupHint": {
+    "description": "Hint under the referral code field at sign-up. {coins} is an amount of GET.coin, e.g. \"5 GC\".",
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "kHourlyHireHours": "{hours} hr",
+  "@kHourlyHireHours": {
+    "description": "Hire length in hours, e.g. \"4 hr\", \"1.5 hr\". {hours} is the number.",
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "kHourlyHireMinutes": "{minutes} min",
+  "@kHourlyHireMinutes": {
+    "description": "Hire time in minutes, e.g. \"30 min\".",
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "kHourlyHireHoursMinutes": "{hours} hr {minutes} min",
+  "@kHourlyHireHoursMinutes": {
+    "description": "Hire time, e.g. \"1 hr 30 min\".",
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "kHourlyHireTitle": "Hourly hire · {hours}",
+  "@kHourlyHireTitle": {
+    "description": "Title of an hourly hire booking. {hours} is a length of time, e.g. \"4 hr\".",
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "kHourlyHireRateLine": "{rate} / hr · {km} km included",
+  "@kHourlyHireRateLine": {
+    "description": "Under a hire price. {rate} is a money amount; {km} a number of km.",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      },
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "kHourlyHireTermsLine": "Overtime {overtime} / hr, extra km {extraKm} / km, fuel included",
+  "@kHourlyHireTermsLine": {
+    "description": "What is not in the hire price. Both are money amounts.",
+    "placeholders": {
+      "overtime": {
+        "type": "String"
+      },
+      "extraKm": {
+        "type": "String"
+      }
+    }
+  },
+  "kHourlyHireHire": "Hire",
+  "@kHourlyHireHire": {
+    "description": "Fallback name of a multi-day hire booking, in \"Hire · day 2 of 3\"."
+  },
+  "kHourlyHireDayHeading": "{title} · day {day} of {days}",
+  "@kHourlyHireDayHeading": {
+    "description": "Heading of one day of a multi-day hire, e.g. \"Daily hire · day 2 of 3\". {title} is the package's name.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "kHourlyHireUsedOf": "{used} of {total}",
+  "@kHourlyHireUsedOf": {
+    "description": "Hire time used so far, e.g. \"1 hr 20 min of 4 hr\".",
+    "placeholders": {
+      "used": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "kHourlyHireLine": "Hourly hire {hours}",
+  "@kHourlyHireLine": {
+    "description": "Receipt line of an hourly hire, on screen. {hours} is a length of time, e.g. \"4 hr\".",
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "kHourlyHireSpan": "{title}, {start} to {end}",
+  "@kHourlyHireSpan": {
+    "description": "A scheduled hire: \"Hourly hire · 4 hr, 9:00 am to 1:00 pm\". {start} and {end} are clock times.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "kHourlyHireErrOff": "Hiring a driver by the hour is not available.",
+  "kHourlyHireErrServiceOff": "This vehicle can't be hired by the hour here. Choose another.",
+  "kHourlyHireErrNoRate": "This vehicle has no hourly price here yet. Choose another.",
+  "kHourlyHireErrHours": "Choose a number of hours within the range shown.",
+  "kHourlyHireErrCash": "Hourly hire is paid in the app. Choose GET.wallet.",
+  "kHourlyHireErrNowOff": "Hourly hire can only be booked for later.",
+  "kHourlyHireErrLaterOff": "Hourly hire can't be booked for later.",
+  "kHourlyHireErrBusiness": "This hire can't be charged to a business account.",
+  "kHourlyHireErrBalance": "Top up your GET.wallet: the hire price is held until the hire ends.",
+  "kHourlyHireErrExtendPending": "An extension is already waiting for an answer.",
+  "kHourlyHireErrExtendGone": "This extension was already answered.",
+  "kHourlyHireErrExtendChoice": "Choose one of the times offered.",
+  "kHourlyHireErrNotOn": "This hire is not on the go.",
+  "kHourlyHireErrKm": "Enter the km driven (0 to 5000).",
+  "kHourlyHireErrDriverOff": "Turn on \"Take hourly hire\" in your preferences to take hourly hires.",
+  "kHourlyHireErrFixedFare": "Hourly hire is at a fixed price.",
+  "kHourlyHireErrEndUse": "Use End hire to finish an hourly hire.",
+  "kHourlyHireEarlyEndBooked": "Ending early still pays the hours booked.",
+  "kHourlyHireEarlyEndMinimum": "Ending early pays the hours used, at least {hours}.",
+  "@kHourlyHireEarlyEndMinimum": {
+    "description": "Shown to the rider before ending a hire early. {hours} is a length of time, e.g. \"4 hr\".",
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "kHourlyHireEarlyEndUsed": "Ending early pays the hours used.",
+  "kMultiDayHireMon": "Mon",
+  "@kMultiDayHireMon": {
+    "description": "Short weekday name on the hire day chips and in \"Mon to Fri\"."
+  },
+  "kMultiDayHireTue": "Tue",
+  "@kMultiDayHireTue": {
+    "description": "Short weekday name on the hire day chips and in \"Mon to Fri\"."
+  },
+  "kMultiDayHireWed": "Wed",
+  "@kMultiDayHireWed": {
+    "description": "Short weekday name on the hire day chips and in \"Mon to Fri\"."
+  },
+  "kMultiDayHireThu": "Thu",
+  "@kMultiDayHireThu": {
+    "description": "Short weekday name on the hire day chips and in \"Mon to Fri\"."
+  },
+  "kMultiDayHireFri": "Fri",
+  "@kMultiDayHireFri": {
+    "description": "Short weekday name on the hire day chips and in \"Mon to Fri\"."
+  },
+  "kMultiDayHireSat": "Sat",
+  "@kMultiDayHireSat": {
+    "description": "Short weekday name on the hire day chips and in \"Mon to Fri\"."
+  },
+  "kMultiDayHireSun": "Sun",
+  "@kMultiDayHireSun": {
+    "description": "Short weekday name on the hire day chips and in \"Mon to Fri\"."
+  },
+  "kMultiDayHireDayOne": "1 day",
+  "@kMultiDayHireDayOne": {
+    "description": "Length of a hire booking."
+  },
+  "kMultiDayHireDaysMany": "{count} days",
+  "@kMultiDayHireDaysMany": {
+    "description": "Length of a hire booking, e.g. \"3 days\".",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "kMultiDayHireWeekOne": "1 week",
+  "@kMultiDayHireWeekOne": {
+    "description": "Length of a weekly hire."
+  },
+  "kMultiDayHireWeeksMany": "{count} weeks",
+  "@kMultiDayHireWeeksMany": {
+    "description": "Length of a weekly hire, e.g. \"2 weeks\".",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "kMultiDayHireMonthOne": "1 month",
+  "@kMultiDayHireMonthOne": {
+    "description": "Length of a monthly hire."
+  },
+  "kMultiDayHireMonthsMany": "{count} months",
+  "@kMultiDayHireMonthsMany": {
+    "description": "Length of a monthly hire, e.g. \"3 months\".",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "kMultiDayHireLeadHours": "Book at least {hours} hours ahead.",
+  "@kMultiDayHireLeadHours": {
+    "description": "Why a hire's first day can't be booked. {hours} is a number.",
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "kMultiDayHireAheadDays": "Book up to {days} days ahead.",
+  "@kMultiDayHireAheadDays": {
+    "description": "Why a hire's first day can't be booked. {days} is a number.",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "kMultiDayHireMealAllowance": "Meal allowance",
+  "@kMultiDayHireMealAllowance": {
+    "description": "A line in a hire's price: the driver's meal allowance."
+  },
+  "kMultiDayHireOvernightAllowance": "Overnight allowance",
+  "@kMultiDayHireOvernightAllowance": {
+    "description": "A line in a hire's price: the driver's overnight allowance."
+  },
+  "kMultiDayHireStatusEachDay": "Finding a driver for each day",
+  "@kMultiDayHireStatusEachDay": {
+    "description": "Status of the rider's hire booking."
+  },
+  "kMultiDayHireStatusEndingEarly": "Ending early, with notice",
+  "@kMultiDayHireStatusEndingEarly": {
+    "description": "Status of the rider's hire booking."
+  },
+  "kMultiDayHireStatusEveryDay": "Finding a driver for every day",
+  "@kMultiDayHireStatusEveryDay": {
+    "description": "Status of the rider's hire booking."
+  },
+  "kMultiDayHireStatusConfirmed": "Driver confirmed",
+  "@kMultiDayHireStatusConfirmed": {
+    "description": "Status of the rider's hire booking."
+  },
+  "kMultiDayHireStatusOnTheGo": "On the go",
+  "@kMultiDayHireStatusOnTheGo": {
+    "description": "Status of the rider's hire booking: it is under way."
+  },
+  "kMultiDayHireStatusCompleted": "Completed",
+  "@kMultiDayHireStatusCompleted": {
+    "description": "Status of the rider's hire booking."
+  },
+  "kMultiDayHireStatusCancelled": "Cancelled",
+  "@kMultiDayHireStatusCancelled": {
+    "description": "Status of the rider's hire booking."
+  },
+  "kMultiDayHireStatusNoDriver": "No driver found",
+  "@kMultiDayHireStatusNoDriver": {
+    "description": "Status of the rider's hire booking."
+  },
+  "kMultiDayHirePayBusiness": "Charged to the business account, day by day",
+  "@kMultiDayHirePayBusiness": {
+    "description": "How a hire booking is paid."
+  },
+  "kMultiDayHirePaid": "Paid {amount}",
+  "@kMultiDayHirePaid": {
+    "description": "How a hire booking is paid. {amount} is a money amount.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kMultiDayHireDepositPaidBalance": "Deposit {deposit} paid, {balance} on day 1",
+  "@kMultiDayHireDepositPaidBalance": {
+    "description": "How a hire booking is paid. Both are money amounts.",
+    "placeholders": {
+      "deposit": {
+        "type": "String"
+      },
+      "balance": {
+        "type": "String"
+      }
+    }
+  },
+  "kMultiDayHireDepositPaidDaily": "Deposit {deposit} paid; the rest is paid as each day ends",
+  "@kMultiDayHireDepositPaidDaily": {
+    "description": "How a hire booking is paid. {deposit} is a money amount.",
+    "placeholders": {
+      "deposit": {
+        "type": "String"
+      }
+    }
+  },
+  "kMultiDayHireDayOf": "Day {day} of {days}",
+  "@kMultiDayHireDayOf": {
+    "description": "Which day of a multi-day hire, e.g. \"Day 2 of 3\".",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "kMultiDayHireSpan": "{length} from {date}, {time} · {hours} a day",
+  "@kMultiDayHireSpan": {
+    "description": "A daily hire booking: \"3 days from Mon 2 Nov, 9:00 am · 10 hr a day\". {length} like \"3 days\", {date} a date, {time} a clock time, {hours} like \"10 hr\".",
+    "placeholders": {
+      "length": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "kMultiDayHirePeriodSpan": "{length} from {date}, {time} · {weekdays} · {hours} a day",
+  "@kMultiDayHirePeriodSpan": {
+    "description": "A weekly or monthly hire: \"2 weeks from Mon 2 Nov, 9:00 am · Mon to Fri · 8 hr a day\". {length} like \"2 weeks\", {date} a date, {time} a clock time, {weekdays} like \"Mon to Fri\", {hours} like \"8 hr\".",
+    "placeholders": {
+      "length": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "weekdays": {
+        "type": "String"
+      },
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "kMultiDayHireNoDay": "No day",
+  "@kMultiDayHireNoDay": {
+    "description": "The working days of a hire when none is picked."
+  },
+  "kMultiDayHireEveryDay": "Every day",
+  "@kMultiDayHireEveryDay": {
+    "description": "The working days of a hire when all seven are picked."
+  },
+  "kMultiDayHireDayRange": "{first} to {last}",
+  "@kMultiDayHireDayRange": {
+    "description": "A run of working days, e.g. \"Mon to Fri\". Both are short weekday names.",
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "kMultiDayHireLateDeposit": "After that the deposit is kept.",
+  "@kMultiDayHireLateDeposit": {
+    "description": "After the free cancel time of a hire."
+  },
+  "kMultiDayHireLatePercent": "After that {percent}% of the price is kept.",
+  "@kMultiDayHireLatePercent": {
+    "description": "After the free cancel time of a hire. {percent} is a number.",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "kMultiDayHireLateFirstDay": "After that the first day is charged.",
+  "@kMultiDayHireLateFirstDay": {
+    "description": "After the free cancel time of a hire."
+  },
+  "kMultiDayHireErrDays": "Choose a number of days within the range shown.",
+  "kMultiDayHireErrPeriods": "Choose a number of weeks or months within the range shown.",
+  "kMultiDayHireErrWeekdays": "Choose the days of the week with at least one working day.",
+  "kMultiDayHireErrDepositOff": "This hire is paid in full when you book it.",
+  "kMultiDayHireErrLead": "Choose a later first day.",
+  "kMultiDayHireErrAhead": "Choose a sooner first day.",
+  "kMultiDayHireErrPay": "This hire is paid from GET.wallet, or charged to a business account.",
+  "kMultiDayHireErrPrepayOff": "Paying the whole hire now is not offered. Pay the deposit.",
+  "kMultiDayHireErrBookingLimit": "You already have as many hires booked as allowed.",
+  "kMultiDayHireErrWholeBooking": "This hire is taken for all its days: accept it from the hire's card.",
+  "kMultiDayHireErrBookingCancel": "Cancel the hire from its booking: its days are cancelled together.",
+  "kPartnerTypeRulesEnterYear": "Enter the vehicle's year: vehicles for {type} must be at most {years} years old.",
+  "@kPartnerTypeRulesEnterYear": {
+    "description": "Vehicle registration. {type} is the driver's Partner Service type (e.g. Teksi); {years} the most years allowed.",
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "years": {
+        "type": "String"
+      }
+    }
+  },
+  "kPartnerTypeRulesEnterYearIn": "Enter the vehicle's year: vehicles for {type} in {place} must be at most {years} years old.",
+  "@kPartnerTypeRulesEnterYearIn": {
+    "description": "Vehicle registration. {type} is the driver's Partner Service type (e.g. Teksi); {years} the most years allowed; {place} the region the limit is for.",
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      },
+      "years": {
+        "type": "String"
+      }
+    }
+  },
+  "kPartnerTypeRulesTooOld": "Vehicles for {type} must be at most {years} years old (this one is {age}).",
+  "@kPartnerTypeRulesTooOld": {
+    "description": "Vehicle registration. {type} is the driver's Partner Service type (e.g. Teksi); {years} the most years allowed; {age} the vehicle's age in years.",
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "years": {
+        "type": "String"
+      },
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "kPartnerTypeRulesTooOldIn": "Vehicles for {type} in {place} must be at most {years} years old (this one is {age}).",
+  "@kPartnerTypeRulesTooOldIn": {
+    "description": "Vehicle registration. {type} is the driver's Partner Service type (e.g. Teksi); {years} the most years allowed; {place} the region the limit is for; {age} the vehicle's age in years.",
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      },
+      "years": {
+        "type": "String"
+      },
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "kPartnerTypeRulesHailNotOffered": "Street hail is not offered for your Partner Service type here. Use the app for e-hailing jobs instead.",
+  "kPromoCodesPercentOff": "{percent}% off",
+  "@kPromoCodesPercentOff": {
+    "description": "A promo's discount, e.g. \"10% off\". {percent} is a number.",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "kPromoCodesPercentOffUpTo": "{percent}% off (up to {max})",
+  "@kPromoCodesPercentOffUpTo": {
+    "description": "A promo's discount, e.g. \"10% off (up to RM3.00)\". {percent} is a number; {max} a money amount.",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "kPromoCodesAmountOff": "{amount} off",
+  "@kPromoCodesAmountOff": {
+    "description": "A promo's discount, e.g. \"RM5.00 off\". {amount} is a money amount.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kPromoCodesNotValid": "This code isn't valid.",
+  "kPromoCodesNotActiveYet": "This code isn't active yet.",
+  "kPromoCodesExpired": "This code has expired.",
+  "kPromoCodesRideType": "This code can't be used on this kind of ride.",
+  "kPromoCodesNotForYou": "This code isn't available on your account.",
+  "kPromoCodesFirstRideOnly": "This code is for your first ride only.",
+  "kPromoCodesNotNow": "This code can't be used at this time.",
+  "kPromoCodesOutsideArea": "This code doesn't apply to this pickup or drop-off.",
+  "kPromoCodesService": "This code doesn't apply to this service.",
+  "kPromoCodesMinFare": "The fare is under this code's minimum.",
+  "kPromoCodesUsedUp": "This code has been fully used.",
+  "kPromoCodesUsedByYou": "You've already used this code.",
+  "kPromoCodesRateLimited": "Too many tries. Please wait a few minutes and try again.",
+  "kPromoCodesEndedEarly": "The trip ended early, so the promo was not applied.",
+  "kPromoCodesCantUse": "This code can't be used on this ride.",
+  "kPromoCodesPayAbout": "You pay about {amount} after promo",
+  "@kPromoCodesPayAbout": {
+    "description": "Under the promo code. {amount} is a money amount.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kRiderAudioDriverLine": "Audio protection on (rider)",
+  "@kRiderAudioDriverLine": {
+    "description": "On the driver's trip screen when the rider records the trip."
+  },
+  "kRiderAudioDays": "{days} days",
+  "@kRiderAudioDays": {
+    "description": "How long an audio recording is kept, in whole days, e.g. \"2 days\".",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "kRiderAudioHours": "{hours} h",
+  "@kRiderAudioHours": {
+    "description": "How long an audio recording is kept, in hours, e.g. \"24 h\".",
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "kRiderAudioSummary": "Records on your phone during the trip; kept {keep}, never played in the app; support can ask for it if you report the trip",
+  "@kRiderAudioSummary": {
+    "description": "Line under the Audio protection switch. {keep} is how long the recording is kept, e.g. \"24 h\" or \"2 days\".",
+    "placeholders": {
+      "keep": {
+        "type": "String"
+      }
+    }
+  },
+  "kRiderAudioNotOffered": "Not offered here",
+  "@kRiderAudioNotOffered": {
+    "description": "Line under the Audio protection switch when it is not offered in this area."
+  },
+  "kRiderAudioConsent": "When on, your trip is recorded with your phone's microphone from the moment your driver starts the trip until the ride ends. The recording is encrypted and stays on your phone for {keep}, then it is deleted. You can't play it in the app. It is only sent to our team if a ride is reported to support and an agent asks for it. Your driver sees that audio protection is on.",
+  "@kRiderAudioConsent": {
+    "description": "Consent text under the Audio protection switch on the Safety page. {keep} is how long the recording is kept, e.g. \"24 h\" or \"2 days\".",
+    "placeholders": {
+      "keep": {
+        "type": "String"
+      }
+    }
+  },
+  "kRiderAudioPrivacyLine": "By turning this on, you agree to the processing of personal data for audio protection, and you tell your driver the trip is recorded, in line with the Privacy Notice.",
+  "kTripHandoverAnotherDriverNearby": "another driver nearby",
+  "@kTripHandoverAnotherDriverNearby": {
+    "description": "Lower-case fragment: who takes over the trip, put into \"{who} will finish your trip\" on the rider's handover card."
+  },
+  "kTripHandoverAnotherDriver": "another driver",
+  "@kTripHandoverAnotherDriver": {
+    "description": "Lower-case fragment: who takes over the trip, on the rider's handover card."
+  },
+  "kTripHandoverWaitingPassenger": "Waiting for the passenger to approve",
+  "@kTripHandoverWaitingPassenger": {
+    "description": "Driver's trip handover status."
+  },
+  "kTripHandoverAskingNearby": "Asking partners nearby: the first to accept takes it",
+  "@kTripHandoverAskingNearby": {
+    "description": "Driver's trip handover status."
+  },
+  "kTripHandoverWaitingPartner": "Waiting for the partner to accept",
+  "@kTripHandoverWaitingPartner": {
+    "description": "Driver's trip handover status."
+  },
+  "kTripHandoverWaitingFor": "Waiting for {name} to accept",
+  "@kTripHandoverWaitingFor": {
+    "description": "Driver's trip handover status. {name} is the other driver.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "kTripHandoverAnotherTakingOver": "Another partner is taking over the trip",
+  "@kTripHandoverAnotherTakingOver": {
+    "description": "Driver's trip handover status."
+  },
+  "kTripHandoverNameTakingOver": "{name} is taking over the trip",
+  "@kTripHandoverNameTakingOver": {
+    "description": "Driver's trip handover status. {name} is the other driver.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "kTripHandoverDeclinedRider": "The passenger would rather you finish the trip",
+  "@kTripHandoverDeclinedRider": {
+    "description": "Driver's trip handover status."
+  },
+  "kTripHandoverDeclinedDriver": "No partner took it. Please carry on.",
+  "@kTripHandoverDeclinedDriver": {
+    "description": "Driver's trip handover status."
+  },
+  "kTripHandoverWithdrew": "You withdrew it",
+  "@kTripHandoverWithdrew": {
+    "description": "Driver's trip handover status."
+  },
+  "kTripHandoverExpired": "No answer in time. Please carry on.",
+  "@kTripHandoverExpired": {
+    "description": "Driver's trip handover status."
+  },
+  "kTripHandoverShareAdded": "{amount} added to your GET credit",
+  "@kTripHandoverShareAdded": {
+    "description": "The handing-over driver's share. {amount} is a money amount, e.g. \"RM 4.20\".",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kTripHandoverShareSome": "You'll get a share of the trip's net earnings",
+  "kTripHandoverSharePercent": "You'll get {percent}% of the trip's net earnings",
+  "@kTripHandoverSharePercent": {
+    "description": "The handing-over driver's share. {percent} is a number.",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "kTripHandoverOfferTitle": "A driver needs you to take over a trip",
+  "@kTripHandoverOfferTitle": {
+    "description": "Title of a trip handover offer to another driver."
+  },
+  "kTripHandoverOfferTitleName": "{name} needs you to take over a trip",
+  "@kTripHandoverOfferTitleName": {
+    "description": "Title of a trip handover offer. {name} is the driver handing over.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "kTripHandoverTerms": "{fare} fare · you collect it and pass {percent}% of the net to them",
+  "@kTripHandoverTerms": {
+    "description": "Terms of a handover offer. {fare} is a money amount; {percent} a number.",
+    "placeholders": {
+      "fare": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "kTripHandoverTermsName": "{fare} fare · you collect it and pass {percent}% of the net to {name}",
+  "@kTripHandoverTermsName": {
+    "description": "Terms of a handover offer. {fare} is a money amount; {percent} a number; {name} the driver handing over.",
+    "placeholders": {
+      "fare": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "kTripSafetyInCarTitle": "Are you in the car?",
+  "kTripSafetyInCarBody": "Your trip has started, but your phone didn't seem to be with your driver.",
+  "kTripSafetyInCarOk": "Yes, I'm in the car",
+  "kTripSafetyApartTitle": "Are you still on your trip?",
+  "kTripSafetyApartBody": "Your phone and your driver's seem to be apart.",
+  "kTripSafetyApartOk": "I'm OK",
+  "@kTripSafetyApartOk": {
+    "description": "Button: the rider confirms they are safe."
+  },
+  "kTripSafetyLostWaiting": "Waiting for your driver",
+  "@kTripSafetyLostWaiting": {
+    "description": "Status of the rider's lost item report."
+  },
+  "kTripSafetyLostFound": "Found",
+  "@kTripSafetyLostFound": {
+    "description": "Status of the rider's lost item report."
+  },
+  "kTripSafetyLostNotFound": "Not found",
+  "@kTripSafetyLostNotFound": {
+    "description": "Status of the rider's lost item report."
+  },
+  "kTripSafetyLostReturned": "Returned",
+  "@kTripSafetyLostReturned": {
+    "description": "Status of the rider's lost item report."
+  },
+  "kTripSafetyLostTooLate": "It's too late to report this trip — contact support instead.",
+  "kTripSafetyLostTooMany": "You've reported this trip several times today. Contact support for more help.",
+  "kTripSafetyLostOff": "Lost item reports aren't available right now.",
+  "kTripSafetyLostDescribe": "Say what you left behind.",
+  "kTripSafetyLostSendFailed": "Couldn't send the report. Check your connection and try again.",
+  "kTripSafetyOffRouteTitle": "Your car has left the planned route",
+  "kTripSafetyOffRouteBodyOne": "It is {metres} m off the route for 1 minute. Is everything OK?",
+  "@kTripSafetyOffRouteBodyOne": {
+    "description": "Rider's route check. {metres} is a number.",
+    "placeholders": {
+      "metres": {
+        "type": "String"
+      }
+    }
+  },
+  "kTripSafetyOffRouteBodyMany": "It is {metres} m off the route for {minutes} minutes. Is everything OK?",
+  "@kTripSafetyOffRouteBodyMany": {
+    "description": "Rider's route check. {metres} and {minutes} are numbers.",
+    "placeholders": {
+      "metres": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "kTripSafetyStoppedTitle": "Your car has stopped",
+  "kTripSafetyStoppedBodyOne": "It hasn't moved for 1 minute. Is everything OK?",
+  "kTripSafetyStoppedBodyMany": "It hasn't moved for {minutes} minutes. Is everything OK?",
+  "@kTripSafetyStoppedBodyMany": {
+    "description": "Rider's route check. {minutes} is a number.",
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "kTripSafetyShareAlways": "Every trip",
+  "@kTripSafetyShareAlways": {
+    "description": "Choice on Profile › Emergency contacts: when the trip is shared with them."
+  },
+  "kTripSafetyShareNight": "At night only (10 pm to 6 am)",
+  "@kTripSafetyShareNight": {
+    "description": "Choice on Profile › Emergency contacts: when the trip is shared with them."
+  },
+  "kTripSafetyShareNever": "Never",
+  "@kTripSafetyShareNever": {
+    "description": "Choice on Profile › Emergency contacts: when the trip is shared with them."
+  },
+  "kTripReceiptCommission": "Commission",
+  "@kTripReceiptCommission": {
+    "description": "Driver's trip receipt: the platform's commission."
+  },
+  "kTripReceiptCommissionRate": "Commission ({rate}%)",
+  "@kTripReceiptCommissionRate": {
+    "description": "Driver's trip receipt. {rate} is a number, e.g. 15.",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "kTripReceiptBalancePaid": "Balance paid",
+  "@kTripReceiptBalancePaid": {
+    "description": "Trip receipt total once GET.coin paid part of it."
+  },
+  "kTripReceiptTotal": "Total",
+  "@kTripReceiptTotal": {
+    "description": "Label on the trip receipt (screen and PDF)."
+  },
+  "kTripReceiptEndedEarly": "Ended early",
+  "@kTripReceiptEndedEarly": {
+    "description": "Trip status on the receipt."
+  },
+  "kTripReceiptCompleted": "Completed",
+  "@kTripReceiptCompleted": {
+    "description": "Trip status on the receipt."
+  },
+  "kTripReceiptCancelled": "Cancelled",
+  "@kTripReceiptCancelled": {
+    "description": "Trip status on the receipt."
+  },
+  "kTripReceiptExpired": "Expired",
+  "@kTripReceiptExpired": {
+    "description": "Trip status on the receipt."
+  },
+  "kTripReceiptTolls": "Tolls",
+  "@kTripReceiptTolls": {
+    "description": "Label on the trip receipt (screen and PDF)."
+  },
+  "kTripReceiptOtherCharges": "Other charges",
+  "@kTripReceiptOtherCharges": {
+    "description": "Label on the trip receipt (screen and PDF)."
+  },
+  "kTripReceiptOtherChargesNote": "Other charges ({note})",
+  "@kTripReceiptOtherChargesNote": {
+    "description": "Trip receipt line. {note} is the driver's note on the charge.",
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "kTripReceiptPaidWithCoin": "Paid with GET.coin",
+  "@kTripReceiptPaidWithCoin": {
+    "description": "Label on the trip receipt (screen and PDF)."
+  },
+  "kTripReceiptPromo": "Promo",
+  "@kTripReceiptPromo": {
+    "description": "Label on the trip receipt (screen and PDF)."
+  },
+  "kTripReceiptPromoCode": "Promo {code}",
+  "@kTripReceiptPromoCode": {
+    "description": "Trip receipt line. {code} is the promo code.",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "kTripReceiptPromoToWallet": "Promo (to your GET.wallet)",
+  "@kTripReceiptPromoToWallet": {
+    "description": "Driver's trip receipt: the promo discount is paid to their GET.wallet."
+  },
+  "kTripReceiptPromoCodeToWallet": "Promo {code} (to your GET.wallet)",
+  "@kTripReceiptPromoCodeToWallet": {
+    "description": "Driver's trip receipt. {code} is the promo code.",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "kTripReceiptPlusDiscount": "GET.Plus member discount",
+  "@kTripReceiptPlusDiscount": {
+    "description": "Label on the trip receipt (screen and PDF)."
+  },
+  "kTripReceiptPlusDiscountToWallet": "GET.Plus member discount (to your GET.wallet)",
+  "@kTripReceiptPlusDiscountToWallet": {
+    "description": "Driver's trip receipt."
+  },
+  "kTripReceiptPassenger": "Passenger",
+  "@kTripReceiptPassenger": {
+    "description": "Label on the trip receipt (screen and PDF)."
+  },
+  "kTripReceiptDriver": "Driver",
+  "@kTripReceiptDriver": {
+    "description": "Label on the trip receipt (screen and PDF)."
+  },
+  "kTripReceiptBookingNo": "Booking no.",
+  "@kTripReceiptBookingNo": {
+    "description": "Label on the trip receipt (screen and PDF)."
+  },
+  "kTripReceiptStatus": "Status",
+  "@kTripReceiptStatus": {
+    "description": "Label on the trip receipt (screen and PDF)."
+  },
+  "kTripReceiptDate": "Date",
+  "@kTripReceiptDate": {
+    "description": "Label on the trip receipt (screen and PDF)."
+  },
+  "kTripReceiptService": "Service",
+  "@kTripReceiptService": {
+    "description": "Label on the trip receipt (screen and PDF)."
+  },
+  "kTripReceiptPickedUp": "Picked up",
+  "@kTripReceiptPickedUp": {
+    "description": "Label on the trip receipt (screen and PDF). The pickup time."
+  },
+  "kTripReceiptDroppedOff": "Dropped off",
+  "@kTripReceiptDroppedOff": {
+    "description": "Label on the trip receipt (screen and PDF). The drop-off time."
+  },
+  "kTripReceiptTripTime": "Trip time",
+  "@kTripReceiptTripTime": {
+    "description": "Label on the trip receipt (screen and PDF)."
+  },
+  "kTripReceiptDistance": "Distance",
+  "@kTripReceiptDistance": {
+    "description": "Label on the trip receipt (screen and PDF)."
+  },
+  "kTripReceiptPlannedDistance": "Planned distance",
+  "@kTripReceiptPlannedDistance": {
+    "description": "Label on the trip receipt (screen and PDF)."
+  },
+  "kTripReceiptVehicle": "Vehicle",
+  "@kTripReceiptVehicle": {
+    "description": "Label on the trip receipt (screen and PDF)."
+  },
+  "kTripReceiptPayment": "Payment",
+  "@kTripReceiptPayment": {
+    "description": "Label on the trip receipt (screen and PDF)."
+  },
+  "kTripReceiptReason": "Reason",
+  "@kTripReceiptReason": {
+    "description": "Label on the trip receipt (screen and PDF). Why the trip was cancelled."
+  },
+  "kTripReceiptTripFare": "Trip fare",
+  "@kTripReceiptTripFare": {
+    "description": "Label on the trip receipt (screen and PDF)."
+  },
+  "kTripReceiptWaitingCharge": "Waiting charge",
+  "@kTripReceiptWaitingCharge": {
+    "description": "Label on the trip receipt (screen and PDF)."
+  },
+  "kTripReceiptWaitingLine": "Waiting {minutes} min ({free} free), {rate} a min",
+  "@kTripReceiptWaitingLine": {
+    "description": "Trip receipt line, e.g. \"Waiting 9 min (3 free), RM0.30 a min\". {minutes} and {free} are numbers; {rate} a money amount.",
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      },
+      "free": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityStatusOpen": "Waiting for offers",
+  "@kCityToCityStatusOpen": {
+    "description": "Status of a City to City trip, as the rider and driver see it."
+  },
+  "kCityToCityStatusOffered": "Offers in",
+  "@kCityToCityStatusOffered": {
+    "description": "Status of a City to City trip, as the rider and driver see it."
+  },
+  "kCityToCityStatusRequested": "Waiting for the driver",
+  "@kCityToCityStatusRequested": {
+    "description": "Status of a City to City trip, as the rider and driver see it."
+  },
+  "kCityToCityStatusBooked": "Booked",
+  "@kCityToCityStatusBooked": {
+    "description": "Status of a City to City trip, as the rider and driver see it."
+  },
+  "kCityToCityStatusDriverArriving": "Driver on the way",
+  "@kCityToCityStatusDriverArriving": {
+    "description": "Status of a City to City trip, as the rider and driver see it."
+  },
+  "kCityToCityStatusOnTrip": "On the trip",
+  "@kCityToCityStatusOnTrip": {
+    "description": "Status of a City to City trip, as the rider and driver see it."
+  },
+  "kCityToCityStatusCompleted": "Completed",
+  "@kCityToCityStatusCompleted": {
+    "description": "Status of a City to City trip, as the rider and driver see it."
+  },
+  "kCityToCityStatusCancelled": "Cancelled",
+  "@kCityToCityStatusCancelled": {
+    "description": "Status of a City to City trip, as the rider and driver see it."
+  },
+  "kCityToCityStatusExpired": "Expired",
+  "@kCityToCityStatusExpired": {
+    "description": "Status of a City to City trip, as the rider and driver see it."
+  },
+  "kCityToCityStatusDeclined": "Declined",
+  "@kCityToCityStatusDeclined": {
+    "description": "Status of a City to City trip, as the rider and driver see it."
+  },
+  "kCityToCityLuggageNone": "No bags",
+  "@kCityToCityLuggageNone": {
+    "description": "Luggage choice for a City to City trip."
+  },
+  "kCityToCityLuggageSmall": "Small bags",
+  "@kCityToCityLuggageSmall": {
+    "description": "Luggage choice for a City to City trip."
+  },
+  "kCityToCityLuggageSuitcases": "1 to 2 suitcases",
+  "@kCityToCityLuggageSuitcases": {
+    "description": "Luggage choice for a City to City trip."
+  },
+  "kCityToCityLuggageMany": "3+ suitcases",
+  "@kCityToCityLuggageMany": {
+    "description": "Luggage choice for a City to City trip."
+  },
+  "kCityToCityPayInApp": "In app",
+  "@kCityToCityPayInApp": {
+    "description": "How the rider pays a City to City trip: in the app."
+  },
+  "kCityToCityPayCash": "Cash",
+  "@kCityToCityPayCash": {
+    "description": "How the rider pays a City to City trip: in cash."
+  },
+  "kCityToCityPayWayMix": "Coins first, then GET.wallet",
+  "@kCityToCityPayWayMix": {
+    "description": "A way to pay a City to City trip in the app: GET.coin first, then GET.wallet."
+  },
+  "kCityToCityCancelFreeOneHour": "Free to cancel until 1 hour before, then {fee}.",
+  "@kCityToCityCancelFreeOneHour": {
+    "description": "City to City cancel terms. {fee} is a money amount.",
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityCancelFreeHours": "Free to cancel until {hours} hours before, then {fee}.",
+  "@kCityToCityCancelFreeHours": {
+    "description": "City to City cancel terms. {hours} is a number; {fee} a money amount.",
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityCancelFreeAnyTime": "Free to cancel any time.",
+  "kCityToCityRoute": "{from} to {to}",
+  "@kCityToCityRoute": {
+    "description": "A City to City trip's route, e.g. \"Kuala Lumpur to Ipoh\". Both are place names.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityDriver": "Driver",
+  "@kCityToCityDriver": {
+    "description": "A City to City driver whose name is not known."
+  },
+  "kCityToCityNewDriver": "New driver",
+  "@kCityToCityNewDriver": {
+    "description": "A City to City driver with no rating or trips yet."
+  },
+  "kCityToCityTripOne": "1 trip",
+  "@kCityToCityTripOne": {
+    "description": "A City to City driver's trip count."
+  },
+  "kCityToCityTripsMany": "{count} trips",
+  "@kCityToCityTripsMany": {
+    "description": "A City to City driver's trip count.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityRatingTripOne": "{rating} (1 trip)",
+  "@kCityToCityRatingTripOne": {
+    "description": "A City to City driver's rating and trip count. {rating} is e.g. 4.9.",
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityRatingTripsMany": "{rating} ({count} trips)",
+  "@kCityToCityRatingTripsMany": {
+    "description": "A City to City driver's rating and trip count, e.g. \"4.9 (312 trips)\".",
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityYourFare": "Your fare",
+  "@kCityToCityYourFare": {
+    "description": "On a driver's offer: its price is the same as the rider's fare."
+  },
+  "kCityToCityCancelUntilOneHour": "Free to cancel until 1 hour before ({time}), then {fee}. The fee goes to the driver.",
+  "@kCityToCityCancelUntilOneHour": {
+    "description": "On a booked City to City trip. {time} is a day and time; {fee} a money amount.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityCancelUntilHours": "Free to cancel until {hours} hours before ({time}), then {fee}. The fee goes to the driver.",
+  "@kCityToCityCancelUntilHours": {
+    "description": "On a booked City to City trip. {hours} is a number; {time} a day and time; {fee} a money amount.",
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityFixedFareOf": "This route has a fixed fare of {fare}.",
+  "@kCityToCityFixedFareOf": {
+    "description": "{fare} is a money amount.",
+    "placeholders": {
+      "fare": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityFareBetween": "Your fare must be between {low} and {high}.",
+  "@kCityToCityFareBetween": {
+    "description": "Both are money amounts.",
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityLeaveOneHour": "Leave at least 1 hour from now.",
+  "kCityToCityBookAheadOneDay": "Book up to 1 day ahead on this route.",
+  "kCityToCityBookAheadDays": "Book up to {days} days ahead on this route.",
+  "@kCityToCityBookAheadDays": {
+    "description": "{days} is a number.",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityQuoteFixed": "Fixed fare {fare} on this route",
+  "@kCityToCityQuoteFixed": {
+    "description": "{fare} is a money amount.",
+    "placeholders": {
+      "fare": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityQuoteCard": "Fare card {fare} suggested",
+  "@kCityToCityQuoteCard": {
+    "description": "The suggested City to City fare from the fare card. {fare} is a money amount.",
+    "placeholders": {
+      "fare": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityQuoteCardAddOn": "Fare card {fare} + City to City {addOn} = {total} suggested",
+  "@kCityToCityQuoteCardAddOn": {
+    "description": "The suggested City to City fare. All three are money amounts; \"City to City\" is the service's name.",
+    "placeholders": {
+      "fare": {
+        "type": "String"
+      },
+      "addOn": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityDriversTake": "Drivers take {fare} for {route}.",
+  "@kCityToCityDriversTake": {
+    "description": "{fare} is a money amount; {route} like \"Kuala Lumpur to Ipoh\".",
+    "placeholders": {
+      "fare": {
+        "type": "String"
+      },
+      "route": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityMostDriversAccept": "Most drivers accept {low} to {high} for {route}.",
+  "@kCityToCityMostDriversAccept": {
+    "description": "{low} and {high} are money amounts; {route} like \"Kuala Lumpur to Ipoh\".",
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      },
+      "route": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityLeaveAt": "Leave {date} at {time}",
+  "@kCityToCityLeaveAt": {
+    "description": "When a City to City trip leaves, e.g. \"Leave Fri 30 Oct at 9:00\".",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityFlexible": "Flexible, {from} to {to}",
+  "@kCityToCityFlexible": {
+    "description": "The rider's flexible leaving time, e.g. \"Flexible, 8:30 to 9:30\". Both are clock times.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityExactTime": "Exact time",
+  "@kCityToCityExactTime": {
+    "description": "The rider leaves at the exact time picked."
+  },
+  "kCityToCityCarLineOne": "Whole car, 1 passenger",
+  "@kCityToCityCarLineOne": {
+    "description": "A City to City booking takes the whole car."
+  },
+  "kCityToCityCarLineMany": "Whole car, {count} passengers",
+  "@kCityToCityCarLineMany": {
+    "description": "A City to City booking takes the whole car. {count} is a number.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityPassengerHintMpv": "Who is travelling. 5 or 6: an MPV is matched",
+  "kCityToCityPassengerHint": "Who is travelling, you included",
+  "kCityToCityTripLineOne": "Whole car · 1 passenger · {luggage}",
+  "@kCityToCityTripLineOne": {
+    "description": "{luggage} is the luggage choice, e.g. \"Small bags\".",
+    "placeholders": {
+      "luggage": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityTripLineMany": "Whole car · {count} passengers · {luggage}",
+  "@kCityToCityTripLineMany": {
+    "description": "{count} is a number; {luggage} the luggage choice, e.g. \"Small bags\".",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "luggage": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityLessThanMinute": "less than a minute",
+  "@kCityToCityLessThanMinute": {
+    "description": "Lower-case: time left on a City to City request, in \"Request open for {left} more.\"."
+  },
+  "kCityToCityMinutes": "{minutes} min",
+  "@kCityToCityMinutes": {
+    "description": "A time in minutes, e.g. \"14 min\".",
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityHoursMinutes": "{hours} h {minutes} min",
+  "@kCityToCityHoursMinutes": {
+    "description": "A time, e.g. \"3 h 20 min\".",
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityDaysHours": "{days} d {hours} h",
+  "@kCityToCityDaysHours": {
+    "description": "A time, e.g. \"2 d 14 h\".",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityNoOffers": "No offers yet. Drivers who can take the trip see it now.",
+  "kCityToCityNoOffersOpen": "No offers yet. Drivers who can take the trip see it now. Request open for {left} more.",
+  "@kCityToCityNoOffersOpen": {
+    "description": "{left} is the time the request stays open, e.g. \"2 d 14 h\".",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityOfferOne": "1 offer.",
+  "kCityToCityOfferOneOpen": "1 offer. Request open for {left} more.",
+  "@kCityToCityOfferOneOpen": {
+    "description": "{left} is the time the request stays open, e.g. \"2 d 14 h\".",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityOffersMany": "{count} offers.",
+  "@kCityToCityOffersMany": {
+    "description": "{count} is a number of offers.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityOffersManyOpen": "{count} offers. Request open for {left} more.",
+  "@kCityToCityOffersManyOpen": {
+    "description": "{count} is a number of offers. {left} is the time the request stays open, e.g. \"2 d 14 h\".",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityArriveAbout": "Arrive about {time}",
+  "@kCityToCityArriveAbout": {
+    "description": "{time} is a clock time.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityHours": "{hours} h",
+  "@kCityToCityHours": {
+    "description": "A time in hours, e.g. \"2 h\".",
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityTripSize": "{km} km, about {time}.",
+  "@kCityToCityTripSize": {
+    "description": "A City to City trip's length, e.g. \"205 km, about 2 h 40 min.\".",
+    "placeholders": {
+      "km": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityErrNotAvailable": "City to City isn't available from this pickup yet.",
+  "kCityToCityErrBadTrip": "The distance doesn't match the addresses. Pick them again.",
+  "kCityToCityErrTooSoon": "Leave at least 1 hour from now.",
+  "kCityToCityErrTooFarAhead": "That's too far ahead for this route.",
+  "kCityToCityErrFareOutOfRange": "Your fare is outside the range for this route.",
+  "kCityToCityErrPaymentNotAllowed": "That payment method isn't offered for City to City.",
+  "kCityToCityErrTooMany": "You have 3 City to City trips under way. Finish or cancel one first.",
+  "kCityToCityErrOfferGone": "This offer is no longer available.",
+  "kCityToCityErrNotOpen": "This trip already has a driver, or it was cancelled.",
+  "kCityToCityErrExpired": "This request has expired. Plan the trip again.",
+  "kCityToCityErrDriverBusy": "This driver has just been booked for another trip at that time.",
+  "kCityToCityErrOnTrip": "The trip has started. Talk to your driver, or contact support.",
+  "kCityToCityErrRated": "You have already rated this trip.",
+  "kCityToCityErrOwnTrip": "You can't offer on your own trip.",
+  "kCityToCityErrNotForYou": "This trip starts outside your service area.",
+  "kCityToCityErrDriverNotEligible": "You can't take this route yet.",
+  "kCityToCityErrLeaveOutOfWindow": "That time is outside the rider's window.",
+  "kCityToCityErrBadStep": "This trip can't move to that step now.",
+  "kCityToCityErrTooLate": "It is past the time to leave. Contact support to cancel this trip.",
+  "kCityToCityErrDrivingSinceSet": "Your driving start date is already on file. Ask support to change it.",
+  "kCityToCityErrBadDate": "Enter the date your driving licence was first issued.",
+  "kCityToCityErrWalletShort": "Your GET wallet doesn't hold enough. Top up, or switch this trip to cash.",
+  "kCityToCityErrAmountChanged": "The amount changed. Check it and try again.",
+  "kCityToCityErrPayWay": "That way to pay isn't offered here. Pick another.",
+  "kCityToCityErrFeesOwed": "Pay the cancel fee you owe first. Open Wallet to pay it.",
+  "kCityToCityErrNothingToPay": "There is nothing to pay in the app for this trip.",
+  "kCityToCityErrNotDone": "Pay once the trip is complete.",
+  "kCityToCityErrDefaultRule": "The default rule can't be removed.",
+  "kCityToCityErrSeatsOff": "Per-seat trips aren't offered here yet.",
+  "kCityToCityErrNotADriver": "Only approved drivers can post a trip.",
+  "kCityToCityErrBookingClosed": "Booking for this trip has closed.",
+  "kCityToCityErrNoSeats": "Not enough seats are left on this trip.",
+  "kCityToCityErrTooManySeats": "That is more seats than one booking can take.",
+  "kCityToCityErrWomenOnly": "This trip is for women only.",
+  "kCityToCityErrDoorOff": "This trip has no door pickup. Pick a meeting point.",
+  "kCityToCityErrDoorTooFar": "Your address is too far off the route. Pick a meeting point.",
+  "kCityToCityErrNoParcels": "This trip can't take that parcel.",
+  "kCityToCityErrNoRepeat": "That repeat isn't offered here.",
+  "kCityToCityErrNames": "Name each passenger, one a seat.",
+  "kCityToCityErrAlreadyBooked": "You already have seats on this trip.",
+  "kCityToCityErrSeatTrip": "Cancel the posted trip, or decline the request.",
+  "kCityToCityErrDriverBlocked": "You blocked this driver. Unblock them in Settings › Blocked drivers to book them.",
+  "kCityToCityYearDrivingOne": "1 year of driving",
+  "@kCityToCityYearDrivingOne": {
+    "description": "What a City to City route needs of the driver, after \"Needs:\"."
+  },
+  "kCityToCityYearsDriving": "{years} years of driving",
+  "@kCityToCityYearsDriving": {
+    "description": "What a City to City route needs of the driver, after \"Needs:\". {years} is a number.",
+    "placeholders": {
+      "years": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityCantTakeYet": "You can't take this route yet",
+  "kCityToCityNeeds": "Needs: {needs}",
+  "@kCityToCityNeeds": {
+    "description": "On a City to City request the driver can't take yet. {needs} is a list, e.g. \"Singapore permit, 5 years of driving\".",
+    "placeholders": {
+      "needs": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityAddLicenceDate": "Add when your licence was first issued.",
+  "kCityToCityYouHaveOneYear": "You have 1 year of driving.",
+  "kCityToCityYouHaveYears": "You have {years} years of driving.",
+  "@kCityToCityYouHaveYears": {
+    "description": "{years} is a number.",
+    "placeholders": {
+      "years": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityRider": "Rider",
+  "@kCityToCityRider": {
+    "description": "A City to City rider whose name is not known."
+  },
+  "kCityToCityOpensWhenApproved": "City to City opens once your partner account is approved.",
+  "kCityToCityNoServiceArea": "Your service area isn't set. Ask support to add the states you drive in.",
+  "kCityToCityPersonOne": "1 person",
+  "@kCityToCityPersonOne": {
+    "description": "How many travel on a City to City request."
+  },
+  "kCityToCityPeopleMany": "{count} people",
+  "@kCityToCityPeopleMany": {
+    "description": "How many travel on a City to City request, e.g. \"2 people\".",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityNewRider": "{name}, new rider",
+  "@kCityToCityNewRider": {
+    "description": "A City to City rider with no rating yet. {name} is like \"Farah T.\".",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityRequestWhenFlexible": "{time} (± 30 min), {people}",
+  "@kCityToCityRequestWhenFlexible": {
+    "description": "A City to City request's time and size, e.g. \"Fri 30 Oct, 9:00 (± 30 min), 2 people\".",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "people": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityBookedWhen": "{time}, whole car, {people}",
+  "@kCityToCityBookedWhen": {
+    "description": "A booked City to City trip, e.g. \"Thu 29 Oct, 18:00, whole car, 1 person\".",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "people": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityCommission": "Commission {percent}%",
+  "@kCityToCityCommission": {
+    "description": "Header of the driver's City to City page. {percent} is a number.",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityCommissionRange": "Commission {low}% to {high}%",
+  "@kCityToCityCommissionRange": {
+    "description": "Header of the driver's City to City page. Both are numbers.",
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityKeepLine": "{price}, you keep {keep} after {percent}%",
+  "@kCityToCityKeepLine": {
+    "description": "What the driver keeps of a price, e.g. \"RM 90, you keep RM 79.20 after 12%\".",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "keep": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityOfferBetween": "Offer between {low} and {high}.",
+  "@kCityToCityOfferBetween": {
+    "description": "Both are money amounts.",
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityOfferSent": "Offer of {price} sent. Waiting for the rider.",
+  "@kCityToCityOfferSent": {
+    "description": "{price} is a money amount.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityOnMyWay": "On my way",
+  "@kCityToCityOnMyWay": {
+    "description": "Driver's button on a booked City to City trip."
+  },
+  "kCityToCityRiderPickedUp": "Rider picked up",
+  "@kCityToCityRiderPickedUp": {
+    "description": "Driver's button on a City to City trip."
+  },
+  "kCityToCityCompleteTrip": "Complete trip",
+  "@kCityToCityCompleteTrip": {
+    "description": "Driver's button on a City to City trip."
+  },
+  "kCityToCityTagOffered": "Offered",
+  "@kCityToCityTagOffered": {
+    "description": "Tag on a trip in the driver's City to City \"My trips\"."
+  },
+  "kCityToCityTagRequest": "Request",
+  "@kCityToCityTagRequest": {
+    "description": "Tag on a trip in the driver's City to City \"My trips\"."
+  },
+  "kCityToCityTagOnTheWay": "On the way",
+  "@kCityToCityTagOnTheWay": {
+    "description": "Tag on a trip in the driver's City to City \"My trips\"."
+  },
+  "kCityToCityTagDone": "Done",
+  "@kCityToCityTagDone": {
+    "description": "Tag on a trip in the driver's City to City \"My trips\"."
+  },
+  "kCityToCityMyTrips": "My trips",
+  "@kCityToCityMyTrips": {
+    "description": "Tab on the driver's City to City page."
+  },
+  "kCityToCityMyTripsCount": "My trips ({count})",
+  "@kCityToCityMyTripsCount": {
+    "description": "Tab on the driver's City to City page with how many trips.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityDriverDropped": "Your request is open to drivers again, and no fee applies.",
+  "kCityToCityGiveUpFree": "Giving up this trip is free.",
+  "@kCityToCityGiveUpFree": {
+    "description": "Shown to the driver before giving up a City to City trip."
+  },
+  "kCityToCityGiveUpCosts": "Giving up this trip costs {fee}.",
+  "@kCityToCityGiveUpCosts": {
+    "description": "{fee} is a money amount.",
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityGiveUpFreeOneHour": "Free until 1 hour before leaving, then {fee}.",
+  "@kCityToCityGiveUpFreeOneHour": {
+    "description": "Driver's give-up terms. {fee} is a money amount.",
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityGiveUpFreeHours": "Free until {hours} hours before leaving, then {fee}.",
+  "@kCityToCityGiveUpFreeHours": {
+    "description": "Driver's give-up terms. {hours} is a number; {fee} a money amount.",
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityWayMix": "{coins} coins ({value}) + {wallet} from the wallet",
+  "@kCityToCityWayMix": {
+    "description": "Under a way to pay. {coins} is a coin count; {value} and {wallet} money amounts.",
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      },
+      "wallet": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityWayNoCoins": "No coins: {wallet} from the wallet",
+  "@kCityToCityWayNoCoins": {
+    "description": "Under a way to pay. {wallet} is a money amount.",
+    "placeholders": {
+      "wallet": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityWayBalance": "Balance {balance}",
+  "@kCityToCityWayBalance": {
+    "description": "Under GET.wallet as a way to pay. {balance} is a money amount.",
+    "placeholders": {
+      "balance": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityWayCoinsShort": "{coins} coins = {value}: not enough",
+  "@kCityToCityWayCoinsShort": {
+    "description": "Under GET.coin as a way to pay. {coins} is a coin count; {value} a money amount.",
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityWayCoins": "{coins} coins",
+  "@kCityToCityWayCoins": {
+    "description": "Under GET.coin as a way to pay. {coins} is a coin count.",
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityPayTripFare": "Trip fare",
+  "@kCityToCityPayTripFare": {
+    "description": "A line on the City to City pay sheet."
+  },
+  "kCityToCityPayCancelFeeOwed": "Cancel fee owed",
+  "@kCityToCityPayCancelFeeOwed": {
+    "description": "A line on the City to City pay sheet."
+  },
+  "kCityToCityPayFromCoins": "From coins",
+  "@kCityToCityPayFromCoins": {
+    "description": "A line on the City to City pay sheet."
+  },
+  "kCityToCityPayShortBy": "Short by",
+  "@kCityToCityPayShortBy": {
+    "description": "A line on the City to City pay sheet."
+  },
+  "kCityToCityPayPaidInCoins": "Paid in coins",
+  "@kCityToCityPayPaidInCoins": {
+    "description": "A line on the City to City pay sheet."
+  },
+  "kCityToCityPayHeldInCoins": "Held in coins",
+  "@kCityToCityPayHeldInCoins": {
+    "description": "A line on the City to City pay sheet."
+  },
+  "kCityToCityPayYouPayNow": "You pay now",
+  "@kCityToCityPayYouPayNow": {
+    "description": "A line on the City to City pay sheet."
+  },
+  "kCityToCityPayHeldFromWallet": "Held from GET.wallet",
+  "@kCityToCityPayHeldFromWallet": {
+    "description": "A line on the City to City pay sheet."
+  },
+  "kCityToCityTopUp": "Top up {amount}",
+  "@kCityToCityTopUp": {
+    "description": "Button on the City to City pay sheet. {amount} is a money amount.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityPayAmount": "Pay {amount}",
+  "@kCityToCityPayAmount": {
+    "description": "Button on the City to City pay sheet. {amount} is a money amount.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityAcceptAndHold": "Accept and hold {amount}",
+  "@kCityToCityAcceptAndHold": {
+    "description": "Button on the City to City pay sheet. {amount} is a money amount.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityDuesOne": "Includes {amount} cancel fee you owe from {trips}.",
+  "@kCityToCityDuesOne": {
+    "description": "On the City to City pay sheet. {amount} is a money amount; {trips} the trip's reference, e.g. \"CC-20014 (Sat 18 Oct)\".",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "trips": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityDuesMany": "Includes {amount} cancel fees you owe from {trips}.",
+  "@kCityToCityDuesMany": {
+    "description": "On the City to City pay sheet. {amount} is a money amount; {trips} the trips' references.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "trips": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityCollectInCash": "collect {amount} in cash",
+  "@kCityToCityCollectInCash": {
+    "description": "How the driver's City to City trip is paid, after the trip's size: \"Whole car · 2 passengers · {this}\". Lower-case. {amount} is a money amount.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityDriverPaidHeld": "Paid in app, held",
+  "@kCityToCityDriverPaidHeld": {
+    "description": "How the driver's City to City trip is paid, after the trip's size: \"Whole car · 2 passengers · {this}\"."
+  },
+  "kCityToCityDriverPaid": "Paid in app",
+  "@kCityToCityDriverPaid": {
+    "description": "How the driver's City to City trip is paid, after the trip's size: \"Whole car · 2 passengers · {this}\"."
+  },
+  "kCityToCityDriverPaidRefunded": "Paid in app, given back",
+  "@kCityToCityDriverPaidRefunded": {
+    "description": "How the driver's City to City trip is paid, after the trip's size: \"Whole car · 2 passengers · {this}\"."
+  },
+  "kCityToCityDriverPaidAfter": "In app, paid after the trip",
+  "@kCityToCityDriverPaidAfter": {
+    "description": "How the driver's City to City trip is paid, after the trip's size: \"Whole car · 2 passengers · {this}\"."
+  },
+  "kCityToCityDriverRiderPaysInApp": "the rider pays in the app",
+  "@kCityToCityDriverRiderPaysInApp": {
+    "description": "How the driver's City to City trip is paid, after the trip's size: \"Whole car · 2 passengers · {this}\". Lower-case."
+  },
+  "kCityToCityRiderInAppHeld": "In app, held",
+  "@kCityToCityRiderInAppHeld": {
+    "description": "The rider's Payment tile on a City to City trip."
+  },
+  "kCityToCityRiderInAppPaid": "In app, paid",
+  "@kCityToCityRiderInAppPaid": {
+    "description": "The rider's Payment tile on a City to City trip."
+  },
+  "kCityToCityRiderInAppAfter": "In app, after the trip",
+  "@kCityToCityRiderInAppAfter": {
+    "description": "The rider's Payment tile on a City to City trip."
+  },
+  "kCityToCityAlsoCollect": "Also collect {amount} the rider owes for a cancelled trip.",
+  "@kCityToCityAlsoCollect": {
+    "description": "To the driver of a cash City to City trip. {amount} is a money amount.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityOwedFromTopup": "taken from your next top-up",
+  "@kCityToCityOwedFromTopup": {
+    "description": "Lower-case fragment: how a City to City cancel fee the rider owes is collected, in \"Otherwise it is {ways}.\"."
+  },
+  "kCityToCityOwedNextInApp": "added to your next in-app payment",
+  "@kCityToCityOwedNextInApp": {
+    "description": "Lower-case fragment: how a City to City cancel fee the rider owes is collected, in \"Otherwise it is {ways}.\"."
+  },
+  "kCityToCityOwedNextCash": "collected by the driver of your next cash trip",
+  "@kCityToCityOwedNextCash": {
+    "description": "Lower-case fragment: how a City to City cancel fee the rider owes is collected, in \"Otherwise it is {ways}.\"."
+  },
+  "kCityToCityOwedOtherwise": "Otherwise it is {ways}.",
+  "@kCityToCityOwedOtherwise": {
+    "description": "How a cancel fee the rider owes is collected. {ways} is one or more of the ways, joined by \", or \".",
+    "placeholders": {
+      "ways": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityOwedOr": "{first}, or {second}",
+  "@kCityToCityOwedOr": {
+    "description": "Joins two ways a fee is collected.",
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCityOwedBlock": "New City to City trips can be booked once it is paid."
 }

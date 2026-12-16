@@ -25,6 +25,7 @@ import 'dart:typed_data';
 import 'package:crypto/crypto.dart';
 
 import 'partner_type_rules.dart' show RegionScope;
+import '../l10n/l10n.dart' show appText;
 
 /// The admin page (grantable to sub-admins).
 const riderAudioPage = 'admin-settings-rider-audio';
@@ -40,7 +41,7 @@ String riderAudioEnabledKey(String profileId) => 'rider_audio_enabled_$profileId
 const riderAudioManifestKey = 'rider_audio_manifest_v1';
 
 /// What the driver sees on a ride the rider records.
-const riderAudioDriverLine = 'Audio protection on (rider)';
+String get riderAudioDriverLine => appText.kRiderAudioDriverLine;
 
 String _s(Object? v) => v is String ? v.trim() : '';
 String _norm(String s) => s.trim().toLowerCase();
@@ -182,27 +183,20 @@ class RiderAudioRules {
 
 /// "24 h", "2 days" (a whole number of days), "36 h".
 String keepHoursLabel(int hours) {
-  if (hours >= 48 && hours % 24 == 0) return '${hours ~/ 24} days';
-  return '$hours h';
+  if (hours >= 48 && hours % 24 == 0) return appText.kRiderAudioDays('${hours ~/ 24}');
+  return appText.kRiderAudioHours('$hours');
 }
 
 /// The switch's line under "Audio protection" (the booking sheet, Safety).
 String riderAudioSummary(RiderAudioAt at) => at.enabled
-    ? 'Records on your phone during the trip; kept ${keepHoursLabel(at.keepHours)}, never played in the app; '
-          'support can ask for it if you report the trip'
-    : 'Not offered here';
+    ? appText.kRiderAudioSummary(keepHoursLabel(at.keepHours))
+    : appText.kRiderAudioNotOffered;
 
 /// The consent wording under the switch on the Safety page.
 String riderAudioConsent(RiderAudioAt at) =>
-    'When on, your trip is recorded with your phone\'s microphone from the moment your driver starts the trip '
-    'until the ride ends. The recording is encrypted and stays on your phone for '
-    '${keepHoursLabel(at.keepHours)}, then it is deleted. You can\'t play it in the app. It is only sent to our '
-    'team if a ride is reported to support and an agent asks for it. Your driver sees that audio protection '
-    'is on.';
+    appText.kRiderAudioConsent(keepHoursLabel(at.keepHours));
 
-const riderAudioPrivacyLine =
-    'By turning this on, you agree to the processing of personal data for audio protection, and you tell '
-    'your driver the trip is recorded, in line with the Privacy Notice.';
+String get riderAudioPrivacyLine => appText.kRiderAudioPrivacyLine;
 
 /// Whether the phone records [rideId] now: the rider's switch on, the ride
 /// saying so (so the driver has been told), the trip started, a phone app.

@@ -24,6 +24,7 @@ import 'dart:convert';
 
 import '../admin/screens/people/people_logic.dart' show ServiceArea;
 import 'partner_modes.dart' show defaultVehicleRequired;
+import '../l10n/l10n.dart' show appText;
 
 /// Whole years a vehicle may be, as the editor accepts them.
 const minVehicleAgeYears = 1;
@@ -383,14 +384,20 @@ class EffectiveTypeRules {
       if (r != null && (worst == null || r.maxYears < worst.maxYears)) worst = r;
     }
     if (worst == null) return null;
-    final where = worst.scope.name == null ? '' : ' in ${worst.scope.name}';
+    final place = worst.scope.name;
+    final max = '${worst.maxYears}';
     final y = int.tryParse(RegExp(r'\d{4}').firstMatch(year)?.group(0) ?? '');
     if (y == null) {
-      return strict ? "Enter the vehicle's year: vehicles for $name$where must be at most ${worst.maxYears} years old." : null;
+      if (!strict) return null;
+      return place == null
+          ? appText.kPartnerTypeRulesEnterYear(name, max)
+          : appText.kPartnerTypeRulesEnterYearIn(name, place, max);
     }
     final age = (now ?? DateTime.now()).year - y;
     if (age <= worst.maxYears) return null;
-    return 'Vehicles for $name$where must be at most ${worst.maxYears} years old (this one is $age).';
+    return place == null
+        ? appText.kPartnerTypeRulesTooOld(name, max, '$age')
+        : appText.kPartnerTypeRulesTooOldIn(name, place, max, '$age');
   }
 }
 
@@ -498,8 +505,7 @@ class PartnerTypeCheck {
 }
 
 /// What the driver is told when the meter's street hail is refused here.
-const hailNotOfferedMessage =
-    'Street hail is not offered for your Partner Service type here. Use the app for e-hailing jobs instead.';
+String get hailNotOfferedMessage => appText.kPartnerTypeRulesHailNotOffered;
 
 // ---------------------------------------------------------------------------
 // Partner registration settings (Admin → Partner Service type editor)
