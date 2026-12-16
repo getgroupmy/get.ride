@@ -53,6 +53,8 @@ select public.set_my_language('zh_MY');
 select pg_temp.check(public.profile_language('00000000-0000-0000-0000-0000000541d1') = 'zh_MY', 'the user''s choice first');
 
 -- SMS: to a phone with an account, in its language; a notice inside an SMS too.
+-- Profiles keep the number without "+" (as live); the outbox has it with.
+update public.profiles set phone = '60100005411' where id = '00000000-0000-0000-0000-0000000541d1';
 insert into public.server_texts (en) values ('Test 541 SMS: {notice} Code {code}.') on conflict do nothing;
 insert into public.server_text_translations (en, lang, text) values
   ('Test 541 SMS: {notice} Code {code}.', 'zh', '测试 541 短信：{notice} 代码 {code}。'),
@@ -62,12 +64,6 @@ reset role;
 select set_config('request.jwt.claims', '', true);
 insert into public.sms_outbox (channel, to_phone, body)
 values ('otp', '+60100005411', 'Test 541 SMS: Test 541: all done. Code 4321.');
-do $$ begin raise notice 'diag 0541: sent=% | outbox=% | lang=% | phone=% | direct=%',
-  pg_temp.sent('+60100005411', 'otp'),
-  (select string_agg(body, ' || ') from public.sms_outbox where to_phone = '+60100005411'),
-  (select coalesce(language, device_language) from public.profiles where id = '00000000-0000-0000-0000-0000000541d1'),
-  (select phone from public.profiles where id = '00000000-0000-0000-0000-0000000541d1'),
-  public.server_localize_text('Test 541 SMS: Test 541: all done. Code 4321.', 'zh_MY'); end $$;
 select pg_temp.check(pg_temp.sent('+60100005411', 'otp')
   = '测试 541 短信：测试 541：完成。 代码 4321。', 'an SMS in the account''s language, the notice inside translated');
 insert into public.sms_outbox (channel, to_phone, body)
