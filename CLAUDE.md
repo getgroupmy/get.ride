@@ -135,5 +135,11 @@ Tamil and the rest of the list (27 in all); Arabic and Urdu read right to left.
   Settings › Language, and kept on `profiles.language` (0539, 0540); the server writes
   to them in `profile_language(user)`.
 
+- Pushes and SMS the server writes to one person go out in their language
+  (`profile_language`: their choice, else the phone's, reported by the app) through one
+  list of English wordings with `{placeholders}`, `server_texts`, and their translations,
+  `server_text_translations` (0541–0544). A new push or SMS wording gets a row in both,
+  every language, in its migration; one not on the list goes out in English.
+
 `test/l10n_test.dart` fails when a text is missing from a language's file, their
 `{placeholders}` differ, or the app's and the server's language lists differ.

@@ -12,6 +12,7 @@ import '../core/installed_app.dart';
 import '../core/phone_rules.dart';
 import '../core/sms_code.dart';
 import '../features/auth/passkey/passkey.dart' as pk;
+import '../l10n/l10n.dart' show currentAppLanguageCode;
 import 'meter_session_store.dart';
 import 'session_guard.dart';
 import 'function_region.dart';
@@ -137,8 +138,13 @@ class AuthRepository {
   /// Texts a sign-in code. [createUser] is true only once someone has said
   /// they want a new account: signing in, a PIN reset or an account still
   /// without a PIN must never create one (Expo `shouldCreateUser`).
-  Future<void> sendOtp(String phone, {required bool createUser}) =>
-      _db.auth.signInWithOtp(phone: phone, shouldCreateUser: createUser);
+  /// The code SMS reads in the language the app shows (0541): sent as user
+  /// data, which the server's SMS hook reads for a number with no account yet.
+  Future<void> sendOtp(String phone, {required bool createUser}) async => _db.auth.signInWithOtp(
+        phone: phone,
+        shouldCreateUser: createUser,
+        data: {'language': await currentAppLanguageCode()},
+      );
 
   /// Whether this device may create another account (the admin's device
   /// guard), asked before a new account chooses its PIN. Fails open.
