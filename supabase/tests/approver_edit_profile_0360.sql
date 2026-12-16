@@ -99,7 +99,8 @@ select pg_temp.check(
   'a non-approver is refused');
 reset role;
 select pg_temp.check(
-  (select name = 'New Name' from public.profiles where id = '00000000-0000-0000-0000-0000000360b1'),
+  -- Verified above, so 0535 keeps the name in capitals.
+  (select name = 'NEW NAME' from public.profiles where id = '00000000-0000-0000-0000-0000000360b1'),
   'the member name is unchanged by the non-approver');
 
 rollback;
