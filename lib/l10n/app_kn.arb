@@ -3287,7 +3287,7 @@
   "drvTripReturnBringing": "ಹಿಂದಿರುಗುವ ಪ್ರಯಾಣ: ಪಾರ್ಸೆಲ್ ಅನ್ನು ಕಳುಹಿಸುವವರಿಗೆ ಹಿಂದಿರುಗಿಸಲಾಗುತ್ತಿದೆ.",
   "drvTripReturnHeading": "ಹಿಂದಿರುಗುವ ಪ್ರಯಾಣ: ಪಿಕಪ್‌ಗೆ ಹಿಂತಿರುಗುತ್ತಿದ್ದೀರಿ.",
   "drvTripReturnHeadingWait": "ಹಿಂದಿರುಗುವ ಪ್ರಯಾಣ: ಪಿಕಪ್‌ಗೆ ಹಿಂತಿರುಗುತ್ತಿದ್ದೀರಿ. ಕಾಯುವಿಕೆ {fee} ಸೇರಿಸಿದೆ.",
-  "drvTripRoundTrip": "ರೌಂಡ್ ಟ್ರಿಪ್",
+  "drvTripRoundTrip": "ಹೋಗಿ ಬರುವ ಟ್ರಿಪ್",
   "drvTripReturnToSender": "ಕಳುಹಿಸುವವರಿಗೆ ಹಿಂದಿರುಗಿಸಿ",
   "drvTripAtDropoff": "ನಾನು ಡ್ರಾಪ್-ಆಫ್‌ನಲ್ಲಿದ್ದೇನೆ",
   "drvTripStartReturn": "ಹಿಂದಿರುಗುವ ಪ್ರಯಾಣ ಪ್ರಾರಂಭಿಸಿ",

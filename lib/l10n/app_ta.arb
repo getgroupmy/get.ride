@@ -4178,7 +4178,7 @@
   "confirmWheelMinute": "நிமிடம்",
   "confirmWheelAmPm": "AM அல்லது PM",
   "confirmConfirmTime": "நேரத்தை உறுதிசெய்",
-  "confirmPromoZone": "நீங்கள் ப்ரோமோ மண்டலத்தில் உள்ளீர்கள்",
+  "confirmPromoZone": "நீங்கள் சலுகைப் பகுதியில் உள்ளீர்கள்",
   "confirmPromoAvailable": "ப்ரோமோ {code} கிடைக்கிறது",
   "confirmPromosAvailable": "{count} ப்ரோமோக்கள் கிடைக்கின்றன",
   "confirmPromoAppliedAuto": "{code} தானாகப் பயன்படுத்தப்பட்டது",

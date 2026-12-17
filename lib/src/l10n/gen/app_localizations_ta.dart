@@ -15230,7 +15230,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get confirmConfirmTime => 'நேரத்தை உறுதிசெய்';
 
   @override
-  String get confirmPromoZone => 'நீங்கள் ப்ரோமோ மண்டலத்தில் உள்ளீர்கள்';
+  String get confirmPromoZone => 'நீங்கள் சலுகைப் பகுதியில் உள்ளீர்கள்';
 
   @override
   String confirmPromoAvailable(String code) {

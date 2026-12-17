@@ -796,7 +796,7 @@ class RequestAnswerButtons extends StatelessWidget {
           double width(String text) {
             final tp = TextPainter(
               text: TextSpan(text: text, style: base),
-              textDirection: TextDirection.ltr,
+              textDirection: Directionality.of(context),
               textScaler: scaler,
               maxLines: 1,
             )..layout();

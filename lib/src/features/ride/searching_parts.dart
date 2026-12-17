@@ -718,7 +718,7 @@ class SearchOfferCard extends StatelessWidget {
             ),
             if (o.yourFare)
               Align(
-                alignment: Alignment.centerLeft,
+                alignment: AlignmentDirectional.centerStart,
                 child: Container(
                   margin: const EdgeInsets.only(top: 6),
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),

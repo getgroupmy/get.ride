@@ -1682,7 +1682,7 @@ class AppLocalizationsNe extends AppLocalizations {
   }
 
   @override
-  String get gigSetRoundTrip => 'राउन्ड ट्रिप';
+  String get gigSetRoundTrip => 'आउने-जाने ट्रिप';
 
   @override
   String get gigSetRoundTripSub => 'अन्त्यमा पिकअपमै फिर्ता';
@@ -1889,7 +1889,7 @@ class AppLocalizationsNe extends AppLocalizations {
   }
 
   @override
-  String get gigSetRoundTripLower => 'राउन्ड ट्रिप';
+  String get gigSetRoundTripLower => 'आउने-जाने ट्रिप';
 
   @override
   String get gigSetHoursADay => 'दिनमा घण्टा';
@@ -18709,7 +18709,7 @@ class AppLocalizationsNe extends AppLocalizations {
   String get courierMore => 'थप';
 
   @override
-  String get courierAddonRoundTrip => 'आउने-जाने';
+  String get courierAddonRoundTrip => 'आउने-जाने ट्रिप';
 
   @override
   String get courierAddonStairsPickup => 'पिकअपमा भर्याङ';

@@ -173,8 +173,8 @@ class ObdReaderSettingsTile extends ConsumerWidget {
       child: ListTile(
         key: const ValueKey('settings-obd-reader'),
         leading: const Icon(Icons.settings_input_component_outlined),
-        title: const Text('OBD-II (CANBus) reader'),
-        subtitle: Text(saved == null ? 'None set up' : '${saved.name} · ${describeAdapter(saved)}'),
+        title: Text('${context.t.meterObdReader} (CANBus)'),
+        subtitle: Text(saved == null ? context.t.meterNoReaderSaved : '${saved.name} · ${describeAdapter(saved)}'),
         trailing: const Icon(Icons.chevron_right),
         onTap: () async {
           await context.push('/meter/reader');

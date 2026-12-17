@@ -15021,7 +15021,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get confirmConfirmTime => 'Confirm time';
 
   @override
-  String get confirmPromoZone => 'You are within promo zone';
+  String get confirmPromoZone => 'You are in a promo zone';
 
   @override
   String confirmPromoAvailable(String code) {

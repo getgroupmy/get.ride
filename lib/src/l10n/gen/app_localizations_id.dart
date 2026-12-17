@@ -1691,7 +1691,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get gigSetRoundTrip => 'Pulang pergi';
+  String get gigSetRoundTrip => 'Pulang-pergi';
 
   @override
   String get gigSetRoundTripSub => 'Kembali ke titik jemput di akhir';
@@ -1898,7 +1898,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get gigSetRoundTripLower => 'pulang pergi';
+  String get gigSetRoundTripLower => 'pulang-pergi';
 
   @override
   String get gigSetHoursADay => 'Jam per hari';
@@ -11908,7 +11908,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get drvTripRoundTrip => 'Pulang pergi';
+  String get drvTripRoundTrip => 'Pulang-pergi';
 
   @override
   String get drvTripReturnToSender => 'Kembalikan ke pengirim';

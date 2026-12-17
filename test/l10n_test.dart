@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:get_ride/src/features/ride/promo_parts.dart';
 import 'package:get_ride/src/features/settings/language_screen.dart';
 import 'package:get_ride/src/l10n/l10n.dart';
 import 'package:get_ride/src/providers.dart' show profileProvider;
@@ -20,6 +21,63 @@ Set<String> _keys(Map<String, dynamic> arb) => {
 Set<String> _placeholders(String text) => {for (final m in RegExp(r'\{(\w+)').allMatches(text)) m[1]!};
 
 void main() {
+  test('translated rider and partner screens avoid literal English labels', () {
+    final literal = RegExp(r"""(?:\bText\(\s*|(?:tooltip|hintText|labelText):\s*)['"]([A-Za-z][A-Za-z -]{2,})['"]""");
+    for (final path in const [
+      'lib/src/features/ride/promo_parts.dart',
+      'lib/src/features/settings/settings_screen.dart',
+      'lib/src/features/shell/app_side_menu.dart',
+      'lib/src/features/ride/searching_parts.dart',
+      'lib/src/features/partner/request_sheet.dart',
+      'lib/src/features/partner/earnings_screen.dart',
+      'lib/src/features/my_qr/my_qr_screen.dart',
+    ]) {
+      final source = File(path).readAsStringSync();
+      for (final match in literal.allMatches(source)) {
+        final label = match[1]!;
+        if (label == 'Admin panel' || label == 'DEMO') continue;
+        fail('Translate "$label" in $path using context.t');
+      }
+    }
+  });
+
+  for (final language in appLanguages) {
+    testWidgets('promo bar fits narrow screens with large text in ${language.code}', (tester) async {
+      await tester.pumpWidget(MaterialApp(
+        locale: language.locale,
+        supportedLocales: appSupportedLocales,
+        localizationsDelegates: appLocalizationsDelegates,
+        home: const MediaQuery(
+          data: MediaQueryData(textScaler: TextScaler.linear(1.5)),
+          child: Center(child: SizedBox(width: 280, child: PromoZoneBar())),
+        ),
+      ));
+      await tester.pumpAndSettle();
+      final code = language.code.split('_').first;
+      final label = find.text(_arb(code)['confirmPromoZone'] as String);
+      expect(label, findsOneWidget);
+      final rtl = code == 'ar' || code == 'ur';
+      expect(Directionality.of(tester.element(label)), rtl ? TextDirection.rtl : TextDirection.ltr);
+      final bar = tester.getRect(find.byType(PromoZoneBar));
+      final box = tester.renderObject<RenderBox>(label);
+      final start = box.localToGlobal(Offset.zero);
+      final end = box.localToGlobal(box.size.bottomRight(Offset.zero));
+      expect(start.dx, greaterThanOrEqualTo(bar.left - 0.1));
+      expect(end.dx, lessThanOrEqualTo(bar.right + 0.1));
+      expect(start.dy, greaterThanOrEqualTo(bar.top - 0.1));
+      expect(end.dy, lessThanOrEqualTo(bar.bottom + 0.1));
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  test('round trip uses one label across booking, driver and courier screens', () {
+    for (final code in appLanguages.map((l) => l.code.split('_').first).toSet()) {
+      final strings = _arb(code);
+      expect(strings['drvTripRoundTrip'], strings['gigSetRoundTrip'], reason: code);
+      expect(strings['courierAddonRoundTrip'], strings['gigSetRoundTrip'], reason: code);
+    }
+  });
+
   test('every language has every text English has, and nothing else', () {
     final en = _arb('en');
     final files = Directory('lib/l10n').listSync().whereType<File>().where((f) => f.path.endsWith('.arb'));

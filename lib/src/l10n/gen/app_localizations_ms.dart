@@ -1472,7 +1472,7 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
-  String get gigSetCancel => 'Yuran pembatalan';
+  String get gigSetCancel => 'Caj pembatalan';
 
   @override
   String get gigSetCancelOff =>
@@ -15137,7 +15137,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get confirmConfirmTime => 'Sahkan masa';
 
   @override
-  String get confirmPromoZone => 'Anda berada dalam zon promo';
+  String get confirmPromoZone => 'Anda berada dalam zon promosi';
 
   @override
   String confirmPromoAvailable(String code) {
@@ -21991,7 +21991,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get kHelpKb56Answer =>
-      'Meter Digital mengebil sewa jalanan mengikut kad kadar pengendali. Ia mengukur perjalanan dengan pembaca OBD-II kereta jika ada yang dipautkan, dan beralih kepada GPS jika kad kadar membenarkannya. Tekan MULA apabila penumpang sudah masuk, JEDA / SAMBUNG mengikut keperluan, dan TAMAT di destinasi. Kekunci SIANG / MALAM dan TAMBAHAN mengenakan kadar malam dan caj tambahan. Sewa yang sedang berjalan tidak boleh ditinggalkan sehingga ia ditamatkan.';
+      'Meter Digital mengira tambang bagi perjalanan yang diambil di tepi jalan mengikut jadual kadar tambang pengendali. Meter menggunakan pembaca OBD-II kenderaan jika disambungkan dan beralih kepada GPS jika dibenarkan oleh jadual kadar tambang. Tekan MULA setelah penumpang masuk, JEDA atau SAMBUNG jika perlu, dan TAMAT apabila tiba di destinasi. Gunakan butang SIANG / MALAM untuk memilih kadar tambang dan TAMBAHAN untuk mengenakan caj tambahan. Tamatkan perjalanan sebelum meninggalkan skrin ini.';
 
   @override
   String get kHelpKb56Action => 'Buka meter';

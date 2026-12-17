@@ -292,7 +292,7 @@ class SideMenuPanel extends ConsumerWidget {
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
               ),
               icon: const Icon(Icons.storefront_outlined),
-              label: const Text('Dispatch'),
+              label: Text(context.t.accountDispatch),
               onPressed: () {
                 final router = GoRouter.of(context);
                 SideMenuHost.of(context)?.close();

@@ -284,7 +284,7 @@ bool tabLabelsFit(BuildContext context, List<String> labels, double width) {
   for (final l in labels) {
     final p = TextPainter(
       text: TextSpan(text: l, style: style),
-      textDirection: TextDirection.ltr,
+      textDirection: Directionality.of(context),
       textScaler: scaler,
       maxLines: 1,
     )..layout();

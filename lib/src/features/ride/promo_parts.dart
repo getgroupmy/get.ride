@@ -53,7 +53,7 @@ String promoTripKey({
 ({Color bg, Color fg}) _promoColours(ThemeData t) =>
     (bg: t.colorScheme.tertiaryContainer, fg: t.colorScheme.onTertiaryContainer);
 
-/// Home: "You are within promo zone", over the top of the sheet.
+/// Home: "You are in a promo zone", over the top of the sheet.
 class PromoZoneBar extends StatelessWidget {
   const PromoZoneBar({super.key, this.onTap});
   final VoidCallback? onTap;
@@ -84,11 +84,15 @@ class PromoZoneBar extends StatelessWidget {
                   Icon(Icons.local_offer, size: 18, color: c.fg),
                   const SizedBox(width: 10),
                   Expanded(
-                    child: Text(
-                      context.t.confirmPromoZone,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: t.textTheme.bodyMedium?.copyWith(color: c.fg, fontWeight: FontWeight.w600),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: AlignmentDirectional.centerStart,
+                      child: Text(
+                        context.t.confirmPromoZone,
+                        maxLines: 1,
+                        softWrap: false,
+                        style: t.textTheme.bodyMedium?.copyWith(color: c.fg, fontWeight: FontWeight.w600),
+                      ),
                     ),
                   ),
                 ]),
@@ -336,7 +340,7 @@ class _PromoCodeSheetState extends State<PromoCodeSheet> {
             ],
             if (widget.applied != null)
               Align(
-                alignment: Alignment.centerLeft,
+                alignment: AlignmentDirectional.centerStart,
                 child: TextButton.icon(
                   key: const ValueKey('promo-remove'),
                   onPressed: () => Navigator.pop(context, const PromoChoice.none()),

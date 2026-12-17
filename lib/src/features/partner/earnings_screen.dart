@@ -79,7 +79,7 @@ bool earningsPeriodsShort(BuildContext context, double width) {
   for (final p in EarningsPeriod.values) {
     final tp = TextPainter(
       text: TextSpan(text: earningsPeriodLabel(l, p), style: style),
-      textDirection: TextDirection.ltr,
+      textDirection: Directionality.of(context),
       textScaler: scaler,
       maxLines: 1,
     )..layout();

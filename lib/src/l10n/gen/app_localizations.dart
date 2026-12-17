@@ -25288,7 +25288,7 @@ abstract class AppLocalizations {
   /// Bar on the map: promotions apply where the rider is.
   ///
   /// In en, this message translates to:
-  /// **'You are within promo zone'**
+  /// **'You are in a promo zone'**
   String get confirmPromoZone;
 
   /// {code} is a promo code such as RIDE5.

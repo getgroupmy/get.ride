@@ -1686,7 +1686,7 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
-  String get gigSetRoundTrip => 'راؤنڈ ٹرپ';
+  String get gigSetRoundTrip => 'آنے جانے کا ٹرپ';
 
   @override
   String get gigSetRoundTripSub => 'آخر میں پک اپ پر واپس';
@@ -1893,7 +1893,7 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
-  String get gigSetRoundTripLower => 'راؤنڈ ٹرپ';
+  String get gigSetRoundTripLower => 'آنے جانے کا ٹرپ';
 
   @override
   String get gigSetHoursADay => 'روزانہ گھنٹے';
@@ -18704,7 +18704,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get courierMore => 'زیادہ';
 
   @override
-  String get courierAddonRoundTrip => 'آنا جانا';
+  String get courierAddonRoundTrip => 'آنے جانے کا ٹرپ';
 
   @override
   String get courierAddonStairsPickup => 'پک اپ پر سیڑھیاں';
