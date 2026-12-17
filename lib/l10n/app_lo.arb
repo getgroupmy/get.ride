@@ -10031,5 +10031,6 @@
   "supportMicAskCallIos": "ການໂທຕ້ອງໃຊ້ໄມໂຄຣໂຟນຂອງທ່ານ. ແຕະ ສືບຕໍ່ ແລ້ວໂທລະສັບຂອງທ່ານຈະຖາມ.",
   "supportMicAskVoiceIos": "ຂໍ້ຄວາມສຽງຕ້ອງໃຊ້ໄມໂຄຣໂຟນຂອງທ່ານ. ແຕະ ສືບຕໍ່ ແລ້ວໂທລະສັບຂອງທ່ານຈະຖາມ.",
   "kAppPermissionsBlockLocationNotAskedTitleIos": "ຕຳແໜ່ງຂອງທ່ານ",
-  "kAppPermissionsBlockNotificationsNotAskedTitleIos": "ການແຈ້ງເຕືອນ"
+  "kAppPermissionsBlockNotificationsNotAskedTitleIos": "ການແຈ້ງເຕືອນ",
+  "setDeleteAccountScreenDemoCodeBody": "ນີ້ແມ່ນບັນຊີທົດລອງ. ປ້ອນລະຫັດຂອງບັນຊີນີ້ເພື່ອລຶບມັນ."
 }

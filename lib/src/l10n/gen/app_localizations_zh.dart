@@ -35108,4 +35108,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get kAppPermissionsBlockNotificationsNotAskedTitleIos => '通知';
+
+  @override
+  String get setDeleteAccountScreenDemoCodeBody => '这是演示账户。输入其验证码即可删除。';
 }

@@ -36650,4 +36650,8 @@ class AppLocalizationsKm extends AppLocalizations {
 
   @override
   String get kAppPermissionsBlockNotificationsNotAskedTitleIos => 'ការជូនដំណឹង';
+
+  @override
+  String get setDeleteAccountScreenDemoCodeBody =>
+      'នេះជាគណនីសាកល្បង។ បញ្ចូលលេខកូដរបស់វាដើម្បីលុបវា។';
 }

@@ -10031,5 +10031,6 @@
   "supportMicAskCallIos": "Apelurile au nevoie de microfonul tău. Atinge Continuă și telefonul te va întreba.",
   "supportMicAskVoiceIos": "Notele vocale au nevoie de microfonul tău. Atinge Continuă și telefonul te va întreba.",
   "kAppPermissionsBlockLocationNotAskedTitleIos": "Locația ta",
-  "kAppPermissionsBlockNotificationsNotAskedTitleIos": "Notificări"
+  "kAppPermissionsBlockNotificationsNotAskedTitleIos": "Notificări",
+  "setDeleteAccountScreenDemoCodeBody": "Acesta este contul demo. Introdu codul lui pentru a-l șterge."
 }

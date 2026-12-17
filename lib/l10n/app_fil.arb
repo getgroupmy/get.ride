@@ -10031,5 +10031,6 @@
   "supportMicAskCallIos": "Kailangan ng mga tawag ang iyong mikropono. I-tap ang Magpatuloy at magtatanong ang iyong phone.",
   "supportMicAskVoiceIos": "Kailangan ng mga voice note ang iyong mikropono. I-tap ang Magpatuloy at magtatanong ang iyong phone.",
   "kAppPermissionsBlockLocationNotAskedTitleIos": "Iyong lokasyon",
-  "kAppPermissionsBlockNotificationsNotAskedTitleIos": "Mga notification"
+  "kAppPermissionsBlockNotificationsNotAskedTitleIos": "Mga notification",
+  "setDeleteAccountScreenDemoCodeBody": "Ito ang demo account. Ilagay ang code nito para i-delete ito."
 }

@@ -8,6 +8,7 @@ import 'package:get_ride/src/admin/screens/people/account_deletion_section.dart'
 import 'package:get_ride/src/core/account_deletion.dart';
 import 'package:get_ride/src/data/account_deletion_repository.dart';
 import 'package:get_ride/src/features/settings/delete_account_screen.dart';
+import 'package:get_ride/src/l10n/l10n.dart';
 
 void main() {
   group('rules', () {
@@ -67,6 +68,26 @@ void main() {
       overrides: [accountDeletionCheckProvider.overrideWith((_) async => c)],
       child: MaterialApp(theme: theme, home: const DeleteAccountScreen()),
     );
+
+    testWidgets('the demo account confirms with its code, no SMS (0546)', (tester) async {
+      final repo = _Demo();
+      await tester.pumpWidget(ProviderScope(
+        overrides: [
+          accountDeletionCheckProvider.overrideWith((_) async => const AccountDeletionCheck()),
+          accountDeletionRepositoryProvider.overrideWithValue(repo),
+        ],
+        child: const MaterialApp(home: DeleteAccountScreen()),
+      ));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('delete-continue')));
+      await tester.pumpAndSettle();
+      expect(find.text(appText.setDeleteAccountScreenDemoCodeBody), findsOneWidget);
+      expect(find.byKey(const ValueKey('delete-use-sms')), findsNothing, reason: 'no SMS to resend');
+      await tester.enterText(find.byType(TextField).last, '123456');
+      await tester.pumpAndSettle();
+      expect(repo.pins, ['123456'], reason: 'the code goes to delete_my_account as the confirmation');
+      expect(find.byKey(const ValueKey('delete-error')), findsOneWidget);
+    });
 
     testWidgets('lists what happens and offers to delete', (tester) async {
       await tester.pumpWidget(host(const AccountDeletionCheck(bookings: 1)));
@@ -277,6 +298,24 @@ void main() {
 class _NoDeleted implements AccountDeletionRepository {
   @override
   Future<List<Map<String, dynamic>>> deletedAccounts({String? phone, String? search}) async => const [];
+
+  @override
+  dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);
+}
+
+/// The demo account: its code is sent as the confirmation; answers wrong so
+/// the page stays (a real deletion signs out and leaves it).
+class _Demo implements AccountDeletionRepository {
+  final pins = <String?>[];
+
+  @override
+  Future<bool> isDemo() async => true;
+
+  @override
+  Future<String?> delete({String? pin, String? reason}) async {
+    pins.add(pin);
+    return 'wrong';
+  }
 
   @override
   dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);

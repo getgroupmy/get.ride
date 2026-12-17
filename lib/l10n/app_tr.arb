@@ -10031,5 +10031,6 @@
   "supportMicAskCallIos": "Aramalar için mikrofonunuz gerekiyor. Devam'a dokunun, telefonunuz size soracak.",
   "supportMicAskVoiceIos": "Sesli notlar için mikrofonunuz gerekiyor. Devam'a dokunun, telefonunuz size soracak.",
   "kAppPermissionsBlockLocationNotAskedTitleIos": "Konumunuz",
-  "kAppPermissionsBlockNotificationsNotAskedTitleIos": "Bildirimler"
+  "kAppPermissionsBlockNotificationsNotAskedTitleIos": "Bildirimler",
+  "setDeleteAccountScreenDemoCodeBody": "Bu demo hesabıdır. Silmek için kodunu girin."
 }

@@ -10031,5 +10031,6 @@
   "supportMicAskCallIos": "As chamadas precisam do seu microfone. Toque em Continuar e seu celular vai perguntar.",
   "supportMicAskVoiceIos": "As mensagens de voz precisam do seu microfone. Toque em Continuar e seu celular vai perguntar.",
   "kAppPermissionsBlockLocationNotAskedTitleIos": "Sua localização",
-  "kAppPermissionsBlockNotificationsNotAskedTitleIos": "Notificações"
+  "kAppPermissionsBlockNotificationsNotAskedTitleIos": "Notificações",
+  "setDeleteAccountScreenDemoCodeBody": "Esta é a conta de demonstração. Digite o código dela para excluí-la."
 }

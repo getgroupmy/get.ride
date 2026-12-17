@@ -36602,4 +36602,8 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get kAppPermissionsBlockNotificationsNotAskedTitleIos => 'اطلاعات';
+
+  @override
+  String get setDeleteAccountScreenDemoCodeBody =>
+      'یہ ڈیمو اکاؤنٹ ہے۔ اسے حذف کرنے کے لیے اس کا کوڈ درج کریں۔';
 }

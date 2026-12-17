@@ -36796,4 +36796,8 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get kAppPermissionsBlockNotificationsNotAskedTitleIos => 'Notificări';
+
+  @override
+  String get setDeleteAccountScreenDemoCodeBody =>
+      'Acesta este contul demo. Introdu codul lui pentru a-l șterge.';
 }

@@ -10031,5 +10031,6 @@
   "supportMicAskCallIos": "कलका लागि तपाईंको माइक्रोफोन चाहिन्छ। जारी राख्नुहोस् ट्याप गर्नुहोस्, तपाईंको फोनले सोध्नेछ।",
   "supportMicAskVoiceIos": "भ्वाइस नोटका लागि तपाईंको माइक्रोफोन चाहिन्छ। जारी राख्नुहोस् ट्याप गर्नुहोस्, तपाईंको फोनले सोध्नेछ।",
   "kAppPermissionsBlockLocationNotAskedTitleIos": "तपाईंको स्थान",
-  "kAppPermissionsBlockNotificationsNotAskedTitleIos": "सूचनाहरू"
+  "kAppPermissionsBlockNotificationsNotAskedTitleIos": "सूचनाहरू",
+  "setDeleteAccountScreenDemoCodeBody": "यो डेमो खाता हो। यसलाई मेटाउन यसको कोड लेख्नुहोस्।"
 }

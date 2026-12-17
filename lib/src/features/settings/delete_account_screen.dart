@@ -35,6 +35,9 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
   String? _error;
   bool _busy = false;
 
+  /// The demo account (0466): its code (123456) confirms, no SMS (0546).
+  bool _demo = false;
+
   @override
   void dispose() {
     _code.dispose();
@@ -65,6 +68,12 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
   }
 
   Future<void> _start() async {
+    if (await ref.read(accountDeletionRepositoryProvider).isDemo()) {
+      if (!mounted) return;
+      _demo = true;
+      _go(_Step.code);
+      return;
+    }
     var hasPin = true;
     try {
       hasPin = await ref.read(authRepositoryProvider).hasPinSet();
@@ -89,7 +98,7 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
     final repo = ref.read(accountDeletionRepositoryProvider);
     final reason = _reason.text.trim().isEmpty ? null : _reason.text.trim();
     String? problem;
-    if (_step == _Step.pin) {
+    if (_step == _Step.pin || _demo) {
       problem = await repo.delete(pin: code, reason: reason);
     } else {
       final auth = ref.read(authRepositoryProvider);
@@ -267,7 +276,7 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
 
   Widget _confirm(ThemeData t) {
     final pin = _step == _Step.pin;
-    final phone = ref.read(authRepositoryProvider).currentPhone;
+    final phone = _demo ? null : ref.read(authRepositoryProvider).currentPhone;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -281,6 +290,8 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
         Text(
           pin
               ? context.t.setDeleteAccountScreenPinBody
+              : _demo
+              ? context.t.setDeleteAccountScreenDemoCodeBody
               : phone == null
               ? context.t.setDeleteAccountScreenCodeBodyYourNumber
               : context.t.setDeleteAccountScreenCodeBody(phone),
@@ -305,15 +316,17 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
             textAlign: TextAlign.center,
             style: TextStyle(color: t.colorScheme.error),
           ),
-        // A button, not a line of text: an icon and its own width.
-        Center(
-          child: TextButton.icon(
-            key: const ValueKey('delete-use-sms'),
-            onPressed: _busy ? null : _sendCode,
-            icon: Icon(pin ? Icons.sms_outlined : Icons.refresh),
-            label: Text(pin ? context.t.setDeleteAccountScreenUseSms : context.t.setDeleteAccountScreenResend),
+        // A button, not a line of text: an icon and its own width. The demo
+        // account has no SMS to send.
+        if (!_demo)
+          Center(
+            child: TextButton.icon(
+              key: const ValueKey('delete-use-sms'),
+              onPressed: _busy ? null : _sendCode,
+              icon: Icon(pin ? Icons.sms_outlined : Icons.refresh),
+              label: Text(pin ? context.t.setDeleteAccountScreenUseSms : context.t.setDeleteAccountScreenResend),
+            ),
           ),
-        ),
       ],
     );
   }

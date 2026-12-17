@@ -36726,4 +36726,8 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get kAppPermissionsBlockNotificationsNotAskedTitleIos => 'Уведомления';
+
+  @override
+  String get setDeleteAccountScreenDemoCodeBody =>
+      'Это демо-аккаунт. Введите его код, чтобы удалить его.';
 }

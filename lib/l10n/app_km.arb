@@ -10031,5 +10031,6 @@
   "supportMicAskCallIos": "ការហៅទូរសព្ទត្រូវការមីក្រូហ្វូនរបស់អ្នក។ ចុច បន្ត ហើយទូរសព្ទរបស់អ្នកនឹងសួរ។",
   "supportMicAskVoiceIos": "កំណត់ចំណាំជាសំឡេងត្រូវការមីក្រូហ្វូនរបស់អ្នក។ ចុច បន្ត ហើយទូរសព្ទរបស់អ្នកនឹងសួរ។",
   "kAppPermissionsBlockLocationNotAskedTitleIos": "ទីតាំងរបស់អ្នក",
-  "kAppPermissionsBlockNotificationsNotAskedTitleIos": "ការជូនដំណឹង"
+  "kAppPermissionsBlockNotificationsNotAskedTitleIos": "ការជូនដំណឹង",
+  "setDeleteAccountScreenDemoCodeBody": "នេះជាគណនីសាកល្បង។ បញ្ចូលលេខកូដរបស់វាដើម្បីលុបវា។"
 }

@@ -10031,5 +10031,6 @@
   "supportMicAskCallIos": "அழைப்புகளுக்கு உங்கள் மைக்ரோஃபோன் தேவை. தொடர் என்பதைத் தட்டவும், உங்கள் ஃபோன் கேட்கும்.",
   "supportMicAskVoiceIos": "குரல் குறிப்புகளுக்கு உங்கள் மைக்ரோஃபோன் தேவை. தொடர் என்பதைத் தட்டவும், உங்கள் ஃபோன் கேட்கும்.",
   "kAppPermissionsBlockLocationNotAskedTitleIos": "உங்கள் இருப்பிடம்",
-  "kAppPermissionsBlockNotificationsNotAskedTitleIos": "அறிவிப்புகள்"
+  "kAppPermissionsBlockNotificationsNotAskedTitleIos": "அறிவிப்புகள்",
+  "setDeleteAccountScreenDemoCodeBody": "இது டெமோ கணக்கு. அதை நீக்க அதன் குறியீட்டை உள்ளிடவும்."
 }

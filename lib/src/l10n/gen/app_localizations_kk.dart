@@ -36684,4 +36684,8 @@ class AppLocalizationsKk extends AppLocalizations {
   @override
   String get kAppPermissionsBlockNotificationsNotAskedTitleIos =>
       'Хабарландырулар';
+
+  @override
+  String get setDeleteAccountScreenDemoCodeBody =>
+      'Бұл – демо аккаунт. Оны жою үшін оның кодын енгізіңіз.';
 }

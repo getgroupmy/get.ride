@@ -10031,5 +10031,6 @@
   "supportMicAskCallIos": "تحتاج المكالمات إلى الميكروفون. اضغط على متابعة وسيسألك هاتفك.",
   "supportMicAskVoiceIos": "تحتاج الملاحظات الصوتية إلى الميكروفون. اضغط على متابعة وسيسألك هاتفك.",
   "kAppPermissionsBlockLocationNotAskedTitleIos": "موقعك",
-  "kAppPermissionsBlockNotificationsNotAskedTitleIos": "الإشعارات"
+  "kAppPermissionsBlockNotificationsNotAskedTitleIos": "الإشعارات",
+  "setDeleteAccountScreenDemoCodeBody": "هذا هو الحساب التجريبي. أدخل رمزه لحذفه."
 }

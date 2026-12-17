@@ -10031,5 +10031,6 @@
   "supportMicAskCallIos": "ಕರೆಗಳಿಗೆ ನಿಮ್ಮ ಮೈಕ್ರೋಫೋನ್ ಬೇಕು. ಮುಂದುವರಿಸಿ ಟ್ಯಾಪ್ ಮಾಡಿ, ನಿಮ್ಮ ಫೋನ್ ಕೇಳುತ್ತದೆ.",
   "supportMicAskVoiceIos": "ಧ್ವನಿ ಟಿಪ್ಪಣಿಗಳಿಗೆ ನಿಮ್ಮ ಮೈಕ್ರೋಫೋನ್ ಬೇಕು. ಮುಂದುವರಿಸಿ ಟ್ಯಾಪ್ ಮಾಡಿ, ನಿಮ್ಮ ಫೋನ್ ಕೇಳುತ್ತದೆ.",
   "kAppPermissionsBlockLocationNotAskedTitleIos": "ನಿಮ್ಮ ಸ್ಥಳ",
-  "kAppPermissionsBlockNotificationsNotAskedTitleIos": "ಅಧಿಸೂಚನೆಗಳು"
+  "kAppPermissionsBlockNotificationsNotAskedTitleIos": "ಅಧಿಸೂಚನೆಗಳು",
+  "setDeleteAccountScreenDemoCodeBody": "ಇದು ಡೆಮೊ ಖಾತೆ. ಅದನ್ನು ಅಳಿಸಲು ಅದರ ಕೋಡ್ ನಮೂದಿಸಿ."
 }

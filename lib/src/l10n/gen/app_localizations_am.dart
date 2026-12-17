@@ -35776,4 +35776,8 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get kAppPermissionsBlockNotificationsNotAskedTitleIos => 'ማሳወቂያዎች';
+
+  @override
+  String get setDeleteAccountScreenDemoCodeBody =>
+      'ይህ የማሳያ መለያ ነው። ለመሰረዝ ኮዱን ያስገቡ።';
 }

@@ -36567,4 +36567,8 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get kAppPermissionsBlockNotificationsNotAskedTitleIos => 'নোটিফিকেশন';
+
+  @override
+  String get setDeleteAccountScreenDemoCodeBody =>
+      'এটি ডেমো অ্যাকাউন্ট। এটি মুছতে এর কোডটি দিন।';
 }

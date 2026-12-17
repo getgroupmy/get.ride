@@ -10031,5 +10031,6 @@
   "supportMicAskCallIos": "Panggilan memerlukan mikrofon anda. Ketik Teruskan dan telefon anda akan bertanya.",
   "supportMicAskVoiceIos": "Nota suara memerlukan mikrofon anda. Ketik Teruskan dan telefon anda akan bertanya.",
   "kAppPermissionsBlockLocationNotAskedTitleIos": "Lokasi anda",
-  "kAppPermissionsBlockNotificationsNotAskedTitleIos": "Pemberitahuan"
+  "kAppPermissionsBlockNotificationsNotAskedTitleIos": "Pemberitahuan",
+  "setDeleteAccountScreenDemoCodeBody": "Ini ialah akaun demo. Masukkan kodnya untuk memadam akaun ini."
 }

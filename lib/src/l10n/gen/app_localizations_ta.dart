@@ -37117,4 +37117,8 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get kAppPermissionsBlockNotificationsNotAskedTitleIos =>
       'அறிவிப்புகள்';
+
+  @override
+  String get setDeleteAccountScreenDemoCodeBody =>
+      'இது டெமோ கணக்கு. அதை நீக்க அதன் குறியீட்டை உள்ளிடவும்.';
 }

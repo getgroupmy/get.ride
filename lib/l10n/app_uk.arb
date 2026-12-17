@@ -10031,5 +10031,6 @@
   "supportMicAskCallIos": "Для дзвінків потрібен ваш мікрофон. Натисніть «Продовжити», і телефон запитає вас.",
   "supportMicAskVoiceIos": "Для голосових повідомлень потрібен ваш мікрофон. Натисніть «Продовжити», і телефон запитає вас.",
   "kAppPermissionsBlockLocationNotAskedTitleIos": "Ваше місцеперебування",
-  "kAppPermissionsBlockNotificationsNotAskedTitleIos": "Сповіщення"
+  "kAppPermissionsBlockNotificationsNotAskedTitleIos": "Сповіщення",
+  "setDeleteAccountScreenDemoCodeBody": "Це демо-акаунт. Введіть його код, щоб видалити його."
 }
