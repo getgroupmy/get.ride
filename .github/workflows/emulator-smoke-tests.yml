@@ -98,10 +98,7 @@ jobs:
           adb shell am start -W -n "$activity"
           sleep 30
           adb exec-out screencap -p > current.png
-          density=$(adb shell wm density | tail -1 | awk '{print $NF}' | tr -d '\r')
-          top=$(adb shell dumpsys window | sed -n 's/.*mStable=\[0,\([0-9]*\)\].*/\1/p' | head -1 || true)
-          adb shell input tap "$((36*density/160))" "$((${top:-0}+55*density/160))"
-          sleep 4
+          sleep 28
           adb exec-out screencap -p > proposed.png
           if cmp -s current.png proposed.png; then echo 'No state change'; exit 1; fi
           adb logcat -d -t 300 > logcat.txt

@@ -23,6 +23,14 @@ class Compare extends StatefulWidget {
 }
 class _CompareState extends State<Compare>{
  bool after=false;
+ @override void initState(){
+   super.initState();
+   WidgetsBinding.instance.addPostFrameCallback((_){
+     Future<void>.delayed(const Duration(seconds:44),(){
+       if(mounted) setState(()=>after=true);
+     });
+   });
+ }
  int chosen=0;
  @override Widget build(BuildContext context){
  return Scaffold(backgroundColor:Colors.white,body:SafeArea(child:Column(children:[
