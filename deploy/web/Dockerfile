@@ -40,6 +40,8 @@ WORKDIR /src
 # Dependencies first, so a change to the code alone reuses them.
 COPY pubspec.yaml pubspec.lock ./
 COPY packages packages
+# Plugins kept here without their iOS part (pubspec.yaml dependency_overrides).
+COPY third_party third_party
 RUN flutter pub get
 COPY . .
 ARG MAP_TILE_URL= MAP_TILE_URL_DARK= MAP_TILE_URL_SATELLITE= MAP_TILE_URL_TRAFFIC= MAP_TILE_URL_TRAFFIC_FALLBACK=
