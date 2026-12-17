@@ -10026,5 +10026,10 @@
   "kRemoteActionTapToConfirm": "{prompt}። ለማረጋገጥ ይንኩ",
   "kRemoteActionConfirm": "አረጋግጥ",
   "kSavedPlaceHome": "ቤት",
-  "kSavedPlaceWork": "ሥራ"
+  "kSavedPlaceWork": "ሥራ",
+  "supportMicTitleIos": "ማይክሮፎን",
+  "supportMicAskCallIos": "ጥሪዎች ማይክሮፎንዎን ይፈልጋሉ። ቀጥል የሚለውን ይንኩ፣ ስልክዎም ይጠይቅዎታል።",
+  "supportMicAskVoiceIos": "የድምፅ መልዕክቶች ማይክሮፎንዎን ይፈልጋሉ። ቀጥል የሚለውን ይንኩ፣ ስልክዎም ይጠይቅዎታል።",
+  "kAppPermissionsBlockLocationNotAskedTitleIos": "የእርስዎ አካባቢ",
+  "kAppPermissionsBlockNotificationsNotAskedTitleIos": "ማሳወቂያዎች"
 }

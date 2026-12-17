@@ -36779,4 +36779,21 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get kSavedPlaceWork => 'Serviciu';
+
+  @override
+  String get supportMicTitleIos => 'Microfon';
+
+  @override
+  String get supportMicAskCallIos =>
+      'Apelurile au nevoie de microfonul tău. Atinge Continuă și telefonul te va întreba.';
+
+  @override
+  String get supportMicAskVoiceIos =>
+      'Notele vocale au nevoie de microfonul tău. Atinge Continuă și telefonul te va întreba.';
+
+  @override
+  String get kAppPermissionsBlockLocationNotAskedTitleIos => 'Locația ta';
+
+  @override
+  String get kAppPermissionsBlockNotificationsNotAskedTitleIos => 'Notificări';
 }

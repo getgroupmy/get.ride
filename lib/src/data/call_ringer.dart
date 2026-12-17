@@ -46,9 +46,10 @@ final callRingerProvider = Provider<CallRinger>(
   (ref) => nativeCallRingerAvailable ? NativeCallRinger() : NoCallRinger(),
 );
 
-/// Whether this platform has a call screen the app can ring.
-bool get nativeCallRingerAvailable =>
-    !kIsWeb && (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS);
+/// Whether this platform has a call screen the app can ring: Android only.
+/// The iPhone app has no CallKit or PushKit (App Store review, Dec 2026), so a
+/// ride call reaches it as an ordinary notification and rings in the app.
+bool get nativeCallRingerAvailable => !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
 
 class NoCallRinger implements CallRinger {
   @override

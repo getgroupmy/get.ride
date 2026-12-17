@@ -36778,4 +36778,21 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kSavedPlaceWork => 'Kantor';
+
+  @override
+  String get supportMicTitleIos => 'Mikrofon';
+
+  @override
+  String get supportMicAskCallIos =>
+      'Panggilan memerlukan mikrofon Anda. Ketuk Lanjutkan dan ponsel Anda akan bertanya.';
+
+  @override
+  String get supportMicAskVoiceIos =>
+      'Pesan suara memerlukan mikrofon Anda. Ketuk Lanjutkan dan ponsel Anda akan bertanya.';
+
+  @override
+  String get kAppPermissionsBlockLocationNotAskedTitleIos => 'Lokasi Anda';
+
+  @override
+  String get kAppPermissionsBlockNotificationsNotAskedTitleIos => 'Notifikasi';
 }

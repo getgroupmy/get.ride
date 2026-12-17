@@ -40165,5 +40165,25 @@
   "kSavedPlaceWork": "Work",
   "@kSavedPlaceWork": {
     "description": "A rider's saved place: their workplace."
+  },
+  "supportMicTitleIos": "Microphone",
+  "@supportMicTitleIos": {
+    "description": "iPhone only: title of the screen shown just before the phone asks for the microphone (no \"Allow\" on our own screens, App Store rule)."
+  },
+  "supportMicAskCallIos": "Calls need your microphone. Tap Continue and your phone will ask.",
+  "@supportMicAskCallIos": {
+    "description": "iPhone only: shown before the phone's own microphone question, for in-app calls. The only button is Continue."
+  },
+  "supportMicAskVoiceIos": "Voice notes need your microphone. Tap Continue and your phone will ask.",
+  "@supportMicAskVoiceIos": {
+    "description": "iPhone only: shown before the phone's own microphone question, for voice notes. The only button is Continue."
+  },
+  "kAppPermissionsBlockLocationNotAskedTitleIos": "Your location",
+  "@kAppPermissionsBlockLocationNotAskedTitleIos": {
+    "description": "iPhone only: title of the card shown before the phone asks for location (no \"Allow\" on our own screens, App Store rule)."
+  },
+  "kAppPermissionsBlockNotificationsNotAskedTitleIos": "Notifications",
+  "@kAppPermissionsBlockNotificationsNotAskedTitleIos": {
+    "description": "iPhone only: title of the card shown before the phone asks for notifications."
   }
 }

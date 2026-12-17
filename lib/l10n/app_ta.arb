@@ -10026,5 +10026,10 @@
   "kRemoteActionTapToConfirm": "{prompt}. உறுதிப்படுத்தத் தட்டவும்",
   "kRemoteActionConfirm": "உறுதிப்படுத்து",
   "kSavedPlaceHome": "வீடு",
-  "kSavedPlaceWork": "பணியிடம்"
+  "kSavedPlaceWork": "பணியிடம்",
+  "supportMicTitleIos": "மைக்ரோஃபோன்",
+  "supportMicAskCallIos": "அழைப்புகளுக்கு உங்கள் மைக்ரோஃபோன் தேவை. தொடர் என்பதைத் தட்டவும், உங்கள் ஃபோன் கேட்கும்.",
+  "supportMicAskVoiceIos": "குரல் குறிப்புகளுக்கு உங்கள் மைக்ரோஃபோன் தேவை. தொடர் என்பதைத் தட்டவும், உங்கள் ஃபோன் கேட்கும்.",
+  "kAppPermissionsBlockLocationNotAskedTitleIos": "உங்கள் இருப்பிடம்",
+  "kAppPermissionsBlockNotificationsNotAskedTitleIos": "அறிவிப்புகள்"
 }

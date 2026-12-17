@@ -36597,4 +36597,21 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get kSavedPlaceWork => 'İş';
+
+  @override
+  String get supportMicTitleIos => 'Mikrofon';
+
+  @override
+  String get supportMicAskCallIos =>
+      'Aramalar için mikrofonunuz gerekiyor. Devam\'a dokunun, telefonunuz size soracak.';
+
+  @override
+  String get supportMicAskVoiceIos =>
+      'Sesli notlar için mikrofonunuz gerekiyor. Devam\'a dokunun, telefonunuz size soracak.';
+
+  @override
+  String get kAppPermissionsBlockLocationNotAskedTitleIos => 'Konumunuz';
+
+  @override
+  String get kAppPermissionsBlockNotificationsNotAskedTitleIos => 'Bildirimler';
 }

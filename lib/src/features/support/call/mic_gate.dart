@@ -132,19 +132,27 @@ Future<bool> ensureMic(BuildContext context, WidgetRef ref, MicUse use) async {
   // a tap, where the system's question can appear.
   if (await mic.status() == MicStatus.undetermined) {
     if (!context.mounted) return false;
+    // On an iPhone this screen comes just before the system's question:
+    // Continue only, no way to skip it (App Store guideline 5.1.1(iv)).
+    final ios = !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
     final allow = await showAppDialog<bool>(id: 'mic-gate.ensure-mic',
       context: context,
+      barrierDismissible: !ios,
       builder: (c) => AlertDialog(
         key: const ValueKey('mic-ask'),
         icon: const Icon(Icons.mic_none),
-        title: Text(c.t.supportMicTitle),
-        content: Text(call ? c.t.supportMicAskCall : c.t.supportMicAskVoice),
+        title: Text(ios ? c.t.supportMicTitleIos : c.t.supportMicTitle),
+        content: Text(
+          ios
+              ? (call ? c.t.supportMicAskCallIos : c.t.supportMicAskVoiceIos)
+              : (call ? c.t.supportMicAskCall : c.t.supportMicAskVoice),
+        ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(c.t.supportNotNow)),
+          if (!ios) TextButton(onPressed: () => Navigator.pop(c, false), child: Text(c.t.supportNotNow)),
           FilledButton(
             key: const ValueKey('mic-allow'),
             onPressed: () => Navigator.pop(c, true),
-            child: Text(c.t.supportAllow),
+            child: Text(ios ? c.t.permPermissionActionsContinue : c.t.supportAllow),
           ),
         ],
       ),

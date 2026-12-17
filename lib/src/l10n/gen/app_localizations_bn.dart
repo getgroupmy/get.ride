@@ -36550,4 +36550,21 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get kSavedPlaceWork => 'কর্মস্থল';
+
+  @override
+  String get supportMicTitleIos => 'মাইক্রোফোন';
+
+  @override
+  String get supportMicAskCallIos =>
+      'কলের জন্য আপনার মাইক্রোফোন দরকার। চালিয়ে যান-এ ট্যাপ করুন, আপনার ফোন জিজ্ঞেস করবে।';
+
+  @override
+  String get supportMicAskVoiceIos =>
+      'ভয়েস নোটের জন্য আপনার মাইক্রোফোন দরকার। চালিয়ে যান-এ ট্যাপ করুন, আপনার ফোন জিজ্ঞেস করবে।';
+
+  @override
+  String get kAppPermissionsBlockLocationNotAskedTitleIos => 'আপনার অবস্থান';
+
+  @override
+  String get kAppPermissionsBlockNotificationsNotAskedTitleIos => 'নোটিফিকেশন';
 }

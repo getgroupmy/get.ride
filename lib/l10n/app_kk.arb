@@ -10026,5 +10026,10 @@
   "kRemoteActionTapToConfirm": "{prompt}. Растау үшін түртіңіз",
   "kRemoteActionConfirm": "Растау",
   "kSavedPlaceHome": "Үй",
-  "kSavedPlaceWork": "Жұмыс"
+  "kSavedPlaceWork": "Жұмыс",
+  "supportMicTitleIos": "Микрофон",
+  "supportMicAskCallIos": "Қоңыраулар үшін микрофоныңыз қажет. Жалғастыру түймесін басыңыз, телефоныңыз сұрайды.",
+  "supportMicAskVoiceIos": "Дауыстық хабарлар үшін микрофоныңыз қажет. Жалғастыру түймесін басыңыз, телефоныңыз сұрайды.",
+  "kAppPermissionsBlockLocationNotAskedTitleIos": "Орналасқан жеріңіз",
+  "kAppPermissionsBlockNotificationsNotAskedTitleIos": "Хабарландырулар"
 }

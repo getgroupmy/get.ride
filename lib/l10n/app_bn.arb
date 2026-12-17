@@ -10026,5 +10026,10 @@
   "kRemoteActionTapToConfirm": "{prompt}। নিশ্চিত করতে ট্যাপ করুন",
   "kRemoteActionConfirm": "নিশ্চিত করুন",
   "kSavedPlaceHome": "বাড়ি",
-  "kSavedPlaceWork": "কর্মস্থল"
+  "kSavedPlaceWork": "কর্মস্থল",
+  "supportMicTitleIos": "মাইক্রোফোন",
+  "supportMicAskCallIos": "কলের জন্য আপনার মাইক্রোফোন দরকার। চালিয়ে যান-এ ট্যাপ করুন, আপনার ফোন জিজ্ঞেস করবে।",
+  "supportMicAskVoiceIos": "ভয়েস নোটের জন্য আপনার মাইক্রোফোন দরকার। চালিয়ে যান-এ ট্যাপ করুন, আপনার ফোন জিজ্ঞেস করবে।",
+  "kAppPermissionsBlockLocationNotAskedTitleIos": "আপনার অবস্থান",
+  "kAppPermissionsBlockNotificationsNotAskedTitleIos": "নোটিফিকেশন"
 }

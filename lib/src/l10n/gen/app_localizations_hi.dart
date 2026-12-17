@@ -36592,4 +36592,21 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get kSavedPlaceWork => 'ऑफ़िस';
+
+  @override
+  String get supportMicTitleIos => 'माइक्रोफ़ोन';
+
+  @override
+  String get supportMicAskCallIos =>
+      'कॉल के लिए आपके माइक्रोफ़ोन की ज़रूरत है। जारी रखें पर टैप करें, आपका फ़ोन आपसे पूछेगा।';
+
+  @override
+  String get supportMicAskVoiceIos =>
+      'वॉइस नोट के लिए आपके माइक्रोफ़ोन की ज़रूरत है। जारी रखें पर टैप करें, आपका फ़ोन आपसे पूछेगा।';
+
+  @override
+  String get kAppPermissionsBlockLocationNotAskedTitleIos => 'आपकी लोकेशन';
+
+  @override
+  String get kAppPermissionsBlockNotificationsNotAskedTitleIos => 'सूचनाएँ';
 }

@@ -111,11 +111,12 @@ Permissions, and why:
   and receipt printer. Never used to find where you are.
 - Calls in the background (Android): keeps an in-app call connected and rings
   incoming calls like a phone call.
-- iPhone background modes: voip (an incoming ride call arrives as a PushKit
-  VoIP push and is reported to CallKit at once), audio (a call, and Audio
-  protection if turned on, keep their audio
-  going with the screen off), location (trip tracking, see above),
-  remote-notification (notifications).
+- iPhone background modes: location (trip tracking, see above) and
+  remote-notification (notifications) only. Since build 328 (Dec 2026) the
+  iPhone app has no voip or audio background mode, no PushKit or CallKit and
+  no NFC: a ride call reaches a closed iPhone app as an ordinary
+  notification, in-app calls and Audio protection run while the app is open,
+  and the ID check has no passport-chip step on iPhone. Android is unchanged.
 - Photos (iPhone): attach a photo you pick; only that photo is seen.
 - Local network (iPhone, drivers): a Wi-Fi OBD-II reader or receipt printer.
 

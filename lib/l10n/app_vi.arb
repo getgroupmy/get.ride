@@ -10026,5 +10026,10 @@
   "kRemoteActionTapToConfirm": "{prompt}. Nhấn để xác nhận",
   "kRemoteActionConfirm": "Xác nhận",
   "kSavedPlaceHome": "Nhà",
-  "kSavedPlaceWork": "Công ty"
+  "kSavedPlaceWork": "Công ty",
+  "supportMicTitleIos": "Micrô",
+  "supportMicAskCallIos": "Cuộc gọi cần micrô của bạn. Nhấn Tiếp tục và điện thoại sẽ hỏi bạn.",
+  "supportMicAskVoiceIos": "Tin nhắn thoại cần micrô của bạn. Nhấn Tiếp tục và điện thoại sẽ hỏi bạn.",
+  "kAppPermissionsBlockLocationNotAskedTitleIos": "Vị trí của bạn",
+  "kAppPermissionsBlockNotificationsNotAskedTitleIos": "Thông báo"
 }

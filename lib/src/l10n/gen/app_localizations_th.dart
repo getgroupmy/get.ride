@@ -36253,4 +36253,22 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get kSavedPlaceWork => 'ที่ทำงาน';
+
+  @override
+  String get supportMicTitleIos => 'ไมโครโฟน';
+
+  @override
+  String get supportMicAskCallIos =>
+      'การโทรต้องใช้ไมโครโฟนของคุณ แตะ ดำเนินการต่อ แล้วโทรศัพท์ของคุณจะถาม';
+
+  @override
+  String get supportMicAskVoiceIos =>
+      'ข้อความเสียงต้องใช้ไมโครโฟนของคุณ แตะ ดำเนินการต่อ แล้วโทรศัพท์ของคุณจะถาม';
+
+  @override
+  String get kAppPermissionsBlockLocationNotAskedTitleIos => 'ตำแหน่งของคุณ';
+
+  @override
+  String get kAppPermissionsBlockNotificationsNotAskedTitleIos =>
+      'การแจ้งเตือน';
 }

@@ -10026,5 +10026,10 @@
   "kRemoteActionTapToConfirm": "{prompt}. Onaylamak için dokunun",
   "kRemoteActionConfirm": "Onayla",
   "kSavedPlaceHome": "Ev",
-  "kSavedPlaceWork": "İş"
+  "kSavedPlaceWork": "İş",
+  "supportMicTitleIos": "Mikrofon",
+  "supportMicAskCallIos": "Aramalar için mikrofonunuz gerekiyor. Devam'a dokunun, telefonunuz size soracak.",
+  "supportMicAskVoiceIos": "Sesli notlar için mikrofonunuz gerekiyor. Devam'a dokunun, telefonunuz size soracak.",
+  "kAppPermissionsBlockLocationNotAskedTitleIos": "Konumunuz",
+  "kAppPermissionsBlockNotificationsNotAskedTitleIos": "Bildirimler"
 }

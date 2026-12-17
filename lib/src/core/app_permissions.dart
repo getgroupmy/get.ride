@@ -3,6 +3,9 @@
 import 'package:flutter/foundation.dart';
 import '../l10n/l10n.dart' show appText;
 
+/// An iPhone or iPad (not the web on one).
+bool get _ios => !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
+
 /// Where one permission stands. [limited] is location allowed only while
 /// the app is open; [notAsked] has never been asked; [unknown] is a phone
 /// that can't say.
@@ -265,11 +268,15 @@ enum PermissionBlock {
 
   String get title => switch (this) {
     serviceOff => appText.kAppPermissionsBlockServiceOffTitle,
+    // An iPhone's card before the system's question says no "Allow" (App
+    // Store guideline 5.1.1(iv)).
+    locationNotAsked when _ios => appText.kAppPermissionsBlockLocationNotAskedTitleIos,
     locationNotAsked => appText.kAppPermissionsBlockLocationNotAskedTitle,
     locationOff => appText.kAppPermissionsBlockLocationOffTitle,
     notAlways => appText.kAppPermissionsBlockAllTheTimeTitle,
     notAllTheTime => appText.kAppPermissionsBlockAllTheTimeTitle,
     notPrecise => appText.kAppPermissionsBlockNotPreciseTitle,
+    notificationsNotAsked when _ios => appText.kAppPermissionsBlockNotificationsNotAskedTitleIos,
     notificationsNotAsked => appText.kAppPermissionsBlockNotificationsNotAskedTitle,
     notificationsOff => appText.kAppPermissionsBlockNotificationsOffTitle,
   };

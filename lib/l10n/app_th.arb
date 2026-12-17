@@ -10026,5 +10026,10 @@
   "kRemoteActionTapToConfirm": "{prompt} แตะเพื่อยืนยัน",
   "kRemoteActionConfirm": "ยืนยัน",
   "kSavedPlaceHome": "บ้าน",
-  "kSavedPlaceWork": "ที่ทำงาน"
+  "kSavedPlaceWork": "ที่ทำงาน",
+  "supportMicTitleIos": "ไมโครโฟน",
+  "supportMicAskCallIos": "การโทรต้องใช้ไมโครโฟนของคุณ แตะ ดำเนินการต่อ แล้วโทรศัพท์ของคุณจะถาม",
+  "supportMicAskVoiceIos": "ข้อความเสียงต้องใช้ไมโครโฟนของคุณ แตะ ดำเนินการต่อ แล้วโทรศัพท์ของคุณจะถาม",
+  "kAppPermissionsBlockLocationNotAskedTitleIos": "ตำแหน่งของคุณ",
+  "kAppPermissionsBlockNotificationsNotAskedTitleIos": "การแจ้งเตือน"
 }

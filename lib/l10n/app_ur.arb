@@ -10026,5 +10026,10 @@
   "kRemoteActionTapToConfirm": "{prompt}۔ تصدیق کے لیے ٹیپ کریں",
   "kRemoteActionConfirm": "تصدیق کریں",
   "kSavedPlaceHome": "گھر",
-  "kSavedPlaceWork": "دفتر"
+  "kSavedPlaceWork": "دفتر",
+  "supportMicTitleIos": "مائیکروفون",
+  "supportMicAskCallIos": "کالز کے لیے آپ کا مائیکروفون درکار ہے۔ جاری رکھیں پر ٹیپ کریں، آپ کا فون آپ سے پوچھے گا۔",
+  "supportMicAskVoiceIos": "وائس نوٹس کے لیے آپ کا مائیکروفون درکار ہے۔ جاری رکھیں پر ٹیپ کریں، آپ کا فون آپ سے پوچھے گا۔",
+  "kAppPermissionsBlockLocationNotAskedTitleIos": "آپ کا مقام",
+  "kAppPermissionsBlockNotificationsNotAskedTitleIos": "اطلاعات"
 }

@@ -10026,5 +10026,10 @@
   "kRemoteActionTapToConfirm": "{prompt}. Appuyez pour confirmer",
   "kRemoteActionConfirm": "Confirmer",
   "kSavedPlaceHome": "Domicile",
-  "kSavedPlaceWork": "Travail"
+  "kSavedPlaceWork": "Travail",
+  "supportMicTitleIos": "Microphone",
+  "supportMicAskCallIos": "Les appels ont besoin de votre microphone. Touchez Continuer et votre téléphone vous le demandera.",
+  "supportMicAskVoiceIos": "Les notes vocales ont besoin de votre microphone. Touchez Continuer et votre téléphone vous le demandera.",
+  "kAppPermissionsBlockLocationNotAskedTitleIos": "Votre position",
+  "kAppPermissionsBlockNotificationsNotAskedTitleIos": "Notifications"
 }

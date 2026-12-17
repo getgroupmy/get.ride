@@ -36821,4 +36821,22 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get kSavedPlaceWork => 'Trabajo';
+
+  @override
+  String get supportMicTitleIos => 'Micrófono';
+
+  @override
+  String get supportMicAskCallIos =>
+      'Las llamadas necesitan tu micrófono. Toca Continuar y tu teléfono te preguntará.';
+
+  @override
+  String get supportMicAskVoiceIos =>
+      'Las notas de voz necesitan tu micrófono. Toca Continuar y tu teléfono te preguntará.';
+
+  @override
+  String get kAppPermissionsBlockLocationNotAskedTitleIos => 'Tu ubicación';
+
+  @override
+  String get kAppPermissionsBlockNotificationsNotAskedTitleIos =>
+      'Notificaciones';
 }

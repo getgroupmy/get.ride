@@ -36612,4 +36612,21 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get kSavedPlaceWork => 'कार्यालय';
+
+  @override
+  String get supportMicTitleIos => 'माइक्रोफोन';
+
+  @override
+  String get supportMicAskCallIos =>
+      'कलका लागि तपाईंको माइक्रोफोन चाहिन्छ। जारी राख्नुहोस् ट्याप गर्नुहोस्, तपाईंको फोनले सोध्नेछ।';
+
+  @override
+  String get supportMicAskVoiceIos =>
+      'भ्वाइस नोटका लागि तपाईंको माइक्रोफोन चाहिन्छ। जारी राख्नुहोस् ट्याप गर्नुहोस्, तपाईंको फोनले सोध्नेछ।';
+
+  @override
+  String get kAppPermissionsBlockLocationNotAskedTitleIos => 'तपाईंको स्थान';
+
+  @override
+  String get kAppPermissionsBlockNotificationsNotAskedTitleIos => 'सूचनाहरू';
 }

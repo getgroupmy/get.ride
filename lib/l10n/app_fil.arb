@@ -10026,5 +10026,10 @@
   "kRemoteActionTapToConfirm": "{prompt}. I-tap para kumpirmahin",
   "kRemoteActionConfirm": "Kumpirmahin",
   "kSavedPlaceHome": "Bahay",
-  "kSavedPlaceWork": "Trabaho"
+  "kSavedPlaceWork": "Trabaho",
+  "supportMicTitleIos": "Mikropono",
+  "supportMicAskCallIos": "Kailangan ng mga tawag ang iyong mikropono. I-tap ang Magpatuloy at magtatanong ang iyong phone.",
+  "supportMicAskVoiceIos": "Kailangan ng mga voice note ang iyong mikropono. I-tap ang Magpatuloy at magtatanong ang iyong phone.",
+  "kAppPermissionsBlockLocationNotAskedTitleIos": "Iyong lokasyon",
+  "kAppPermissionsBlockNotificationsNotAskedTitleIos": "Mga notification"
 }

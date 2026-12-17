@@ -11,9 +11,22 @@ import '../../data/permission_probe.dart';
 import '../../l10n/l10n.dart';
 import '../../widgets/page_style_host.dart';
 
+/// On an iPhone or iPad our own screen before the system's question says
+/// Continue and offers no way to skip it (App Store guideline 5.1.1(iv)).
+bool get iosPrePromptRules => !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
+
+/// Whether fixing [block] shows the phone's own question next, so the screen
+/// before it is a pre-permission screen.
+bool permissionBlockAsksNext(PermissionBlock block) => switch (block) {
+  PermissionBlock.locationNotAsked || PermissionBlock.notificationsNotAsked || PermissionBlock.notAlways => true,
+  _ => false,
+};
+
 /// The button that fixes [block].
 String permissionBlockAction(PermissionBlock block) => switch (block) {
   PermissionBlock.serviceOff => appText.permPermissionActionsOpenLocationSettings,
+  PermissionBlock.locationNotAsked || PermissionBlock.notificationsNotAsked when iosPrePromptRules =>
+    appText.permPermissionActionsContinue,
   PermissionBlock.locationNotAsked => appText.permPermissionActionsAllowLocation,
   // After the background-location disclosure: Continue, not "Allow" (Apple).
   PermissionBlock.notAlways || PermissionBlock.notAllTheTime => appText.permPermissionActionsContinue,

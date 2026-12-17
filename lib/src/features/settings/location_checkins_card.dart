@@ -34,6 +34,7 @@ Future<bool> showLocationCheckinsDisclosure(BuildContext context) async =>
     await showAppDialog<bool>(
       id: 'settings.location-checkins',
       context: context,
+      barrierDismissible: !iosPrePromptRules,
       builder: (c) => const LocationCheckinsDisclosure(),
     ) ==
     true;
@@ -49,11 +50,14 @@ class LocationCheckinsDisclosure extends StatelessWidget {
     title: Text(context.t.setLocationCheckinsCardDisclosureTitle),
     content: const Text(backgroundLocationDisclosure),
     actions: [
-      TextButton(
-        key: const ValueKey('location-checkins-not-now'),
-        onPressed: () => Navigator.pop(context, false),
-        child: Text(context.t.setLocationCheckinsCardNotNow),
-      ),
+      // Before the iPhone's own question it can only be continued (App Store
+      // guideline 5.1.1(iv)); Android keeps Not now, as Google Play asks.
+      if (!iosPrePromptRules)
+        TextButton(
+          key: const ValueKey('location-checkins-not-now'),
+          onPressed: () => Navigator.pop(context, false),
+          child: Text(context.t.setLocationCheckinsCardNotNow),
+        ),
       FilledButton(
         key: const ValueKey('location-checkins-continue'),
         style: FilledButton.styleFrom(minimumSize: const Size(0, 44)),
