@@ -10031,5 +10031,6 @@
   "supportMicAskCallIos": "ጥሪዎች ማይክሮፎንዎን ይፈልጋሉ። ቀጥል የሚለውን ይንኩ፣ ስልክዎም ይጠይቅዎታል።",
   "supportMicAskVoiceIos": "የድምፅ መልዕክቶች ማይክሮፎንዎን ይፈልጋሉ። ቀጥል የሚለውን ይንኩ፣ ስልክዎም ይጠይቅዎታል።",
   "kAppPermissionsBlockLocationNotAskedTitleIos": "የእርስዎ አካባቢ",
-  "kAppPermissionsBlockNotificationsNotAskedTitleIos": "ማሳወቂያዎች"
+  "kAppPermissionsBlockNotificationsNotAskedTitleIos": "ማሳወቂያዎች",
+  "setDeleteAccountScreenDemoCodeBody": "ይህ የማሳያ መለያ ነው። ለመሰረዝ ኮዱን ያስገቡ።"
 }

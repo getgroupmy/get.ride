@@ -21,6 +21,16 @@ class AccountDeletionRepository {
   Future<String?> delete({String? pin, String? reason}) async =>
       deleteAccountProblem(await _db.rpc('delete_my_account', params: {'p_pin': pin, 'p_reason': reason}));
 
+  /// Whether this is the demo account (0466), switched on: it confirms with
+  /// the demo code, never an SMS (0546). False when the server can't say.
+  Future<bool> isDemo() async {
+    try {
+      return await _db.rpc('my_account_is_demo') == true;
+    } catch (_) {
+      return false;
+    }
+  }
+
   /// After deleting: the server already ended every session.
   Future<void> signOutHere() async {
     await MeterSessionStore.clear();

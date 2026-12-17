@@ -60567,6 +60567,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Notifications'**
   String get kAppPermissionsBlockNotificationsNotAskedTitleIos;
+
+  /// Delete account, demo account only (the code is 123456, no SMS is sent): the line under "Enter the code we sent".
+  ///
+  /// In en, this message translates to:
+  /// **'This is the demo account. Enter its code to delete it.'**
+  String get setDeleteAccountScreenDemoCodeBody;
 }
 
 class _AppLocalizationsDelegate

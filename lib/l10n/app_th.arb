@@ -10031,5 +10031,6 @@
   "supportMicAskCallIos": "การโทรต้องใช้ไมโครโฟนของคุณ แตะ ดำเนินการต่อ แล้วโทรศัพท์ของคุณจะถาม",
   "supportMicAskVoiceIos": "ข้อความเสียงต้องใช้ไมโครโฟนของคุณ แตะ ดำเนินการต่อ แล้วโทรศัพท์ของคุณจะถาม",
   "kAppPermissionsBlockLocationNotAskedTitleIos": "ตำแหน่งของคุณ",
-  "kAppPermissionsBlockNotificationsNotAskedTitleIos": "การแจ้งเตือน"
+  "kAppPermissionsBlockNotificationsNotAskedTitleIos": "การแจ้งเตือน",
+  "setDeleteAccountScreenDemoCodeBody": "นี่คือบัญชีทดลอง ใส่รหัสของบัญชีนี้เพื่อลบ"
 }

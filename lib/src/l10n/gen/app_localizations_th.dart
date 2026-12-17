@@ -36271,4 +36271,8 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get kAppPermissionsBlockNotificationsNotAskedTitleIos =>
       'การแจ้งเตือน';
+
+  @override
+  String get setDeleteAccountScreenDemoCodeBody =>
+      'นี่คือบัญชีทดลอง ใส่รหัสของบัญชีนี้เพื่อลบ';
 }

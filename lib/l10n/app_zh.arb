@@ -10031,5 +10031,6 @@
   "supportMicAskCallIos": "通话需要使用您的麦克风。点按“继续”，您的手机会向您询问。",
   "supportMicAskVoiceIos": "语音留言需要使用您的麦克风。点按“继续”，您的手机会向您询问。",
   "kAppPermissionsBlockLocationNotAskedTitleIos": "您的位置",
-  "kAppPermissionsBlockNotificationsNotAskedTitleIos": "通知"
+  "kAppPermissionsBlockNotificationsNotAskedTitleIos": "通知",
+  "setDeleteAccountScreenDemoCodeBody": "这是演示账户。输入其验证码即可删除。"
 }

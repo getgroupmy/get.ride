@@ -10031,5 +10031,6 @@
   "supportMicAskCallIos": "কলের জন্য আপনার মাইক্রোফোন দরকার। চালিয়ে যান-এ ট্যাপ করুন, আপনার ফোন জিজ্ঞেস করবে।",
   "supportMicAskVoiceIos": "ভয়েস নোটের জন্য আপনার মাইক্রোফোন দরকার। চালিয়ে যান-এ ট্যাপ করুন, আপনার ফোন জিজ্ঞেস করবে।",
   "kAppPermissionsBlockLocationNotAskedTitleIos": "আপনার অবস্থান",
-  "kAppPermissionsBlockNotificationsNotAskedTitleIos": "নোটিফিকেশন"
+  "kAppPermissionsBlockNotificationsNotAskedTitleIos": "নোটিফিকেশন",
+  "setDeleteAccountScreenDemoCodeBody": "এটি ডেমো অ্যাকাউন্ট। এটি মুছতে এর কোডটি দিন।"
 }

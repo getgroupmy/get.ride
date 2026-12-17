@@ -36166,4 +36166,8 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get kAppPermissionsBlockNotificationsNotAskedTitleIos => 'الإشعارات';
+
+  @override
+  String get setDeleteAccountScreenDemoCodeBody =>
+      'هذا هو الحساب التجريبي. أدخل رمزه لحذفه.';
 }

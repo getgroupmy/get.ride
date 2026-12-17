@@ -36731,4 +36731,8 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get kAppPermissionsBlockNotificationsNotAskedTitleIos => 'ಅಧಿಸೂಚನೆಗಳು';
+
+  @override
+  String get setDeleteAccountScreenDemoCodeBody =>
+      'ಇದು ಡೆಮೊ ಖಾತೆ. ಅದನ್ನು ಅಳಿಸಲು ಅದರ ಕೋಡ್ ನಮೂದಿಸಿ.';
 }

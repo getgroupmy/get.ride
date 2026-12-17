@@ -36556,4 +36556,8 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get kAppPermissionsBlockNotificationsNotAskedTitleIos => 'Thông báo';
+
+  @override
+  String get setDeleteAccountScreenDemoCodeBody =>
+      'Đây là tài khoản demo. Nhập mã của tài khoản để xóa.';
 }

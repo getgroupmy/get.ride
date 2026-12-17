@@ -40185,5 +40185,9 @@
   "kAppPermissionsBlockNotificationsNotAskedTitleIos": "Notifications",
   "@kAppPermissionsBlockNotificationsNotAskedTitleIos": {
     "description": "iPhone only: title of the card shown before the phone asks for notifications."
+  },
+  "setDeleteAccountScreenDemoCodeBody": "This is the demo account. Enter its code to delete it.",
+  "@setDeleteAccountScreenDemoCodeBody": {
+    "description": "Delete account, demo account only (the code is 123456, no SMS is sent): the line under \"Enter the code we sent\"."
   }
 }

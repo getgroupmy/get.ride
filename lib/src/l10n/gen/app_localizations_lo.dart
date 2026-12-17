@@ -36328,4 +36328,8 @@ class AppLocalizationsLo extends AppLocalizations {
   @override
   String get kAppPermissionsBlockNotificationsNotAskedTitleIos =>
       'ການແຈ້ງເຕືອນ';
+
+  @override
+  String get setDeleteAccountScreenDemoCodeBody =>
+      'ນີ້ແມ່ນບັນຊີທົດລອງ. ປ້ອນລະຫັດຂອງບັນຊີນີ້ເພື່ອລຶບມັນ.';
 }

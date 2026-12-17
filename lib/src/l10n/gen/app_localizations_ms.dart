@@ -36873,4 +36873,8 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get kAppPermissionsBlockNotificationsNotAskedTitleIos =>
       'Pemberitahuan';
+
+  @override
+  String get setDeleteAccountScreenDemoCodeBody =>
+      'Ini ialah akaun demo. Masukkan kodnya untuk memadam akaun ini.';
 }

@@ -36795,4 +36795,8 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kAppPermissionsBlockNotificationsNotAskedTitleIos => 'Notifikasi';
+
+  @override
+  String get setDeleteAccountScreenDemoCodeBody =>
+      'Ini akun demo. Masukkan kodenya untuk menghapusnya.';
 }

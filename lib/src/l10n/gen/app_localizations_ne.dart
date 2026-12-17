@@ -36629,4 +36629,8 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get kAppPermissionsBlockNotificationsNotAskedTitleIos => 'सूचनाहरू';
+
+  @override
+  String get setDeleteAccountScreenDemoCodeBody =>
+      'यो डेमो खाता हो। यसलाई मेटाउन यसको कोड लेख्नुहोस्।';
 }

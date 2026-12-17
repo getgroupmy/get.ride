@@ -10031,5 +10031,6 @@
   "supportMicAskCallIos": "Қоңыраулар үшін микрофоныңыз қажет. Жалғастыру түймесін басыңыз, телефоныңыз сұрайды.",
   "supportMicAskVoiceIos": "Дауыстық хабарлар үшін микрофоныңыз қажет. Жалғастыру түймесін басыңыз, телефоныңыз сұрайды.",
   "kAppPermissionsBlockLocationNotAskedTitleIos": "Орналасқан жеріңіз",
-  "kAppPermissionsBlockNotificationsNotAskedTitleIos": "Хабарландырулар"
+  "kAppPermissionsBlockNotificationsNotAskedTitleIos": "Хабарландырулар",
+  "setDeleteAccountScreenDemoCodeBody": "Бұл – демо аккаунт. Оны жою үшін оның кодын енгізіңіз."
 }

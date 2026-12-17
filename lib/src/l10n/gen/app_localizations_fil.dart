@@ -36899,4 +36899,8 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get kAppPermissionsBlockNotificationsNotAskedTitleIos =>
       'Mga notification';
+
+  @override
+  String get setDeleteAccountScreenDemoCodeBody =>
+      'Ito ang demo account. Ilagay ang code nito para i-delete ito.';
 }

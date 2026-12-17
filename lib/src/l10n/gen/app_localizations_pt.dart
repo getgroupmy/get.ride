@@ -36841,4 +36841,8 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get kAppPermissionsBlockNotificationsNotAskedTitleIos =>
       'Notificações';
+
+  @override
+  String get setDeleteAccountScreenDemoCodeBody =>
+      'Esta é a conta de demonstração. Digite o código dela para excluí-la.';
 }

@@ -10031,5 +10031,6 @@
   "supportMicAskCallIos": "Чалуулар үчүн микрофонуңуз керек. Улантуу баскычын басыңыз, телефонуңуз сурайт.",
   "supportMicAskVoiceIos": "Үн каттары үчүн микрофонуңуз керек. Улантуу баскычын басыңыз, телефонуңуз сурайт.",
   "kAppPermissionsBlockLocationNotAskedTitleIos": "Жайгашкан жериңиз",
-  "kAppPermissionsBlockNotificationsNotAskedTitleIos": "Билдирмелер"
+  "kAppPermissionsBlockNotificationsNotAskedTitleIos": "Билдирмелер",
+  "setDeleteAccountScreenDemoCodeBody": "Бул – демо аккаунт. Аны өчүрүү үчүн анын кодун киргизиңиз."
 }

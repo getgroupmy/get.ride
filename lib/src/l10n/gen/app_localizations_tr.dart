@@ -36614,4 +36614,8 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get kAppPermissionsBlockNotificationsNotAskedTitleIos => 'Bildirimler';
+
+  @override
+  String get setDeleteAccountScreenDemoCodeBody =>
+      'Bu demo hesabıdır. Silmek için kodunu girin.';
 }

@@ -10031,5 +10031,6 @@
   "supportMicAskCallIos": "Cuộc gọi cần micrô của bạn. Nhấn Tiếp tục và điện thoại sẽ hỏi bạn.",
   "supportMicAskVoiceIos": "Tin nhắn thoại cần micrô của bạn. Nhấn Tiếp tục và điện thoại sẽ hỏi bạn.",
   "kAppPermissionsBlockLocationNotAskedTitleIos": "Vị trí của bạn",
-  "kAppPermissionsBlockNotificationsNotAskedTitleIos": "Thông báo"
+  "kAppPermissionsBlockNotificationsNotAskedTitleIos": "Thông báo",
+  "setDeleteAccountScreenDemoCodeBody": "Đây là tài khoản demo. Nhập mã của tài khoản để xóa."
 }
