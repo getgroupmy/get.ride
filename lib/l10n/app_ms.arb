@@ -10026,5 +10026,10 @@
   "kRemoteActionTapToConfirm": "{prompt}. Ketik untuk mengesahkan",
   "kRemoteActionConfirm": "Sahkan",
   "kSavedPlaceHome": "Rumah",
-  "kSavedPlaceWork": "Tempat kerja"
+  "kSavedPlaceWork": "Tempat kerja",
+  "supportMicTitleIos": "Mikrofon",
+  "supportMicAskCallIos": "Panggilan memerlukan mikrofon anda. Ketik Teruskan dan telefon anda akan bertanya.",
+  "supportMicAskVoiceIos": "Nota suara memerlukan mikrofon anda. Ketik Teruskan dan telefon anda akan bertanya.",
+  "kAppPermissionsBlockLocationNotAskedTitleIos": "Lokasi anda",
+  "kAppPermissionsBlockNotificationsNotAskedTitleIos": "Pemberitahuan"
 }

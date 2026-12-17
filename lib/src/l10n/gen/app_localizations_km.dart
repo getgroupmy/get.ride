@@ -36633,4 +36633,21 @@ class AppLocalizationsKm extends AppLocalizations {
 
   @override
   String get kSavedPlaceWork => 'កន្លែងធ្វើការ';
+
+  @override
+  String get supportMicTitleIos => 'មីក្រូហ្វូន';
+
+  @override
+  String get supportMicAskCallIos =>
+      'ការហៅទូរសព្ទត្រូវការមីក្រូហ្វូនរបស់អ្នក។ ចុច បន្ត ហើយទូរសព្ទរបស់អ្នកនឹងសួរ។';
+
+  @override
+  String get supportMicAskVoiceIos =>
+      'កំណត់ចំណាំជាសំឡេងត្រូវការមីក្រូហ្វូនរបស់អ្នក។ ចុច បន្ត ហើយទូរសព្ទរបស់អ្នកនឹងសួរ។';
+
+  @override
+  String get kAppPermissionsBlockLocationNotAskedTitleIos => 'ទីតាំងរបស់អ្នក';
+
+  @override
+  String get kAppPermissionsBlockNotificationsNotAskedTitleIos => 'ការជូនដំណឹង';
 }

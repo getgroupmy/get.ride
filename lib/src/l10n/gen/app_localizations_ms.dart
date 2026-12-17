@@ -36855,4 +36855,22 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get kSavedPlaceWork => 'Tempat kerja';
+
+  @override
+  String get supportMicTitleIos => 'Mikrofon';
+
+  @override
+  String get supportMicAskCallIos =>
+      'Panggilan memerlukan mikrofon anda. Ketik Teruskan dan telefon anda akan bertanya.';
+
+  @override
+  String get supportMicAskVoiceIos =>
+      'Nota suara memerlukan mikrofon anda. Ketik Teruskan dan telefon anda akan bertanya.';
+
+  @override
+  String get kAppPermissionsBlockLocationNotAskedTitleIos => 'Lokasi anda';
+
+  @override
+  String get kAppPermissionsBlockNotificationsNotAskedTitleIos =>
+      'Pemberitahuan';
 }

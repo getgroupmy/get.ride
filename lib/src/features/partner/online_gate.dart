@@ -55,6 +55,8 @@ Future<bool> ensureOnlineReady(BuildContext context, WidgetRef ref, {ValueChange
     if (!context.mounted) return false;
     final go = await showAppDialog<bool>(id: 'online-gate.ensure-online-ready',
       context: context,
+      // Before the iPhone's own question it can only be continued.
+      barrierDismissible: !(iosPrePromptRules && permissionBlockAsksNext(block)),
       builder: (c) => OnlineBlockDialog(block: block),
     );
     if (go != true || !context.mounted) return false;
@@ -120,7 +122,8 @@ class OnlineBlockDialog extends StatelessWidget {
         ],
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(context, false), child: Text(l.drvHomeNotNow)),
+        if (!(iosPrePromptRules && permissionBlockAsksNext(block)))
+          TextButton(onPressed: () => Navigator.pop(context, false), child: Text(l.drvHomeNotNow)),
         FilledButton(
           key: const ValueKey('online-block-fix'),
           onPressed: () => Navigator.pop(context, true),

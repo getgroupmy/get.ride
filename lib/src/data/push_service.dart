@@ -66,6 +66,10 @@ class PushService {
   /// The VoIP token stored for the signed-in profile.
   String? _registeredVoip;
 
+  /// Where the iOS AppDelegate leaves the VoIP token an earlier build had
+  /// (shared_preferences reads it without its "flutter." prefix).
+  static const staleVoipTokenKey = 'stale_voip_token';
+
   /// Routes to open because a notification was tapped.
   Stream<String> get taps => _taps.stream;
 
@@ -491,6 +495,7 @@ class PushService {
   /// iOS hands it over when it likes, often a moment after launch, so a
   /// token not there yet (or a failed store) is tried again a few times.
   Future<void> _registerVoip() async {
+    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.iOS) return _dropOldVoip();
     if (!nativeCallRingerAvailable || defaultTargetPlatform != TargetPlatform.iOS) return;
     if (_registeringVoip) return;
     _registeringVoip = true;
@@ -513,6 +518,24 @@ class PushService {
       debugPrint('[push] no VoIP token from iOS yet');
     } finally {
       _registeringVoip = false;
+    }
+  }
+
+  /// The iPhone app no longer rings calls through PushKit (App Store review,
+  /// Dec 2026): the VoIP token an earlier build stored is removed, so the
+  /// server sends this phone's ride calls as ordinary notifications. iOS kept
+  /// it where the AppDelegate copies it at launch ([staleVoipTokenKey]).
+  Future<void> _dropOldVoip() async {
+    if (_db.auth.currentUser == null) return;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.reload();
+      final token = prefs.getString(staleVoipTokenKey)?.trim() ?? '';
+      if (token.isEmpty) return;
+      await _db.rpc('push_unregister_token', params: {'p_token': token});
+      await prefs.remove(staleVoipTokenKey);
+    } catch (e) {
+      debugPrint('[push] old VoIP token not removed: $e');
     }
   }
 

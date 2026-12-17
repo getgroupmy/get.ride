@@ -37098,4 +37098,23 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get kSavedPlaceWork => 'பணியிடம்';
+
+  @override
+  String get supportMicTitleIos => 'மைக்ரோஃபோன்';
+
+  @override
+  String get supportMicAskCallIos =>
+      'அழைப்புகளுக்கு உங்கள் மைக்ரோஃபோன் தேவை. தொடர் என்பதைத் தட்டவும், உங்கள் ஃபோன் கேட்கும்.';
+
+  @override
+  String get supportMicAskVoiceIos =>
+      'குரல் குறிப்புகளுக்கு உங்கள் மைக்ரோஃபோன் தேவை. தொடர் என்பதைத் தட்டவும், உங்கள் ஃபோன் கேட்கும்.';
+
+  @override
+  String get kAppPermissionsBlockLocationNotAskedTitleIos =>
+      'உங்கள் இருப்பிடம்';
+
+  @override
+  String get kAppPermissionsBlockNotificationsNotAskedTitleIos =>
+      'அறிவிப்புகள்';
 }

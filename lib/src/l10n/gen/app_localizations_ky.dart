@@ -36739,4 +36739,22 @@ class AppLocalizationsKy extends AppLocalizations {
 
   @override
   String get kSavedPlaceWork => 'Жумуш';
+
+  @override
+  String get supportMicTitleIos => 'Микрофон';
+
+  @override
+  String get supportMicAskCallIos =>
+      'Чалуулар үчүн микрофонуңуз керек. Улантуу баскычын басыңыз, телефонуңуз сурайт.';
+
+  @override
+  String get supportMicAskVoiceIos =>
+      'Үн каттары үчүн микрофонуңуз керек. Улантуу баскычын басыңыз, телефонуңуз сурайт.';
+
+  @override
+  String get kAppPermissionsBlockLocationNotAskedTitleIos =>
+      'Жайгашкан жериңиз';
+
+  @override
+  String get kAppPermissionsBlockNotificationsNotAskedTitleIos => 'Билдирмелер';
 }

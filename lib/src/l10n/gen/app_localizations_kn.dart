@@ -36714,4 +36714,21 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get kSavedPlaceWork => 'ಕೆಲಸದ ಸ್ಥಳ';
+
+  @override
+  String get supportMicTitleIos => 'ಮೈಕ್ರೋಫೋನ್';
+
+  @override
+  String get supportMicAskCallIos =>
+      'ಕರೆಗಳಿಗೆ ನಿಮ್ಮ ಮೈಕ್ರೋಫೋನ್ ಬೇಕು. ಮುಂದುವರಿಸಿ ಟ್ಯಾಪ್ ಮಾಡಿ, ನಿಮ್ಮ ಫೋನ್ ಕೇಳುತ್ತದೆ.';
+
+  @override
+  String get supportMicAskVoiceIos =>
+      'ಧ್ವನಿ ಟಿಪ್ಪಣಿಗಳಿಗೆ ನಿಮ್ಮ ಮೈಕ್ರೋಫೋನ್ ಬೇಕು. ಮುಂದುವರಿಸಿ ಟ್ಯಾಪ್ ಮಾಡಿ, ನಿಮ್ಮ ಫೋನ್ ಕೇಳುತ್ತದೆ.';
+
+  @override
+  String get kAppPermissionsBlockLocationNotAskedTitleIos => 'ನಿಮ್ಮ ಸ್ಥಳ';
+
+  @override
+  String get kAppPermissionsBlockNotificationsNotAskedTitleIos => 'ಅಧಿಸೂಚನೆಗಳು';
 }

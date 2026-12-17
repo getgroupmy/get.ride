@@ -36149,4 +36149,21 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get kSavedPlaceWork => 'العمل';
+
+  @override
+  String get supportMicTitleIos => 'الميكروفون';
+
+  @override
+  String get supportMicAskCallIos =>
+      'تحتاج المكالمات إلى الميكروفون. اضغط على متابعة وسيسألك هاتفك.';
+
+  @override
+  String get supportMicAskVoiceIos =>
+      'تحتاج الملاحظات الصوتية إلى الميكروفون. اضغط على متابعة وسيسألك هاتفك.';
+
+  @override
+  String get kAppPermissionsBlockLocationNotAskedTitleIos => 'موقعك';
+
+  @override
+  String get kAppPermissionsBlockNotificationsNotAskedTitleIos => 'الإشعارات';
 }

@@ -35093,4 +35093,19 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get kSavedPlaceWork => '公司';
+
+  @override
+  String get supportMicTitleIos => '麦克风';
+
+  @override
+  String get supportMicAskCallIos => '通话需要使用您的麦克风。点按“继续”，您的手机会向您询问。';
+
+  @override
+  String get supportMicAskVoiceIos => '语音留言需要使用您的麦克风。点按“继续”，您的手机会向您询问。';
+
+  @override
+  String get kAppPermissionsBlockLocationNotAskedTitleIos => '您的位置';
+
+  @override
+  String get kAppPermissionsBlockNotificationsNotAskedTitleIos => '通知';
 }

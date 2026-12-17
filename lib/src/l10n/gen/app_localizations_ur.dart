@@ -36585,4 +36585,21 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get kSavedPlaceWork => 'دفتر';
+
+  @override
+  String get supportMicTitleIos => 'مائیکروفون';
+
+  @override
+  String get supportMicAskCallIos =>
+      'کالز کے لیے آپ کا مائیکروفون درکار ہے۔ جاری رکھیں پر ٹیپ کریں، آپ کا فون آپ سے پوچھے گا۔';
+
+  @override
+  String get supportMicAskVoiceIos =>
+      'وائس نوٹس کے لیے آپ کا مائیکروفون درکار ہے۔ جاری رکھیں پر ٹیپ کریں، آپ کا فون آپ سے پوچھے گا۔';
+
+  @override
+  String get kAppPermissionsBlockLocationNotAskedTitleIos => 'آپ کا مقام';
+
+  @override
+  String get kAppPermissionsBlockNotificationsNotAskedTitleIos => 'اطلاعات';
 }

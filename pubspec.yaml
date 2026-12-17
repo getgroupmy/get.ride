@@ -142,6 +142,13 @@ dev_dependencies:
 dependency_overrides:
   passkeys_web:
     path: packages/passkeys_web
+  # Android only: the same releases (3.1.6, 3.7.0) without their iOS part, so the
+  # iPhone build links neither PushKit/CallKit nor CoreNFC (App Store review,
+  # Dec 2026: no VoIP background mode, no NFC on iOS). Android is unchanged.
+  flutter_callkit_incoming:
+    path: third_party/flutter_callkit_incoming
+  flutter_nfc_kit:
+    path: third_party/flutter_nfc_kit
 
 flutter:
   # App text in English and Malay (l10n.yaml, lib/l10n).

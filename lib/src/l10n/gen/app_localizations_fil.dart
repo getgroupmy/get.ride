@@ -36881,4 +36881,22 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get kSavedPlaceWork => 'Trabaho';
+
+  @override
+  String get supportMicTitleIos => 'Mikropono';
+
+  @override
+  String get supportMicAskCallIos =>
+      'Kailangan ng mga tawag ang iyong mikropono. I-tap ang Magpatuloy at magtatanong ang iyong phone.';
+
+  @override
+  String get supportMicAskVoiceIos =>
+      'Kailangan ng mga voice note ang iyong mikropono. I-tap ang Magpatuloy at magtatanong ang iyong phone.';
+
+  @override
+  String get kAppPermissionsBlockLocationNotAskedTitleIos => 'Iyong lokasyon';
+
+  @override
+  String get kAppPermissionsBlockNotificationsNotAskedTitleIos =>
+      'Mga notification';
 }

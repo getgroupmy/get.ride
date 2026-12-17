@@ -37072,4 +37072,22 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get kSavedPlaceWork => 'Travail';
+
+  @override
+  String get supportMicTitleIos => 'Microphone';
+
+  @override
+  String get supportMicAskCallIos =>
+      'Les appels ont besoin de votre microphone. Touchez Continuer et votre téléphone vous le demandera.';
+
+  @override
+  String get supportMicAskVoiceIos =>
+      'Les notes vocales ont besoin de votre microphone. Touchez Continuer et votre téléphone vous le demandera.';
+
+  @override
+  String get kAppPermissionsBlockLocationNotAskedTitleIos => 'Votre position';
+
+  @override
+  String get kAppPermissionsBlockNotificationsNotAskedTitleIos =>
+      'Notifications';
 }

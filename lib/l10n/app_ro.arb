@@ -10026,5 +10026,10 @@
   "kRemoteActionTapToConfirm": "{prompt}. Atinge pentru a confirma",
   "kRemoteActionConfirm": "Confirmă",
   "kSavedPlaceHome": "Acasă",
-  "kSavedPlaceWork": "Serviciu"
+  "kSavedPlaceWork": "Serviciu",
+  "supportMicTitleIos": "Microfon",
+  "supportMicAskCallIos": "Apelurile au nevoie de microfonul tău. Atinge Continuă și telefonul te va întreba.",
+  "supportMicAskVoiceIos": "Notele vocale au nevoie de microfonul tău. Atinge Continuă și telefonul te va întreba.",
+  "kAppPermissionsBlockLocationNotAskedTitleIos": "Locația ta",
+  "kAppPermissionsBlockNotificationsNotAskedTitleIos": "Notificări"
 }

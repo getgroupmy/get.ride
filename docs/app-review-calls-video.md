@@ -1,3 +1,7 @@
+> **Out of date for iPhone (Dec 2026):** build 328 removed PushKit, CallKit and the
+> voip and audio background modes from the iPhone app, so this video is no longer
+> needed for App Review. Kept for the history of build 307 and earlier.
+
 # App Review video: in-app calls (foreground and background)
 
 Apple asks for a screen recording from a **physical iPhone running the build

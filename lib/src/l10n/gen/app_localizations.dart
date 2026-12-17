@@ -60537,6 +60537,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Work'**
   String get kSavedPlaceWork;
+
+  /// iPhone only: title of the screen shown just before the phone asks for the microphone (no "Allow" on our own screens, App Store rule).
+  ///
+  /// In en, this message translates to:
+  /// **'Microphone'**
+  String get supportMicTitleIos;
+
+  /// iPhone only: shown before the phone's own microphone question, for in-app calls. The only button is Continue.
+  ///
+  /// In en, this message translates to:
+  /// **'Calls need your microphone. Tap Continue and your phone will ask.'**
+  String get supportMicAskCallIos;
+
+  /// iPhone only: shown before the phone's own microphone question, for voice notes. The only button is Continue.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice notes need your microphone. Tap Continue and your phone will ask.'**
+  String get supportMicAskVoiceIos;
+
+  /// iPhone only: title of the card shown before the phone asks for location (no "Allow" on our own screens, App Store rule).
+  ///
+  /// In en, this message translates to:
+  /// **'Your location'**
+  String get kAppPermissionsBlockLocationNotAskedTitleIos;
+
+  /// iPhone only: title of the card shown before the phone asks for notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get kAppPermissionsBlockNotificationsNotAskedTitleIos;
 }
 
 class _AppLocalizationsDelegate

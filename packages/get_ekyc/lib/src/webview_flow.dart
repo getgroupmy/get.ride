@@ -97,6 +97,10 @@ class _EkycWebViewFlowState extends State<EkycWebViewFlow> {
     final c = web;
     Future<void> reply(Map<String, Object?> r) async =>
         c?.runJavaScript('window.ekycChipDone && window.ekycChipDone(${jsonEncode(r)})');
+    if (!nfcSupported) {
+      await reply({'ok': false, 'error': 'NFC is not available on this device'});
+      return;
+    }
     try {
       final keys = (msg['keys'] as Map).cast<String, dynamic>();
       final upload = Uri.parse(msg['upload_url'] as String);

@@ -35759,4 +35759,21 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get kSavedPlaceWork => 'ሥራ';
+
+  @override
+  String get supportMicTitleIos => 'ማይክሮፎን';
+
+  @override
+  String get supportMicAskCallIos =>
+      'ጥሪዎች ማይክሮፎንዎን ይፈልጋሉ። ቀጥል የሚለውን ይንኩ፣ ስልክዎም ይጠይቅዎታል።';
+
+  @override
+  String get supportMicAskVoiceIos =>
+      'የድምፅ መልዕክቶች ማይክሮፎንዎን ይፈልጋሉ። ቀጥል የሚለውን ይንኩ፣ ስልክዎም ይጠይቅዎታል።';
+
+  @override
+  String get kAppPermissionsBlockLocationNotAskedTitleIos => 'የእርስዎ አካባቢ';
+
+  @override
+  String get kAppPermissionsBlockNotificationsNotAskedTitleIos => 'ማሳወቂያዎች';
 }

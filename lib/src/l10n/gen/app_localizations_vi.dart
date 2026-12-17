@@ -36539,4 +36539,21 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get kSavedPlaceWork => 'Công ty';
+
+  @override
+  String get supportMicTitleIos => 'Micrô';
+
+  @override
+  String get supportMicAskCallIos =>
+      'Cuộc gọi cần micrô của bạn. Nhấn Tiếp tục và điện thoại sẽ hỏi bạn.';
+
+  @override
+  String get supportMicAskVoiceIos =>
+      'Tin nhắn thoại cần micrô của bạn. Nhấn Tiếp tục và điện thoại sẽ hỏi bạn.';
+
+  @override
+  String get kAppPermissionsBlockLocationNotAskedTitleIos => 'Vị trí của bạn';
+
+  @override
+  String get kAppPermissionsBlockNotificationsNotAskedTitleIos => 'Thông báo';
 }

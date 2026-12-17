@@ -10026,5 +10026,10 @@
   "kRemoteActionTapToConfirm": "{prompt}។ ចុចដើម្បីបញ្ជាក់",
   "kRemoteActionConfirm": "បញ្ជាក់",
   "kSavedPlaceHome": "ផ្ទះ",
-  "kSavedPlaceWork": "កន្លែងធ្វើការ"
+  "kSavedPlaceWork": "កន្លែងធ្វើការ",
+  "supportMicTitleIos": "មីក្រូហ្វូន",
+  "supportMicAskCallIos": "ការហៅទូរសព្ទត្រូវការមីក្រូហ្វូនរបស់អ្នក។ ចុច បន្ត ហើយទូរសព្ទរបស់អ្នកនឹងសួរ។",
+  "supportMicAskVoiceIos": "កំណត់ចំណាំជាសំឡេងត្រូវការមីក្រូហ្វូនរបស់អ្នក។ ចុច បន្ត ហើយទូរសព្ទរបស់អ្នកនឹងសួរ។",
+  "kAppPermissionsBlockLocationNotAskedTitleIos": "ទីតាំងរបស់អ្នក",
+  "kAppPermissionsBlockNotificationsNotAskedTitleIos": "ការជូនដំណឹង"
 }

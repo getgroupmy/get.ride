@@ -36708,4 +36708,22 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get kSavedPlaceWork => 'Работа';
+
+  @override
+  String get supportMicTitleIos => 'Микрофон';
+
+  @override
+  String get supportMicAskCallIos =>
+      'Для звонков нужен ваш микрофон. Нажмите «Продолжить», и телефон спросит вас.';
+
+  @override
+  String get supportMicAskVoiceIos =>
+      'Для голосовых сообщений нужен ваш микрофон. Нажмите «Продолжить», и телефон спросит вас.';
+
+  @override
+  String get kAppPermissionsBlockLocationNotAskedTitleIos =>
+      'Ваше местоположение';
+
+  @override
+  String get kAppPermissionsBlockNotificationsNotAskedTitleIos => 'Уведомления';
 }

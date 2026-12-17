@@ -2,8 +2,8 @@
 // BAC (keyed by the printed MRZ) and reads EF.SOD, DG1 and DG2. get.ekyc then
 // checks them (passive authentication) — the phone proves nothing itself.
 import 'dart:convert';
-import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_nfc_kit/flutter_nfc_kit.dart';
 
 import 'bac.dart';
@@ -22,9 +22,15 @@ class ChipFiles {
   };
 }
 
+/// NFC passport reading is Android only.
+bool get nfcSupported => defaultTargetPlatform != TargetPlatform.iOS;
+
 class ChipReader {
-  /// Whether this phone has NFC switched on.
+  /// Whether this phone has NFC switched on. Never on iPhone or iPad: the
+  /// iOS app has no NFC (App Store review, Dec 2026), so the page offers no
+  /// chip step there and the plugin is never called.
   static Future<bool> available() async {
+    if (!nfcSupported) return false;
     try {
       return await FlutterNfcKit.nfcAvailability == NFCAvailability.available;
     } catch (_) {

@@ -36310,4 +36310,22 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get kSavedPlaceWork => 'ບ່ອນເຮັດວຽກ';
+
+  @override
+  String get supportMicTitleIos => 'ໄມໂຄຣໂຟນ';
+
+  @override
+  String get supportMicAskCallIos =>
+      'ການໂທຕ້ອງໃຊ້ໄມໂຄຣໂຟນຂອງທ່ານ. ແຕະ ສືບຕໍ່ ແລ້ວໂທລະສັບຂອງທ່ານຈະຖາມ.';
+
+  @override
+  String get supportMicAskVoiceIos =>
+      'ຂໍ້ຄວາມສຽງຕ້ອງໃຊ້ໄມໂຄຣໂຟນຂອງທ່ານ. ແຕະ ສືບຕໍ່ ແລ້ວໂທລະສັບຂອງທ່ານຈະຖາມ.';
+
+  @override
+  String get kAppPermissionsBlockLocationNotAskedTitleIos => 'ຕຳແໜ່ງຂອງທ່ານ';
+
+  @override
+  String get kAppPermissionsBlockNotificationsNotAskedTitleIos =>
+      'ການແຈ້ງເຕືອນ';
 }

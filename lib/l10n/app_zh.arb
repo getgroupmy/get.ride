@@ -10026,5 +10026,10 @@
   "kRemoteActionTapToConfirm": "{prompt}。点击确认",
   "kRemoteActionConfirm": "确认",
   "kSavedPlaceHome": "家",
-  "kSavedPlaceWork": "公司"
+  "kSavedPlaceWork": "公司",
+  "supportMicTitleIos": "麦克风",
+  "supportMicAskCallIos": "通话需要使用您的麦克风。点按“继续”，您的手机会向您询问。",
+  "supportMicAskVoiceIos": "语音留言需要使用您的麦克风。点按“继续”，您的手机会向您询问。",
+  "kAppPermissionsBlockLocationNotAskedTitleIos": "您的位置",
+  "kAppPermissionsBlockNotificationsNotAskedTitleIos": "通知"
 }
