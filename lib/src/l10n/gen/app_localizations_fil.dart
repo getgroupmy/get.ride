@@ -1461,7 +1461,7 @@ class AppLocalizationsFil extends AppLocalizations {
       'Sinisingil din ang bawat minutong paghihintay sa isang stop. Ang mga pasaherong cash at link ay magbabayad nito sa dulo kasama ng pamasahe.';
 
   @override
-  String get gigSetNoShow => 'No-show fee';
+  String get gigSetNoShow => 'Bayad sa hindi pagsipot';
 
   @override
   String gigSetNoShowMax(String amount) {
@@ -1469,7 +1469,7 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get gigSetCancel => 'Cancellation fee';
+  String get gigSetCancel => 'Bayad sa pagkansela';
 
   @override
   String get gigSetCancelOff =>
@@ -1691,7 +1691,7 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get gigSetRoundTrip => 'Round trip';
+  String get gigSetRoundTrip => 'Balikan';
 
   @override
   String get gigSetRoundTripSub => 'Babalik sa pickup sa dulo';
@@ -1898,7 +1898,7 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get gigSetRoundTripLower => 'round trip';
+  String get gigSetRoundTripLower => 'balikan';
 
   @override
   String get gigSetHoursADay => 'Oras kada araw';
@@ -11929,7 +11929,7 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get drvTripRoundTrip => 'Round trip';
+  String get drvTripRoundTrip => 'Balikan';
 
   @override
   String get drvTripReturnToSender => 'Ibalik sa sender';

@@ -1673,7 +1673,7 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get gigSetRoundTrip => 'ไปกลับ';
+  String get gigSetRoundTrip => 'ไป-กลับ';
 
   @override
   String get gigSetRoundTripSub => 'กลับมาที่จุดรับตอนจบ';
@@ -1880,7 +1880,7 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get gigSetRoundTripLower => 'ไปกลับ';
+  String get gigSetRoundTripLower => 'ไป-กลับ';
 
   @override
   String get gigSetHoursADay => 'ชั่วโมงต่อวัน';

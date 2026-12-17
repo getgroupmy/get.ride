@@ -11888,7 +11888,7 @@ class AppLocalizationsKn extends AppLocalizations {
   }
 
   @override
-  String get drvTripRoundTrip => 'ರೌಂಡ್ ಟ್ರಿಪ್';
+  String get drvTripRoundTrip => 'ಹೋಗಿ ಬರುವ ಟ್ರಿಪ್';
 
   @override
   String get drvTripReturnToSender => 'ಕಳುಹಿಸುವವರಿಗೆ ಹಿಂದಿರುಗಿಸಿ';

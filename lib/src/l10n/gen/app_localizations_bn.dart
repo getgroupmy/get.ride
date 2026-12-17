@@ -1680,7 +1680,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get gigSetRoundTrip => 'রাউন্ড ট্রিপ';
+  String get gigSetRoundTrip => 'আসা-যাওয়া';
 
   @override
   String get gigSetRoundTripSub => 'শেষে পিকআপে ফেরত';
@@ -1887,7 +1887,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get gigSetRoundTripLower => 'রাউন্ড ট্রিপ';
+  String get gigSetRoundTripLower => 'আসা-যাওয়া';
 
   @override
   String get gigSetHoursADay => 'দিনে ঘণ্টা';

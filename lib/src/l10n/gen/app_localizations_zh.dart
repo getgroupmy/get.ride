@@ -14495,7 +14495,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get confirmConfirmTime => '确认时间';
 
   @override
-  String get confirmPromoZone => '您在优惠区域内';
+  String get confirmPromoZone => '您目前位于优惠区域内';
 
   @override
   String confirmPromoAvailable(String code) {
@@ -21062,7 +21062,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get kHelpKb56Answer =>
-      'Meter Digital 按运营方的费率表为路边载客计费。如已连接车辆的 OBD-II 读取器，就用它测量行程；在费率表允许时改用 GPS。乘客上车后按“开始”，需要时按“暂停 / 继续”，到达目的地时按“结束”。“日间 / 夜间”和“附加费”键用于套用夜间费率和额外收费。进行中的载客在结束前无法离开。';
+      'Meter Digital 按运营方的费率表为路边载客计费。如已连接车辆的 OBD-II 读取器，就用它测量行程；在费率表允许时改用 GPS。乘客上车后按“开始”，需要时按“暂停 / 继续”，到达目的地时按“结束”。“日间 / 夜间”和“附加费”键用于套用夜间费率和额外收费。请先结束当前行程，再离开此页面。';
 
   @override
   String get kHelpKb56Action => '打开计价表';

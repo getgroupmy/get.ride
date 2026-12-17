@@ -1899,7 +1899,7 @@ void main() {
       await _settle(tester);
       expect(inZone.zoneAsked, isNotEmpty);
       expect(find.byKey(const ValueKey('promo-zone-bar')), findsOneWidget);
-      expect(find.text('You are within promo zone'), findsOneWidget);
+      expect(find.text('You are in a promo zone'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
 

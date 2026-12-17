@@ -15044,7 +15044,7 @@
   "@confirmConfirmTime": {
     "description": "Button: book the ride for the time chosen."
   },
-  "confirmPromoZone": "You are within promo zone",
+  "confirmPromoZone": "You are in a promo zone",
   "@confirmPromoZone": {
     "description": "Bar on the map: promotions apply where the rider is."
   },

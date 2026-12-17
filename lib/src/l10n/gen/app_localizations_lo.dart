@@ -1675,7 +1675,7 @@ class AppLocalizationsLo extends AppLocalizations {
   }
 
   @override
-  String get gigSetRoundTrip => 'ໄປກັບ';
+  String get gigSetRoundTrip => 'ໄປ-ກັບ';
 
   @override
   String get gigSetRoundTripSub => 'ກັບມາຈຸດຮັບຕອນທ້າຍ';
@@ -1882,7 +1882,7 @@ class AppLocalizationsLo extends AppLocalizations {
   }
 
   @override
-  String get gigSetRoundTripLower => 'ໄປກັບ';
+  String get gigSetRoundTripLower => 'ໄປ-ກັບ';
 
   @override
   String get gigSetHoursADay => 'ຊົ່ວໂມງຕໍ່ມື້';
