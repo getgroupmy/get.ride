@@ -12,6 +12,8 @@ include: package:flutter_lints/flutter.yaml
 analyzer:
   exclude:
     - build/**
+    # Published plugins kept without their iOS part; not our code.
+    - third_party/**
     - android/**
     - ios/**
     - web/**
