@@ -27,7 +27,7 @@ class _CompareState extends State<Compare>{
  @override Widget build(BuildContext context){
  return Scaffold(backgroundColor:Colors.white,body:SafeArea(child:Column(children:[
  Expanded(child:Stack(alignment:Alignment.center,children:[
- fm.FlutterMap(options:const fm.MapOptions(initialCenter:pickup.point,initialZoom:16),children:[
+ fm.FlutterMap(options:fm.MapOptions(initialCenter:pickup.point,initialZoom:16),children:[
  fm.TileLayer(urlTemplate:'https://tile.openstreetmap.org/{z}/{x}/{y}.png',userAgentPackageName:'com.taxxee.teksi.preview'),
  ]),
  const Positioned(bottom:2,right:2,child:ColoredBox(color:Colors.white,child:Text('© OpenStreetMap contributors',style:TextStyle(fontSize:11)))),
