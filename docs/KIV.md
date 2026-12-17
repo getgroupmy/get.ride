@@ -168,6 +168,15 @@ A tester session rendered every screen as an iPhone would show it and sent each 
 
 - Buy a permit from GET.wallet (parked 15 Dec 2026): on My permit, beside Request permit, the driver buys the missing vehicle permit and the price is taken from their GET.wallet balance.
 
+## iPhone features turned off for App Review (parked 17 Dec 2026)
+
+Apple refused iOS 1.4.10 (307) (Guidelines 2.5.4 and 2.1), so build 328 has them off on iPhone and iPad only; Android still has all three. To bring one back, undo what PR 965 did for it and be ready to show App Review it working:
+
+- Ride calls ringing a closed iPhone (PushKit + CallKit): put the `voip` background mode back in `ios/Runner/Info.plist`, restore the PushKit/CallKit code in `ios/Runner/AppDelegate.swift` (git history before PR 965), drop the `flutter_callkit_incoming` override in `pubspec.yaml` (and `third_party/flutter_callkit_incoming`), and make `nativeCallRingerAvailable` (`lib/src/data/call_ringer.dart`) and `_registerVoip` (`lib/src/data/push_service.dart`) include iOS again. App Review wants a video of a call ringing on a locked iPhone (docs/app-review-calls-video.md). The server needs no change.
+- Call and Audio protection audio with the screen off: put the `audio` background mode back; say in the review notes which feature plays or records in the background.
+- Passport chip (NFC) in the ID check: put `NFCReaderUsageDescription` and the `select-identifiers` back in `Info.plist`, the NFC Tag Reading step back in `.github/workflows/ios-release.yml`, drop the `flutter_nfc_kit` override (and `third_party/flutter_nfc_kit`), and let `nfcSupported` (`packages/get_ekyc/lib/src/chip/nfc_reader.dart`) include iOS. App Review wants a video of a passport being read.
+- Each one: remove its line from the "No NFC, VoIP or background audio" step in `ios-release.yml` and from `test/ios_app_review_test.dart`, and update `docs/store_review_notes.md`.
+
 ## Owner setup
 
 - Online payment: wallet top-up through the payment gateway is built (Fiuu, Billplz; FPX and e-wallets). Add the merchant account keys in Admin › Payment gateways, then turn Card back on. DuitNow QR top-up is not built.
