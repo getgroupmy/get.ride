@@ -59,7 +59,7 @@ jobs:
           echo "$HOME/Library/Android/sdk/emulator" >> "$GITHUB_PATH"
 
       - name: Build Android
-        run: flutter build apk --debug --no-pub
+        run: flutter build apk --debug --no-pub --target lib/delete_demo.dart
 
       # Every repo has its own runner process on this Mac, but there is one
       # Android emulator: wait for any other repo's job to finish with it. A lock older
@@ -96,9 +96,20 @@ jobs:
           activity=$(adb shell cmd package resolve-activity --brief "$ANDROID_APP_ID" | tail -1 | tr -d '\r')
           echo "Launching $activity"
           adb shell am start -W -n "$activity"
-          sleep 30
-          adb exec-out screencap -p > android.png
-          adb logcat -d -t 300 > logcat.txt
+          sleep 6
+          adb shell screenrecord --bit-rate 6000000 --time-limit 45 /sdcard/get_delete_demo.mp4 &
+          recording=$!
+          sleep 4
+          adb exec-out screencap -p > settings.png
+          sleep 12
+          adb exec-out screencap -p > review.png
+          sleep 10
+          adb exec-out screencap -p > pin.png
+          sleep 12
+          adb exec-out screencap -p > confirmation.png
+          wait "$recording" || true
+          adb pull /sdcard/get_delete_demo.mp4 demo.mp4 || true
+          adb shell rm -f /sdcard/get_delete_demo.mp4
           if ! adb shell pidof "$ANDROID_APP_ID" >/dev/null; then
             echo "App is not running 30s after launch"; exit 1
           fi
@@ -109,11 +120,13 @@ jobs:
         with:
           name: android-emulator-smoke
           path: |
-            android.png
-            logcat.txt
-            emulator.log
+            settings.png
+            review.png
+            pin.png
+            confirmation.png
+            demo.mp4
           if-no-files-found: warn
-          retention-days: 7
+          retention-days: 1
 
       - name: Stop emulator
         if: always()
