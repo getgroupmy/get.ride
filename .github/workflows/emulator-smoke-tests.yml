@@ -59,7 +59,7 @@ jobs:
           echo "$HOME/Library/Android/sdk/emulator" >> "$GITHUB_PATH"
 
       - name: Build Android
-        run: flutter build apk --debug --no-pub
+        run: flutter build apk --debug --no-pub --target lib/booking_preview.dart
 
       # Every repo has its own runner process on this Mac, but there is one
       # Android emulator: wait for any other repo's job to finish with it. A lock older
@@ -97,7 +97,10 @@ jobs:
           echo "Launching $activity"
           adb shell am start -W -n "$activity"
           sleep 30
-          adb exec-out screencap -p > android.png
+          adb exec-out screencap -p > current.png
+          sleep 28
+          adb exec-out screencap -p > proposed.png
+          if cmp -s current.png proposed.png; then echo 'No state change'; exit 1; fi
           adb logcat -d -t 300 > logcat.txt
           if ! adb shell pidof "$ANDROID_APP_ID" >/dev/null; then
             echo "App is not running 30s after launch"; exit 1
@@ -109,7 +112,8 @@ jobs:
         with:
           name: android-emulator-smoke
           path: |
-            android.png
+            current.png
+            proposed.png
             logcat.txt
             emulator.log
           if-no-files-found: warn
