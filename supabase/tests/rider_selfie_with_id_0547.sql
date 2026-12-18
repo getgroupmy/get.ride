@@ -28,11 +28,11 @@ on conflict do nothing;
 insert into public.identity_checks (id, user_id, kind, purpose, file_url, face_state, face_score, face_provider,
                                     liveness, status, ekyc_verification, created_at) values
   ('00000000-0000-0000-0000-0000000547b1', '00000000-0000-0000-0000-0000000547a1', 'id', 'rider_gate',
-   'id-front.jpg', 'match', 95, 'aws', 'passed', 'Pending Review', 'ver-0547-1', now()),
+   'id-front.jpg', 'match', 95, 'aws', 'passed', 'Pending Review', 'ver_05470001', now()),
   ('00000000-0000-0000-0000-0000000547b2', '00000000-0000-0000-0000-0000000547a1', 'selfie', 'rider_gate',
-   'selfie.jpg', 'match', 95, 'aws', 'passed', 'Pending Review', 'ver-0547-1', now() + interval '1 second'),
+   'selfie.jpg', 'match', 95, 'aws', 'passed', 'Pending Review', 'ver_05470001', now() + interval '1 second'),
   ('00000000-0000-0000-0000-0000000547b3', '00000000-0000-0000-0000-0000000547a1', 'selfie', 'rider_gate',
-   'old-selfie.jpg', 'match', 90, 'aws', 'passed', 'Pending Review', 'ver-0547-0', now() - interval '1 day');
+   'old-selfie.jpg', 'match', 90, 'aws', 'passed', 'Pending Review', 'ver_05470000', now() - interval '1 day');
 
 select pg_temp.check((public.rider_id_gate_apply('00000000-0000-0000-0000-0000000547b1') ->> 'verified')::boolean,
                      'the strong ID verifies the rider');
