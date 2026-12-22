@@ -31,7 +31,7 @@
  *
  * The wildcard is the only record ever created, and no record is ever
  * modified or deleted. Never fails the job: a warning is the output. Transient API errors are retried
- * (the Cloudflare client from vercel_domains.ts).
+ * (the Cloudflare client from cloudflare_api.ts).
  *
  * Reads CLOUDFLARE_API_TOKEN (Zone -> DNS -> Edit and Zone -> Zone -> Read
  * on getride.my), sent only in the Authorization header.
@@ -41,7 +41,7 @@
  *   GET  /client/v4/zones/{id}/dns_records?name={fqdn}
  *   POST /client/v4/zones/{id}/dns_records
  */
-import { Cloudflare, cloudflareErrorOf, type Report } from "./vercel_domains.ts";
+import { Cloudflare, cloudflareErrorOf, type Report } from "./cloudflare_api.ts";
 
 /** What the record's comment says, so somebody in the dashboard knows why it is there. */
 export const COMMENT = "GET.ride subdomain proxy worker (cloudflare/subdomain-proxy) -- must stay proxied";

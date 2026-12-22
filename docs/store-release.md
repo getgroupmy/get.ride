@@ -297,10 +297,6 @@ What is automatic:
   * A subdomain with its own explicit record (for example a grey `qr` CNAME)
     overrides the wildcard and bypasses the worker. The workflow warns about
     `qr`.
-  * `deploy/domains.txt` is now only for domains that must be attached to the
-    Vercel project itself (for example another apex). Do not list
-    `*.getride.my` subdomains there: the web deploy would create a DNS-only
-    record that bypasses the worker.
 * **The verification files**, written at every web deploy and served on
   every domain of the project, and through the worker on every subdomain:
   `/.well-known/apple-app-site-association` (team id read from
@@ -457,5 +453,3 @@ or why nothing was. The console's *Recent builds* list links to each run.
 | `qr.getride.my` does not resolve | No `*` record yet: run *Cloudflare worker* with the token set |
 | `.well-known` file answers 404 through the worker | The web deploy skipped it (inputs missing, see its *App link files* step), or `SUBDOMAIN_PROXY_TARGET` names a host without it |
 | Another subdomain (api, status…) now shows the web app | Its record is proxied (orange), so the `*.getride.my/*` route catches it too: add it to `SUBDOMAIN_PROXY_PASS_THROUGH` and re-run *Cloudflare worker*. Grey records are never affected |
-| Web deploy warns about a domain's DNS | A domain in `deploy/domains.txt`: add the record the warning names, or set `CLOUDFLARE_API_TOKEN` (step 4). Never list `*.getride.my` subdomains there |
-| Web deploy warns the Cloudflare CNAME is proxied | For a `deploy/domains.txt` domain: Cloudflare → DNS → the record → grey (DNS only) |

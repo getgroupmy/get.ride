@@ -3,13 +3,12 @@
 `deploy/web/Dockerfile` builds the web app (getride.my) into an nginx image,
 served by [GET.host](https://github.com/getgroupmy/get.host) on the office Mac
 mini, with a preview for each pull request. getride.my moved here from Vercel
-on 16 December 2026; Vercel is kept up to date as the way back (below).
+on 16 December 2026; the Vercel deploy was removed on 22 December 2026.
 
-- The build is `scripts/ci/web_build.sh`: the same steps, flags and settings as
-  the Vercel deploy (`.github/workflows/deploy-web.yml`).
-- nginx answers like Vercel does today. Its configuration is generated from
-  `deploy/vercel_output_config.json` by `scripts/ci/nginx_conf.ts`, so both hosts
-  send the same security and cache headers. It covers:
+- The build is `scripts/ci/web_build.sh`.
+- nginx's configuration is generated from `deploy/vercel_output_config.json`
+  (the routes and headers file, named from the Vercel days) by
+  `scripts/ci/nginx_conf.ts`. It covers:
   - `getride.my` redirecting to `www.getride.my` (passkeys only work on `www`);
   - the landing page and `landing/go.html` for visitors to `getride.my` and `www`;
   - the app for the `*.getride.my` worker (`x-getride-host`) and every other host;
@@ -20,9 +19,6 @@ on 16 December 2026; Vercel is kept up to date as the way back (below).
 - `.github/workflows/web-image.yml` builds the image on arm64, like the Mac
   mini, and checks all of the above against a running container
   (`scripts/ci/web_image_check.sh`).
-
-Until DNS is switched (below), Vercel stays production and nothing changes for
-visitors.
 
 ## The GET.host application
 
@@ -55,12 +51,12 @@ curl -s -H 'Host: www.getride.my' http://localhost/build.json
 It should print the build, not `404 page not found`.
 
 **Build variables** (Environment tab; tick *Build* on each). All are optional
-and are the same values as the repository's variables and secrets for the
-Vercel build:
+and are the same values as the repository's variables and secrets of the same
+names:
 
 - Maps: `MAP_TILE_URL`, `MAP_TILE_URL_DARK`, `MAP_TILE_URL_SATELLITE`,
   `MAP_TILE_URL_TRAFFIC`, `MAP_TILE_URL_TRAFFIC_FALLBACK`, `TOM_TOM_API_KEY`,
-  `HERE_API_KEY`. The app compiles them into its JavaScript, as on Vercel.
+  `HERE_API_KEY`. The app compiles them into its JavaScript.
 - Visitor stats: `STATS_SCRIPT_URL`, `STATS_WEBSITE_ID`.
 - App links: `APPLE_TEAM_ID` and `ANDROID_APP_LINK_SHA256`. These are the Play
   App Signing key's fingerprint, plus the upload key's fingerprint as printed
@@ -109,12 +105,6 @@ To check after a change:
 - `https://www.getride.my/` is the landing page, `https://app.getride.my/` the app;
 - `https://qr.getride.my/.well-known/assetlinks.json` is JSON;
 - signing in with a passkey works.
-
-**Going back to Vercel**: point `getride.my` and `www` at
-`3b0812edaa2b5c41.vercel-dns-017.com` again, **DNS only** (Vercel serves them
-itself). As long as the `VERCEL_TOKEN` secret is set, CI deploys every commit to
-Vercel too, so it is never behind. Deleting the secret ends the Vercel deploys
-(the job skips with a notice) and with them this way back.
 
 ## Building by hand
 

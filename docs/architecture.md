@@ -7,7 +7,7 @@ How GET.ride is put together, and why it has (almost) no servers to run.
 A **Flutter** client talks **directly** to a **Supabase** project (managed
 Postgres + edge functions + storage + realtime); all the business logic lives
 in the database as RLS policies, `SECURITY DEFINER` RPCs and triggers; the web
-build is served by **Vercel** and fronted by **Cloudflare Workers**; releases
+build is served by **GET.host** (the office Mac mini) and fronted by **Cloudflare**; releases
 run on **GitHub Actions**. There is no application server to provision, patch or
 scale. Two optional, self-hosted boxes (an office NAS and an SMS gateway) are
 the only non-serverless parts, and both are fallbacks, not dependencies.
@@ -25,7 +25,7 @@ or in on-demand functions.
 | Background / privileged work | Supabase Edge Functions (Deno, on-demand) | Supabase (managed) |
 | File storage | Supabase Storage buckets | Supabase (managed) |
 | Live updates | Supabase Realtime | Supabase (managed) |
-| Web hosting | Vercel (prebuilt Flutter web) | Vercel (managed) |
+| Web hosting | GET.host (nginx image of the Flutter web build) | Office Mac mini, through a Cloudflare tunnel |
 | Subdomain / session routing | Cloudflare Workers | Cloudflare (managed) |
 | Build / test / release / deploy | GitHub Actions (ephemeral runners) | GitHub (managed) |
 | **Optional:** own maps, ID/face match, DB backups | **Office NAS (self-hosted)** | the operator |
@@ -87,11 +87,10 @@ Representative flows, all client → Postgres (no app server in the middle):
 
 ## Edge & hosting
 
-- **Vercel** serves the Flutter **web** build. Vercel has no Flutter builder,
-  so `deploy-web.yml` builds the site in CI and uploads it with the Build
-  Output API (`vercel deploy --prebuilt`); Vercel only serves it. On a push to
-  `main` that passes checks it deploys production; other branches get a
-  preview. See [`docs/store-release.md`](./store-release.md) → App links.
+- **GET.host** serves the Flutter **web** build from an nginx image it builds
+  itself (`deploy/web/Dockerfile`). On a push to `main` that passes checks,
+  `deploy-web.yml` asks it to deploy that commit; pull requests get GET.host's
+  own previews. See [`deploy/web/README.md`](../deploy/web/README.md).
 - **Cloudflare Workers** (`cloudflare/subdomain-proxy`, `cloudflare/session-proxy`)
   answer any `*.getride.my` subdomain (e.g. `qr.getride.my` for My QR codes) by
   fetching from the production host and serving it under the visitor's
@@ -106,7 +105,7 @@ GitHub Actions (`.github/workflows/`), all on ephemeral runners:
   plus *Migrations replay*, *Migration numbers*, *Edge-function tests*,
   *security-review*, *release-scripts*, and the per-platform builds. A green
   push to `main` triggers the web deploy.
-- **Deploy web** (`deploy-web.yml`) → Vercel.
+- **Deploy web** (`deploy-web.yml`) → GET.host.
 - **Android release** (`android-release.yml`) → Google Play (track selectable:
   internal / alpha / beta / production) + an `android-latest` APK GitHub
   release. Dispatched by hand or by the admin console via the `android-release`

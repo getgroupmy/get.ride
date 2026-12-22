@@ -17,8 +17,7 @@ name: Cloudflare worker
 # front of every subdomain at once. Runnable by hand from the Actions tab
 # (e.g. after adding the token), which also re-runs the DNS check.
 #
-# One credential: the CLOUDFLARE_API_TOKEN secret, the same token the web
-# deploy's Domains step uses. Without it the job warns and stays green.
+# One credential: the CLOUDFLARE_API_TOKEN secret. Without it the job warns and stays green.
 
 on:
   push:
@@ -26,7 +25,7 @@ on:
     paths:
       - "cloudflare/**"
       - "scripts/ci/cloudflare_wildcard.ts"
-      - "scripts/ci/vercel_domains.ts"
+      - "scripts/ci/cloudflare_api.ts"
       - ".github/workflows/cloudflare-worker.yml"
   workflow_dispatch:
 

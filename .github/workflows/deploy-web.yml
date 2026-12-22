@@ -1,49 +1,22 @@
 name: Deploy web
 
-# Builds the Flutter web app and ships it to Vercel, as the last step of CI
-# (`flutter.yml` calls this once `flutter analyze` and the tests pass on a
-# push to the default branch, `main`): production. Other branches and pull
-# requests get the checks only, to stay inside Vercel's free-plan limit of
-# 100 deployments a day per team. Runnable by hand from the Actions tab
-# too; on a branch other than `main` that makes a preview.
+# Ships the web app to production on GET.host (deploy/web/README.md), as the
+# last step of CI: `flutter.yml` calls this once `flutter analyze` and the
+# tests pass on a push to the default branch, `main`. Runnable by hand from
+# the Actions tab too, to deploy main's newest commit again.
 #
-# Vercel has no Flutter builder, so the site is built here and uploaded with
-# the Build Output API (`vercel deploy --prebuilt`) -- Vercel only serves it.
+# GET.host builds the image itself from the commit (deploy/web/Dockerfile,
+# scripts/ci/web_build.sh), with its own build variables, so nothing is
+# built or uploaded here: the job only asks it to deploy this commit through
+# the GETHOST_DEPLOY_URL secret (the app's "Deploy link"). Without the secret
+# it skips with a notice. Pull request previews come from GET.host's GitHub
+# webhook, not from this workflow.
 #
-# The site also serves qr.getride.my, the host My QR codes point at
-# (lib/src/core/my_qr.dart). What makes a phone camera open the app on
-# those codes rather than the browser is done here:
-#
-#   * /.well-known/apple-app-site-association and assetlinks.json, written
-#     by scripts/ci/app_links.ts from the signing material the release
-#     workflows already have (IOS_PROVISIONING_PROFILE for the team id,
-#     ANDROID_KEYSTORE_BASE64 for the upload key's fingerprint) plus the
-#     optional repository variables (or secrets) APPLE_TEAM_ID and
-#     ANDROID_APP_LINK_SHA256 (the Play App Signing key). A file whose
-#     inputs are missing is skipped with a notice.
-#
-# qr.getride.my itself is not attached here: any *.getride.my subdomain is
-# served by the Cloudflare worker in cloudflare/subdomain-proxy (deployed by
-# cloudflare-worker.yml), which fetches each request from the production
-# host and answers it under the visitor's subdomain. deploy/domains.txt is
-# only for domains that must be on the Vercel project itself (e.g. another
-# apex): on a production deploy scripts/ci/vercel_domains.ts adds any listed
-# domain the project lacks and creates its DNS record (or warns with the
-# record to add). It never fails the deploy, and an empty list is fine.
-#
-# See docs/store-release.md, "App links".
-#
-# GET.host (deploy/web/README.md): when the GETHOST_DEPLOY_URL secret is
-# set, the `gethost` job below asks the GET.host app to deploy this commit.
-# GET.host builds the image itself (deploy/web/Dockerfile) from the commit,
-# with its own build variables, so nothing is built or uploaded here. Its
-# pull request previews come from GitHub's webhook, not from this workflow.
-# Without the secret it skips with a notice; the Vercel deploy is unaffected.
-#
-# The only credential is the VERCEL_TOKEN secret. The org and project ids
-# are identifiers, not credentials, so they are written down below; a
-# secret or repository variable of the same name overrides them. Without
-# the token the deploy skips with a notice instead of failing.
+# The app-link files (/.well-known/apple-app-site-association and
+# assetlinks.json, scripts/ci/app_links.ts) are written by that image build;
+# every *.getride.my subdomain is served by the Cloudflare worker in
+# cloudflare/subdomain-proxy, which fetches www.getride.my. See
+# docs/store-release.md, "App links".
 
 on:
   workflow_call:
@@ -53,213 +26,6 @@ permissions:
   contents: read
 
 jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    # A newer push supersedes an in-flight deploy of the same branch.
-    concurrency:
-      group: deploy-web-${{ github.ref }}
-      cancel-in-progress: true
-    env:
-      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID || vars.VERCEL_ORG_ID || 'team_EBG91tunYkCckYh5bCELGRU3' }}
-      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID || vars.VERCEL_PROJECT_ID || 'prj_P1tZDFvZfEFMT7z84MtAVd1sa80b' }}
-      VERCEL_ENV: ${{ github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && 'production' || 'preview' }}
-    steps:
-      - name: Check for Vercel secrets
-        id: secrets
-        run: |
-          if [ -n "$VERCEL_TOKEN" ] && [ -n "$VERCEL_ORG_ID" ] && [ -n "$VERCEL_PROJECT_ID" ]; then
-            echo "present=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "present=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::Vercel secrets are not set; skipping the web deploy."
-          fi
-
-      - uses: actions/checkout@v5
-        if: steps.secrets.outputs.present == 'true'
-
-      - uses: subosito/flutter-action@v2
-        if: steps.secrets.outputs.present == 'true'
-        with:
-          channel: stable
-          flutter-version: 3.47.7
-          cache: true
-
-      - uses: denoland/setup-deno@v2
-        if: steps.secrets.outputs.present == 'true'
-        with:
-          deno-version: v2.x
-
-      - name: Build
-        if: steps.secrets.outputs.present == 'true'
-        env:
-          # Map tiles (scripts/ci/map_defines.sh): keyed providers, all
-          # optional; unset keeps OpenStreetMap and hides the traffic button.
-          MAP_TILE_URL: ${{ vars.MAP_TILE_URL || secrets.MAP_TILE_URL }}
-          MAP_TILE_URL_DARK: ${{ vars.MAP_TILE_URL_DARK || secrets.MAP_TILE_URL_DARK }}
-          MAP_TILE_URL_SATELLITE: ${{ vars.MAP_TILE_URL_SATELLITE || secrets.MAP_TILE_URL_SATELLITE }}
-          MAP_TILE_URL_TRAFFIC: ${{ secrets.MAP_TILE_URL_TRAFFIC || vars.MAP_TILE_URL_TRAFFIC }}
-          MAP_TILE_URL_TRAFFIC_FALLBACK: ${{ secrets.MAP_TILE_URL_TRAFFIC_FALLBACK || vars.MAP_TILE_URL_TRAFFIC_FALLBACK }}
-          TOM_TOM_API_KEY: ${{ secrets.TOM_TOM_API_KEY }}
-          HERE_API_KEY: ${{ secrets.HERE_API_KEY }}
-          # Visitor stats (deploy/nas-stats): both set switches web/stats.js
-          # on; either unset leaves it off.
-          STATS_SCRIPT_URL: ${{ vars.STATS_SCRIPT_URL }}
-          STATS_WEBSITE_ID: ${{ vars.STATS_WEBSITE_ID }}
-        run: |
-          flutter pub get
-          scripts/ci/map_defines.sh "$RUNNER_TEMP/map-defines.json"
-          # The commit is compiled in and served at /build.json, so a tab
-          # left open across a deploy notices and reloads
-          # (lib/src/core/web_build.dart).
-          flutter build web --release --no-web-resources-cdn \
-            --dart-define-from-file="$RUNNER_TEMP/map-defines.json" \
-            --dart-define=WEB_BUILD_ID="$GITHUB_SHA" \
-            --dart-define=HIDE_COMING_SOON=true
-          printf '{"build":"%s"}\n' "$GITHUB_SHA" > build/web/build.json
-          # Each deploy loads its scripts under its own URL (?v=<commit>), so
-          # a browser that cached an earlier deploy's flutter_bootstrap.js or
-          # main.dart.js cannot run that old code again after a reload -- the
-          # "GET.ride has been updated" card would otherwise come back
-          # every time Reload is pressed. index.html itself is no-cache.
-          sed -i "s#\"mainJsPath\":\"main.dart.js\"#\"mainJsPath\":\"main.dart.js?v=$GITHUB_SHA\"#" build/web/flutter_bootstrap.js
-          grep -q "main.dart.js?v=$GITHUB_SHA" build/web/flutter_bootstrap.js \
-            || { echo "::error::flutter_bootstrap.js has no mainJsPath to stamp"; exit 1; }
-          sed -i "s#src=\"flutter_bootstrap.js\"#src=\"flutter_bootstrap.js?v=$GITHUB_SHA\"#" build/web/index.html
-          grep -q "flutter_bootstrap.js?v=$GITHUB_SHA" build/web/index.html \
-            || { echo "::error::index.html has no flutter_bootstrap.js script to stamp"; exit 1; }
-          scripts/ci/stats_meta.sh build/web/index.html
-          # The getride.my landing page (web/landing) counts its visitors too.
-          scripts/ci/stats_meta.sh build/web/landing/index.html
-
-      - name: Link the Vercel project
-        if: steps.secrets.outputs.present == 'true'
-        run: |
-          npm install --global vercel@latest
-          vercel pull --yes --environment="$VERCEL_ENV" --token="$VERCEL_TOKEN"
-
-      - name: Assemble Vercel build output
-        if: steps.secrets.outputs.present == 'true'
-        run: |
-          rm -rf .vercel/output
-          mkdir -p .vercel/output
-          cp -r build/web .vercel/output/static
-          # Serve real files first, then hand every other path to the app so
-          # deep links and refreshes reach the router instead of a 404. Vercel's
-          # own /_vercel/* endpoints (Speed Insights) are left alone. /privacy
-          # is a static page (web/privacy.html), linked from the apps and the
-          # store listings, so it gets its clean URL here rather than the app.
-          # Every response carries the security headers: no framing by other
-          # sites (clickjacking on the admin pages), no MIME sniffing, HTTPS
-          # only, a trimmed referrer, and only the browser features the web
-          # app uses (camera, microphone, location, clipboard, passkeys,
-          # wake lock). The enforced content policy is the part that does not
-          # depend on hosts (no framing, no <base>, no plugins); the full
-          # allow-list ships as Content-Security-Policy-Report-Only, because
-          # map tiles, styles, Nominatim and OSRM are any https URL the admin
-          # sets, and an enforced list would break the map the day one is
-          # added. scripts/ci/vercel_config_test.ts checks every header.
-          # /.well-known/ (the app-link files, next step) is real files or a
-          # 404, never the app: a phone asking for apple-app-site-association
-          # and handed index.html would cache "no app" for this host. The
-          # Apple file has no extension, so its JSON type is set here.
-          # qr.getride.my/<ref|me|now>/<token> reaches the app like any path;
-          # the subdomain worker hands these headers on as they are.
-          cp deploy/vercel_output_config.json .vercel/output/config.json
-
-      # Never in the way of the deploy: without these files the links still
-      # work, on the web app. Secrets are decoded into the runner's temp
-      # directory and removed; only public values (a team id, certificate
-      # fingerprints) reach the files and the log.
-      - name: App link files
-        if: steps.secrets.outputs.present == 'true'
-        continue-on-error: true
-        env:
-          IOS_PROVISIONING_PROFILE: ${{ secrets.IOS_PROVISIONING_PROFILE }}
-          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          # Fingerprints and team ids are not secret, so a repository
-          # variable is the natural home; a secret of the same name works too.
-          APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID || secrets.APPLE_TEAM_ID }}
-          ANDROID_APP_LINK_SHA256: ${{ vars.ANDROID_APP_LINK_SHA256 || secrets.ANDROID_APP_LINK_SHA256 }}
-        run: |
-          set -euo pipefail
-          work="$RUNNER_TEMP/app-links"
-          rm -rf "$work" && mkdir -p "$work"
-          trap 'rm -rf "$work"' EXIT
-
-          # The team id is in the signed plist inside the profile. -noverify
-          # -nosigs: this only reads it; Apple's chain is not on the runner.
-          if [ -n "$IOS_PROVISIONING_PROFILE" ]; then
-            if printf '%s' "$IOS_PROVISIONING_PROFILE" | base64 -d > "$work/profile.mobileprovision" 2>/dev/null &&
-               openssl cms -verify -noverify -nosigs -inform der \
-                 -in "$work/profile.mobileprovision" -out "$work/profile.plist" 2>/dev/null; then
-              export APP_LINKS_PROFILE_PLIST="$work/profile.plist"
-            else
-              echo "::warning::IOS_PROVISIONING_PROFILE could not be decoded; falling back to APPLE_TEAM_ID."
-            fi
-          fi
-
-          # The upload key's fingerprint, as android-release.yml prints it.
-          # The password goes by environment, never on the command line.
-          if [ -n "$ANDROID_KEYSTORE_BASE64" ] && [ -n "$ANDROID_KEYSTORE_PASSWORD" ]; then
-            printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$work/upload.jks"
-            if keytool -list -v -keystore "$work/upload.jks" \
-                 -storepass:env ANDROID_KEYSTORE_PASSWORD > "$work/keytool.txt" 2>&1; then
-              export APP_LINKS_KEYTOOL="$work/keytool.txt"
-            else
-              echo "::warning::The upload keystore could not be read; assetlinks.json uses ANDROID_APP_LINK_SHA256 only."
-            fi
-          fi
-
-          out=.vercel/output/static/.well-known
-          deno run --allow-read --allow-write --allow-env scripts/ci/app_links.ts "$out"
-
-          # The Apple file and the passkey origins file have no extension:
-          # give them their type as static files too, not only through the
-          # route header.
-          for f in apple-app-site-association webauthn; do
-            if [ -f "$out/$f" ]; then
-              jq --arg p ".well-known/$f" '.overrides = ((.overrides // {}) + {($p): {"contentType": "application/json"}})' \
-                .vercel/output/config.json > "$work/config.json"
-              mv "$work/config.json" .vercel/output/config.json
-            fi
-          done
-
-      - name: Deploy
-        id: deploy
-        if: steps.secrets.outputs.present == 'true'
-        run: |
-          # Retried: one lost packet talking to Vercel's API must not turn a
-          # passing CI run red. A retry makes a second deployment of the same
-          # prebuilt output, so the alias lands on an identical copy.
-          if [ "$VERCEL_ENV" = production ]; then
-            url=$(scripts/ci/retry.sh -o "$RUNNER_TEMP/vercel-url.txt" \
-                    vercel deploy --prebuilt --prod --yes --token="$VERCEL_TOKEN")
-          else
-            url=$(scripts/ci/retry.sh -o "$RUNNER_TEMP/vercel-url.txt" \
-                    vercel deploy --prebuilt --yes --token="$VERCEL_TOKEN")
-          fi
-          url=$(tail -1 <<<"$url")
-          echo "url=$url" >> "$GITHUB_OUTPUT"
-          echo "Deployed ($VERCEL_ENV): $url" >> "$GITHUB_STEP_SUMMARY"
-
-      # deploy/domains.txt: add any listed domain the project lacks (never
-      # a *.getride.my subdomain: the worker serves those) and point its
-      # DNS here when Vercel runs the zone, or
-      # on Cloudflare when the optional CLOUDFLARE_API_TOKEN secret is set
-      # (a token scoped to Zone -> DNS -> Edit on that zone). Production
-      # only; warns rather than fails.
-      - name: Domains
-        if: steps.secrets.outputs.present == 'true' && env.VERCEL_ENV == 'production'
-        continue-on-error: true
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: |
-          deno run --allow-read --allow-env --allow-net=api.vercel.com,api.cloudflare.com \
-            --allow-write="$GITHUB_STEP_SUMMARY" \
-            scripts/ci/vercel_domains.ts deploy/domains.txt
-
   gethost:
     runs-on: ubuntu-latest
     # Production only: previews are GET.host's own, one per pull request.
