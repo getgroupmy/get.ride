@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ---------------------------------------------------------------------------
-# Builds the web site the way .github/workflows/deploy-web.yml does, for a
-# host that serves it with nginx (deploy/web/Dockerfile, GET.host):
+# Builds the web site for the host that serves it with nginx
+# (deploy/web/Dockerfile, GET.host):
 #
 #   scripts/ci/web_build.sh OUT_DIR
 #
@@ -10,11 +10,10 @@
 #   OUT_DIR/site        the files to serve (build/web plus .well-known/)
 #   OUT_DIR/nginx.conf  the server configuration, made by
 #                       scripts/ci/nginx_conf.ts from
-#                       deploy/vercel_output_config.json, so both hosts
-#                       answer the same routes with the same headers
+#                       deploy/vercel_output_config.json (the routes and
+#                       headers file, named from the Vercel days)
 #
-# Reads the same optional settings as the Vercel build, from the
-# environment: the map tile variables (scripts/ci/map_defines.sh),
+# Reads its optional settings from the environment: the map tile variables (scripts/ci/map_defines.sh),
 # STATS_SCRIPT_URL and STATS_WEBSITE_ID (scripts/ci/stats_meta.sh),
 # APPLE_TEAM_ID and ANDROID_APP_LINK_SHA256 (scripts/ci/app_links.ts).
 # WEB_BUILD_ID names the build (served at /build.json, so open tabs reload
