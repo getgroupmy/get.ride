@@ -5,8 +5,8 @@
  *     deno run --allow-read --allow-write --allow-env \
  *       scripts/ci/app_links.ts <output dir>
  *
- * Run by .github/workflows/deploy-web.yml into
- * `.vercel/output/static/.well-known/`, so they are served at
+ * Run by scripts/ci/web_build.sh (the GET.host image) into the site's
+ * `.well-known/`, so they are served at
  *
  *   https://qr.getride.my/.well-known/apple-app-site-association  (iOS)
  *   https://qr.getride.my/.well-known/assetlinks.json             (Android)

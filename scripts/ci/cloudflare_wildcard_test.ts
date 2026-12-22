@@ -11,7 +11,7 @@
 import { assert, assertEquals, assertStringIncludes } from "jsr:@std/assert@1.0.19";
 
 import { COMMENT, ensureWildcard } from "./cloudflare_wildcard.ts";
-import { Cloudflare } from "./vercel_domains.ts";
+import { Cloudflare } from "./cloudflare_api.ts";
 
 const TOKEN = "cf-secret-token";
 const ZONE = "getride.my";

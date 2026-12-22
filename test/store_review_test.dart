@@ -496,7 +496,8 @@ void main() {
     });
 
     test('the website and the Play build hide coming soon like the App Store', () {
-      for (final f in ['.github/workflows/deploy-web.yml', '.github/workflows/android-release.yml']) {
+      // The website is built by scripts/ci/web_build.sh (the GET.host image).
+      for (final f in ['scripts/ci/web_build.sh', '.github/workflows/android-release.yml']) {
         expect(File(f).readAsStringSync(), contains('--dart-define=HIDE_COMING_SOON=true'), reason: f);
       }
     });

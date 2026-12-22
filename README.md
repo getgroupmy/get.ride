@@ -112,19 +112,14 @@ flutter build macos | windows | linux
 
 CI (`.github/workflows/flutter.yml`) analyses, tests and builds every platform.
 
-## Deploy (web → GET.host, Vercel as standby)
+## Deploy (web → GET.host)
 
-Production is **https://www.getride.my**, served by GET.host on the office Mac mini: `getride.my` redirects to it, `app.getride.my` is the web app, and every pull request from a branch of this repository gets a preview at `pr-<number>-get-ride.getcdn.link`. How it is built, set up and reached, and how to go back to Vercel, is in [deploy/web/README.md](deploy/web/README.md). The privacy policy is a plain static page, `web/privacy.html`, served at https://www.getride.my/privacy; the apps and the store listings link to it.
+Production is **https://www.getride.my**, served by GET.host on the office Mac mini: `getride.my` redirects to it, `app.getride.my` is the web app, and every pull request from a branch of this repository gets a preview at `pr-<number>-get-ride.getcdn.link`. How it is built, set up and reached is in [deploy/web/README.md](deploy/web/README.md). The privacy policy is a plain static page, `web/privacy.html`, served at https://www.getride.my/privacy; the apps and the store listings link to it.
 
-Vercel still receives every production deploy, as the way back, and `getride-snowy.vercel.app` is its own address for it. getride.my's domains stay attached in the Vercel project (Settings → Domains) for that reason.
+Deploying is the last step of CI. Every push to `main` whose `flutter analyze` and tests pass (`.github/workflows/flutter.yml`) runs `.github/workflows/deploy-web.yml`, which asks GET.host to build and deploy that commit (the `GETHOST_DEPLOY_URL` secret); without the secret it skips with a notice. It can also be run by hand from the Actions tab (*Deploy web*) to deploy `main`'s newest commit again. GET.host builds the image itself (`deploy/web/Dockerfile`); every unknown path falls back to `index.html` so deep links reach the router. The site's headers and routes live in `deploy/vercel_output_config.json` (the name is from when the site was on Vercel), from which `scripts/ci/nginx_conf.ts` writes the nginx configuration.
 
-Deploying is the last step of CI. Every push to `main` whose `flutter analyze` and tests pass (`.github/workflows/flutter.yml`) runs `.github/workflows/deploy-web.yml`, which asks GET.host to build and deploy that commit (the `GETHOST_DEPLOY_URL` secret) and builds and uploads the same commit to Vercel **production**, the standby. Other branches and pull requests get the checks only: the team is on Vercel's free plan (100 deployments a day, shared with every project on the team), and per-branch previews used that up. Running *Deploy web* by hand on another branch still makes a preview. Vercel has no Flutter builder, so the site is built in GitHub Actions and shipped prebuilt (`vercel deploy --prebuilt`); every unknown path falls back to `index.html` so deep links reach the router. It can also be run by hand from the Actions tab (*Deploy web*).
+Visitor stats are Umami on the office server (`deploy/nas-stats`, `web/stats.js`); The web app uses real path URLs (`/rides`, not `/#/rides`; `usePathUrlStrategy()` in `lib/main.dart`); old `/#/…` links are rewritten to their path on load.
 
-The only credential is the `VERCEL_TOKEN` repository secret. The team and project ids (`team_EBG91tunYkCckYh5bCELGRU3`, `prj_P1tZDFvZfEFMT7z84MtAVd1sa80b`) are identifiers, so they are written into the workflow; a `VERCEL_ORG_ID` / `VERCEL_PROJECT_ID` secret or variable overrides them. Vercel's own Git deployments should stay off for the project (Settings → Git), since they cannot build Flutter and would publish an empty site.
-
-Visitor stats are Umami on the office server (`deploy/nas-stats`, `web/stats.js`); Vercel's Web Analytics and Speed Insights were removed when the site moved to GET.host. The web app uses real path URLs (`/rides`, not `/#/rides`; `usePathUrlStrategy()` in `lib/main.dart`); old `/#/…` links are rewritten to their path on load.
-
-Until all three are set, the workflow skips the deploy and leaves a notice instead of failing. It can also be run by hand from the Actions tab (**Run workflow**), which deploys `main` to production and any other branch as a preview.
 
 ## Release (App Store / Google Play)
 
