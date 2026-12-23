@@ -23,6 +23,7 @@ import '../../core/premium_plus.dart' show premiumPlusPage;
 import '../../core/family.dart' show familyAdminPage;
 import '../../core/mygig.dart' show mygigAdminPage;
 import '../../core/office_nas.dart' show officeNasPage;
+import '../../core/speed_tests.dart' show speedTestsPage;
 import '../../core/rider_live_map.dart' show riderLiveMapPage;
 import 'geo/place_types_screen.dart' show placeTypesPage;
 import '../god_view_people.dart';
@@ -63,6 +64,7 @@ final grantablePages = <String, String>{
   familyAdminPage: 'People · Family',
   mygigAdminPage: 'Operations · myGiG',
   officeNasPage: 'Settings · Office servers',
+  speedTestsPage: 'Settings · Speed tests',
   riderLiveMapPage: 'Settings · Rider live map',
 };
 
