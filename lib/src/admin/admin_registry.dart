@@ -19,6 +19,7 @@ import 'screens/ride_safety/ride_safety_screen.dart';
 import 'screens/rider_audio/rider_audio_screen.dart';
 import 'screens/premium_plus/premium_plus_module.dart';
 import 'screens/security/security_module.dart';
+import 'screens/speed_tests/speed_tests_module.dart';
 
 /// A ported admin screen, listed on the Settings hub under [section] and
 /// reachable at [path] (always under `/admin/m/`).
@@ -77,6 +78,7 @@ final allAdminEntries = <AdminScreenEntry>[
   ...riderLiveMapEntries,
   ...securityEntries,
   ...officeNasEntries,
+  ...speedTestsEntries,
 ];
 
 /// Routes of every ported screen (paths under `/admin/m/`).
@@ -99,6 +101,7 @@ final allPortedAdminRoutes = <RouteBase>[
   ...riderLiveMapRoutes,
   ...securityRoutes,
   ...officeNasRoutes,
+  ...speedTestsRoutes,
 ];
 
 /// `settings_entries` categories that have a dedicated ported editor.
