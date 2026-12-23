@@ -11,7 +11,7 @@ class SpeedTestsRepository {
   final SupabaseClient _db;
 
   Future<List<SpeedTestLink>> links() async {
-    final rows = await _db.from('speed_test_links').select().order('sort_order').order('created_at');
+    final rows = await _db.from('speed_test_links').select().order('sort_order', ascending: true).order('created_at', ascending: true);
     return sortedSpeedTestLinks([for (final r in rows) ?SpeedTestLink.fromRow(r)]);
   }
 
