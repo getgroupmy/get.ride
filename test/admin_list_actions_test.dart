@@ -304,10 +304,10 @@ void main() {
         await tester.tap(find.byKey(const ValueKey('quick-approved-v1')));
         await tester.pumpAndSettle();
         expect(find.text('Documents not fully approved'), findsOneWidget);
-        expect(find.text('Waiting for approval'), findsOneWidget);
+        expect(find.text('Still needed'), findsOneWidget);
         expect(find.byKey(const ValueKey('vehicle-awaiting-0')), findsOneWidget);
         expect(find.text('Puspakom'), findsOneWidget);
-        expect(find.text('Pending Review'), findsOneWidget);
+        expect(find.text('Pending review'), findsOneWidget);
         expect(admin.vehiclePatches, isEmpty);
         await tester.tap(find.text('Cancel'));
         await tester.pumpAndSettle();

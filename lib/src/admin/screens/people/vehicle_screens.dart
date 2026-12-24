@@ -24,6 +24,18 @@ import '../../../data/live_tables.dart';
 import '../../../core/vehicle_onboarding.dart' show vehicleAgeDocApplies;
 import '../../../widgets/page_style_host.dart';
 
+/// The status of the newest upload named [name] in [docs] (as the approval
+/// check words it), or null when there is none.
+String? _uploadedStatus(List<Map<String, dynamic>>? docs, String name) {
+  for (final d in docs ?? const <Map<String, dynamic>>[]) {
+    if ('${d['doc_name'] ?? ''}'.toLowerCase() == name.toLowerCase()) {
+      final s = docDisplayStatus(d);
+      return s == 'Approved' ? 'Pending review' : vehicleDocAwaitingWord(s);
+    }
+  }
+  return null;
+}
+
 /// Whether a vehicle may be approved (Expo `runApprovalDocCheck`): only
 /// once every one of its documents (the newest upload of each) is approved
 /// and, by [readiness] (0517), every compulsory document is, as automatic
@@ -58,10 +70,12 @@ Future<bool> confirmVehicleApprovable(
   final onFile = docs == null ? const <({String name, String status})>[] : vehicleDocsAwaiting(docs);
   final waiting = [
     ...onFile,
-    // Compulsory documents the server still waits for that aren't listed above
-    // (not uploaded yet, or an older approval that has expired).
+    // Compulsory documents the server still waits for that aren't listed
+    // above: never uploaded (Pending upload), or uploaded and still counted
+    // as not approved (its own status).
     for (final n in ready?.waiting ?? const <String>[])
-      if (!onFile.any((w) => w.name.toLowerCase() == n.toLowerCase())) (name: n, status: 'Not approved'),
+      if (!onFile.any((w) => w.name.toLowerCase() == n.toLowerCase()))
+        (name: n, status: _uploadedStatus(docs, n) ?? vehicleDocPendingUpload),
   ];
   final review = await showAppDialog<bool>(id: 'vehicle.confirm-vehicle-approvable',
     context: context,
@@ -74,7 +88,7 @@ Future<bool> confirmVehicleApprovable(
             Text(msg),
             if (waiting.isNotEmpty) ...[
               const SizedBox(height: 12),
-              Text('Waiting for approval', style: t.textTheme.titleSmall),
+              Text('Still needed', style: t.textTheme.titleSmall),
               const SizedBox(height: 4),
               for (final (i, w) in waiting.indexed)
                 Padding(

@@ -64,7 +64,7 @@ void main() {
         {'doc_name': 'Road tax', 'status': 'Rejected'},
         {'doc_name': 'VOC', 'status': 'Approved', 'expiry_date': '2020-01-01'},
       ], now: DateTime(2026, 12, 2));
-      expect(waiting.map((w) => '${w.name}:${w.status}'), ['Puspakom:Pending Review', 'Road tax:Rejected', 'VOC:Expired']);
+      expect(waiting.map((w) => '${w.name}:${w.status}'), ['Puspakom:Pending review', 'Road tax:Rejected', 'VOC:Expired']);
     });
 
     test('review documents goes to the partner when one is linked, else the vehicle', () {
