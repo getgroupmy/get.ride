@@ -1,5 +1,6 @@
 import { assertEquals } from "jsr:@std/assert@1.0.19";
 import {
+  normalisePhone,
   APPLE_KIND,
   APPLE_TRIP_BUDGET_MS,
   appleServersOf,
@@ -418,4 +419,25 @@ Deno.test("Test now is back up only when a route came back and the health check 
   assertEquals(routeTestVerdict({ ok: false, error: "No answer within 60 s" }, down), { ok: false, detail: "No answer within 60 s" });
   assertEquals(routeTestVerdict({ ok: false, error: null }, ok), { ok: false, detail: "No route came back." });
   assertEquals(routeTestVerdict({ ok: true, error: null }, down), { ok: false, detail: down.detail });
+});
+
+Deno.test("askWazeServer: the rider's user id and mobile number go as X-Requested-For-*, only when given", async () => {
+  const seen: [string | null, string | null][] = [];
+  const fetchSeen = (_url: string, init: RequestInit) => {
+    const h = new Headers(init.headers);
+    seen.push([h.get("X-Requested-For-User"), h.get("X-Requested-For-Phone")]);
+    return Promise.resolve(new Response(JSON.stringify({ routes: [{ distance_meters: 9_000, duration_seconds: 600 }] })));
+  };
+  await askWazeServer(server, [klcc, klia], fetchSeen, 3_000, WAZE_KIND.sourceName, null, null, { userId: "u-1", phone: "+60123456789" });
+  await askWazeServer(server, [klcc, klia], fetchSeen, 3_000, WAZE_KIND.sourceName, null, null, { userId: "u-2", phone: null });
+  await askWazeServer(server, [klcc, klia], fetchSeen);
+  assertEquals(seen, [["u-1", "+60123456789"], ["u-2", null], [null, null]]);
+});
+
+Deno.test("normalisePhone: +digits from a stored number, else null", () => {
+  assertEquals(normalisePhone("60123456789"), "+60123456789");
+  assertEquals(normalisePhone("+60 12-345 6789"), "+60123456789");
+  assertEquals(normalisePhone(""), null);
+  assertEquals(normalisePhone("12"), null);
+  assertEquals(normalisePhone(null), null);
 });

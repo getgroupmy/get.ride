@@ -79,6 +79,8 @@ import {
   anyArea,
   areaOf,
   askWazeServer,
+  normalisePhone,
+  type Requester,
   cleanServerUrl,
   APPLE_KIND,
   APPLE_PROVIDER,
@@ -449,6 +451,10 @@ Deno.serve(async (req: Request) => {
     timing: serverTimingOf(config as Record<string, unknown>),
     departAt,
     clientRef: await mapClientRef(userId, ownMapCaptureConfig()?.salt),
+    // Who the fare is for, sent to the route servers (shown on the GET.route console's
+    // call View): the sign-in's number, else the profile's. Asked now, awaited only
+    // by the route-server steps.
+    requesterFuture: requesterOf(admin, userId, who?.user?.phone),
   };
   let reason = "no_estimate";
   for (const [i, step] of chain.entries()) {
@@ -492,6 +498,22 @@ interface StepContext {
   departAt: Date | null;
   /** The rider as get.map knows them (map_capture.ts): sent to the route servers as X-Client-Ref. */
   clientRef: string | null;
+  /** The rider's user id and registered mobile number, for every route server (waze_route.ts, Requester). */
+  requesterFuture?: Promise<Requester | null>;
+}
+
+/** The signed-in rider for the GET.route console: the sign-in's phone, else the
+ * profile's. Never throws: no number is sent rather than holding up a fare. */
+// deno-lint-ignore no-explicit-any
+async function requesterOf(admin: any, userId: string, authPhone: unknown): Promise<Requester | null> {
+  let phone = normalisePhone(authPhone);
+  if (!phone) {
+    try {
+      const { data } = await admin.from("profiles").select("phone").eq("id", userId).maybeSingle();
+      phone = normalisePhone(data?.phone);
+    } catch { /* no number */ }
+  }
+  return { userId, phone };
 }
 
 /** The apps' switches (`fare_timing`): whether iPhones ask Apple Maps
@@ -792,7 +814,10 @@ async function estimateFromRouteServers(ctx: StepContext, kind: RouteServerKind)
     const left = deadline - Date.now();
     if (left < 300) return { estimate: null, reason: `${p}_out_of_time` };
     const started = Date.now();
-    const result = await askWazeServer(server, points, fetch, left, kind.sourceName, ctx.departAt, ctx.clientRef);
+    // Who the fare is for goes to every route server: Waze (the GET.route console),
+    // Google Maps and Apple Maps.
+    const requester = await (ctx.requesterFuture ?? Promise.resolve(null));
+    const result = await askWazeServer(server, points, fetch, left, kind.sourceName, ctx.departAt, ctx.clientRef, requester);
     const latencyMs = Date.now() - started;
     const parsed: RouteEstimate | null = result.estimate ? { ...result.estimate } : null;
     const standard = await ctx.standardFuture;
