@@ -173,7 +173,7 @@ class _DocCard extends ConsumerWidget {
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, spacing: 6, children: [
           Row(children: [
             Expanded(child: Text('${doc['doc_name'] ?? doc['doc_id']}', style: t.textTheme.titleSmall)),
-            Text(status, style: TextStyle(color: docStatusColor(status), fontWeight: FontWeight.w600)),
+            Text(docStatusWord(status), style: TextStyle(color: docStatusColor(status), fontWeight: FontWeight.w600)),
           ]),
           Text(
             [

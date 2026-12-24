@@ -1084,9 +1084,9 @@ class _PartnerDocsUploaderState extends ConsumerState<PartnerDocsUploader> {
                     trailing: shownAuth != null
                         ? DocAuthChip(check: shownAuth)
                         : status == null
-                        ? Text(widget.enabled ? 'Tap to upload' : 'Not uploaded', style: t.textTheme.labelSmall)
+                        ? Text(docStatusWord(null), style: t.textTheme.labelSmall)
                         : Chip(
-                            label: Text(status),
+                            label: Text(docStatusWord(status)),
                             labelStyle: TextStyle(color: docStatusColor(status), fontSize: 12),
                             visualDensity: VisualDensity.compact,
                           ),
@@ -1493,7 +1493,7 @@ class _DocUploadDialogState extends ConsumerState<DocUploadDialog> {
             else if (widget.existing != null)
               Padding(
                 padding: const EdgeInsets.only(bottom: 8),
-                child: Text('Current status: ${docDisplayStatus(widget.existing!)}. A new upload resets it to Pending Review.'),
+                child: Text('Current status: ${docStatusWord(docDisplayStatus(widget.existing!))}. A new upload resets it to Pending review.'),
               ),
             Row(children: [
               Expanded(
@@ -1641,9 +1641,9 @@ class _ActionNeeded extends StatelessWidget {
                 const SizedBox(width: 8),
                 Flexible(child: Text(
                   switch (i.reason) {
-                    DocIssueReason.missing => 'Not uploaded',
-                    DocIssueReason.rejected => 'Rejected — re-upload',
-                    DocIssueReason.expired => 'Expired — renew',
+                    DocIssueReason.missing => docStatusWord(null),
+                    DocIssueReason.rejected => 'Rejected',
+                    DocIssueReason.expired => 'Expired',
                   },
                   key: ValueKey('docs-issue-${i.id}'),
                   style: t.textTheme.labelSmall?.copyWith(

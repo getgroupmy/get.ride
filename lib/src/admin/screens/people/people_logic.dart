@@ -642,6 +642,15 @@ String docDisplayStatus(Map<String, dynamic> row, {DateTime? now}) {
   return status;
 }
 
+/// A document's status in the words every admin screen shows: Pending
+/// upload (nothing uploaded), Pending review, Approved, Rejected, Expired
+/// (and Failed) as they are.
+String docStatusWord(String? status) => switch (status?.trim()) {
+      null || '' => vehicleDocPendingUpload,
+      final s when s.toLowerCase() == 'pending review' => 'Pending review',
+      final s => s,
+    };
+
 /// Why the admin rejected a document (`reviewer_notes`), as its partner
 /// reads it: `Rejected: <note>`. Null unless it is rejected with a note.
 String? docRejectionNote(Map<String, dynamic> row) {

@@ -6,7 +6,7 @@ import 'quiet_live.dart';
 import 'package:get_ride/src/admin/admin_providers.dart';
 import 'package:get_ride/src/admin/admin_repository.dart';
 import 'package:get_ride/src/admin/screens/people/people_data.dart';
-import 'package:get_ride/src/admin/screens/people/people_logic.dart' show VehicleReadiness, vehicleDocAwaitingWord, vehicleDocsAwaiting;
+import 'package:get_ride/src/admin/screens/people/people_logic.dart' show VehicleReadiness, docStatusWord, vehicleDocAwaitingWord, vehicleDocsAwaiting;
 import 'package:get_ride/src/admin/screens/people/vehicle_screens.dart';
 import 'package:get_ride/src/admin/screens/people_screens.dart';
 import 'package:get_ride/src/app.dart' show appTheme;
@@ -50,6 +50,15 @@ class _People extends PeopleRepository {
 }
 
 void main() {
+  test('the words every admin screen shows for a document', () {
+    expect(docStatusWord(null), 'Pending upload');
+    expect(docStatusWord(''), 'Pending upload');
+    expect(docStatusWord('Pending Review'), 'Pending review');
+    expect(docStatusWord('Approved'), 'Approved');
+    expect(docStatusWord('Rejected'), 'Rejected');
+    expect(docStatusWord('Expired'), 'Expired');
+  });
+
   test('the words for a document a vehicle still needs', () {
     expect(vehicleDocAwaitingWord('Pending Review'), 'Pending review');
     expect(vehicleDocAwaitingWord('Rejected'), 'Rejected');
