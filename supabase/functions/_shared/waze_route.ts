@@ -359,6 +359,32 @@ export const WAZE_TRIP_BUDGET_MS = 3_000;
  * moves on to the next one. [clientRef] is the rider as get.map knows them
  * (map_capture.ts, a salted hash): sent as X-Client-Ref, the servers pass it
  * on with their answer to get.map, and it changes nothing else. */
+/** The signed-in rider a fare is for: their GET.ride user id and registered
+ * mobile number, sent to every route server (Waze, Google Maps, Apple Maps) as
+ * X-Requested-For-User and X-Requested-For-Phone. The GET.route console keeps it
+ * with the call's details (for the days its admin set, owners and admins only,
+ * each look audited) and shows it on the call's View; it is not passed on to the
+ * Waze workers or get.map. */
+export interface Requester {
+  userId: string;
+  phone: string | null;
+}
+
+/** A mobile number as +digits, or null: nothing but digits and one leading +. */
+export function normalisePhone(raw: unknown): string | null {
+  if (typeof raw !== "string") return null;
+  const digits = raw.replace(/[^\d]/g, "");
+  return digits.length >= 7 && digits.length <= 15 ? `+${digits}` : null;
+}
+
+export function requesterHeaders(r: Requester | null | undefined): Record<string, string> {
+  if (!r?.userId) return {};
+  return {
+    "X-Requested-For-User": r.userId,
+    ...(r.phone ? { "X-Requested-For-Phone": r.phone } : {}),
+  };
+}
+
 export async function askWazeServer(
   server: WazeServer,
   points: LatLng[],
@@ -367,6 +393,7 @@ export async function askWazeServer(
   sourceName = WAZE_KIND.sourceName,
   departAt: Date | null = null,
   clientRef: string | null = null,
+  requester: Requester | null = null,
 ): Promise<WazeResult> {
   const deadline = Date.now() + budgetMs;
   const legs: WazeRoute[] = [];
@@ -388,6 +415,7 @@ export async function askWazeServer(
           "X-Route-Key": server.key,
           accept: "application/json",
           ...(clientRef ? { "X-Client-Ref": clientRef } : {}),
+          ...requesterHeaders(requester),
         },
         signal: AbortSignal.timeout(left),
       });
