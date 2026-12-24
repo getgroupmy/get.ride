@@ -97,7 +97,7 @@ import {
   WAZE_PROVIDER,
   type WazeServer,
 } from "../_shared/waze_route.ts";
-import { isSamePlaceTrip } from "../_shared/same_place.ts";
+import { isImpossibleTrip, isSamePlaceTrip } from "../_shared/same_place.ts";
 import { chainOf, OSRM_PROVIDER, osrmEstimate } from "../_shared/fare_chain.ts";
 import {
   appleBalanceApplies,
@@ -403,6 +403,12 @@ Deno.serve(async (req: Request) => {
   // server is asked, so none is benched for the real trip a moment later.
   if (isSamePlaceTrip(origin, destination, stops)) {
     return json({ ok: true, estimate: null, reason: "same_place" });
+  }
+
+  // A trip no car can drive (a store reviewer's test device in California with
+  // a Malaysian drop, 0549): no server is asked, as each would only refuse it.
+  if (isImpossibleTrip(origin, destination, stops)) {
+    return json({ ok: true, estimate: null, reason: "too_far" });
   }
 
   // The admin's order (Waze → Google Maps → AI → OSRM and the like): the first step with an
