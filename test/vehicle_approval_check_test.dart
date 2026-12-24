@@ -6,7 +6,7 @@ import 'quiet_live.dart';
 import 'package:get_ride/src/admin/admin_providers.dart';
 import 'package:get_ride/src/admin/admin_repository.dart';
 import 'package:get_ride/src/admin/screens/people/people_data.dart';
-import 'package:get_ride/src/admin/screens/people/people_logic.dart' show VehicleReadiness;
+import 'package:get_ride/src/admin/screens/people/people_logic.dart' show VehicleReadiness, vehicleDocAwaitingWord, vehicleDocsAwaiting;
 import 'package:get_ride/src/admin/screens/people/vehicle_screens.dart';
 import 'package:get_ride/src/admin/screens/people_screens.dart';
 import 'package:get_ride/src/app.dart' show appTheme;
@@ -50,6 +50,23 @@ class _People extends PeopleRepository {
 }
 
 void main() {
+  test('the words for a document a vehicle still needs', () {
+    expect(vehicleDocAwaitingWord('Pending Review'), 'Pending review');
+    expect(vehicleDocAwaitingWord('Rejected'), 'Rejected');
+    expect(vehicleDocAwaitingWord('Expired'), 'Expired', reason: 'expired stays as it is');
+    expect(vehicleDocsAwaiting([
+      {'doc_name': 'Road Tax (LKM)', 'status': 'Pending Review'},
+      {'doc_name': 'Insurance', 'status': 'Rejected'},
+      {'doc_name': 'Puspakom', 'status': 'Approved', 'expiry_date': '2020-01-01'},
+      {'doc_name': 'Grant', 'status': 'Approved'},
+    ]), [
+      (name: 'Road Tax (LKM)', status: 'Pending review'),
+      (name: 'Insurance', status: 'Rejected'),
+      (name: 'Puspakom', status: 'Expired'),
+    ]);
+  });
+
+
   for (final b in Brightness.values) {
     group('approving a vehicle (${b.name})', () {
       Future<bool?> check(WidgetTester tester, List<Map<String, dynamic>>? docs,
@@ -103,8 +120,8 @@ void main() {
           findsOneWidget,
         );
         // Each document still waiting is listed with its status.
-        expect(find.text('Waiting for approval'), findsOneWidget);
-        expect(find.text('Pending Review'), findsOneWidget);
+        expect(find.text('Still needed'), findsOneWidget);
+        expect(find.text('Pending review'), findsOneWidget, reason: 'uploaded, waiting for an admin');
         expect(find.text('Rejected'), findsOneWidget);
         await tester.tap(find.text('Cancel'));
         await tester.pumpAndSettle();
@@ -121,9 +138,10 @@ void main() {
           find.text('WXY 1 still needs Inspection (Puspakom) approved. Approve it before approving the vehicle.'),
           findsOneWidget,
         );
-        // The missing document is listed, the approved one is not.
+        // The missing document is listed as not uploaded yet, the approved one is not.
         expect(find.text('Inspection (Puspakom)'), findsOneWidget);
-        expect(find.text('Not approved'), findsOneWidget);
+        expect(find.text('Pending upload'), findsOneWidget);
+        expect(find.text('Not approved'), findsNothing);
         expect(find.text('Road Tax (LKM)'), findsNothing);
         await tester.tap(find.text('Cancel'));
         await tester.pumpAndSettle();

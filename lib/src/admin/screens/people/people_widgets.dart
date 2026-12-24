@@ -811,6 +811,8 @@ Color docStatusColor(String s) => switch (s) {
       'Approved' => Colors.green,
       'Rejected' => Colors.red,
       'Expired' => Colors.orange,
+      // Not uploaded yet (the vehicle approval check).
+      'Pending upload' => Colors.blueGrey,
       _ => Colors.blue,
     };
 

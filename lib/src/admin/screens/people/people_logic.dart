@@ -739,13 +739,24 @@ List<Map<String, dynamic>> newestVehicleDocs(Iterable<Map<String, dynamic>> rows
 }
 
 /// The documents standing between a vehicle and its approval: each one not
-/// approved (pending, rejected, expired, failed), newest upload of each kind,
-/// as name and the status shown.
+/// approved, newest upload of each kind, as name and the status shown
+/// ([vehicleDocAwaitingWord]: Pending review, Rejected, Expired, Failed).
 List<({String name, String status})> vehicleDocsAwaiting(Iterable<Map<String, dynamic>> rows, {DateTime? now}) => [
       for (final r in rows)
         if (docDisplayStatus(r, now: now) != 'Approved')
-          (name: '${r['doc_name'] ?? r['doc_id'] ?? 'Document'}', status: docDisplayStatus(r, now: now)),
+          (name: '${r['doc_name'] ?? r['doc_id'] ?? 'Document'}', status: vehicleDocAwaitingWord(docDisplayStatus(r, now: now))),
     ];
+
+/// A compulsory document not uploaded yet, as the approval check lists it.
+const vehicleDocPendingUpload = 'Pending upload';
+
+/// What the approval check says of an uploaded document that isn't approved:
+/// Pending review while it waits for an admin, Rejected, and Expired or
+/// Failed as they are.
+String vehicleDocAwaitingWord(String displayStatus) => switch (displayStatus) {
+      'Rejected' || 'Expired' || 'Failed' => displayStatus,
+      _ => 'Pending review',
+    };
 
 class DocFlags {
   const DocFlags({
