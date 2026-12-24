@@ -31,3 +31,23 @@ export function isSamePlaceTrip(origin: Point, destination: Point, stops: Point[
   }
   return true;
 }
+
+// A trip no car can drive (a pickup or drop thousands of kilometres away, such
+// as a store reviewer's test device set to California, 0549) is not sent to
+// the route servers either: Waze, Google Maps and Apple Maps each refuse it
+// ("routes under 3000 miles", no route) and spend a call doing so, and the AI
+// can only guess. The apps then use their own fallback, as for "no estimate".
+
+/** Further than this in a straight line, every leg added, a trip is not one
+ * a car takes: the longest drive GET.ride serves (Perlis to Johor, or
+ * Singapore to Bangkok) is well under it. */
+export const MAX_TRIP_KM = 1500;
+
+/** True when origin → stops → destination is longer than [MAX_TRIP_KM] in a
+ * straight line, every leg added: there is no trip to price. */
+export function isImpossibleTrip(origin: Point, destination: Point, stops: Point[] = [], maxKm = MAX_TRIP_KM): boolean {
+  const points = [origin, ...stops, destination];
+  let meters = 0;
+  for (let i = 1; i < points.length; i++) meters += metersBetween(points[i - 1], points[i]);
+  return meters > maxKm * 1000;
+}
