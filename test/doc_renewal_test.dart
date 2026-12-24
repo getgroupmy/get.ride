@@ -110,9 +110,12 @@ void main() {
 
     expect(find.byKey(const ValueKey('docs-action-needed')), findsOneWidget);
     expect(find.text('2 compulsory documents still need your attention.'), findsOneWidget);
-    expect(find.text('Expired — renew'), findsOneWidget);
-    expect(find.text('Rejected — re-upload'), findsOneWidget);
-    expect(find.text('Not uploaded'), findsOneWidget);
+    // The same words on the card and on each document's own row.
+    final card = find.byKey(const ValueKey('docs-action-needed'));
+    expect(find.descendant(of: card, matching: find.text('Expired')), findsOneWidget);
+    expect(find.descendant(of: card, matching: find.text('Rejected')), findsOneWidget);
+    expect(find.descendant(of: card, matching: find.text('Pending upload')), findsOneWidget);
+    expect(find.text('Pending upload'), findsNWidgets(2));
     expect(find.textContaining('Renewal opens 15/02/2027'), findsOneWidget);
 
     // Locked: a tap does not open the upload form.

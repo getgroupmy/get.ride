@@ -24,6 +24,7 @@ import '../widgets/reject_reason.dart';
 import 'doc_fields_section.dart';
 import 'online_selfie_check_screen.dart' show onlineSelfieCloserCountProvider;
 import 'signin_checks_review.dart';
+import 'people/people_logic.dart' show docStatusWord;
 import 'people/permit_type_editor.dart' show showPermitUploadDialog;
 import '../../data/permits_repository.dart' show PermitBoardItem, permitBoardProvider, permitsRepositoryProvider;
 import '../../widgets/permit_board_view.dart';
@@ -180,7 +181,7 @@ String documentDisplayStatus(Map<String, dynamic> d, {DateTime? now}) {
 }
 
 const _docFilters = {
-  'Pending Review': 'To review',
+  'Pending Review': 'Pending review',
   'Approved': 'Approved',
   'Rejected': 'Rejected',
   'Expired': 'Expired',
@@ -237,7 +238,7 @@ class _AdminDocumentsScreenState extends ConsumerState<AdminDocumentsScreen> {
       context,
       title: (d['doc_name'] as String?) ?? 'Vehicle permit',
       builder: (ctx) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Row(children: [StatusChip(documentDisplayStatus(d)), const Spacer()]),
+        Row(children: [StatusChip(documentDisplayStatus(d), label: docStatusWord(documentDisplayStatus(d))), const Spacer()]),
         const SizedBox(height: 12),
         DetailTable({
           'Partner': d['_owner'] ?? d['partner_id'],
@@ -280,7 +281,7 @@ class _AdminDocumentsScreenState extends ConsumerState<AdminDocumentsScreen> {
       title: (d['doc_name'] as String?) ?? 'Document',
       builder: (ctx) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(children: [
-          StatusChip(documentDisplayStatus(d)),
+          StatusChip(documentDisplayStatus(d), label: docStatusWord(documentDisplayStatus(d))),
           const Spacer(),
           if (canEdit) ...[
             TextButton.icon(
@@ -688,7 +689,7 @@ class _AdminDocumentsScreenState extends ConsumerState<AdminDocumentsScreen> {
                     ].whereType<String>().where((s) => s.isNotEmpty).join(' · ') +
                         (face == null ? '' : '\nFace: ${documentFaceText(face)}')),
                     isThreeLine: face != null,
-                    trailing: StatusChip(documentDisplayStatus(d)),
+                    trailing: StatusChip(documentDisplayStatus(d), label: docStatusWord(documentDisplayStatus(d))),
                     onTap: () => _open(d),
                   );
                 },
