@@ -1,27 +1,37 @@
 name: GET RIDE Mac Mini Test
 
+# Temporary contents, on this branch only: tries the Windows build on our own Windows PC.
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
-  mac-mini-test:
-    runs-on: [self-hosted, macOS, ARM64]
-    timeout-minutes: 15
-
+  windows:
+    runs-on: [self-hosted, Windows, X64]
+    timeout-minutes: 60
     steps:
-      - name: Check Mac mini
+      - name: Tools on this PC
+        shell: powershell
         run: |
-          hostname
-          uname -m
-          sw_vers
-
-      - name: Check Flutter
-        run: /opt/homebrew/share/flutter/bin/flutter --version
-
-      - name: Check Xcode
-        run: xcodebuild -version
-
-      - name: Check Android SDK
-        run: |
-          test -d "$HOME/Library/Android/sdk"
-          echo "Android SDK found"
+          foreach ($t in 'git','bash','jq','pwsh','cmake','curl') {
+            $c = Get-Command $t -ErrorAction SilentlyContinue | Select-Object -First 1
+            if ($c) { "$t : $($c.Source)" } else { "$t : MISSING" }
+          }
+          $vw = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          if (Test-Path $vw) { & $vw -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property displayName } else { "Visual Studio : MISSING" }
+          "Runs as: $(whoami)"
+          "Developer mode: $((Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModelUnlock' -ErrorAction SilentlyContinue).AllowDevelopmentWithoutDevLicense)"
+          "Free disk: $([math]::Round((Get-PSDrive C).Free/1GB)) GB"
+          "Script policy: $(Get-ExecutionPolicy)"
+          exit 0
+      - uses: actions/checkout@v5
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.47.7
+          cache: true
+      - run: flutter doctor -v
+      - run: flutter pub get
+      - run: flutter build windows --release
