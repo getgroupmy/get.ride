@@ -64,7 +64,7 @@ jobs:
           - { target: linux, os: [self-hosted, pc-linux], cmd: "flutter build linux --release" }
           - { target: ios, os: [self-hosted, macOS, ARM64, m4pro], cmd: "flutter build ios --release --no-codesign" }
           - { target: macos, os: [self-hosted, macOS, ARM64, m4pro], cmd: "flutter build macos --release" }
-          - { target: windows, os: windows-latest, cmd: "flutter build windows --release" }
+          - { target: windows, os: [self-hosted, pc-windows], cmd: "flutter build windows --release" }
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v5
