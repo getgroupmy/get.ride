@@ -29,6 +29,8 @@ RUN apt-get update \
 # its repository is cloned at the release tag.
 RUN git clone --depth 1 --branch "$FLUTTER_VERSION" https://github.com/flutter/flutter.git /opt/flutter \
  && git config --global --add safe.directory /opt/flutter
+# Flutter's downloads carry owners that rootless Docker cannot map; unpack them as root instead.
+ENV TAR_OPTIONS=--no-same-owner
 ENV PATH=/opt/flutter/bin:$PATH PUB_CACHE=/opt/pub-cache
 RUN flutter config --no-analytics --no-cli-animations \
  && flutter precache --web \
