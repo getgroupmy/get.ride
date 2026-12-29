@@ -8,7 +8,7 @@ on:
 jobs:
   migrations:
     name: Migration numbers
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, pc-linux]
     steps:
       - uses: actions/checkout@v5
       - run: ./supabase/check-migration-numbers.sh
@@ -18,7 +18,7 @@ jobs:
     # Builds a fresh database from supabase/migrations/ + seed.sql, exactly
     # what a Supabase preview branch or `supabase db reset` does, then runs
     # the SQL regression tests on it.
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, pc-linux]
     steps:
       - uses: actions/checkout@v5
       - uses: supabase/setup-cli@v3
@@ -43,7 +43,7 @@ jobs:
 
   edge-functions:
     name: Edge-function tests
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, pc-linux]
     steps:
       - uses: actions/checkout@v5
       - uses: denoland/setup-deno@v2
