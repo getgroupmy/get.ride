@@ -34,7 +34,7 @@ concurrency:
 
 jobs:
   image:
-    runs-on: ubuntu-24.04-arm
+    runs-on: [self-hosted, pc-linux]
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5

@@ -8,7 +8,7 @@ on:
 jobs:
   migrations:
     name: Migration numbers
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, pc-linux]
     steps:
       - uses: actions/checkout@v5
       - run: ./supabase/check-migration-numbers.sh
@@ -18,12 +18,16 @@ jobs:
     # Builds a fresh database from supabase/migrations/ + seed.sql, exactly
     # what a Supabase preview branch or `supabase db reset` does, then runs
     # the SQL regression tests on it.
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, pc-linux]
     steps:
       - uses: actions/checkout@v5
       - uses: supabase/setup-cli@v3
         with:
           version: 2.119.0
+      # This runs on a PC that is kept: without this, the database of an earlier run is still there
+      # and the migrations of this commit are not replayed.
+      - name: Clear what an earlier run left behind
+        run: supabase stop --no-backup || true
       - run: supabase db start
       # What a migration (run as postgres) cannot do and Supabase support
       # does once on the hosted project: take pg_net away from anon and
@@ -40,10 +44,13 @@ jobs:
             psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres" -v ON_ERROR_STOP=1 -f "$t"
             echo "::endgroup::"
           done
+      - name: Remove the database
+        if: always()
+        run: supabase stop --no-backup || true
 
   edge-functions:
     name: Edge-function tests
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, pc-linux]
     steps:
       - uses: actions/checkout@v5
       - uses: denoland/setup-deno@v2
