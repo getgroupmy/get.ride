@@ -39,6 +39,18 @@ jobs:
           flutter --version
           xcodebuild -version
 
+      # The Mac keeps Xcode's build cache between runs, and modules left from
+      # an earlier build stop the next one ("has been modified since the
+      # module file was built"). Only this checkout's own cache is removed.
+      - name: Clear this app's old Xcode cache
+        shell: bash
+        run: |
+          for dir in "$HOME/Library/Developer/Xcode/DerivedData"/Runner-*; do
+            made_for=$(/usr/libexec/PlistBuddy -c 'Print :WorkspacePath' "$dir/info.plist" 2>/dev/null || true)
+            case "$made_for" in
+              "$GITHUB_WORKSPACE"/*) echo "Removing $dir"; rm -rf "$dir" ;;
+            esac
+          done
       - name: Install dependencies
         run: flutter pub get
 
