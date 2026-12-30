@@ -8,7 +8,7 @@ builds this Flutter app, signs it and uploads it.
 Admin console (Flutter or Expo)
   → Supabase edge function ios-release / android-release   (holds the GitHub token,
                                                               checks admin access)
-  → .github/workflows/ios-release.yml      (macOS, ~25 min) → App Store Connect
+  → .github/workflows/ios-release.yml      (our Mac minis, ~25 min) → App Store Connect
   → .github/workflows/android-release.yml  (Ubuntu, ~8 min) → Google Play
 ```
 

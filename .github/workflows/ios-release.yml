@@ -7,9 +7,10 @@
 # The app ships as com.taxxee.teksi, the same App Store record the Expo
 # app used, so each release here replaces whatever was last published.
 #
-# Xcode runs on Apple hardware only, so this is a macOS runner. It bills at
-# ten times an Ubuntu runner and an archive takes 20-30 minutes, which is
-# why it only runs when somebody asks for it.
+# Xcode runs on Apple hardware only, so this runs on our own Mac minis
+# (label m4pro). They are kept between runs and shared with other
+# repositories, so every file this leaves in the home folder has a name of
+# its own and is removed at the end.
 #
 # What no button can do: skip App Review. `testflight` reaches your
 # testers within minutes of Apple processing the build; `appstore` uploads
@@ -79,11 +80,9 @@ jobs:
   release:
     name: Build and upload
     # The iPhone Duo's inner display only fills for an app built against the
-    # iOS 27.1 SDK; before it, iOS runs the app letterboxed. GitHub's
-    # `xcode-27` image carries that SDK (macos-latest is still Xcode 26.x).
-    # Preview label: occasional queueing; move to `macos-27` once GitHub
-    # publishes it.
-    runs-on: xcode-27
+    # iOS 27.1 SDK; before it, iOS runs the app letterboxed. Our own Mac
+    # minis carry Xcode 27.
+    runs-on: [self-hosted, macOS, ARM64, m4pro]
     timeout-minutes: 90
     # contents: write to publish the build as the ios-latest release.
     permissions:
@@ -92,24 +91,26 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      # The xcode-27 image carries 27.0, 27.1 and a 27.2 Release Candidate.
-      # App Store Connect refuses a build archived with a beta/RC Xcode, so
-      # pick the newest *GA* 27.x (no beta/rc/release_candidate in the name) —
-      # the iOS 27.1 SDK the iPhone Duo needs, without the RC.
-      - name: Select GA Xcode 27 (iOS 27.1 SDK)
+      # The Mac's own Xcode, no sudo: it must be 27.x (the iOS 27.1 SDK or
+      # newer, for the iPhone Duo) and not a beta, which App Store Connect
+      # refuses. A beta's build number ends in a lowercase letter.
+      - name: Check Xcode is a released 27
         run: |
           set -euo pipefail
-          app=$(ls -d /Applications/Xcode_27*.app 2>/dev/null \
-            | grep -viE 'beta|_rc|release.?candidate' | sort -V | tail -1 || true)
-          if [ -z "$app" ]; then
-            echo "::error::No GA Xcode 27 on this runner. Installed:"
-            ls -d /Applications/Xcode_*.app 2>/dev/null || true
+          version=$(xcodebuild -version)
+          echo "$version"
+          if ! grep -qE '^Xcode 27\.[1-9]' <<<"$version"; then
+            echo "::error::$RUNNER_NAME needs Xcode 27.1 or a later 27.x."
             exit 1
           fi
-          echo "Selected $app"
-          sudo xcode-select -s "$app/Contents/Developer"
-          xcodebuild -version
+          if grep -qE '^Build version .*[a-z]$' <<<"$version"; then
+            echo "::error::$RUNNER_NAME has a beta Xcode selected; App Store Connect refuses its builds."
+            exit 1
+          fi
           echo "iOS SDKs:"; xcodebuild -showsdks | grep -i ios || true
+
+      - name: Find Homebrew's CocoaPods
+        run: echo /opt/homebrew/bin >> "$GITHUB_PATH"
 
       - name: Is this set up yet
         id: creds
@@ -162,7 +163,7 @@ jobs:
         run: bash scripts/admin_icon.sh
 
       # A keychain of its own, unlocked, and thrown away at the end, so a
-      # distribution certificate is never left on a shared runner image.
+      # distribution certificate is never left on the Mac.
       - name: Signing identity
         if: steps.creds.outputs.ready == 'true'
         env:
@@ -205,11 +206,11 @@ jobs:
           profiles="$HOME/Library/MobileDevice/Provisioning Profiles"
           mkdir -p "$profiles"
           echo "$IOS_PROVISIONING_PROFILE" | base64 --decode \
-            > "$profiles/release.mobileprovision"
+            > "$profiles/getride-release.mobileprovision"
 
           # Read out of the profile rather than typed here: a profile for
           # the wrong bundle identifier is the commonest signing failure.
-          plist=$(security cms -D -i "$profiles/release.mobileprovision")
+          plist=$(security cms -D -i "$profiles/getride-release.mobileprovision")
           uuid=$(echo "$plist" | plutil -extract UUID raw -)
           appid=$(echo "$plist" | plutil -extract Entitlements.application-identifier raw -)
           echo "profile UUID: $uuid"
@@ -243,8 +244,8 @@ jobs:
 
           # The trip card extension's profile, read the same way.
           echo "$IOS_TRIPCARD_PROVISIONING_PROFILE" | base64 --decode \
-            > "$profiles/tripcard.mobileprovision"
-          tplist=$(security cms -D -i "$profiles/tripcard.mobileprovision")
+            > "$profiles/getride-tripcard.mobileprovision"
+          tplist=$(security cms -D -i "$profiles/getride-tripcard.mobileprovision")
           tuuid=$(echo "$tplist" | plutil -extract UUID raw -)
           tappid=$(echo "$tplist" | plutil -extract Entitlements.application-identifier raw -)
           echo "trip card profile UUID: $tuuid"
@@ -277,8 +278,8 @@ jobs:
           fi
           profiles="$HOME/Library/MobileDevice/Provisioning Profiles"
           echo "$IOS_ADHOC_PROVISIONING_PROFILE" | base64 --decode \
-            > "$profiles/adhoc.mobileprovision"
-          plist=$(security cms -D -i "$profiles/adhoc.mobileprovision")
+            > "$profiles/getride-adhoc.mobileprovision"
+          plist=$(security cms -D -i "$profiles/getride-adhoc.mobileprovision")
           uuid=$(echo "$plist" | plutil -extract UUID raw -)
           appid=$(echo "$plist" | plutil -extract Entitlements.application-identifier raw -)
           case "$appid" in
@@ -311,8 +312,8 @@ jobs:
             exit 0
           fi
           echo "$IOS_TRIPCARD_ADHOC_PROVISIONING_PROFILE" | base64 --decode \
-            > "$profiles/tripcard-adhoc.mobileprovision"
-          tplist=$(security cms -D -i "$profiles/tripcard-adhoc.mobileprovision")
+            > "$profiles/getride-tripcard-adhoc.mobileprovision"
+          tplist=$(security cms -D -i "$profiles/getride-tripcard-adhoc.mobileprovision")
           tuuid=$(echo "$tplist" | plutil -extract UUID raw -)
           tappid=$(echo "$tplist" | plutil -extract Entitlements.application-identifier raw -)
           case "$tappid" in
@@ -354,7 +355,7 @@ jobs:
             "$pb" -c "Print :Entitlements:$key" "$RUNNER_TEMP/profile-check.plist" > /dev/null 2>&1
           }
 
-          if ! has_domains "$profiles/release.mobileprovision"; then
+          if ! has_domains "$profiles/getride-release.mobileprovision"; then
             msg="The provisioning profile has no Associated Domains, so this build cannot open https://qr.getride.my links (My QR codes open the web app instead)."
             msg="$msg To fix: Apple Developer -> Certificates, IDs & Profiles -> Identifiers -> $BUNDLE_ID -> tick Associated Domains -> Save;"
             msg="$msg then regenerate the App Store profile (and the Ad Hoc one, if used), download it and replace the IOS_PROVISIONING_PROFILE secret"
@@ -382,7 +383,7 @@ jobs:
 
           # The Ad Hoc export re-signs this same archive, so its profile
           # needs the capability too; one without it would fail the export.
-          if [ -n "${ADHOC_UUID:-}" ] && ! has_domains "$profiles/adhoc.mobileprovision"; then
+          if [ -n "${ADHOC_UUID:-}" ] && ! has_domains "$profiles/getride-adhoc.mobileprovision"; then
             echo "::warning::The Ad Hoc profile has no Associated Domains but the App Store one does. Regenerate the Ad Hoc profile from the App ID $BUNDLE_ID and replace IOS_ADHOC_PROVISIONING_PROFILE; this run publishes the App Store IPA instead."
             echo "ADHOC_UUID=" >> "$GITHUB_ENV"
           fi
@@ -642,10 +643,15 @@ jobs:
 
       - name: Take the keychain away
         if: always()
+        env:
+          KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
         run: |
           security delete-keychain "$RUNNER_TEMP/ios-release.keychain-db" || true
-          rm -f "$HOME/Library/MobileDevice/Provisioning Profiles/release.mobileprovision" || true
-          rm -f "$HOME/Library/MobileDevice/Provisioning Profiles/adhoc.mobileprovision" || true
-          rm -f "$HOME/Library/MobileDevice/Provisioning Profiles/tripcard.mobileprovision" || true
-          rm -f "$HOME/Library/MobileDevice/Provisioning Profiles/tripcard-adhoc.mobileprovision" || true
-          rm -rf "$HOME/.appstoreconnect/private_keys" || true
+          rm -f "$HOME/Library/MobileDevice/Provisioning Profiles/getride-release.mobileprovision" || true
+          rm -f "$HOME/Library/MobileDevice/Provisioning Profiles/getride-adhoc.mobileprovision" || true
+          rm -f "$HOME/Library/MobileDevice/Provisioning Profiles/getride-tripcard.mobileprovision" || true
+          rm -f "$HOME/Library/MobileDevice/Provisioning Profiles/getride-tripcard-adhoc.mobileprovision" || true
+          # Only the key this run wrote: the folder is the Mac's own.
+          if [ -n "$KEY_ID" ]; then
+            rm -f "$HOME/.appstoreconnect/private_keys/AuthKey_${KEY_ID}.p8" || true
+          fi

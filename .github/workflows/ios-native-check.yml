@@ -4,8 +4,8 @@
 # for the simulator, which needs no signing.
 #
 # Added to verify the iPhone Duo fold bridge (ios/Runner/DuoFoldPlugin.swift),
-# whose UIHingeInteraction API exists only in the iOS 27 SDK that the
-# `xcode-27` runner carries. Runs on demand and on pushes to the branch that
+# whose UIHingeInteraction API exists only in the iOS 27 SDK that our
+# Mac minis carry. Runs on demand and on pushes to the branch that
 # adds it; drop it once the native work is merged, or keep it as a manual
 # check for future iOS native changes.
 name: iOS native check
@@ -27,31 +27,34 @@ concurrency:
 jobs:
   build:
     name: Compile for the simulator
-    runs-on: xcode-27
+    runs-on: [self-hosted, macOS, ARM64, m4pro]
     timeout-minutes: 60
 
     steps:
       - uses: actions/checkout@v5
 
-      # The iPhone Duo APIs are in the iOS 27.1 SDK; pick the GA Xcode 27, the
-      # same selection the release workflow makes.
-      - name: Select GA Xcode 27 (iOS 27.1 SDK)
+      # The Mac's own Xcode, no sudo: it must be 27.x (the iOS 27.1 SDK or
+      # newer, for the iPhone Duo) and not a beta, which App Store Connect
+      # refuses. A beta's build number ends in a lowercase letter.
+      - name: Check Xcode is a released 27
         run: |
           set -euo pipefail
-          app=$(ls -d /Applications/Xcode_27*.app 2>/dev/null \
-            | grep -viE 'beta|_rc|release.?candidate' | sort -V | tail -1 || true)
-          if [ -z "$app" ]; then
-            echo "::error::No GA Xcode 27 on this runner. Installed:"
-            ls -d /Applications/Xcode_*.app 2>/dev/null || true
+          version=$(xcodebuild -version)
+          echo "$version"
+          if ! grep -qE '^Xcode 27\.[1-9]' <<<"$version"; then
+            echo "::error::$RUNNER_NAME needs Xcode 27.1 or a later 27.x."
             exit 1
           fi
-          echo "Selected $app"
-          sudo xcode-select -s "$app/Contents/Developer"
-          xcodebuild -version
+          if grep -qE '^Build version .*[a-z]$' <<<"$version"; then
+            echo "::error::$RUNNER_NAME has a beta Xcode selected; App Store Connect refuses its builds."
+            exit 1
+          fi
           # Confirms the Swift toolchain, so the `#if compiler(>=6.4)` gate on
-          # the Duo hinge code (Xcode 27 ships Swift 6.4) is known to be active
-          # here but excluded on the macos-latest PR build (Xcode 26 / Swift 6.2).
+          # the Duo hinge code (Xcode 27 ships Swift 6.4) is known to be active.
           swift -version
+
+      - name: Find Homebrew's CocoaPods
+        run: echo /opt/homebrew/bin >> "$GITHUB_PATH"
 
       - uses: subosito/flutter-action@v2
         with:
