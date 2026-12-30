@@ -65,7 +65,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { target: web, os: [self-hosted, pc-linux], cmd: "flutter build web --release --no-web-resources-cdn" }
+          # No WebAssembly trial compile: we ship JavaScript only, and the two
+          # at once need more memory (9.5 GB) than the PC gives its checks.
+          - { target: web, os: [self-hosted, pc-linux], cmd: "flutter build web --release --no-web-resources-cdn --no-wasm-dry-run" }
           - { target: android, os: [self-hosted, pc-linux], cmd: "flutter build apk --release" }
           - { target: linux, os: [self-hosted, pc-linux], cmd: "flutter build linux --release" }
           - { target: ios, os: [self-hosted, macOS, ARM64, m4pro], cmd: "flutter build ios --release --no-codesign" }

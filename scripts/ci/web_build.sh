@@ -45,7 +45,8 @@ trap 'rm -rf "$work"' EXIT
 
 flutter pub get
 scripts/ci/map_defines.sh "$work/map-defines.json"
-flutter build web --release --no-web-resources-cdn \
+# No WebAssembly trial compile: it is thrown away, and takes over 5 GB.
+flutter build web --release --no-web-resources-cdn --no-wasm-dry-run \
   --dart-define-from-file="$work/map-defines.json" \
   --dart-define=WEB_BUILD_ID="$build_id" \
   --dart-define=HIDE_COMING_SOON=true
