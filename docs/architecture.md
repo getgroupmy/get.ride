@@ -103,9 +103,8 @@ job's `runs-on` picks the machine:
 
 | Label | Machine | Jobs |
 |---|---|---|
-| `pc-linux` | GET-MSI-UBUNTU | Backend, release scripts, security review |
-| `ci-linux`, `ci-web`, `ci-android` | whichever is free: `ci-runner1` on pve1, `ci-runner2` on pve2, `ci-runner3` on pve3, GET-MSI-UBUNTU | Linux, web and Android builds, web image check, Gateway APK, Play promote |
-| `ci-deploy` | a second runner in `ci-runner1`, kept free for it | web, Cloudflare, edge function, migration, map key and App Store review jobs |
+| `pc-linux`, `ci-linux`, `ci-web`, `ci-android`, `ci-deploy` | whichever is free: GET-MSI-UBUNTU, `ci-runner1` on pve1, `ci-runner2` on pve2, `ci-runner3` on pve3 | Backend, release scripts, security review; Linux, web and Android builds, web image check, Gateway APK, Play promote; web, Cloudflare, edge function, migration, map key and App Store review jobs |
+| `ci-deploy` | also a second runner in `ci-runner1` that takes nothing else, so a deploy never waits for a build | as above |
 | `pc-windows` | GET-MSI-WINDOWS | Windows build |
 | `flutter-tests`, `m4pro`, `getride` | whichever Mac mini is free: mac-mini-90, mac-mini-getride, mac-mini-m4pro | Flutter tests, iOS and macOS builds, releases, mobile builds |
 | `android-emulator` | mac-mini-90 | emulator test |
