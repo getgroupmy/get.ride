@@ -104,7 +104,7 @@ job's `runs-on` picks the machine:
 | Label | Machine | Jobs |
 |---|---|---|
 | `app-builds` | all three Mac minis (the fastest at these) and the four Linux machines | web and Android builds |
-| `pc-linux`, `ci-linux`, `ci-web`, `ci-android`, `ci-deploy` | the four Linux machines: GET-MSI-UBUNTU, `ci-runner1` on pve1, `ci-runner2` on pve2, `ci-runner3` on pve3 | Flutter and Gateway tests, Backend, release scripts, security review, Linux build, web image check, Gateway APK, Play promote, every deploy |
+| `pc-linux`, `ci-linux`, `ci-web`, `ci-android`, `ci-deploy` | the four Linux machines: GET-MSI-UBUNTU, `ci-runner1` on pve1, `ci-runner2` on pve2, `ci-runner3` on pve3 | Flutter and Gateway tests, Backend, release scripts, Linux build, web image check, Gateway APK, Play promote, every deploy |
 | `ci-deploy` | also a second runner in `ci-runner1` that takes nothing else, so a deploy never waits for a build | every deploy |
 | `m4pro`, `getride` | the three Mac minis: mac-mini-90, mac-mini-getride, mac-mini-m4pro | iOS and macOS builds, releases, mobile builds |
 | `android-emulator` | mac-mini-90 | emulator test |
@@ -121,7 +121,7 @@ runner in GitHub: Settings → Actions → Runners.
 - **Flutter** (`flutter.yml`) — on every PR and push to `main`:
   `flutter analyze` (zero-tolerance), `bunx`/`deno` checks, `flutter test`,
   plus *Migrations replay*, *Migration numbers*, *Edge-function tests*,
-  *security-review*, *release-scripts*, and the per-platform builds. A green
+  *release-scripts*, and the per-platform builds. A green
   push to `main` triggers the web deploy.
 - **Deploy web** (`deploy-web.yml`) → GET.host.
 - **Android release** (`android-release.yml`) → Google Play (track selectable:
@@ -131,7 +131,7 @@ runner in GitHub: Settings → Actions → Runners.
 - **iOS release** (`ios-release.yml`) → App Store Connect (`testflight` or
   `appstore`), on a macOS runner.
 - **Backend** (`backend.yml`), **Cloudflare worker**, **Gateway app**,
-  **Sync map keys**, **Security review** workflows round it out.
+  and **Sync map keys** workflows round it out.
 
 Release details and the required secrets are in
 [`docs/store-release.md`](./store-release.md).
