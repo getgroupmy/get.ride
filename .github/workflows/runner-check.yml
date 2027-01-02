@@ -1,6 +1,6 @@
 name: Runner check (temporary)
 
-# What each of our machines can do. Reads only; runs on this branch only and is not to be merged.
+# What each of our machines can do. Runs on this branch only and is not to be merged.
 on:
   push:
     branches: [claude/runner-capability-check]
@@ -10,53 +10,52 @@ permissions:
   contents: read
 
 jobs:
-  unix:
+  windows-report:
+    runs-on: [self-hosted, pc-windows]
+    timeout-minutes: 10
+    steps:
+      - shell: powershell
+        run: |
+          function Rep($k, $v) { Write-Output "REPORT|$env:RUNNER_NAME|$k|$v" }
+          $c = Get-CimInstance Win32_Processor | Select-Object -First 1
+          Rep cpu "$($c.Name) $($c.NumberOfLogicalProcessors) threads"
+          Rep memory_gb ([math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB))
+          Rep disk_free "$([math]::Round((Get-PSDrive C).Free / 1GB))G"
+          Rep wsl_running $(if (Get-Process vmmem,vmmemWSL -ErrorAction SilentlyContinue) { 'yes' } else { 'no' })
+          Rep android_home_set $(if ($env:ANDROID_HOME) { 'yes' } else { 'no' })
+          foreach ($d in @($env:ANDROID_HOME, "$env:LOCALAPPDATA\Android\Sdk")) { if ($d -and (Test-Path "$d\build-tools")) { Rep android_sdk ((Get-ChildItem "$d\build-tools").Name -join ' '); break } }
+          foreach ($t in 'bash','docker','psql','deno','node','python','gh','jq','java','git') { Rep $t $(if (Get-Command $t -ErrorAction SilentlyContinue) { 'yes' } else { 'no' }) }
+  ubuntu-report:
+    strategy:
+      matrix: { n: [1, 2, 3, 4] }
+    runs-on: [self-hosted, pc-linux]
+    steps:
+      - run: |
+          echo "REPORT|$RUNNER_NAME|kernel|$(uname -r)"
+          sleep 30
+  trial:
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { n: 1, on: [self-hosted, ci-android] }
-          - { n: 2, on: [self-hosted, ci-android] }
-          - { n: 3, on: [self-hosted, ci-android] }
-          - { n: 4, on: [self-hosted, ci-android] }
-          - { n: 5, on: [self-hosted, macOS, android-emulator] }
-          - { n: 6, on: [self-hosted, macOS] }
-          - { n: 7, on: [self-hosted, macOS] }
-          - { n: 8, on: [self-hosted, macOS] }
+          - { on: [self-hosted, ci-linux], what: test, cmd: "flutter test" }
+          - { on: [self-hosted, pc-windows], what: web, cmd: "flutter build web --release --no-web-resources-cdn --no-wasm-dry-run" }
+          - { on: [self-hosted, pc-windows], what: test, cmd: "flutter test" }
+          - { on: [self-hosted, macOS, m4pro], what: web, cmd: "flutter build web --release --no-web-resources-cdn --no-wasm-dry-run" }
+          - { on: [self-hosted, macOS, m4pro], what: android, cmd: "flutter build apk --release" }
+    name: trial ${{ matrix.what }} ${{ matrix.on[1] }}
     runs-on: ${{ matrix.on }}
-    timeout-minutes: 10
+    timeout-minutes: 60
+    env:
+      TZ: UTC
     steps:
-      - name: Report
-        shell: bash
-        run: |
-          [ "$RUNNER_OS" = macOS ] && export PATH="/opt/homebrew/bin:$PATH"
-          r() { echo "REPORT|$RUNNER_NAME|$1|$2"; }
-          if [ "$RUNNER_OS" = macOS ]; then
-            r cpu "$(sysctl -n machdep.cpu.brand_string) $(sysctl -n hw.ncpu) cores"; r memory_gb "$(( $(sysctl -n hw.memsize) / 1073741824 ))"
-            r xcode "$(xcodebuild -version 2>/dev/null | head -1)"
-          else
-            r cpu "$(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2) $(nproc) threads"; r memory_gb "$(free -g | awk 'NR==2{print $2}')"
-            r gtk "$(pkg-config --modversion gtk+-3.0 2>/dev/null || echo no)"
-          fi
-          r disk_free "$(df -h . | awk 'NR==2{print $4}')"
-          sdk="${ANDROID_HOME:-}"; r android_home_set "$([ -n "$sdk" ] && echo yes || echo no)"
-          for d in "$sdk" "$HOME/Library/Android/sdk" "$HOME/Android/Sdk"; do [ -d "$d/build-tools" ] && { r android_sdk "$(ls "$d/build-tools" | tr '\n' ' ') ndk $(ls "$d/ndk" 2>/dev/null | tr '\n' ' ')"; break; }; done
-          r docker "$(docker info --format '{{.ServerVersion}}' 2>/dev/null || echo no)"
-          for t in psql deno node python3 gh jq pod cmake ninja clang java; do r $t "$(command -v $t >/dev/null && echo yes || echo no)"; done
-          r curl_url_query "$(curl --help all 2>/dev/null | grep -q -- --url-query && echo yes || echo no)"
-          sleep 60
-  windows:
-    runs-on: [self-hosted, pc-windows]
-    timeout-minutes: 10
-    steps:
-      - name: Report
-        shell: powershell
-        run: |
-          function r($k, $v) { Write-Output "REPORT|$env:RUNNER_NAME|$k|$v" }
-          $c = Get-CimInstance Win32_Processor | Select-Object -First 1
-          r cpu "$($c.Name) $($c.NumberOfLogicalProcessors) threads"
-          r memory_gb ([math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB))
-          r disk_free "$([math]::Round((Get-PSDrive ((Get-Location).Drive.Name)).Free / 1GB))G"
-          r android_home_set $(if ($env:ANDROID_HOME) { 'yes' } else { 'no' })
-          foreach ($d in @($env:ANDROID_HOME, "$env:LOCALAPPDATA\Android\Sdk")) { if ($d -and (Test-Path "$d\build-tools")) { r android_sdk ((Get-ChildItem "$d\build-tools").Name -join ' '); break } }
-          foreach ($t in 'bash','docker','psql','deno','node','python','python3','gh','jq','cmake','java','git','wsl') { r $t $(if (Get-Command $t -ErrorAction SilentlyContinue) { 'yes' } else { 'no' }) }
+      - uses: actions/checkout@v5
+      - if: runner.os == 'macOS'
+        run: echo /opt/homebrew/bin >> "$GITHUB_PATH"
+      - uses: actions/setup-java@v5
+        if: matrix.what == 'android'
+        with: { distribution: temurin, java-version: "17" }
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, flutter-version: 3.47.7, cache: true }
+      - run: flutter pub get
+      - run: ${{ matrix.cmd }}
