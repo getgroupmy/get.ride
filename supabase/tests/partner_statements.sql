@@ -123,8 +123,9 @@ select pg_temp.check(public.statement_period_status('00000000-0000-0000-0000-000
 select pg_temp.check(public.statement_period_status('00000000-0000-0000-0000-0000000201a1', 'weekly',
                        public.statement_week_start((now() at time zone 'Asia/Kuala_Lumpur')::date)) = 'provisional',
   'this week is provisional');
-select pg_temp.check(public.statement_period_status('00000000-0000-0000-0000-0000000201a1', 'annual', '2026-01-01')
-                     = 'provisional', 'this year is provisional');
+select pg_temp.check(public.statement_period_status('00000000-0000-0000-0000-0000000201a1', 'annual',
+                       date_trunc('year', now() at time zone 'Asia/Kuala_Lumpur')::date) = 'provisional',
+  'this year is provisional');
 select pg_temp.refused($$select public.statement_period_status('00000000-0000-0000-0000-0000000201a1', 'weekly',
                          '2026-09-08')$$, 'a week not starting on its first day');
 select pg_temp.refused($$select public.statement_period_status('00000000-0000-0000-0000-0000000201a1', 'monthly',
