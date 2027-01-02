@@ -7,7 +7,7 @@ name: Gateway app
 
 on:
   push:
-    branches: ["**"]
+    branches: [main]
     paths: ["gateway/**", ".github/workflows/gateway.yml"]
   pull_request:
     paths: ["gateway/**", ".github/workflows/gateway.yml"]
