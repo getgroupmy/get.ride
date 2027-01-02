@@ -15,9 +15,9 @@ on:
 
 jobs:
   test:
-    # Whichever of our Mac minis is free. Times are tested in UTC, as on the
-    # other machines; the Macs themselves are not on UTC.
-    runs-on: [self-hosted, macOS, ARM64, flutter-tests]
+    # Our Linux machines: as quick at this as the Macs, which are kept free for
+    # the builds only they can do. Not Windows, where some tests fail.
+    runs-on: [self-hosted, pc-linux]
     env:
       TZ: UTC
     defaults:
@@ -25,9 +25,6 @@ jobs:
         working-directory: gateway
     steps:
       - uses: actions/checkout@v5
-      - name: Use Homebrew's tools, not the older ones macOS carries
-        working-directory: .
-        run: echo /opt/homebrew/bin >> "$GITHUB_PATH"
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
