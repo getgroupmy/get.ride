@@ -7,7 +7,7 @@ name: Gateway app
 
 on:
   push:
-    branches: ["**"]
+    branches: [main]
     paths: ["gateway/**", ".github/workflows/gateway.yml"]
   pull_request:
     paths: ["gateway/**", ".github/workflows/gateway.yml"]
@@ -39,7 +39,7 @@ jobs:
 
   apk:
     needs: test
-    runs-on: [self-hosted, pc-linux]
+    runs-on: [self-hosted, ci-android]
     permissions:
       contents: write
     defaults:
