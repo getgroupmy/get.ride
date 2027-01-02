@@ -1,0 +1,62 @@
+name: Runner check (temporary)
+
+# What each of our machines can do. Reads only; runs on this branch only and is not to be merged.
+on:
+  push:
+    branches: [claude/runner-capability-check]
+    paths: [.github/workflows/runner-check.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  unix:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { n: 1, on: [self-hosted, ci-android] }
+          - { n: 2, on: [self-hosted, ci-android] }
+          - { n: 3, on: [self-hosted, ci-android] }
+          - { n: 4, on: [self-hosted, ci-android] }
+          - { n: 5, on: [self-hosted, macOS, android-emulator] }
+          - { n: 6, on: [self-hosted, macOS] }
+          - { n: 7, on: [self-hosted, macOS] }
+          - { n: 8, on: [self-hosted, macOS] }
+    runs-on: ${{ matrix.on }}
+    timeout-minutes: 10
+    steps:
+      - name: Report
+        shell: bash
+        run: |
+          [ "$RUNNER_OS" = macOS ] && export PATH="/opt/homebrew/bin:$PATH"
+          r() { echo "REPORT|$RUNNER_NAME|$1|$2"; }
+          if [ "$RUNNER_OS" = macOS ]; then
+            r cpu "$(sysctl -n machdep.cpu.brand_string) $(sysctl -n hw.ncpu) cores"; r memory_gb "$(( $(sysctl -n hw.memsize) / 1073741824 ))"
+            r xcode "$(xcodebuild -version 2>/dev/null | head -1)"
+          else
+            r cpu "$(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2) $(nproc) threads"; r memory_gb "$(free -g | awk 'NR==2{print $2}')"
+            r gtk "$(pkg-config --modversion gtk+-3.0 2>/dev/null || echo no)"
+          fi
+          r disk_free "$(df -h . | awk 'NR==2{print $4}')"
+          sdk="${ANDROID_HOME:-}"; r android_home_set "$([ -n "$sdk" ] && echo yes || echo no)"
+          for d in "$sdk" "$HOME/Library/Android/sdk" "$HOME/Android/Sdk"; do [ -d "$d/build-tools" ] && { r android_sdk "$(ls "$d/build-tools" | tr '\n' ' ') ndk $(ls "$d/ndk" 2>/dev/null | tr '\n' ' ')"; break; }; done
+          r docker "$(docker info --format '{{.ServerVersion}}' 2>/dev/null || echo no)"
+          for t in psql deno node python3 gh jq pod cmake ninja clang java; do r $t "$(command -v $t >/dev/null && echo yes || echo no)"; done
+          r curl_url_query "$(curl --help all 2>/dev/null | grep -q -- --url-query && echo yes || echo no)"
+          sleep 60
+  windows:
+    runs-on: [self-hosted, pc-windows]
+    timeout-minutes: 10
+    steps:
+      - name: Report
+        shell: powershell
+        run: |
+          function r($k, $v) { Write-Output "REPORT|$env:RUNNER_NAME|$k|$v" }
+          $c = Get-CimInstance Win32_Processor | Select-Object -First 1
+          r cpu "$($c.Name) $($c.NumberOfLogicalProcessors) threads"
+          r memory_gb ([math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB))
+          r disk_free "$([math]::Round((Get-PSDrive ((Get-Location).Drive.Name)).Free / 1GB))G"
+          r android_home_set $(if ($env:ANDROID_HOME) { 'yes' } else { 'no' })
+          foreach ($d in @($env:ANDROID_HOME, "$env:LOCALAPPDATA\Android\Sdk")) { if ($d -and (Test-Path "$d\build-tools")) { r android_sdk ((Get-ChildItem "$d\build-tools").Name -join ' '); break } }
+          foreach ($t in 'bash','docker','psql','deno','node','python','python3','gh','jq','cmake','java','git','wsl') { r $t $(if (Get-Command $t -ErrorAction SilentlyContinue) { 'yes' } else { 'no' }) }
