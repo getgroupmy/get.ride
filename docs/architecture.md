@@ -27,7 +27,7 @@ or in on-demand functions.
 | Live updates | Supabase Realtime | Supabase (managed) |
 | Web hosting | GET.host (nginx image of the Flutter web build) | Office Mac mini, through a Cloudflare tunnel |
 | Subdomain / session routing | Cloudflare Workers | Cloudflare (managed) |
-| Build / test / release / deploy | GitHub Actions (ephemeral runners) | GitHub (managed) |
+| Build / test / release / deploy | GitHub Actions (our own runners) | GitHub + office machines |
 | **Optional:** own maps, ID/face match, DB backups | **Office NAS (self-hosted)** | the operator |
 | **Optional:** SMS / OTP fallback | **Messaging gateway (self-hosted)** | the operator |
 
@@ -98,7 +98,21 @@ Representative flows, all client → Postgres (no app server in the middle):
 
 ## CI / CD & release
 
-GitHub Actions (`.github/workflows/`), all on ephemeral runners:
+GitHub Actions (`.github/workflows/`), all on our own machines. The label in a
+job's `runs-on` picks the machine:
+
+| Label | Machine | Jobs |
+|---|---|---|
+| `pc-linux` | GET-MSI-UBUNTU | Backend, release scripts, security review |
+| `ci-linux` | `ci-runner1` VM on pve1 | Linux build |
+| `ci-deploy` | `ci-runner1` VM on pve1, a second runner | web, Cloudflare, edge function, migration, map key and App Store review jobs |
+| `ci-web` | `ci-runner2` VM on pve2 | web build, web image check |
+| `ci-android` | `ci-runner3` on pve3; also the build runners on pve1 and pve2, whichever is free | Android build, Gateway APK, Play promote |
+| `pc-windows` | GET-MSI-WINDOWS | Windows build |
+| `m4pro`, `flutter-tests`, `getride`, `android-emulator` | Mac minis | iOS and macOS builds, releases, Flutter tests, emulator test |
+
+A job waits while its machine is off. To move one, change its label here.
+
 
 - **Flutter** (`flutter.yml`) — on every PR and push to `main`:
   `flutter analyze` (zero-tolerance), `bunx`/`deno` checks, `flutter test`,

@@ -29,7 +29,7 @@ concurrency:
 
 jobs:
   apply:
-    runs-on: [self-hosted, pc-linux]
+    runs-on: [self-hosted, ci-deploy]
     env:
       SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
       PROJECT_REF: rqlavogkgywxspuxgiwk

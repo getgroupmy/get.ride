@@ -39,7 +39,7 @@ concurrency:
 
 jobs:
   promote:
-    runs-on: [self-hosted, pc-linux]
+    runs-on: [self-hosted, ci-android]
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5

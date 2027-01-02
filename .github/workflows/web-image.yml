@@ -34,7 +34,7 @@ concurrency:
 
 jobs:
   image:
-    runs-on: [self-hosted, pc-linux]
+    runs-on: [self-hosted, ci-web]
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5

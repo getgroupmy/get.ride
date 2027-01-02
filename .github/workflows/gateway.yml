@@ -39,7 +39,7 @@ jobs:
 
   apk:
     needs: test
-    runs-on: [self-hosted, pc-linux]
+    runs-on: [self-hosted, ci-android]
     permissions:
       contents: write
     defaults:
