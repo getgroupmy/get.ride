@@ -15,8 +15,8 @@ on:
 
 jobs:
   test:
-    # Our Mac mini with the most spare time (mac-mini-getride). Times are
-    # tested in UTC, as on the other machines; the Mac itself is not on UTC.
+    # Whichever of our Mac minis is free. Times are tested in UTC, as on the
+    # other machines; the Macs themselves are not on UTC.
     runs-on: [self-hosted, macOS, ARM64, flutter-tests]
     env:
       TZ: UTC

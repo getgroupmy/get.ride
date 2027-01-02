@@ -104,14 +104,14 @@ job's `runs-on` picks the machine:
 | Label | Machine | Jobs |
 |---|---|---|
 | `pc-linux` | GET-MSI-UBUNTU | Backend, release scripts, security review |
-| `ci-linux` | `ci-runner1` VM on pve1 | Linux build |
-| `ci-deploy` | `ci-runner1` VM on pve1, a second runner | web, Cloudflare, edge function, migration, map key and App Store review jobs |
-| `ci-web` | `ci-runner2` VM on pve2 | web build, web image check |
-| `ci-android` | `ci-runner3` on pve3; also the build runners on pve1 and pve2, whichever is free | Android build, Gateway APK, Play promote |
+| `ci-linux`, `ci-web`, `ci-android` | whichever is free: `ci-runner1` on pve1, `ci-runner2` on pve2, `ci-runner3` on pve3 | Linux, web and Android builds, web image check, Gateway APK, Play promote |
+| `ci-deploy` | a second runner in `ci-runner1`, kept free for it | web, Cloudflare, edge function, migration, map key and App Store review jobs |
 | `pc-windows` | GET-MSI-WINDOWS | Windows build |
-| `m4pro`, `flutter-tests`, `getride`, `android-emulator` | Mac minis | iOS and macOS builds, releases, Flutter tests, emulator test |
+| `flutter-tests`, `m4pro`, `getride` | whichever Mac mini is free: mac-mini-90, mac-mini-getride, mac-mini-m4pro | Flutter tests, iOS and macOS builds, releases, mobile builds |
+| `android-emulator` | mac-mini-90 | emulator test |
 
-A job waits while its machine is off. To move one, change its label here.
+A job waits while every machine with its label is off. Labels are set on each
+runner in GitHub: Settings → Actions → Runners.
 
 
 - **Flutter** (`flutter.yml`) — on every PR and push to `main`:

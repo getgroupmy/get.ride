@@ -115,6 +115,17 @@ jobs:
           fi
           echo "ready=true" >> "$GITHUB_OUTPUT"
 
+      # Not every Mac's runner has the setting; the SDK is in the same place on all.
+      - name: Find the Android SDK
+        if: steps.creds.outputs.ready == 'true'
+        run: |
+          sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/Library/Android/sdk}}"
+          if [ ! -d "$sdk/build-tools" ]; then
+            echo "::error::$RUNNER_NAME has no Android SDK build tools in $sdk."
+            exit 1
+          fi
+          echo "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
+
       - uses: actions/setup-java@v5
         if: steps.creds.outputs.ready == 'true'
         with:
