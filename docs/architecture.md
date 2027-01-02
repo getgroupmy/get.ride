@@ -103,15 +103,19 @@ job's `runs-on` picks the machine:
 
 | Label | Machine | Jobs |
 |---|---|---|
-| `pc-linux` | GET-MSI-UBUNTU | Backend, release scripts, security review |
-| `ci-linux` | `ci-runner1` VM on pve1 | Linux build |
-| `ci-deploy` | `ci-runner1` VM on pve1, a second runner | web, Cloudflare, edge function, migration, map key and App Store review jobs |
-| `ci-web` | `ci-runner2` VM on pve2 | web build, web image check |
-| `ci-android` | `ci-runner3` on pve3; also the build runners on pve1 and pve2, whichever is free | Android build, Gateway APK, Play promote |
+| `app-builds` | all three Mac minis (the fastest at these) and the four Linux machines | web and Android builds |
+| `pc-linux`, `ci-linux`, `ci-web`, `ci-android`, `ci-deploy` | the four Linux machines: GET-MSI-UBUNTU, `ci-runner1` on pve1, `ci-runner2` on pve2, `ci-runner3` on pve3 | Flutter and Gateway tests, Backend, release scripts, security review, Linux build, web image check, Gateway APK, Play promote, every deploy |
+| `ci-deploy` | also a second runner in `ci-runner1` that takes nothing else, so a deploy never waits for a build | every deploy |
+| `m4pro`, `getride` | the three Mac minis: mac-mini-90, mac-mini-getride, mac-mini-m4pro | iOS and macOS builds, releases, mobile builds |
+| `android-emulator` | mac-mini-90 | emulator test |
 | `pc-windows` | GET-MSI-WINDOWS | Windows build |
-| `m4pro`, `flutter-tests`, `getride`, `android-emulator` | Mac minis | iOS and macOS builds, releases, Flutter tests, emulator test |
 
-A job waits while its machine is off. To move one, change its label here.
+GitHub gives a job to any free machine with its label and has no order of
+preference, so what a machine is best kept for is set by the labels it has.
+Jobs that use Docker stay off the Macs, whose Docker runs live services.
+
+A job waits while every machine with its label is off. Labels are set on each
+runner in GitHub: Settings → Actions → Runners.
 
 
 - **Flutter** (`flutter.yml`) — on every PR and push to `main`:
